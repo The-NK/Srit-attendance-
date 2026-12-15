@@ -1,9 +1,12 @@
 import asyncio
 import base64
+import hashlib
+import hmac
 import logging
 import os
 import re
 import resource
+import secrets
 import time
 from collections import OrderedDict, deque
 from contextlib import asynccontextmanager
@@ -18,7 +21,7 @@ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel
 
 logging.basicConfig(
@@ -38,7 +41,8 @@ PORTAL_USER = os.getenv("ECAP_PORTAL_USER", "895")
 PORTAL_PASS = os.getenv("ECAP_PORTAL_PASS", "srit1234")
 DEFAULT_AES_KEY = "8701661282118308"
 
-APP_VERSION = "4.0-async-http-pool"
+APP_VERSION = "4.1-author-controls"
+STARTED_AT = time.monotonic()
 
 SESSION_POOL_SIZE = max(1, min(10, int(os.getenv("ECAP_SESSION_POOL_SIZE", "4"))))
 SESSION_ACQUIRE_TIMEOUT = float(os.getenv("ECAP_ACQUIRE_TIMEOUT", "25"))
@@ -46,6 +50,9 @@ UPSTREAM_TIMEOUT = float(os.getenv("ECAP_UPSTREAM_TIMEOUT", "20"))
 CACHE_TTL_SECONDS = max(0, int(os.getenv("CACHE_TTL_SECONDS", "300")))
 CACHE_MAX_ENTRIES = max(50, int(os.getenv("CACHE_MAX_ENTRIES", "1000")))
 RATE_LIMIT_PER_MINUTE = max(5, int(os.getenv("RATE_LIMIT_PER_MINUTE", "30")))
+
+AUTHOR_COOKIE_NAME = "srit_author_session"
+AUTHOR_SESSION_TTL = max(300, int(os.getenv("AUTHOR_SESSION_TTL", str(7 * 86400))))
 
 ROLL_REGEX = re.compile(r"^[A-Z0-9][A-Z0-9_-]{2,31}$")
 USER_AGENT = (
@@ -63,12 +70,129 @@ FAVICON_SVG = (
 )
 
 
+def _env_bool(name: str, default: bool = False) -> bool:
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in ("1", "true", "yes", "on")
+
+
+def get_admin_secret() -> str:
+    return os.getenv("ADMIN_SECRET", "").strip()
+
+
+def _author_signing_key(secret: str) -> bytes:
+    return hmac.new(secret.encode("utf-8"), b"srit-author-cookie-v1", hashlib.sha256).digest()
+
+
+def create_author_token(secret: str) -> str:
+    exp = int(time.time()) + AUTHOR_SESSION_TTL
+    nonce = secrets.token_hex(12)
+    payload = f"{exp}.{nonce}"
+    sig = hmac.new(_author_signing_key(secret), payload.encode("utf-8"), hashlib.sha256).hexdigest()
+    return f"{payload}.{sig}"
+
+
+def verify_author_token(token: Optional[str], secret: str) -> bool:
+    if not token or not secret:
+        return False
+    parts = token.split(".")
+    if len(parts) != 3:
+        return False
+    exp_str, nonce, provided_sig = parts
+    try:
+        exp = int(exp_str)
+    except ValueError:
+        return False
+    if exp < int(time.time()):
+        return False
+    payload = f"{exp_str}.{nonce}"
+    expected_sig = hmac.new(_author_signing_key(secret), payload.encode("utf-8"), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected_sig, provided_sig)
+
+
+def is_author_request(request: Request) -> bool:
+    secret = get_admin_secret()
+    if not secret:
+        return False
+    header_key = (request.headers.get("x-admin-key") or "").strip()
+    if header_key and hmac.compare_digest(header_key.encode("utf-8"), secret.encode("utf-8")):
+        return True
+    cookie_token = request.cookies.get(AUTHOR_COOKIE_NAME)
+    return verify_author_token(cookie_token, secret)
+
+
+def require_author(request: Request) -> None:
+    if not is_author_request(request):
+        raise HTTPException(status_code=401, detail="Author authentication required.")
+
+
 class AttendanceRequest(BaseModel):
     rollNumber: Optional[str] = None
     roll_number: Optional[str] = None
     username: Optional[str] = None
     password: Optional[str] = None
     forceRefresh: bool = False
+
+
+class AuthorLoginRequest(BaseModel):
+    passcode: str
+
+
+class StudentFeaturesUpdate(BaseModel):
+    manualPaste: Optional[bool] = None
+    addSubject: Optional[bool] = None
+    exportImport: Optional[bool] = None
+    demoStudent: Optional[bool] = None
+
+
+class AdminConfigUpdate(BaseModel):
+    maintenanceMode: Optional[bool] = None
+    maintenanceMessage: Optional[str] = None
+    announcement: Optional[str] = None
+    studentFeatures: Optional[StudentFeaturesUpdate] = None
+
+
+class RuntimeConfig:
+    """In-memory runtime controls managed exclusively by the Author."""
+
+    def __init__(self) -> None:
+        self.maintenance_mode: bool = _env_bool("DEFAULT_MAINTENANCE_MODE", False)
+        self.maintenance_message: str = os.getenv(
+            "DEFAULT_MAINTENANCE_MESSAGE",
+            "Attendance tracker is temporarily paused for maintenance. Please check back shortly.",
+        ).strip()[:240]
+        self.announcement: str = os.getenv("DEFAULT_ANNOUNCEMENT", "").strip()[:300]
+        self.student_features: dict[str, bool] = {
+            "manualPaste": _env_bool("ALLOW_STUDENT_MANUAL_PASTE", False),
+            "addSubject": _env_bool("ALLOW_STUDENT_ADD_SUBJECT", False),
+            "exportImport": _env_bool("ALLOW_STUDENT_EXPORT_IMPORT", False),
+            "demoStudent": _env_bool("ALLOW_STUDENT_DEMO_STUDENT", False),
+        }
+
+    def update(self, cfg: AdminConfigUpdate) -> None:
+        if cfg.maintenanceMode is not None:
+            self.maintenance_mode = bool(cfg.maintenanceMode)
+        if cfg.maintenanceMessage is not None:
+            msg = cfg.maintenanceMessage.strip()[:240]
+            self.maintenance_message = msg or "Attendance tracker is temporarily paused for maintenance."
+        if cfg.announcement is not None:
+            self.announcement = cfg.announcement.strip()[:300]
+        if cfg.studentFeatures is not None:
+            for field in ("manualPaste", "addSubject", "exportImport", "demoStudent"):
+                val = getattr(cfg.studentFeatures, field)
+                if val is not None:
+                    self.student_features[field] = bool(val)
+
+    def public_dict(self, is_author: bool) -> dict[str, Any]:
+        return {
+            "isAuthor": is_author,
+            "authorConfigured": bool(get_admin_secret()),
+            "maintenanceMode": self.maintenance_mode,
+            "maintenanceMessage": self.maintenance_message if self.maintenance_mode or is_author else "",
+            "announcement": self.announcement,
+            "studentFeatures": dict(self.student_features),
+        }
 
 
 class BoundedTTLCache:
@@ -112,6 +236,11 @@ class BoundedTTLCache:
                 self._store.pop(oldest_key, None)
             else:
                 break
+
+    def clear(self) -> int:
+        count = len(self._store)
+        self._store.clear()
+        return count
 
     def stats(self) -> dict[str, int]:
         return {
@@ -701,6 +830,23 @@ class EcapSessionPool:
             "idle": self._idle.qsize(),
         }
 
+    async def reset_idle(self) -> int:
+        closed = 0
+        async with self._create_lock:
+            while True:
+                try:
+                    session = self._idle.get_nowait()
+                except asyncio.QueueEmpty:
+                    break
+                if session in self._all_sessions:
+                    self._all_sessions.remove(session)
+                try:
+                    await session.close()
+                except Exception:
+                    pass
+                closed += 1
+        return closed
+
     async def close_all(self) -> None:
         for session in self._all_sessions:
             try:
@@ -713,6 +859,8 @@ class EcapSessionPool:
 session_pool = EcapSessionPool(max_sessions=SESSION_POOL_SIZE)
 attendance_cache = BoundedTTLCache(max_entries=CACHE_MAX_ENTRIES, ttl_seconds=CACHE_TTL_SECONDS)
 rate_limiter = BoundedRateLimiter(max_requests=RATE_LIMIT_PER_MINUTE, window_seconds=60.0)
+admin_login_limiter = BoundedRateLimiter(max_requests=5, window_seconds=300.0, max_ips=1000)
+runtime_config = RuntimeConfig()
 in_flight_requests: dict[str, asyncio.Task[dict[str, Any]]] = {}
 
 
@@ -735,14 +883,35 @@ def get_client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
+def _is_https_request(request: Request) -> bool:
+    proto = (request.headers.get("x-forwarded-proto") or "").split(",")[0].strip().lower()
+    return proto == "https" or request.url.scheme == "https"
+
+
+def _author_status_payload() -> dict[str, Any]:
+    return {
+        "status": "ok",
+        "service": "SRIT Attendance Tracker",
+        "version": APP_VERSION,
+        "engine": "async-httpx",
+        "uptimeSeconds": int(time.monotonic() - STARTED_AT),
+        "memoryRssMb": get_memory_rss_mb(),
+        "pool": session_pool.stats(),
+        "cache": attendance_cache.stats(),
+        "inFlight": len(in_flight_requests),
+        "config": runtime_config.public_dict(is_author=True),
+    }
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     logger.info(
-        "Starting SRIT Attendance Tracker %s (pool=%d, cache_ttl=%ds, cache_max=%d, rss=%.1fMB)",
+        "Starting SRIT Attendance Tracker %s (pool=%d, cache_ttl=%ds, cache_max=%d, admin_configured=%s, rss=%.1fMB)",
         APP_VERSION,
         SESSION_POOL_SIZE,
         CACHE_TTL_SECONDS,
         CACHE_MAX_ENTRIES,
+        bool(get_admin_secret()),
         get_memory_rss_mb(),
     )
     yield
@@ -768,7 +937,7 @@ def serve_frontend():
     if index_path.exists():
         return FileResponse(
             index_path,
-            headers={"Cache-Control": "public, max-age=300"},
+            headers={"Cache-Control": "no-cache"},
         )
     return {"status": "ok", "message": "SRIT Attendance Tracker API is running."}
 
@@ -782,30 +951,126 @@ def serve_favicon():
     )
 
 
+@app.get("/api/config")
+def get_public_config(request: Request):
+    """Return UI visibility flags, announcement, maintenance status, and author session state."""
+    return JSONResponse(
+        content=runtime_config.public_dict(is_author=is_author_request(request)),
+        headers={"Cache-Control": "no-store"},
+    )
+
+
 @app.get("/api/health")
-def health_check():
-    return {
-        "status": "ok",
-        "service": "SRIT Attendance Tracker",
-        "version": APP_VERSION,
-        "engine": "async-httpx",
-        "memoryRssMb": get_memory_rss_mb(),
-        "pool": session_pool.stats(),
-        "cache": attendance_cache.stats(),
-        "inFlight": len(in_flight_requests),
-    }
+def health_check(request: Request):
+    """Minimal ok response for Render/public; detailed telemetry only for authenticated Author."""
+    if is_author_request(request):
+        return JSONResponse(
+            content=_author_status_payload(),
+            headers={"Cache-Control": "no-store"},
+        )
+    return {"status": "ok"}
+
+
+@app.post("/api/admin/login")
+def admin_login(req: AuthorLoginRequest, request: Request):
+    allowed, retry_after = admin_login_limiter.allow(get_client_ip(request))
+    if not allowed:
+        raise HTTPException(
+            status_code=429,
+            detail=f"Too many login attempts. Please wait {retry_after}s and try again.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
+    secret = get_admin_secret()
+    if not secret:
+        raise HTTPException(
+            status_code=503,
+            detail="Author mode is not configured yet. Set the ADMIN_SECRET environment variable in Render.",
+        )
+
+    provided = (req.passcode or "").strip()
+    if not provided or not hmac.compare_digest(provided.encode("utf-8"), secret.encode("utf-8")):
+        raise HTTPException(status_code=401, detail="Invalid Author passcode.")
+
+    token = create_author_token(secret)
+    resp = JSONResponse(
+        content={"ok": True, **_author_status_payload()},
+        headers={"Cache-Control": "no-store"},
+    )
+    resp.set_cookie(
+        key=AUTHOR_COOKIE_NAME,
+        value=token,
+        max_age=AUTHOR_SESSION_TTL,
+        httponly=True,
+        samesite="lax",
+        secure=_is_https_request(request),
+        path="/",
+    )
+    logger.info("Author session authenticated from %s", get_client_ip(request))
+    return resp
+
+
+@app.post("/api/admin/logout")
+def admin_logout(request: Request):
+    resp = JSONResponse(
+        content={"ok": True, "isAuthor": False},
+        headers={"Cache-Control": "no-store"},
+    )
+    resp.delete_cookie(key=AUTHOR_COOKIE_NAME, path="/", samesite="lax", secure=_is_https_request(request))
+    return resp
+
+
+@app.get("/api/admin/status")
+def admin_status(request: Request):
+    require_author(request)
+    return JSONResponse(
+        content=_author_status_payload(),
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.post("/api/admin/config")
+def admin_update_config(req: AdminConfigUpdate, request: Request):
+    require_author(request)
+    runtime_config.update(req)
+    logger.info(
+        "Author updated config: maintenance=%s announcement_len=%d features=%s",
+        runtime_config.maintenance_mode,
+        len(runtime_config.announcement),
+        runtime_config.student_features,
+    )
+    return JSONResponse(
+        content={"ok": True, "config": runtime_config.public_dict(is_author=True)},
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.post("/api/admin/cache/clear")
+def admin_clear_cache(request: Request):
+    require_author(request)
+    cleared = attendance_cache.clear()
+    logger.info("Author cleared %d cached attendance entries", cleared)
+    return JSONResponse(
+        content={"ok": True, "cleared": cleared, "cache": attendance_cache.stats()},
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.post("/api/admin/sessions/reset")
+async def admin_reset_sessions(request: Request):
+    require_author(request)
+    closed = await session_pool.reset_idle()
+    logger.info("Author reset %d idle ECAP sessions", closed)
+    return JSONResponse(
+        content={"ok": True, "closed": closed, "pool": session_pool.stats()},
+        headers={"Cache-Control": "no-store"},
+    )
 
 
 @app.get("/api/diagnose")
 async def diagnose_portal(request: Request, roll: Optional[str] = Query(default=None)):
-    """Safe diagnostic endpoint (never exposes credentials) to verify HTTP auth & parsed rows."""
-    allowed, retry_after = rate_limiter.allow(get_client_ip(request))
-    if not allowed:
-        raise HTTPException(
-            status_code=429,
-            detail=f"Too many requests. Please wait {retry_after}s and try again.",
-            headers={"Retry-After": str(retry_after)},
-        )
+    """Author-only diagnostic endpoint (never exposes credentials) to verify HTTP auth & parsed rows."""
+    require_author(request)
     try:
         return await session_pool.diagnose(roll=roll)
     except HTTPException:
@@ -825,19 +1090,29 @@ async def _fetch_and_cache(roll: str) -> dict[str, Any]:
 
 @app.post("/api/attendance")
 async def fetch_attendance(req: AttendanceRequest, request: Request):
+    author = is_author_request(request)
+
+    if runtime_config.maintenance_mode and not author:
+        raise HTTPException(
+            status_code=503,
+            detail=runtime_config.maintenance_message,
+        )
+
     raw_roll = req.rollNumber or req.roll_number or req.username or ""
     roll = validate_roll_number(raw_roll)
 
-    allowed, retry_after = rate_limiter.allow(get_client_ip(request))
-    if not allowed:
-        raise HTTPException(
-            status_code=429,
-            detail=f"Too many requests from your device. Please wait {retry_after}s and try again.",
-            headers={"Retry-After": str(retry_after)},
-        )
+    if not author:
+        allowed, retry_after = rate_limiter.allow(get_client_ip(request))
+        if not allowed:
+            raise HTTPException(
+                status_code=429,
+                detail=f"Too many requests from your device. Please wait {retry_after}s and try again.",
+                headers={"Retry-After": str(retry_after)},
+            )
 
-    # 1. Serve from bounded TTL cache unless forceRefresh is explicitly requested
-    if not req.forceRefresh:
+    # 1. Serve from bounded TTL cache (only Author can bypass cache with forceRefresh)
+    allow_force_refresh = bool(req.forceRefresh and author)
+    if not allow_force_refresh:
         cached = attendance_cache.get(roll)
         if cached is not None:
             payload, age_seconds = cached

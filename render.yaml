@@ -6,6 +6,8 @@ services:
     autoDeploy: true
     healthCheckPath: /api/health
     envVars:
+      - key: ADMIN_SECRET
+        sync: false
       - key: ECAP_SESSION_POOL_SIZE
         value: "4"
       - key: CACHE_TTL_SECONDS

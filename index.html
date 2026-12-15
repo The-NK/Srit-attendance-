@@ -42,7 +42,7 @@
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center shrink-0 shadow-sm text-sm">
+        <div id="brandLogoBadge" onclick="handleLogoTap()" class="w-9 h-9 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center shrink-0 shadow-sm text-sm select-none cursor-pointer">
           4G
         </div>
         <div class="min-w-0">
@@ -52,6 +52,9 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
+        <button id="authorHeaderBtn" onclick="openAuthorPanel()" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm flex items-center gap-1 transition">
+          <span>👑</span><span class="hidden sm:inline">Author</span>
+        </button>
         <button onclick="openSyncModal('live')" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 transition">
           <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
           <span>Check Roll No</span>
@@ -73,6 +76,21 @@
 
   <!-- Main Content -->
   <main class="max-w-5xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- LIVE ANNOUNCEMENT BANNER -->
+    <div id="announcementBanner" class="hidden rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 px-4 py-3 text-xs sm:text-sm text-indigo-900 dark:text-indigo-100 flex items-start gap-2.5 shadow-sm">
+      <span class="text-base leading-none mt-0.5 shrink-0">📢</span>
+      <div id="announcementText" class="font-medium leading-relaxed break-words"></div>
+    </div>
+
+    <!-- MAINTENANCE MODE BANNER -->
+    <div id="maintenanceBanner" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 px-4 py-3 text-xs sm:text-sm text-amber-950 dark:text-amber-100 flex items-start justify-between gap-3 shadow-sm">
+      <div class="flex items-start gap-2.5">
+        <span class="text-base leading-none mt-0.5 shrink-0">🛠️</span>
+        <div id="maintenanceBannerText" class="font-semibold leading-relaxed"></div>
+      </div>
+      <button id="maintenanceManageBtn" onclick="openAuthorPanel()" class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold">Manage</button>
+    </div>
 
     <!-- DASHBOARD TAB -->
     <section id="tab-dashboard" class="tab-panel space-y-5">
@@ -122,14 +140,14 @@
       </div>
 
       <!-- Quick Action Bar -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div id="quickActionBar" class="grid grid-cols-1 gap-3">
         <button onclick="openSyncModal('live')" class="p-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition">
           <span>🔍</span><span>Check Attendance</span>
         </button>
-        <button onclick="openSyncModal('paste')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 font-semibold text-sm flex items-center justify-center gap-2 transition">
+        <button data-feature="manualPaste" onclick="openSyncModal('paste')" class="hidden p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 font-semibold text-sm flex items-center justify-center gap-2 transition">
           <span>📋</span><span>Manual Paste</span>
         </button>
-        <button onclick="openAddSubjectModal()" class="col-span-2 sm:col-span-1 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 font-semibold text-sm flex items-center justify-center gap-2 transition">
+        <button data-feature="addSubject" onclick="openAddSubjectModal()" class="hidden p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 font-semibold text-sm flex items-center justify-center gap-2 transition">
           <span>➕</span><span>Add Subject</span>
         </button>
       </div>
@@ -159,7 +177,7 @@
           <h2 class="text-lg font-bold">All Subjects</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400">Mark daily classes directly or refresh with your Roll Number anytime.</p>
         </div>
-        <button onclick="openAddSubjectModal()" class="px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">+ Add</button>
+        <button data-feature="addSubject" onclick="openAddSubjectModal()" class="hidden px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">+ Add</button>
       </div>
       <div id="subjectsFullList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
@@ -211,7 +229,7 @@
     <!-- SETTINGS & HISTORY TAB -->
     <section id="tab-settings" class="tab-panel hidden space-y-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4 shadow-sm">
-        <h2 class="text-base font-bold">Attendance Rules & Server</h2>
+        <h2 class="text-base font-bold">Attendance Rules</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold mb-1">Target Percentage (%)</label>
@@ -223,19 +241,34 @@
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-semibold mb-1">Sync API Endpoint</label>
+        <div id="authorEndpointBlock" data-author-only="true" class="hidden pt-1 border-t border-slate-100 dark:border-slate-800">
+          <label class="block text-xs font-semibold mb-1 flex items-center gap-1.5">
+            <span>Sync API Endpoint</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200">Author Only</span>
+          </label>
           <input id="setBackendUrl" type="text" onchange="saveSettings()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-mono" />
           <p class="text-[11px] text-slate-500 mt-1">Automatically uses <code>/api/attendance</code> when deployed online.</p>
         </div>
 
         <div class="flex flex-wrap gap-2 pt-2">
-          <button onclick="exportJson()" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold">Export Backup JSON</button>
-          <label class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">
+          <button data-feature="exportImport" onclick="exportJson()" class="hidden px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold">Export Backup JSON</button>
+          <label data-feature="exportImport" class="hidden px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">
             Import JSON
             <input type="file" accept=".json" onchange="importJson(event)" class="hidden" />
           </label>
           <button onclick="resetAllData()" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-900 text-xs font-semibold">Clear Data</button>
+        </div>
+      </div>
+
+      <!-- AUTHOR PANEL SHORTCUT CARD (ONLY VISIBLE TO AUTHOR) -->
+      <div data-author-only="true" class="hidden bg-amber-50 dark:bg-amber-950/30 rounded-2xl border border-amber-200 dark:border-amber-900 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div>
+          <h2 class="text-sm font-bold text-amber-950 dark:text-amber-200">👑 Author Controls Active</h2>
+          <p class="text-xs text-amber-800/80 dark:text-amber-300/80">Manage maintenance mode, live announcements, student buttons, cache, and diagnostics.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openAuthorPanel()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Open Author Panel</button>
+          <button onclick="logoutAuthor()" class="px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-xs font-semibold">Lock</button>
         </div>
       </div>
 
@@ -276,8 +309,8 @@
         <button onclick="closeSyncModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
       </div>
 
-      <!-- Mode Switcher -->
-      <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+      <!-- Mode Switcher (only shown when Manual Paste is enabled or Author is logged in) -->
+      <div id="syncModeSwitcher" data-feature="manualPaste" class="hidden grid grid-cols-2 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
         <button id="modeBtnLive" onclick="setSyncMode('live')" class="py-2 rounded-xl transition">Roll Number Lookup</button>
         <button id="modeBtnPaste" onclick="setSyncMode('paste')" class="py-2 rounded-xl transition">Manual Paste Sync</button>
       </div>
@@ -294,9 +327,9 @@
           <span>Replace previous student's data when checking a new Roll Number</span>
         </label>
 
-        <label class="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
-          <input id="forceRefreshCheck" type="checkbox" class="mt-0.5 rounded accent-brand-600" />
-          <span>Force fresh ECAP fetch (bypass 5-min fast cache)</span>
+        <label id="forceRefreshLabel" data-author-only="true" class="hidden flex items-start gap-2 text-xs text-amber-800 dark:text-amber-200 cursor-pointer">
+          <input id="forceRefreshCheck" type="checkbox" class="mt-0.5 rounded accent-amber-500" />
+          <span>👑 Force fresh ECAP fetch (bypass 5-min cache)</span>
         </label>
 
         <div id="liveErrorBox" class="hidden rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 p-3 text-xs text-rose-700 dark:text-rose-200 leading-relaxed"></div>
@@ -310,7 +343,7 @@
           Get Live Attendance
         </button>
 
-        <button onclick="loadDemoStudent()" class="w-full py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 font-bold text-xs transition">
+        <button data-feature="demoStudent" onclick="loadDemoStudent()" class="hidden w-full py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 font-bold text-xs transition">
           Try Demo Student (Sample SRIT Data)
         </button>
       </div>
@@ -359,6 +392,128 @@
         <span>Lab session (3 periods weight)</span>
       </label>
       <button onclick="saveNewSubject()" class="w-full py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm">Save Subject</button>
+    </div>
+  </div>
+
+  <!-- AUTHOR LOGIN MODAL (HIDDEN TRIGGER: 5 TAPS ON 4G BADGE OR /#author) -->
+  <div id="authorLoginModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl border border-slate-200 dark:border-slate-800 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-base flex items-center gap-1.5"><span>🔐</span><span>Author Access</span></h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Enter your Render <code>ADMIN_SECRET</code> passcode.</p>
+        </div>
+        <button onclick="closeAuthorLoginModal()" class="p-1 text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Author Passcode</label>
+        <input id="authorPasscodeInput" type="password" autocomplete="current-password" placeholder="Enter passcode" onkeydown="if(event.key==='Enter') submitAuthorLogin()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+      </div>
+      <div id="authorLoginError" class="hidden rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 p-2.5 text-xs text-rose-700 dark:text-rose-200"></div>
+      <button id="authorLoginBtn" onclick="submitAuthorLogin()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition">
+        Unlock Author Mode
+      </button>
+    </div>
+  </div>
+
+  <!-- AUTHOR CONTROL PANEL MODAL -->
+  <div id="authorPanelModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-base flex items-center gap-1.5"><span>👑</span><span>Author Control Panel</span></h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Live server controls — changes apply immediately to all students.</p>
+        </div>
+        <button onclick="closeAuthorPanel()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+
+      <!-- Live Telemetry -->
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold">Live Server Health</span>
+          <span id="authorVersionTag" class="text-[11px] font-mono text-slate-500"></span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-2 border border-slate-200 dark:border-slate-700">
+            <div class="text-[10px] text-slate-500">RAM (512 MB)</div>
+            <div id="statRamMb" class="text-sm font-extrabold text-emerald-600">--</div>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-2 border border-slate-200 dark:border-slate-700">
+            <div class="text-[10px] text-slate-500">Sessions</div>
+            <div id="statPool" class="text-sm font-extrabold">--</div>
+          </div>
+          <div class="rounded-xl bg-white dark:bg-slate-900 p-2 border border-slate-200 dark:border-slate-700">
+            <div class="text-[10px] text-slate-500">Cache Hits</div>
+            <div id="statCache" class="text-sm font-extrabold">--</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button onclick="refreshAuthorStatus()" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-semibold">↻ Refresh</button>
+          <button onclick="authorClearCache()" class="px-2.5 py-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200 text-xs font-semibold">🧹 Clear Cache</button>
+          <button onclick="authorResetSessions()" class="px-2.5 py-1.5 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 text-xs font-semibold">🔌 Reset Sessions</button>
+          <button onclick="authorRunDiagnose()" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 text-xs font-semibold">🩺 Run Diagnose</button>
+        </div>
+        <pre id="authorDiagOutput" class="hidden rounded-xl bg-slate-900 text-emerald-300 p-2.5 text-[11px] font-mono overflow-x-auto max-h-36"></pre>
+      </div>
+
+      <!-- Maintenance Mode & Announcement -->
+      <div class="space-y-3 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5">
+        <label class="flex items-center justify-between gap-2 cursor-pointer">
+          <div>
+            <div class="text-xs font-bold">🛠️ Maintenance Mode (Pause Student Lookups)</div>
+            <div class="text-[11px] text-slate-500">Students see your message; Author can still run lookups.</div>
+          </div>
+          <input id="cfgMaintenanceMode" type="checkbox" class="w-4 h-4 accent-amber-500 rounded" />
+        </label>
+
+        <div>
+          <label class="block text-[11px] font-semibold mb-1 text-slate-600 dark:text-slate-300">Maintenance Message</label>
+          <input id="cfgMaintenanceMsg" type="text" maxlength="240" placeholder="Attendance tracker is temporarily paused..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">📢 Live Announcement Banner (leave blank to hide)</label>
+            <button onclick="document.getElementById('cfgAnnouncement').value=''" class="text-[11px] text-rose-500 font-semibold">Clear</button>
+          </div>
+          <input id="cfgAnnouncement" type="text" maxlength="300" placeholder="e.g. Mid-2 attendance updated! Check your subjects." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs" />
+        </div>
+      </div>
+
+      <!-- Student Feature Locks -->
+      <div class="space-y-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5">
+        <div>
+          <div class="text-xs font-bold">🎛️ Student Feature Visibility</div>
+          <div class="text-[11px] text-slate-500">Unchecked = Author-only (hidden from students). Check to allow students.</div>
+        </div>
+        <label class="flex items-center justify-between text-xs py-1 cursor-pointer">
+          <span>Manual Paste Sync</span>
+          <input id="cfgFeatManualPaste" type="checkbox" class="w-4 h-4 accent-brand-600" />
+        </label>
+        <label class="flex items-center justify-between text-xs py-1 cursor-pointer">
+          <span>Add Subject Button</span>
+          <input id="cfgFeatAddSubject" type="checkbox" class="w-4 h-4 accent-brand-600" />
+        </label>
+        <label class="flex items-center justify-between text-xs py-1 cursor-pointer">
+          <span>Export & Import Backup JSON</span>
+          <input id="cfgFeatExportImport" type="checkbox" class="w-4 h-4 accent-brand-600" />
+        </label>
+        <label class="flex items-center justify-between text-xs py-1 cursor-pointer">
+          <span>Try Demo Student Button</span>
+          <input id="cfgFeatDemoStudent" type="checkbox" class="w-4 h-4 accent-brand-600" />
+        </label>
+      </div>
+
+      <div id="authorPanelNotice" class="hidden rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 p-2.5 text-xs text-emerald-800 dark:text-emerald-200 font-medium"></div>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button onclick="saveAuthorConfig()" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-sm transition">
+          Save Live Controls
+        </button>
+        <button onclick="logoutAuthor()" class="px-3.5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-900 font-bold text-xs">
+          Sign Out
+        </button>
+      </div>
     </div>
   </div>
 
@@ -626,11 +781,359 @@
       dEl.className = `text-xs font-bold ${delta >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
     }
 
+    let serverConfig = {
+      isAuthor: false,
+      authorConfigured: false,
+      maintenanceMode: false,
+      maintenanceMessage: '',
+      announcement: '',
+      studentFeatures: {
+        manualPaste: false,
+        addSubject: false,
+        exportImport: false,
+        demoStudent: false
+      }
+    };
+
+    function isFeatureAllowed(feat) {
+      return !!(serverConfig.isAuthor || (serverConfig.studentFeatures && serverConfig.studentFeatures[feat]));
+    }
+
+    function applyServerConfig() {
+      const isAuthor = !!serverConfig.isAuthor;
+
+      // Author-only elements (header badge, Sync API Endpoint, force refresh, settings card)
+      const authorBtn = document.getElementById('authorHeaderBtn');
+      if (authorBtn) authorBtn.classList.toggle('hidden', !isAuthor);
+      document.querySelectorAll('[data-author-only="true"]').forEach(el => {
+        el.classList.toggle('hidden', !isAuthor);
+      });
+
+      // Feature-gated elements (Author always sees them; students see only what Author enabled)
+      document.querySelectorAll('[data-feature]').forEach(el => {
+        const feat = el.dataset.feature;
+        el.classList.toggle('hidden', !isFeatureAllowed(feat));
+      });
+
+      // Keep Dashboard Quick Action Bar balanced based on visible buttons
+      const qBar = document.getElementById('quickActionBar');
+      if (qBar) {
+        const visibleCount = 1 + (isFeatureAllowed('manualPaste') ? 1 : 0) + (isFeatureAllowed('addSubject') ? 1 : 0);
+        qBar.className = visibleCount === 1
+          ? 'grid grid-cols-1 gap-3'
+          : visibleCount === 2
+            ? 'grid grid-cols-2 gap-3'
+            : 'grid grid-cols-2 sm:grid-cols-3 gap-3';
+      }
+
+      // Announcement Banner
+      const annBox = document.getElementById('announcementBanner');
+      const annText = document.getElementById('announcementText');
+      if (annBox && annText) {
+        const msg = (serverConfig.announcement || '').trim();
+        annText.textContent = msg;
+        annBox.classList.toggle('hidden', !msg);
+      }
+
+      // Maintenance Banner
+      const maintBox = document.getElementById('maintenanceBanner');
+      const maintText = document.getElementById('maintenanceBannerText');
+      const maintBtn = document.getElementById('maintenanceManageBtn');
+      if (maintBox && maintText) {
+        const active = !!serverConfig.maintenanceMode;
+        maintBox.classList.toggle('hidden', !active);
+        if (active) {
+          maintText.textContent = isAuthor
+            ? `Maintenance Mode is ON (students paused — Author lookups still allowed): ${serverConfig.maintenanceMessage}`
+            : (serverConfig.maintenanceMessage || 'Attendance tracker is temporarily paused for maintenance.');
+        }
+        if (maintBtn) maintBtn.classList.toggle('hidden', !isAuthor);
+      }
+
+      if (!isFeatureAllowed('manualPaste')) {
+        setSyncMode('live');
+      }
+    }
+
+    async function loadServerConfig() {
+      if (!window.location.protocol.startsWith('http') || window.location.hostname.includes('googleusercontent')) {
+        applyServerConfig();
+        return;
+      }
+      try {
+        const res = await fetch('/api/config', { credentials: 'same-origin', cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          serverConfig = {
+            ...serverConfig,
+            ...data,
+            studentFeatures: { ...serverConfig.studentFeatures, ...(data.studentFeatures || {}) }
+          };
+        }
+      } catch (e) {}
+      applyServerConfig();
+
+      if (window.location.hash === '#author') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        if (serverConfig.isAuthor) {
+          openAuthorPanel();
+        } else {
+          openAuthorLoginModal();
+        }
+      }
+    }
+
+    // Hidden 5-tap trigger on 4G logo badge + Ctrl+Shift+A shortcut
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    function handleLogoTap() {
+      logoTapCount += 1;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2500);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        clearTimeout(logoTapTimer);
+        if (serverConfig.isAuthor) {
+          openAuthorPanel();
+        } else {
+          openAuthorLoginModal();
+        }
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        e.preventDefault();
+        if (serverConfig.isAuthor) openAuthorPanel();
+        else openAuthorLoginModal();
+      }
+    });
+
+    function openAuthorLoginModal() {
+      closeSyncModal();
+      document.getElementById('authorLoginError').classList.add('hidden');
+      document.getElementById('authorPasscodeInput').value = '';
+      document.getElementById('authorLoginModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('authorPasscodeInput').focus(), 80);
+    }
+
+    function closeAuthorLoginModal() {
+      document.getElementById('authorLoginModal').classList.add('hidden');
+    }
+
+    async function submitAuthorLogin() {
+      const passcode = document.getElementById('authorPasscodeInput').value.trim();
+      const errEl = document.getElementById('authorLoginError');
+      const btn = document.getElementById('authorLoginBtn');
+      errEl.classList.add('hidden');
+      if (!passcode) {
+        errEl.textContent = 'Please enter your Author passcode.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Verifying...';
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passcode })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.detail || `Login failed (${res.status})`);
+        }
+        if (data.config) {
+          serverConfig = {
+            ...serverConfig,
+            ...data.config,
+            isAuthor: true,
+            studentFeatures: { ...serverConfig.studentFeatures, ...(data.config.studentFeatures || {}) }
+          };
+        } else {
+          serverConfig.isAuthor = true;
+        }
+        applyServerConfig();
+        closeAuthorLoginModal();
+        openAuthorPanel(data);
+      } catch (err) {
+        errEl.textContent = err.message || 'Author authentication failed.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Unlock Author Mode';
+      }
+    }
+
+    async function logoutAuthor() {
+      try {
+        await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
+      } catch (e) {}
+      serverConfig.isAuthor = false;
+      closeAuthorPanel();
+      await loadServerConfig();
+    }
+
+    function showAuthorNotice(msg, isError = false) {
+      const el = document.getElementById('authorPanelNotice');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isError
+        ? 'rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 p-2.5 text-xs text-rose-700 dark:text-rose-200 font-medium'
+        : 'rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 p-2.5 text-xs text-emerald-800 dark:text-emerald-200 font-medium';
+      el.classList.remove('hidden');
+    }
+
+    function populateAuthorPanel(statusData) {
+      if (!statusData) return;
+      document.getElementById('authorVersionTag').textContent = `${statusData.version || ''} • ${statusData.uptimeSeconds ?? 0}s up`;
+      const ram = Number(statusData.memoryRssMb || 0);
+      const ramEl = document.getElementById('statRamMb');
+      ramEl.textContent = `${ram.toFixed(1)} MB`;
+      ramEl.className = `text-sm font-extrabold ${ram < 250 ? 'text-emerald-600' : ram < 400 ? 'text-amber-600' : 'text-rose-600'}`;
+
+      const pool = statusData.pool || {};
+      document.getElementById('statPool').textContent = `${pool.inUse ?? 0}/${pool.createdSessions ?? 0} (max ${pool.maxSessions ?? 4})`;
+
+      const cache = statusData.cache || {};
+      document.getElementById('statCache').textContent = `${cache.entries ?? 0} (${cache.hits ?? 0} hits)`;
+
+      const cfg = statusData.config || serverConfig;
+      document.getElementById('cfgMaintenanceMode').checked = !!cfg.maintenanceMode;
+      document.getElementById('cfgMaintenanceMsg').value = cfg.maintenanceMessage || '';
+      document.getElementById('cfgAnnouncement').value = cfg.announcement || '';
+      const feats = cfg.studentFeatures || {};
+      document.getElementById('cfgFeatManualPaste').checked = !!feats.manualPaste;
+      document.getElementById('cfgFeatAddSubject').checked = !!feats.addSubject;
+      document.getElementById('cfgFeatExportImport').checked = !!feats.exportImport;
+      document.getElementById('cfgFeatDemoStudent').checked = !!feats.demoStudent;
+    }
+
+    async function openAuthorPanel(initialStatus = null) {
+      if (!serverConfig.isAuthor) {
+        openAuthorLoginModal();
+        return;
+      }
+      document.getElementById('authorPanelNotice').classList.add('hidden');
+      document.getElementById('authorDiagOutput').classList.add('hidden');
+      document.getElementById('authorPanelModal').classList.remove('hidden');
+      if (initialStatus) {
+        populateAuthorPanel(initialStatus);
+      } else {
+        await refreshAuthorStatus();
+      }
+    }
+
+    function closeAuthorPanel() {
+      document.getElementById('authorPanelModal').classList.add('hidden');
+    }
+
+    async function refreshAuthorStatus() {
+      try {
+        const res = await fetch('/api/admin/status', { credentials: 'same-origin', cache: 'no-store' });
+        if (res.status === 401) {
+          serverConfig.isAuthor = false;
+          applyServerConfig();
+          closeAuthorPanel();
+          openAuthorLoginModal();
+          return;
+        }
+        const data = await res.json();
+        if (data.config) {
+          serverConfig = {
+            ...serverConfig,
+            ...data.config,
+            isAuthor: true,
+            studentFeatures: { ...serverConfig.studentFeatures, ...(data.config.studentFeatures || {}) }
+          };
+          applyServerConfig();
+        }
+        populateAuthorPanel(data);
+      } catch (err) {
+        showAuthorNotice('Could not load server status.', true);
+      }
+    }
+
+    async function saveAuthorConfig() {
+      const payload = {
+        maintenanceMode: document.getElementById('cfgMaintenanceMode').checked,
+        maintenanceMessage: document.getElementById('cfgMaintenanceMsg').value.trim(),
+        announcement: document.getElementById('cfgAnnouncement').value.trim(),
+        studentFeatures: {
+          manualPaste: document.getElementById('cfgFeatManualPaste').checked,
+          addSubject: document.getElementById('cfgFeatAddSubject').checked,
+          exportImport: document.getElementById('cfgFeatExportImport').checked,
+          demoStudent: document.getElementById('cfgFeatDemoStudent').checked
+        }
+      };
+      try {
+        const res = await fetch('/api/admin/config', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || `Failed (${res.status})`);
+        if (data.config) {
+          serverConfig = {
+            ...serverConfig,
+            ...data.config,
+            isAuthor: true,
+            studentFeatures: { ...serverConfig.studentFeatures, ...(data.config.studentFeatures || {}) }
+          };
+          applyServerConfig();
+        }
+        showAuthorNotice('Saved! Live changes are now active for all students.');
+      } catch (err) {
+        showAuthorNotice(err.message || 'Failed to save controls.', true);
+      }
+    }
+
+    async function authorClearCache() {
+      try {
+        const res = await fetch('/api/admin/cache/clear', { method: 'POST', credentials: 'same-origin' });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || 'Failed to clear cache.');
+        showAuthorNotice(`Cleared ${data.cleared ?? 0} cached student entries.`);
+        await refreshAuthorStatus();
+      } catch (err) {
+        showAuthorNotice(err.message, true);
+      }
+    }
+
+    async function authorResetSessions() {
+      try {
+        const res = await fetch('/api/admin/sessions/reset', { method: 'POST', credentials: 'same-origin' });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || 'Failed to reset sessions.');
+        showAuthorNotice(`Reset ${data.closed ?? 0} idle ECAP sessions.`);
+        await refreshAuthorStatus();
+      } catch (err) {
+        showAuthorNotice(err.message, true);
+      }
+    }
+
+    async function authorRunDiagnose() {
+      const out = document.getElementById('authorDiagOutput');
+      out.textContent = 'Running ECAP portal diagnostics...';
+      out.classList.remove('hidden');
+      try {
+        const res = await fetch('/api/diagnose', { credentials: 'same-origin', cache: 'no-store' });
+        const data = await res.json().catch(() => ({}));
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = 'Diagnostics failed: ' + (err.message || 'Network error');
+      }
+    }
+
     // LIVE ROLL NUMBER FETCH
     async function fetchLiveAttendance() {
       const roll = document.getElementById('loginRoll').value.trim().toUpperCase();
       const clearPrev = document.getElementById('clearPrevCheck').checked;
-      const forceRefresh = !!document.getElementById('forceRefreshCheck')?.checked;
+      const forceRefresh = serverConfig.isAuthor && !!document.getElementById('forceRefreshCheck')?.checked;
       const errBox = document.getElementById('liveErrorBox');
       const statusBox = document.getElementById('liveStatusBox');
       const statusText = document.getElementById('liveStatusText');
@@ -643,7 +1146,9 @@
         return;
       }
 
-      const url = (state.settings.backendUrl || getDefaultBackendUrl()).trim();
+      const url = serverConfig.isAuthor
+        ? (state.settings.backendUrl || getDefaultBackendUrl()).trim()
+        : getDefaultBackendUrl();
       btn.disabled = true;
       btn.classList.add('opacity-60');
       statusBox.classList.remove('hidden');
@@ -658,6 +1163,7 @@
       try {
         const res = await fetch(url, {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ rollNumber: roll, forceRefresh }),
           signal: controller.signal
@@ -690,7 +1196,7 @@
           ? 'Request timed out. The server may still be waking up—please tap Get Live Attendance again.'
           : (err.message || 'Failed to reach sync server.');
         if (msg.includes('Failed to fetch') || msg.includes('NetworkError')) {
-          msg = `Cannot reach server at ${url}. Wait a few seconds and try again, or use Manual Paste Sync.`;
+          msg = 'Cannot reach the attendance server right now. Wait a few seconds and try again.';
         }
         errBox.textContent = msg;
         errBox.classList.remove('hidden');
@@ -738,6 +1244,7 @@
     }
 
     function loadDemoStudent() {
+      if (!isFeatureAllowed('demoStudent')) return;
       applySyncedData({
         rollNumber: '254G1A4700',
         name: 'DEMO SRIT STUDENT',
@@ -774,6 +1281,7 @@
     }
 
     function parseAndImportPaste() {
+      if (!isFeatureAllowed('manualPaste')) return;
       const raw = document.getElementById('pasteInput').value.trim();
       if (!raw) return;
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
@@ -828,10 +1336,11 @@
     }
 
     function openSyncModal(mode = 'live') {
+      const targetMode = (mode === 'paste' && isFeatureAllowed('manualPaste')) ? 'paste' : 'live';
       document.getElementById('syncModal').classList.remove('hidden');
       document.getElementById('liveErrorBox').classList.add('hidden');
-      setSyncMode(mode);
-      if (mode === 'live') {
+      setSyncMode(targetMode);
+      if (targetMode === 'live') {
         setTimeout(() => document.getElementById('loginRoll').focus(), 100);
       }
     }
@@ -841,7 +1350,7 @@
     }
 
     function setSyncMode(mode) {
-      const live = mode === 'live';
+      const live = mode === 'live' || !isFeatureAllowed('manualPaste');
       document.getElementById('syncPaneLive').classList.toggle('hidden', !live);
       document.getElementById('syncPanePaste').classList.toggle('hidden', live);
       document.getElementById('modeBtnLive').className = `py-2 rounded-xl transition ${live ? 'bg-white dark:bg-slate-900 text-brand-600 shadow-sm' : 'text-slate-500'}`;
@@ -849,6 +1358,7 @@
     }
 
     function openAddSubjectModal() {
+      if (!isFeatureAllowed('addSubject')) return;
       document.getElementById('addSubjModal').classList.remove('hidden');
     }
 
@@ -857,6 +1367,7 @@
     }
 
     function saveNewSubject() {
+      if (!isFeatureAllowed('addSubject')) return;
       const name = document.getElementById('newSubjName').value.trim();
       const attended = Math.max(0, parseInt(document.getElementById('newSubjAtt').value, 10) || 0);
       const held = Math.max(attended, parseInt(document.getElementById('newSubjHeld').value, 10) || 0);
@@ -873,7 +1384,9 @@
     function saveSettings() {
       state.settings.target = Math.min(99, Math.max(50, Number(document.getElementById('setTarget').value) || 75));
       state.settings.condonation = Math.min(90, Math.max(40, Number(document.getElementById('setCondonation').value) || 65));
-      state.settings.backendUrl = document.getElementById('setBackendUrl').value.trim() || getDefaultBackendUrl();
+      if (serverConfig.isAuthor) {
+        state.settings.backendUrl = document.getElementById('setBackendUrl').value.trim() || getDefaultBackendUrl();
+      }
       saveState();
       renderAll();
     }
@@ -887,6 +1400,7 @@
     }
 
     function exportJson() {
+      if (!isFeatureAllowed('exportImport')) return;
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -897,6 +1411,7 @@
     }
 
     function importJson(ev) {
+      if (!isFeatureAllowed('exportImport')) return;
       const file = ev.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -923,16 +1438,13 @@
       return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    // Wake up Render server quietly in the background
-    if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('googleusercontent')) {
-      fetch('/api/health').catch(() => {});
-    }
-
     loadState();
     switchTab('dashboard');
     renderAll();
+    applyServerConfig();
+    loadServerConfig();
 
-    if (state.subjects.length === 0) {
+    if (state.subjects.length === 0 && window.location.hash !== '#author') {
       openSyncModal('live');
     }
   </script>
