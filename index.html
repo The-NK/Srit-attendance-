@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#4338ca" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SRIT Attendance Tracker — Live ECAP Sync</title>
+  <title>SRIT Attendance Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -46,14 +46,14 @@
         </div>
         <div class="min-w-0">
           <h1 class="font-bold text-sm sm:text-base leading-tight truncate">SRIT Attendance Tracker</h1>
-          <p id="headerStudentMeta" class="text-xs text-slate-500 dark:text-slate-400 truncate">Not signed in</p>
+          <p id="headerStudentMeta" class="text-xs text-slate-500 dark:text-slate-400 truncate">Enter Roll Number to check</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
         <button onclick="openSyncModal('live')" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 transition">
           <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-          <span>ECAP Login</span>
+          <span>Check Roll No</span>
         </button>
         <button onclick="toggleDarkMode()" title="Toggle Theme" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs">
           <span id="themeIcon">🌙</span>
@@ -93,9 +93,9 @@
             <div>
               <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                 <h2 id="dashStudentName" class="text-lg font-bold">Welcome, SRIT Student</h2>
-                <span id="syncSourcePill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-100">Ready to Sync</span>
+                <span id="syncSourcePill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-100">Ready</span>
               </div>
-              <p id="dashStudentSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sign in with your ECAP Roll Number & Password to load live attendance.</p>
+              <p id="dashStudentSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Enter your SRIT Roll Number to view your live attendance.</p>
             </div>
 
             <div class="grid grid-cols-3 gap-2.5">
@@ -114,7 +114,7 @@
             </div>
 
             <div id="overallAdviceBox" class="rounded-xl px-3.5 py-2.5 text-xs font-medium bg-indigo-50 dark:bg-indigo-950/50 text-indigo-800 dark:text-indigo-200 border border-indigo-100 dark:border-indigo-900">
-              Tap <strong>ECAP Login</strong> to pull your live attendance from webprosindia.com/srit/.
+              Tap <strong>Check Roll No</strong> to pull your live attendance.
             </div>
           </div>
         </div>
@@ -123,10 +123,10 @@
       <!-- Quick Action Bar -->
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
         <button onclick="openSyncModal('live')" class="p-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition">
-          <span>🔄</span><span>Live ECAP Sync</span>
+          <span>🔍</span><span>Check Attendance</span>
         </button>
         <button onclick="openSyncModal('paste')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 font-semibold text-sm flex items-center justify-center gap-2 transition">
-          <span>📋</span><span>Paste ECAP Table</span>
+          <span>📋</span><span>Manual Paste</span>
         </button>
         <button onclick="openAddSubjectModal()" class="col-span-2 sm:col-span-1 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 font-semibold text-sm flex items-center justify-center gap-2 transition">
           <span>➕</span><span>Add Subject</span>
@@ -156,7 +156,7 @@
       <div class="flex items-center justify-between gap-2">
         <div>
           <h2 class="text-lg font-bold">All Subjects</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Mark daily classes directly or re-sync with SRIT ECAP anytime.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Mark daily classes directly or refresh with your Roll Number anytime.</p>
         </div>
         <button onclick="openAddSubjectModal()" class="px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">+ Add</button>
       </div>
@@ -223,9 +223,9 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold mb-1">Live Sync API Endpoint</label>
+          <label class="block text-xs font-semibold mb-1">Sync API Endpoint</label>
           <input id="setBackendUrl" type="text" onchange="saveSettings()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-mono" />
-          <p class="text-[11px] text-slate-500 mt-1">Automatically uses <code>/api/attendance</code> when deployed on Render.</p>
+          <p class="text-[11px] text-slate-500 mt-1">Automatically uses <code>/api/attendance</code> when deployed online.</p>
         </div>
 
         <div class="flex flex-wrap gap-2 pt-2">
@@ -261,59 +261,47 @@
     </button>
   </nav>
 
-  <!-- ECAP SYNC / LOGIN MODAL -->
+  <!-- ROLL NUMBER LOOKUP MODAL -->
   <div id="syncModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4 my-auto">
       <div class="flex items-start justify-between gap-2">
         <div>
           <h2 class="text-base font-extrabold flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>
-            <span>SRIT ECAP Live Sync</span>
+            <span>Check SRIT Attendance</span>
           </h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sign in with Roll Number & Password or paste your ECAP table</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Enter your SRIT Roll Number to fetch live subject-wise attendance</p>
         </div>
         <button onclick="closeSyncModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
       </div>
 
       <!-- Mode Switcher -->
       <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
-        <button id="modeBtnLive" onclick="setSyncMode('live')" class="py-2 rounded-xl transition">Live ECAP Login</button>
+        <button id="modeBtnLive" onclick="setSyncMode('live')" class="py-2 rounded-xl transition">Roll Number Lookup</button>
         <button id="modeBtnPaste" onclick="setSyncMode('paste')" class="py-2 rounded-xl transition">Manual Paste Sync</button>
       </div>
 
-      <!-- LIVE LOGIN FORM -->
-      <div id="syncPaneLive" class="space-y-3">
+      <!-- ROLL NUMBER FORM (NO PASSWORD REQUIRED) -->
+      <div id="syncPaneLive" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-bold mb-1">SRIT Roll Number</label>
-          <input id="loginRoll" type="text" placeholder="e.g. 254G1A4784" oninput="this.value = this.value.toUpperCase()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold uppercase tracking-wide focus:outline-none focus:ring-2 focus:ring-brand-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold mb-1">ECAP Password</label>
-          <div class="relative">
-            <input id="loginPass" type="password" placeholder="Enter your ECAP password" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 pr-11 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
-            <button type="button" onclick="togglePassVis()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">👁️</button>
-          </div>
+          <label class="block text-xs font-bold mb-1.5">SRIT Roll Number</label>
+          <input id="loginRoll" type="text" placeholder="e.g. 254G1A4784" onkeydown="if(event.key==='Enter') fetchLiveAttendance()" oninput="this.value = this.value.toUpperCase()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-3 text-base font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
 
         <label class="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
           <input id="clearPrevCheck" type="checkbox" checked class="mt-0.5 rounded accent-brand-600" />
-          <span>Clear previous student's data before loading (recommended when switching students)</span>
+          <span>Replace previous student's data when checking a new Roll Number</span>
         </label>
-
-        <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 p-3 text-[11px] text-emerald-900 dark:text-emerald-200 leading-relaxed">
-          🔒 <strong>Privacy First:</strong> Your password is used only once over HTTPS to fetch from <code>webprosindia.com/srit/</code> and is <strong>never saved</strong> on the server or in your browser.
-        </div>
 
         <div id="liveErrorBox" class="hidden rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 p-3 text-xs text-rose-700 dark:text-rose-200 leading-relaxed"></div>
 
         <div id="liveStatusBox" class="hidden rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-900 p-3 text-xs text-indigo-800 dark:text-indigo-200 flex items-center gap-2.5">
           <span class="inline-block w-4 h-4 border-2 border-brand-600 border-t-transparent rounded-full animate-spin shrink-0"></span>
-          <span id="liveStatusText">Signing into SRIT ECAP...</span>
+          <span id="liveStatusText">Fetching live attendance...</span>
         </div>
 
         <button id="fetchBtn" onclick="fetchLiveAttendance()" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition">
-          Fetch Live Attendance
+          Get Live Attendance
         </button>
 
         <button onclick="loadDemoStudent()" class="w-full py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 font-bold text-xs transition">
@@ -369,7 +357,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'srit_ecap_tracker_v3';
+    const STORAGE_KEY = 'srit_ecap_tracker_v4';
 
     function getDefaultBackendUrl() {
       const origin = window.location.origin;
@@ -403,7 +391,6 @@
             ...parsed,
             settings: { ...state.settings, ...(parsed.settings || {}) }
           };
-          // Keep same-origin endpoint automatically updated if hosted on Render
           if (window.location.protocol.startsWith('http') && state.settings.backendUrl.includes('localhost:8000') && !window.location.hostname.includes('localhost')) {
             state.settings.backendUrl = getDefaultBackendUrl();
           }
@@ -467,19 +454,17 @@
       document.getElementById('setCondonation').value = state.settings.condonation;
       document.getElementById('setBackendUrl').value = state.settings.backendUrl;
 
-      // Header & Student Metadata
       const hasStudent = !!state.student.rollNumber;
       document.getElementById('headerStudentMeta').textContent = hasStudent
         ? `${state.student.rollNumber}${state.student.semester ? ' • ' + state.student.semester : ''}`
-        : 'Not signed in';
+        : 'Enter Roll Number to check';
       document.getElementById('dashStudentName').textContent = state.student.name || state.student.rollNumber || 'Welcome, SRIT Student';
       document.getElementById('dashStudentSub').textContent = hasStudent
         ? [state.student.rollNumber, state.student.branch, state.student.semester].filter(Boolean).join(' • ')
-        : 'Sign in with your ECAP Roll Number & Password to load live attendance.';
-      document.getElementById('syncSourcePill').textContent = state.syncSource || 'Ready to Sync';
-      document.getElementById('lastSyncedText').textContent = state.lastSynced ? `Synced: ${state.lastSynced}` : '';
+        : 'Enter your SRIT Roll Number to view your live attendance.';
+      document.getElementById('syncSourcePill').textContent = state.syncSource || 'Ready';
+      document.getElementById('lastSyncedText').textContent = state.lastSynced ? `Updated: ${state.lastSynced}` : '';
 
-      // Totals
       const totalAtt = state.subjects.reduce((s, x) => s + Number(x.attended || 0), 0);
       const totalHeld = state.subjects.reduce((s, x) => s + Number(x.held || 0), 0);
       const totalMissed = Math.max(0, totalHeld - totalAtt);
@@ -503,9 +488,8 @@
 
       document.getElementById('overallAdviceBox').innerHTML = totalHeld > 0
         ? `<strong>Overall Status:</strong> ${overall.text}`
-        : `Tap <strong>ECAP Login</strong> to pull your live attendance from <code>webprosindia.com/srit/</code>.`;
+        : `Tap <strong>Check Roll No</strong> to pull your live attendance.`;
 
-      // Attention List
       const lowSubs = state.subjects.filter(s => s.held > 0 && (s.attended / s.held) * 100 < target);
       const attBox = document.getElementById('attentionContainer');
       const attList = document.getElementById('attentionList');
@@ -522,11 +506,10 @@
         attBox.classList.add('hidden');
       }
 
-      // Subject cards
       const emptyMsg = `<div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center space-y-2">
         <div class="text-2xl">🎓</div>
         <div class="font-bold text-sm">No attendance loaded yet</div>
-        <p class="text-xs text-slate-500">Tap <strong>ECAP Login</strong> above to fetch live SRIT attendance or try the Demo Student.</p>
+        <p class="text-xs text-slate-500">Tap <strong>Check Roll No</strong> above to view live SRIT attendance.</p>
       </div>`;
 
       const cardsHtml = state.subjects.length
@@ -536,7 +519,6 @@
       document.getElementById('dashboardSubjectList').innerHTML = cardsHtml;
       document.getElementById('subjectsFullList').innerHTML = cardsHtml;
 
-      // Simulator dropdown
       const sel = document.getElementById('simSubjectSelect');
       const prevVal = sel.value;
       sel.innerHTML = `<option value="ALL">Overall Aggregate (${totalAtt}/${totalHeld})</option>` +
@@ -544,7 +526,6 @@
       if (prevVal && [...sel.options].some(o => o.value === prevVal)) sel.value = prevVal;
       updateSimulator();
 
-      // History
       const histEl = document.getElementById('historyList');
       histEl.innerHTML = state.history.length
         ? state.history.slice(0, 25).map(h => `<div class="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800 last:border-0">
@@ -639,10 +620,9 @@
       dEl.className = `text-xs font-bold ${delta >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
     }
 
-    // LIVE ECAP FETCH
+    // LIVE ROLL NUMBER FETCH
     async function fetchLiveAttendance() {
       const roll = document.getElementById('loginRoll').value.trim().toUpperCase();
-      const password = document.getElementById('loginPass').value;
       const clearPrev = document.getElementById('clearPrevCheck').checked;
       const errBox = document.getElementById('liveErrorBox');
       const statusBox = document.getElementById('liveStatusBox');
@@ -650,8 +630,8 @@
       const btn = document.getElementById('fetchBtn');
 
       errBox.classList.add('hidden');
-      if (!roll || !password) {
-        errBox.textContent = 'Please enter both your SRIT Roll Number and ECAP Password.';
+      if (!roll) {
+        errBox.textContent = 'Please enter your SRIT Roll Number.';
         errBox.classList.remove('hidden');
         return;
       }
@@ -660,17 +640,17 @@
       btn.disabled = true;
       btn.classList.add('opacity-60');
       statusBox.classList.remove('hidden');
-      statusText.textContent = 'Connecting to SRIT ECAP...';
+      statusText.textContent = `Fetching attendance for ${roll}...`;
 
       const slowTimer = setTimeout(() => {
-        statusText.textContent = 'Waking up free server & fetching live ECAP table (may take ~30s)...';
+        statusText.textContent = 'Waking up server & loading attendance (may take ~20–30s)...';
       }, 4500);
 
       try {
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ rollNumber: roll, password })
+          body: JSON.stringify({ rollNumber: roll })
         });
 
         const payload = await res.json().catch(() => ({}));
@@ -679,7 +659,7 @@
         }
 
         if (!payload.subjects || !Array.isArray(payload.subjects) || payload.subjects.length === 0) {
-          throw new Error('Connected to ECAP, but no subject rows were returned.');
+          throw new Error('No subject attendance rows were returned for this Roll Number.');
         }
 
         applySyncedData({
@@ -688,16 +668,15 @@
           branch: payload.branch || 'B.Tech',
           semester: payload.semester || '',
           subjects: payload.subjects,
-          source: 'Live ECAP Sync',
+          source: 'Live Sync',
           clearPrev
         });
 
-        document.getElementById('loginPass').value = '';
         closeSyncModal();
       } catch (err) {
         let msg = err.message || 'Failed to reach sync server.';
         if (msg.includes('Failed to fetch') || msg.includes('NetworkError')) {
-          msg = `Cannot reach sync server at ${url}. Deploy the included app on Render.com (or start uvicorn locally), or use "Manual Paste Sync" / "Try Demo Student".`;
+          msg = `Cannot reach server at ${url}. Wait a few seconds and try again, or use Manual Paste Sync.`;
         }
         errBox.textContent = msg;
         errBox.classList.remove('hidden');
@@ -813,13 +792,12 @@
         branch: state.student.branch || 'B.Tech',
         semester: state.student.semester || '',
         subjects: parsed,
-        source: 'Manual ECAP Paste',
+        source: 'Manual Paste',
         clearPrev: true
       });
       closeSyncModal();
     }
 
-    // Modal & Tab helpers
     function switchTab(tab) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById('tab-' + tab).classList.remove('hidden');
@@ -838,6 +816,9 @@
       document.getElementById('syncModal').classList.remove('hidden');
       document.getElementById('liveErrorBox').classList.add('hidden');
       setSyncMode(mode);
+      if (mode === 'live') {
+        setTimeout(() => document.getElementById('loginRoll').focus(), 100);
+      }
     }
 
     function closeSyncModal() {
@@ -850,11 +831,6 @@
       document.getElementById('syncPanePaste').classList.toggle('hidden', live);
       document.getElementById('modeBtnLive').className = `py-2 rounded-xl transition ${live ? 'bg-white dark:bg-slate-900 text-brand-600 shadow-sm' : 'text-slate-500'}`;
       document.getElementById('modeBtnPaste').className = `py-2 rounded-xl transition ${!live ? 'bg-white dark:bg-slate-900 text-brand-600 shadow-sm' : 'text-slate-500'}`;
-    }
-
-    function togglePassVis() {
-      const el = document.getElementById('loginPass');
-      el.type = el.type === 'password' ? 'text' : 'password';
     }
 
     function openAddSubjectModal() {
@@ -930,7 +906,7 @@
       return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    // Wake up Render server quietly in the background while user types credentials
+    // Wake up Render server quietly in the background
     if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('googleusercontent')) {
       fetch('/api/health').catch(() => {});
     }
