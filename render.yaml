@@ -5,4 +5,12 @@ services:
     plan: free
     autoDeploy: true
     healthCheckPath: /api/health
-    
+    envVars:
+      - key: ECAP_SESSION_POOL_SIZE
+        value: "4"
+      - key: CACHE_TTL_SECONDS
+        value: "300"
+      - key: CACHE_MAX_ENTRIES
+        value: "1000"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "30"

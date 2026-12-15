@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>SRIT Attendance Tracker</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -291,6 +292,11 @@
         <label class="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
           <input id="clearPrevCheck" type="checkbox" checked class="mt-0.5 rounded accent-brand-600" />
           <span>Replace previous student's data when checking a new Roll Number</span>
+        </label>
+
+        <label class="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+          <input id="forceRefreshCheck" type="checkbox" class="mt-0.5 rounded accent-brand-600" />
+          <span>Force fresh ECAP fetch (bypass 5-min fast cache)</span>
         </label>
 
         <div id="liveErrorBox" class="hidden rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 p-3 text-xs text-rose-700 dark:text-rose-200 leading-relaxed"></div>
@@ -624,6 +630,7 @@
     async function fetchLiveAttendance() {
       const roll = document.getElementById('loginRoll').value.trim().toUpperCase();
       const clearPrev = document.getElementById('clearPrevCheck').checked;
+      const forceRefresh = !!document.getElementById('forceRefreshCheck')?.checked;
       const errBox = document.getElementById('liveErrorBox');
       const statusBox = document.getElementById('liveStatusBox');
       const statusText = document.getElementById('liveStatusText');
@@ -642,15 +649,18 @@
       statusBox.classList.remove('hidden');
       statusText.textContent = `Fetching attendance for ${roll}...`;
 
+      const controller = new AbortController();
+      const abortTimer = setTimeout(() => controller.abort(), 45000);
       const slowTimer = setTimeout(() => {
-        statusText.textContent = 'Waking up server & loading attendance (may take ~20–30s)...';
+        statusText.textContent = 'Waking up server & loading attendance (usually ~1–3s once warm)...';
       }, 4500);
 
       try {
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ rollNumber: roll })
+          body: JSON.stringify({ rollNumber: roll, forceRefresh }),
+          signal: controller.signal
         });
 
         const payload = await res.json().catch(() => ({}));
@@ -668,19 +678,24 @@
           branch: payload.branch || 'B.Tech',
           semester: payload.semester || '',
           subjects: payload.subjects,
-          source: 'Live Sync',
+          source: payload.cached ? 'Live Sync (Fast Cache)' : 'Live Sync',
           clearPrev
         });
 
+        const forceEl = document.getElementById('forceRefreshCheck');
+        if (forceEl) forceEl.checked = false;
         closeSyncModal();
       } catch (err) {
-        let msg = err.message || 'Failed to reach sync server.';
+        let msg = err.name === 'AbortError'
+          ? 'Request timed out. The server may still be waking up—please tap Get Live Attendance again.'
+          : (err.message || 'Failed to reach sync server.');
         if (msg.includes('Failed to fetch') || msg.includes('NetworkError')) {
           msg = `Cannot reach server at ${url}. Wait a few seconds and try again, or use Manual Paste Sync.`;
         }
         errBox.textContent = msg;
         errBox.classList.remove('hidden');
       } finally {
+        clearTimeout(abortTimer);
         clearTimeout(slowTimer);
         btn.disabled = false;
         btn.classList.remove('opacity-60');
@@ -873,10 +888,12 @@
 
     function exportJson() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = `srit-attendance-${state.student.rollNumber || 'backup'}.json`;
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function importJson(ev) {

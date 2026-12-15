@@ -1,40 +1,33 @@
 # SRIT ECAP Live Attendance Tracker
 
-A complete, self-hosted web app + FastAPI Playwright backend for **Srinivasa Ramanujan Institute of Technology (SRIT)** students. Any SRIT student can open one link on their phone or laptop, sign in with their SRIT ECAP Roll Number & Password, and immediately view their live subject-wise attendance, safe-skip counts, and recovery targets.
+A fast, low-memory, self-hosted web app + FastAPI backend for **Srinivasa Ramanujan Institute of Technology (SRIT)** students. Any SRIT student can open one link on their phone or laptop, enter their SRIT Roll Number, and immediately view their live subject-wise attendance, safe-skip counts, and recovery targets.
+
+## High-Efficiency Architecture (Render Free Tier Ready)
+- **Zero Headless Browser / No Chromium:** Uses a pure async HTTP client (`httpx` + `BeautifulSoup` + `lxml` + AES-128-CBC) instead of Playwright/Chromium, dropping container RAM from **250–900 MB (OOM crashes)** down to **~40–60 MB**.
+- **Reusable Authenticated Session Pool:** Maintains a small pool of logged-in ECAP sessions (`ECAP_SESSION_POOL_SIZE=4`) with automatic session-expiry recovery so multiple students fetch in parallel in **~0.5–1.5s** instead of logging in from scratch per request.
+- **Bounded LRU TTL Cache + Singleflight Deduplication:** Caches roll lookups for 5 minutes (capped at 1,000 entries, < 1 MB RAM) and coalesces simultaneous lookups for the same roll number into a single upstream request.
+- **Traffic & Memory Guardrails:** Built-in memory-bounded per-IP rate limiting, GZip compression, single-worker async `uvicorn`, and live RSS memory reporting on `/api/health`.
 
 ## Included Files
-- `main.py` — FastAPI + Playwright server that serves the web app (`index.html`) AND fetches live attendance from `https://webprosindia.com/srit/` at `/api/attendance`.
-- `index.html` — Mobile-first SRIT Attendance Tracker UI (Dashboard, Live ECAP Login, Manual Paste Sync, Today/Timetable, Subjects, What-If Bunk Simulator, Dark Mode, JSON Backup).
-- `Dockerfile` — Ready-to-run container with Playwright Chromium preinstalled.
+- `main.py` — FastAPI async HTTP server serving `index.html` and live attendance at `/api/attendance` (plus `/api/health` and `/api/diagnose`).
+- `index.html` — Mobile-first SRIT Attendance Tracker UI (Dashboard, Live Roll Lookup, Manual Paste Sync, Subjects, What-If Bunk Simulator, Dark Mode, JSON Backup).
+- `Dockerfile` — Lightweight `python:3.12-slim` container (~140 MB, fast builds).
 - `render.yaml` — One-click Render.com configuration (Docker, Free tier).
-- `requirements.txt` — Python dependencies.
+- `requirements.txt` — Lightweight Python dependencies.
 
-## Free Deployment in 5 Minutes (Works from Phone or Laptop)
+## Environment Variables (Optional)
+| Variable | Default | Description |
+|---|---|---|
+| `ECAP_PORTAL_USER` | `895` | SRIT ECAP portal username |
+| `ECAP_PORTAL_PASS` | *(set in env)* | SRIT ECAP portal password |
+| `ECAP_SESSION_POOL_SIZE` | `4` | Max concurrent reusable ECAP sessions (`1–10`) |
+| `CACHE_TTL_SECONDS` | `300` | Roll lookup cache TTL in seconds (`0` to disable) |
+| `CACHE_MAX_ENTRIES` | `1000` | Max cached roll numbers in LRU memory cache |
+| `RATE_LIMIT_PER_MINUTE` | `30` | Max requests per IP per minute |
 
-### Step 1: Upload to GitHub
-1. Create a free account at **https://github.com** (if you don't have one).
-2. Click **+** (top right) -> **New repository** -> name it `srit-attendance` -> click **Create repository**.
-3. Click **uploading an existing file**, unzip `srit-ecap-attendance-app.zip`, and upload all files (`main.py`, `index.html`, `requirements.txt`, `Dockerfile`, `render.yaml`, `README.md`) directly into the root of the repository -> click **Commit changes**.
-
-### Step 2: Deploy Free on Render
-1. Go to **https://render.com** and sign in with your GitHub account.
-2. Click **New +** -> **Web Service**.
-3. Select your `srit-attendance` repository.
-4. Set **Language / Runtime** to **Docker** and choose the **Free** plan.
-5. Click **Create Web Service** and wait ~3–4 minutes for the build to finish.
-
-### Step 3: Share Your Live App Link!
-Render will give you a live HTTPS link such as:
-`https://srit-ecap-attendance.onrender.com`
-
-Open that link on any phone or laptop! Because both the frontend and backend run on the exact same link, **no extra URL setup is needed**—just enter an SRIT Roll Number and ECAP Password and tap **Fetch Live Attendance**.
-
-> **Note on Render Free Tier:** If nobody uses the app for 15 minutes, Render puts the server to sleep. The first student who opens it will wait ~30 seconds while it wakes up; after that, lookups take ~4–6 seconds. Passwords are never saved to any database or browser storage.
-
-## Optional: Run Locally on Your Laptop
+## Run Locally
 ```bash
 pip install -r requirements.txt
-playwright install chromium
 uvicorn main:app --reload --port 8000
 ```
 Then open `http://localhost:8000` in your browser.

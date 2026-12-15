@@ -1,34 +1,66 @@
 import asyncio
+import base64
+import logging
 import os
 import re
+import resource
+import time
+from collections import OrderedDict, deque
+from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 from urllib.parse import urljoin
 
-from fastapi import FastAPI, HTTPException, Query
+import httpx
+from bs4 import BeautifulSoup
+from cryptography.hazmat.primitives import padding as sym_padding
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-from playwright.async_api import TimeoutError as PlaywrightTimeout, async_playwright
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
 
-app = FastAPI(title="SRIT Attendance Tracker API")
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+logging.basicConfig(
+    level=os.getenv("LOG_LEVEL", "INFO"),
+    format="%(asctime)s %(levelname)s [%(name)s] %(message)s",
 )
+logger = logging.getLogger("srit-attendance")
 
 BASE_DIR = Path(__file__).resolve().parent
 LOGIN_URL = os.getenv(
     "SRIT_ECAP_URL",
     "https://webprosindia.com/srit/default.aspx?ReturnUrl=%2fsrit%2f",
 )
+PORTAL_BASE_URL = os.getenv("SRIT_ECAP_BASE_URL", "https://webprosindia.com/srit/")
+STUDENT_PROFILE_PATH = "Academics/StudentProfile.aspx"
 PORTAL_USER = os.getenv("ECAP_PORTAL_USER", "895")
 PORTAL_PASS = os.getenv("ECAP_PORTAL_PASS", "srit1234")
-APP_VERSION = "3.1-leaf-table-fix"
+DEFAULT_AES_KEY = "8701661282118308"
+
+APP_VERSION = "4.0-async-http-pool"
+
+SESSION_POOL_SIZE = max(1, min(10, int(os.getenv("ECAP_SESSION_POOL_SIZE", "4"))))
+SESSION_ACQUIRE_TIMEOUT = float(os.getenv("ECAP_ACQUIRE_TIMEOUT", "25"))
+UPSTREAM_TIMEOUT = float(os.getenv("ECAP_UPSTREAM_TIMEOUT", "20"))
+CACHE_TTL_SECONDS = max(0, int(os.getenv("CACHE_TTL_SECONDS", "300")))
+CACHE_MAX_ENTRIES = max(50, int(os.getenv("CACHE_MAX_ENTRIES", "1000")))
+RATE_LIMIT_PER_MINUTE = max(5, int(os.getenv("RATE_LIMIT_PER_MINUTE", "30")))
+
+ROLL_REGEX = re.compile(r"^[A-Z0-9][A-Z0-9_-]{2,31}$")
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/124.0.0.0 Safari/537.36"
+)
+
+FAVICON_SVG = (
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
+    "<rect width='64' height='64' rx='16' fill='#4f46e5'/>"
+    "<text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' "
+    "font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='#fff'>4G</text>"
+    "</svg>"
+)
 
 
 class AttendanceRequest(BaseModel):
@@ -36,36 +68,201 @@ class AttendanceRequest(BaseModel):
     roll_number: Optional[str] = None
     username: Optional[str] = None
     password: Optional[str] = None
+    forceRefresh: bool = False
 
 
-def parse_ecap_table(text_body: str, rows: list[list[str]], fallback_roll: str) -> dict:
+class BoundedTTLCache:
+    """Memory-bounded LRU cache with per-entry TTL."""
+
+    def __init__(self, max_entries: int = 1000, ttl_seconds: int = 300) -> None:
+        self.max_entries = max_entries
+        self.ttl_seconds = ttl_seconds
+        self._store: OrderedDict[str, tuple[float, dict[str, Any]]] = OrderedDict()
+        self.hits = 0
+        self.misses = 0
+
+    def get(self, key: str) -> Optional[tuple[dict[str, Any], int]]:
+        if self.ttl_seconds <= 0:
+            return None
+        entry = self._store.get(key)
+        if entry is None:
+            self.misses += 1
+            return None
+        stored_at, value = entry
+        age = time.monotonic() - stored_at
+        if age > self.ttl_seconds:
+            self._store.pop(key, None)
+            self.misses += 1
+            return None
+        self._store.move_to_end(key)
+        self.hits += 1
+        return value, int(age)
+
+    def set(self, key: str, value: dict[str, Any]) -> None:
+        if self.ttl_seconds <= 0:
+            return
+        now = time.monotonic()
+        if key in self._store:
+            self._store.move_to_end(key)
+        self._store[key] = (now, value)
+        # Opportunistically evict expired entries from the oldest end first
+        while self._store:
+            oldest_key, (oldest_ts, _) = next(iter(self._store.items()))
+            if now - oldest_ts > self.ttl_seconds or len(self._store) > self.max_entries:
+                self._store.pop(oldest_key, None)
+            else:
+                break
+
+    def stats(self) -> dict[str, int]:
+        return {
+            "entries": len(self._store),
+            "maxEntries": self.max_entries,
+            "ttlSeconds": self.ttl_seconds,
+            "hits": self.hits,
+            "misses": self.misses,
+        }
+
+
+class BoundedRateLimiter:
+    """Memory-bounded per-IP sliding window rate limiter."""
+
+    def __init__(self, max_requests: int = 30, window_seconds: float = 60.0, max_ips: int = 5000) -> None:
+        self.max_requests = max_requests
+        self.window_seconds = window_seconds
+        self.max_ips = max_ips
+        self._buckets: OrderedDict[str, deque[float]] = OrderedDict()
+
+    def allow(self, ip: str) -> tuple[bool, int]:
+        now = time.monotonic()
+        cutoff = now - self.window_seconds
+        bucket = self._buckets.get(ip)
+        if bucket is None:
+            bucket = deque()
+            self._buckets[ip] = bucket
+        else:
+            self._buckets.move_to_end(ip)
+
+        while bucket and bucket[0] <= cutoff:
+            bucket.popleft()
+
+        if len(bucket) >= self.max_requests:
+            retry_after = max(1, int(self.window_seconds - (now - bucket[0])) + 1)
+            return False, retry_after
+
+        bucket.append(now)
+
+        while len(self._buckets) > self.max_ips:
+            self._buckets.popitem(last=False)
+
+        return True, 0
+
+
+def get_memory_rss_mb() -> float:
+    """Read current process resident memory (RSS) in MiB."""
+    try:
+        with open("/proc/self/status", "r", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("VmRSS:"):
+                    kb = int(line.split()[1])
+                    return round(kb / 1024.0, 2)
+    except OSError:
+        pass
+    usage_kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return round(usage_kb / 1024.0, 2)
+
+
+def encrypt_ecap_password(plaintext: str, aes_key: str = DEFAULT_AES_KEY) -> str:
+    """Replicate WebPros ECAP client-side CryptoJS AES-128-CBC + PKCS7 encryption."""
+    key_bytes = aes_key.encode("utf-8")
+    padder = sym_padding.PKCS7(128).padder()
+    padded = padder.update(plaintext.encode("utf-8")) + padder.finalize()
+    cipher = Cipher(algorithms.AES(key_bytes), modes.CBC(key_bytes))
+    encryptor = cipher.encryptor()
+    encrypted = encryptor.update(padded) + encryptor.finalize()
+    return base64.b64encode(encrypted).decode("ascii")
+
+
+def ajaxpro_encode(value: str) -> str:
+    """Match WebPros common.ashx enc() encoding."""
+    return str(value).replace("%", "%26").replace("=", "%3D")
+
+
+def decode_ajaxpro_response(raw_text: str) -> str:
+    """Decode AjaxPro single-quoted JavaScript string response safely without eval."""
+    s = raw_text.strip()
+    if len(s) >= 2 and s[0] == "'" and s[-1] == "'":
+        inner = s[1:-1]
+
+        def _unescape(match: re.Match[str]) -> str:
+            seq = match.group(1)
+            if seq == "'":
+                return "'"
+            if seq == '"':
+                return '"'
+            if seq == "\\":
+                return "\\"
+            if seq == "r":
+                return "\r"
+            if seq == "n":
+                return "\n"
+            if seq == "t":
+                return "\t"
+            if seq == "/":
+                return "/"
+            if seq.startswith("u") and len(seq) == 5:
+                try:
+                    return chr(int(seq[1:], 16))
+                except ValueError:
+                    return match.group(0)
+            return seq
+
+        return re.sub(r"\\(u[0-9a-fA-F]{4}|['\"\\rnt/])", _unescape, inner)
+    return s
+
+
+def extract_aes_key_from_html(html: str) -> str:
+    """Extract client-side CryptoJS key from default.aspx with safe fallback."""
+    m = re.search(r"CryptoJS\.enc\.Utf8\.parse\(\s*['\"]([^'\"]{16,32})['\"]\s*\)", html)
+    return m.group(1) if m else DEFAULT_AES_KEY
+
+
+def parse_ecap_table(
+    text_body: str,
+    rows: list[list[str]],
+    fallback_roll: str,
+    bio_meta: Optional[dict[str, str]] = None,
+) -> dict[str, Any]:
     """Strict header-aware parser for SRIT ECAP attendance tables."""
+    bio = bio_meta or {}
+
     def extract(pattern: str, default: str = "") -> str:
         m = re.search(pattern, text_body, re.IGNORECASE)
         return re.sub(r"\s+", " ", m.group(1)).strip() if m else default
 
-    roll = extract(
-        r"(?:Roll\s*No\.?|H\.?T\.?\s*No\.?|Regd\.?\s*No\.?)\s*[:\-]\s*([A-Z0-9]+)",
-        fallback_roll,
+    roll = (
+        bio.get("rollNumber")
+        or extract(
+            r"(?:Roll\s*No\.?|H\.?T\.?\s*No\.?|Regd\.?\s*No\.?)\s*[:\-]\s*([A-Z0-9]+)",
+            fallback_roll,
+        )
     ).upper()
-    name = extract(
+    name = bio.get("name") or extract(
         r"(?:Student\s*)?Name\s*[:\-]\s*([A-Za-z][A-Za-z.\s]{1,50}?)(?:\s+(?:Course|Roll\s*No|Father|Branch|Semester|Gender|DOB)\s*[:\-]|[\n\r]|$)",
         "",
     )
-    course = extract(
+    course = bio.get("course") or extract(
         r"Course\s*[:\-]\s*([^\n\r]{2,30}?)(?:\s+(?:Semester|Branch|Year)\s*[:\-]|$)",
         "B.Tech",
     )
-    semester = extract(
+    semester = bio.get("semester") or extract(
         r"(?:Semester|Year\s*/\s*Sem)\s*[:\-]\s*([^\n\r]{2,25}?)(?:\s+(?:Branch|Section|Course)\s*[:\-]|$)",
         "",
     )
-    branch = extract(
+    branch = bio.get("branch") or extract(
         r"Branch\s*[:\-]\s*([^\n\r]{2,60}?)(?:\s+(?:Sl\.?\s*No|Section|Semester|$))",
         "B.Tech",
     )
 
-    # Detect distinct short header cells (never allow a single wrapper cell to match multiple columns)
     subj_idx, held_idx, att_idx = None, None, None
     header_row_idx = -1
 
@@ -73,7 +270,6 @@ def parse_ecap_table(text_body: str, rows: list[list[str]], fallback_roll: str) 
         if len(cells) < 3:
             continue
         low = [re.sub(r"\s+", " ", c).strip().lower() for c in cells]
-        # Skip any row where a cell is abnormally long (e.g., wrapper cell or title banner)
         if any(len(c) > 40 for c in low):
             continue
 
@@ -103,7 +299,6 @@ def parse_ecap_table(text_body: str, rows: list[list[str]], fallback_roll: str) 
         cleaned_cells = [re.sub(r"\s+", " ", c).strip() for c in cells]
         joined_upper = " ".join(cleaned_cells).upper()
 
-        # Skip summary/header rows
         if (
             cleaned_cells[0].upper().startswith("TOTAL")
             or (len(cleaned_cells) > 1 and cleaned_cells[1].upper().startswith("TOTAL"))
@@ -123,7 +318,6 @@ def parse_ecap_table(text_body: str, rows: list[list[str]], fallback_roll: str) 
                 held_str = cleaned_cells[held_idx]
                 att_str = cleaned_cells[att_idx]
         else:
-            # Standard 5-column [Sl.No., Subject, Held, Attend, %]
             if len(cleaned_cells) >= 4 and cleaned_cells[0].isdigit():
                 subj_name = cleaned_cells[1]
                 held_str = cleaned_cells[2]
@@ -133,7 +327,6 @@ def parse_ecap_table(text_body: str, rows: list[list[str]], fallback_roll: str) 
                 held_str = cleaned_cells[1]
                 att_str = cleaned_cells[2]
 
-        # Reject invalid/numeric-only subject names (prevents Sl.No. misreads)
         if not subj_name or subj_name.isdigit() or "TOTAL" in subj_name.upper():
             continue
         if not re.search(r"\d", held_str) or not re.search(r"\d", att_str):
@@ -146,7 +339,6 @@ def parse_ecap_table(text_body: str, rows: list[list[str]], fallback_roll: str) 
             continue
 
         if attended > held and held > 0:
-            # Guard against column swap if a portal lists Attended before Held
             continue
 
         is_lab = bool(re.search(r"\b(LAB|PRACTICAL|WORKSHOP)\b", subj_name, re.I))
@@ -174,585 +366,523 @@ def parse_ecap_table(text_body: str, rows: list[list[str]], fallback_roll: str) 
     }
 
 
-async def inspect_login_form(page) -> dict:
-    return await page.evaluate(
-        """() => {
-            const vis = (el) => {
-                if (!el) return false;
-                const s = window.getComputedStyle(el);
-                if (s.display === 'none' || s.visibility === 'hidden' || s.opacity === '0') return false;
-                const r = el.getBoundingClientRect();
-                return r.width > 0 && r.height > 0;
-            };
+def extract_bio_metadata(soup: BeautifulSoup) -> dict[str, str]:
+    """Extract clean student metadata directly from #divProfile_BioData cells."""
+    bio_div = soup.find(id="divProfile_BioData")
+    if not bio_div:
+        return {}
 
-            const inputs = Array.from(document.querySelectorAll('input, button')).filter(vis).map((el, idx) => ({
-                idx,
-                tag: el.tagName.toLowerCase(),
-                type: (el.getAttribute('type') || '').toLowerCase(),
-                id: el.id || '',
-                name: el.name || '',
-                value: (el.value || el.innerText || '').trim().slice(0, 40),
-                onclick: (el.getAttribute('onclick') || '').slice(0, 80),
-            }));
+    meta: dict[str, str] = {}
+    key_map = {
+        "rollno": "rollNumber",
+        "roll no": "rollNumber",
+        "name": "name",
+        "student name": "name",
+        "course": "course",
+        "branch": "branch",
+        "semester": "semester",
+    }
 
-            const errors = [];
-            for (const el of document.querySelectorAll('span, font, div, label, td')) {
-                if (!vis(el) || el.children.length > 0) continue;
-                const txt = (el.innerText || '').replace(/\\s+/g, ' ').trim();
-                if (!txt || txt.length > 140) continue;
-                const idLower = (el.id || '').toLowerCase();
-                const color = window.getComputedStyle(el).color || '';
-                const looksRed = color.includes('255, 0, 0') || color.includes('red') || (el.getAttribute('color') || '').toLowerCase() === 'red';
-                const looksErr = /invalid|incorrect|wrong|failed|error|locked|already|captcha|expired|please enter/i.test(txt);
-                if (idLower.includes('err') || idLower.includes('msg') || looksRed || looksErr) {
-                    if (!errors.includes(txt)) errors.push(txt);
-                }
-            }
-
-            return { url: window.location.href, title: document.title, inputs, errors };
-        }"""
-    )
+    for tr in bio_div.find_all("tr"):
+        cells = [re.sub(r"\s+", " ", td.get_text(" ", strip=True)).strip() for td in tr.find_all(["td", "th"])]
+        i = 0
+        while i < len(cells):
+            label = cells[i].rstrip(":").strip().lower()
+            field = key_map.get(label)
+            if field and i + 1 < len(cells):
+                if cells[i + 1] == ":" and i + 2 < len(cells):
+                    val = cells[i + 2].strip()
+                    i += 3
+                else:
+                    val = cells[i + 1].lstrip(":").strip()
+                    i += 2
+                if val and field not in meta:
+                    meta[field] = val
+            else:
+                i += 1
+    return meta
 
 
-async def perform_portal_login(page, dialog_messages: list[str]) -> tuple[bool, str]:
-    """Authenticate via Webpros ECAP Faculty Login (first login form on default.aspx)."""
-    await page.goto(LOGIN_URL, wait_until="domcontentloaded", timeout=30000)
-    await page.wait_for_timeout(1200)
+def extract_present_attendance_rows(soup: BeautifulSoup) -> list[list[str]]:
+    """Extract the leaf attendance table from PERFORMANCE (Present)."""
+    present_div = soup.find(id="divProfile_Present")
+    search_roots = [present_div] if present_div is not None else [soup]
 
-    info = await inspect_login_form(page)
-    inputs = info.get("inputs", [])
-
-    user_sel = None
-    pass_sel = None
-    btn_sel = None
-
-    if await page.locator("#txtId1").count() > 0 and await page.locator("#txtPwd1").count() > 0:
-        user_sel = "#txtId1"
-        pass_sel = "#txtPwd1"
-        for cand in ["#imgBtn1", "#btnLogin1", "#btnImg1", "#ImageButton1"]:
-            if await page.locator(cand).count() > 0:
-                btn_sel = cand
-                break
-    else:
-        pw_items = [x for x in inputs if x["type"] == "password"]
-        txt_items = [x for x in inputs if x["type"] in ("text", "")]
-        if pw_items and txt_items:
-            pw = pw_items[0]
-            prior_txt = [x for x in txt_items if x["idx"] < pw["idx"]]
-            u = prior_txt[-1] if prior_txt else txt_items[0]
-            user_sel = f"#{u['id']}" if u["id"] else f"input[name='{u['name']}']" if u["name"] else "input[type='text']:visible >> nth=0"
-            pass_sel = f"#{pw['id']}" if pw["id"] else f"input[name='{pw['name']}']" if pw["name"] else "input[type='password']:visible >> nth=0"
-
-    if not user_sel or not pass_sel:
-        found = ", ".join(f"{x['tag']}[type={x['type']} id={x['id']}]" for x in inputs[:10])
-        return False, f"Login inputs not found on portal ({info.get('url')}). Found: {found or 'none'}"
-
-    if not btn_sel:
-        pw_idx = next((x["idx"] for x in inputs if (f"#{x['id']}" == pass_sel or x["type"] == "password")), -1)
-        after_btns = [
-            x for x in inputs
-            if x["idx"] > pw_idx and (x["type"] in ("image", "submit", "button") or x["tag"] == "button")
-        ]
-        if after_btns:
-            b = after_btns[0]
-            if b["id"]:
-                btn_sel = f"#{b['id']}"
-            elif b["name"]:
-                btn_sel = f"input[name='{b['name']}']"
-
-    u_loc = page.locator(user_sel).first
-    p_loc = page.locator(pass_sel).first
-
-    await u_loc.click()
-    await u_loc.fill("")
-    await u_loc.type(PORTAL_USER, delay=25)
-    await u_loc.dispatch_event("change")
-
-    await p_loc.click()
-    await p_loc.fill("")
-    await p_loc.type(PORTAL_PASS, delay=25)
-    await p_loc.dispatch_event("change")
-
-    if btn_sel and await page.locator(btn_sel).count() > 0:
-        await page.locator(btn_sel).first.click()
-    else:
-        await p_loc.press("Enter")
-
-    try:
-        await page.wait_for_load_state("networkidle", timeout=18000)
-    except PlaywrightTimeout:
-        await page.wait_for_timeout(2500)
-    else:
-        await page.wait_for_timeout(1500)
-
-    if dialog_messages:
-        return False, f"Portal alert: {dialog_messages[-1]}"
-
-    post = await inspect_login_form(page)
-    cur_url = (post.get("url") or "").lower()
-    still_has_pwd = any(x["type"] == "password" for x in post.get("inputs", []))
-    on_login_url = (
-        "default.aspx" in cur_url
-        or cur_url.rstrip("/") == "https://webprosindia.com/srit"
-    ) and ("main.aspx" not in cur_url) and ("master" not in cur_url)
-
-    if on_login_url and still_has_pwd:
-        errs = post.get("errors") or []
-        err_msg = " | ".join(errs[:3]) if errs else "Portal stayed on login page."
-        btn_desc = btn_sel or "Enter"
-        return False, f"Portal login did not complete ({err_msg}) [used {user_sel}/{pass_sel}/{btn_desc}]"
-
-    return True, ""
-
-
-async def find_attendance_table(page):
-    """Extract ONLY leaf HTML tables (using direct tbl.rows and tr.cells) to avoid outer wrapper contamination."""
-    best_rows = []
-    best_body = ""
+    best_rows: list[list[str]] = []
     best_score = -1
 
-    for frame in page.frames:
-        try:
-            extracted = await frame.evaluate(
-                """() => {
-                    const isVis = (el) => {
-                        if (!el) return false;
-                        const s = window.getComputedStyle(el);
-                        if (s.display === 'none' || s.visibility === 'hidden') return false;
-                        const r = el.getBoundingClientRect();
-                        return r.width > 0 && r.height > 0;
-                    };
-                    const results = [];
-                    for (const tbl of document.querySelectorAll('table')) {
-                        // Skip wrapper tables that contain nested tables
-                        if (tbl.querySelector('table')) continue;
-                        const rows = [];
-                        for (const tr of tbl.rows) {
-                            const cells = Array.from(tr.cells).map(c =>
-                                (c.innerText || c.textContent || '').replace(/\\s+/g, ' ').trim()
-                            );
-                            if (cells.length > 0) rows.push(cells);
-                        }
-                        if (rows.length < 2) continue;
-                        const headText = rows.slice(0, 3).map(r => r.join(' ')).join(' ').toLowerCase();
-                        if (
-                            (headText.includes('subject') || headText.includes('course')) &&
-                            (headText.includes('held') || headText.includes('conduct') || headText.includes('total')) &&
-                            (headText.includes('attend') || headText.includes('present'))
-                        ) {
-                            results.push({ visible: isVis(tbl), rows });
-                        }
-                    }
-                    const bodyText = document.body ? (document.body.textContent || '') : '';
-                    return { results, bodyText };
-                }"""
-            )
-            body_txt = extracted.get("bodyText", "")
-            for item in extracted.get("results", []):
-                rows = item.get("rows", [])
-                visible = bool(item.get("visible"))
-                parsed_try = parse_ecap_table(body_txt, rows, "TEST")
-                subj_count = len(parsed_try["subjects"])
-                if subj_count > 0:
-                    # Strongly prefer visible leaf tables (e.g., expanded PERFORMANCE (Present))
-                    score = (1000 if visible else 0) + subj_count
-                    if score > best_score:
-                        best_score = score
-                        best_rows = rows
-                        best_body = body_txt
-        except Exception:
+    for root in search_roots:
+        if root is None:
             continue
-
-    return best_rows, best_body
-
-
-async def find_roll_input_and_show(page):
-    """Locate the frame that has the Roll Number input box and Show/Go/Search button."""
-    show_selectors = [
-        "input[value='Show' i]",
-        "input[value*='Show' i]",
-        "button:has-text('Show')",
-        "a:has-text('Show')",
-        "input[id*='btnShow' i]",
-        "input[id*='Show' i]",
-        "input[value='Go' i]",
-        "input[value*='Search' i]",
-        "button:has-text('Search')",
-        "input[id*='btnSearch' i]",
-        "input[id*='btnGo' i]",
-    ]
-    for frame in page.frames:
-        for sel in show_selectors:
-            try:
-                btn = frame.locator(sel)
-                if await btn.count() > 0 and await btn.first.is_visible():
-                    roll_selectors = [
-                        "input[id*='Roll' i]:visible",
-                        "input[name*='Roll' i]:visible",
-                        "input[id*='Htno' i]:visible",
-                        "input[id*='Reg' i]:visible",
-                        "input[id*='txt' i][type='text']:visible",
-                        "input[type='text']:visible",
-                    ]
-                    for rsel in roll_selectors:
-                        rb = frame.locator(rsel)
-                        if await rb.count() > 0:
-                            return frame, rb.first, btn.first
-            except Exception:
+        for tbl in root.find_all("table"):
+            # Skip wrapper tables containing nested tables
+            if tbl.find("table"):
                 continue
-    return None, None, None
+            # If searching full document fallback, skip Past Performance section
+            if present_div is None and tbl.find_parent(id="divProfile_Past") is not None:
+                continue
+
+            rows: list[list[str]] = []
+            for tr in tbl.find_all("tr"):
+                cells = [
+                    re.sub(r"\s+", " ", td.get_text(" ", strip=True)).strip()
+                    for td in tr.find_all(["td", "th"])
+                ]
+                if cells:
+                    rows.append(cells)
+
+            if len(rows) < 2:
+                continue
+
+            head_text = " ".join(" ".join(r) for r in rows[:3]).lower()
+            if (
+                ("subject" in head_text or "course" in head_text)
+                and ("held" in head_text or "conduct" in head_text or "total" in head_text)
+                and ("attend" in head_text or "present" in head_text)
+            ):
+                parsed_try = parse_ecap_table("", rows, "TEST")
+                score = len(parsed_try["subjects"])
+                if score > best_score:
+                    best_score = score
+                    best_rows = rows
+
+    return best_rows
 
 
-async def find_menu_urls(page, keywords: list[str], exclude: list[str] | None = None) -> list[str]:
-    exclude = [e.lower() for e in (exclude or [])]
-    urls = []
-    for frame in page.frames:
-        try:
-            frame_url = frame.url or LOGIN_URL
-            links = await frame.evaluate(
-                """() => {
-                    const out = [];
-                    for (const a of document.querySelectorAll('a, area, td[onclick], div[onclick], li[onclick], span[onclick]')) {
-                        const txt = (a.textContent || '').replace(/\\s+/g, ' ').trim();
-                        const href = a.getAttribute('href') || '';
-                        const onclick = a.getAttribute('onclick') || '';
-                        out.push({ txt, href, onclick });
-                    }
-                    return out;
-                }"""
-            )
-            for item in links:
-                txt = (item.get("txt") or "").lower()
-                href = item.get("href") or ""
-                onclick = item.get("onclick") or ""
-                combined = f"{txt} {href.lower()} {onclick.lower()}"
-                if any(ex in combined for ex in exclude):
+def parse_profile_html(profile_html: str, roll: str) -> tuple[dict[str, Any], list[list[str]]]:
+    """Parse decoded StudentProfile HTML into normalized attendance payload."""
+    soup = BeautifulSoup(profile_html, "lxml")
+    plain_text = soup.get_text(" ", strip=True)
+
+    if re.search(r"invalid\s+roll\s*number|no\s+records?\s+found|not\s+found", plain_text, re.I) and len(plain_text) < 250:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No attendance record found for Roll Number {roll}. Please check the Roll Number.",
+        )
+
+    bio_meta = extract_bio_metadata(soup)
+    rows = extract_present_attendance_rows(soup)
+
+    if not rows:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Could not find current semester attendance table for Roll Number {roll}.",
+        )
+
+    data = parse_ecap_table(plain_text, rows, roll, bio_meta=bio_meta)
+    if not data["subjects"]:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No subject attendance rows found for Roll Number {roll}.",
+        )
+    return data, rows
+
+
+class EcapSession:
+    """Single reusable authenticated HTTP session to SRIT WebPros ECAP."""
+
+    def __init__(self, session_id: int) -> None:
+        self.session_id = session_id
+        self.client = httpx.AsyncClient(
+            follow_redirects=False,
+            timeout=httpx.Timeout(connect=10.0, read=UPSTREAM_TIMEOUT, write=10.0, pool=10.0),
+            limits=httpx.Limits(max_connections=4, max_keepalive_connections=2, keepalive_expiry=90.0),
+            headers={"User-Agent": USER_AGENT},
+        )
+        self.authenticated = False
+        self.ashx_url: Optional[str] = None
+        self.last_login_at: float = 0.0
+
+    async def close(self) -> None:
+        await self.client.aclose()
+
+    def _looks_like_session_expired(self, resp: httpx.Response) -> bool:
+        if resp.status_code in (301, 302, 303, 307, 308, 401, 403):
+            return True
+        loc = (resp.headers.get("location") or "").lower()
+        if "default.aspx" in loc or "login" in loc:
+            return True
+        body_prefix = resp.text[:400].lower()
+        if "object moved" in body_prefix and "default.aspx" in body_prefix:
+            return True
+        if "<form" in body_prefix and "txtpwd1" in body_prefix:
+            return True
+        return False
+
+    async def login(self) -> tuple[bool, str]:
+        """Authenticate via pure HTTP POST and discover the StudentProfile AjaxPro endpoint."""
+        self.authenticated = False
+        self.ashx_url = None
+        self.client.cookies.clear()
+
+        login_get = await self.client.get(LOGIN_URL, follow_redirects=True)
+        if login_get.status_code != 200:
+            return False, f"SRIT portal login page returned HTTP {login_get.status_code}."
+
+        login_html = login_get.text
+        soup = BeautifulSoup(login_html, "lxml")
+
+        form_data: dict[str, str] = {}
+        for hidden in soup.find_all("input", {"type": "hidden"}):
+            name = hidden.get("name")
+            if name:
+                form_data[name] = hidden.get("value", "")
+
+        aes_key = extract_aes_key_from_html(login_html)
+        encrypted_pass = encrypt_ecap_password(PORTAL_PASS, aes_key=aes_key)
+
+        form_data.update(
+            {
+                "txtId1": PORTAL_USER,
+                "txtPwd1": encrypted_pass,
+                "hdnpwd1": encrypted_pass,
+                "imgBtn1.x": "15",
+                "imgBtn1.y": "10",
+            }
+        )
+
+        post_resp = await self.client.post(
+            str(login_get.url),
+            data=form_data,
+            headers={
+                "Content-Type": "application/x-www-form-urlencoded",
+                "Referer": str(login_get.url),
+            },
+            follow_redirects=True,
+        )
+
+        final_url = str(post_resp.url).lower()
+        has_auth_cookie = any(c.name.lower() == "frmauth" for c in self.client.cookies.jar)
+        if not has_auth_cookie and "main.aspx" not in final_url:
+            post_soup = BeautifulSoup(post_resp.text, "lxml")
+            err_texts = []
+            for el in post_soup.find_all(["span", "font", "label"]):
+                txt = re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
+                if txt and len(txt) < 120 and re.search(r"invalid|incorrect|wrong|error|locked|failed", txt, re.I):
+                    err_texts.append(txt)
+            reason = " | ".join(dict.fromkeys(err_texts[:3])) or "Portal stayed on login page."
+            return False, f"Portal login failed: {reason}"
+
+        profile_url = urljoin(PORTAL_BASE_URL, STUDENT_PROFILE_PATH)
+        prof_resp = await self.client.get(profile_url, follow_redirects=True)
+        if prof_resp.status_code != 200 or "default.aspx" in str(prof_resp.url).lower():
+            return False, "Logged in to SRIT portal, but could not load StudentProfile.aspx."
+
+        m = re.search(r"src=[\"']([^\"']*StudentProfile[^\"']*\.ashx)[\"']", prof_resp.text, re.I)
+        if not m:
+            return False, "StudentProfile Ajax endpoint (.ashx) not found on portal page."
+
+        self.ashx_url = urljoin(str(prof_resp.url), m.group(1))
+        self.authenticated = True
+        self.last_login_at = time.monotonic()
+        logger.info("ECAP session #%d authenticated (endpoint=%s)", self.session_id, self.ashx_url)
+        return True, ""
+
+    async def fetch_profile_html(self, roll: str) -> str:
+        """Fetch raw StudentProfile HTML for a roll number, auto-reauthenticating once on expiry."""
+        if not self.authenticated or not self.ashx_url:
+            ok, reason = await self.login()
+            if not ok:
+                raise HTTPException(status_code=502, detail=reason)
+
+        payload = f"RollNo={ajaxpro_encode(roll)}\r\nisImageDisplay=false"
+        headers = {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Referer": urljoin(PORTAL_BASE_URL, STUDENT_PROFILE_PATH),
+        }
+
+        for attempt in range(2):
+            endpoint = f"{self.ashx_url}?_method=ShowStudentProfileNew&_session=rw"
+            resp = await self.client.post(endpoint, content=payload.encode("utf-8"), headers=headers)
+
+            if self._looks_like_session_expired(resp):
+                if attempt == 0:
+                    logger.info("ECAP session #%d expired; re-authenticating...", self.session_id)
+                    ok, reason = await self.login()
+                    if not ok:
+                        raise HTTPException(status_code=502, detail=reason)
                     continue
-                if any(kw.lower() in combined for kw in keywords):
-                    if href and not href.lower().startswith("javascript:") and href != "#":
-                        full = urljoin(frame_url, href)
-                        if full not in urls:
-                            urls.append(full)
-                    m = re.search(r"['\"]([^'\"]*\.aspx[^'\"]*)['\"]", href + " " + onclick, re.I)
-                    if m:
-                        full = urljoin(frame_url, m.group(1))
-                        if full not in urls:
-                            urls.append(full)
-        except Exception:
-            continue
-    return urls
+                raise HTTPException(status_code=502, detail="SRIT portal session expired. Please try again.")
+
+            if resp.status_code != 200:
+                raise HTTPException(
+                    status_code=502,
+                    detail=f"SRIT portal returned HTTP {resp.status_code}. Please try again.",
+                )
+
+            decoded = decode_ajaxpro_response(resp.text)
+            if not decoded.strip():
+                if attempt == 0:
+                    ok, reason = await self.login()
+                    if not ok:
+                        raise HTTPException(status_code=502, detail=reason)
+                    continue
+                raise HTTPException(status_code=502, detail="SRIT portal returned an empty response.")
+
+            return decoded
+
+        raise HTTPException(status_code=502, detail="Failed to retrieve attendance from SRIT portal.")
 
 
-async def click_text_across_frames(
-    page,
-    labels: list[str],
-    exclude_substrings: list[str] | None = None,
-    prefer_exact: bool = False,
-) -> bool:
-    exclude_substrings = [e.lower() for e in (exclude_substrings or [])]
-    for label in labels:
-        pattern = re.compile(rf"^\s*{re.escape(label)}\s*$" if prefer_exact else re.escape(label), re.IGNORECASE)
-        for frame in page.frames:
-            try:
-                matches = frame.get_by_text(pattern)
-                cnt = await matches.count()
-                for idx in range(min(cnt, 10)):
-                    el = matches.nth(idx)
-                    try:
-                        if not await el.is_visible():
-                            continue
-                        txt = re.sub(r"\s+", " ", (await el.inner_text(timeout=1000))).strip()
-                        if len(txt) > 80:
-                            continue
-                        if any(ex in txt.lower() for ex in exclude_substrings):
-                            continue
-                        try:
-                            await el.hover(timeout=1500)
-                        except Exception:
-                            pass
-                        await el.click(timeout=3000)
-                        return True
-                    except Exception:
-                        continue
-            except Exception:
-                continue
-    return False
+class EcapSessionPool:
+    """Lazy, bounded pool of reusable authenticated ECAP HTTP sessions."""
 
+    def __init__(self, max_sessions: int = 4) -> None:
+        self.max_sessions = max_sessions
+        self._idle: asyncio.Queue[EcapSession] = asyncio.Queue(maxsize=max_sessions)
+        self._all_sessions: list[EcapSession] = []
+        self._create_lock = asyncio.Lock()
+        self._in_use = 0
 
-async def navigate_to_student_profile_or_performance(page):
-    frame, roll_box, show_btn = await find_roll_input_and_show(page)
-    if show_btn:
-        return frame, roll_box, show_btn
-
-    await click_text_across_frames(page, ["ACADEMICS"])
-    await page.wait_for_timeout(1200)
-
-    clicked = await click_text_across_frames(
-        page,
-        [
-            "Student Profile",
-            "STUDENT PROFILE",
-            "StudentPerformance(Present)",
-            "STUDENT PERFORMANCE (PRESENT)",
-            "Student Performance (Present)",
-            "STUDENT PERFORMANCE",
-        ],
-        exclude_substrings=["PAST"],
-    )
-    if clicked:
-        await page.wait_for_timeout(1800)
-        frame, roll_box, show_btn = await find_roll_input_and_show(page)
-        if show_btn:
-            return frame, roll_box, show_btn
-
-    profile_urls = await find_menu_urls(
-        page,
-        keywords=["student profile", "studentprofile", "studprofile", "student_profile", "studentperformance", "performance"],
-        exclude=["past", "faculty", "employee"],
-    )
-    for purl in profile_urls:
+    async def acquire(self, timeout: float = SESSION_ACQUIRE_TIMEOUT) -> EcapSession:
         try:
-            await page.goto(purl, wait_until="domcontentloaded", timeout=12000)
-            await page.wait_for_timeout(1200)
-            frame, roll_box, show_btn = await find_roll_input_and_show(page)
-            if show_btn:
-                return frame, roll_box, show_btn
-        except Exception:
-            continue
+            session = self._idle.get_nowait()
+            self._in_use += 1
+            return session
+        except asyncio.QueueEmpty:
+            pass
 
-    base_root = "https://webprosindia.com/srit"
-    candidate_paths = [
-        "/Academics/StudentProfile.aspx",
-        "/Academics/StudProfile.aspx",
-        "/Academics/Student_Profile.aspx",
-        "/Academics/StudentPerformance.aspx",
-        "/Academics/StudentPerformancePresent.aspx",
-        "/Academics/StudentPresentPerformance.aspx",
-        "/Academics/StudPerformance.aspx",
-    ]
-    for rel in candidate_paths:
+        async with self._create_lock:
+            if len(self._all_sessions) < self.max_sessions:
+                session = EcapSession(session_id=len(self._all_sessions) + 1)
+                self._all_sessions.append(session)
+                self._in_use += 1
+                return session
+
         try:
-            resp = await page.goto(base_root + rel, wait_until="domcontentloaded", timeout=10000)
-            if resp and resp.status == 200:
-                await page.wait_for_timeout(1000)
-                frame, roll_box, show_btn = await find_roll_input_and_show(page)
-                if show_btn:
-                    return frame, roll_box, show_btn
-        except Exception:
-            continue
-
-    return None, None, None
-
-
-async def collect_frame_diagnostics(page) -> str:
-    items = []
-    for frame in page.frames:
-        try:
-            texts = await frame.evaluate(
-                """() => {
-                    const els = document.querySelectorAll('a, td, span, div, li, button, input[type=button], input[type=submit]');
-                    const out = [];
-                    for (const el of els) {
-                        if (el.children.length > 0 && el.tagName !== 'A' && el.tagName !== 'BUTTON') continue;
-                        const t = (el.innerText || el.value || '').replace(/\\s+/g, ' ').trim();
-                        if (t && t.length >= 3 && t.length <= 45 && !out.includes(t)) {
-                            out.push(t);
-                            if (out.length >= 25) break;
-                        }
-                    }
-                    return out;
-                }"""
+            session = await asyncio.wait_for(self._idle.get(), timeout=timeout)
+            self._in_use += 1
+            return session
+        except asyncio.TimeoutError:
+            raise HTTPException(
+                status_code=503,
+                detail="Server is handling high student traffic right now. Please try again in a few seconds.",
             )
-            for t in texts:
-                if t not in items:
-                    items.append(t)
-        except Exception:
-            continue
-    return ", ".join(items[:20])
+
+    def release(self, session: EcapSession) -> None:
+        self._in_use = max(0, self._in_use - 1)
+        self._idle.put_nowait(session)
+
+    async def fetch_attendance(self, roll: str) -> tuple[dict[str, Any], list[list[str]]]:
+        session = await self.acquire()
+        try:
+            profile_html = await session.fetch_profile_html(roll)
+            return parse_profile_html(profile_html, roll)
+        finally:
+            self.release(session)
+
+    async def diagnose(self, roll: Optional[str] = None) -> dict[str, Any]:
+        session = await self.acquire()
+        try:
+            ok, reason = await session.login()
+            result: dict[str, Any] = {
+                "version": APP_VERSION,
+                "engine": "async-httpx",
+                "login_ok": ok,
+                "login_reason": reason,
+                "ashx_discovered": bool(session.ashx_url),
+                "memory_rss_mb": get_memory_rss_mb(),
+            }
+            if ok and roll:
+                clean_roll = validate_roll_number(roll)
+                profile_html = await session.fetch_profile_html(clean_roll)
+                parsed, raw_rows = parse_profile_html(profile_html, clean_roll)
+                result["raw_rows"] = raw_rows
+                result["parsed"] = parsed
+            return result
+        finally:
+            self.release(session)
+
+    def stats(self) -> dict[str, int]:
+        return {
+            "maxSessions": self.max_sessions,
+            "createdSessions": len(self._all_sessions),
+            "inUse": self._in_use,
+            "idle": self._idle.qsize(),
+        }
+
+    async def close_all(self) -> None:
+        for session in self._all_sessions:
+            try:
+                await session.close()
+            except Exception:
+                pass
+        self._all_sessions.clear()
 
 
-async def open_browser_page(p):
-    browser = await p.chromium.launch(
-        headless=True,
-        args=[
-            "--no-sandbox",
-            "--disable-setuid-sandbox",
-            "--disable-dev-shm-usage",
-            "--disable-gpu",
-        ],
+session_pool = EcapSessionPool(max_sessions=SESSION_POOL_SIZE)
+attendance_cache = BoundedTTLCache(max_entries=CACHE_MAX_ENTRIES, ttl_seconds=CACHE_TTL_SECONDS)
+rate_limiter = BoundedRateLimiter(max_requests=RATE_LIMIT_PER_MINUTE, window_seconds=60.0)
+in_flight_requests: dict[str, asyncio.Task[dict[str, Any]]] = {}
+
+
+def validate_roll_number(raw_roll: str) -> str:
+    roll = raw_roll.strip().upper()
+    if not roll:
+        raise HTTPException(status_code=400, detail="Please enter a valid SRIT Roll Number.")
+    if not ROLL_REGEX.match(roll):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid Roll Number format. Use only letters and numbers (e.g. 254G1A4784).",
+        )
+    return roll
+
+
+def get_client_ip(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    logger.info(
+        "Starting SRIT Attendance Tracker %s (pool=%d, cache_ttl=%ds, cache_max=%d, rss=%.1fMB)",
+        APP_VERSION,
+        SESSION_POOL_SIZE,
+        CACHE_TTL_SECONDS,
+        CACHE_MAX_ENTRIES,
+        get_memory_rss_mb(),
     )
-    context = await browser.new_context(
-        viewport={"width": 1366, "height": 900},
-        user_agent=(
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/124.0.0.0 Safari/537.36"
-        ),
-    )
-    page = await context.new_page()
-    await page.route(
-        "**/*",
-        lambda route: route.abort()
-        if route.request.resource_type in {"media", "font"}
-        else route.continue_(),
-    )
-    return browser, page
+    yield
+    await session_pool.close_all()
+    logger.info("Shutdown complete: all ECAP HTTP sessions closed.")
+
+
+app = FastAPI(title="SRIT Attendance Tracker API", version=APP_VERSION, lifespan=lifespan)
+
+app.add_middleware(GZipMiddleware, minimum_size=1000)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/")
 def serve_frontend():
     index_path = BASE_DIR / "index.html"
     if index_path.exists():
-        return FileResponse(index_path)
+        return FileResponse(
+            index_path,
+            headers={"Cache-Control": "public, max-age=300"},
+        )
     return {"status": "ok", "message": "SRIT Attendance Tracker API is running."}
+
+
+@app.get("/favicon.ico")
+def serve_favicon():
+    return Response(
+        content=FAVICON_SVG,
+        media_type="image/svg+xml",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
 
 
 @app.get("/api/health")
 def health_check():
-    return {"status": "ok", "service": "SRIT Attendance Tracker", "version": APP_VERSION}
+    return {
+        "status": "ok",
+        "service": "SRIT Attendance Tracker",
+        "version": APP_VERSION,
+        "engine": "async-httpx",
+        "memoryRssMb": get_memory_rss_mb(),
+        "pool": session_pool.stats(),
+        "cache": attendance_cache.stats(),
+        "inFlight": len(in_flight_requests),
+    }
 
 
 @app.get("/api/diagnose")
-async def diagnose_portal(roll: Optional[str] = Query(default=None)):
-    """Safe diagnostic endpoint (never exposes credentials) to verify selectors & parsed rows."""
-    dialog_messages: list[str] = []
-    async with async_playwright() as p:
-        browser, page = await open_browser_page(p)
-        page.on("dialog", lambda d: (dialog_messages.append(d.message), asyncio.create_task(d.dismiss())))
-        try:
-            await page.goto(LOGIN_URL, wait_until="domcontentloaded", timeout=30000)
-            await page.wait_for_timeout(1200)
-            pre_info = await inspect_login_form(page)
-            ok, reason = await perform_portal_login(page, dialog_messages)
-            result = {
-                "version": APP_VERSION,
-                "login_ok": ok,
-                "login_reason": reason,
-                "post_login_url": page.url,
-            }
-            if ok:
-                frame, roll_box, show_btn = await navigate_to_student_profile_or_performance(page)
-                result["lookup_found"] = bool(show_btn)
-                result["lookup_frame_url"] = frame.url if frame else ""
-                if roll and show_btn and roll_box:
-                    await roll_box.fill(roll.strip().upper())
-                    await show_btn.click()
-                    await page.wait_for_timeout(2000)
-                    rows, body_text = await find_attendance_table(page)
-                    if not rows:
-                        await click_text_across_frames(
-                            page,
-                            ["PERFORMANCE (Present)", "PERFORMANCE(Present)", "ATTENDANCE", "Attendance"],
-                            exclude_substrings=["PAST", "Report", "Entry", "Posting"],
-                        )
-                        await page.wait_for_timeout(2000)
-                        rows, body_text = await find_attendance_table(page)
-                    result["raw_rows"] = rows
-                    result["parsed"] = parse_ecap_table(body_text, rows, roll.strip().upper()) if rows else None
-            return result
-        finally:
-            await browser.close()
+async def diagnose_portal(request: Request, roll: Optional[str] = Query(default=None)):
+    """Safe diagnostic endpoint (never exposes credentials) to verify HTTP auth & parsed rows."""
+    allowed, retry_after = rate_limiter.allow(get_client_ip(request))
+    if not allowed:
+        raise HTTPException(
+            status_code=429,
+            detail=f"Too many requests. Please wait {retry_after}s and try again.",
+            headers={"Retry-After": str(retry_after)},
+        )
+    try:
+        return await session_pool.diagnose(roll=roll)
+    except HTTPException:
+        raise
+    except httpx.TimeoutException:
+        raise HTTPException(status_code=504, detail="SRIT portal timed out during diagnostics.")
+    except Exception as e:
+        logger.exception("Diagnostics error")
+        raise HTTPException(status_code=500, detail=f"Diagnostic error: {str(e)}")
+
+
+async def _fetch_and_cache(roll: str) -> dict[str, Any]:
+    data, _rows = await session_pool.fetch_attendance(roll)
+    attendance_cache.set(roll, data)
+    return data
 
 
 @app.post("/api/attendance")
-async def fetch_attendance(req: AttendanceRequest):
-    roll = (req.rollNumber or req.roll_number or req.username or "").strip().upper()
-    if not roll:
-        raise HTTPException(status_code=400, detail="Please enter a valid SRIT Roll Number.")
+async def fetch_attendance(req: AttendanceRequest, request: Request):
+    raw_roll = req.rollNumber or req.roll_number or req.username or ""
+    roll = validate_roll_number(raw_roll)
 
-    dialog_messages: list[str] = []
+    allowed, retry_after = rate_limiter.allow(get_client_ip(request))
+    if not allowed:
+        raise HTTPException(
+            status_code=429,
+            detail=f"Too many requests from your device. Please wait {retry_after}s and try again.",
+            headers={"Retry-After": str(retry_after)},
+        )
 
-    async with async_playwright() as p:
-        browser, page = await open_browser_page(p)
+    # 1. Serve from bounded TTL cache unless forceRefresh is explicitly requested
+    if not req.forceRefresh:
+        cached = attendance_cache.get(roll)
+        if cached is not None:
+            payload, age_seconds = cached
+            return {
+                **payload,
+                "cached": True,
+                "cacheAgeSeconds": age_seconds,
+            }
 
-        async def handle_dialog(dialog):
-            dialog_messages.append(dialog.message)
-            await dialog.dismiss()
+    # 2. Singleflight deduplication: coalesce simultaneous requests for the same roll number
+    task = in_flight_requests.get(roll)
+    if task is None or task.done():
+        task = asyncio.create_task(_fetch_and_cache(roll))
+        in_flight_requests[roll] = task
 
-        page.on("dialog", handle_dialog)
+        def _cleanup_task(done_task: asyncio.Task[dict[str, Any]], key: str = roll) -> None:
+            if in_flight_requests.get(key) is done_task:
+                in_flight_requests.pop(key, None)
+            if not done_task.cancelled():
+                # Retrieve exception so Python doesn't log "Task exception was never retrieved"
+                # if the initiating caller disconnected before completion.
+                done_task.exception()
 
-        try:
-            ok, reason = await perform_portal_login(page, dialog_messages)
-            if not ok:
-                raise HTTPException(status_code=502, detail=reason)
+        task.add_done_callback(_cleanup_task)
 
-            frame, roll_box, show_btn = await navigate_to_student_profile_or_performance(page)
-
-            if not show_btn or not roll_box:
-                diag = await collect_frame_diagnostics(page)
-                hint = f" (Detected items: {diag})" if diag else ""
-                raise HTTPException(
-                    status_code=502,
-                    detail=f"Connected to SRIT portal, but could not open Student Profile.{hint}",
-                )
-
-            await roll_box.click()
-            await roll_box.fill("")
-            await roll_box.type(roll, delay=20)
-            await show_btn.click()
-
-            rows, body_text = [], ""
-            clicked_perf_tab = False
-
-            for attempt in range(20):
-                await asyncio.sleep(0.5)
-                rows, body_text = await find_attendance_table(page)
-                if rows:
-                    break
-
-                # Inside Student Profile, expand PERFORMANCE (Present) if it starts collapsed
-                if attempt == 3 and not clicked_perf_tab:
-                    clicked_perf_tab = await click_text_across_frames(
-                        page,
-                        [
-                            "PERFORMANCE (Present)",
-                            "PERFORMANCE(Present)",
-                            "Present Performance",
-                            "Attendance Sheet",
-                            "ATTENDANCE",
-                        ],
-                        exclude_substrings=["PAST", "Report", "Entry", "Posting", "Register", "Biometric"],
-                    )
-                    if clicked_perf_tab:
-                        await page.wait_for_timeout(1500)
-
-                try:
-                    ftxt = await frame.locator("body").inner_text(timeout=1000)
-                    if re.search(r"no\s+records?\s+found|invalid\s+roll|not\s+found", ftxt, re.I):
-                        raise HTTPException(
-                            status_code=404,
-                            detail=f"No attendance record found for Roll Number {roll}. Please check the Roll Number.",
-                        )
-                except HTTPException:
-                    raise
-                except Exception:
-                    pass
-
-            if not rows:
-                diag = await collect_frame_diagnostics(page)
-                hint = f" (Visible sections: {diag})" if diag else ""
-                raise HTTPException(
-                    status_code=404,
-                    detail=f"Could not find the attendance table for Roll Number {roll}.{hint}",
-                )
-
-            data = parse_ecap_table(body_text, rows, roll)
-            if not data["subjects"]:
-                raise HTTPException(
-                    status_code=404,
-                    detail=f"No subject attendance rows found for Roll Number {roll}.",
-                )
-
-            return data
-
-        except HTTPException:
-            raise
-        except PlaywrightTimeout:
-            raise HTTPException(
-                status_code=504,
-                detail="SRIT portal took too long to respond. Please try again in a few seconds.",
-            )
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Sync error: {str(e)}")
-        finally:
-            await browser.close()
+    try:
+        data = await asyncio.shield(task)
+        return {
+            **data,
+            "cached": False,
+            "cacheAgeSeconds": 0,
+        }
+    except HTTPException:
+        raise
+    except httpx.TimeoutException:
+        raise HTTPException(
+            status_code=504,
+            detail="SRIT portal took too long to respond. Please try again in a few seconds.",
+        )
+    except httpx.HTTPError as e:
+        logger.warning("Upstream HTTP error for %s: %s", roll, e)
+        raise HTTPException(
+            status_code=502,
+            detail="Could not connect to the SRIT ECAP portal. Please try again shortly.",
+        )
+    except Exception as e:
+        logger.exception("Unexpected sync error for %s", roll)
+        raise HTTPException(status_code=500, detail=f"Sync error: {str(e)}")
