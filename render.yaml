@@ -8,6 +8,10 @@ services:
     envVars:
       - key: ADMIN_SECRET
         sync: false
+      - key: ECAP_PORTAL_USER
+        sync: false
+      - key: ECAP_PORTAL_PASS
+        sync: false
       - key: ECAP_SESSION_POOL_SIZE
         value: "4"
       - key: CACHE_TTL_SECONDS
@@ -15,4 +19,4 @@ services:
       - key: CACHE_MAX_ENTRIES
         value: "1000"
       - key: RATE_LIMIT_PER_MINUTE
-        value: "30"
+        value: "15"

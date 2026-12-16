@@ -12,7 +12,7 @@ from collections import OrderedDict, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Optional
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlparse
 
 import httpx
 from bs4 import BeautifulSoup
@@ -31,17 +31,28 @@ logging.basicConfig(
 logger = logging.getLogger("srit-attendance")
 
 BASE_DIR = Path(__file__).resolve().parent
-LOGIN_URL = os.getenv(
-    "SRIT_ECAP_URL",
-    "https://webprosindia.com/srit/default.aspx?ReturnUrl=%2fsrit%2f",
-)
-PORTAL_BASE_URL = os.getenv("SRIT_ECAP_BASE_URL", "https://webprosindia.com/srit/")
+LOGIN_URL = "https://webprosindia.com/srit/default.aspx?ReturnUrl=%2fsrit%2f"
+PORTAL_BASE_URL = "https://webprosindia.com/srit/"
 STUDENT_PROFILE_PATH = "Academics/StudentProfile.aspx"
-PORTAL_USER = os.getenv("ECAP_PORTAL_USER", "895")
-PORTAL_PASS = os.getenv("ECAP_PORTAL_PASS", "srit1234")
 DEFAULT_AES_KEY = "8701661282118308"
 
-APP_VERSION = "4.1-author-controls"
+ALLOWED_ECAP_HOST = "webprosindia.com"
+ALLOWED_ECAP_STATIC_PATHS = {
+    "/srit/default.aspx",
+    "/srit/main.aspx",
+    "/srit/academics/studentprofile.aspx",
+}
+ALLOWED_ECAP_ASHX_RE = re.compile(r"^/srit/ajax/studentprofile,[^/?#]+\.ashx$", re.IGNORECASE)
+STRIPPED_SECTION_IDS = (
+    "divProfile_Past",
+    "divProfile_Fees",
+    "divProfile_Backlogs",
+    "divProfile_Outings",
+    "divProfile_Counseling",
+    "divProfile_DisciplinaryAction",
+)
+
+APP_VERSION = "4.2-hardened-profile-only"
 STARTED_AT = time.monotonic()
 
 SESSION_POOL_SIZE = max(1, min(10, int(os.getenv("ECAP_SESSION_POOL_SIZE", "4"))))
@@ -49,10 +60,19 @@ SESSION_ACQUIRE_TIMEOUT = float(os.getenv("ECAP_ACQUIRE_TIMEOUT", "25"))
 UPSTREAM_TIMEOUT = float(os.getenv("ECAP_UPSTREAM_TIMEOUT", "20"))
 CACHE_TTL_SECONDS = max(0, int(os.getenv("CACHE_TTL_SECONDS", "300")))
 CACHE_MAX_ENTRIES = max(50, int(os.getenv("CACHE_MAX_ENTRIES", "1000")))
-RATE_LIMIT_PER_MINUTE = max(5, int(os.getenv("RATE_LIMIT_PER_MINUTE", "30")))
+RATE_LIMIT_PER_MINUTE = max(5, int(os.getenv("RATE_LIMIT_PER_MINUTE", "15")))
 
 AUTHOR_COOKIE_NAME = "srit_author_session"
 AUTHOR_SESSION_TTL = max(300, int(os.getenv("AUTHOR_SESSION_TTL", str(7 * 86400))))
+
+ALLOWED_ORIGINS = [
+    o.strip().rstrip("/")
+    for o in os.getenv(
+        "ALLOWED_ORIGINS",
+        "https://srit-ecap-attendance.onrender.com,http://localhost:8000,http://127.0.0.1:8000",
+    ).split(",")
+    if o.strip()
+]
 
 ROLL_REGEX = re.compile(r"^[A-Z0-9][A-Z0-9_-]{2,31}$")
 USER_AGENT = (
@@ -75,6 +95,38 @@ def _env_bool(name: str, default: bool = False) -> bool:
     if raw is None:
         return default
     return raw.strip().lower() in ("1", "true", "yes", "on")
+
+
+def get_portal_credentials() -> tuple[str, str]:
+    """Read ECAP credentials strictly from environment variables (never hardcoded)."""
+    user = os.getenv("ECAP_PORTAL_USER", "").strip()
+    pwd = os.getenv("ECAP_PORTAL_PASS", "").strip()
+    return user, pwd
+
+
+def assert_allowed_ecap_url(url: str, require_profile_method: bool = False) -> str:
+    """Enforce strict upstream allowlist: only ECAP login & Academics/StudentProfile."""
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    path_lower = (parsed.path or "").lower()
+
+    if parsed.scheme != "https" or host != ALLOWED_ECAP_HOST:
+        logger.warning("Blocked disallowed upstream host/scheme: %s", host)
+        raise HTTPException(status_code=502, detail="Blocked disallowed upstream portal request.")
+
+    if require_profile_method:
+        if not ALLOWED_ECAP_ASHX_RE.match(parsed.path or ""):
+            raise HTTPException(status_code=502, detail="Blocked disallowed upstream portal endpoint.")
+        qs = parse_qs(parsed.query)
+        if qs.get("_method") != ["ShowStudentProfileNew"]:
+            raise HTTPException(status_code=502, detail="Blocked disallowed upstream portal method.")
+        return url
+
+    if path_lower in ALLOWED_ECAP_STATIC_PATHS or ALLOWED_ECAP_ASHX_RE.match(parsed.path or ""):
+        return url
+
+    logger.warning("Blocked disallowed upstream path: %s", path_lower)
+    raise HTTPException(status_code=502, detail="Blocked disallowed upstream portal path.")
 
 
 def get_admin_secret() -> str:
@@ -125,6 +177,43 @@ def is_author_request(request: Request) -> bool:
 def require_author(request: Request) -> None:
     if not is_author_request(request):
         raise HTTPException(status_code=401, detail="Author authentication required.")
+
+
+def enforce_same_origin(request: Request, allow_author_bypass: bool = True) -> None:
+    """Block cross-site requests and direct automated scraping outside the web app."""
+    if allow_author_bypass and is_author_request(request):
+        return
+
+    sec_fetch_site = (request.headers.get("sec-fetch-site") or "").strip().lower()
+    if sec_fetch_site and sec_fetch_site not in ("same-origin", "none"):
+        raise HTTPException(status_code=403, detail="Cross-site requests are not allowed.")
+
+    proto = (request.headers.get("x-forwarded-proto") or "").split(",")[0].strip().lower() or request.url.scheme
+    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or request.url.netloc).strip()
+    same_origin = f"{proto}://{host}".rstrip("/") if host else ""
+    valid_origins = set(ALLOWED_ORIGINS)
+    if same_origin:
+        valid_origins.add(same_origin)
+
+    origin = (request.headers.get("origin") or "").strip().rstrip("/")
+    referer = (request.headers.get("referer") or "").strip()
+
+    if origin:
+        if origin not in valid_origins:
+            raise HTTPException(status_code=403, detail="Unauthorized request origin.")
+        return
+
+    if referer:
+        ref_parsed = urlparse(referer)
+        ref_origin = f"{ref_parsed.scheme}://{ref_parsed.netloc}".rstrip("/")
+        if ref_origin in valid_origins:
+            return
+        raise HTTPException(status_code=403, detail="Unauthorized request referer.")
+
+    raise HTTPException(
+        status_code=403,
+        detail="Direct automated API access is blocked. Please open the SRIT Attendance web app.",
+    )
 
 
 class AttendanceRequest(BaseModel):
@@ -488,15 +577,12 @@ def parse_ecap_table(
     return {
         "rollNumber": roll or fallback_roll,
         "name": name or roll or fallback_roll,
-        "course": course or "B.Tech",
-        "semester": semester,
-        "branch": branch or "B.Tech",
         "subjects": subjects,
     }
 
 
-def extract_bio_metadata(soup: BeautifulSoup) -> dict[str, str]:
-    """Extract clean student metadata directly from #divProfile_BioData cells."""
+def extract_bio_name_only(soup: BeautifulSoup) -> dict[str, str]:
+    """Extract strictly Roll Number and Student Name from #divProfile_BioData and discard all other personal data."""
     bio_div = soup.find(id="divProfile_BioData")
     if not bio_div:
         return {}
@@ -507,9 +593,6 @@ def extract_bio_metadata(soup: BeautifulSoup) -> dict[str, str]:
         "roll no": "rollNumber",
         "name": "name",
         "student name": "name",
-        "course": "course",
-        "branch": "branch",
-        "semester": "semester",
     }
 
     for tr in bio_div.find_all("tr"):
@@ -529,67 +612,77 @@ def extract_bio_metadata(soup: BeautifulSoup) -> dict[str, str]:
                     meta[field] = val
             else:
                 i += 1
+    # Immediately destroy personal BioData DOM node after extracting RollNo + Name
+    bio_div.decompose()
     return meta
 
 
 def extract_present_attendance_rows(soup: BeautifulSoup) -> list[list[str]]:
-    """Extract the leaf attendance table from PERFORMANCE (Present)."""
+    """Extract the leaf attendance table strictly from PERFORMANCE (Present)."""
     present_div = soup.find(id="divProfile_Present")
-    search_roots = [present_div] if present_div is not None else [soup]
+    if present_div is None:
+        return []
 
     best_rows: list[list[str]] = []
     best_score = -1
 
-    for root in search_roots:
-        if root is None:
+    for tbl in present_div.find_all("table"):
+        # Skip wrapper tables containing nested tables
+        if tbl.find("table"):
             continue
-        for tbl in root.find_all("table"):
-            # Skip wrapper tables containing nested tables
-            if tbl.find("table"):
-                continue
-            # If searching full document fallback, skip Past Performance section
-            if present_div is None and tbl.find_parent(id="divProfile_Past") is not None:
-                continue
 
-            rows: list[list[str]] = []
-            for tr in tbl.find_all("tr"):
-                cells = [
-                    re.sub(r"\s+", " ", td.get_text(" ", strip=True)).strip()
-                    for td in tr.find_all(["td", "th"])
-                ]
-                if cells:
-                    rows.append(cells)
+        rows: list[list[str]] = []
+        for tr in tbl.find_all("tr"):
+            cells = [
+                re.sub(r"\s+", " ", td.get_text(" ", strip=True)).strip()
+                for td in tr.find_all(["td", "th"])
+            ]
+            if cells:
+                rows.append(cells)
 
-            if len(rows) < 2:
-                continue
+        if len(rows) < 2:
+            continue
 
-            head_text = " ".join(" ".join(r) for r in rows[:3]).lower()
-            if (
-                ("subject" in head_text or "course" in head_text)
-                and ("held" in head_text or "conduct" in head_text or "total" in head_text)
-                and ("attend" in head_text or "present" in head_text)
-            ):
-                parsed_try = parse_ecap_table("", rows, "TEST")
-                score = len(parsed_try["subjects"])
-                if score > best_score:
-                    best_score = score
-                    best_rows = rows
+        head_text = " ".join(" ".join(r) for r in rows[:3]).lower()
+        if (
+            ("subject" in head_text or "course" in head_text)
+            and ("held" in head_text or "conduct" in head_text or "total" in head_text)
+            and ("attend" in head_text or "present" in head_text)
+        ):
+            parsed_try = parse_ecap_table("", rows, "TEST")
+            score = len(parsed_try["subjects"])
+            if score > best_score:
+                best_score = score
+                best_rows = rows
 
     return best_rows
 
 
 def parse_profile_html(profile_html: str, roll: str) -> tuple[dict[str, Any], list[list[str]]]:
-    """Parse decoded StudentProfile HTML into normalized attendance payload."""
+    """Strip all non-attendance ECAP sections immediately and return strictly Roll Number, Name, and Present Attendance."""
     soup = BeautifulSoup(profile_html, "lxml")
-    plain_text = soup.get_text(" ", strip=True)
 
-    if re.search(r"invalid\s+roll\s*number|no\s+records?\s+found|not\s+found", plain_text, re.I) and len(plain_text) < 250:
-        raise HTTPException(
-            status_code=404,
-            detail=f"No attendance record found for Roll Number {roll}. Please check the Roll Number.",
-        )
+    # 1. Immediately destroy all sensitive/unrelated sections & student photo tags from memory
+    for section_id in STRIPPED_SECTION_IDS:
+        sec = soup.find(id=section_id)
+        if sec is not None:
+            sec.decompose()
+    for img in soup.find_all("img"):
+        img.decompose()
 
-    bio_meta = extract_bio_metadata(soup)
+    # Check short error responses (e.g. "Invalid rollnumber !") before stripping BioData
+    if soup.find(id="divProfile_Present") is None and soup.find(id="divProfile_BioData") is None:
+        short_text = soup.get_text(" ", strip=True)
+        if re.search(r"invalid\s+roll\s*number|no\s+records?\s+found|not\s+found", short_text, re.I) and len(short_text) < 250:
+            raise HTTPException(
+                status_code=404,
+                detail=f"No attendance record found for Roll Number {roll}. Please check the Roll Number.",
+            )
+
+    # 2. Extract ONLY Roll Number + Name from BioData (and decompose BioData immediately)
+    bio_meta = extract_bio_name_only(soup)
+
+    # 3. Extract ONLY current semester attendance rows from PERFORMANCE (Present)
     rows = extract_present_attendance_rows(soup)
 
     if not rows:
@@ -598,7 +691,7 @@ def parse_profile_html(profile_html: str, roll: str) -> tuple[dict[str, Any], li
             detail=f"Could not find current semester attendance table for Roll Number {roll}.",
         )
 
-    data = parse_ecap_table(plain_text, rows, roll, bio_meta=bio_meta)
+    data = parse_ecap_table("", rows, roll, bio_meta=bio_meta)
     if not data["subjects"]:
         raise HTTPException(
             status_code=404,
@@ -608,7 +701,7 @@ def parse_profile_html(profile_html: str, roll: str) -> tuple[dict[str, Any], li
 
 
 class EcapSession:
-    """Single reusable authenticated HTTP session to SRIT WebPros ECAP."""
+    """Single reusable authenticated HTTP session locked strictly to SRIT ECAP StudentProfile."""
 
     def __init__(self, session_id: int) -> None:
         self.session_id = session_id
@@ -625,6 +718,32 @@ class EcapSession:
     async def close(self) -> None:
         await self.client.aclose()
 
+    async def _safe_request(
+        self,
+        method: str,
+        url: str,
+        *,
+        follow_redirects: bool = False,
+        require_profile_method: bool = False,
+        **kwargs: Any,
+    ) -> httpx.Response:
+        """Validate every upstream URL and every redirect hop against the strict ECAP allowlist."""
+        current_url = assert_allowed_ecap_url(url, require_profile_method=require_profile_method)
+        resp = await self.client.request(method, current_url, **kwargs)
+        if not follow_redirects:
+            return resp
+
+        hops = 0
+        while resp.status_code in (301, 302, 303, 307, 308) and hops < 3:
+            location = resp.headers.get("location")
+            if not location:
+                break
+            next_url = urljoin(str(resp.url), location)
+            assert_allowed_ecap_url(next_url)
+            resp = await self.client.get(next_url)
+            hops += 1
+        return resp
+
     def _looks_like_session_expired(self, resp: httpx.Response) -> bool:
         if resp.status_code in (301, 302, 303, 307, 308, 401, 403):
             return True
@@ -639,12 +758,19 @@ class EcapSession:
         return False
 
     async def login(self) -> tuple[bool, str]:
-        """Authenticate via pure HTTP POST and discover the StudentProfile AjaxPro endpoint."""
+        """Authenticate via pure HTTP POST and discover strictly the StudentProfile AjaxPro endpoint."""
+        portal_user, portal_pass = get_portal_credentials()
+        if not portal_user or not portal_pass:
+            raise HTTPException(
+                status_code=503,
+                detail="Attendance service is not configured yet. Please contact the Author.",
+            )
+
         self.authenticated = False
         self.ashx_url = None
         self.client.cookies.clear()
 
-        login_get = await self.client.get(LOGIN_URL, follow_redirects=True)
+        login_get = await self._safe_request("GET", LOGIN_URL, follow_redirects=True)
         if login_get.status_code != 200:
             return False, f"SRIT portal login page returned HTTP {login_get.status_code}."
 
@@ -658,11 +784,11 @@ class EcapSession:
                 form_data[name] = hidden.get("value", "")
 
         aes_key = extract_aes_key_from_html(login_html)
-        encrypted_pass = encrypt_ecap_password(PORTAL_PASS, aes_key=aes_key)
+        encrypted_pass = encrypt_ecap_password(portal_pass, aes_key=aes_key)
 
         form_data.update(
             {
-                "txtId1": PORTAL_USER,
+                "txtId1": portal_user,
                 "txtPwd1": encrypted_pass,
                 "hdnpwd1": encrypted_pass,
                 "imgBtn1.x": "15",
@@ -670,7 +796,8 @@ class EcapSession:
             }
         )
 
-        post_resp = await self.client.post(
+        post_resp = await self._safe_request(
+            "POST",
             str(login_get.url),
             data=form_data,
             headers={
@@ -683,32 +810,26 @@ class EcapSession:
         final_url = str(post_resp.url).lower()
         has_auth_cookie = any(c.name.lower() == "frmauth" for c in self.client.cookies.jar)
         if not has_auth_cookie and "main.aspx" not in final_url:
-            post_soup = BeautifulSoup(post_resp.text, "lxml")
-            err_texts = []
-            for el in post_soup.find_all(["span", "font", "label"]):
-                txt = re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
-                if txt and len(txt) < 120 and re.search(r"invalid|incorrect|wrong|error|locked|failed", txt, re.I):
-                    err_texts.append(txt)
-            reason = " | ".join(dict.fromkeys(err_texts[:3])) or "Portal stayed on login page."
-            return False, f"Portal login failed: {reason}"
+            return False, "Portal authentication failed. Please verify ECAP credentials in Render."
 
         profile_url = urljoin(PORTAL_BASE_URL, STUDENT_PROFILE_PATH)
-        prof_resp = await self.client.get(profile_url, follow_redirects=True)
+        prof_resp = await self._safe_request("GET", profile_url, follow_redirects=True)
         if prof_resp.status_code != 200 or "default.aspx" in str(prof_resp.url).lower():
-            return False, "Logged in to SRIT portal, but could not load StudentProfile.aspx."
+            return False, "Logged in to SRIT portal, but could not load StudentProfile."
 
         m = re.search(r"src=[\"']([^\"']*StudentProfile[^\"']*\.ashx)[\"']", prof_resp.text, re.I)
         if not m:
-            return False, "StudentProfile Ajax endpoint (.ashx) not found on portal page."
+            return False, "StudentProfile Ajax endpoint not found on portal page."
 
-        self.ashx_url = urljoin(str(prof_resp.url), m.group(1))
+        discovered_url = assert_allowed_ecap_url(urljoin(str(prof_resp.url), m.group(1)))
+        self.ashx_url = discovered_url
         self.authenticated = True
         self.last_login_at = time.monotonic()
-        logger.info("ECAP session #%d authenticated (endpoint=%s)", self.session_id, self.ashx_url)
+        logger.info("ECAP session #%d authenticated (StudentProfile locked)", self.session_id)
         return True, ""
 
     async def fetch_profile_html(self, roll: str) -> str:
-        """Fetch raw StudentProfile HTML for a roll number, auto-reauthenticating once on expiry."""
+        """Fetch raw StudentProfile HTML strictly via ShowStudentProfileNew (isImageDisplay=false)."""
         if not self.authenticated or not self.ashx_url:
             ok, reason = await self.login()
             if not ok:
@@ -722,7 +843,13 @@ class EcapSession:
 
         for attempt in range(2):
             endpoint = f"{self.ashx_url}?_method=ShowStudentProfileNew&_session=rw"
-            resp = await self.client.post(endpoint, content=payload.encode("utf-8"), headers=headers)
+            resp = await self._safe_request(
+                "POST",
+                endpoint,
+                require_profile_method=True,
+                content=payload.encode("utf-8"),
+                headers=headers,
+            )
 
             if self._looks_like_session_expired(resp):
                 if attempt == 0:
@@ -736,7 +863,7 @@ class EcapSession:
             if resp.status_code != 200:
                 raise HTTPException(
                     status_code=502,
-                    detail=f"SRIT portal returned HTTP {resp.status_code}. Please try again.",
+                    detail="SRIT portal is temporarily unavailable. Please try again.",
                 )
 
             decoded = decode_ajaxpro_response(resp.text)
@@ -815,9 +942,12 @@ class EcapSessionPool:
             if ok and roll:
                 clean_roll = validate_roll_number(roll)
                 profile_html = await session.fetch_profile_html(clean_roll)
-                parsed, raw_rows = parse_profile_html(profile_html, clean_roll)
-                result["raw_rows"] = raw_rows
-                result["parsed"] = parsed
+                parsed, _raw_rows = parse_profile_html(profile_html, clean_roll)
+                result["parsed"] = {
+                    "rollNumber": parsed["rollNumber"],
+                    "name": parsed["name"],
+                    "subjectCount": len(parsed["subjects"]),
+                }
             return result
         finally:
             self.release(session)
@@ -889,11 +1019,13 @@ def _is_https_request(request: Request) -> bool:
 
 
 def _author_status_payload() -> dict[str, Any]:
+    portal_user, portal_pass = get_portal_credentials()
     return {
         "status": "ok",
         "service": "SRIT Attendance Tracker",
         "version": APP_VERSION,
         "engine": "async-httpx",
+        "portalConfigured": bool(portal_user and portal_pass),
         "uptimeSeconds": int(time.monotonic() - STARTED_AT),
         "memoryRssMb": get_memory_rss_mb(),
         "pool": session_pool.stats(),
@@ -905,12 +1037,14 @@ def _author_status_payload() -> dict[str, Any]:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    portal_user, portal_pass = get_portal_credentials()
     logger.info(
-        "Starting SRIT Attendance Tracker %s (pool=%d, cache_ttl=%ds, cache_max=%d, admin_configured=%s, rss=%.1fMB)",
+        "Starting SRIT Attendance Tracker %s (pool=%d, cache_ttl=%ds, rate=%d/m, portal_configured=%s, admin_configured=%s, rss=%.1fMB)",
         APP_VERSION,
         SESSION_POOL_SIZE,
         CACHE_TTL_SECONDS,
-        CACHE_MAX_ENTRIES,
+        RATE_LIMIT_PER_MINUTE,
+        bool(portal_user and portal_pass),
         bool(get_admin_secret()),
         get_memory_rss_mb(),
     )
@@ -919,15 +1053,34 @@ async def lifespan(_app: FastAPI):
     logger.info("Shutdown complete: all ECAP HTTP sessions closed.")
 
 
-app = FastAPI(title="SRIT Attendance Tracker API", version=APP_VERSION, lifespan=lifespan)
+app = FastAPI(
+    title="SRIT Attendance Tracker API",
+    version=APP_VERSION,
+    lifespan=lifespan,
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
+)
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    response.headers.setdefault("X-Robots-Tag", "noindex, nofollow")
+    return response
+
 
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["*"],
+    allow_headers=["Content-Type", "X-Admin-Key"],
 )
 
 
@@ -973,6 +1126,7 @@ def health_check(request: Request):
 
 @app.post("/api/admin/login")
 def admin_login(req: AuthorLoginRequest, request: Request):
+    enforce_same_origin(request, allow_author_bypass=False)
     allowed, retry_after = admin_login_limiter.allow(get_client_ip(request))
     if not allowed:
         raise HTTPException(
@@ -1012,6 +1166,7 @@ def admin_login(req: AuthorLoginRequest, request: Request):
 
 @app.post("/api/admin/logout")
 def admin_logout(request: Request):
+    enforce_same_origin(request)
     resp = JSONResponse(
         content={"ok": True, "isAuthor": False},
         headers={"Cache-Control": "no-store"},
@@ -1031,6 +1186,7 @@ def admin_status(request: Request):
 
 @app.post("/api/admin/config")
 def admin_update_config(req: AdminConfigUpdate, request: Request):
+    enforce_same_origin(request)
     require_author(request)
     runtime_config.update(req)
     logger.info(
@@ -1047,6 +1203,7 @@ def admin_update_config(req: AdminConfigUpdate, request: Request):
 
 @app.post("/api/admin/cache/clear")
 def admin_clear_cache(request: Request):
+    enforce_same_origin(request)
     require_author(request)
     cleared = attendance_cache.clear()
     logger.info("Author cleared %d cached attendance entries", cleared)
@@ -1058,6 +1215,7 @@ def admin_clear_cache(request: Request):
 
 @app.post("/api/admin/sessions/reset")
 async def admin_reset_sessions(request: Request):
+    enforce_same_origin(request)
     require_author(request)
     closed = await session_pool.reset_idle()
     logger.info("Author reset %d idle ECAP sessions", closed)
@@ -1069,17 +1227,20 @@ async def admin_reset_sessions(request: Request):
 
 @app.get("/api/diagnose")
 async def diagnose_portal(request: Request, roll: Optional[str] = Query(default=None)):
-    """Author-only diagnostic endpoint (never exposes credentials) to verify HTTP auth & parsed rows."""
+    """Author-only diagnostic endpoint (never exposes credentials or raw HTML)."""
     require_author(request)
     try:
-        return await session_pool.diagnose(roll=roll)
+        return JSONResponse(
+            content=await session_pool.diagnose(roll=roll),
+            headers={"Cache-Control": "no-store"},
+        )
     except HTTPException:
         raise
     except httpx.TimeoutException:
         raise HTTPException(status_code=504, detail="SRIT portal timed out during diagnostics.")
-    except Exception as e:
+    except Exception:
         logger.exception("Diagnostics error")
-        raise HTTPException(status_code=500, detail=f"Diagnostic error: {str(e)}")
+        raise HTTPException(status_code=500, detail="Diagnostic check failed.")
 
 
 async def _fetch_and_cache(roll: str) -> dict[str, Any]:
@@ -1091,6 +1252,7 @@ async def _fetch_and_cache(roll: str) -> dict[str, Any]:
 @app.post("/api/attendance")
 async def fetch_attendance(req: AttendanceRequest, request: Request):
     author = is_author_request(request)
+    enforce_same_origin(request, allow_author_bypass=True)
 
     if runtime_config.maintenance_mode and not author:
         raise HTTPException(
@@ -1116,11 +1278,14 @@ async def fetch_attendance(req: AttendanceRequest, request: Request):
         cached = attendance_cache.get(roll)
         if cached is not None:
             payload, age_seconds = cached
-            return {
-                **payload,
-                "cached": True,
-                "cacheAgeSeconds": age_seconds,
-            }
+            return JSONResponse(
+                content={
+                    **payload,
+                    "cached": True,
+                    "cacheAgeSeconds": age_seconds,
+                },
+                headers={"Cache-Control": "no-store"},
+            )
 
     # 2. Singleflight deduplication: coalesce simultaneous requests for the same roll number
     task = in_flight_requests.get(roll)
@@ -1140,11 +1305,14 @@ async def fetch_attendance(req: AttendanceRequest, request: Request):
 
     try:
         data = await asyncio.shield(task)
-        return {
-            **data,
-            "cached": False,
-            "cacheAgeSeconds": 0,
-        }
+        return JSONResponse(
+            content={
+                **data,
+                "cached": False,
+                "cacheAgeSeconds": 0,
+            },
+            headers={"Cache-Control": "no-store"},
+        )
     except HTTPException:
         raise
     except httpx.TimeoutException:
@@ -1152,12 +1320,12 @@ async def fetch_attendance(req: AttendanceRequest, request: Request):
             status_code=504,
             detail="SRIT portal took too long to respond. Please try again in a few seconds.",
         )
-    except httpx.HTTPError as e:
-        logger.warning("Upstream HTTP error for %s: %s", roll, e)
+    except httpx.HTTPError:
+        logger.warning("Upstream HTTP error while fetching attendance")
         raise HTTPException(
             status_code=502,
             detail="Could not connect to the SRIT ECAP portal. Please try again shortly.",
         )
-    except Exception as e:
-        logger.exception("Unexpected sync error for %s", roll)
-        raise HTTPException(status_code=500, detail=f"Sync error: {str(e)}")
+    except Exception:
+        logger.exception("Unexpected sync error")
+        raise HTTPException(status_code=500, detail="Unexpected sync error. Please try again.")
