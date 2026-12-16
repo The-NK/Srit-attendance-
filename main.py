@@ -83,7 +83,7 @@ USER_AGENT = (
 
 FAVICON_SVG = (
     "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
-    "<rect width='64' height='64' rx='16' fill='#4f46e5'/>"
+    "<rect width='64' height='64' rx='16' fill='#1857c0'/>"
     "<text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' "
     "font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='#fff'>4G</text>"
     "</svg>"
