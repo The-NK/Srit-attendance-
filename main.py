@@ -52,12 +52,14 @@ STRIPPED_SECTION_IDS = (
     "divProfile_DisciplinaryAction",
 )
 
-APP_VERSION = "4.2-hardened-profile-only"
+APP_VERSION = "4.3-stale-session-fix"
 STARTED_AT = time.monotonic()
 
 SESSION_POOL_SIZE = max(1, min(10, int(os.getenv("ECAP_SESSION_POOL_SIZE", "4"))))
 SESSION_ACQUIRE_TIMEOUT = float(os.getenv("ECAP_ACQUIRE_TIMEOUT", "25"))
 UPSTREAM_TIMEOUT = float(os.getenv("ECAP_UPSTREAM_TIMEOUT", "20"))
+SESSION_IDLE_TTL_SECONDS = max(60, int(os.getenv("ECAP_SESSION_IDLE_TTL", "900")))
+SESSION_MAX_AGE_SECONDS = max(300, int(os.getenv("ECAP_SESSION_MAX_AGE", "3600")))
 CACHE_TTL_SECONDS = max(0, int(os.getenv("CACHE_TTL_SECONDS", "300")))
 CACHE_MAX_ENTRIES = max(50, int(os.getenv("CACHE_MAX_ENTRIES", "1000")))
 RATE_LIMIT_PER_MINUTE = max(5, int(os.getenv("RATE_LIMIT_PER_MINUTE", "15")))
@@ -707,16 +709,35 @@ class EcapSession:
         self.session_id = session_id
         self.client = httpx.AsyncClient(
             follow_redirects=False,
-            timeout=httpx.Timeout(connect=10.0, read=UPSTREAM_TIMEOUT, write=10.0, pool=10.0),
+            timeout=httpx.Timeout(connect=15.0, read=UPSTREAM_TIMEOUT, write=10.0, pool=10.0),
             limits=httpx.Limits(max_connections=4, max_keepalive_connections=2, keepalive_expiry=90.0),
             headers={"User-Agent": USER_AGENT},
         )
         self.authenticated = False
         self.ashx_url: Optional[str] = None
         self.last_login_at: float = 0.0
+        self.last_used_at: float = 0.0
 
     async def close(self) -> None:
         await self.client.aclose()
+
+    def _invalidate(self) -> None:
+        self.authenticated = False
+        self.ashx_url = None
+        self.last_login_at = 0.0
+        self.last_used_at = 0.0
+        self.client.cookies.clear()
+
+    def _needs_proactive_refresh(self) -> bool:
+        if not self.authenticated or not self.ashx_url:
+            return True
+        now = time.monotonic()
+        # IIS ASP.NET SessionState expires after ~20m idle even while frmAuth stays valid
+        if self.last_used_at and (now - self.last_used_at) >= SESSION_IDLE_TTL_SECONDS:
+            return True
+        if self.last_login_at and (now - self.last_login_at) >= SESSION_MAX_AGE_SECONDS:
+            return True
+        return False
 
     async def _safe_request(
         self,
@@ -750,10 +771,26 @@ class EcapSession:
         loc = (resp.headers.get("location") or "").lower()
         if "default.aspx" in loc or "login" in loc:
             return True
-        body_prefix = resp.text[:400].lower()
+        raw = resp.text.strip()
+        if not raw or raw.lower() in ("null", "undefined", "''", '""'):
+            return True
+        body_prefix = raw[:500].lower()
+        # IIS returns HTTP 200 with AjaxPro r.error/NullReferenceException when ASP.NET_SessionId expires
+        if (
+            "ajax_error" in body_prefix
+            or "r.error" in body_prefix
+            or "nullreferenceexception" in body_prefix
+            or "object reference not set" in body_prefix
+            or "session expired" in body_prefix
+            or "server error in" in body_prefix
+        ):
+            return True
         if "object moved" in body_prefix and "default.aspx" in body_prefix:
             return True
         if "<form" in body_prefix and "txtpwd1" in body_prefix:
+            return True
+        # Valid AjaxPro string payloads from ShowStudentProfileNew are JS-quoted strings ('...')
+        if not (raw.startswith("'") or raw.startswith('"')):
             return True
         return False
 
@@ -766,9 +803,7 @@ class EcapSession:
                 detail="Attendance service is not configured yet. Please contact the Author.",
             )
 
-        self.authenticated = False
-        self.ashx_url = None
-        self.client.cookies.clear()
+        self._invalidate()
 
         login_get = await self._safe_request("GET", LOGIN_URL, follow_redirects=True)
         if login_get.status_code != 200:
@@ -822,15 +857,17 @@ class EcapSession:
             return False, "StudentProfile Ajax endpoint not found on portal page."
 
         discovered_url = assert_allowed_ecap_url(urljoin(str(prof_resp.url), m.group(1)))
+        now = time.monotonic()
         self.ashx_url = discovered_url
         self.authenticated = True
-        self.last_login_at = time.monotonic()
+        self.last_login_at = now
+        self.last_used_at = now
         logger.info("ECAP session #%d authenticated (StudentProfile locked)", self.session_id)
         return True, ""
 
     async def fetch_profile_html(self, roll: str) -> str:
         """Fetch raw StudentProfile HTML strictly via ShowStudentProfileNew (isImageDisplay=false)."""
-        if not self.authenticated or not self.ashx_url:
+        if self._needs_proactive_refresh():
             ok, reason = await self.login()
             if not ok:
                 raise HTTPException(status_code=502, detail=reason)
@@ -852,8 +889,9 @@ class EcapSession:
             )
 
             if self._looks_like_session_expired(resp):
+                self._invalidate()
                 if attempt == 0:
-                    logger.info("ECAP session #%d expired; re-authenticating...", self.session_id)
+                    logger.info("ECAP session #%d stale/expired (HTTP %d); re-authenticating...", self.session_id, resp.status_code)
                     ok, reason = await self.login()
                     if not ok:
                         raise HTTPException(status_code=502, detail=reason)
@@ -861,22 +899,30 @@ class EcapSession:
                 raise HTTPException(status_code=502, detail="SRIT portal session expired. Please try again.")
 
             if resp.status_code != 200:
+                self._invalidate()
                 raise HTTPException(
                     status_code=502,
                     detail="SRIT portal is temporarily unavailable. Please try again.",
                 )
 
             decoded = decode_ajaxpro_response(resp.text)
-            if not decoded.strip():
+            decoded_low = decoded.lower()
+            looks_valid_profile = ("divprofile_present" in decoded_low) or ("divprofile_biodata" in decoded_low)
+            looks_not_found = bool(re.search(r"invalid\s+roll\s*number|no\s+records?\s+found|not\s+found", decoded_low))
+            if not decoded.strip() or (not looks_valid_profile and not looks_not_found):
+                self._invalidate()
                 if attempt == 0:
+                    logger.info("ECAP session #%d returned unexpected profile payload; re-authenticating...", self.session_id)
                     ok, reason = await self.login()
                     if not ok:
                         raise HTTPException(status_code=502, detail=reason)
                     continue
-                raise HTTPException(status_code=502, detail="SRIT portal returned an empty response.")
+                raise HTTPException(status_code=502, detail="SRIT portal returned an unexpected response. Please try again.")
 
+            self.last_used_at = time.monotonic()
             return decoded
 
+        self._invalidate()
         raise HTTPException(status_code=502, detail="Failed to retrieve attendance from SRIT portal.")
 
 
