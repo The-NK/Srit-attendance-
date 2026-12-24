@@ -332,3 +332,36 @@ def test_ppt_generator_slide_counts_tones_seminar_link_and_pptx_export(client):
     assert "Federated Learning" in txt3
     assert "Marks Obtained" not in txt3
     assert "Signature of the Faculty" not in txt3
+
+
+def test_gemini_aq_key_dual_gateway_fallback(monkeypatch):
+    import asyncio
+    import httpx
+    import portal.ai_provider as ai_mod
+
+    monkeypatch.setenv("GEMINI_API_KEY", "AQ.SyntheticTestKeyForGatewayFallback12345")
+    monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
+    ai_mod._gemini_gateway_cache.clear()
+
+    called_urls = []
+
+    async def fake_post(client, base_url, model, api_key, body):
+        called_urls.append(base_url)
+        if base_url == ai_mod.GEMINI_STUDIO_BASE:
+            return httpx.Response(403, json={"error": {"status": "PERMISSION_DENIED"}})
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": [{"text": '{"ok": true}'}]}}]},
+        )
+
+    monkeypatch.setattr(ai_mod, "_post_gemini_generate", fake_post)
+    out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
+    assert out == {"ok": True}
+    assert called_urls == [ai_mod.GEMINI_STUDIO_BASE, ai_mod.GEMINI_VERTEX_EXPRESS_BASE]
+
+    # Second call uses cached Vertex gateway directly without wasting a 403 probe!
+    called_urls.clear()
+    out2 = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
+    assert out2 == {"ok": True}
+    assert called_urls == [ai_mod.GEMINI_VERTEX_EXPRESS_BASE]
+

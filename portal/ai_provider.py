@@ -37,9 +37,19 @@ class AIProviderError(Exception):
         self.status_code = status_code
 
 
+# Cache discovered Gemini gateway ("studio" or "vertex") keyed by SHA-256 prefix of API key
+_gemini_gateway_cache: dict[str, str] = {}
+GEMINI_STUDIO_BASE = "https://generativelanguage.googleapis.com/v1beta"
+GEMINI_VERTEX_EXPRESS_BASE = "https://aiplatform.googleapis.com/v1beta1/publishers/google"
+
+
+def _get_gemini_api_key() -> str:
+    return (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+
+
 def get_ai_provider_status() -> dict[str, Any]:
     pref = os.getenv("AI_PROVIDER", "auto").strip().lower()
-    has_gemini = bool(os.getenv("GEMINI_API_KEY", "").strip())
+    has_gemini = bool(_get_gemini_api_key())
     has_openai = bool(os.getenv("OPENAI_API_KEY", "").strip())
 
     active = None
@@ -67,6 +77,24 @@ def get_ai_provider_status() -> dict[str, Any]:
     }
 
 
+async def _post_gemini_generate(
+    client: httpx.AsyncClient,
+    base_url: str,
+    model: str,
+    api_key: str,
+    body: dict[str, Any],
+) -> httpx.Response:
+    url = f"{base_url.rstrip('/')}/models/{model}:generateContent"
+    return await client.post(
+        url,
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": api_key,
+        },
+        json=body,
+    )
+
+
 async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 35.0) -> dict[str, Any]:
     status = get_ai_provider_status()
     if not status["configured"]:
@@ -83,20 +111,35 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
     try:
         async with httpx.AsyncClient(timeout=timeout) as client:
             if provider == "gemini":
-                api_key = os.getenv("GEMINI_API_KEY", "").strip()
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-                resp = await client.post(
-                    url,
-                    params={"key": api_key},
-                    json={
-                        "systemInstruction": {"parts": [{"text": system_prompt}]},
-                        "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-                        "generationConfig": {
-                            "temperature": 0.35,
-                            "responseMimeType": "application/json",
-                        },
+                api_key = _get_gemini_api_key()
+                body = {
+                    "systemInstruction": {"parts": [{"text": system_prompt}]},
+                    "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+                    "generationConfig": {
+                        "temperature": 0.35,
+                        "responseMimeType": "application/json",
                     },
-                )
+                }
+                custom_base = os.getenv("GEMINI_BASE_URL", "").strip()
+                if custom_base:
+                    resp = await _post_gemini_generate(client, custom_base, model, api_key, body)
+                else:
+                    import hashlib
+
+                    key_fp = hashlib.sha256(api_key.encode("utf-8")).hexdigest()[:16]
+                    cached_gw = _gemini_gateway_cache.get(key_fp)
+                    primary = GEMINI_VERTEX_EXPRESS_BASE if cached_gw == "vertex" else GEMINI_STUDIO_BASE
+                    secondary = GEMINI_STUDIO_BASE if cached_gw == "vertex" else GEMINI_VERTEX_EXPRESS_BASE
+
+                    resp = await _post_gemini_generate(client, primary, model, api_key, body)
+                    if resp.status_code in (401, 403) and api_key.startswith("AQ."):
+                        alt_resp = await _post_gemini_generate(client, secondary, model, api_key, body)
+                        if alt_resp.status_code < 400 or alt_resp.status_code == 429:
+                            resp = alt_resp
+                            _gemini_gateway_cache[key_fp] = "studio" if secondary == GEMINI_STUDIO_BASE else "vertex"
+                    elif resp.status_code < 400:
+                        _gemini_gateway_cache[key_fp] = "vertex" if primary == GEMINI_VERTEX_EXPRESS_BASE else "studio"
+
                 if resp.status_code == 429:
                     raise AIProviderError("AI provider rate limit reached. Please retry in a moment.", "AI_RATE_LIMIT", 429)
                 if resp.status_code >= 400:
