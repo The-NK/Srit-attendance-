@@ -80,4 +80,21 @@ def build_portal_router() -> APIRouter:
         media = "text/css; charset=utf-8" if safe.endswith(".css") else "application/javascript; charset=utf-8"
         return FileResponse(target, media_type=media, headers={"Cache-Control": "no-cache"})
 
+    @root.get("/static/tools/assets/{filename}")
+    def serve_tools_image_asset(filename: str):
+        safe = Path(filename).name
+        ext = Path(safe).suffix.lower()
+        media_map = {
+            ".png": "image/png",
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".webp": "image/webp",
+        }
+        if safe != filename or ext not in media_map:
+            raise HTTPException(status_code=404, detail="Not found.")
+        target = TOOLS_STATIC_DIR / "assets" / safe
+        if not target.exists() or not target.is_file():
+            raise HTTPException(status_code=404, detail="Not found.")
+        return FileResponse(target, media_type=media_map[ext], headers={"Cache-Control": "public, max-age=86400"})
+
     return root

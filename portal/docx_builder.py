@@ -34,6 +34,10 @@ COLOR_COLLEGE_BROWN = RGBColor(0x6E, 0x2B, 0x22)
 COLOR_MUTED = RGBColor(0x55, 0x55, 0x55)
 COLOR_BLACK = RGBColor(0x00, 0x00, 0x00)
 
+DEFAULT_ASSETS_DIR = Path(__file__).resolve().parent.parent / "static" / "tools" / "assets"
+DEFAULT_SRIT_LOGO = DEFAULT_ASSETS_DIR / "srit_logo.png"
+DEFAULT_SRIT_LETTERHEAD = DEFAULT_ASSETS_DIR / "srit_letterhead.png"
+
 
 def _set_cell_borders(cell, color: str = "222222", sz: str = "6", val: str = "single") -> None:
     tcPr = cell._tc.get_or_add_tcPr()
@@ -252,15 +256,17 @@ def _add_body_paragraph(
 
 def _add_logo_or_monogram(doc: Document, inst: dict[str, Any], font_name: str) -> None:
     logo_path = get_asset_path(inst.get("logoAssetId"))
+    if (not logo_path or not Path(logo_path).exists()) and DEFAULT_SRIT_LOGO.exists():
+        logo_path = str(DEFAULT_SRIT_LOGO)
     if logo_path and Path(logo_path).exists():
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.paragraph_format.space_before = Pt(8)
-        p.paragraph_format.space_after = Pt(8)
+        p.paragraph_format.space_before = Pt(6)
+        p.paragraph_format.space_after = Pt(6)
         p.add_run().add_picture(logo_path, width=Inches(1.15))
         return
 
-    # Clean, restrained institutional text mark (never fakes an official graphic seal)
+    # Clean, restrained institutional text mark (fallback only if image asset unavailable)
     tbl = doc.add_table(rows=1, cols=1)
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     tbl.autofit = False
@@ -294,12 +300,14 @@ def _add_logo_or_monogram(doc: Document, inst: dict[str, Any], font_name: str) -
 
 def _add_letterhead_banner(doc: Document, inst: dict[str, Any], font_name: str) -> None:
     lh_path = get_asset_path(inst.get("letterheadAssetId"))
+    if (not lh_path or not Path(lh_path).exists()) and DEFAULT_SRIT_LETTERHEAD.exists():
+        lh_path = str(DEFAULT_SRIT_LETTERHEAD)
     if lh_path and Path(lh_path).exists():
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(12)
-        p.add_run().add_picture(lh_path, width=Inches(6.3))
+        p.paragraph_format.space_after = Pt(10)
+        p.add_run().add_picture(lh_path, width=Inches(6.45))
         return
 
     tbl = doc.add_table(rows=1, cols=1)

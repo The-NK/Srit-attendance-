@@ -91,6 +91,9 @@ def test_mini_project_docx_contract_and_pageref_convergence(client):
     for bad in FORBIDDEN_SAMPLES:
         assert bad not in text
 
+    # Official SRIT logo embedded on Cover + Certificate
+    assert len(doc.inline_shapes) >= 2
+
     # OOXML PAGEREF + updateFields present
     assert "PAGEREF " in xml
     assert "PAGE" in doc.sections[0].footer._element.xml
@@ -165,6 +168,8 @@ def test_case_study_docx_contract(client):
     # Letter page dimensions (8.5 x 11.0 in)
     assert abs(doc.sections[0].page_width.inches - 8.5) < 0.1
     assert abs(doc.sections[0].page_height.inches - 11.0) < 0.1
+    # Official SRIT letterhead banner + SRIT logo embedded on Cover
+    assert len(doc.inline_shapes) >= 2
 
     # 9-row Case Study metadata table (row 0 = Title of the Course, row 8 = Title of the Case study)
     meta_tbl = next(t for t in doc.tables if len(t.rows) == 9 and "Title of the Course" in t.rows[0].cells[0].text)
@@ -229,6 +234,8 @@ def test_seminar_docx_contract_photos_and_exif_stripping(client):
     doc0, text0, _ = _extract_docx_xml_and_text(exp_no_photos.content)
     assert "Photos:" not in text0
     assert "Geo tagged Photos:" not in text0
+    # Official SRIT letterhead banner + SRIT logo embedded on Cover even without photos
+    assert len(doc0.inline_shapes) >= 2
 
     # 13-row Seminar metadata table with DD-MM-YYYY formatted presentation date
     meta_tbl = next(t for t in doc0.tables if len(t.rows) == 13 and "Date of Presentation" in "\n".join(r.cells[0].text for r in t.rows))
@@ -268,7 +275,8 @@ def test_seminar_docx_contract_photos_and_exif_stripping(client):
     doc_reg, text_reg, _ = _extract_docx_xml_and_text(exp_reg.content)
     assert "Photos:" in text_reg
     assert "Geo tagged Photos:" not in text_reg
-    assert len(doc_reg.inline_shapes) >= 2
+    # 2 cover branding images (letterhead + logo) + 2 attached seminar photos
+    assert len(doc_reg.inline_shapes) >= 4
     # Photos section appears after Applications and before Evaluation Parameters
     assert text_reg.find("Applications") < text_reg.find("Photos:") < text_reg.find("Evaluation Parameters")
 
@@ -294,3 +302,18 @@ def test_seminar_docx_contract_photos_and_exif_stripping(client):
     assert sum(int(r.cells[1].text.strip()) for r in rubric.rows[1:]) == 10
     for r in rubric.rows[1:]:
         assert r.cells[2].text.strip() == ""
+
+
+def test_static_srit_branding_assets_served(client):
+    r_logo = client.get("/static/tools/assets/srit_logo.png")
+    assert r_logo.status_code == 200
+    assert r_logo.headers["content-type"].startswith("image/png")
+    assert len(r_logo.content) > 1000
+
+    r_lh = client.get("/static/tools/assets/srit_letterhead.png")
+    assert r_lh.status_code == 200
+    assert r_lh.headers["content-type"].startswith("image/png")
+    assert len(r_lh.content) > 5000
+
+    assert client.get("/static/tools/assets/nonexistent.png").status_code == 404
+    assert client.get("/static/tools/assets/assignments.js").status_code == 404

@@ -897,7 +897,8 @@ const AssignmentsApp = (() => {
           ${branchRec ? `<div style="font-weight:700;color:#2b542c;">${esc(branchRec.branch.toUpperCase())}</div>` : `<div style="color:#b91c1c;">[Select branch]</div>`}
           ${branchRec && branchRec.specialization ? `<div style="font-weight:700;color:#2b542c;">(${esc(branchRec.specialization.toUpperCase())})</div>` : ''}
           <div style="margin-top:8px;"><em>by</em><br/><strong>${esc(d.studentName || '[Student Name]')} (${esc(d.rollNumber || '[Roll Number]')})</strong></div>
-          <div style="margin-top:10px;font-weight:700;color:#1e5b7a;">${esc(branchRec ? branchRec.department.toUpperCase() : '')}</div>
+          <img src="/static/tools/assets/srit_logo.png" alt="SRIT Logo" style="height:68px;width:auto;margin:10px auto;display:block;" />
+          <div style="margin-top:6px;font-weight:700;color:#1e5b7a;">${esc(branchRec ? branchRec.department.toUpperCase() : '')}</div>
           <div style="font-weight:700;color:#6e2b22;">${esc(inst.name.toUpperCase())} (${esc(inst.status.toUpperCase())})</div>
           <div style="font-weight:700;margin-top:6px;">${esc(d.academicYear || '[Select academic year]')}</div>
         </div>
@@ -914,14 +915,12 @@ const AssignmentsApp = (() => {
       `;
     } else if (rt === 'caseStudy') {
       html += `
-        <div class="doc-center" style="border:1.5px solid #8b2518;padding:8px;margin-bottom:12px;">
-          <strong style="color:#6e2b22;">${esc(inst.name)}</strong><br/>
-          <span style="font-size:0.78rem;">${esc(inst.addressLine)}</span>
-        </div>
+        <img src="/static/tools/assets/srit_letterhead.png" alt="SRIT Letterhead" style="width:100%;height:auto;margin-bottom:12px;display:block;" />
         <div class="doc-center">
           <div style="font-style:italic;font-weight:700;">${esc(tpl.caseStudy.coverLine)}</div>
           <div style="font-weight:700;font-size:1.1rem;margin:6px 0;">“${esc(d.title || '[Case Study Title]')}”</div>
           <div><strong>${esc(d.studentName || '[Student Name]')} (${esc(d.rollNumber || '[Roll Number]')})</strong></div>
+          <img src="/static/tools/assets/srit_logo.png" alt="SRIT Logo" style="height:62px;width:auto;margin:8px auto;display:block;" />
           <div style="margin-top:4px;font-weight:700;">${esc(d.academicYear || '[Select academic year]')}</div>
         </div>
         <table>
@@ -930,14 +929,12 @@ const AssignmentsApp = (() => {
       `;
     } else {
       html += `
-        <div class="doc-center" style="border:1.5px solid #8b2518;padding:8px;margin-bottom:12px;">
-          <strong style="color:#6e2b22;">${esc(inst.name)}</strong><br/>
-          <span style="font-size:0.78rem;">${esc(inst.addressLine)}</span>
-        </div>
+        <img src="/static/tools/assets/srit_letterhead.png" alt="SRIT Letterhead" style="width:100%;height:auto;margin-bottom:12px;display:block;" />
         <div class="doc-center">
           <div style="font-style:italic;font-weight:700;">${esc(tpl.seminar.coverLine)}</div>
           <div style="font-weight:700;font-size:1.1rem;color:#99261e;margin:6px 0;">“${esc(d.title || '[Seminar Title]')}”</div>
           <div><strong>${esc(d.studentName || '[Student Name]')} (${esc(d.rollNumber || '[Roll Number]')})</strong></div>
+          <img src="/static/tools/assets/srit_logo.png" alt="SRIT Logo" style="height:62px;width:auto;margin:8px auto;display:block;" />
           <div style="margin-top:4px;font-weight:700;">${esc(d.academicYear || '[Select academic year]')}</div>
         </div>
         <table>
