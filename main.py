@@ -242,6 +242,7 @@ class AdminConfigUpdate(BaseModel):
     maintenanceMessage: Optional[str] = None
     announcement: Optional[str] = None
     studentFeatures: Optional[StudentFeaturesUpdate] = None
+    studentToolsEnabled: Optional[bool] = None
 
 
 class RuntimeConfig:
@@ -254,6 +255,7 @@ class RuntimeConfig:
             "Attendance tracker is temporarily paused for maintenance. Please check back shortly.",
         ).strip()[:240]
         self.announcement: str = os.getenv("DEFAULT_ANNOUNCEMENT", "").strip()[:300]
+        self.student_tools_enabled: bool = _env_bool("ENABLE_STUDENT_TOOLS", True)
         self.student_features: dict[str, bool] = {
             "manualPaste": _env_bool("ALLOW_STUDENT_MANUAL_PASTE", False),
             "addSubject": _env_bool("ALLOW_STUDENT_ADD_SUBJECT", False),
@@ -269,6 +271,8 @@ class RuntimeConfig:
             self.maintenance_message = msg or "Attendance tracker is temporarily paused for maintenance."
         if cfg.announcement is not None:
             self.announcement = cfg.announcement.strip()[:300]
+        if cfg.studentToolsEnabled is not None:
+            self.student_tools_enabled = bool(cfg.studentToolsEnabled)
         if cfg.studentFeatures is not None:
             for field in ("manualPaste", "addSubject", "exportImport", "demoStudent"):
                 val = getattr(cfg.studentFeatures, field)
@@ -282,6 +286,7 @@ class RuntimeConfig:
             "maintenanceMode": self.maintenance_mode,
             "maintenanceMessage": self.maintenance_message if self.maintenance_mode or is_author else "",
             "announcement": self.announcement,
+            "studentToolsEnabled": bool(self.student_tools_enabled and _env_bool("ENABLE_STUDENT_TOOLS", True)),
             "studentFeatures": dict(self.student_features),
         }
 
@@ -1125,7 +1130,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "X-Admin-Key"],
 )
 
@@ -1375,3 +1380,23 @@ async def fetch_attendance(req: AttendanceRequest, request: Request):
     except Exception:
         logger.exception("Unexpected sync error")
         raise HTTPException(status_code=500, detail="Unexpected sync error. Please try again.")
+
+
+def _mount_student_portal_if_enabled() -> None:
+    """Lazily mount the isolated SRIT Student Portal when ENABLE_STUDENT_TOOLS is enabled."""
+    if not _env_bool("ENABLE_STUDENT_TOOLS", True):
+        logger.info("Student Tools disabled via ENABLE_STUDENT_TOOLS=false; running Attendance-only mode.")
+        return
+    try:
+        from portal.router import build_portal_router, configure_tools_enabled_checker
+
+        configure_tools_enabled_checker(lambda: runtime_config.student_tools_enabled)
+        app.include_router(build_portal_router())
+        logger.info("Mounted SRIT Student Portal routes (/tools/*, /api/tools/*).")
+    except Exception:
+        # Attendance must stay online even if optional Student Tools fail to initialize.
+        logger.exception("Failed to mount Student Tools; Attendance Tracker remains fully active.")
+
+
+_mount_student_portal_if_enabled()
+

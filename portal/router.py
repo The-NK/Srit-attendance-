@@ -1,0 +1,83 @@
+import os
+from pathlib import Path
+from typing import Callable, Optional
+
+from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.responses import FileResponse
+
+from portal.auth import is_author
+from portal.db import init_db
+from portal.routes_assignments import router as assignments_router
+from portal.routes_assistant import router as assistant_router
+from portal.routes_notes import router as notes_router
+from portal.routes_ppt import router as ppt_router
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+TOOLS_STATIC_DIR = BASE_DIR / "static" / "tools"
+
+# Callable injected by main.py to check the live Author owner-switch
+_tools_enabled_checker: Optional[Callable[[], bool]] = None
+
+
+def configure_tools_enabled_checker(fn: Callable[[], bool]) -> None:
+    global _tools_enabled_checker
+    _tools_enabled_checker = fn
+
+
+def is_student_tools_enabled() -> bool:
+    if os.getenv("ENABLE_STUDENT_TOOLS", "true").strip().lower() in ("0", "false", "no", "off"):
+        return False
+    if _tools_enabled_checker is not None:
+        return bool(_tools_enabled_checker())
+    return True
+
+
+def _require_tools_enabled(request: Request) -> None:
+    if is_student_tools_enabled():
+        return
+    # Author can still inspect/configure tools when globally paused for students
+    if is_author(request):
+        return
+    raise HTTPException(
+        status_code=503,
+        detail="Student Tools are currently paused by the Author. Attendance Tracker remains available.",
+    )
+
+
+def build_portal_router() -> APIRouter:
+    """Build the isolated Student Portal router (lazy DB init only when mounted/used)."""
+    init_db()
+    root = APIRouter(dependencies=[Depends(_require_tools_enabled)])
+    root.include_router(assignments_router)
+    root.include_router(notes_router)
+    root.include_router(assistant_router)
+    root.include_router(ppt_router)
+
+    @root.get("/tools/assignments")
+    def serve_assignments_page():
+        return FileResponse(TOOLS_STATIC_DIR / "assignments.html", headers={"Cache-Control": "no-cache"})
+
+    @root.get("/tools/notes")
+    def serve_notes_page():
+        return FileResponse(TOOLS_STATIC_DIR / "notes.html", headers={"Cache-Control": "no-cache"})
+
+    @root.get("/tools/assistant")
+    def serve_assistant_page():
+        return FileResponse(TOOLS_STATIC_DIR / "assistant.html", headers={"Cache-Control": "no-cache"})
+
+    @root.get("/tools/ppt")
+    def serve_ppt_page():
+        return FileResponse(TOOLS_STATIC_DIR / "ppt.html", headers={"Cache-Control": "no-cache"})
+
+    @root.get("/static/tools/{filename}")
+    def serve_tools_asset(filename: str):
+        safe = Path(filename).name
+        if safe != filename or not safe.endswith((".css", ".js")):
+            raise HTTPException(status_code=404, detail="Not found.")
+        target = TOOLS_STATIC_DIR / safe
+        if not target.exists():
+            raise HTTPException(status_code=404, detail="Not found.")
+        media = "text/css; charset=utf-8" if safe.endswith(".css") else "application/javascript; charset=utf-8"
+        return FileResponse(target, media_type=media, headers={"Cache-Control": "no-cache"})
+
+    return root

@@ -1309,6 +1309,134 @@
       color: var(--ink-secondary);
       font-weight: 700;
     }
+
+    /* Student Tools Menu (Desktop Dropdown + Mobile Bottom Sheet) */
+    .tools-menu-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .tools-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 268px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: var(--shadow-lg);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tools-menu-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: background-color 0.14s ease;
+    }
+
+    .tools-menu-item:hover {
+      background: var(--surface-subtle);
+    }
+
+    .tools-item-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .tools-item-sub {
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      line-height: 1.3;
+    }
+
+    .tools-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: hsla(222, 32%, 8%, 0.52);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .tools-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 12px 16px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tools-sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 4px;
+    }
+
+    .tools-sheet .tools-menu-item {
+      min-height: 52px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    @media (max-width: 480px) {
+      .topbar-inner {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 0.82rem;
+      }
+      .brand-title {
+        font-size: 0.86rem;
+      }
+      .brand-sub {
+        font-size: 0.68rem;
+      }
+      .topbar-actions {
+        gap: 5px;
+        flex-shrink: 0;
+      }
+      .topbar-actions .btn-sm {
+        padding: 8px 9px;
+        font-size: 0.72rem;
+        gap: 4px;
+      }
+      .topbar-actions .icon-btn {
+        width: 34px;
+        height: 34px;
+      }
+      .hide-xs {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1337,8 +1465,32 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span>Author</span>
         </button>
+        <div id="studentToolsWrap" class="tools-menu-wrap">
+          <button id="studentToolsHeaderBtn" type="button" onclick="toggleStudentToolsMenu(event)" aria-haspopup="menu" aria-expanded="false" class="btn btn-secondary btn-sm">
+            <svg class="hide-xs" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            <span>Student Tools</span>
+          </button>
+          <div id="studentToolsDropdown" class="hidden tools-dropdown" role="menu" aria-label="Student Tools">
+            <a href="/tools/assignments" role="menuitem" class="tools-menu-item" onclick="return navigateStudentTool(event, '/tools/assignments')">
+              <span class="tools-item-title">Assignment Generator</span>
+              <span class="tools-item-sub">Mini Project, Case Study &amp; Seminar DOCX</span>
+            </a>
+            <a href="/tools/notes" role="menuitem" class="tools-menu-item" onclick="return navigateStudentTool(event, '/tools/notes')">
+              <span class="tools-item-title">Notes</span>
+              <span class="tools-item-sub">Upload, search, rate &amp; download study notes</span>
+            </a>
+            <a href="/tools/assistant" role="menuitem" class="tools-menu-item" onclick="return navigateStudentTool(event, '/tools/assistant')">
+              <span class="tools-item-title">AI Assistant</span>
+              <span class="tools-item-sub">Academic Q&amp;A &amp; verified SRIT notices</span>
+            </a>
+            <a href="/tools/ppt" role="menuitem" class="tools-menu-item" onclick="return navigateStudentTool(event, '/tools/ppt')">
+              <span class="tools-item-title">PPT Generator</span>
+              <span class="tools-item-sub">Editable 16:9 PowerPoint (.pptx) decks</span>
+            </a>
+          </div>
+        </div>
         <button onclick="openSyncModal('live')" class="btn btn-primary btn-sm">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg class="hide-xs" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span>Check Roll No</span>
         </button>
         <button onclick="toggleDarkMode()" title="Toggle Theme" aria-label="Toggle Theme" class="icon-btn">
@@ -1825,6 +1977,13 @@
           <span>Try Demo Student Button</span>
           <input id="cfgFeatDemoStudent" type="checkbox" />
         </label>
+        <label class="toggle-row" style="padding-top:8px;border-top:1px solid var(--border);">
+          <div>
+            <div style="font-weight:700;">Enable Student Tools</div>
+            <div style="font-size:0.72rem;color:var(--ink-muted);">Assignments, Notes, AI Assistant &amp; PPT Generator</div>
+          </div>
+          <input id="cfgStudentToolsEnabled" type="checkbox" checked />
+        </label>
       </div>
 
       <div id="authorPanelNotice" class="hidden alert-box alert-success"></div>
@@ -1836,12 +1995,43 @@
     </div>
   </div>
 
+  <!-- STUDENT TOOLS BOTTOM SHEET (MOBILE < 768px) -->
+  <div id="studentToolsSheet" class="hidden tools-sheet-backdrop" onclick="if(event.target===this) closeStudentToolsMenu()">
+    <div class="tools-sheet" role="dialog" aria-modal="true" aria-label="Student Tools">
+      <div class="tools-sheet-handle"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 2px 4px;">
+        <strong style="font-size:0.96rem;">Student Tools</strong>
+        <button type="button" onclick="closeStudentToolsMenu()" aria-label="Close Student Tools" class="icon-btn" style="width:32px;height:32px;border-radius:9px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <a href="/tools/assignments" class="tools-menu-item" onclick="return navigateStudentTool(event, '/tools/assignments')">
+        <span class="tools-item-title">Assignment Generator</span>
+        <span class="tools-item-sub">Mini Project, Case Study &amp; Seminar DOCX</span>
+      </a>
+      <a href="/tools/notes" class="tools-menu-item" onclick="return navigateStudentTool(event, '/tools/notes')">
+        <span class="tools-item-title">Notes</span>
+        <span class="tools-item-sub">Upload, search, rate &amp; download study notes</span>
+      </a>
+      <a href="/tools/assistant" class="tools-menu-item" onclick="return navigateStudentTool(event, '/tools/assistant')">
+        <span class="tools-item-title">AI Assistant</span>
+        <span class="tools-item-sub">Academic Q&amp;A &amp; verified SRIT notices</span>
+      </a>
+      <a href="/tools/ppt" class="tools-menu-item" onclick="return navigateStudentTool(event, '/tools/ppt')">
+        <span class="tools-item-title">PPT Generator</span>
+        <span class="tools-item-sub">Editable 16:9 PowerPoint (.pptx) decks</span>
+      </a>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'srit_ecap_tracker_v4';
+    const RETURN_STATE_KEY = 'srit_attendance_return_state';
     const ICON_SUN = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
     const ICON_MOON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
     const ICON_TRASH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
 
+    let activeTab = 'dashboard';
     let activeSubjectFilter = 'all';
 
     function getDefaultBackendUrl() {
@@ -2151,6 +2341,7 @@
       maintenanceMode: false,
       maintenanceMessage: '',
       announcement: '',
+      studentToolsEnabled: true,
       studentFeatures: {
         manualPaste: false,
         addSubject: false,
@@ -2168,6 +2359,10 @@
 
       const authorBtn = document.getElementById('authorHeaderBtn');
       if (authorBtn) authorBtn.classList.toggle('hidden', !isAuthor);
+      const toolsWrap = document.getElementById('studentToolsWrap');
+      const toolsAllowed = !!(serverConfig.studentToolsEnabled || isAuthor);
+      if (toolsWrap) toolsWrap.classList.toggle('hidden', !toolsAllowed);
+      if (!toolsAllowed) closeStudentToolsMenu();
       document.querySelectorAll('[data-author-only="true"]').forEach(el => {
         el.classList.toggle('hidden', !isAuthor);
       });
@@ -2213,6 +2408,100 @@
         setSyncMode('live');
       }
     }
+
+    function toggleStudentToolsMenu(ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      const btn = document.getElementById('studentToolsHeaderBtn');
+      const dd = document.getElementById('studentToolsDropdown');
+      const sheet = document.getElementById('studentToolsSheet');
+      const isPhone = window.innerWidth < 768;
+
+      if (isPhone) {
+        if (dd) dd.classList.add('hidden');
+        const opening = sheet && sheet.classList.contains('hidden');
+        if (sheet) sheet.classList.toggle('hidden', !opening);
+        if (btn) btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      } else {
+        if (sheet) sheet.classList.add('hidden');
+        const opening = dd && dd.classList.contains('hidden');
+        if (dd) dd.classList.toggle('hidden', !opening);
+        if (btn) btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      }
+    }
+
+    function closeStudentToolsMenu() {
+      const dd = document.getElementById('studentToolsDropdown');
+      const sheet = document.getElementById('studentToolsSheet');
+      const btn = document.getElementById('studentToolsHeaderBtn');
+      if (dd) dd.classList.add('hidden');
+      if (sheet) sheet.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function saveAttendanceReturnState() {
+      try {
+        const snap = {
+          tab: activeTab || 'dashboard',
+          scrollY: Math.round(window.scrollY || 0),
+          subjectFilter: activeSubjectFilter || 'all',
+          simScope: document.getElementById('simSubjectSelect')?.value || 'overall',
+          simAttend: Number(document.getElementById('simAttendRange')?.value || 0),
+          simMiss: Number(document.getElementById('simMissRange')?.value || 0),
+          ts: Date.now()
+        };
+        sessionStorage.setItem(RETURN_STATE_KEY, JSON.stringify(snap));
+      } catch (e) {}
+    }
+
+    function restoreAttendanceReturnState() {
+      try {
+        const raw = sessionStorage.getItem(RETURN_STATE_KEY);
+        if (!raw) return false;
+        const snap = JSON.parse(raw);
+        sessionStorage.removeItem(RETURN_STATE_KEY);
+        if (!snap || (Date.now() - (snap.ts || 0)) > 2 * 60 * 60 * 1000) return false;
+
+        if (snap.subjectFilter) setSubjectFilter(snap.subjectFilter);
+        const scopeEl = document.getElementById('simSubjectSelect');
+        if (scopeEl && snap.simScope && Array.from(scopeEl.options).some(o => o.value === snap.simScope)) {
+          scopeEl.value = snap.simScope;
+        }
+        const attEl = document.getElementById('simAttendRange');
+        const missEl = document.getElementById('simMissRange');
+        if (attEl && typeof snap.simAttend === 'number') attEl.value = snap.simAttend;
+        if (missEl && typeof snap.simMiss === 'number') missEl.value = snap.simMiss;
+        updateSimulator();
+
+        if (snap.tab && document.getElementById('tab-' + snap.tab)) {
+          switchTab(snap.tab);
+        }
+        if (typeof snap.scrollY === 'number' && snap.scrollY > 0) {
+          requestAnimationFrame(() => window.scrollTo(0, snap.scrollY));
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function navigateStudentTool(ev, href) {
+      saveAttendanceReturnState();
+      closeStudentToolsMenu();
+      if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1)) {
+        return true;
+      }
+      if (ev && ev.preventDefault) ev.preventDefault();
+      window.location.href = href;
+      return false;
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('studentToolsWrap');
+      if (wrap && !wrap.contains(e.target)) {
+        const dd = document.getElementById('studentToolsDropdown');
+        if (dd && !dd.classList.contains('hidden')) closeStudentToolsMenu();
+      }
+    });
 
     async function loadServerConfig() {
       if (!window.location.protocol.startsWith('http') || window.location.hostname.includes('googleusercontent')) {
@@ -2267,6 +2556,7 @@
         closeAddSubjectModal();
         closeAuthorLoginModal();
         closeAuthorPanel();
+        closeStudentToolsMenu();
       }
     });
 
@@ -2368,6 +2658,8 @@
       document.getElementById('cfgFeatAddSubject').checked = !!feats.addSubject;
       document.getElementById('cfgFeatExportImport').checked = !!feats.exportImport;
       document.getElementById('cfgFeatDemoStudent').checked = !!feats.demoStudent;
+      const toolsToggle = document.getElementById('cfgStudentToolsEnabled');
+      if (toolsToggle) toolsToggle.checked = cfg.studentToolsEnabled !== false;
     }
 
     async function openAuthorPanel(initialStatus = null) {
@@ -2420,6 +2712,7 @@
         maintenanceMode: document.getElementById('cfgMaintenanceMode').checked,
         maintenanceMessage: document.getElementById('cfgMaintenanceMsg').value.trim(),
         announcement: document.getElementById('cfgAnnouncement').value.trim(),
+        studentToolsEnabled: document.getElementById('cfgStudentToolsEnabled')?.checked !== false,
         studentFeatures: {
           manualPaste: document.getElementById('cfgFeatManualPaste').checked,
           addSubject: document.getElementById('cfgFeatAddSubject').checked,
@@ -2679,6 +2972,7 @@
     }
 
     function switchTab(tab) {
+      activeTab = tab;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById('tab-' + tab).classList.remove('hidden');
 
@@ -2796,10 +3090,11 @@
     loadState();
     switchTab('dashboard');
     renderAll();
+    const restoredFromTool = restoreAttendanceReturnState();
     applyServerConfig();
     loadServerConfig();
 
-    if (state.subjects.length === 0 && window.location.hash !== '#author') {
+    if (!restoredFromTool && state.subjects.length === 0 && window.location.hash !== '#author') {
       openSyncModal('live');
     }
   </script>

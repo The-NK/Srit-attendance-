@@ -1,34 +1,144 @@
-# SRIT ECAP Live Attendance Tracker
+# SRIT Attendance Tracker & Student Portal
 
-A fast, low-memory, security-hardened web app + FastAPI backend for **Srinivasa Ramanujan Institute of Technology (SRIT)** students (Created by Dept of CAD).
+A fast, low-memory, security-hardened **SRIT Attendance Tracker** and modular **SRIT Student Portal** for **Srinivasa Ramanujan Institute of Technology (SRIT)** students (**Created by Dept of CAD**).
 
-## High-Efficiency & Security-Hardened Architecture
-- **Zero Headless Browser / No Chromium:** Uses a pure async HTTP client (`httpx` + `BeautifulSoup` + `lxml` + AES-128-CBC), keeping container RAM around **~58–68 MB** on Render's 512 MB Free tier.
-- **Strict ECAP Allowlist (`Academics -> StudentProfile` Only):** Every upstream HTTP request and redirect hop is allowlisted to `https://webprosindia.com/srit/` login and `Academics/StudentProfile.aspx` (`ShowStudentProfileNew` with `isImageDisplay=false`). No other ECAP page or module can ever be accessed.
-- **Strict Data Minimization (Name & Present Attendance Only):** All non-attendance sections (`divProfile_Past`, `divProfile_Fees`, `divProfile_Backlogs`, `divProfile_Outings`, `divProfile_Counseling`, `divProfile_DisciplinaryAction`, student photos, and personal BioData fields) are destroyed immediately in memory. `/api/attendance` returns strictly **Roll Number, Student Name, and Present Attendance**.
-- **Anti-Scraping & API Lockdown:** OpenAPI `/docs`, `/redoc`, and `/openapi.json` are disabled; CORS is locked to allowed origins; same-origin & `Sec-Fetch-Site` checks block external websites and direct bot scripts; strict security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex, nofollow`) and per-IP rate limiting are enforced.
-- **No Credentials in Code:** `ECAP_PORTAL_USER`, `ECAP_PORTAL_PASS`, and `ADMIN_SECRET` are read strictly from Render Environment Variables.
-- **Author-Only Controls:** Unlock via **5 taps on the `4G` badge**, `/#author`, or `Ctrl+Shift+A` (HMAC-signed `HttpOnly` cookie with brute-force protection).
+Attendance remains the primary homepage (`/`), preserving every existing feature, Author-only control, and visual token. Student Tools are accessed from a single **Student Tools** menu in the header (desktop dropdown / mobile bottom sheet) and can be disabled cleanly at any time via `ENABLE_STUDENT_TOOLS=false` or the live Author Control Panel.
 
-## Required Render Environment Variables
-Set these 3 variables in **Render Dashboard -> Environment**:
-| Variable | Required | Description |
-|---|---|---|
-| `ECAP_PORTAL_USER` | **Yes** | SRIT ECAP portal username |
-| `ECAP_PORTAL_PASS` | **Yes** | SRIT ECAP portal password |
-| `ADMIN_SECRET` | **Yes** | Private passcode to unlock Author Mode & `/api/diagnose` |
+---
 
-### Optional Tuning Variables
-| Variable | Default | Description |
-|---|---|---|
-| `ALLOWED_ORIGINS` | `https://srit-ecap-attendance.onrender.com,...` | Comma-separated allowed browser origins |
-| `ECAP_SESSION_POOL_SIZE` | `4` | Max concurrent reusable ECAP sessions (`1–10`) |
-| `CACHE_TTL_SECONDS` | `300` | Roll lookup cache TTL in seconds (`0` to disable) |
-| `CACHE_MAX_ENTRIES` | `1000` | Max cached roll numbers in LRU memory cache |
-| `RATE_LIMIT_PER_MINUTE` | `15` | Max requests per IP per minute (non-authors) |
+## Architecture & Folder Structure
 
-## Run Locally
-```bash
-pip install -r requirements.txt
-ECAP_PORTAL_USER=... ECAP_PORTAL_PASS=... ADMIN_SECRET=... uvicorn main:app --reload --port 8000
+```text
+.
+├── main.py                         # Existing Attendance FastAPI backend + conditional Student Portal mount
+├── index.html                      # Existing Attendance homepage + single "Student Tools" menu & state preservation
+├── data/
+│   └── SRIT_Template_Seed.json     # Exact versioned SRIT templates + 7 branch-specific Vision & Mission records
+├── portal/
+│   ├── db.py                       # SQLite (WAL) schema migrations, seed importer, and storage paths
+│   ├── auth.py                     # Signed HttpOnly guest sessions, optional Student Accounts, Author bridge
+│   ├── models.py                   # Strict Pydantic schemas & validators (academicYear, branchCode, anti-tampering)
+│   ├── templates_repo.py           # Versioned template CRUD, safe merge allowlist, publish/rollback/diff, offerings
+│   ├── ai_provider.py              # Configurable Gemini/OpenAI provider, privacy sanitizer, schema guard, fallback PPT
+│   ├── diagram_renderer.py         # EXIF/GPS photo sanitizer + high-DPI Pillow structured diagram renderer
+│   ├── docx_builder.py             # Genuine OOXML editable Word (.docx) generator (Mini Project, Case Study, Seminar)
+│   ├── layout_engine.py            # LibreOffice PAGEREF convergence loop + PNG page preview renderer
+│   ├── pptx_builder.py             # Genuine 16:9 editable PowerPoint (.pptx) generator + bounds verifier
+│   ├── routes_assignments.py       # Assignment Generator, drafts, photos, Author Template Editor, DOCX export API
+│   ├── routes_notes.py             # Notes Sharing upload/search/filter/rate/report/download API
+│   ├── routes_assistant.py         # Private Academic AI Assistant + Author-managed Official SRIT Notices API
+│   ├── routes_ppt.py               # PPT Generator decks, slide outline edits, slide regen, PPTX export API
+│   └── router.py                   # Isolated Student Portal router + owner switch guard
+├── static/tools/
+│   ├── tools.css                   # Shared responsive Vanilla CSS matching Attendance tokens (no Tailwind CDN)
+│   ├── shell.js                    # Shared top bar ("Back to Attendance"), theme toggle, optional Account/Profile modal
+│   ├── assignments.html / .js      # 3-step Assignment Generator (Details -> Content -> Review & Download) + Template Editor
+│   ├── notes.html / .js            # Notes Sharing Hub
+│   ├── assistant.html / .js        # Academic AI Assistant + Official SRIT Notices
+│   └── ppt.html / .js              # PPT Generator + 16:9 live slide preview & outline editor
+├── scripts/
+│   └── generate_samples.py         # Generates 3 synthetic DOCX reports + 2 synthetic PPTX decks + PNG page previews
+├── tests/                          # Automated pytest acceptance suite
+├── Dockerfile                      # Lean default container (optional LibreOffice via --build-arg)
+├── render.yaml                     # Render Blueprint config
+├── requirements.txt
+└── .env.example
 ```
+
+---
+
+## Core Modules
+
+1. **Attendance Tracker (`/`) — Preserved Primary Homepage**
+   - Pure async HTTP client (`httpx` + `BeautifulSoup` + `lxml` + AES-128-CBC), keeping baseline RAM around **~60–75 MB**.
+   - Strict ECAP allowlist (`Academics -> StudentProfile.aspx` only) and immediate in-memory stripping of non-attendance data.
+   - Author-only controls (5 taps on `4G`, `/#author`, or `Ctrl+Shift+A`): live telemetry, Maintenance Mode, Announcement Banner, Student Feature locks, and live **Enable Student Tools** switch.
+
+2. **Assignment Generator (`/tools/assignments`)**
+   - Supports **Mini Project** (A4, 7 branch-specific Vision & Mission templates: `CSE`, `CSM`, `CAD`, `ECE`, `EEE`, `MEC`, `CIVIL`), **Case Study** (Letter, 9-row metadata table, 9 consecutively numbered sections, 5-row 10-mark rubric), and **Seminar Report** (Letter, 13-row metadata table, SDGs, sanitized private photos with automatic EXIF/GPS stripping, 5-row 10-mark rubric).
+   - Every new or duplicated draft starts with `academicYear = null` (explicitly chosen by student).
+   - Exports genuine editable `.docx` files with native Word tables, `PAGE` footer fields, OOXML bookmarks + `PAGEREF` fields refreshed via LibreOffice when installed, and blank `Marks Obtained` / unsigned signature blocks.
+   - Author Template Editor supports draft editing, publish (new version), rollback, diff comparison, and institutional logo/asset upload without affecting older pinned drafts.
+
+3. **Notes Sharing (`/tools/notes`)**
+   - Upload PDF, DOCX, PPTX, PNG, JPG, TXT (max 10 MB) with magic-byte content validation.
+   - Combined search, branch, semester, subject filter, and sort (`Newest`, `Highest Rated`, `Most Downloaded`).
+   - One changeable 1–5 star rating per authenticated Student Account per note, download counter, abuse reporting, and owner/Author delete.
+
+4. **Academic AI Assistant (`/tools/assistant`)**
+   - Private per-session/per-account multi-turn chat with Stop and Clear Chat controls.
+   - College-specific questions only cite Author-verified **Official SRIT Notices** with notice date and never fabricate timetables, attendance, or college rules.
+
+5. **PPT Generator (`/tools/ppt`)**
+   - Generates genuine editable 16:9 `.pptx` files from a topic or a saved Seminar Report draft.
+   - Independent controls for exact slide count (`4–20`), simplicity (`Simple`, `Balanced`, `Detailed`), tone (`Formal`, `Technical`, `Simple`), and visual theme (`Cobalt`, `Slate`, `Emerald`), plus slide outline reordering, per-slide editing, single-slide regeneration, and embedded speaker notes.
+
+---
+
+## Environment Configuration
+
+Copy `.env.example` to `.env` (or configure in Render Dashboard -> Environment):
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `ECAP_PORTAL_USER` | For live attendance | — | SRIT ECAP portal username |
+| `ECAP_PORTAL_PASS` | For live attendance | — | SRIT ECAP portal password |
+| `ADMIN_SECRET` | Recommended | — | Private passcode for Author Mode, `/api/diagnose`, Template Editor, and Notices |
+| `ENABLE_STUDENT_TOOLS` | No | `true` | Set `false` to disable all Student Tools and run Attendance-only mode |
+| `PORTAL_SESSION_SECRET` | Recommended | derived | Secret for signing guest and Student Account `HttpOnly` cookies |
+| `PORTAL_DB_PATH` | No | `./data/portal.db` | SQLite database path (mount a persistent disk in production if keeping drafts/notes across redeploys) |
+| `AI_PROVIDER` | No | `auto` | `auto`, `gemini`, or `openai` |
+| `GEMINI_API_KEY` | For AI drafting/chat | — | Google Gemini API key |
+| `GEMINI_MODEL` | No | `gemini-2.5-flash` | Gemini model ID |
+| `OPENAI_API_KEY` | For AI drafting/chat | — | OpenAI API key |
+| `OPENAI_MODEL` | No | `gpt-4o-mini` | OpenAI model ID |
+
+---
+
+## Run Locally & Test
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Optional (Ubuntu/Debian) for exact LibreOffice PAGEREF refresh & PNG page preview:
+# sudo apt-get install -y libreoffice-writer libreoffice-impress poppler-utils fonts-liberation
+
+# Start server
+ADMIN_SECRET=local-dev-secret uvicorn main:app --reload --port 8000
+
+# Run full automated test suite
+pytest -v
+
+# Generate synthetic sample DOCX & PPTX files + rendered page PNGs
+python3 scripts/generate_samples.py
+```
+
+---
+
+## Key API Endpoints
+
+### Attendance & Author (Preserved)
+- `GET /` — Attendance Tracker homepage
+- `GET /api/health` — Minimal `{"status":"ok"}` publicly; telemetry for authenticated Author
+- `GET /api/config` — Public UI flags, announcement, maintenance mode, `studentToolsEnabled`
+- `POST /api/attendance` — `{ "rollNumber": "..." }` -> Roll Number, Name, Present Attendance
+- `POST /api/admin/login`, `POST /api/admin/logout`, `GET /api/admin/status`, `POST /api/admin/config`, `GET /api/diagnose`
+
+### Student Portal (`/api/tools/*`, gated by `ENABLE_STUDENT_TOOLS` & Author toggle)
+- **Identity & Profile:** `GET /api/tools/me`, `POST /api/tools/auth/{register,login,logout}`, `POST /api/tools/profile`, `POST /api/tools/guest/clear`
+- **Templates & Branches:** `GET /api/tools/templates/current`, `GET /api/tools/templates/branch/{code}`, `GET /api/tools/course-offerings`
+- **Author Template Editor:** `GET /api/tools/admin/templates`, `POST /api/tools/admin/templates/draft`, `POST /api/tools/admin/templates/publish`, `POST /api/tools/admin/templates/rollback`, `POST /api/tools/admin/templates/assets`
+- **Assignments:** `GET/POST /api/tools/assignments/drafts` (supports `duplicateFromId`), `GET/PUT/DELETE /api/tools/assignments/drafts/{id}`, `POST .../upgrade-template`, `POST/PATCH/DELETE .../files`, `POST .../generate`, `POST .../regenerate-section`, `POST .../preview`, `POST .../export/docx`
+- **Notes Sharing:** `GET/POST /api/tools/notes`, `GET /api/tools/notes/{id}/download`, `POST /api/tools/notes/{id}/rate`, `POST /api/tools/notes/{id}/report`, `DELETE /api/tools/notes/{id}`
+- **AI Assistant & Notices:** `GET/DELETE /api/tools/assistant/history`, `POST /api/tools/assistant/chat`, `GET /api/tools/assistant/notices`, `POST/DELETE /api/tools/assistant/admin/notices`
+- **PPT Generator:** `GET /api/tools/ppt/decks`, `POST /api/tools/ppt/generate`, `GET/PUT/DELETE /api/tools/ppt/decks/{id}`, `POST /api/tools/ppt/decks/{id}/regenerate-slide`, `POST /api/tools/ppt/decks/{id}/export/pptx`
+
+---
+
+## Rollback / Disabling Student Tools
+
+- **Instant live rollback (zero redeploy):** Open **Author Control Panel** -> uncheck **Enable Student Tools** -> click **Save Live Controls**. Attendance continues uninterrupted; `/tools/*` and `/api/tools/*` return `503` for students.
+- **Environment rollback:** Set `ENABLE_STUDENT_TOOLS=false` in Render Environment -> Save Changes. The portal router is never mounted at boot.
+- **Docker with LibreOffice (for larger plans):** `docker build --build-arg INSTALL_LIBREOFFICE=true -t srit-portal .`

@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 2,
+  "templateId": "srit-student-reports",
+  "revision": 2,
+  "status": "reference_draft",
+  "defaultAcademicYear": null,
+  "institution": {
+    "name": "Srinivasa Ramanujan Institute of Technology",
+    "status": "Autonomous",
+    "location": "Ananthapuramu",
+    "addressLine": "Rotarypuram Village, BK Samudram Mandal, Ananthapuramu - 515701",
+    "letterheadLine": "Accredited by NBA & NAAC with “A” Grade, Affiliated to JNTUA, Ananthapuramu",
+    "affiliationLine": "(Affiliated to JNTUA & Approved by AICTE) (Accredited by NAAC With ‘A’ Grade & Accredited by NBA (EEE, ECE & CSE))",
+    "logoAssetId": null,
+    "letterheadAssetId": null,
+    "vision": "To become a premier Educational Institution in India offering the best teaching and learning environment for our students that will enable them to become complete individuals with professional competency, human touch, ethical values, service motto, and a strong sense of responsibility towards environment and society at large.",
+    "mission": {
+      "M1": "Continually enhance the quality of physical infrastructure and human resources to evolve into a center of excellence in engineering education.",
+      "M2": "Provide comprehensive learning experiences that are conducive for the students to acquire professional competences, ethical values, life-long learning abilities and understanding of the technology, environment and society.",
+      "M3": "Strengthen industry institute interactions to enable the students work on realistic problems and acquire the ability to face the ever-changing requirements of the industry.",
+      "M4": "Continually enhance the quality of the relationship between students and faculty which is a key to the development of an exciting and rewarding learning environment in the college."
+    }
+  },
+  "programme": {
+    "degree": "Bachelor of Technology"
+  },
+  "branches": {
+    "CSE": {
+      "branch": "Computer Science and Engineering",
+      "specialization": null,
+      "department": "Department of Computer Science and Engineering",
+      "vision": "To evolve as a leading department by offering best comprehensive teaching and learning practices for students to be self-competent technocrats with professional ethics and social responsibilities.",
+      "mission": {
+        "DM1": "Continuous enhancement of the teaching-learning practices to gain profound knowledge in theoretical and practical aspects of computer science applications.",
+        "DM2": "Administer training on emerging technologies and motivate the students to inculcate self-learning abilities, ethical values and social consciousness to become competent professionals.",
+        "DM3": "Perpetual elevation of Industry-Institute interactions to facilitate the students to work on real-time problems to serve the needs of the society."
+      }
+    },
+    "CSM": {
+      "branch": "Computer Science and Engineering",
+      "specialization": "Artificial Intelligence & Machine Learning",
+      "department": "Department of Computer Science and Engineering (AI&ML)",
+      "vision": "To evolve as a leading department by offering best comprehensive teaching and learning practices for students to be self-competent technocrats with professional ethics and social responsibilities.",
+      "mission": {
+        "DM1": "Continuous enhancement of the teaching-learning practices to gain profound knowledge in theoretical & practical aspects of computer science applications.",
+        "DM2": "Administer training on emerging technologies and motivate the students to inculcate self-learning abilities, ethical values and social consciousness to become competent professionals.",
+        "DM3": "Perpetual elevation of Industry-Institute interactions to facilitate the students to work on real-time problems to serve the needs of the society"
+      }
+    },
+    "CAD": {
+      "branch": "Computer Science and Engineering",
+      "specialization": "Artificial Intelligence & Data Science",
+      "department": "Department of Computer Science and Engineering (AI&DS)",
+      "vision": "To evolve as a leading department by offering best comprehensive teaching and learning practices for students to be self-competent technocrats with professional ethics and social responsibilities.",
+      "mission": {
+        "DM1": "Continuous enhancement of the teaching-learning practices to gain profound knowledge in theoretical & practical aspects of computer science applications.",
+        "DM2": "Administer training on emerging technologies and motivate the students to inculcate self-learning abilities, ethical values and social consciousness to become competent professionals.",
+        "DM3": "Perpetual elevation of Industry-Institute interactions to facilitate the students to work on real-time problems to serve the needs of the society."
+      }
+    },
+    "ECE": {
+      "branch": "Electronics and Communication Engineering",
+      "specialization": null,
+      "department": "Department of Electronics and Communication Engineering",
+      "vision": "To become a department of excellence in Electronics and Communication and allied areas of engineering by empowering rural students with latest technological updates and human values.",
+      "mission": {
+        "DM1": "Continually improve the teaching learning and associated processes to prepare the students with problem solving skills.",
+        "DM2": "Provide comprehensive learning experiences to imbibe industry based technical knowledge and encourage students to pursue higher studies with awareness on ethical values.",
+        "DM3": "Nurture a strong research eco-system that facilitates quality research by faculty and students"
+      }
+    },
+    "EEE": {
+      "branch": "Electrical and Electronics Engineering",
+      "specialization": null,
+      "department": "Department of Electrical and Electronics Engineering",
+      "vision": "To emerge as a premier center of learning in Electrical & Electronics Engineering with scientific quest having focus on professional ethics and human values.",
+      "mission": {
+        "DM1": "Provide academic environment conducive for high quality learning in Electrical and Electronics Engineering to ensure our graduates have successful careers.",
+        "DM2": "Strengthen industry institute interaction to enable the students work on real time problems and encourage them to engage in lifelong learning.",
+        "DM3": "Ensure that our students are well trained to work in a team with professional ethics and apply latest tools for the solution of engineering problems."
+      }
+    },
+    "MEC": {
+      "branch": "Mechanical Engineering",
+      "specialization": null,
+      "department": "Department of Mechanical Engineering",
+      "vision": "To become a quality department in Mechanical Engineering that makes its students well qualified, innovative contributors to their profession and society.",
+      "mission": {
+        "DM1": "Educate and prepare the students to acquire good technical skills.",
+        "DM2": "Provide better exposure to cutting edge technologies and strengthening Institute-Industry interaction to solve realistic problems.",
+        "DM3": "To pursue higher studies inculcating lifelong learning capabilities and encouraging students to become an Entrepreneur.",
+        "DM4": "To motivate quality research by both faculty and students addressing the core issues in Mechanical Engineering."
+      }
+    },
+    "CIVIL": {
+      "branch": "Civil Engineering",
+      "specialization": null,
+      "department": "Department of Civil Engineering",
+      "vision": "To become a premier department of learning in Civil Engineering that empowers its students to be technically sound, ethical and sensitive to environmental sustainability.",
+      "mission": {
+        "DM1": "Provide comprehensive learning experience to the students in designing Civil Engineering structures.",
+        "DM2": "Nurture a strong research eco system that facilitates research and life-long learning.",
+        "DM3": "Provide opportunities for students to work in contexts that make them ethical and useful to the society."
+      }
+    }
+  },
+  "reportStyle": {
+    "font": "Times New Roman",
+    "headingPt": 16,
+    "subheadingPt": 14,
+    "bodyPt": 12
+  },
+  "mini": {
+    "branchSelector": {
+      "field": "branchCode",
+      "label": "Branch",
+      "placeholder": "Select branch",
+      "required": true,
+      "defaultValue": null,
+      "options": [
+        "CSE",
+        "CSM",
+        "CAD",
+        "ECE",
+        "EEE",
+        "MEC",
+        "CIVIL"
+      ]
+    },
+    "paper": "A4",
+    "coverLine": "A Course Mini Project report on",
+    "degreeLeadIn": ["Submitted in partial fulfilment of the requirements.", "for the award of the degree of"],
+    "frontMatter": [
+      "Cover",
+      "VISION & MISSION",
+      "Certificate",
+      "DECLARATION",
+      "ACKNOWLEDGEMENT",
+      "Abstract",
+      "Contents"
+    ],
+    "certificate": "This is to certify that the Course Mini project report entitled {{titleUpper}} is the bona fide work carried out by {{studentName}} bearing Roll Number {{rollNumber}} in partial fulfilment of the requirements for the {{assessmentLabel}} during the academic year {{academicYear}}.",
+    "certificateRoles": ["Course Coordinator", "Head of the Department"],
+    "declaration": "We hereby declare that the course mini project report entitled “{{titleUpper}}” submitted for the {{assessmentLabel}} is our original work.",
+    "acknowledgement": [
+      "The satisfaction and euphoria that accompany the successful completion of any task would be incomplete without the mention of people who made it possible, whose constant guidance and encouragement crowned our efforts with success. We are grateful to everyone who helped us complete this work.",
+      "We express our sincere gratitude to our guide, {{guideName}}, for the guidance, encouragement and constructive criticism provided at every stage of this course mini project.",
+      "We thank {{hodName}}, Head of the {{department}}, for the support and facilities provided to carry out this work.",
+      "We are grateful to {{principalName}}, Principal of {{collegeName}}, for the information and support provided throughout the project. We also thank the faculty, non-teaching staff and friends who helped us complete the work on time.",
+      "We express our sincere thanks to {{chairpersonName}}, Chairperson, and {{secretaryName}}, Secretary & Correspondent of {{collegeName}}, for providing excellent facilities.",
+      "Finally, we thank our family for their encouragement and support."
+    ],
+    "signOff": "Course Mini Project Associate",
+    "chapters": [
+      "INTRODUCTION",
+      "LITERATURE REVIEW",
+      "{{topicChapterTitle}}",
+      "OPERATION AND ANALYSIS"
+    ],
+    "endMatter": ["Conclusion", "References"]
+  },
+  "evaluationColumns": [
+    "Criteria",
+    "Marks",
+    "Marks Obtained"
+  ],
+  "signatureLabels": ["Signature of the Student", "Signature of the Faculty"],
+  "caseStudy": {
+    "paper": "Letter",
+    "coverLine": "A Report on Case study",
+    "fields": [
+      ["courseTitle", "Title of the Course"],
+      ["courseCode", "Course Code"],
+      ["classLine", "Class, Semester, Section"],
+      ["courseType", "Course Type"],
+      ["regulation", "Regulation"],
+      ["coordinator", "Course Coordinator"],
+      ["studentName", "Name of the Student"],
+      ["rollNumber", "Roll Number"],
+      ["title", "Title of the Case study"]
+    ],
+    "sections": [
+      "Introduction",
+      "Background",
+      "Case study overview",
+      "Objective",
+      "Scope",
+      "Methodology",
+      "Results & Benefits",
+      "Challenges & Solutions",
+      "Conclusion"
+    ],
+    "rubric": [
+      ["Problem Understanding & Clarity", 2, null],
+      ["Use of Aids (Figures/Charts/Models)", 2, null],
+      ["Application of Course Concepts", 2, null],
+      ["Methodology & Analysis", 2, null],
+      ["Results, Findings & Discussion", 2, null]
+    ],
+    "endMatter": [
+      "Evaluation Parameters",
+      "Faculty Feedback / Remarks",
+      "References",
+      "Signatures"
+    ]
+  },
+  "seminar": {
+    "paper": "Letter",
+    "coverLine": "A Report on Seminar",
+    "fields": [
+      ["courseTitle", "Title of the Course"],
+      ["courseCode", "Course Code"],
+      ["classLine", "Class, Semester, Section"],
+      ["courseType", "Course Type"],
+      ["regulation", "Regulation"],
+      ["coordinator", "Course Coordinator"],
+      ["studentName", "Name of the Student"],
+      ["rollNumber", "Roll Number"],
+      ["title", "Title of Seminar"],
+      ["presentationDate", "Date of Presentation"],
+      ["duration", "Duration"],
+      ["mode", "Mode of Presentation (Offline / Online)"],
+      ["sdgs", "SDGs addressed (SDG1 to SDG17)"]
+    ],
+    "sections": [
+      "Summary of the Seminar",
+      "Overview",
+      "Objectives",
+      "Introduction",
+      "Advantages",
+      "Disadvantages",
+      "Applications"
+    ],
+    "photoLabel": "Geo tagged Photos",
+    "rubric": [
+      ["Relevance of Topic", 2, null],
+      ["Content & Depth", 2, null],
+      ["Presentation Skills", 2, null],
+      ["Use of Aids (Figures/Charts/Models)", 2, null],
+      ["Question Handling", 2, null]
+    ],
+    "endMatter": [
+      "Evaluation Parameters",
+      "Faculty Feedback / Remarks",
+      "References",
+      "Signatures"
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="SRIT Academic AI Assistant — Engineering study Q&A, exam prep, and verified SRIT notices." />
+  <title>AI Assistant · SRIT Student Portal</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/tools/tools.css" />
+  <style>
+    .chat-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 460px;
+    }
+    .chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 300px;
+      max-height: 58vh;
+      overflow-y: auto;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+    }
+    .chat-msg {
+      max-width: 92%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-msg.assistant {
+      align-self: flex-start;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-sources {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chat-composer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .starter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .notice-card {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="toolHeaderMount"></div>
+
+  <main class="page-wrap">
+    <section class="card" style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;">
+      <div>
+        <h1 style="margin:0;font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;">Academic AI Assistant</h1>
+        <p style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-secondary);">Private study Q&amp;A for engineering concepts, exam revision, and verified SRIT notices. Never fabricates college schedules or attendance.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <span id="assistantAiStatusPill" class="pill">Checking AI...</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="AssistantApp.clearChat()">Clear Chat</button>
+      </div>
+    </section>
+
+    <div id="assistantAlertBox" class="hidden alert alert-error" role="alert"></div>
+
+    <div class="split-workspace">
+      <!-- Chat Column -->
+      <section class="card chat-shell">
+        <div class="starter-row" aria-label="Starter Prompts">
+          <button type="button" class="sdg-chip" onclick="AssistantApp.useStarter('Explain process scheduling algorithms in Operating Systems with a short example.')">OS Scheduling</button>
+          <button type="button" class="sdg-chip" onclick="AssistantApp.useStarter('Explain Normalization (1NF, 2NF, 3NF, BCNF) in DBMS simply for exams.')">DBMS Normal Forms</button>
+          <button type="button" class="sdg-chip" onclick="AssistantApp.useStarter('What is the difference between supervised and unsupervised machine learning?')">ML Basics</button>
+          <button type="button" class="sdg-chip" onclick="AssistantApp.useStarter('Tell me verified official SRIT college profile details.')">SRIT Official Profile</button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+          <div style="text-align:center;color:var(--ink-muted);font-size:0.84rem;margin:auto;">Loading your private conversation...</div>
+        </div>
+
+        <form class="chat-composer" onsubmit="AssistantApp.sendMessage(event)">
+          <div class="field">
+            <label for="chatInput">Ask an academic or study question</label>
+            <textarea id="chatInput" class="textarea" rows="3" maxlength="3000" placeholder="Type your engineering question, syllabus topic, or SRIT notice query..." onkeydown="AssistantApp.onKeyDown(event)"></textarea>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span class="field-hint">Press Ctrl+Enter (or click Send). Your chat stays private to your browser/account.</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="stopChatBtn" class="hidden btn btn-danger-soft btn-sm" onclick="AssistantApp.stopRequest()">Stop</button>
+              <button type="submit" id="sendChatBtn" class="btn btn-primary btn-sm">Send Question</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Official SRIT Notices Reference Column -->
+      <aside class="card sticky-preview" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <h2 style="margin:0;font-size:1rem;font-weight:800;">Official SRIT Notices</h2>
+            <p style="margin:3px 0 0;font-size:0.76rem;color:var(--ink-secondary);">College-specific answers only cite verified notices listed here.</p>
+          </div>
+          <span id="noticeCountPill" class="pill mono">0</span>
+        </div>
+
+        <div id="noticesList" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+        <!-- Author-only Notice Editor -->
+        <details id="authorNoticePanel" class="hidden review-details">
+          <summary>Author: Add Official SRIT Notice</summary>
+          <form onsubmit="AssistantApp.saveNotice(event)" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="field">
+              <label for="nTitle">Notice Title <span class="req-star">*</span></label>
+              <input id="nTitle" type="text" class="input" required minlength="3" maxlength="200" placeholder="e.g. B.Tech Mid-1 Examination Timetable" />
+            </div>
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label for="nCategory">Category</label>
+                <input id="nCategory" type="text" class="input" value="Academic" maxlength="60" />
+              </div>
+              <div class="field">
+                <label for="nDate">Notice Date <span class="req-star">*</span></label>
+                <input id="nDate" type="text" class="input mono" required placeholder="DD-MM-YYYY" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="nSource">Official Source <span class="req-star">*</span></label>
+              <input id="nSource" type="text" class="input" required placeholder="e.g. SRIT Examination Branch Circular" />
+            </div>
+            <div class="field">
+              <label for="nBody">Verified Notice Text <span class="req-star">*</span></label>
+              <textarea id="nBody" class="textarea" required minlength="5" maxlength="4000" placeholder="Paste the exact verified circular or schedule details..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-amber btn-sm">Publish Official Notice</button>
+          </form>
+        </details>
+      </aside>
+    </div>
+
+    <footer class="site-footer">SRIT Student Portal · <strong>Created by Dept of CAD</strong></footer>
+  </main>
+
+  <script src="/static/tools/shell.js"></script>
+  <script src="/static/tools/assistant.js"></script>
+</body>
+</html>

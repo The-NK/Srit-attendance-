@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="SRIT Assignment Generator — Mini Project, Case Study, and Seminar Report editable Word (.docx) generator by Dept of CAD." />
+  <title>Assignment Generator · SRIT Student Portal</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/tools/tools.css" />
+</head>
+<body>
+  <div id="toolHeaderMount"></div>
+
+  <main class="page-wrap">
+    <!-- Top Intro & Report Type Selector -->
+    <section class="card" style="display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;">
+        <div>
+          <h1 style="margin:0;font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;">Assignment Generator</h1>
+          <p style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-secondary);">Create genuine, editable SRIT Word (.docx) reports for Mini Projects, Case Studies, and Seminars.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <span id="saveStatusPill" class="pill">Ready</span>
+          <button type="button" id="openTemplateEditorBtn" class="hidden btn btn-amber btn-sm" onclick="AssignmentsApp.openTemplateEditor()">Template Editor</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.openDraftsModal()">My Drafts</button>
+          <button type="button" id="duplicateDraftBtn" class="hidden btn btn-secondary btn-sm" onclick="AssignmentsApp.duplicateCurrentDraft()">Duplicate</button>
+        </div>
+      </div>
+
+      <!-- Report Type Switcher -->
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;" role="tablist" aria-label="Report Type">
+        <button type="button" data-rtype="mini" class="btn btn-secondary" onclick="AssignmentsApp.startNewReport('mini')">Mini Project</button>
+        <button type="button" data-rtype="caseStudy" class="btn btn-secondary" onclick="AssignmentsApp.startNewReport('caseStudy')">Case Study</button>
+        <button type="button" data-rtype="seminar" class="btn btn-secondary" onclick="AssignmentsApp.startNewReport('seminar')">Seminar Report</button>
+      </div>
+
+      <!-- Template Upgrade Notice (shown for older pinned drafts) -->
+      <div id="templateUpgradeBanner" class="hidden alert alert-warn" style="justify-content:space-between;align-items:center;flex-wrap:wrap;">
+        <span id="templateUpgradeText">A newer SRIT template revision is available. Your draft remains pinned to its original revision until you upgrade.</span>
+        <button type="button" class="btn btn-amber btn-sm" onclick="AssignmentsApp.openTemplateDiffModal()">View Diff &amp; Upgrade</button>
+      </div>
+
+      <!-- 3-Step Workflow Stepper -->
+      <div class="stepper" role="tablist" aria-label="Assignment Steps">
+        <button type="button" data-step="1" class="step-btn active" onclick="AssignmentsApp.setStep(1)"><span class="step-num">1</span><span>Details</span></button>
+        <button type="button" data-step="2" class="step-btn" onclick="AssignmentsApp.setStep(2)"><span class="step-num">2</span><span>Content</span></button>
+        <button type="button" data-step="3" class="step-btn" onclick="AssignmentsApp.setStep(3)"><span class="step-num">3</span><span>Review &amp; Download</span></button>
+      </div>
+    </section>
+
+    <div id="globalAlertBox" class="hidden alert alert-error" role="alert"></div>
+
+    <!-- Main Split Workspace: Form (Left) + Live Document Preview (Right on Desktop) -->
+    <div class="split-workspace">
+      <div id="editorColumn" style="display:flex;flex-direction:column;gap:16px;min-width:0;">
+
+        <!-- ==================== STEP 1: DETAILS ==================== -->
+        <section id="step1Pane" class="card" style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h2 style="margin:0;font-size:1.05rem;font-weight:800;">1. Report Details</h2>
+            <button type="button" id="applyProfileBtn" class="hidden btn btn-secondary btn-sm" onclick="AssignmentsApp.applySavedProfile()">Fill from Private Profile</button>
+          </div>
+
+          <!-- Top Required Row: Branch (Mini Project ONLY) beside Academic Year -->
+          <div id="topSelectorGrid" class="form-grid cols-2">
+            <div id="branchSelectorWrap" class="field">
+              <label for="fBranchCode">Branch <span class="req-star">*</span></label>
+              <select id="fBranchCode" class="select" onchange="AssignmentsApp.onBranchChange(this.value)">
+                <option value="">Select branch</option>
+              </select>
+              <div id="errBranchCode" class="field-error hidden"></div>
+            </div>
+
+            <div class="field">
+              <label for="fAcademicYear">Academic year <span class="req-star">*</span></label>
+              <select id="fAcademicYear" class="select mono" onchange="AssignmentsApp.onFieldChange('academicYear', this.value || null)">
+                <option value="">Select academic year</option>
+                <option value="2023-2024">2023-2024</option>
+                <option value="2024-2025">2024-2025</option>
+                <option value="2025-2026">2025-2026</option>
+                <option value="2026-2027">2026-2027</option>
+                <option value="2027-2028">2027-2028</option>
+                <option value="2028-2029">2028-2029</option>
+              </select>
+              <div id="errAcademicYear" class="field-error hidden"></div>
+            </div>
+          </div>
+
+          <!-- Read-only Department Vision & Mission Preview (Mini Project ONLY, immediately below Branch) -->
+          <div id="branchVmPreviewBox" class="hidden vm-box" aria-live="polite"></div>
+
+          <!-- Core Topic & Personal Details -->
+          <div class="field">
+            <label for="fTitle">Report Title / Topic <span class="req-star">*</span></label>
+            <input id="fTitle" type="text" class="input" placeholder="Enter your exact project, case study, or seminar topic" oninput="AssignmentsApp.onFieldChange('title', this.value)" />
+            <div id="errTitle" class="field-error hidden"></div>
+          </div>
+
+          <div id="topicChapterWrap" class="field">
+            <label for="fTopicChapterTitle">Chapter 3 Heading (Topic-Specific Main Chapter)</label>
+            <input id="fTopicChapterTitle" type="text" class="input" placeholder="e.g. CPU REGISTERS AND DATA TRANSFER (defaults to uppercase title)" oninput="AssignmentsApp.onFieldChange('topicChapterTitle', this.value)" />
+          </div>
+
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="fStudentName">Student Name <span class="req-star">*</span></label>
+              <input id="fStudentName" type="text" class="input" placeholder="Full Name" oninput="AssignmentsApp.onFieldChange('studentName', this.value)" />
+            </div>
+            <div class="field">
+              <label for="fRollNumber">Roll Number <span class="req-star">*</span></label>
+              <input id="fRollNumber" type="text" class="input mono" placeholder="e.g. 254G1A4784" oninput="this.value=this.value.toUpperCase(); AssignmentsApp.onFieldChange('rollNumber', this.value)" />
+              <div id="errRollNumber" class="field-error hidden"></div>
+            </div>
+          </div>
+
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="fYearOfStudy">Year of Study</label>
+              <input id="fYearOfStudy" type="text" class="input" placeholder="e.g. II B.Tech" oninput="AssignmentsApp.onFieldChange('yearOfStudy', this.value)" />
+            </div>
+            <div class="field">
+              <label for="fSemester">Semester</label>
+              <input id="fSemester" type="text" class="input" placeholder="e.g. I Semester" oninput="AssignmentsApp.onFieldChange('semester', this.value)" />
+            </div>
+            <div class="field">
+              <label for="fSection">Section</label>
+              <input id="fSection" type="text" class="input" placeholder="e.g. A" oninput="AssignmentsApp.onFieldChange('section', this.value)" />
+            </div>
+          </div>
+
+          <!-- Editable Date & Place (Mini Project & Case Study) -->
+          <div id="datePlaceWrap" class="form-grid cols-2">
+            <div class="field">
+              <label for="fDate">Date (printed DD-MM-YYYY)</label>
+              <input id="fDate" type="date" class="input mono" onchange="AssignmentsApp.onDateInput('date', this.value)" />
+            </div>
+            <div class="field">
+              <label for="fPlace">Place</label>
+              <input id="fPlace" type="text" class="input" placeholder="Ananthapuramu" oninput="AssignmentsApp.onFieldChange('place', this.value)" />
+            </div>
+          </div>
+
+          <!-- Seminar-Specific Talk Details -->
+          <div id="seminarFieldsWrap" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="form-grid cols-3">
+              <div class="field">
+                <label for="fPresDate">Date of Presentation</label>
+                <input id="fPresDate" type="date" class="input mono" onchange="AssignmentsApp.onDateInput('presentationDate', this.value)" />
+              </div>
+              <div class="field">
+                <label for="fDurationVal">Duration</label>
+                <div style="display:flex;gap:6px;">
+                  <input id="fDurationVal" type="number" min="1" max="300" class="input mono" placeholder="20" oninput="AssignmentsApp.onDurationChange()" />
+                  <select id="fDurationUnit" class="select" style="width:118px;flex-shrink:0;" onchange="AssignmentsApp.onDurationChange()">
+                    <option value="Minutes">Minutes</option>
+                    <option value="Hours">Hours</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="fMode">Mode of Presentation</label>
+                <select id="fMode" class="select" onchange="AssignmentsApp.onFieldChange('mode', this.value)">
+                  <option value="Offline">Offline</option>
+                  <option value="Online">Online</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>SDGs Addressed (SDG 1 to SDG 17)</label>
+              <div id="sdgMultiSelect" class="sdg-grid"></div>
+            </div>
+          </div>
+
+          <!-- Notes & Observed Evidence -->
+          <div class="field">
+            <label for="fNotes">Student Notes, Key Points &amp; Observed Results (optional evidence for AI or drafting)</label>
+            <textarea id="fNotes" class="textarea" placeholder="Paste your actual study notes, observations, lab numbers, or points you want covered..." oninput="AssignmentsApp.onFieldChange('notes', this.value)"></textarea>
+          </div>
+
+          <!-- Collapsed College & Course Details behind "Review details" -->
+          <details class="review-details" id="collegeCourseDetails">
+            <summary>
+              <span>College &amp; course details</span>
+              <span class="pill">Review details</span>
+            </summary>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div id="offeringSelectWrap" class="field">
+                <label for="fOfferingSelect">Prefill from Saved Course Offering (optional)</label>
+                <select id="fOfferingSelect" class="select" onchange="AssignmentsApp.applyCourseOffering(this.value)">
+                  <option value="">Manual entry</option>
+                </select>
+              </div>
+
+              <div class="form-grid cols-2">
+                <div class="field"><label for="fCourseTitle">Title of the Course</label><input id="fCourseTitle" type="text" class="input" oninput="AssignmentsApp.onFieldChange('courseTitle', this.value)" /></div>
+                <div class="field"><label for="fCourseCode">Course Code</label><input id="fCourseCode" type="text" class="input mono" oninput="AssignmentsApp.onFieldChange('courseCode', this.value)" /></div>
+                <div class="field"><label for="fCourseType">Course Type</label><input id="fCourseType" type="text" class="input" placeholder="Theory / Lab" oninput="AssignmentsApp.onFieldChange('courseType', this.value)" /></div>
+                <div class="field"><label for="fRegulation">Regulation</label><input id="fRegulation" type="text" class="input" placeholder="SRIT R23" oninput="AssignmentsApp.onFieldChange('regulation', this.value)" /></div>
+                <div class="field" id="fDeptOverrideWrap"><label for="fDepartment">Department Name</label><input id="fDepartment" type="text" class="input" placeholder="Department of Computer Science and Engineering (AI&DS)" oninput="AssignmentsApp.onFieldChange('department', this.value)" /></div>
+                <div class="field" id="fAssessWrap"><label for="fAssessmentLabel">Assessment Label</label><input id="fAssessmentLabel" type="text" class="input" placeholder="CAA" oninput="AssignmentsApp.onFieldChange('assessmentLabel', this.value)" /></div>
+              </div>
+
+              <div class="form-grid cols-3" id="guideFieldsWrap">
+                <div class="field"><label for="fGuideName">Guide Name</label><input id="fGuideName" type="text" class="input" placeholder="e.g. Mrs. C. Rubina" oninput="AssignmentsApp.onFieldChange('guideName', this.value)" /></div>
+                <div class="field"><label for="fGuideQual">Guide Qualifications</label><input id="fGuideQual" type="text" class="input" placeholder="M.Tech." oninput="AssignmentsApp.onFieldChange('guideQualifications', this.value)" /></div>
+                <div class="field"><label for="fGuideDesig">Guide Designation</label><input id="fGuideDesig" type="text" class="input" placeholder="Assistant Professor" oninput="AssignmentsApp.onFieldChange('guideDesignation', this.value)" /></div>
+              </div>
+
+              <div class="form-grid cols-3">
+                <div class="field"><label for="fCoordName">Course Coordinator</label><input id="fCoordName" type="text" class="input" oninput="AssignmentsApp.onFieldChange('coordinatorName', this.value)" /></div>
+                <div class="field"><label for="fCoordQual">Coordinator Qualifications</label><input id="fCoordQual" type="text" class="input" oninput="AssignmentsApp.onFieldChange('coordinatorQualifications', this.value)" /></div>
+                <div class="field"><label for="fCoordDesig">Coordinator Designation</label><input id="fCoordDesig" type="text" class="input" oninput="AssignmentsApp.onFieldChange('coordinatorDesignation', this.value)" /></div>
+              </div>
+
+              <div id="miniOfficersWrap" class="form-grid cols-3">
+                <div class="field"><label for="fHodName">HOD Name</label><input id="fHodName" type="text" class="input" oninput="AssignmentsApp.onFieldChange('hodName', this.value)" /></div>
+                <div class="field"><label for="fHodQual">HOD Qualifications</label><input id="fHodQual" type="text" class="input" oninput="AssignmentsApp.onFieldChange('hodQualifications', this.value)" /></div>
+                <div class="field"><label for="fHodDesig">HOD Designation</label><input id="fHodDesig" type="text" class="input" oninput="AssignmentsApp.onFieldChange('hodDesignation', this.value)" /></div>
+                <div class="field"><label for="fPrincipalName">Principal Name</label><input id="fPrincipalName" type="text" class="input" oninput="AssignmentsApp.onFieldChange('principalName', this.value)" /></div>
+                <div class="field"><label for="fChairName">Chairperson Name</label><input id="fChairName" type="text" class="input" oninput="AssignmentsApp.onFieldChange('chairpersonName', this.value)" /></div>
+                <div class="field"><label for="fSecName">Secretary &amp; Correspondent</label><input id="fSecName" type="text" class="input" oninput="AssignmentsApp.onFieldChange('secretaryName', this.value)" /></div>
+              </div>
+            </div>
+          </details>
+
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button type="button" class="btn btn-primary" onclick="AssignmentsApp.setStep(2)">Continue to Content →</button>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 2: CONTENT ==================== -->
+        <section id="step2Pane" class="card hidden" style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <h2 style="margin:0;font-size:1.05rem;font-weight:800;">2. Report Content &amp; Sources</h2>
+              <p id="sectionProgressText" style="margin:3px 0 0;font-size:0.78rem;color:var(--ink-secondary);">0 sections completed</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <select id="aiLengthSelect" class="select" style="width:auto;min-height:38px;padding:6px 10px;font-size:0.8rem;" aria-label="Draft Length">
+                <option value="concise">Concise</option>
+                <option value="standard" selected>Standard</option>
+                <option value="detailed">Detailed</option>
+              </select>
+              <button type="button" id="aiGenerateBtn" class="btn btn-primary btn-sm" onclick="AssignmentsApp.generateDraftAI()">Generate Draft (AI)</button>
+              <button type="button" id="aiCancelBtn" class="hidden btn btn-danger-soft btn-sm" onclick="AssignmentsApp.cancelAI()">Stop</button>
+            </div>
+          </div>
+
+          <div id="aiNoticeBox" class="hidden alert alert-info"></div>
+
+          <!-- Unresolved Editor-Only Questions -->
+          <div id="unresolvedQuestionsBox" class="hidden alert alert-warn" style="flex-direction:column;gap:6px;">
+            <strong>Editor-Only Verification Notes (excluded from exported Word document):</strong>
+            <ul id="unresolvedQuestionsList" style="margin:0;padding-left:18px;"></ul>
+          </div>
+
+          <!-- Dynamic Section Editors -->
+          <div id="sectionsEditorList" style="display:flex;flex-direction:column;gap:14px;"></div>
+
+          <!-- Seminar Photo Upload Manager (Seminar ONLY) -->
+          <div id="seminarPhotosCard" class="hidden" style="border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <h3 style="margin:0;font-size:0.94rem;font-weight:800;">Seminar Photos (EXIF/GPS stripped automatically)</h3>
+                <p style="margin:2px 0 0;font-size:0.76rem;color:var(--ink-secondary);">Upload your real seminar photos. Empty photo areas are omitted from Word export.</p>
+              </div>
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                Upload Photos
+                <input id="seminarPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple class="hidden" onchange="AssignmentsApp.uploadPhotos(event)" />
+              </label>
+            </div>
+            <div id="seminarPhotosList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+
+          <!-- Real References Manager -->
+          <div style="border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h3 style="margin:0;font-size:0.94rem;font-weight:800;">References (Real Verified Sources)</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.addReference()">+ Add Source</button>
+            </div>
+            <div id="referencesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <!-- Editable Rubric (Case Study & Seminar) -->
+          <div id="rubricEditorCard" class="hidden" style="border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <h3 style="margin:0;font-size:0.94rem;font-weight:800;">Evaluation Rubric (Marks Obtained stays blank for faculty)</h3>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.resetRubric()">Reset Default</button>
+            </div>
+            <div id="rubricRowsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;gap:10px;">
+            <button type="button" class="btn btn-secondary" onclick="AssignmentsApp.setStep(1)">← Details</button>
+            <button type="button" class="btn btn-primary" onclick="AssignmentsApp.setStep(3)">Review &amp; Download →</button>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 3: REVIEW & DOWNLOAD ==================== -->
+        <section id="step3Pane" class="card hidden" style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h2 style="margin:0;font-size:1.05rem;font-weight:800;">3. Document Style, Review &amp; Export</h2>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.resetStyle()">Reset Defaults</button>
+          </div>
+
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="stFont">Font Family</label>
+              <select id="stFont" class="select" onchange="AssignmentsApp.onStyleChange('font', this.value)">
+                <option value="Times New Roman">Times New Roman</option>
+                <option value="Calibri">Calibri</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Arial">Arial</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stPaper">Paper Size</label>
+              <select id="stPaper" class="select" onchange="AssignmentsApp.onStyleChange('paper', this.value)">
+                <option value="A4">A4 (210 × 297 mm)</option>
+                <option value="Letter">Letter (8.5 × 11 in)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stBodyPt">Body Size (pt)</label>
+              <input id="stBodyPt" type="number" min="10" max="15" value="12" class="input mono" onchange="AssignmentsApp.onStyleChange('bodyPt', Number(this.value))" />
+            </div>
+            <div class="field">
+              <label for="stHeadingPt">Heading Size (pt)</label>
+              <input id="stHeadingPt" type="number" min="13" max="22" value="16" class="input mono" onchange="AssignmentsApp.onStyleChange('headingPt', Number(this.value))" />
+            </div>
+            <div class="field">
+              <label for="stSubPt">Subheading Size (pt)</label>
+              <input id="stSubPt" type="number" min="11" max="18" value="14" class="input mono" onchange="AssignmentsApp.onStyleChange('subheadingPt', Number(this.value))" />
+            </div>
+          </div>
+
+          <div id="exportCheckBox" class="hidden alert alert-warn"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" id="downloadDocxBtn" class="btn btn-primary" onclick="AssignmentsApp.downloadDocx()">Download Word (.docx)</button>
+            <button type="button" id="renderPaginatedBtn" class="btn btn-secondary" onclick="AssignmentsApp.refreshPaginatedPreview()">Render Paginated Preview</button>
+            <button type="button" id="createPptFromSeminarBtn" class="hidden btn btn-safe-soft" onclick="AssignmentsApp.createPptFromSeminar()">Create PPT from this report →</button>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;gap:10px;">
+            <button type="button" class="btn btn-secondary" onclick="AssignmentsApp.setStep(2)">← Back to Content</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== RIGHT: LIVE PREVIEW PANE ==================== -->
+      <aside class="card sticky-preview" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0;font-size:0.96rem;font-weight:800;">Document Preview</h2>
+            <p id="previewMetaText" style="margin:2px 0 0;font-size:0.74rem;color:var(--ink-secondary);">Live structured preview</p>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.refreshPaginatedPreview()">Refresh Pages</button>
+          </div>
+        </div>
+        <div id="previewFontNotice" class="hidden alert alert-info" style="font-size:0.76rem;"></div>
+        <div id="liveDocumentPreview"></div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">Created by <strong>Dept of CAD</strong></footer>
+  </main>
+
+  <!-- Mobile Sticky Bottom Primary Bar -->
+  <div class="mobile-sticky-bar">
+    <span id="mobileSaveLabel" style="font-size:0.76rem;color:var(--ink-secondary);font-weight:600;">Draft</span>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.nextStepOrDownload('preview')">Preview</button>
+      <button type="button" id="mobilePrimaryBtn" class="btn btn-primary btn-sm" onclick="AssignmentsApp.nextStepOrDownload('primary')">Next →</button>
+    </div>
+  </div>
+
+  <!-- Saved Drafts Modal -->
+  <div id="draftsModal" class="hidden modal-backdrop" onclick="if(event.target===this) AssignmentsApp.closeModal('draftsModal')">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:1rem;font-weight:800;">My Saved Drafts</h3>
+        <button type="button" class="icon-btn" onclick="AssignmentsApp.closeModal('draftsModal')">✕</button>
+      </div>
+      <div id="draftsModalList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- Section Regeneration Diff Modal -->
+  <div id="regenDiffModal" class="hidden modal-backdrop" onclick="if(event.target===this) AssignmentsApp.closeModal('regenDiffModal')">
+    <div class="modal-box wide" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="regenDiffTitle" style="margin:0;font-size:1rem;font-weight:800;">Compare Regenerated Section</h3>
+        <button type="button" class="icon-btn" onclick="AssignmentsApp.closeModal('regenDiffModal')">✕</button>
+      </div>
+      <div class="diff-grid">
+        <div class="diff-pane"><strong>Current Version</strong><div id="diffOldContent" style="margin-top:8px;"></div></div>
+        <div class="diff-pane" style="border-color:var(--accent);"><strong>New Candidate</strong><div id="diffNewContent" style="margin-top:8px;"></div></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.closeModal('regenDiffModal')">Keep Current</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="AssignmentsApp.acceptRegenCandidate()">Accept New Version</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Template Upgrade Diff Modal -->
+  <div id="templateDiffModal" class="hidden modal-backdrop" onclick="if(event.target===this) AssignmentsApp.closeModal('templateDiffModal')">
+    <div class="modal-box wide" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:1rem;font-weight:800;">Template Revision Diff</h3>
+        <button type="button" class="icon-btn" onclick="AssignmentsApp.closeModal('templateDiffModal')">✕</button>
+      </div>
+      <div id="templateDiffList" style="display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow-y:auto;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.closeModal('templateDiffModal')">Keep Pinned Revision</button>
+        <button type="button" class="btn btn-amber btn-sm" onclick="AssignmentsApp.confirmUpgradeTemplate()">Upgrade Draft to Latest</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Author-Only Template Editor Modal -->
+  <div id="templateEditorModal" class="hidden modal-backdrop" onclick="if(event.target===this) AssignmentsApp.closeModal('templateEditorModal')">
+    <div class="modal-box wide" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h3 style="margin:0;font-size:1.05rem;font-weight:800;">Author Template Registry Editor</h3>
+          <p id="tplRevInfo" style="margin:3px 0 0;font-size:0.76rem;color:var(--ink-secondary);"></p>
+        </div>
+        <button type="button" class="icon-btn" onclick="AssignmentsApp.closeModal('templateEditorModal')">✕</button>
+      </div>
+      <div id="tplEditorAlert" class="hidden alert alert-info"></div>
+      <div class="field">
+        <label for="tplJsonTextarea">Template JSON (Draft → Publish → Rollback; older reports stay pinned)</label>
+        <textarea id="tplJsonTextarea" class="textarea mono" style="min-height:260px;font-size:0.74rem;"></textarea>
+      </div>
+      <div class="field">
+        <label for="tplChangeNote">Revision Note</label>
+        <input id="tplChangeNote" type="text" class="input" placeholder="Describe template update" />
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.saveTemplateDraft()">Save Draft</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="AssignmentsApp.publishTemplateDraft()">Publish Revision</button>
+        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">Upload Logo<input type="file" accept="image/*" class="hidden" onchange="AssignmentsApp.uploadAsset('logo', event)" /></label>
+        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">Upload Letterhead<input type="file" accept="image/*" class="hidden" onchange="AssignmentsApp.uploadAsset('letterhead', event)" /></label>
+      </div>
+      <div id="tplRevisionsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+  </div>
+
+  <script src="/static/tools/shell.js"></script>
+  <script src="/static/tools/assignments.js"></script>
+</body>
+</html>

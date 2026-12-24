@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/portal.db*
+data/uploads/
+data/exports/
+data/assets/
+samples_out/

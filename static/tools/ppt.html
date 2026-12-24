@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="SRIT PPT Generator — Create genuine editable 16:9 PowerPoint (.pptx) presentations from topics or Seminar reports." />
+  <title>PPT Generator · SRIT Student Portal</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/tools/tools.css" />
+  <style>
+    .slide-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .slide-thumb {
+      flex: 0 0 auto;
+      min-width: 126px;
+      max-width: 150px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-subtle);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .slide-thumb.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .slide-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      font-family: 'Plus Jakarta Sans', Calibri, sans-serif;
+    }
+    .slide-stage-body {
+      flex: 1;
+      padding: 5% 6%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+    .slide-stage-footer {
+      padding: 6px 6%;
+      font-size: 0.68rem;
+      display: flex;
+      justify-content: space-between;
+      opacity: 0.8;
+    }
+    .slide-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      flex: 1;
+      min-height: 0;
+    }
+    .slide-col-box {
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    .slide-bullets {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.78rem;
+      line-height: 1.38;
+    }
+    .slide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+    }
+    .slide-table th, .slide-table td {
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      padding: 4px 6px;
+      text-align: left;
+    }
+    .theme-chip {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-chip.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .deck-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+    }
+  </style>
+</head>
+<body>
+  <div id="toolHeaderMount"></div>
+
+  <main class="page-wrap">
+    <!-- Top Header Card -->
+    <section class="card" style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;">
+      <div>
+        <h1 style="margin:0;font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;">PPT Generator</h1>
+        <p style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-secondary);">Build genuine editable 16:9 PowerPoint (.pptx) decks from any topic or saved Seminar Report with independent slide count, simplicity, and tone controls.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <span id="pptStatusPill" class="pill">Ready</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="PptApp.openDecksModal()">My Decks</button>
+        <button type="button" id="topExportPptBtn" class="hidden btn btn-primary btn-sm" onclick="PptApp.exportPptx()">Download PowerPoint (.pptx)</button>
+      </div>
+    </section>
+
+    <div id="pptAlertBox" class="hidden alert alert-error" role="alert"></div>
+    <div id="pptNoticeBox" class="hidden alert alert-info" role="status"></div>
+
+    <div class="split-workspace">
+      <!-- Left Column: Setup + Outline Editor -->
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
+        <!-- Generation Form -->
+        <section class="card" style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <h2 style="margin:0;font-size:1.04rem;font-weight:800;">1. Presentation Setup</h2>
+            <div style="display:flex;gap:6px;">
+              <button type="button" id="modeTopicBtn" class="btn btn-primary btn-sm" onclick="PptApp.setSourceMode('topic')">From Topic</button>
+              <button type="button" id="modeSeminarBtn" class="btn btn-secondary btn-sm" onclick="PptApp.setSourceMode('seminar')">From Seminar Draft</button>
+            </div>
+          </div>
+
+          <div id="seminarDraftWrap" class="hidden field">
+            <label for="fSeminarDraft">Select Saved Seminar Report</label>
+            <select id="fSeminarDraft" class="select" onchange="PptApp.onSeminarDraftChange(this.value)">
+              <option value="">Choose a saved Seminar draft...</option>
+            </select>
+            <span class="field-hint">Uses your seminar sections cleanly without copying attendance, marks, or signature lines.</span>
+          </div>
+
+          <div class="field">
+            <label for="fPptTopic">Presentation Topic / Title <span class="req-star">*</span></label>
+            <input id="fPptTopic" type="text" class="input" placeholder="e.g. Retrieval-Augmented Generation for Technical Documents" />
+          </div>
+
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="fPptCourse">Course / Subject (Optional)</label>
+              <input id="fPptCourse" type="text" class="input" placeholder="e.g. Machine Learning Seminar" />
+            </div>
+            <div class="field">
+              <label for="fPptDept">Department (Optional)</label>
+              <input id="fPptDept" type="text" class="input" placeholder="e.g. Computer Science & Engineering (AI & DS)" />
+            </div>
+            <div class="field">
+              <label for="fPptPresenter">Presenter Name (Optional)</label>
+              <input id="fPptPresenter" type="text" class="input" placeholder="Your Name" />
+            </div>
+            <div class="field">
+              <label for="fPptRoll">Roll Number (Optional)</label>
+              <input id="fPptRoll" type="text" class="input mono" placeholder="e.g. 234G1A3201" oninput="this.value=this.value.toUpperCase()" />
+            </div>
+          </div>
+
+          <!-- Independent Slide Count, Simplicity, and Tone Controls -->
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="fSlideCount">Exact Slide Count: <span id="slideCountVal" class="mono" style="color:var(--accent-ink);">8</span></label>
+              <input id="fSlideCount" type="range" min="4" max="20" value="8" style="width:100%;accent-color:var(--accent);min-height:44px;" oninput="document.getElementById('slideCountVal').textContent=this.value" />
+              <span class="field-hint">4 to 20 slides</span>
+            </div>
+            <div class="field">
+              <label for="fSimplicity">Simplicity</label>
+              <select id="fSimplicity" class="select">
+                <option value="Simple">Simple (short crisp bullets)</option>
+                <option value="Balanced" selected>Balanced (clear seminar depth)</option>
+                <option value="Detailed">Detailed (in-depth points)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fTone">Tone</label>
+              <select id="fTone" class="select">
+                <option value="Formal" selected>Formal (academic)</option>
+                <option value="Technical">Technical (engineering rigor)</option>
+                <option value="Simple">Simple (accessible)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fPptNotes">Extra Focus Notes (Optional)</label>
+            <textarea id="fPptNotes" class="textarea" rows="2" placeholder="Specific subtopics, comparison points, or architecture stages to emphasize..."></textarea>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:0.76rem;font-weight:700;color:var(--ink-secondary);">Theme:</span>
+              <button type="button" class="theme-chip selected" data-theme="cobalt" onclick="PptApp.setTheme('cobalt')"><span class="swatch" style="background:#1857c0;"></span>Cobalt</button>
+              <button type="button" class="theme-chip" data-theme="slate" onclick="PptApp.setTheme('slate')"><span class="swatch" style="background:#234e70;"></span>Slate</button>
+              <button type="button" class="theme-chip" data-theme="emerald" onclick="PptApp.setTheme('emerald')"><span class="swatch" style="background:#0f6b54;"></span>Emerald</button>
+            </div>
+            <button type="button" id="generateDeckBtn" class="btn btn-primary" onclick="PptApp.generateDeck()">Generate Presentation</button>
+          </div>
+        </section>
+
+        <!-- Slide Outline Editor (shown once deck is loaded/generated) -->
+        <section id="slideEditorCard" class="hidden card" style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <h2 style="margin:0;font-size:1.04rem;font-weight:800;">2. Edit Slide Outline (<span id="deckSlideCountBadge" class="mono">0</span> slides)</h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="PptApp.addSlide()">+ Add Slide</button>
+              <button type="button" id="saveDeckBtn" class="btn btn-safe-soft btn-sm" onclick="PptApp.saveDeck()">Save Changes</button>
+            </div>
+          </div>
+
+          <div id="slideThumbStrip" class="slide-strip"></div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
+            <strong id="editingSlideLabel" style="font-size:0.86rem;">Slide 1</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="PptApp.moveSlide(-1)">↑ Move Up</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="PptApp.moveSlide(1)">↓ Move Down</button>
+              <button type="button" class="btn btn-amber btn-sm" onclick="PptApp.regenerateCurrentSlide()">Regenerate Slide</button>
+              <button type="button" class="btn btn-danger-soft btn-sm" onclick="PptApp.removeCurrentSlide()">Remove</button>
+            </div>
+          </div>
+
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="edSlideTitle">Slide Title</label>
+              <input id="edSlideTitle" type="text" class="input" oninput="PptApp.updateSlideField('title', this.value)" />
+            </div>
+            <div class="field">
+              <label for="edSlideLayout">Slide Layout</label>
+              <select id="edSlideLayout" class="select" onchange="PptApp.updateSlideField('layout', this.value)">
+                <option value="title">Title Cover</option>
+                <option value="agenda">Agenda / Outline</option>
+                <option value="content">Standard Content</option>
+                <option value="two_column">Two Column Comparison</option>
+                <option value="diagram">Diagram + Highlights</option>
+                <option value="table">Structured Table</option>
+                <option value="closing">Closing / Takeaways</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="edSlideSubtitle">Subtitle (Optional)</label>
+            <input id="edSlideSubtitle" type="text" class="input" oninput="PptApp.updateSlideField('subtitle', this.value)" />
+          </div>
+
+          <div class="field">
+            <label for="edSlideBullets">Slide Bullets (one bullet per line)</label>
+            <textarea id="edSlideBullets" class="textarea" rows="5" oninput="PptApp.updateSlideBullets(this.value)"></textarea>
+          </div>
+
+          <div id="twoColFields" class="hidden form-grid cols-2">
+            <div class="field">
+              <label for="edLeftHeading">Left Column Heading</label>
+              <input id="edLeftHeading" type="text" class="input" oninput="PptApp.updateSlideField('leftHeading', this.value)" />
+            </div>
+            <div class="field">
+              <label for="edRightHeading">Right Column Heading</label>
+              <input id="edRightHeading" type="text" class="input" oninput="PptApp.updateSlideField('rightHeading', this.value)" />
+            </div>
+            <div class="field">
+              <label for="edLeftBullets">Left Column Bullets (one per line)</label>
+              <textarea id="edLeftBullets" class="textarea" rows="3" oninput="PptApp.updateColBullets('leftBullets', this.value)"></textarea>
+            </div>
+            <div class="field">
+              <label for="edRightBullets">Right Column Bullets (one per line)</label>
+              <textarea id="edRightBullets" class="textarea" rows="3" oninput="PptApp.updateColBullets('rightBullets', this.value)"></textarea>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="edSlideNotes">Speaker Notes (embedded into PowerPoint Notes pane)</label>
+            <textarea id="edSlideNotes" class="textarea" rows="3" oninput="PptApp.updateSlideField('speakerNotes', this.value)"></textarea>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Live 16:9 Slide Preview & Download -->
+      <aside class="card sticky-preview" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0;font-size:1rem;font-weight:800;">Live 16:9 Slide Preview</h2>
+            <p id="previewSlideMeta" style="margin:3px 0 0;font-size:0.76rem;color:var(--ink-secondary);">Generate a presentation to preview and export.</p>
+          </div>
+          <div id="previewNavBtns" class="hidden" style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="PptApp.stepSlide(-1)">◀ Prev</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="PptApp.stepSlide(1)">Next ▶</button>
+          </div>
+        </div>
+
+        <div id="slideStageHost">
+          <div style="padding:36px 18px;border:1px dashed var(--border-strong);border-radius:12px;text-align:center;font-size:0.84rem;color:var(--ink-secondary);">
+            Your editable 16:9 presentation slides will preview here.
+          </div>
+        </div>
+
+        <div id="speakerNotesPreview" class="hidden vm-box">
+          <h4>Speaker Notes</h4>
+          <div id="speakerNotesPreviewText" style="white-space:pre-wrap;"></div>
+        </div>
+
+        <button type="button" id="mainExportPptBtn" class="hidden btn btn-primary btn-full" onclick="PptApp.exportPptx()">Download PowerPoint (.pptx)</button>
+      </aside>
+    </div>
+
+    <footer class="site-footer">SRIT Student Portal · <strong>Created by Dept of CAD</strong></footer>
+  </main>
+
+  <!-- Saved Decks Modal -->
+  <div id="savedDecksModal" class="hidden modal-backdrop" onclick="if(event.target===this) PptApp.closeDecksModal()">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="savedDecksTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="savedDecksTitle" style="margin:0;font-size:1rem;font-weight:800;">My Saved Presentations</h2>
+        <button type="button" class="icon-btn" aria-label="Close" onclick="PptApp.closeDecksModal()">✕</button>
+      </div>
+      <div id="savedDecksList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <script src="/static/tools/shell.js"></script>
+  <script src="/static/tools/ppt.js"></script>
+</body>
+</html>
