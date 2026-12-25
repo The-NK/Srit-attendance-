@@ -61,15 +61,14 @@ _loop_semaphores: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.
 
 TRANSIENT_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
 
-DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_GEMINI_MODEL = "gemini-helium"
 GEMINI_FALLBACK_MODELS: tuple[str, ...] = (
-    "gemini-3.5-flash-lite",
-    "gemini-3.8-flash",
     "gemini-helium",
+    "gemini-3.8-flash",
     "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
     "gemini-3-flash-preview",
     "gemini-2.5-flash-lite",
-    "gemini-2.5-flash",
 )
 GEMINI_STUDIO_BASE = "https://generativelanguage.googleapis.com/v1beta"
 GEMINI_VERTEX_EXPRESS_BASE = "https://aiplatform.googleapis.com/v1/publishers/google"

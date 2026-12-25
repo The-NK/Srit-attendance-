@@ -386,6 +386,7 @@ def test_gemini_404_model_fallback_and_thought_part_filtering(monkeypatch):
     monkeypatch.setenv("GEMINI_MODEL", "gemini-2.5-flash")
     monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
     ai_mod._gemini_route_cache.clear()
+    ai_mod._dead_model_until.clear()
 
     attempts = []
 
@@ -396,7 +397,7 @@ def test_gemini_404_model_fallback_and_thought_part_filtering(monkeypatch):
                 400,
                 json={"error": {"status": "INVALID_ARGUMENT", "message": "API key not valid."}},
             )
-        if model in ("gemini-2.5-flash", "gemini-3.5-flash-lite"):
+        if model in ("gemini-2.5-flash", "gemini-helium"):
             return httpx.Response(
                 404,
                 json={"error": {"status": "NOT_FOUND", "message": f"models/{model} is not found."}},
@@ -423,7 +424,7 @@ def test_gemini_404_model_fallback_and_thought_part_filtering(monkeypatch):
     assert attempts == [
         (ai_mod.GEMINI_STUDIO_BASE, "gemini-2.5-flash"),
         (ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-2.5-flash"),
-        (ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-3.5-flash-lite"),
+        (ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-helium"),
         (ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-3.8-flash"),
     ]
 
@@ -450,6 +451,7 @@ def test_gemini_503_model_failover_and_cooldown(monkeypatch):
     ai_mod._gemini_route_cache.clear()
     ai_mod._key_cooldown_until.clear()
     ai_mod._model_cooldown_until.clear()
+    ai_mod._dead_model_until.clear()
 
     async def no_sleep(_attempt):
         return None
@@ -459,7 +461,7 @@ def test_gemini_503_model_failover_and_cooldown(monkeypatch):
 
     async def fake_post(client, base_url, model, api_key, body):
         seen.append((base_url, model))
-        if model == "gemini-3.5-flash-lite":
+        if model == "gemini-helium":
             return httpx.Response(
                 503,
                 json={"error": {"message": "This model is currently experiencing high demand."}},
@@ -473,7 +475,7 @@ def test_gemini_503_model_failover_and_cooldown(monkeypatch):
     out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
     assert out == {"used": "gemini-3.8-flash"}
     assert seen == [
-        (ai_mod.GEMINI_STUDIO_BASE, "gemini-3.5-flash-lite"),
+        (ai_mod.GEMINI_STUDIO_BASE, "gemini-helium"),
         (ai_mod.GEMINI_STUDIO_BASE, "gemini-3.8-flash"),
     ]
 
@@ -652,7 +654,7 @@ def test_gemini_low_thinking_fallback_and_dead_model_cache(monkeypatch):
     async def fake_post(client, base_url, model, api_key, body):
         has_thinking = "thinkingConfig" in (body.get("generationConfig") or {})
         seen_calls.append((model, has_thinking))
-        if model == "gemini-3.5-flash-lite":
+        if model == "gemini-helium":
             return httpx.Response(404, json={"error": {"message": "Not found"}})
         if model == "gemini-3.8-flash" and has_thinking:
             return httpx.Response(400, json={"error": {"message": "thinkingConfig is not supported on this endpoint"}})
@@ -664,18 +666,18 @@ def test_gemini_low_thinking_fallback_and_dead_model_cache(monkeypatch):
     monkeypatch.setattr(ai_mod, "_post_gemini_generate", fake_post)
     out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
     assert out == {"fast": True}
-    # Saw 404 on 3.5-flash-lite (with thinking), then 400 on 3.8-flash (with thinking), then 200 retry without thinking
+    # Saw 404 on gemini-helium (with thinking), then 400 on 3.8-flash (with thinking), then 200 retry without thinking
     assert seen_calls == [
-        ("gemini-3.5-flash-lite", True),
+        ("gemini-helium", True),
         ("gemini-3.8-flash", True),
         ("gemini-3.8-flash", False),
     ]
-    assert ai_mod._is_dead_model(ai_mod.GEMINI_STUDIO_BASE, "gemini-3.5-flash-lite")
+    assert ai_mod._is_dead_model(ai_mod.GEMINI_STUDIO_BASE, "gemini-helium")
 
     # Even if route cache is cleared, dead 404 model is skipped immediately!
     ai_mod._gemini_route_cache.clear()
     seen_calls.clear()
     out2 = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
     assert out2 == {"fast": True}
-    assert all(m != "gemini-3.5-flash-lite" for m, _ in seen_calls)
+    assert all(m != "gemini-helium" for m, _ in seen_calls)
 
