@@ -546,7 +546,18 @@
     $('fPlace').value = d.place || 'Ananthapuramu';
     $('fGuideName').value = d.guideName || '';
     $('fGuideDesig').value = d.guideDesignation || '';
-    $('fHodName').value = d.hodName || '';
+    const refHods = (cfg && cfg.referenceHods) || {};
+    let loadedHod = String(d.hodName || '').trim();
+    if (isMini && loadedHod) {
+      const otherRefHods = Object.entries(refHods)
+        .filter(([kb, v]) => kb !== (d.branchCode || '') && v)
+        .map(([, v]) => String(v).trim().toLowerCase());
+      if (otherRefHods.includes(loadedHod.toLowerCase())) {
+        loadedHod = (!d.branchCode || d.branchCode === 'CUSTOM') ? '' : (refHods[d.branchCode] || '');
+        d.hodName = loadedHod;
+      }
+    }
+    $('fHodName').value = loadedHod;
     $('fMiniCoordName').value = d.coordinatorName || '';
     $('fAssessmentLabel').value = d.assessmentLabel || 'CAA';
     $('fCourseCoord').value = d.coordinatorName || '';
@@ -581,12 +592,11 @@
       upg.classList.add('hidden');
     }
 
-    // CAD HOD note
-    const refHods = (cfg && cfg.referenceHods) || {};
-    if (isMini && d.branchCode && refHods[d.branchCode]) {
+    // Branch HOD hint
+    if (isMini && d.branchCode && d.branchCode !== 'CUSTOM' && refHods[d.branchCode]) {
       $('hodNote').textContent = `Prefilled from the SRIT ${d.branchCode} reference (${refHods[d.branchCode]}). Verify current appointment before submission.`;
     } else {
-      $('hodNote').textContent = 'Enter the HOD’s name with title. Only Guide, HOD, and Department change in the locked 6-paragraph acknowledgement.';
+      $('hodNote').textContent = 'Enter the HOD’s name with title for your selected department. Only Guide, HOD, and Department change in the locked 6-paragraph acknowledgement.';
     }
 
     updateModeUI();
@@ -1142,18 +1152,22 @@
         currentBundle.draft.customDepartment = '';
         $('fCustomDepartment').value = '';
       }
-      if (branchCode !== prev) {
-        const refHods = (cfg && cfg.referenceHods) || {};
+      const refHods = (cfg && cfg.referenceHods) || {};
+      const otherRefHods = Object.entries(refHods)
+        .filter(([kb, v]) => kb !== (branchCode || '') && v)
+        .map(([, v]) => String(v).trim().toLowerCase());
+      const curHodLow = String($('fHodName').value || currentBundle.draft.hodName || '').trim().toLowerCase();
+      if (branchCode !== prev || (currentBundle.reportType === 'mini' && curHodLow && otherRefHods.includes(curHodLow))) {
         if (currentBundle.reportType === 'mini') {
-          const suggestedHod = (!isCustom && refHods[branchCode]) ? refHods[branchCode] : '';
+          const suggestedHod = (branchCode && !isCustom && refHods[branchCode]) ? refHods[branchCode] : '';
           currentBundle.draft.hodName = suggestedHod;
           currentBundle.draft.coordinatorName = '';
           $('fHodName').value = suggestedHod;
           $('fMiniCoordName').value = '';
           $('hodNote').textContent = suggestedHod
             ? `Prefilled from the SRIT ${branchCode} reference (${suggestedHod}). Verify current appointment before submission.`
-            : 'Enter the HOD’s name with title. Only Guide, HOD, and Department change in the locked 6-paragraph acknowledgement.';
-        } else if (prev) {
+            : 'Enter the HOD’s name with title for your selected department. Only Guide, HOD, and Department change in the locked 6-paragraph acknowledgement.';
+        } else if (prev && branchCode !== prev) {
           currentBundle.draft.coordinatorName = '';
           currentBundle.draft.courseTitle = '';
           currentBundle.draft.courseCode = '';

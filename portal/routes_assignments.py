@@ -822,6 +822,12 @@ async def update_assignment_draft(draft_id: str, request: Request):
         validated_branch = validate_branch_code(merged["branchCode"], pinned_tpl, required=False)
         merged["branchCode"] = validated_branch
         if validated_branch != prev_branch and validated_branch:
+            all_ref_hods = _reference_hods(pinned_tpl)
+            other_ref_hods = {
+                v.casefold()
+                for kb, v in all_ref_hods.items()
+                if kb != validated_branch and v
+            }
             if validated_branch == "CUSTOM":
                 if "customDepartment" not in incoming or incoming.get("customDepartment") == existing["draft"].get("customDepartment"):
                     merged["customDepartment"] = ""
@@ -829,7 +835,11 @@ async def update_assignment_draft(draft_id: str, request: Request):
                 if report_type == "mini":
                     if "coordinatorName" not in incoming or incoming.get("coordinatorName") == existing["draft"].get("coordinatorName"):
                         merged["coordinatorName"] = ""
-                    if "hodName" not in incoming or incoming.get("hodName") == existing["draft"].get("hodName"):
+                    if (
+                        "hodName" not in incoming
+                        or incoming.get("hodName") == existing["draft"].get("hodName")
+                        or str(merged.get("hodName") or "").strip().casefold() in other_ref_hods
+                    ):
                         merged["hodName"] = ""
             else:
                 official_dept = pinned_tpl["branches"][validated_branch]["department"]
@@ -837,11 +847,15 @@ async def update_assignment_draft(draft_id: str, request: Request):
                 if "customDepartment" not in incoming or incoming.get("customDepartment") == existing["draft"].get("customDepartment"):
                     merged["customDepartment"] = official_dept
                 if report_type == "mini":
-                    # Populate approved CAD reference HOD when switching to CAD; clear stale HOD/coordinator on branch switch
+                    # Populate approved reference HOD only if this branch has one; ALWAYS clear other branches' reference HODs
                     if "coordinatorName" not in incoming or incoming.get("coordinatorName") == existing["draft"].get("coordinatorName"):
                         merged["coordinatorName"] = ""
-                    if "hodName" not in incoming or incoming.get("hodName") == existing["draft"].get("hodName"):
-                        merged["hodName"] = _reference_hods(pinned_tpl).get(validated_branch, "")
+                    if (
+                        "hodName" not in incoming
+                        or incoming.get("hodName") == existing["draft"].get("hodName")
+                        or str(merged.get("hodName") or "").strip().casefold() in other_ref_hods
+                    ):
+                        merged["hodName"] = all_ref_hods.get(validated_branch, "")
     else:
         merged["branchCode"] = None
 
@@ -1203,11 +1217,24 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
             raise ValueError("Complete the guide name field.")
         if not hod:
             raise ValueError("Complete the HOD name field.")
+        # Prevent another branch's auto-filled reference HOD (e.g. CAD's Dr. C. Sasikala)
+        # from leaking onto ECE/MEC/CIVIL/EEE/CSE/CSM/CUSTOM reports after a branch switch.
+        all_ref_hods = _reference_hods(tpl)
+        other_ref_hods = {
+            v.casefold()
+            for kb, v in all_ref_hods.items()
+            if kb != branch_code and v
+        }
+        if hod.casefold() in other_ref_hods:
+            raise ValueError(
+                "The HOD name still matches another branch's default. "
+                "Please enter the HOD name for your selected department."
+            )
         # Keep coordinator separate in saved draft; fall back to guide at render time when blank
         # and prevent stale demo coordinator values from leaking into real student certificates.
         if not coord or (coord == "Example Coordinator" and guide != "Example Guide"):
             coord = guide
-        ref_hod = _reference_hods(tpl).get(branch_code, "") if branch_code in tpl["branches"] else ""
+        ref_hod = all_ref_hods.get(branch_code, "") if branch_code in tpl["branches"] else ""
         if ref_hod and hod == ref_hod:
             hod_desig = _reference_hod_designations(tpl).get(branch_code, "")
 
@@ -1361,12 +1388,35 @@ def _prune_render_jobs() -> None:
                 _render_jobs.pop(jid, None)
 
 
+_PDF_RAW_LATEX_RE = re.compile(r"sum_|prod_|_\{|\^\{|\\|\$|\{|\}")
+
+
+def _verify_rendered_pdf_text(pdf_bytes: bytes) -> None:
+    """Verify EVERY rendered PDF page has zero raw LaTeX artifacts and zero placeholder reference strings."""
+    from pypdf import PdfReader
+
+    reader = PdfReader(io.BytesIO(pdf_bytes))
+    for pg_idx, pg in enumerate(reader.pages, 1):
+        txt = pg.extract_text() or ""
+        # Strip valid HTTPS URLs before scanning for LaTeX artifacts
+        txt_no_urls = re.sub(r"https?://\S+", "", txt)
+        if _PDF_RAW_LATEX_RE.search(txt_no_urls):
+            raise ValueError(f"Raw LaTeX math artifact detected on page {pg_idx}. Please regenerate.")
+        low = txt_no_urls.lower()
+        if "verify edition" in low or "course textbook & verified" in low:
+            raise ValueError(f"Placeholder reference string detected on page {pg_idx}. Real verifiable references are required.")
+
+
 def _render_binaries_sync(d: dict[str, Any], plan: dict[str, Any], styles_to_render: list[str], pinned_tpl: dict[str, Any]) -> dict[str, bytes]:
     with pdf_lock:
-        return {
+        binaries = {
             st: render_pdf_bytes({**d, "style": st}, plan, template=pinned_tpl)
             for st in styles_to_render
         }
+    if binaries:
+        first_bytes = next(iter(binaries.values()))
+        _verify_rendered_pdf_text(first_bytes)
+    return binaries
 
 
 async def _execute_render_pipeline(

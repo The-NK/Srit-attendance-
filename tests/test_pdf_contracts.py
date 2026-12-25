@@ -59,8 +59,12 @@ async def _mock_ai_provider(instruction, payload, search=False):
     if search:
         return [
             {
-                "text": "Verified educational source notes.",
-                "annotations": [{"type": "url_citation", "url": "https://example.org/ref", "title": "Educational Reference"}],
+                "text": "Verified educational source notes on trigonometric modeling and surveying.",
+                "annotations": [
+                    {"type": "url_citation", "url": "https://openstax.org/books/precalculus-2e", "title": "OpenStax Precalculus 2e: Trigonometric Functions"},
+                    {"type": "url_citation", "url": "https://ocw.mit.edu/courses/mathematics", "title": "MIT OpenCourseWare Engineering Mathematics Notes"},
+                    {"type": "url_citation", "url": "https://www.nist.gov/pml/weights-and-measures", "title": "NIST Engineering Measurement Standards"},
+                ],
             }
         ]
     if "finalTitle" not in payload:
@@ -680,6 +684,8 @@ def test_self_healing_omitted_subsections_markdown_latex_duplicate_headings_and_
                     "annotations": [
                         {"type": "url_citation", "url": "https://openstax.org/books/physics", "title": "OpenStax Physics"},
                         {"type": "url_citation", "url": "https://www.nist.gov/iot", "title": "NIST IoT"},
+                        {"type": "url_citation", "url": "https://sdgs.un.org/goals/goal6", "title": "UN SDG 6 Clean Water"},
+                        {"type": "url_citation", "url": "https://ocw.mit.edu/courses/ee", "title": "MIT OCW Control Systems"},
                     ],
                 }
             ]
@@ -771,6 +777,409 @@ def test_self_healing_omitted_subsections_markdown_latex_duplicate_headings_and_
         assert "\\theta" not in full_text
         assert "[9]" not in full_text
         assert "Topic-Specific Review 1" not in full_text
+
+
+def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
+    """End-to-end verification of all 8 v4 fixes and all 7 acceptance checks across
+    a 23-page ECE Mini Project, 17-page Mini Project, and 9-page Case Study."""
+    import asyncio
+    import re
+    import pypdfium2 as pdfium
+    from portal.pdf_engine import planner as planner_mod
+
+    # ── DEFECT 3 & 4 & 8 UNIT GUARDS ──
+    # Raw unescaped sum_{s'} and _{x} normalization (exact production Defect 4 example)
+    norm_eq = planner_mod.clean("U(s, a) = R(s, a) - C(a) + γ sum_{s'} P(s'|s, a) U(s')", is_equation=True)
+    assert "Σ(s')" in norm_eq
+    assert not planner_mod.RAW_LATEX_RE.search(norm_eq)
+
+    # Units dangling-end validator rejects cut-off phrases
+    try:
+        planner_mod.validate_units_rows([["U", "Utility", "Quantified satisfaction metric in"]])
+        assert False, "Expected validate_units_rows to reject dangling 'in'"
+    except ValueError as exc:
+        assert "cut off mid-sentence" in str(exc)
+
+    # Proofreading guard removes adjacent duplicate words
+    assert planner_mod.clean("Uses dynamic dynamic horizon scaling.") == "Uses dynamic horizon scaling."
+
+    # Defect 2 hard validator rejects placeholder-only / <3 references on Mini Project
+    async def empty_search(_instr, _payload, search=False):
+        return [] if search else {"references": [{"citation": "Course Textbook & Verified Lecture Notes on AI (verify edition before submission)", "url": ""}]}
+
+    monkeypatch.setattr(planner_mod, "provider_call", empty_search)
+    try:
+        asyncio.run(planner_mod.discover_sources("Autonomous Agents", kind="mini"))
+        assert False, "Expected discover_sources to reject <3 / placeholder references for Mini Project"
+    except ValueError as exc:
+        assert "At least 3 verifiable" in str(exc)
+
+    # ── DEFECT 7: CROSS-BRANCH HOD LEAK GUARD (CAD -> ECE & CUSTOM) ──
+    did_hod = client.post("/api/tools/assignments/drafts", json={"reportType": "mini"}).json()["id"]
+    r_cad = client.put(f"/api/tools/assignments/drafts/{did_hod}", json={"branchCode": "CAD"})
+    assert r_cad.status_code == 200
+    assert r_cad.json()["draft"]["hodName"] == "Dr. C. Sasikala"
+
+    # Switching CAD -> ECE MUST clear Dr. C. Sasikala automatically
+    r_ece = client.put(f"/api/tools/assignments/drafts/{did_hod}", json={"branchCode": "ECE"})
+    assert r_ece.status_code == 200
+    assert r_ece.json()["draft"]["hodName"] == ""
+
+    # Explicitly submitting Dr. C. Sasikala under ECE MUST be rejected with HTTP 422
+    client.put(
+        f"/api/tools/assignments/drafts/{did_hod}",
+        json={
+            "branchCode": "ECE",
+            "academicYear": "2026-2027",
+            "studentName": "K. Ananya",
+            "rollNumber": "234G1A0412",
+            "guideName": "Dr. P. Srinivas",
+            "hodName": "Dr. C. Sasikala",
+            "contentSource": "sample",
+            "inputMode": "topic",
+            "topicInput": "Trigonometry",
+            "totalPages": 16,
+        },
+    )
+    r_bad_hod = client.post(f"/api/tools/assignments/drafts/{did_hod}/render-pdf", json={"action": "generate"})
+    assert r_bad_hod.status_code == 422
+    assert "another branch" in r_bad_hod.json()["detail"].lower()
+
+    # ── FULL 23-PAGE ECE MINI PROJECT + 17-PAGE MINI + 9-PAGE CASE STUDY ACCEPTANCE ──
+    expand_triggered = []
+    regen_table_triggered = []
+
+    def _rich_para(seed_idx: int, words_needed: int, cite_num: int, extra_nums: str = "") -> str:
+        base = (
+            f"Autonomous utility-based decision agents allocate industrial tasks by maximizing expected net payoff "
+            f"across constrained edge compute nodes, balancing sensing latency, actuator energy cost, and deadline "
+            f"compliance [{cite_num}]. Each evaluation cycle computes belief-state transitions over discretized "
+            f"resource queues while enforcing deterministic watchdog timing envelopes so safety-critical commands "
+            f"never stall under burst workloads. {extra_nums} Quantitative trade-off curves verify how horizon depth, "
+            f"communication bandwidth, and thermal headroom interact across four representative assembly stations "
+            f"under illustrative load variations ranging from 40% to 92% utilization."
+        )
+        words = base.split()
+        while len(words) < words_needed:
+            words.extend(
+                (
+                    f"Furthermore, stage {seed_idx} calibration confirms bounded scheduling jitter below 12.4 ms "
+                    f"with predictable memory usage and transparent failure recovery across redundant controller paths."
+                ).split()
+            )
+        return " ".join(words[:words_needed])
+
+    async def realistic_v4_provider(instruction, payload, search=False):
+        # Stage A live search returns [] to verify Stage C authoritative bibliography populates 4 real sources!
+        if search:
+            return []
+        if isinstance(payload, dict) and payload.get("needReferences"):
+            return {
+                "notes": "Authoritative utility-based agent and industrial task allocation literature notes.",
+                "references": [
+                    {"citation": "S. Russell and P. Norvig, Artificial Intelligence: A Modern Approach, 4th ed., Pearson, 2021", "url": ""},
+                    {"citation": "M. Wooldridge, An Introduction to MultiAgent Systems, 2nd ed., Wiley, 2009", "url": ""},
+                    {"citation": "NIST Special Publication 800-82 Rev. 3, Guide to Operational Technology Security, NIST, 2023", "url": "https://www.nist.gov"},
+                    {"citation": "United Nations, Sustainable Development Goals: Goal 9 Industry, Innovation and Infrastructure", "url": "https://sdgs.un.org/goals"},
+                ],
+            }
+        # Targeted unique table regeneration (Defect 1 guard!)
+        if isinstance(payload, dict) and "forbiddenTitles" in payload and "pageProse" in payload:
+            regen_table_triggered.append(payload["role"])
+            return {
+                "table": {
+                    "title": f"Regenerated {payload['role'][:26]} Specs",
+                    "rows": [
+                        ["Subsystem", "Illustrative Limit", "Verified Outcome"],
+                        ["Sensor Bus", "10 ms polling cycle", "Zero packet drop"],
+                        ["Planner Core", "18 ms compute cap", "94.2% task fit"],
+                        ["Actuator Link", "4 ms safety guard", "Bounded jitter"],
+                    ],
+                }
+            }
+        # Overflow condensing repair handler (repair_length_async)
+        if isinstance(payload, dict) and "paragraphs" in payload and isinstance(payload["paragraphs"], list):
+            condensed = []
+            for para in payload["paragraphs"]:
+                toks = str(para).split()
+                keep_n = max(25, int(len(toks) * 0.84))
+                # Preserve any numeric / citation tokens from tail before trimming
+                kept = toks[:keep_n]
+                tail_nums = re.findall(r"\[\d+\]|\d+(?:\.\d+)?", " ".join(toks[keep_n:]))
+                out_p = " ".join(kept)
+                if tail_nums:
+                    out_p = out_p.rstrip(".") + " (" + ", ".join(tail_nums) + ")."
+                elif not out_p.endswith("."):
+                    out_p += "."
+                condensed.append(out_p)
+            return {"paragraphs": condensed}
+        if isinstance(payload, dict) and "pages" in payload:
+            pages = []
+            for sp in payload["pages"]:
+                pid = sp["pageId"]
+                is_expansion = "expansionNote" in sp
+                if is_expansion:
+                    expand_triggered.append(pid)
+                # Ensure outline.table was NOT leaked into page batches!
+                assert "table" not in (payload.get("outlineSummary") or {})
+
+                target_w = sp["targetWords"]
+                n_reqs = len(sp["requirements"])
+                # Deliberately return a short 4.2 worked example on first pass to test 74% _expand_short_pages_async!
+                if sp.get("workedExampleRequired") and not is_expansion:
+                    words_per_sec = max(55, int(target_w * 0.45))
+                else:
+                    words_per_sec = max(80, int((target_w * 0.94) / max(1, n_reqs)))
+
+                secs = []
+                for j, req in enumerate(sp["requirements"]):
+                    cite_i = ((pid + j) % 4) + 1
+                    cite_j = ((pid + j + 1) % 4) + 1
+                    extra = ""
+                    if sp["draw"] and sp["diagramType"] == "bar":
+                        extra = "Illustrative policy scores reach 71.2 for Reflexive, 84.6 for Greedy, and 93.4 for Utility."
+                    if n_reqs == 1:
+                        w_each = max(40, words_per_sec // 3)
+                        p1 = _rich_para(pid * 10 + j, w_each, cite_i, extra)
+                        p2 = _rich_para(pid * 10 + j + 1, w_each, cite_j)
+                        p3 = _rich_para(pid + 99, max(40, words_per_sec - 2 * w_each), ((pid + 2) % 4) + 1)
+                        # Deliberately inject Defect 8 duplicate word + Defect 2 [1] spam on one page to prove auto-cleanup!
+                        if pid == 1 and j == 0:
+                            p1 = "Dynamic dynamic scheduling evaluates queues [1] across nodes [1] under strict bounds [1]. " + " ".join(p1.split()[13:])
+                        paras = [p1, p2, p3]
+                    else:
+                        w_half = max(40, words_per_sec // 2)
+                        p1 = _rich_para(pid * 10 + j, w_half, cite_i, extra)
+                        p2 = _rich_para(pid * 10 + j + 1, max(40, words_per_sec - w_half), cite_j)
+                        if pid == 1 and j == 0:
+                            p1 = "Dynamic dynamic scheduling evaluates queues [1] across nodes [1] under strict bounds [1]. " + " ".join(p1.split()[13:])
+                        paras = [p1, p2]
+                    sec_obj = {
+                        "heading": f"Industrial Aspect {pid + 1}-{j + 1}: {req[:24]}",
+                        "paragraphs": paras,
+                    }
+                    if sp.get("includeEquation") and j == 0:
+                        # Deliberately return raw unescaped sum_{s'} to prove Defect 4 normalization!
+                        sec_obj["equation"] = "U(s, a) = R(s, a) - C(a) + γ sum_{s'} P(s'|s, a) U(s')"
+                    secs.append(sec_obj)
+
+                obj = {"pageId": pid, "sections": secs}
+                if sp.get("includeTable"):
+                    # Deliberately return a DUPLICATE of Table 1 on one page (pid == 1) to test Defect 1 dedup + regen!
+                    if pid == 1:
+                        obj["table"] = {
+                            "title": "Agent Decision Performance Metrics",
+                            "rows": [
+                                ["Policy Type", "Illustrative Horizon", "Net Utility Gain"],
+                                ["Myopic Reflexive", "1-step greedy check", "71.2 baseline units"],
+                                ["Truncated Utility", "3-step rollout", "84.6 utility units"],
+                                ["Deep Planning", "5-step MDP lookahead", "93.4 utility units"],
+                            ],
+                        }
+                    else:
+                        obj["table"] = {
+                            "title": f"Section {pid + 1} Technical Breakdown",
+                            "rows": [
+                                ["Parameter", f"Page {pid + 1} Input", "Illustrative Output"],
+                                [f"Metric A-{pid}", f"Load {40 + pid}%", f"Latency {8 + pid} ms"],
+                                [f"Metric B-{pid}", f"Queue {12 + pid} tasks", f"Throughput {80 + pid}/s"],
+                                [f"Metric C-{pid}", f"Margin {5 + pid}%", f"Efficiency {88 + (pid % 9)}%"],
+                            ],
+                        }
+                if sp["draw"]:
+                    dtype = sp["diagramType"]
+                    obj["caption"] = f"Figure for {sp['role'][:45]}"
+                    if dtype == "architecture":
+                        obj["diagram"] = {
+                            "type": "architecture",
+                            "title": "Utility Agent Control Architecture",
+                            "blocks": [
+                                ["Perception", "Sensor state ingestion"],
+                                ["Belief Engine", "Probabilistic update"],
+                                ["Utility Solver", "Expected payoff max"],
+                                ["Dispatcher", "Actuator task routing"],
+                            ],
+                            "feedback": "Telemetry & reward feedback",
+                        }
+                    elif dtype == "compare":
+                        obj["diagram"] = {
+                            "type": "compare",
+                            "leftTitle": "Static Scheduler",
+                            "rightTitle": "Utility AI Agent",
+                            "leftPoints": ["Fixed priority tables", "No load adaptation", "Higher queue delay"],
+                            "rightPoints": ["Dynamic payoff scoring", "Closed-loop adaptation", "Lower deadline misses"],
+                        }
+                    elif dtype == "bar":
+                        # Deliberately include an UNMENTIONED 4th bar ("Max Theory", 19.5) to test Defect 5 bar grounding!
+                        obj["diagram"] = {
+                            "type": "bar",
+                            "title": "Illustrative Policy Utility Score",
+                            "bars": [
+                                ["Reflexive", 71.2],
+                                ["Greedy", 84.6],
+                                ["Utility", 93.4],
+                                ["Max Theory", 19.5],
+                            ],
+                            "highlight": 2,
+                        }
+                    else:
+                        obj["nodes"] = [f"Sense {pid}", f"Estimate {pid}", f"Allocate {pid}", f"Verify {pid}"]
+                        obj["diagram"] = {"type": "flow", "nodes": obj["nodes"]}
+                pages.append(obj)
+            return {"pages": pages}
+
+        # Outline reply with deliberately long/dangling Units descriptions to test Defect 3 cleanup!
+        return {
+            "title": "Autonomous Utility-Based AI Agents for Industrial Task Allocation",
+            "spellingSuggestion": "",
+            "chapter3": "Utility Agent Architecture and Scheduling",
+            "abstract": [
+                _rich_para(1, 64, 1),
+                _rich_para(2, 64, 2),
+                _rich_para(3, 64, 3),
+                _rich_para(4, 64, 4),
+            ],
+            "conclusion": [
+                _rich_para(5, 72, 1),
+                _rich_para(6, 72, 2),
+                _rich_para(7, 72, 3),
+            ],
+            "units": [
+                ["U", "Utility", "Quantified satisfaction metric in"],
+                ["t", "Execution Latency", "Task processing interval measured in"],
+                ["P", "Belief Probability", "Likelihood metric for stochastic"],
+                ["η", "Allocation Efficiency", "Ratio of completed tasks to scheduled capacity (%)"],
+            ],
+            "table": {
+                "title": "Agent Decision Performance Metrics",
+                "rows": [
+                    ["Policy Type", "Illustrative Horizon", "Net Utility Gain"],
+                    ["Myopic Reflexive", "1-step greedy check", "71.2 baseline units"],
+                    ["Truncated Utility", "3-step rollout", "84.6 utility units"],
+                    ["Deep Planning", "5-step MDP lookahead", "93.4 utility units"],
+                ],
+            },
+        }
+
+    monkeypatch.setattr(planner_mod, "provider_call", realistic_v4_provider)
+
+    # 1) 23-PAGE ECE MINI PROJECT — FULL 7 ACCEPTANCE CHECKS!
+    did_23 = _create_and_fill(
+        client,
+        "mini",
+        branchCode="ECE",
+        hodName="Dr. M. R. Rao",
+        guideName="Dr. P. Srinivas",
+        contentSource="ai",
+        inputMode="topic",
+        topicInput="Autonomous Utility-Based AI Agents for Industrial Task Allocation",
+        totalPages=23,
+    )
+    r23 = client.post(
+        f"/api/tools/assignments/drafts/{did_23}/render-pdf",
+        json={"action": "generate", "style": "original", "includeAll": True},
+    )
+    assert r23.status_code == 200, r23.text
+    d23 = r23.json()
+    assert d23["totalPages"] == 23
+    assert expand_triggered, "Expected 74% short-page expansion to run on short 4.2 worked example!"
+    assert regen_table_triggered, "Expected duplicate Table 1 copy on body page to trigger unique table regeneration!"
+
+    plan23 = d23["reportPlan"]
+    # Acceptance Check 1: All tables have 100% unique titles & distinct row data
+    all_tables = [b for b in plan23["abstract"] if isinstance(b, (list, tuple)) and b[0] == "table"]
+    for _nm, _ch, blks in plan23["body"]:
+        all_tables.extend(b for b in blks if isinstance(b, (list, tuple)) and b[0] == "table")
+    tbl_titles = [t[3].casefold() for t in all_tables]
+    assert len(all_tables) >= 4
+    assert len(tbl_titles) == len(set(tbl_titles)), f"Duplicate table titles found: {tbl_titles}"
+
+    # Acceptance Check 2: Page 8 Units table has zero truncated/dangling endings
+    planner_mod.validate_units_rows(plan23["units"])
+
+    # Acceptance Check 4: No duplicate diagram types in same chapter; unmentioned "Max Theory" bar dropped!
+    ch_diags: dict[str, list[str]] = {}
+    bar_charts = []
+    for _nm, ch, blks in plan23["body"]:
+        ck = (ch.split("/")[0].strip() or _nm).casefold()
+        for b in blks:
+            if isinstance(b, (list, tuple)) and b[0] == "fig":
+                ch_diags.setdefault(ck, []).append(b[1])
+                if b[1] == "bar":
+                    bar_charts.append(b[3])
+    for ck, dtypes in ch_diags.items():
+        assert len(dtypes) == len(set(dtypes)), f"Duplicate diagram types in {ck}: {dtypes}"
+    assert bar_charts and all("Max Theory" not in [lbl for lbl, _ in bc["bars"]] for bc in bar_charts)
+
+    # Check rendered Original PDF text & vertical fill across all 23 pages!
+    orig_bytes = client.get(d23["variants"]["original"]["downloadUrl"]).content
+    rd23 = PdfReader(io.BytesIO(orig_bytes))
+    assert len(rd23.pages) == 23
+    all_pages_text = [pg.extract_text() or "" for pg in rd23.pages]
+
+    # Acceptance Check 3: Zero raw LaTeX tokens across ALL 23 pages
+    for idx_p, txt in enumerate(all_pages_text, 1):
+        txt_no_url = re.sub(r"https?://\S+", "", txt)
+        assert not planner_mod.RAW_LATEX_RE.search(txt_no_url), f"Raw LaTeX leaked on page {idx_p}: {txt_no_url[:200]}"
+    assert "Σ(s')" in " ".join(all_pages_text)
+
+    # Acceptance Check 5: Page 23 References has 3..5 real sources, zero placeholder, proportional citations
+    p23_text = all_pages_text[22]
+    assert "Russell and P. Norvig" in p23_text
+    assert "Wooldridge" in p23_text
+    assert "NIST" in p23_text
+    assert "verify edition" not in " ".join(all_pages_text).lower()
+    assert "course textbook & verified" not in " ".join(all_pages_text).lower()
+    body_joined = " ".join(all_pages_text[8:23])
+    for c_num in ("1", "2", "3", "4"):
+        assert f"[{c_num}]" in body_joined, f"Expected proportional citation [{c_num}] in body"
+
+    # Acceptance Check 7 (ECE HOD on Pages 3 & 5, NEVER Dr. C. Sasikala!)
+    assert "Dr. M. R. Rao" in all_pages_text[2] and "Dr. M. R. Rao" in all_pages_text[4]
+    assert "Dr. C. Sasikala" not in " ".join(all_pages_text)
+
+    # Defect 8: Zero adjacent duplicate words
+    assert "dynamic dynamic" not in body_joined.lower()
+
+    # Acceptance Check 6: Measure vertical ink fill on Pages 9-23 via pypdfium2 (>= 78% of body area!)
+    doc = pdfium.PdfDocument(orig_bytes)
+    try:
+        for pno in range(9, 24):
+            pg = doc[pno - 1]
+            bmp = pg.render(scale=1.0)
+            pil = bmp.to_pil().convert("L")
+            w_im, h_im = pil.size
+            # Body region lies between header (~8% from top) and footer (~92% from top)
+            top_y = int(h_im * 0.085)
+            bot_y = int(h_im * 0.915)
+            px = pil.load()
+            last_ink_y = top_y
+            for y_pos in range(bot_y, top_y, -1):
+                if any(px[x_pos, y_pos] < 235 for x_pos in range(int(w_im * 0.09), int(w_im * 0.91), 3)):
+                    last_ink_y = y_pos
+                    break
+            fill_ratio = (last_ink_y - top_y) / float(max(1, bot_y - top_y))
+            bmp.close()
+            pg.close()
+            assert fill_ratio >= 0.78, f"Page {pno} underfilled: {fill_ratio:.1%} (<78%)"
+    finally:
+        doc.close()
+
+    # 2) Also verify 17-PAGE MINI PROJECT + 9-PAGE CASE STUDY pass cleanly!
+    did_17 = _create_and_fill(
+        client, "mini", branchCode="ECE", hodName="Dr. M. R. Rao", contentSource="ai",
+        inputMode="topic", topicInput="Autonomous Utility-Based AI Agents", totalPages=17,
+    )
+    r17 = client.post(f"/api/tools/assignments/drafts/{did_17}/render-pdf", json={"action": "generate", "style": "modern", "includeAll": True})
+    assert r17.status_code == 200 and r17.json()["totalPages"] == 17, r17.text
+
+    did_cs9 = _create_and_fill(
+        client, "caseStudy", branchCode="ECE", contentSource="ai",
+        inputMode="topic", topicInput="Autonomous Utility-Based AI Agents", totalPages=9,
+    )
+    rcs9 = client.post(f"/api/tools/assignments/drafts/{did_cs9}/render-pdf", json={"action": "generate", "style": "classic", "includeAll": True})
+    assert rcs9.status_code == 200 and rcs9.json()["totalPages"] == 9, rcs9.text
+
 
 
 
