@@ -54,6 +54,49 @@ def _make_jpeg_with_fake_exif(width: int, height: int, color: tuple[int, int, in
     return buf.getvalue()
 
 
+def _gen_unique_para(
+    domain: str,
+    pid: int,
+    sec_i: int,
+    p_i: int,
+    req: str,
+    words_needed: int,
+    cite_num: int = 1,
+    extra: str = "",
+) -> str:
+    """Build deterministic, unique, complete-sentence engineering prose with zero repeated sentences across pages."""
+    tag = f"{pid + 1}.{sec_i + 1}.{p_i + 1}"
+    req_clean = re.sub(r"[^A-Za-z0-9\s-]", "", str(req or "engineering analysis")).strip().lower()
+    sents = [
+        f"Stage {tag} of the {domain} study evaluates {req_clean} under structured boundary conditions [{cite_num}].",
+        f"In evaluation block {tag}, parameter scaling relates baseline inputs to steady response metrics without unverified field claims.",
+        f"Cross-checking configuration {tag} confirms predictable convergence, clear unit attribution, and stable numerical sensitivity across operating ranges.",
+        f"Engineering verification for module {tag} contrasts nominal assumptions against worst-case tolerance limits documented in standard references [{cite_num}].",
+        f"Trade-off diagnostics at checkpoint {tag} track computational latency, resource utilization, and design headroom across representative test scenarios.",
+        f"Structured documentation in unit {tag} links theoretical equations to reproducible illustrative values so independent reviewers can audit every intermediate step.",
+    ]
+    if extra:
+        sents.insert(1, extra.strip())
+    words: list[str] = []
+    k = 0
+    while len(words) < words_needed:
+        sent = sents[k % len(sents)]
+        if k >= len(sents):
+            sent = f"Observation {tag}-{k}: " + sent
+        words.extend(sent.split())
+        k += 1
+    # Trim cleanly on a sentence or complete word boundary (never dangling)
+    text = " ".join(words[:words_needed]).rstrip(" ,;:-")
+    toks = text.split()
+    dangling = {"in", "of", "for", "to", "at", "by", "on", "with", "from", "the", "a", "an", "and", "or", "as", "is", "are", "into", "via", "that", "which", "under", "across", "against", "without"}
+    while len(toks) > 6 and re.sub(r"[^a-z]+", "", toks[-1].lower()) in dangling:
+        toks.pop()
+    out = " ".join(toks).rstrip(" ,;:-")
+    if not out.endswith((".", "!", "?")):
+        out += "."
+    return out
+
+
 async def _mock_ai_provider(instruction, payload, search=False):
     assert "TEST01" not in json.dumps(payload)
     if search:
@@ -67,40 +110,112 @@ async def _mock_ai_provider(instruction, payload, search=False):
                 ],
             }
         ]
+    if isinstance(payload, dict) and "paragraphs" in payload and isinstance(payload["paragraphs"], list):
+        return {
+            "paragraphs": [
+                _gen_unique_para("surveying condensation", idx, 0, idx, "compact summary", max(28, int(len(str(pr).split()) * 0.82)), 1)
+                for idx, pr in enumerate(payload["paragraphs"])
+            ]
+        }
     if "finalTitle" not in payload:
         return {
             "title": "Applied Trigonometry in Surveying",
             "spellingSuggestion": "Trigonometry" if "TRIGNOMETRY" in str(payload.get("subject", "")).upper() else "",
             "chapter3": "Chapter 3: Vector Trigonometry Models",
-            "units": [["m", "metre", "Horizontal baseline and height"]],
+            "units": [
+                ["m", "Metre", "Horizontal baseline and vertical height"],
+                ["°", "Degree", "Elevation sighting angle"],
+                ["rad", "Radian", "Circular phase calculation unit"],
+                ["ms", "Millisecond", "Periodic waveform sampling interval"],
+            ],
             "table": {
-                "title": "Model comparison",
-                "rows": [["Parameter", "Illustrative value"], ["Baseline", "50 m"], ["Rise", "28.87 m"]],
-            },
-            "abstract": ["An illustrative engineering abstract covering trigonometry and measurement checks."],
-            "conclusion": ["The model demonstrates reliable height estimation with angle sensitivity verification."],
-        }
-    return {
-        "pages": [
-            {
-                "pageId": sp["pageId"],
-                "sections": [
-                    {
-                        "heading": f"1.1 1.1 Specific topic {sp['pageId']}-{i}",
-                        "paragraphs": (
-                            ["Computed rise equals 28.87 m above instrument level. [1]", "Checking sensitivity prevents field errors."]
-                            if req == "Results & Benefits"
-                            else ["Trigonometric ratios relate angles and lengths accurately. [1]"]
-                        ),
-                    }
-                    for i, req in enumerate(sp["requirements"])
+                "title": "Survey Model Baseline Comparison",
+                "rows": [
+                    ["Parameter", "Illustrative Value", "Engineering Role"],
+                    ["Baseline", "50.0 m horizontal", "Reference ground length"],
+                    ["Rise", "28.87 m vertical", "Computed tangent height"],
+                    ["Offset", "1.50 m tripod", "Instrument elevation term"],
                 ],
-                "nodes": [f"Step {sp['pageId']}A", "Measure", "Compute", "Verify"] if sp["draw"] else [],
-                "caption": "Process diagram for calculation workflow." if sp["draw"] else "",
+            },
+            "abstract": [
+                _gen_unique_para("trigonometric surveying", 90, 0, 0, "problem context", 64, 1),
+                _gen_unique_para("trigonometric surveying", 90, 0, 1, "geometric methodology", 64, 2),
+                _gen_unique_para("trigonometric surveying", 90, 0, 2, "worked numerical check", 64, 3),
+                _gen_unique_para("trigonometric surveying", 90, 0, 3, "engineering implications", 64, 1),
+            ],
+            "conclusion": [
+                _gen_unique_para("trigonometric surveying", 95, 0, 0, "height estimation findings", 72, 1),
+                _gen_unique_para("trigonometric surveying", 95, 0, 1, "angular sensitivity bounds", 72, 2),
+                _gen_unique_para("trigonometric surveying", 95, 0, 2, "practical field limitations", 72, 3),
+            ],
+        }
+    pages_out = []
+    for sp in payload["pages"]:
+        pid = sp["pageId"]
+        n_req = max(1, len(sp["requirements"]))
+        tw = sp.get("targetWords", 260)
+        secs = []
+        for i, req in enumerate(sp["requirements"]):
+            cite_i = ((pid + i) % 3) + 1
+            cite_j = ((pid + i + 1) % 3) + 1
+            if n_req == 1:
+                w3 = max(36, int((tw * 0.90) / 3))
+                if req == "Results & Benefits":
+                    paras = [
+                        "Computed rise equals 28.87 m above instrument level [1]. " + _gen_unique_para("surveying", pid, i, 0, req, w3, cite_i),
+                        "Checking sensitivity prevents field errors during sightings. " + _gen_unique_para("surveying", pid, i, 1, req, w3, cite_j),
+                        _gen_unique_para("surveying", pid, i, 2, req, w3, ((pid + 2) % 3) + 1),
+                    ]
+                else:
+                    paras = [
+                        _gen_unique_para("surveying", pid, i, 0, req, w3, cite_i),
+                        _gen_unique_para("surveying", pid, i, 1, req, w3, cite_j),
+                        _gen_unique_para("surveying", pid, i, 2, req, w3, ((pid + 2) % 3) + 1),
+                    ]
+            elif n_req >= 3:
+                w1 = max(24, int((tw * 0.88) / n_req))
+                if req == "Results & Benefits":
+                    w2 = max(18, w1 // 2)
+                    paras = [
+                        "Computed rise equals 28.87 m above instrument level [1]. " + _gen_unique_para("surveying", pid, i, 0, req, max(12, w2 - 8), cite_i),
+                        "Checking sensitivity prevents field errors during sightings. " + _gen_unique_para("surveying", pid, i, 1, req, max(12, w2 - 6), cite_j),
+                    ]
+                else:
+                    paras = [_gen_unique_para("surveying", pid, i, 0, req, w1, cite_i)]
+            else:
+                w2 = max(32, int((tw * 0.90) / (n_req * 2)))
+                if req == "Results & Benefits":
+                    paras = [
+                        "Computed rise equals 28.87 m above instrument level [1]. " + _gen_unique_para("surveying", pid, i, 0, req, max(20, w2 - 8), cite_i),
+                        "Checking sensitivity prevents field errors during sightings. " + _gen_unique_para("surveying", pid, i, 1, req, max(20, w2 - 6), cite_j),
+                    ]
+                else:
+                    paras = [
+                        _gen_unique_para("surveying", pid, i, 0, req, w2, cite_i),
+                        _gen_unique_para("surveying", pid, i, 1, req, w2, cite_j),
+                    ]
+            sec_entry = {"heading": f"1.1 1.1 Specific topic {pid}-{i}", "paragraphs": paras}
+            if sp.get("includeEquation") and i == 0:
+                sec_entry["equation"] = "h = d × tan θ   •   H = h + e"
+            secs.append(sec_entry)
+        pg_obj = {
+            "pageId": pid,
+            "sections": secs,
+            "nodes": [f"Step {pid}A", "Measure Angle", "Compute Rise", "Verify Datum"] if sp["draw"] else [],
+            "caption": f"Process diagram for surveying calculation workflow stage {pid + 1}." if sp["draw"] else "",
+        }
+        if sp.get("includeTable"):
+            pg_obj["table"] = {
+                "title": f"Surveying Matrix for Stage {pid + 1}",
+                "rows": [
+                    ["Factor", f"Stage {pid + 1} Input", "Illustrative Check"],
+                    [f"Case A-{pid}", f"{40 + pid} m baseline", f"Rise {23 + pid}.1 m"],
+                    [f"Case B-{pid}", f"{28 + (pid % 5)}° elevation", f"Margin ±0.{2 + (pid % 5)} m"],
+                    [f"Case C-{pid}", "Levelled datum", "Verified ratio"],
+                ],
             }
-            for sp in payload["pages"]
-        ]
-    }
+        pages_out.append(pg_obj)
+    return {"pages": pages_out}
 
 
 def _create_and_fill(client, report_type: str, **overrides) -> str:
@@ -429,45 +544,55 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
                 expand_calls.append(len(pages_req))
             out_pages = []
             for p_idx, sp in enumerate(pages_req):
-                # Deliberately make page 0 short on the first call (~25 words, <66% of 360) to verify _expand_short_pages_async
-                short_first = (not is_expand) and sp["pageId"] == 0
-                many_items = len(sp["requirements"]) >= 3 and (sp.get("draw") or sp.get("includeEquation"))
+                pid = sp["pageId"]
+                # Deliberately make page 0 short on the first call (<76% targetWords) to verify _expand_short_pages_async
+                short_first = (not is_expand) and pid == 0
+                n_req = max(1, len(sp["requirements"]))
+                tw = sp.get("targetWords", 260)
                 secs = []
                 for j, req_name in enumerate(sp["requirements"]):
+                    cite_a = ((pid + j) % 4) + 1
+                    cite_b = ((pid + j + 1) % 4) + 1
                     if short_first:
-                        paras = [f"Brief draft covering {req_name} for smart grid telemetry with wᵢ and x₀ -> y₁ metrics [1]."]
-                    elif many_items:
-                        paras = [
-                            f"Detailed engineering analysis of {req_name} across distributed sensors showing 94.2% reliability and ∑ aᵢ·x₀ -> y₁ response [1]. "
-                            + "Converter dynamics and impedance bounds stay within ±1.5% across voltage tiers [2]."
-                        ]
+                        paras = [f"Brief draft {pid}-{j} covering {req_name} for smart grid telemetry with wᵢ and x₀ -> y₁ metrics [1]."]
                     else:
-                        paras = [
-                            f"Detailed engineering analysis of {req_name} across distributed sensors showing 94.2% reliability and ∑ aᵢ·x₀ -> y₁ response [1]. "
-                            + "This paragraph evaluates converter dynamics, impedance matching, and thermal margins across operating loads [2].",
-                            f"Quantitative comparison for {req_name} confirms stable dispatch under peak demand with zero uncontrolled oscillations [3]. "
-                            + "Field calibration bounds remain within ±1.5% across voltage tiers as documented in standards [4].",
-                        ]
-                    sec_obj = {"heading": f"Aspect {sp['pageId']}-{j + 1}", "paragraphs": paras}
+                        extra_tag = f"Feeder stage {pid + 1}.{j + 1} achieves 94.2% efficiency with ∑ aᵢ·x₀ -> y₁ response [{cite_a}]." if j == 0 else ""
+                        if n_req == 1:
+                            w3 = max(55, int((tw * 0.90) / 3))
+                            paras = [
+                                _gen_unique_para("microgrid control", pid, j, 0, req_name, w3, cite_a, extra_tag),
+                                _gen_unique_para("microgrid control", pid, j, 1, req_name, w3, cite_b),
+                                _gen_unique_para("microgrid control", pid, j, 2, req_name, w3, ((pid + 2) % 4) + 1),
+                            ]
+                        elif n_req >= 3:
+                            w1 = max(26, int((tw * 0.86) / n_req))
+                            paras = [_gen_unique_para("microgrid control", pid, j, 0, req_name, w1, cite_a, extra_tag)]
+                        else:
+                            w2 = max(34, int((tw * 0.88) / (n_req * 2)))
+                            paras = [
+                                _gen_unique_para("microgrid control", pid, j, 0, req_name, w2, cite_a, extra_tag),
+                                _gen_unique_para("microgrid control", pid, j, 1, req_name, w2, cite_b),
+                            ]
+                    sec_obj = {"heading": f"Aspect {pid}-{j + 1}", "paragraphs": paras}
                     if sp.get("includeEquation") and j == 0:
                         sec_obj["equation"] = "η = (P₀ / Pᵢ) × 100 → 94.2%"
                     secs.append(sec_obj)
-                pg_entry = {"pageId": sp["pageId"], "sections": secs, "nodes": [], "caption": ""}
+                pg_entry = {"pageId": pid, "sections": secs, "nodes": [], "caption": ""}
                 if sp.get("includeTable"):
                     pg_entry["table"] = {
-                        "title": f"Operating Matrix {sp['pageId']}",
+                        "title": f"Operating Matrix {pid}",
                         "rows": [
-                            ["Mode", "Load Basis", "Efficiency"],
-                            ["Nominal", "50 kW bus", "94.2%"],
-                            ["Peak", "85 kW bus", "91.8%"],
-                            ["Standby", "10 kW bus", "96.1%"],
+                            ["Mode", f"Load Basis {pid + 1}", "Efficiency"],
+                            [f"Nominal {pid}", f"{48 + pid} kW bus", "94.2%"],
+                            [f"Peak {pid}", f"{82 + pid} kW bus", "91.8%"],
+                            [f"Standby {pid}", f"{10 + pid} kW bus", "96.1%"],
                         ],
                     }
                 if sp.get("draw"):
                     dtype = sp["diagramType"]
-                    pg_entry["caption"] = f"{dtype.title()} view for page {sp['pageId']}"
+                    pg_entry["caption"] = f"{dtype.title()} engineering view for page {pid + 1}."
                     if dtype == "flow":
-                        nodes = [f"Sense {sp['pageId']}", "Filter", "Dispatch", "Verify"]
+                        nodes = [f"Sense {pid}", "Filter Signal", "Dispatch Load", "Verify Bus"]
                         pg_entry["nodes"] = nodes
                         pg_entry["diagram"] = {"type": "flow", "nodes": nodes}
                     elif dtype == "compare":
@@ -494,9 +619,11 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
                         pg_entry["diagram"] = {
                             "type": "bar",
                             "title": "Efficiency Across Load Cases (%)",
-                            "bars": [["25%", 89.4], ["50%", 92.8], ["75%", 94.2], ["100%", 91.5]],
+                            "bars": [["25% Load", 89.4], ["50% Load", 92.8], ["75% Load", 94.2], ["100% Load", 91.5]],
                             "highlight": 2,
                         }
+                        # Ensure all 4 bar values are grounded in prose on this page
+                        pg_entry["sections"][0]["paragraphs"][0] += " Load cases reach 89.4%, 92.8%, 94.2%, and 91.5% across quarters."
                 out_pages.append(pg_entry)
             return {"pages": out_pages}
 
@@ -505,15 +632,15 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
             "spellingSuggestion": "",
             "chapter3": "Distributed Microgrid Architecture",
             "abstract": [
-                "Paragraph one introduces distributed autonomous microgrid balancing for campus feeders using real-time telemetry [1].",
-                "Paragraph two explains the four-stage architecture integrating state estimation and model predictive control [2].",
-                "Paragraph three summarizes an illustrative 50 kW bus scenario achieving 94.2% conversion efficiency [3].",
-                "Paragraph four highlights grid resilience, renewable utilization, and alignment with SDG 7 targets [4].",
+                _gen_unique_para("autonomous microgrid", 80, 0, 0, "distributed feeder balancing", 65, 1),
+                _gen_unique_para("autonomous microgrid", 80, 0, 1, "four-stage estimation architecture", 65, 2),
+                _gen_unique_para("autonomous microgrid", 80, 0, 2, "illustrative 50 kW bus scenario", 65, 3),
+                _gen_unique_para("autonomous microgrid", 80, 0, 3, "grid resilience and SDG 7 alignment", 65, 4),
             ],
             "conclusion": [
-                "Distributed control improves transient stability and maintains voltage deviation below 1.5% across load steps [1].",
-                "Sensitivity analysis confirms optimal efficiency near 75% rated capacity under balanced feeder dispatch [2].",
-                "Practical adoption requires calibrated sensing and bounded communication latency across edge nodes [3].",
+                _gen_unique_para("autonomous microgrid", 85, 0, 0, "transient voltage stability", 72, 1),
+                _gen_unique_para("autonomous microgrid", 85, 0, 1, "efficiency sensitivity near 75% load", 72, 2),
+                _gen_unique_para("autonomous microgrid", 85, 0, 2, "edge latency and calibration bounds", 72, 3),
             ],
             "units": [
                 ["V", "Volt", "Bus line voltage"],
@@ -527,7 +654,7 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
                     ["Metric", "Illustrative Basis", "Result"],
                     ["Bus Power", "Nominal 50 kW load", "94.2% efficiency"],
                     ["Latency", "Edge MQTT loop", "14 ms response"],
-                    ["Stability", "Step load change", "< 1.5% voltage sag"],
+                    ["Stability", "Step load change", "1.5% voltage sag"],
                 ],
             },
         }
@@ -692,35 +819,50 @@ def test_self_healing_omitted_subsections_markdown_latex_duplicate_headings_and_
         if isinstance(payload, dict) and "pages" in payload:
             pages = []
             for sp in payload["pages"]:
+                pid = sp["pageId"]
+                tw = sp.get("targetWords", 300)
+                w3 = max(65, int((tw * 0.90) / 3))
                 # Deliberately return ONLY 1 section even when 2+ requirements were requested,
                 # use string pageId, generic/duplicate headings, markdown **bold**, LaTeX \theta, and [9] citation!
+                extra_bar = " Bar cases yield 74.5%, 82.1%, and 91.5%." if sp.get("diagramType") == "bar" else ""
                 sec = {
                     "heading": "Topic-Specific Review 1",
                     "paragraphs": [
-                        "This **critical** engineering paragraph evaluates $\\theta = \\pi / 4$ with illustrative gain 91.5% [9]. "
-                        "A second complete sentence explains closed-loop calibration accuracy across field operating points [1].",
-                        "### Additional analysis shows how sensor latency stays below 45 ms under peak load [2]. "
-                        "Boundary validation checks prevent actuator saturation during dry-soil transients.",
+                        f"This **critical** irrigation stage {pid + 1} evaluates $\\theta = \\pi / 4$ with gain 91.5% [9]. "
+                        + _gen_unique_para("precision irrigation", pid, 0, 0, sp["requirements"][0], w3, 1, extra_bar),
+                        f"### Telemetry check {pid + 1} holds sensor latency below {40 + pid} ms under peak load [2]. "
+                        + _gen_unique_para("precision irrigation", pid, 0, 1, sp["requirements"][0], w3, 2),
+                        _gen_unique_para("precision irrigation", pid, 0, 2, sp["requirements"][0], w3, 3),
                     ],
                 }
                 obj = {
-                    "pageId": str(sp["pageId"]),
+                    "pageId": str(pid),
                     "sections": [sec],  # Intentionally omitted subsections!
                     "diagram": (
                         {
                             "type": "bar",
-                            "title": "Efficiency (%)",
+                            "title": "Irrigation Efficiency (%)",
                             "bars": [["Case A", "74.5%"], ["Case B", "82.1%"], ["Case C", "91.5%"]],
                             "highlight": 2,
                         }
                         if sp.get("diagramType") == "bar"
-                        else {"type": "flow", "nodes": ["Sense", "Filter", "Decide", "Actuate"]}
+                        else {"type": "flow", "nodes": [f"Sense {pid + 1}", "Filter Data", "Decide Flow", "Actuate Valve"]}
                     )
                     if sp["draw"]
                     else {},
-                    "nodes": ["Sense", "Filter", "Decide", "Actuate"] if sp["draw"] else [],
-                    "caption": "Identical diagram caption across pages" if sp["draw"] else "",
+                    "nodes": [f"Sense {pid + 1}", "Filter Data", "Decide Flow", "Actuate Valve"] if sp["draw"] else [],
+                    "caption": "Identical diagram caption across pages." if sp["draw"] else "",
                 }
+                if sp.get("includeTable"):
+                    obj["table"] = {
+                        "title": f"Irrigation Telemetry Matrix {pid + 1}",
+                        "rows": [
+                            ["Plot", f"Stage {pid + 1} Moisture", "Valve Duty"],
+                            [f"Zone A-{pid}", f"{20 + (pid % 7)}% soil", f"{14 + pid} min"],
+                            [f"Zone B-{pid}", f"{25 + (pid % 6)}% soil", f"{11 + pid} min"],
+                            [f"Zone C-{pid}", f"{30 + (pid % 5)}% soil", f"{8 + pid} min"],
+                        ],
+                    }
                 pages.append(obj)
             return {"pages": pages}
 
@@ -730,24 +872,27 @@ def test_self_healing_omitted_subsections_markdown_latex_duplicate_headings_and_
             "spellingSuggestion": "",
             "chapter3": "System Architecture and Control Design",
             "abstract": [
-                "This **project** studies precision irrigation telemetry using $\\theta$ thresholds [9].",
-                "Illustrative calculations demonstrate 28% water savings across four test plots [1].",
+                "This **project** studies precision irrigation telemetry using $\\theta$ thresholds [9]. " + _gen_unique_para("irrigation abstract", 70, 0, 0, "telemetry context", 52, 1),
+                "Illustrative calculations demonstrate 28% water savings across four test plots [1]. " + _gen_unique_para("irrigation abstract", 70, 0, 1, "control loop", 52, 2),
+                _gen_unique_para("irrigation abstract", 70, 0, 2, "sensor calibration", 62, 3),
+                _gen_unique_para("irrigation abstract", 70, 0, 3, "sustainable water use", 62, 4),
             ],
             "conclusion": [
-                "The telemetry controller achieves repeatable accuracy within ±2.5% bounds [2].",
-                "Limitations include solar battery sizing during extended monsoon cloud cover.",
+                "The telemetry controller achieves repeatable accuracy within ±2.5% bounds [2]. " + _gen_unique_para("irrigation conclusion", 75, 0, 0, "controller accuracy", 60, 2),
+                "Limitations include solar battery sizing during extended monsoon cloud cover. " + _gen_unique_para("irrigation conclusion", 75, 0, 1, "power constraints", 60, 3),
+                _gen_unique_para("irrigation conclusion", 75, 0, 2, "field deployment notes", 65, 4),
             ],
             "units": [
-                ["θ_m", "Volumetric Soil Moisture Content", "Measured moisture ratio (%) across root depth zone"],
+                ["θ_m", "Volumetric Soil Moisture", "Measured moisture ratio (%) across root zone"],
                 ["Q_f", "Flow Rate", "Illustrative drip discharge in liters per minute"],
             ],
             "table": {
                 "title": "Illustrative Performance Summary Across Irrigation Regimes",
                 "rows": [
-                    ["Control Regime", "Illustrative Trigger Threshold", "Measured Water Saving Outcome"],
-                    ["Manual Timer", "Fixed 30 min daily schedule", "Baseline 0% reduction reference"],
-                    ["Threshold Loop", "Soil moisture below 22% limit", "Illustrative 21% water reduction"],
-                    ["Adaptive PID", "Moisture + evapotranspiration model", "Illustrative 28% water reduction"],
+                    ["Control Regime", "Illustrative Trigger Threshold", "Water Saving Outcome"],
+                    ["Manual Timer", "Fixed 30 min daily schedule", "Baseline 0% reference"],
+                    ["Threshold Loop", "Soil moisture below 22% limit", "Illustrative 21% reduction"],
+                    ["Adaptive PID", "Moisture + evapotranspiration model", "Illustrative 28% reduction"],
                 ],
             },
         }
@@ -850,24 +995,16 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
     regen_table_triggered = []
 
     def _rich_para(seed_idx: int, words_needed: int, cite_num: int, extra_nums: str = "") -> str:
-        base = (
-            f"Autonomous utility-based decision agents allocate industrial tasks by maximizing expected net payoff "
-            f"across constrained edge compute nodes, balancing sensing latency, actuator energy cost, and deadline "
-            f"compliance [{cite_num}]. Each evaluation cycle computes belief-state transitions over discretized "
-            f"resource queues while enforcing deterministic watchdog timing envelopes so safety-critical commands "
-            f"never stall under burst workloads. {extra_nums} Quantitative trade-off curves verify how horizon depth, "
-            f"communication bandwidth, and thermal headroom interact across four representative assembly stations "
-            f"under illustrative load variations ranging from 40% to 92% utilization."
+        return _gen_unique_para(
+            "utility-based edge allocation",
+            seed_idx,
+            cite_num,
+            seed_idx % 5,
+            f"industrial station stage {seed_idx}",
+            words_needed,
+            cite_num,
+            extra_nums,
         )
-        words = base.split()
-        while len(words) < words_needed:
-            words.extend(
-                (
-                    f"Furthermore, stage {seed_idx} calibration confirms bounded scheduling jitter below 12.4 ms "
-                    f"with predictable memory usage and transparent failure recovery across redundant controller paths."
-                ).split()
-            )
-        return " ".join(words[:words_needed])
 
     async def realistic_v4_provider(instruction, payload, search=False):
         # Stage A live search returns [] to verify Stage C authoritative bibliography populates 4 real sources!

@@ -4,6 +4,7 @@ import copy
 import datetime
 import io
 import json
+import math
 import re
 import time
 import uuid
@@ -53,6 +54,7 @@ from portal.pdf_engine.cache import (
     store_rendered_variants,
 )
 from portal.pdf_engine.planner import build_plan_async, repair_length_async, sanitize_edited_plan
+from portal.pdf_engine.quality_gate import audit_pdf_bytes
 from portal.pdf_engine.report import (
     DEFAULT_STYLE,
     KIND_FILES,
@@ -1230,6 +1232,15 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
                 "The HOD name still matches another branch's default. "
                 "Please enter the HOD name for your selected department."
             )
+        # Guard against accidentally truncated HOD names like "Dr. C. Sas" or single initials
+        hod_clean = re.sub(r"^(?:Dr|Prof|Mr|Ms|Mrs|Smt|Sri)\.?\s+", "", hod, flags=re.I).strip()
+        hod_parts = [pt for pt in re.split(r"[\s.]+", hod_clean) if pt]
+        if len(hod_clean) < 4 or (
+            len(hod_parts) >= 2
+            and len(hod_parts[-1]) <= 3
+            and hod_parts[-1].lower() not in ("rao", "roy", "das", "dey", "sen", "ali", "dev", "pal", "raj", "lal", "ram")
+        ):
+            raise ValueError('Please enter the complete HOD name (it looks cut off, e.g., "Dr. C. Sas").')
         # Keep coordinator separate in saved draft; fall back to guide at render time when blank
         # and prevent stale demo coordinator values from leaking into real student certificates.
         if not coord or (coord == "Example Coordinator" and guide != "Example Guide"):
@@ -1388,35 +1399,32 @@ def _prune_render_jobs() -> None:
                 _render_jobs.pop(jid, None)
 
 
-_PDF_RAW_LATEX_RE = re.compile(r"sum_|prod_|_\{|\^\{|\\|\$|\{|\}")
-
-
-def _verify_rendered_pdf_text(pdf_bytes: bytes) -> None:
-    """Verify EVERY rendered PDF page has zero raw LaTeX artifacts and zero placeholder reference strings."""
-    from pypdf import PdfReader
-
-    reader = PdfReader(io.BytesIO(pdf_bytes))
-    for pg_idx, pg in enumerate(reader.pages, 1):
-        txt = pg.extract_text() or ""
-        # Strip valid HTTPS URLs before scanning for LaTeX artifacts
-        txt_no_urls = re.sub(r"https?://\S+", "", txt)
-        if _PDF_RAW_LATEX_RE.search(txt_no_urls):
-            raise ValueError(f"Raw LaTeX math artifact detected on page {pg_idx}. Please regenerate.")
-        low = txt_no_urls.lower()
-        if "verify edition" in low or "course textbook & verified" in low:
-            raise ValueError(f"Placeholder reference string detected on page {pg_idx}. Real verifiable references are required.")
-
-
-def _render_binaries_sync(d: dict[str, Any], plan: dict[str, Any], styles_to_render: list[str], pinned_tpl: dict[str, Any]) -> dict[str, bytes]:
+def _render_binaries_sync(
+    d: dict[str, Any],
+    plan: dict[str, Any],
+    styles_to_render: list[str],
+    pinned_tpl: dict[str, Any],
+) -> tuple[dict[str, bytes], dict[str, Any]]:
     with pdf_lock:
         binaries = {
             st: render_pdf_bytes({**d, "style": st}, plan, template=pinned_tpl)
             for st in styles_to_render
         }
-    if binaries:
-        first_bytes = next(iter(binaries.values()))
-        _verify_rendered_pdf_text(first_bytes)
-    return binaries
+    exp_pages = d["pages"] if d["kind"] != "seminar" else None
+    photo_pages = math.ceil(len(d.get("photos", [])) / 2) if d["kind"] == "seminar" else 0
+    qa_by_style: dict[str, dict[str, Any]] = {}
+    for st, pdf_bytes in binaries.items():
+        qa = audit_pdf_bytes(
+            pdf_bytes,
+            expected_pages=exp_pages,
+            kind=d["kind"],
+            photo_pages=photo_pages,
+        )
+        if not qa["ok"]:
+            raise ValueError(f"Quality check failed ({st}): " + qa["errors"][0])
+        qa_by_style[st] = qa
+    primary_qa = qa_by_style.get(d["style"]) or next(iter(qa_by_style.values()))
+    return binaries, primary_qa
 
 
 async def _execute_render_pipeline(
@@ -1459,11 +1467,12 @@ async def _execute_render_pipeline(
             plan = await build_plan_async(d, progress_cb=_emit)
             used_ai = d["source"] == "ai"
 
-        _emit("Step 4/4: Typesetting Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)
+        _emit("Step 4/4: Typesetting & auditing Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)
         binaries: dict[str, bytes] = {}
+        primary_qa: dict[str, Any] = {"pages": 0, "warnings": [], "fill": {}}
         for attempt in range(3):
             try:
-                binaries = await asyncio.to_thread(
+                binaries, primary_qa = await asyncio.to_thread(
                     _render_binaries_sync, d, plan, styles_to_render, pinned_tpl
                 )
                 break
@@ -1484,6 +1493,18 @@ async def _execute_render_pipeline(
         raise HTTPException(status_code=500, detail=f"Could not render PDF: {str(e)[:180]}")
 
     _emit("Step 4/4: Saving draft & preparing preview pages…", 95)
+
+    qa_warnings: list[str] = []
+    for w in list(plan.get("qaWarnings") or []) + list(primary_qa.get("warnings") or []):
+        if w and w not in qa_warnings:
+            qa_warnings.append(w)
+    if d.get("date") and d.get("year"):
+        m_dy = re.search(r"(\d{4})$", str(d["date"]).strip())
+        if m_dy and re.fullmatch(r"\d{4}-\d{4}", str(d["year"]).strip()):
+            dy = int(m_dy.group(1))
+            y1, y2 = (int(x) for x in str(d["year"]).split("-"))
+            if dy < y1 or dy > y2:
+                qa_warnings.append(f"Submission date ({d['date']}) is outside academic year {d['year']}.")
 
     # Persist generated/sanitized plan & title back into the student's draft
     updated_draft = copy.deepcopy(draft)
@@ -1562,6 +1583,11 @@ async def _execute_render_pipeline(
         "title": plan["title"],
         "titleSuggestion": updated_draft["titleSuggestion"],
         "totalPages": total_pages,
+        "qa": {
+            "pages": primary_qa["pages"],
+            "warnings": qa_warnings,
+            "fill": primary_qa["fill"],
+        },
         "reportPlan": plan,
         "unresolvedQuestions": updated_draft["unresolvedQuestions"],
         "variants": variants_out,

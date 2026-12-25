@@ -224,7 +224,11 @@ class ClassicReport(Report):
                 highlighted = head or (fields and j == 0)
                 font = "SerB" if highlighted else "Ser"
                 size = 10.9 if highlighted else 11.2
-                lines = simpleSplit(str(value), font, size, B * part - 16)
+                avail = B * part - 16
+                lines = simpleSplit(str(value), font, size, avail)
+                while any(fm.stringWidth(line, font, size) > B * part - 12 for line in lines) and size > 8.0:
+                    size -= 0.4
+                    lines = simpleSplit(str(value), font, size, avail)
                 if any(fm.stringWidth(line, font, size) > B * part - 12 for line in lines):
                     raise ValueError("Please shorten the table value " + str(value)[:20])
                 cells.append((lines, font, size, part * B))

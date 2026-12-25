@@ -896,7 +896,10 @@
       renderPostGenEditor();
       displayRenderedPDF(false);
       setGenProgress(false, 100, '');
-      setFormStatus('All three PDF styles are ready. Review every page, details, and citations before submitting.', false);
+      const qaWarns = (data.qa && Array.isArray(data.qa.warnings) && data.qa.warnings.length)
+        ? ` Note: ${data.qa.warnings.join(' ')}`
+        : '';
+      setFormStatus(`PDF verified & ready across all 3 styles.${qaWarns} Review every page, details, and citations before submitting.`, false);
     } catch (err) {
       if (err && err.name === 'AbortError') return;
       if (myVersion !== renderVersion) return;
@@ -1200,7 +1203,10 @@
       if (!currentBundle) return;
       currentBundle.draft[key] = value;
       invalidatePreview('Report details changed — generate or update PDF to refresh preview.');
-      if (key === 'academicYear') loadOfferingsDropdown();
+      if (key === 'academicYear') {
+        loadOfferingsDropdown();
+        this._checkSubmissionDateWarning();
+      }
       scheduleSave();
     },
 
@@ -1208,7 +1214,23 @@
       if (!currentBundle) return;
       currentBundle.draft[key] = isoToDdmmyyyy(isoVal);
       invalidatePreview('Date changed — generate or update PDF to refresh preview.');
+      if (key === 'date') this._checkSubmissionDateWarning();
       scheduleSave();
+    },
+
+    _checkSubmissionDateWarning() {
+      if (!currentBundle) return;
+      const d = currentBundle.draft || {};
+      const dtVal = String(d.date || '').trim();
+      const yrVal = String(d.academicYear || '').trim();
+      if (!dtVal || !/^\d{4}-\d{4}$/.test(yrVal)) return;
+      const m = dtVal.match(/(\d{4})$/);
+      if (!m) return;
+      const dy = Number(m[1]);
+      const [y1, y2] = yrVal.split('-').map(Number);
+      if (dy < y1 || dy > y2) {
+        setFormStatus(`Heads up: submission date (${dtVal}) falls outside academic year ${yrVal}.`, true);
+      }
     },
 
     onDurationChange(val) {

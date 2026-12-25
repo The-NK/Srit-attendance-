@@ -530,7 +530,11 @@ class Report:
                 font = "SansB" if heads or (fields and j == 0) else "Ser"
                 size = 9.3 if font == "SansB" else 11.2
                 value = str(value)
-                ls = simpleSplit(value, font, size, B * frac - 16)
+                avail = B * frac - 16
+                ls = simpleSplit(value, font, size, avail)
+                while any(fm.stringWidth(v, font, size) > B * frac - 12 for v in ls) and size > 8.0:
+                    size -= 0.4
+                    ls = simpleSplit(value, font, size, avail)
                 if any(fm.stringWidth(v, font, size) > B * frac - 12 for v in ls):
                     raise ValueError("Please shorten the table value " + value[:20])
                 content.append((ls, font, size))
@@ -566,9 +570,16 @@ class Report:
                 if k:
                     y += gap * (0.64 if blocks[k - 1][0] == "h" else 1.15 if typ == "h" else 1)
                 if typ == "h":
-                    if draw:
-                        self.txt(X, y + 15, s, "SerB", 14, T, limit=B)
-                    y += 19
+                    h_lines = simpleSplit(str(s), "SerB", 14, B)
+                    if len(h_lines) == 1:
+                        if draw:
+                            self.txt(X, y + 15, s, "SerB", 14, T, limit=B)
+                        y += 19
+                    else:
+                        for hi, hln in enumerate(h_lines[:2]):
+                            if draw:
+                                self.txt(X, y + 15 + hi * 17, hln, "SerB", 14, T, limit=B)
+                        y += 19 + (min(len(h_lines), 2) - 1) * 17
                 elif typ == "p":
                     y = self.text(y, s, 12, lead, draw=draw)
                 elif typ == "eq":
@@ -598,11 +609,16 @@ class Report:
                     y = self.text(y, "Figure " + str(self.fig if draw else 99) + ". " + params[1], 10.5, 13.2, font="It", col=S, draw=draw)
                 elif typ == "table":
                     if self.kind == "mini":
+                        title = params[2] if len(params) > 2 else " / ".join(s[0])
+                        t_cap = f"Table {self.table_no + 1 if draw else 99}. " + title
+                        t_lines = simpleSplit(t_cap, "It", 11, B)
                         if draw:
                             self.table_no += 1
-                            title = params[2] if len(params) > 2 else " / ".join(s[0])
-                            self.txt(X, y + 11, f"Table {self.table_no}. " + title, "It", 11, S, limit=B)
-                        y += 19
+                            t_cap = f"Table {self.table_no}. " + title
+                            t_lines = simpleSplit(t_cap, "It", 11, B)
+                            for ti, tln in enumerate(t_lines[:2]):
+                                self.txt(X, y + 11 + ti * 13.5, tln, "It", 11, S, limit=B)
+                        y += 19 + (min(len(t_lines), 2) - 1) * 13.5
                     y = self.table(y, s, draw, params[1] if len(params) > 1 else None)
                 elif typ == "photo_slot":
                     if draw:
@@ -615,13 +631,14 @@ class Report:
                         self.c.restoreState()
                     y += 112
                 elif typ == "ref":
+                    y_start = y
                     if draw:
                         self.txt(X, y + 12, s, "SansB", 10.3, T)
-                        if len(params) > 2 and str(params[2]).startswith("https://"):
-                            self.c.linkURL(params[2], (X + 26, H - y - 32, R, H - y + 3), relative=0, thickness=0)
                     y = self.text(y, params[1], 11.3, 14, X + 26, B - 26, "SerB", draw=draw)
                     if len(params) > 2 and params[2]:
                         y = self.text(y + 2, params[2], 9.4, 12, X + 26, B - 26, "Sans", T, draw=draw)
+                    if draw and len(params) > 2 and str(params[2]).startswith("https://"):
+                        self.c.linkURL(params[2], (X + 26, H - y - 2, R, H - y_start + 3), relative=0, thickness=0)
                 else:
                     raise ValueError("Invalid content type")
             return y
@@ -670,14 +687,24 @@ class Report:
         for gap in (65, 94):
             self.rule(X, y + gap, R)
         self.txt(X, y + 131, "References", "SerB", 14, T)
-        y += 143
+        y_ref_top = y + 143
+        chosen = None
+        for r_sz, r_lead, r_gap in ((10.7, 13.5, 6), (10.0, 12.6, 5), (9.4, 11.8, 4), (8.8, 11.0, 3.5)):
+            yy = y_ref_top
+            for i, ref in enumerate(refs):
+                yy = self.text(yy, f"[{i + 1}]  " + ref, r_sz, r_lead, draw=False) + r_gap
+            if yy <= 684:
+                chosen = (r_sz, r_lead, r_gap)
+                break
+        if chosen is None:
+            raise ValueError("Shorten the reference list or evaluation criteria to keep signatures together.")
+        r_sz, r_lead, r_gap = chosen
+        y = y_ref_top
         for i, ref in enumerate(refs):
             initial = y
-            y = self.text(y, f"[{i + 1}]  " + ref, 10.7, 13.5) + 6
+            y = self.text(y, f"[{i + 1}]  " + ref, r_sz, r_lead) + r_gap
             if "https://" in ref:
                 self.c.linkURL("https://" + ref.split("https://", 1)[1], (X, H - y, R, H - initial), relative=0, thickness=0)
-        if y > 684:
-            raise ValueError("Shorten the reference list or evaluation criteria to keep signatures together.")
         if self.kind == "caseStudy":
             self.dateplace(700)
         self.sign(752, [(z, "") for z in self.tpl["signatureLabels"]])

@@ -36,13 +36,39 @@ def test_ai_key_missing_mocked_privacy_and_edit_rerender(client, monkeypatch):
     # 2. Mocked AI call verifies prompt privacy (NO student name, roll, or staff sent to AI!)
     captured_payloads = []
 
+    def _microgrid_para(pid: int, sec_i: int, p_i: int, req: str, words_needed: int) -> str:
+        themes = [
+            f"Feeder section {pid + 1}.{sec_i + 1}.{p_i + 1} examines {req.lower()} using directional overcurrent relays coordinated across distributed inverter zones [1].",
+            f"During staged fault event {pid + 1}-{sec_i + 1}-{p_i + 1}, bus voltage transients subside within {10 + pid + sec_i} ms as solid-state breakers isolate the affected branch.",
+            f"Sensitivity checks for module {pid + 1}.{sec_i + 1} confirm bounded impedance tracking across radial and meshed microgrid topologies under illustrative load shifts.",
+            f"Protection margins recorded for case {pid + 1}-{sec_i + 1}-{p_i + 1} preserve critical hospital and laboratory loads while preventing nuisance sympathetic tripping [1].",
+            f"Deterministic relay pickup settings at zone {pid + 1}.{sec_i + 1}.{p_i + 1} maintain selectivity between primary breakers and backup reclosers across islanded operating states.",
+            f"Hardware-in-the-loop diagnostics for sub-stage {pid + 1}-{sec_i + 1}-{p_i + 1} verify clean harmonic attenuation and rapid resynchronization after fault clearance.",
+        ]
+        words: list[str] = []
+        idx = 0
+        while len(words) < words_needed:
+            s = themes[idx % len(themes)]
+            if idx >= len(themes):
+                s = f"Step {pid + 1}.{sec_i + 1}.{p_i + 1}.{idx}: " + s
+            words.extend(s.split())
+            idx += 1
+        out = " ".join(words[:words_needed]).rstrip(" ,;:-")
+        if not out.endswith("."):
+            out += "."
+        return out
+
     async def fake_provider(instruction, payload, search=False):
         captured_payloads.append(str(payload))
         if search:
             return [
                 {
                     "text": "Verified microgrid protection reading notes.",
-                    "annotations": [{"type": "url_citation", "url": "https://example.org/microgrid", "title": "IEEE Microgrid Guide"}],
+                    "annotations": [
+                        {"type": "url_citation", "url": "https://example.org/microgrid", "title": "IEEE Microgrid Protection Guide"},
+                        {"type": "url_citation", "url": "https://www.nist.gov/smartgrid", "title": "NIST Smart Grid Reliability Framework"},
+                        {"type": "url_citation", "url": "https://openstax.org/books/physics", "title": "OpenStax Engineering Electromagnetism"},
+                    ],
                 }
             ]
         if "finalTitle" not in payload:
@@ -50,30 +76,53 @@ def test_ai_key_missing_mocked_privacy_and_edit_rerender(client, monkeypatch):
                 "title": "Microgrid Fault Isolation Study",
                 "spellingSuggestion": "",
                 "chapter3": "Fault Isolation",
-                "abstract": ["Abstract paragraph."],
-                "conclusion": ["Conclusion paragraph."],
+                "abstract": [
+                    _microgrid_para(0, 0, 0, "microgrid protection scope", 65),
+                    _microgrid_para(0, 0, 1, "relay coordination design", 65),
+                ],
+                "conclusion": [
+                    _microgrid_para(9, 0, 0, "fault clearing summary", 70),
+                    _microgrid_para(9, 0, 1, "operational recommendations", 70),
+                ],
             }
-        return {
-            "pages": [
+        pages_out = []
+        for sp in payload["pages"]:
+            pid = sp["pageId"]
+            n_req = max(1, len(sp["requirements"]))
+            tw = sp.get("targetWords", 240)
+            secs = []
+            for i, req in enumerate(sp["requirements"]):
+                if pid == 0:
+                    paras = [
+                        _microgrid_para(pid, i, 0, req, 52),
+                        _microgrid_para(pid, i, 1, req, 76),
+                        _microgrid_para(pid, i, 2, req, 76),
+                    ]
+                elif req == "Results & Benefits":
+                    w_each = max(24, int((tw * 0.84) / (n_req * 2)))
+                    paras = [
+                        "Measured isolation delay dropped to 12 ms across feeder zones [1]. " + _microgrid_para(pid, i, 0, req, max(18, w_each - 10)),
+                        "Protection reliability improved across feeders during islanding transitions. " + _microgrid_para(pid, i, 1, req, max(18, w_each - 8)),
+                    ]
+                elif n_req >= 3:
+                    w_one = max(28, int((tw * 0.86) / n_req))
+                    paras = [_microgrid_para(pid, i, 0, req, w_one)]
+                else:
+                    w_each = max(32, int((tw * 0.88) / (n_req * 2)))
+                    paras = [
+                        _microgrid_para(pid, i, 0, req, w_each),
+                        _microgrid_para(pid, i, 1, req, w_each),
+                    ]
+                secs.append({"heading": f"Protection Analysis {pid + 1}-{i + 1}", "paragraphs": paras})
+            pages_out.append(
                 {
-                    "pageId": sp["pageId"],
-                    "sections": [
-                        {
-                            "heading": f"Section {sp['pageId']}-{i}",
-                            "paragraphs": (
-                                ["Measured isolation delay dropped to 12 ms. [1]", "Protection reliability improved across feeders."]
-                                if req == "Results & Benefits"
-                                else ["Microgrid relays detect overcurrent faults quickly. [1]"]
-                            ),
-                        }
-                        for i, req in enumerate(sp["requirements"])
-                    ],
-                    "nodes": [f"Detect {sp['pageId']}", "Classify", "Isolate", "Restore"] if sp["draw"] else [],
-                    "caption": "Methodology flow for microgrid isolation." if sp["draw"] else "",
+                    "pageId": pid,
+                    "sections": secs,
+                    "nodes": [f"Detect {pid + 1}", "Classify Fault", "Isolate Zone", "Restore Bus"] if sp["draw"] else [],
+                    "caption": f"Methodology flow for microgrid fault isolation stage {pid + 1}." if sp["draw"] else "",
                 }
-                for sp in payload["pages"]
-            ]
-        }
+            )
+        return {"pages": pages_out}
 
     monkeypatch.setattr(planner_mod, "provider_call", fake_provider)
     r_gen = client.post(
