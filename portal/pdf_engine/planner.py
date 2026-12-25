@@ -512,7 +512,7 @@ def _diagram_kind_for(k: str, idx: int, group: Any) -> str:
     return "flow"
 
 
-async def provider_call(instruction: str, payload: Any, search: bool = False, timeout: float = 48.0) -> Any:
+async def provider_call(instruction: str, payload: Any, search: bool = False, timeout: float = 60.0) -> Any:
     """Async AI provider adapter using configured server Gemini or OpenAI credentials.
     Can be monkeypatched in unit tests without consuming provider quota."""
     status = get_ai_provider_status()
@@ -680,7 +680,7 @@ async def discover_sources(
             "Make the topic more specific or add verified references and retry."
         )
 
-    return found[:5], " ".join(facts)[:9500], notes_flags
+    return found[:5], " ".join(facts)[:4500], notes_flags
 
 
 def _offline_spelling_suggestion(raw_input: str) -> str:

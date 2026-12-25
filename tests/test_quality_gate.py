@@ -79,7 +79,7 @@ class QualityGateTests(unittest.TestCase):
     def test_math_and_punctuation_normalization(self):
         raw = (
             "V^*(s) = max_{a ∈ A} [ R(s,a) + γ \\sum_{s' ∈ S} P(s'|s,a) V^*(s') ] "
-            "for s_t, a_t, Q_f, θ_m, E_clear, R_line [1], [3],. Tolerance ε = 10^-4,."
+            "for s_t, a_t, Q_f, θ_m, E_clear, R_line, theta_v, ET_c [1], [3],. Tolerance ε = 10^-4,."
         )
         out = check_clean(raw, kind="mini")
         self.assertNotIn("∈", out)
@@ -89,6 +89,8 @@ class QualityGateTests(unittest.TestCase):
         self.assertNotIn("θ_m", out)
         self.assertNotIn("E_clear", out)
         self.assertNotIn("R_line", out)
+        self.assertNotIn("theta_v", out)
+        self.assertNotIn("ET_c", out)
         self.assertNotIn("],.", out)
         self.assertNotIn(",.", out)
         self.assertIn("[1, 3].", out)
@@ -99,6 +101,8 @@ class QualityGateTests(unittest.TestCase):
         self.assertIn("θ(m)", out)
         self.assertIn("E(clear)", out)
         self.assertIn("R(line)", out)
+        self.assertIn("θ(v)", out)
+        self.assertIn("ET(c)", out)
 
     def test_normalization_preserves_ordinary_english_words(self):
         # Regression test: v6 reference regexes used optional backslash (\\?in\\b, \\?le\\b, \\?ge\\b, \\?ne\\b, \\?times\\b)

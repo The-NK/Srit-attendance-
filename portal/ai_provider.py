@@ -658,8 +658,8 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
             status_code=503,
         )
 
-    per_attempt_timeout = min(24.0, max(10.0, float(timeout)))
-    total_budget = min(52.0, max(20.0, float(timeout)))
+    per_attempt_timeout = min(32.0, max(12.0, float(timeout)))
+    total_budget = min(64.0, max(24.0, float(timeout)))
     last_json_err: Optional[Exception] = None
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(per_attempt_timeout, connect=6.0)) as client:

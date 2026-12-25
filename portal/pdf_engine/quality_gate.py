@@ -153,7 +153,17 @@ def normalize_math_and_prose(
     s = re.sub(r"([A-Za-z0-9])\^\*", r"\1*", s)
     s = re.sub(r"10\^(-?\d+)", r"10^(\1)", s)
     s = re.sub(r"10\^\(\((-?\d+)\)\)", r"10^(\1)", s)
-    # Clean raw variable subscripts (s_t -> s(t), s_{t+1} -> s(t+1), V_0 -> V0, Q_f -> Q(f), θ_m -> θ(m))
+    # Clean raw variable subscripts (s_t -> s(t), theta_v -> θ(v), ET_c -> ET(c), Q_f -> Q(f), θ_m -> θ(m))
+    _GREEK_SUB = {
+        "alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "varepsilon": "ε",
+        "theta": "θ", "lambda": "λ", "mu": "μ", "pi": "π", "sigma": "σ", "omega": "ω",
+    }
+    s = re.sub(
+        r"\b(alpha|beta|gamma|delta|epsilon|varepsilon|theta|lambda|mu|pi|sigma|omega)_([A-Za-z0-9]{1,6})\b",
+        lambda m: f"{_GREEK_SUB[m.group(1).lower()]}({m.group(2)})",
+        s,
+        flags=re.I,
+    )
     s = re.sub(r"\b([sSaArRvVqQpPuU])_([tTkKnNiIjJ])\b", r"\1(\2)", s)
     s = re.sub(r"\b([sSaArRvVqQpPuU])_\{([^}]+)\}", r"\1(\2)", s)
     s = re.sub(r"\b([A-Za-z])_(\d+)\b", r"\1\2", s)
@@ -161,7 +171,11 @@ def normalize_math_and_prose(
     s = re.sub(r"\^\{([^}]+)\}", r"^\1", s)
     if "://" not in s:
         s = re.sub(r"(?<![A-Za-z0-9])([A-Za-zα-ωΑ-Ω])_([A-Za-z][A-Za-z0-9]{0,6})\b", r"\1(\2)", s)
-        s = re.sub(r"\b([A-Za-z]{2,})_([A-Za-z0-9]{2,})\b", r"\1 \2", s)
+        s = re.sub(
+            r"\b([A-Za-z]{2,})_([A-Za-z0-9]+)\b",
+            lambda m: f"{m.group(1)}({m.group(2)})" if len(m.group(1)) <= 3 and len(m.group(2)) <= 3 else f"{m.group(1)} {m.group(2)}",
+            s,
+        )
     s = _SUPERSCRIPT_RUN.sub(_superscripts, s)
     s = s.translate(GLYPH_MAP)
 
