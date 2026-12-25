@@ -645,31 +645,36 @@ async def discover_sources(
             "otherwise leave 'url' as empty string \"\" — NEVER fabricate deep URLs or fake DOIs.\n"
             "- Keep each citation concise (under 125 characters) in clean IEEE bibliographic format."
         )
-        try:
-            bib_ans = await provider_call(
-                bib_prompt,
-                {
-                    "topic": topic,
-                    "needReferences": True,
-                    "existingSources": [t for t, _ in found],
-                },
-                False,
-            )
-            if isinstance(bib_ans, dict):
-                if isinstance(bib_ans.get("notes"), str) and bib_ans["notes"].strip():
-                    facts.append(bib_ans["notes"].strip())
-                raw_bib = bib_ans.get("references")
-                if isinstance(raw_bib, list):
-                    for item in raw_bib:
-                        if isinstance(item, dict):
-                            _add_ref(
-                                str(item.get("citation") or item.get("title") or ""),
-                                str(item.get("url") or ""),
-                            )
-                        elif isinstance(item, str):
-                            _add_ref(item, "")
-        except Exception:
-            pass
+        for bib_attempt in range(2):
+            try:
+                bib_ans = await provider_call(
+                    bib_prompt,
+                    {
+                        "topic": topic,
+                        "needReferences": True,
+                        "existingSources": [t for t, _ in found],
+                    },
+                    False,
+                )
+                if isinstance(bib_ans, dict):
+                    if isinstance(bib_ans.get("notes"), str) and bib_ans["notes"].strip():
+                        facts.append(bib_ans["notes"].strip())
+                    raw_bib = bib_ans.get("references")
+                    if isinstance(raw_bib, list):
+                        for item in raw_bib:
+                            if isinstance(item, dict):
+                                _add_ref(
+                                    str(item.get("citation") or item.get("title") or ""),
+                                    str(item.get("url") or ""),
+                                )
+                            elif isinstance(item, str):
+                                _add_ref(item, "")
+                if len(found) >= 3:
+                    break
+            except Exception:
+                if bib_attempt == 0:
+                    await asyncio.sleep(1.0)
+                    continue
 
     # Hard v4 reference validator: never allow fake placeholders or fewer than 3 distinct references for Mini Project
     found = [(t, u) for (t, u) in found if not _is_bad_reference(t)]
@@ -1381,10 +1386,21 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
 
     async def _run_batch(batch: list[dict[str, Any]]) -> list[dict[str, Any]]:
         nonlocal completed_batches, completed_pages
-        ans = await provider_call(
-            instruction,
-            dict(page_payload, pages=batch, allPagesOverview=all_pages_overview),
-        )
+        ans: Any = None
+        for b_try in range(2):
+            try:
+                ans = await provider_call(
+                    instruction,
+                    dict(page_payload, pages=batch, allPagesOverview=all_pages_overview),
+                )
+                break
+            except ValueError as exc:
+                low_err = str(exc).lower()
+                transient_msg = any(k_w in low_err for k_w in ("high demand", "busy", "timed out", "rate limit", "malformed json"))
+                if b_try == 0 and transient_msg:
+                    await asyncio.sleep(1.5)
+                    continue
+                raise
         mapped = _map_batch_response(ans, batch)
 
         # If any page in this batch was missed or omitted a subsection, run ONE fast targeted repair for only those pages

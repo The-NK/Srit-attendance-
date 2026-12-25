@@ -70,6 +70,7 @@ GEMINI_FALLBACK_MODELS: tuple[str, ...] = (
     "gemini-3.5-flash-lite",
     "gemini-3-flash-preview",
     "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
 )
 GEMINI_STUDIO_BASE = "https://generativelanguage.googleapis.com/v1beta"
 GEMINI_VERTEX_EXPRESS_BASE = "https://aiplatform.googleapis.com/v1/publishers/google"
@@ -190,13 +191,15 @@ def _is_dead_model(base_url: str, model: str) -> bool:
 
 
 def _with_fast_thinking_config(model: str, body: dict[str, Any]) -> dict[str, Any]:
-    """Keep Gemini thinking low/off for fast JSON report drafting (avoids 25-45s hidden HIGH thinking per call)."""
+    """Keep Gemini thinking minimal/off for fast JSON report drafting (avoids 20-45s hidden thinking per call)."""
     m_low = model.lower()
     # Copy shallowly so caller's body and tests remain untouched
     out = dict(body)
     gen_cfg = dict(out.get("generationConfig") or {})
     if "thinkingConfig" not in gen_cfg:
-        if any(tok in m_low for tok in ("gemini-3", "gemini-4", "helium", "neon", "hydrogen", "argon", "carbon")):
+        if "helium" in m_low or ("gemini-3" in m_low and "pro" not in m_low):
+            gen_cfg["thinkingConfig"] = {"thinkingLevel": "MINIMAL"}
+        elif any(tok in m_low for tok in ("gemini-3", "gemini-4", "neon", "hydrogen", "argon", "carbon")):
             gen_cfg["thinkingConfig"] = {"thinkingLevel": "LOW"}
         elif "gemini-2.5-flash" in m_low:
             gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
@@ -297,6 +300,14 @@ def get_ai_provider_status() -> dict[str, Any]:
         elif has_openai:
             active = "openai"
 
+    active_model = None
+    if active == "gemini" and _gemini_route_cache:
+        for k_c, v_c in _gemini_route_cache.items():
+            if isinstance(v_c, tuple) and len(v_c) == 3:
+                active_model = v_c[2]
+                if str(k_c).startswith("__hint__:"):
+                    break
+
     return {
         "configured": active is not None,
         "provider": active,
@@ -312,6 +323,7 @@ def get_ai_provider_status() -> dict[str, Any]:
             if active == "openai"
             else None
         ),
+        "activeModel": active_model,
     }
 
 
@@ -426,7 +438,9 @@ async def _call_gemini_resilient(
                         r = await _post_gemini_safe(client, c_base_url, c_model, api_key, body)
                     except httpx.HTTPError:
                         saw_transient = True
-                        _mark_model_cooldown(c_model, 20.0)
+                        _gemini_route_cache.pop(key_fp, None)
+                        _gemini_route_cache.pop(hint_fp, None)
+                        _mark_model_cooldown(c_model, 120.0)
                         r = None
                     if r is not None:
                         last_resp, last_gw, last_model = r, c_gw_name, c_model
@@ -446,10 +460,12 @@ async def _call_gemini_resilient(
                             if has_more_keys and round_idx == 0:
                                 continue
                             # Every key in this round hit 429 on c_model -> cool down c_model & try next fallback model!
-                            _mark_model_cooldown(c_model, 25.0)
+                            _mark_model_cooldown(c_model, 45.0)
                         elif r.status_code in TRANSIENT_STATUS_CODES:
                             saw_transient = True
-                            _mark_model_cooldown(c_model, 20.0)
+                            _gemini_route_cache.pop(key_fp, None)
+                            _gemini_route_cache.pop(hint_fp, None)
+                            _mark_model_cooldown(c_model, 120.0)
                         else:
                             return r, c_gw_name, c_model, api_key
 
@@ -474,7 +490,7 @@ async def _call_gemini_resilient(
                         r = await _post_gemini_safe(client, base_url, m, api_key, body)
                     except httpx.HTTPError:
                         saw_transient = True
-                        _mark_model_cooldown(m, 20.0)
+                        _mark_model_cooldown(m, 120.0)
                         continue
                     last_resp, last_gw, last_model = r, gw_name, m
                     if r.status_code < 400:
@@ -495,11 +511,11 @@ async def _call_gemini_resilient(
                             key_rate_limited = True
                             break
                         # All keys exhausted on model m (or round 2) -> cool down m and fall back to next model!
-                        _mark_model_cooldown(m, 25.0)
+                        _mark_model_cooldown(m, 45.0)
                         continue
                     if r.status_code in TRANSIENT_STATUS_CODES:
                         saw_transient = True
-                        _mark_model_cooldown(m, 20.0)
+                        _mark_model_cooldown(m, 120.0)
                         logger.info(
                             "Gemini model %s returned HTTP %s (gateway=%s); trying next fallback model.",
                             m,
@@ -658,7 +674,7 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
             status_code=503,
         )
 
-    per_attempt_timeout = min(32.0, max(12.0, float(timeout)))
+    per_attempt_timeout = min(22.0, max(10.0, float(timeout)))
     total_budget = min(64.0, max(24.0, float(timeout)))
     last_json_err: Optional[Exception] = None
     try:
