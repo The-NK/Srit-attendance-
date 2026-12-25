@@ -37,14 +37,82 @@ class AIProviderError(Exception):
         self.status_code = status_code
 
 
-# Cache discovered Gemini gateway ("studio" or "vertex") keyed by SHA-256 prefix of API key
-_gemini_gateway_cache: dict[str, str] = {}
+# Cache discovered Gemini (gateway_name, base_url, model) keyed by SHA-256 prefix of API key + config
+_gemini_route_cache: dict[str, tuple[str, str, str]] = {}
+_gemini_gateway_cache = _gemini_route_cache  # backward-compatible alias
+
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_FALLBACK_MODELS: tuple[str, ...] = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3-flash-preview",
+    "gemini-2.5-flash",
+)
 GEMINI_STUDIO_BASE = "https://generativelanguage.googleapis.com/v1beta"
-GEMINI_VERTEX_EXPRESS_BASE = "https://aiplatform.googleapis.com/v1beta1/publishers/google"
+GEMINI_VERTEX_EXPRESS_BASE = "https://aiplatform.googleapis.com/v1/publishers/google"
 
 
 def _get_gemini_api_key() -> str:
     return (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+
+
+def _is_gateway_auth_error(resp: httpx.Response) -> bool:
+    if resp.status_code in (401, 403):
+        return True
+    if resp.status_code == 400:
+        low = (resp.text or "").lower()
+        if any(
+            tok in low
+            for tok in (
+                "api_key_invalid",
+                "api key not valid",
+                "invalid api key",
+                "access_token_type_unsupported",
+                "unauthenticated",
+            )
+        ):
+            return True
+    return False
+
+
+def _extract_upstream_error_detail(resp: httpx.Response, api_key: str) -> str:
+    msg = ""
+    try:
+        payload = resp.json()
+        if isinstance(payload, dict):
+            err = payload.get("error")
+            if isinstance(err, dict):
+                msg = str(err.get("message") or err.get("status") or "").strip()
+            elif isinstance(err, str):
+                msg = err.strip()
+    except Exception:
+        msg = ""
+    if not msg:
+        return ""
+    if api_key:
+        msg = msg.replace(api_key, "[REDACTED]")
+    msg = re.sub(r"\b(?:AQ\.|AIza|sk-)[A-Za-z0-9._-]{8,}", "[REDACTED]", msg)
+    msg = re.sub(r"\s+", " ", msg).strip()
+    return msg[:160]
+
+
+def _extract_gemini_text(data: dict[str, Any]) -> str:
+    candidates = data.get("candidates")
+    if not isinstance(candidates, list) or not candidates:
+        return ""
+    first = candidates[0] if isinstance(candidates[0], dict) else {}
+    content = first.get("content") if isinstance(first.get("content"), dict) else {}
+    parts = content.get("parts") if isinstance(content.get("parts"), list) else []
+    non_thought = [
+        str(p.get("text", ""))
+        for p in parts
+        if isinstance(p, dict) and p.get("text") and not p.get("thought")
+    ]
+    if non_thought:
+        return "\n".join(non_thought).strip()
+    fallback = [str(p.get("text", "")) for p in parts if isinstance(p, dict) and p.get("text")]
+    return "\n".join(fallback).strip()
 
 
 def get_ai_provider_status() -> dict[str, Any]:
@@ -68,9 +136,9 @@ def get_ai_provider_status() -> dict[str, Any]:
         "provider": active,
         "preferred": pref,
         "model": (
-            os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+            (os.getenv("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL).strip()
             if active == "gemini"
-            else os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+            else (os.getenv("OPENAI_MODEL") or "gpt-4o-mini").strip()
             if active == "openai"
             else None
         ),
@@ -95,7 +163,7 @@ async def _post_gemini_generate(
     )
 
 
-async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 35.0) -> dict[str, Any]:
+async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 55.0) -> dict[str, Any]:
     status = get_ai_provider_status()
     if not status["configured"]:
         raise AIProviderError(
@@ -116,41 +184,97 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
                     "systemInstruction": {"parts": [{"text": system_prompt}]},
                     "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
                     "generationConfig": {
-                        "temperature": 0.35,
                         "responseMimeType": "application/json",
                     },
                 }
                 custom_base = os.getenv("GEMINI_BASE_URL", "").strip()
-                if custom_base:
-                    resp = await _post_gemini_generate(client, custom_base, model, api_key, body)
-                else:
-                    import hashlib
+                models_to_try: list[str] = []
+                for candidate in (model, *GEMINI_FALLBACK_MODELS):
+                    c = str(candidate or "").strip()
+                    if c and c not in models_to_try:
+                        models_to_try.append(c)
 
-                    key_fp = hashlib.sha256(api_key.encode("utf-8")).hexdigest()[:16]
-                    cached_gw = _gemini_gateway_cache.get(key_fp)
-                    primary = GEMINI_VERTEX_EXPRESS_BASE if cached_gw == "vertex" else GEMINI_STUDIO_BASE
-                    secondary = GEMINI_STUDIO_BASE if cached_gw == "vertex" else GEMINI_VERTEX_EXPRESS_BASE
+                gateways = (
+                    [("custom", custom_base)]
+                    if custom_base
+                    else [("studio", GEMINI_STUDIO_BASE), ("vertex", GEMINI_VERTEX_EXPRESS_BASE)]
+                )
 
-                    resp = await _post_gemini_generate(client, primary, model, api_key, body)
-                    if resp.status_code in (401, 403) and api_key.startswith("AQ."):
-                        alt_resp = await _post_gemini_generate(client, secondary, model, api_key, body)
-                        if alt_resp.status_code < 400 or alt_resp.status_code == 429:
-                            resp = alt_resp
-                            _gemini_gateway_cache[key_fp] = "studio" if secondary == GEMINI_STUDIO_BASE else "vertex"
-                    elif resp.status_code < 400:
-                        _gemini_gateway_cache[key_fp] = "vertex" if primary == GEMINI_VERTEX_EXPRESS_BASE else "studio"
+                import hashlib
 
+                key_fp = hashlib.sha256(f"{api_key}:{custom_base}:{model}".encode("utf-8")).hexdigest()[:16]
+                cached_route = _gemini_route_cache.get(key_fp)
+                resp: Optional[httpx.Response] = None
+                used_gw = ""
+                used_model = model
+
+                if cached_route:
+                    c_gw_name, c_base_url, c_model = cached_route
+                    used_gw, used_model = c_gw_name, c_model
+                    resp = await _post_gemini_generate(client, c_base_url, c_model, api_key, body)
+                    if resp.status_code in (401, 403, 404) or _is_gateway_auth_error(resp):
+                        _gemini_route_cache.pop(key_fp, None)
+                        resp = None
+
+                if resp is None:
+                    best_non_auth_resp: Optional[httpx.Response] = None
+                    best_meta: tuple[str, str] = ("", model)
+                    for gw_name, base_url in gateways:
+                        gw_failed_auth = False
+                        for m in models_to_try:
+                            used_gw, used_model = gw_name, m
+                            r = await _post_gemini_generate(client, base_url, m, api_key, body)
+                            if r.status_code < 400:
+                                resp = r
+                                _gemini_route_cache[key_fp] = (gw_name, base_url, m)
+                                break
+                            if r.status_code == 429:
+                                resp = r
+                                _gemini_route_cache[key_fp] = (gw_name, base_url, m)
+                                break
+                            if _is_gateway_auth_error(r):
+                                gw_failed_auth = True
+                                if resp is None:
+                                    resp = r
+                                break
+                            best_non_auth_resp = r
+                            best_meta = (gw_name, m)
+                            if r.status_code == 404:
+                                continue
+                            break
+                        if resp is not None and (resp.status_code < 400 or resp.status_code == 429):
+                            break
+                        if (
+                            not gw_failed_auth
+                            and best_non_auth_resp is not None
+                            and best_non_auth_resp.status_code != 404
+                        ):
+                            resp = best_non_auth_resp
+                            used_gw, used_model = best_meta
+                            break
+                    if (
+                        (resp is None or (resp.status_code >= 400 and resp.status_code != 429))
+                        and best_non_auth_resp is not None
+                    ):
+                        resp = best_non_auth_resp
+                        used_gw, used_model = best_meta
+
+                assert resp is not None
                 if resp.status_code == 429:
                     raise AIProviderError("AI provider rate limit reached. Please retry in a moment.", "AI_RATE_LIMIT", 429)
                 if resp.status_code >= 400:
-                    raise AIProviderError(f"AI provider returned HTTP {resp.status_code}.", "AI_UPSTREAM_ERROR", 502)
+                    detail = _extract_upstream_error_detail(resp, api_key)
+                    logger.warning(
+                        "Gemini upstream HTTP %s (gateway=%s, model=%s): %s",
+                        resp.status_code,
+                        used_gw,
+                        used_model,
+                        detail or "no detail",
+                    )
+                    suffix = f" ({detail})" if detail else ""
+                    raise AIProviderError(f"AI provider returned HTTP {resp.status_code}{suffix}.", "AI_UPSTREAM_ERROR", 502)
                 data = resp.json()
-                text = (
-                    data.get("candidates", [{}])[0]
-                    .get("content", {})
-                    .get("parts", [{}])[0]
-                    .get("text", "")
-                )
+                text = _extract_gemini_text(data)
             else:
                 api_key = os.getenv("OPENAI_API_KEY", "").strip()
                 url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1/chat/completions")
@@ -170,7 +294,10 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
                 if resp.status_code == 429:
                     raise AIProviderError("AI provider rate limit reached. Please retry in a moment.", "AI_RATE_LIMIT", 429)
                 if resp.status_code >= 400:
-                    raise AIProviderError(f"AI provider returned HTTP {resp.status_code}.", "AI_UPSTREAM_ERROR", 502)
+                    detail = _extract_upstream_error_detail(resp, api_key)
+                    logger.warning("OpenAI upstream HTTP %s (model=%s): %s", resp.status_code, model, detail or "no detail")
+                    suffix = f" ({detail})" if detail else ""
+                    raise AIProviderError(f"AI provider returned HTTP {resp.status_code}{suffix}.", "AI_UPSTREAM_ERROR", 502)
                 data = resp.json()
                 text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
     except AIProviderError:

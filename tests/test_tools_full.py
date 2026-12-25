@@ -341,12 +341,14 @@ def test_gemini_aq_key_dual_gateway_fallback(monkeypatch):
 
     monkeypatch.setenv("GEMINI_API_KEY", "AQ.SyntheticTestKeyForGatewayFallback12345")
     monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
-    ai_mod._gemini_gateway_cache.clear()
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    ai_mod._gemini_route_cache.clear()
 
-    called_urls = []
+    called = []
 
     async def fake_post(client, base_url, model, api_key, body):
-        called_urls.append(base_url)
+        assert "temperature" not in body.get("generationConfig", {})
+        called.append((base_url, model))
         if base_url == ai_mod.GEMINI_STUDIO_BASE:
             return httpx.Response(403, json={"error": {"status": "PERMISSION_DENIED"}})
         return httpx.Response(
@@ -357,11 +359,72 @@ def test_gemini_aq_key_dual_gateway_fallback(monkeypatch):
     monkeypatch.setattr(ai_mod, "_post_gemini_generate", fake_post)
     out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
     assert out == {"ok": True}
-    assert called_urls == [ai_mod.GEMINI_STUDIO_BASE, ai_mod.GEMINI_VERTEX_EXPRESS_BASE]
+    assert called == [
+        (ai_mod.GEMINI_STUDIO_BASE, ai_mod.DEFAULT_GEMINI_MODEL),
+        (ai_mod.GEMINI_VERTEX_EXPRESS_BASE, ai_mod.DEFAULT_GEMINI_MODEL),
+    ]
 
-    # Second call uses cached Vertex gateway directly without wasting a 403 probe!
-    called_urls.clear()
+    # Second call uses cached Vertex gateway + model directly without wasting a 403 probe!
+    called.clear()
     out2 = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
     assert out2 == {"ok": True}
-    assert called_urls == [ai_mod.GEMINI_VERTEX_EXPRESS_BASE]
+    assert called == [(ai_mod.GEMINI_VERTEX_EXPRESS_BASE, ai_mod.DEFAULT_GEMINI_MODEL)]
+
+
+def test_gemini_404_model_fallback_and_thought_part_filtering(monkeypatch):
+    import asyncio
+    import httpx
+    import portal.ai_provider as ai_mod
+
+    monkeypatch.setenv("GEMINI_API_KEY", "AQ.SyntheticModelFallbackKey67890")
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-2.5-flash")
+    monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
+    ai_mod._gemini_route_cache.clear()
+
+    attempts = []
+
+    async def fake_post(client, base_url, model, api_key, body):
+        attempts.append((base_url, model))
+        if base_url == ai_mod.GEMINI_STUDIO_BASE:
+            return httpx.Response(
+                400,
+                json={"error": {"status": "INVALID_ARGUMENT", "message": "API key not valid."}},
+            )
+        if model in ("gemini-2.5-flash", "gemini-3.5-flash-lite"):
+            return httpx.Response(
+                404,
+                json={"error": {"status": "NOT_FOUND", "message": f"models/{model} is not found."}},
+            )
+        return httpx.Response(
+            200,
+            json={
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {"thought": True, "text": "Internal reasoning that is not JSON"},
+                                {"text": '{"resolvedModel": "gemini-3.8-flash"}'},
+                            ]
+                        }
+                    }
+                ]
+            },
+        )
+
+    monkeypatch.setattr(ai_mod, "_post_gemini_generate", fake_post)
+    out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
+    assert out == {"resolvedModel": "gemini-3.8-flash"}
+    assert attempts == [
+        (ai_mod.GEMINI_STUDIO_BASE, "gemini-2.5-flash"),
+        (ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-2.5-flash"),
+        (ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-3.5-flash-lite"),
+        (ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-3.8-flash"),
+    ]
+
+    # Subsequent request goes directly to cached working (vertex, gemini-3.8-flash) route
+    attempts.clear()
+    out2 = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
+    assert out2 == {"resolvedModel": "gemini-3.8-flash"}
+    assert attempts == [(ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-3.8-flash")]
+
 
