@@ -48,6 +48,7 @@ _gemini_gateway_cache = _gemini_route_cache  # backward-compatible alias
 # Lightweight cooldown trackers (keyed only by hashed key fingerprints or model names — never raw secrets)
 _key_cooldown_until: dict[str, float] = {}
 _model_cooldown_until: dict[str, float] = {}
+_dead_model_until: dict[tuple[str, str], float] = {}
 _key_rr_counter: int = 0
 
 # Bounded TTL cache for topic-only grounded web research (contains ZERO student PII)
@@ -64,8 +65,10 @@ DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 GEMINI_FALLBACK_MODELS: tuple[str, ...] = (
     "gemini-3.5-flash-lite",
     "gemini-3.8-flash",
+    "gemini-helium",
     "gemini-3.6-flash",
     "gemini-3-flash-preview",
+    "gemini-2.5-flash-lite",
     "gemini-2.5-flash",
 )
 GEMINI_STUDIO_BASE = "https://generativelanguage.googleapis.com/v1beta"
@@ -119,11 +122,15 @@ def _get_openai_api_keys() -> list[str]:
 
 
 def _get_max_concurrent() -> int:
-    try:
-        val = int(os.getenv("AI_MAX_CONCURRENT", "3"))
-    except ValueError:
-        val = 3
-    return max(1, min(12, val))
+    raw = os.getenv("AI_MAX_CONCURRENT", "").strip()
+    if raw:
+        try:
+            return max(1, min(16, int(raw)))
+        except ValueError:
+            pass
+    # Scale smoothly with number of configured keys while allowing parallel page batches for a single student
+    total_keys = max(1, len(_get_gemini_api_keys()) + len(_get_openai_api_keys()))
+    return max(4, min(12, total_keys * 3))
 
 
 def _get_ai_semaphore() -> asyncio.Semaphore:
@@ -170,14 +177,38 @@ def _mark_key_cooldown(api_key: str, seconds: float = 25.0) -> None:
     _key_cooldown_until[_fp(api_key)] = time.monotonic() + max(1.0, seconds)
 
 
-def _mark_model_cooldown(model: str, seconds: float = 15.0) -> None:
+def _mark_model_cooldown(model: str, seconds: float = 20.0) -> None:
     _model_cooldown_until[model] = time.monotonic() + max(1.0, seconds)
+
+
+def _mark_dead_model(base_url: str, model: str, seconds: float = 3600.0) -> None:
+    _dead_model_until[(base_url, model)] = time.monotonic() + seconds
+
+
+def _is_dead_model(base_url: str, model: str) -> bool:
+    return _dead_model_until.get((base_url, model), 0.0) > time.monotonic()
+
+
+def _with_fast_thinking_config(model: str, body: dict[str, Any]) -> dict[str, Any]:
+    """Keep Gemini thinking low/off for fast JSON report drafting (avoids 25-45s hidden HIGH thinking per call)."""
+    m_low = model.lower()
+    # Copy shallowly so caller's body and tests remain untouched
+    out = dict(body)
+    gen_cfg = dict(out.get("generationConfig") or {})
+    if "thinkingConfig" not in gen_cfg:
+        if any(tok in m_low for tok in ("gemini-3", "gemini-4", "helium", "neon", "hydrogen", "argon", "carbon")):
+            gen_cfg["thinkingConfig"] = {"thinkingLevel": "LOW"}
+        elif "gemini-2.5-flash" in m_low:
+            gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
+    if gen_cfg:
+        out["generationConfig"] = gen_cfg
+    return out
 
 
 async def _backoff_sleep(attempt: int) -> None:
     """Short exponential backoff with jitter for transient 503/429 spikes."""
-    base = min(6.0, 1.2 * (2 ** max(0, attempt)))
-    delay = base + random.uniform(0.15, 0.65)
+    base = min(3.5, 0.9 * (2 ** max(0, attempt)))
+    delay = base + random.uniform(0.1, 0.45)
     await asyncio.sleep(delay)
 
 
@@ -198,6 +229,13 @@ def _is_gateway_auth_error(resp: httpx.Response) -> bool:
         ):
             return True
     return False
+
+
+def _is_thinking_config_error(resp: httpx.Response) -> bool:
+    if resp.status_code != 400:
+        return False
+    low = (resp.text or "").lower()
+    return "thinking" in low and ("invalid" in low or "unknown" in low or "not supported" in low or "cannot" in low)
 
 
 def _extract_upstream_error_detail(resp: httpx.Response, api_key: str) -> str:
@@ -295,6 +333,21 @@ async def _post_gemini_generate(
     )
 
 
+async def _post_gemini_safe(
+    client: httpx.AsyncClient,
+    base_url: str,
+    model: str,
+    api_key: str,
+    body: dict[str, Any],
+) -> httpx.Response:
+    """Send request with fast low-thinking config, retrying once without thinkingConfig if rejected with 400."""
+    tuned_body = _with_fast_thinking_config(model, body)
+    resp = await _post_gemini_generate(client, base_url, model, api_key, tuned_body)
+    if _is_thinking_config_error(resp):
+        resp = await _post_gemini_generate(client, base_url, model, api_key, body)
+    return resp
+
+
 async def _post_openai_chat(
     client: httpx.AsyncClient,
     url: str,
@@ -323,8 +376,10 @@ async def _call_gemini_resilient(
     body: dict[str, Any],
     primary_model: str,
     retry_rounds: int = 2,
+    total_budget: float = 48.0,
 ) -> tuple[Optional[httpx.Response], str, str, str]:
-    """Attempt Gemini generation across multi-key pool, dual gateways, fallback models, and jittered retries on 503/429."""
+    """Attempt Gemini generation across multi-key pool, dual gateways, fallback models, and jittered retries
+    within a strict overall deadline budget so no request ever stalls."""
     keys = _get_gemini_api_keys()
     custom_base = os.getenv("GEMINI_BASE_URL", "").strip()
     gateways = (
@@ -333,19 +388,26 @@ async def _call_gemini_resilient(
         else [("studio", GEMINI_STUDIO_BASE), ("vertex", GEMINI_VERTEX_EXPRESS_BASE)]
     )
 
+    deadline = time.monotonic() + max(10.0, total_budget)
     last_resp: Optional[httpx.Response] = None
     last_gw = ""
     last_model = primary_model
     last_key = keys[0] if keys else ""
 
     for round_idx in range(max(1, retry_rounds)):
+        if time.monotonic() >= deadline:
+            break
         if round_idx > 0:
+            if time.monotonic() + 2.0 >= deadline:
+                break
             await _backoff_sleep(round_idx - 1)
 
         ordered_keys = _order_keys_round_robin(keys)
         saw_transient = False
 
         for api_key in ordered_keys:
+            if time.monotonic() >= deadline:
+                break
             last_key = api_key
             key_fp = hashlib.sha256(f"{api_key}:{custom_base}:{primary_model}".encode("utf-8")).hexdigest()[:16]
             models_to_try = _order_gemini_models(primary_model)
@@ -355,28 +417,31 @@ async def _call_gemini_resilient(
             cached_route = _gemini_route_cache.get(key_fp)
             if cached_route:
                 c_gw_name, c_base_url, c_model = cached_route
-                if _model_cooldown_until.get(c_model, 0.0) <= time.monotonic():
+                if _model_cooldown_until.get(c_model, 0.0) <= time.monotonic() and not _is_dead_model(c_base_url, c_model):
                     tried_pairs.add((c_base_url, c_model))
                     try:
-                        r = await _post_gemini_generate(client, c_base_url, c_model, api_key, body)
+                        r = await _post_gemini_safe(client, c_base_url, c_model, api_key, body)
                     except httpx.HTTPError:
                         saw_transient = True
+                        _mark_model_cooldown(c_model, 20.0)
                         r = None
                     if r is not None:
                         last_resp, last_gw, last_model = r, c_gw_name, c_model
                         if r.status_code < 400:
                             return r, c_gw_name, c_model, api_key
-                        if r.status_code in (401, 403, 404) or _is_gateway_auth_error(r):
+                        if r.status_code == 404:
+                            _gemini_route_cache.pop(key_fp, None)
+                            _mark_dead_model(c_base_url, c_model)
+                        elif r.status_code in (401, 403) or _is_gateway_auth_error(r):
                             _gemini_route_cache.pop(key_fp, None)
                         elif r.status_code == 429:
                             saw_transient = True
                             _mark_key_cooldown(api_key, 25.0)
-                            # Try remaining models on this key only if single key; otherwise move to next healthy key
                             if len(ordered_keys) > 1:
                                 continue
                         elif r.status_code in TRANSIENT_STATUS_CODES:
                             saw_transient = True
-                            _mark_model_cooldown(c_model, 15.0)
+                            _mark_model_cooldown(c_model, 20.0)
                         else:
                             return r, c_gw_name, c_model, api_key
 
@@ -388,15 +453,20 @@ async def _call_gemini_resilient(
                     gateways_for_key = [c_pair] + [g for g in gateways_for_key if g != c_pair]
             key_rate_limited = False
             for gw_name, base_url in gateways_for_key:
+                if time.monotonic() >= deadline:
+                    break
                 gw_failed_auth = False
                 for m in models_to_try:
-                    if (base_url, m) in tried_pairs:
+                    if time.monotonic() >= deadline:
+                        break
+                    if (base_url, m) in tried_pairs or _is_dead_model(base_url, m):
                         continue
                     tried_pairs.add((base_url, m))
                     try:
-                        r = await _post_gemini_generate(client, base_url, m, api_key, body)
+                        r = await _post_gemini_safe(client, base_url, m, api_key, body)
                     except httpx.HTTPError:
                         saw_transient = True
+                        _mark_model_cooldown(m, 20.0)
                         continue
                     last_resp, last_gw, last_model = r, gw_name, m
                     if r.status_code < 400:
@@ -406,6 +476,7 @@ async def _call_gemini_resilient(
                         gw_failed_auth = True
                         break
                     if r.status_code == 404:
+                        _mark_dead_model(base_url, m)
                         continue
                     if r.status_code == 429:
                         saw_transient = True
@@ -413,11 +484,10 @@ async def _call_gemini_resilient(
                         if len(ordered_keys) > 1:
                             key_rate_limited = True
                             break
-                        # Single key: try next fallback model (Gemini enforces per-model RPM buckets)
                         continue
                     if r.status_code in TRANSIENT_STATUS_CODES:
                         saw_transient = True
-                        _mark_model_cooldown(m, 15.0)
+                        _mark_model_cooldown(m, 20.0)
                         logger.info(
                             "Gemini model %s returned HTTP %s (gateway=%s); trying next fallback model.",
                             m,
@@ -425,7 +495,6 @@ async def _call_gemini_resilient(
                             gw_name,
                         )
                         continue
-                    # Non-transient client error (e.g., 400 schema error) — stop immediately
                     return r, gw_name, m, api_key
                 if key_rate_limited:
                     break
@@ -444,17 +513,25 @@ async def _call_openai_resilient(
     user_prompt: str,
     model: str,
     retry_rounds: int = 2,
+    total_budget: float = 48.0,
 ) -> tuple[Optional[httpx.Response], str]:
     keys = _get_openai_api_keys()
     url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1/chat/completions")
+    deadline = time.monotonic() + max(10.0, total_budget)
     last_resp: Optional[httpx.Response] = None
     last_key = keys[0] if keys else ""
 
     for round_idx in range(max(1, retry_rounds)):
+        if time.monotonic() >= deadline:
+            break
         if round_idx > 0:
+            if time.monotonic() + 2.0 >= deadline:
+                break
             await _backoff_sleep(round_idx - 1)
         saw_transient = False
         for api_key in _order_keys_round_robin(keys):
+            if time.monotonic() >= deadline:
+                break
             last_key = api_key
             try:
                 r = await _post_openai_chat(client, url, model, api_key, system_prompt, user_prompt)
@@ -502,8 +579,10 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
         )
 
     text = ""
+    per_attempt_timeout = min(26.0, max(10.0, float(timeout)))
+    total_budget = min(52.0, max(20.0, float(timeout)))
     try:
-        async with httpx.AsyncClient(timeout=timeout) as client:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(per_attempt_timeout, connect=8.0)) as client:
             providers_order = [provider]
             if backup_provider and backup_provider not in providers_order:
                 providers_order.append(backup_provider)
@@ -518,7 +597,9 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
                             "responseMimeType": "application/json",
                         },
                     }
-                    resp, used_gw, used_model, used_key = await _call_gemini_resilient(client, body, gemini_model)
+                    resp, used_gw, used_model, used_key = await _call_gemini_resilient(
+                        client, body, gemini_model, retry_rounds=2, total_budget=total_budget
+                    )
                     if resp is not None and resp.status_code < 400:
                         text = _extract_gemini_text(resp.json())
                         last_error = None
@@ -555,7 +636,9 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
                     suffix = f" ({detail})" if detail else ""
                     raise AIProviderError(f"AI provider returned HTTP {resp.status_code}{suffix}.", "AI_UPSTREAM_ERROR", 502)
                 else:
-                    resp, used_key = await _call_openai_resilient(client, system_prompt, user_prompt, openai_model)
+                    resp, used_key = await _call_openai_resilient(
+                        client, system_prompt, user_prompt, openai_model, retry_rounds=2, total_budget=total_budget
+                    )
                     if resp is not None and resp.status_code < 400:
                         data = resp.json()
                         text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
@@ -611,7 +694,7 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
     return parsed
 
 
-async def call_llm_grounded_sources(topic: str, timeout: float = 45.0) -> tuple[list[tuple[str, str]], str]:
+async def call_llm_grounded_sources(topic: str, timeout: float = 16.0) -> tuple[list[tuple[str, str]], str]:
     """Fetch 4-5 verified educational/primary HTTPS web citations using server AI search grounding.
     Receives ONLY the academic topic (never personal student/staff fields) and caches shared topic research."""
     from urllib.parse import urlparse
@@ -644,12 +727,14 @@ async def call_llm_grounded_sources(topic: str, timeout: float = 45.0) -> tuple[
 
     sem = _get_ai_semaphore()
     try:
-        await asyncio.wait_for(sem.acquire(), timeout=float(os.getenv("AI_QUEUE_TIMEOUT", "65")))
+        await asyncio.wait_for(sem.acquire(), timeout=min(15.0, float(os.getenv("AI_QUEUE_TIMEOUT", "65"))))
     except asyncio.TimeoutError:
         return [], ""
 
+    search_attempt_timeout = min(11.0, max(6.0, float(timeout)))
+    search_budget = min(16.0, max(10.0, float(timeout)))
     try:
-        async with httpx.AsyncClient(timeout=timeout) as client:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(search_attempt_timeout, connect=6.0)) as client:
             providers_order = [provider]
             if backup_provider and backup_provider not in providers_order:
                 providers_order.append(backup_provider)
@@ -661,7 +746,9 @@ async def call_llm_grounded_sources(topic: str, timeout: float = 45.0) -> tuple[
                         "contents": [{"role": "user", "parts": [{"text": topic[:240]}]}],
                         "tools": [{"google_search": {}}],
                     }
-                    resp, _gw, _m, _k = await _call_gemini_resilient(client, body, gemini_model, retry_rounds=1)
+                    resp, _gw, _m, _k = await _call_gemini_resilient(
+                        client, body, gemini_model, retry_rounds=1, total_budget=search_budget
+                    )
                     if resp is not None and resp.status_code < 400:
                         data = resp.json()
                         txt = _extract_gemini_text(data)

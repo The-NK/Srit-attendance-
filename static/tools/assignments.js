@@ -712,9 +712,37 @@
     }
   }
 
+  let activeJobId = null;
+
+  async function parseJsonSafe(res) {
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    if (ct.includes('application/json')) {
+      try { return await res.json(); } catch {}
+    }
+    const raw = await res.text().catch(() => '');
+    return {
+      detail: raw && raw.length < 220 && !raw.trim().startsWith('<')
+        ? raw.trim()
+        : `Server returned HTTP ${res.status}. Please retry in a few seconds.`,
+    };
+  }
+
+  function cancelServerJobIfActive() {
+    if (activeJobId && currentBundle) {
+      const jid = activeJobId;
+      const did = currentBundle.id;
+      activeJobId = null;
+      fetch(`/api/tools/assignments/drafts/${did}/render-pdf/jobs/${jid}`, {
+        method: 'DELETE',
+        credentials: 'same-origin',
+      }).catch(() => {});
+    }
+  }
+
   async function executeRender(action) {
     if (!currentBundle) return;
     setGlobalAlert('');
+    cancelServerJobIfActive();
     const saved = await saveNow();
     if (!saved) return;
 
@@ -730,33 +758,106 @@
     const stageMsg = action === 'rerender'
       ? 'Re-rendering Modern, SRIT Classic & SRIT Original PDFs from your edited content…'
       : isAI
-        ? 'Drafting structured sections, visuals & verified sources, then rendering all 3 PDF styles…'
+        ? 'Starting AI generation (sources, outline, parallel chapters & 3 PDF styles)…'
         : 'Rendering Modern, SRIT Classic & SRIT Original PDFs…';
     setFormStatus(stageMsg, false);
     $('pdfEmptyTitle').textContent = 'Preparing your A4 PDFs';
     $('pdfEmptyText').textContent = stageMsg;
 
+    const reqBody = JSON.stringify({
+      action,
+      style: selectedStyle,
+      includeAll: true,
+      includeInlinePages: false,
+    });
+
     try {
-      const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/render-pdf`, {
-        method: 'POST',
-        credentials: 'same-origin',
-        signal,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action,
-          style: selectedStyle,
-          includeAll: true,
-          includeInlinePages: false,
-        }),
-      });
-      const data = await res.json();
-      if (myVersion !== renderVersion) return; // Ignore stale/canceled job!
-      if (!res.ok) {
-        const msg = typeof data.detail === 'string'
-          ? data.detail
-          : (data.detail && data.detail.message) || 'Could not render the PDF.';
-        throw new Error(msg);
+      let data = null;
+      if (isAI) {
+        // Non-blocking background job + live stage polling (never hits Render's 100s HTTP proxy timeout)
+        const startRes = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/render-pdf/start`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          signal,
+          headers: { 'Content-Type': 'application/json' },
+          body: reqBody,
+        });
+        const startData = await parseJsonSafe(startRes);
+        if (myVersion !== renderVersion) return;
+        if (!startRes.ok) {
+          const msg = typeof startData.detail === 'string'
+            ? startData.detail
+            : (startData.detail && startData.detail.message) || 'Could not start PDF generation.';
+          throw new Error(msg);
+        }
+        activeJobId = startData.jobId;
+        const maxPollMs = 180000;
+        const pollStart = Date.now();
+        let transientPollErrors = 0;
+        while (myVersion === renderVersion) {
+          await new Promise(resolve => setTimeout(resolve, 1100));
+          if (myVersion !== renderVersion || signal.aborted) return;
+          if (Date.now() - pollStart > maxPollMs) {
+            cancelServerJobIfActive();
+            throw new Error('AI generation took longer than expected due to high demand. Your inputs are saved — please retry.');
+          }
+          let pollRes;
+          try {
+            pollRes = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/render-pdf/jobs/${activeJobId}`, {
+              credentials: 'same-origin',
+              cache: 'no-store',
+              signal,
+            });
+          } catch (netErr) {
+            if (netErr && netErr.name === 'AbortError') return;
+            transientPollErrors += 1;
+            if (transientPollErrors <= 3) continue;
+            throw new Error('Temporary network interruption while checking progress. Please retry.');
+          }
+          const job = await parseJsonSafe(pollRes);
+          if (myVersion !== renderVersion) return;
+          if (!pollRes.ok) {
+            if (pollRes.status >= 500 && transientPollErrors < 3) {
+              transientPollErrors += 1;
+              continue;
+            }
+            throw new Error(typeof job.detail === 'string' ? job.detail : 'Render job status unavailable. Please retry.');
+          }
+          transientPollErrors = 0;
+          if (job.status === 'running') {
+            const elapsed = Number(job.elapsedSeconds || 0);
+            const liveMsg = `${job.stage || 'Drafting report…'}${elapsed > 0 ? ` (${elapsed}s)` : ''}`;
+            setFormStatus(liveMsg, false);
+            $('pdfEmptyText').textContent = liveMsg;
+            continue;
+          }
+          activeJobId = null;
+          if (job.status === 'done' && job.result) {
+            data = job.result;
+            break;
+          }
+          if (job.status === 'canceled') return;
+          throw new Error(typeof job.detail === 'string' ? job.detail : 'Could not render the PDF.');
+        }
+      } else {
+        const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/render-pdf`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          signal,
+          headers: { 'Content-Type': 'application/json' },
+          body: reqBody,
+        });
+        data = await parseJsonSafe(res);
+        if (myVersion !== renderVersion) return;
+        if (!res.ok) {
+          const msg = typeof data.detail === 'string'
+            ? data.detail
+            : (data.detail && data.detail.message) || 'Could not render the PDF.';
+          throw new Error(msg);
+        }
       }
+
+      if (!data || myVersion !== renderVersion) return;
       currentBundle.draft = data.draft;
       currentBundle.revisionHash = data.revisionHash;
       renderBundle = data;
@@ -767,6 +868,7 @@
     } catch (err) {
       if (err && err.name === 'AbortError') return;
       if (myVersion !== renderVersion) return;
+      activeJobId = null;
       invalidatePreview(err.message || 'Could not render the PDF.');
       $('pdfEmptyTitle').textContent = 'PDF unavailable';
       setFormStatus(err.message || 'Could not render the PDF.', true);
@@ -1156,6 +1258,7 @@
     },
 
     cancelGeneration() {
+      cancelServerJobIfActive();
       invalidatePreview('Generation canceled. Your form inputs were preserved.');
       setFormStatus('Generation canceled.', false);
     },

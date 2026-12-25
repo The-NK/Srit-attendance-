@@ -1,3 +1,4 @@
+import asyncio
 import base64
 import copy
 import datetime
@@ -1342,11 +1343,46 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
     }
 
 
-@router.post("/assignments/drafts/{draft_id}/render-pdf")
-async def render_assignment_pdf(draft_id: str, req: RenderPdfRequest, request: Request):
-    """Generate (or re-render from edited plan without calling AI) real A4 PDFs in Modern, SRIT Classic, and SRIT Original."""
-    actor = resolve_actor(request, create_guest=True)
-    existing = _load_owned_draft(draft_id, actor.owner_id)
+# In-memory owner-scoped async render job registry (prevents Render 100s HTTP proxy timeouts & streams real stage progress)
+_render_jobs: dict[str, dict[str, Any]] = {}
+RENDER_JOB_TTL_SECONDS = 900  # 15 minutes
+RENDER_JOB_MAX_ITEMS = 120
+
+
+def _prune_render_jobs() -> None:
+    now = time.time()
+    expired = [jid for jid, job in _render_jobs.items() if now - float(job.get("updatedAt", now)) > RENDER_JOB_TTL_SECONDS]
+    for jid in expired:
+        _render_jobs.pop(jid, None)
+    if len(_render_jobs) > RENDER_JOB_MAX_ITEMS:
+        oldest = sorted(_render_jobs.items(), key=lambda kv: float(kv[1].get("updatedAt", 0)))
+        for jid, job in oldest[: len(_render_jobs) - RENDER_JOB_MAX_ITEMS]:
+            if job.get("status") != "running":
+                _render_jobs.pop(jid, None)
+
+
+def _render_binaries_sync(d: dict[str, Any], plan: dict[str, Any], styles_to_render: list[str], pinned_tpl: dict[str, Any]) -> dict[str, bytes]:
+    with pdf_lock:
+        return {
+            st: render_pdf_bytes({**d, "style": st}, plan, template=pinned_tpl)
+            for st in styles_to_render
+        }
+
+
+async def _execute_render_pipeline(
+    owner_id: str,
+    draft_id: str,
+    req: RenderPdfRequest,
+    progress_cb: Any = None,
+) -> dict[str, Any]:
+    def _emit(stage: str, pct: int) -> None:
+        if callable(progress_cb):
+            try:
+                progress_cb(stage, pct)
+            except Exception:
+                pass
+
+    existing = _load_owned_draft(draft_id, owner_id)
     pinned_tpl = existing["pinnedTemplate"]
     draft = existing["draft"]
 
@@ -1362,6 +1398,7 @@ async def render_assignment_pdf(draft_id: str, req: RenderPdfRequest, request: R
 
     try:
         if req.action == "rerender" and isinstance(draft.get("reportPlan"), dict):
+            _emit("Preparing edited content for PDF rendering…", 40)
             plan = sanitize_edited_plan(d["kind"], draft["reportPlan"])
             if d["modeInput"] == "title":
                 plan["title"] = d["input"]
@@ -1369,25 +1406,34 @@ async def render_assignment_pdf(draft_id: str, req: RenderPdfRequest, request: R
                 plan["title"] = str(draft.get("title")).strip()[:135]
             used_ai = False
         else:
-            plan = await build_plan_async(d)
+            plan = await build_plan_async(d, progress_cb=_emit)
             used_ai = d["source"] == "ai"
 
+        _emit("Step 4/4: Typesetting Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)
         binaries: dict[str, bytes] = {}
         for attempt in range(3):
             try:
-                with pdf_lock:
-                    binaries = {
-                        st: render_pdf_bytes({**d, "style": st}, plan, template=pinned_tpl)
-                        for st in styles_to_render
-                    }
+                binaries = await asyncio.to_thread(
+                    _render_binaries_sync, d, plan, styles_to_render, pinned_tpl
+                )
                 break
             except ValueError as err:
-                if not used_ai or attempt == 2 or not await repair_length_async(d["kind"], plan, str(err)):
+                if not used_ai or attempt == 2:
                     raise
+                _emit(f"Step 4/4: Tightening page fit (pass {attempt + 1})…", 90)
+                repaired = await repair_length_async(d["kind"], plan, str(err))
+                if not repaired:
+                    raise
+    except HTTPException:
+        raise
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
+    except asyncio.CancelledError:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Could not render PDF: {str(e)[:180]}")
+
+    _emit("Step 4/4: Saving draft & preparing preview pages…", 95)
 
     # Persist generated/sanitized plan & title back into the student's draft
     updated_draft = copy.deepcopy(draft)
@@ -1410,16 +1456,17 @@ async def render_assignment_pdf(draft_id: str, req: RenderPdfRequest, request: R
                 plan["title"][:240],
                 now,
                 draft_id,
-                actor.owner_id,
+                owner_id,
             ),
         )
 
-    reloaded = _load_owned_draft(draft_id, actor.owner_id)
+    reloaded = _load_owned_draft(draft_id, owner_id)
     rev_hash = reloaded["revisionHash"]
 
     try:
-        cache_meta = store_rendered_variants(
-            owner_id=actor.owner_id,
+        cache_meta = await asyncio.to_thread(
+            store_rendered_variants,
+            owner_id=owner_id,
             draft_id=draft_id,
             revision_hash=rev_hash,
             template_revision=reloaded["templateRevision"],
@@ -1450,30 +1497,164 @@ async def render_assignment_pdf(draft_id: str, req: RenderPdfRequest, request: R
             ],
         }
         if req.includeInlinePages:
-            v_obj["pages"] = rasterize_pdf_pages(binaries[st])
+            v_obj["pages"] = await asyncio.to_thread(rasterize_pdf_pages, binaries[st])
             v_obj["pdf"] = base64.b64encode(binaries[st]).decode()
         variants_out[st] = v_obj
 
+    _emit("Ready", 100)
+    return {
+        "ok": True,
+        "renderId": render_id,
+        "revisionHash": rev_hash,
+        "draftId": draft_id,
+        "reportType": d["kind"],
+        "style": primary_style,
+        "title": plan["title"],
+        "titleSuggestion": updated_draft["titleSuggestion"],
+        "totalPages": total_pages,
+        "reportPlan": plan,
+        "unresolvedQuestions": updated_draft["unresolvedQuestions"],
+        "variants": variants_out,
+        "draft": _strip_internal_file_paths(reloaded)["draft"],
+    }
+
+
+@router.post("/assignments/drafts/{draft_id}/render-pdf")
+async def render_assignment_pdf(draft_id: str, req: RenderPdfRequest, request: Request):
+    """Generate (or re-render from edited plan without calling AI) real A4 PDFs in Modern, SRIT Classic, and SRIT Original."""
+    actor = resolve_actor(request, create_guest=True)
+    payload = await _execute_render_pipeline(actor.owner_id, draft_id, req)
     resp = JSONResponse(
-        content={
-            "ok": True,
-            "renderId": render_id,
-            "revisionHash": rev_hash,
-            "draftId": draft_id,
-            "reportType": d["kind"],
-            "style": primary_style,
-            "title": plan["title"],
-            "titleSuggestion": updated_draft["titleSuggestion"],
-            "totalPages": total_pages,
-            "reportPlan": plan,
-            "unresolvedQuestions": updated_draft["unresolvedQuestions"],
-            "variants": variants_out,
-            "draft": _strip_internal_file_paths(reloaded)["draft"],
-        },
+        content=payload,
         headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"},
     )
     attach_guest_cookie_if_needed(resp, request, actor)
     return resp
+
+
+@router.post("/assignments/drafts/{draft_id}/render-pdf/start")
+async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request: Request):
+    """Start a non-blocking background PDF generation job (avoids Render HTTP proxy timeouts and streams live stage progress)."""
+    actor = resolve_actor(request, create_guest=True)
+    existing = _load_owned_draft(draft_id, actor.owner_id)
+    # Fail fast synchronously if required fields are missing or invalid
+    try:
+        _prepare_render_input(existing, req.style)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except HTTPException as e:
+        raise HTTPException(status_code=422, detail=e.detail)
+
+    _prune_render_jobs()
+    # Supersede any prior in-flight job for this exact owner + draft so duplicate clicks never pile up AI calls
+    for prev_job in list(_render_jobs.values()):
+        if (
+            prev_job.get("ownerId") == actor.owner_id
+            and prev_job.get("draftId") == draft_id
+            and prev_job.get("status") == "running"
+        ):
+            prev_task = prev_job.get("task")
+            if prev_task and not prev_task.done():
+                prev_task.cancel()
+            prev_job["status"] = "canceled"
+            prev_job["updatedAt"] = time.time()
+    job_id = uuid.uuid4().hex[:16]
+    started_at = time.time()
+    job: dict[str, Any] = {
+        "jobId": job_id,
+        "ownerId": actor.owner_id,
+        "draftId": draft_id,
+        "status": "running",
+        "stage": "Starting PDF generation…",
+        "progress": 5,
+        "startedAt": started_at,
+        "updatedAt": started_at,
+        "result": None,
+        "detail": None,
+        "statusCode": 200,
+        "task": None,
+    }
+    _render_jobs[job_id] = job
+
+    def _on_progress(stage: str, pct: int) -> None:
+        if job["status"] == "running":
+            job["stage"] = stage
+            job["progress"] = max(0, min(100, int(pct)))
+            job["updatedAt"] = time.time()
+
+    async def _runner() -> None:
+        try:
+            res = await _execute_render_pipeline(actor.owner_id, draft_id, req, progress_cb=_on_progress)
+            job["result"] = res
+            job["status"] = "done"
+            job["stage"] = "Ready"
+            job["progress"] = 100
+        except asyncio.CancelledError:
+            job["status"] = "canceled"
+            job["stage"] = "Canceled"
+            job["detail"] = "Generation canceled. Your form inputs were preserved."
+        except HTTPException as exc:
+            job["status"] = "error"
+            job["statusCode"] = exc.status_code
+            job["detail"] = exc.detail if isinstance(exc.detail, str) else str(exc.detail)
+        except Exception as exc:
+            job["status"] = "error"
+            job["statusCode"] = 500
+            job["detail"] = f"Could not render PDF: {str(exc)[:180]}"
+        finally:
+            job["updatedAt"] = time.time()
+
+    job["task"] = asyncio.create_task(_runner())
+    resp = JSONResponse(
+        status_code=202,
+        content={
+            "jobId": job_id,
+            "status": job["status"],
+            "stage": job["stage"],
+            "progress": job["progress"],
+        },
+        headers={"Cache-Control": "private, no-store"},
+    )
+    attach_guest_cookie_if_needed(resp, request, actor)
+    return resp
+
+
+@router.get("/assignments/drafts/{draft_id}/render-pdf/jobs/{job_id}")
+async def poll_assignment_pdf_job(draft_id: str, job_id: str, request: Request):
+    """Poll live status & stage of an owner-scoped background PDF render job."""
+    actor = resolve_actor(request, create_guest=False)
+    job = _render_jobs.get(job_id)
+    if not job or job.get("ownerId") != actor.owner_id or job.get("draftId") != draft_id:
+        raise HTTPException(status_code=404, detail="Render job not found or expired.")
+    elapsed = max(0, int(time.time() - float(job["startedAt"])))
+    body: dict[str, Any] = {
+        "jobId": job_id,
+        "status": job["status"],
+        "stage": job["stage"],
+        "progress": job["progress"],
+        "elapsedSeconds": elapsed,
+    }
+    if job["status"] == "done":
+        body["result"] = job["result"]
+    elif job["status"] in ("error", "canceled"):
+        body["detail"] = job.get("detail") or "Could not render PDF."
+        body["statusCode"] = job.get("statusCode", 422)
+    return JSONResponse(content=body, headers={"Cache-Control": "private, no-store"})
+
+
+@router.delete("/assignments/drafts/{draft_id}/render-pdf/jobs/{job_id}")
+async def cancel_assignment_pdf_job(draft_id: str, job_id: str, request: Request):
+    """Cancel an in-flight owner-scoped background PDF render job."""
+    actor = resolve_actor(request, create_guest=False)
+    job = _render_jobs.get(job_id)
+    if not job or job.get("ownerId") != actor.owner_id or job.get("draftId") != draft_id:
+        return JSONResponse(content={"ok": True, "status": "not_found"})
+    task = job.get("task")
+    if task and not task.done():
+        task.cancel()
+    job["status"] = "canceled"
+    job["updatedAt"] = time.time()
+    return JSONResponse(content={"ok": True, "status": "canceled"})
 
 
 @router.get("/assignments/drafts/{draft_id}/pdf/{render_id}/{style}")

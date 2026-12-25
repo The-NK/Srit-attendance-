@@ -633,3 +633,36 @@ def test_v3_custom_department_override_and_demo_coordinator_guard(client):
         assert "COMPUTER SCIENCE AND CLOUD SYSTEMS" in cover_txt.upper()
         assert "Department of Computer Science and Cloud Systems" in ack_txt
 
+
+def test_async_background_render_job_and_privacy(client, second_client):
+    """Verify POST /render-pdf/start + GET /render-pdf/jobs/{id} completes cleanly with all 3 styles
+    and blocks cross-student access to another student's job ID."""
+    import time
+
+    did = _create_and_fill(client, "caseStudy", totalPages=9)
+    r_start = client.post(
+        f"/api/tools/assignments/drafts/{did}/render-pdf/start",
+        json={"action": "generate", "style": "modern", "includeAll": True},
+    )
+    assert r_start.status_code == 202, r_start.text
+    job_id = r_start.json()["jobId"]
+
+    # Another student MUST NOT be able to poll or inspect this job
+    assert second_client.get(f"/api/tools/assignments/drafts/{did}/render-pdf/jobs/{job_id}").status_code == 404
+
+    final = None
+    for _ in range(40):
+        r_poll = client.get(f"/api/tools/assignments/drafts/{did}/render-pdf/jobs/{job_id}")
+        assert r_poll.status_code == 200
+        body = r_poll.json()
+        if body["status"] == "done":
+            final = body["result"]
+            break
+        assert body["status"] == "running", body
+        time.sleep(0.05)
+
+    assert final is not None and final["ok"] is True
+    assert set(final["variants"].keys()) == {"modern", "classic", "original"}
+    assert final["totalPages"] == 9
+
+

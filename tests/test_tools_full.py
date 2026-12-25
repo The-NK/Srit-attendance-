@@ -627,3 +627,55 @@ def test_ai_concurrency_queue_and_grounded_source_cache(monkeypatch):
 
     asyncio.run(run_all())
     assert max_seen <= 2
+
+
+def test_gemini_low_thinking_fallback_and_dead_model_cache(monkeypatch):
+    """Verify fast thinkingConfig is injected (LOW for 3.x/Helium), safely stripped on 400 rejection,
+    and 404 dead models are cached so subsequent calls skip them immediately."""
+    import asyncio
+    import httpx
+    import portal.ai_provider as ai_mod
+
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyntheticLowThinkingKey12345")
+    monkeypatch.delenv("GEMINI_API_KEYS", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY_2", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    ai_mod._gemini_route_cache.clear()
+    ai_mod._key_cooldown_until.clear()
+    ai_mod._model_cooldown_until.clear()
+    ai_mod._dead_model_until.clear()
+
+    seen_calls = []
+
+    async def fake_post(client, base_url, model, api_key, body):
+        has_thinking = "thinkingConfig" in (body.get("generationConfig") or {})
+        seen_calls.append((model, has_thinking))
+        if model == "gemini-3.5-flash-lite":
+            return httpx.Response(404, json={"error": {"message": "Not found"}})
+        if model == "gemini-3.8-flash" and has_thinking:
+            return httpx.Response(400, json={"error": {"message": "thinkingConfig is not supported on this endpoint"}})
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": [{"text": '{"fast": true}'}]}}]},
+        )
+
+    monkeypatch.setattr(ai_mod, "_post_gemini_generate", fake_post)
+    out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
+    assert out == {"fast": True}
+    # Saw 404 on 3.5-flash-lite (with thinking), then 400 on 3.8-flash (with thinking), then 200 retry without thinking
+    assert seen_calls == [
+        ("gemini-3.5-flash-lite", True),
+        ("gemini-3.8-flash", True),
+        ("gemini-3.8-flash", False),
+    ]
+    assert ai_mod._is_dead_model(ai_mod.GEMINI_STUDIO_BASE, "gemini-3.5-flash-lite")
+
+    # Even if route cache is cleared, dead 404 model is skipped immediately!
+    ai_mod._gemini_route_cache.clear()
+    seen_calls.clear()
+    out2 = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
+    assert out2 == {"fast": True}
+    assert all(m != "gemini-3.5-flash-lite" for m, _ in seen_calls)
+
