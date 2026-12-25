@@ -1,0 +1,783 @@
+"""SRIT PDF engine. One measured page plan is used for both preview and export."""
+import base64
+import copy
+import io
+import json
+import math
+import os
+import re
+import threading
+from pathlib import Path
+from typing import Any, Optional
+from xml.sax.saxutils import escape
+
+import pypdfium2 as pdfium
+from reportlab import rl_config
+from reportlab.lib.colors import HexColor as color
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.utils import ImageReader, simpleSplit
+from reportlab.pdfbase import pdfmetrics as fm
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.platypus import Paragraph
+
+from portal.pdf_engine.graphics import F, L, N, O, S, T, graphic
+
+rl_config.useA85 = 0
+
+ENGINE_DIR = Path(__file__).resolve().parent
+BASE_DIR = ENGINE_DIR.parent.parent
+SEED_FILE = BASE_DIR / "data" / "SRIT_Template_Seed.json"
+DEFAULT_LOGO_PATH = BASE_DIR / "static" / "tools" / "assets" / "srit_logo.png"
+DEFAULT_LETTERHEAD_PATH = BASE_DIR / "static" / "tools" / "assets" / "srit_letterhead.png"
+
+seed: dict[str, Any] = json.loads(SEED_FILE.read_text(encoding="utf-8"))
+
+STYLES: dict[str, str] = {c["id"]: c["label"] for c in seed["reportStyle"]["choices"]}
+DEFAULT_STYLE: str = seed["reportStyle"]["defaultStyle"]
+KIND_FILES: dict[str, str] = {"mini": "Mini_Project", "caseStudy": "Case_Study", "seminar": "Seminar"}
+
+pdf_lock = threading.Lock()
+
+for _font_key, _font_suffix in [
+    ("Ser", "Serif-Regular"),
+    ("SerB", "Serif-Bold"),
+    ("It", "Serif-Italic"),
+    ("Sans", "Sans-Regular"),
+    ("SansB", "Sans-Bold"),
+]:
+    _fn = ENGINE_DIR / "fonts" / ("Liberation" + _font_suffix + ".ttf")
+    fm.registerFont(TTFont(_font_key, os.getenv("FONT_" + _font_key.upper(), str(_fn))))
+
+W, H = A4
+X = 63
+R = W - X
+B = R - X
+C = W / 2
+I = seed["institution"]
+names = {"mini": "Course Mini Project", "caseStudy": "Case Study", "seminar": "Seminar Report"}
+
+
+def _merge_dict_recursive(base_defaults: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
+    merged = copy.deepcopy(base_defaults)
+    for k, v in override.items():
+        if k in merged and isinstance(merged[k], dict) and isinstance(v, dict):
+            merged[k] = _merge_dict_recursive(merged[k], v)
+        elif v is not None:
+            merged[k] = copy.deepcopy(v)
+    return merged
+
+
+def _deep_merge_defaults(base_defaults: dict[str, Any], override: Optional[dict[str, Any]]) -> dict[str, Any]:
+    """Merge pinned template onto canonical seed defaults so older pinned revisions have all PDF keys."""
+    if not isinstance(override, dict):
+        return copy.deepcopy(base_defaults)
+    merged = _merge_dict_recursive(base_defaults, override)
+    # Guarantee the locked 6-paragraph acknowledgement and emphasis from canonical seed if older rev had 5
+    if len(merged.get("mini", {}).get("acknowledgement", [])) != 6:
+        merged["mini"]["acknowledgement"] = copy.deepcopy(base_defaults["mini"]["acknowledgement"])
+    if not merged.get("mini", {}).get("acknowledgementEmphasis"):
+        merged["mini"]["acknowledgementEmphasis"] = copy.deepcopy(base_defaults["mini"]["acknowledgementEmphasis"])
+    if not merged.get("mini", {}).get("indexes"):
+        merged["mini"]["indexes"] = copy.deepcopy(base_defaults["mini"]["indexes"])
+    if not merged.get("mini", {}).get("subsectionCounts"):
+        merged["mini"]["subsectionCounts"] = copy.deepcopy(base_defaults["mini"]["subsectionCounts"])
+    return merged
+
+
+def _resolve_brand_asset(asset_id: Optional[str], default_path: Path) -> Path:
+    if asset_id and asset_id not in ("srit.png", "letterhead.png"):
+        try:
+            from portal.templates_repo import get_asset_path
+
+            custom = get_asset_path(asset_id)
+            if custom and Path(custom).exists():
+                return Path(custom)
+        except Exception:
+            pass
+    return default_path
+
+
+def fit(s, f, z, w, lower=8):
+    if not s:
+        return z
+    m = min(z, z * w / max(0.01, fm.stringWidth(s, f, z)))
+    if m < lower:
+        raise ValueError("Field too long to print. Shorten “" + s[:32] + "…”")
+    return m
+
+
+def require_glyphs(value, font):
+    glyphs = fm.getFont(font).face.charToGlyph
+    missing = next((ch for ch in value if not ch.isspace() and not glyphs.get(ord(ch))), None)
+    if missing:
+        raise ValueError(
+            f"Unsupported character U+{ord(missing):04X}. Replace the character or select a compatible server font."
+        )
+
+
+def _sorted_missions(mission_map: dict[str, str]) -> list[tuple[str, str]]:
+    def _key(item: tuple[str, str]) -> tuple[int, str]:
+        m = re.search(r"(\d+)", item[0])
+        return (int(m.group(1)) if m else 999, item[0])
+
+    return sorted(mission_map.items(), key=_key)
+
+
+class Report:
+    prose = "#1C3041"
+
+    def __init__(self, d, total, template: Optional[dict[str, Any]] = None):
+        self.file = io.BytesIO()
+        self.c = Canvas(self.file, pagesize=A4, pageCompression=1, invariant=1)
+        self.d = d
+        self.total = total
+        self.p = 0
+        self.kind = d["kind"]
+        self.tpl = _deep_merge_defaults(seed, template)
+        self.inst = self.tpl["institution"]
+        self.branch = self.tpl["branches"][d["branch"]]
+        self.dept = self.branch["department"]
+        self.year = d["year"]
+        self.name = d["student"]
+        self.roll = d["roll"]
+        self.title = d["title"]
+        self.note = names[self.kind]
+        self.logo_path = _resolve_brand_asset(self.inst.get("logoAssetId"), DEFAULT_LOGO_PATH)
+        self.letterhead_path = _resolve_brand_asset(self.inst.get("letterheadAssetId"), DEFAULT_LETTERHEAD_PATH)
+        self.c.setTitle(self.title)
+        self.c.setAuthor(self.name)
+        self.c.setSubject("SRIT | " + self.note)
+        self.fig = 0
+        self.table_no = 0
+
+    def txt(self, x, y, s, font="Ser", size=12, col=N, align="l", limit=None):
+        require_glyphs(s, font)
+        if limit:
+            size = fit(s, font, size, limit, 7)
+        self.c.setFillColor(color(col))
+        self.c.setFont(font, size)
+        {"l": self.c.drawString, "c": self.c.drawCentredString, "r": self.c.drawRightString}[align](x, H - y, s)
+
+    def mid(self, y, s, font="Ser", size=12, col=N, limit=B):
+        self.txt(C, y, s, font, size, col, "c", limit)
+
+    def rule(self, x, y, x2, col=L, th=0.65):
+        self.c.setStrokeColor(color(col))
+        self.c.setLineWidth(th)
+        self.c.line(x, H - y, x2, H - y)
+
+    def rect(self, x, y, w, h, col):
+        self.c.setFillColor(color(col))
+        self.c.rect(x, H - y - h, w, h, fill=1, stroke=0)
+
+    def text(self, y, s, size=12, lead=18, x=X, w=B, font="Ser", col="#1C3041", draw=True, align=0):
+        require_glyphs(s, font)
+        q = Paragraph(
+            escape(s),
+            ParagraphStyle(
+                "body",
+                fontName=font,
+                fontSize=size,
+                leading=lead,
+                textColor=color(col),
+                alignment=align,
+                spaceShrinkage=0.2,
+            ),
+        )
+        _, h = q.wrap(w, 2000)
+        if draw:
+            q.drawOn(self.c, x, H - y - h)
+        return y + h
+
+    def logo(self, y, w):
+        self.c.drawImage(str(self.logo_path), C - w / 2, H - y - w * 320 / 338, width=w, height=w * 320 / 338, mask="auto")
+
+    def _new_page(self, s, outline):
+        if self.p:
+            self.c.showPage()
+        self.p += 1
+        key = "p" + str(self.p)
+        self.c.bookmarkPage(key)
+        if outline:
+            self.c.addOutlineEntry(s, key, 0)
+
+    def start(self, s, chapter="", outline=True):
+        self._new_page(s, outline)
+        if self.p == 1:
+            return
+        self.txt(X, 42, "SRIT", "SansB", 10, N)
+        self.txt(X + 30, 42, self.note.upper(), "SansB", 8.3, T)
+        self.txt(R, 42, self.d["branch"] + " / " + self.year, "SansB", 8.5, S, "r")
+        self.rule(X, 54, R)
+        self.rule(X, 54, X + 20, O, 1.8)
+        self.rule(X, 790, R)
+        self.txt(X, 808, self.inst["name"], "Sans", 8.5, S)
+        self.txt(R, 808, f"{self.p:02d} / {self.total:02d}", "SansB", 9, N, "r")
+        if chapter:
+            self.txt(X, 85, chapter.upper(), "SansB", 9, T)
+        z = 22 if len(s) < 45 else 19
+        lines = simpleSplit(s, "SerB", z, B)
+        if len(lines) > 2:
+            raise ValueError("Shorten the section title.")
+        y = 114 if chapter else 100
+        for row in lines:
+            self.txt(X, y, row, "SerB", z, N, limit=B)
+            y += z + 3
+        return y + 1
+
+    def cover(self):
+        self.start(self.title)
+        self.rule(X, 43, R, N, 1.2)
+        self.rule(C - 26, 43, C + 26, O, 2.6)
+        self.mid(75, self.inst["name"].upper(), "SerB", 16.4)
+        self.mid(96, f"{self.inst['status'].upper()}  /  {self.inst['location'].upper()}", "SansB", 8.8, T)
+        self.logo(115, 80)
+        if self.kind != "mini":
+            self.mid(211, self.inst["addressLine"], "Sans", 9, S)
+        self.mid(241, self.tpl[self.kind]["coverLine"], "It", 15, S)
+        title = self.title
+        ls = [title]
+        sz = 15
+        for sz in range(31, 14, -1):
+            ls = simpleSplit(title, "SerB", sz, B)
+            if len(ls) <= 2 and all(fm.stringWidth(l, "SerB", sz) < B for l in ls):
+                break
+        if len(ls) > 2:
+            raise ValueError("Please use a shorter title.")
+        for j, l in enumerate(ls):
+            self.mid(302 + (j - (len(ls) - 1) / 2) * (sz + 3), l, "SerB", sz, N)
+        self.rule(C - 23, 339, C + 23, O, 1.7)
+        if self.kind == "mini":
+            self.mid(378, "Submitted in partial fulfilment of the requirements", "It", 12.5, S)
+            self.mid(395, "for the award of the degree of", "It", 12.5, S)
+            self.mid(428, "BACHELOR OF TECHNOLOGY", "SerB", 15)
+            self.mid(452, "in " + self.branch["branch"], "SerB", 14)
+            if self.branch["specialization"]:
+                self.mid(473, "(" + self.branch["specialization"] + ")", "SerB", 13, T)
+            else:
+                self.mid(473, self.d.get("course", ""), "Ser", 12, T)
+        else:
+            self.mid(392, self.d["course"], "SerB", 16)
+            self.mid(417, self.d["classLine"], "Ser", 13, T)
+        y = 519 if self.kind == "mini" else 477
+        self.mid(y, "SUBMITTED BY", "SansB", 9, T)
+        self.mid(y + 26, self.name + " (" + self.roll + ")", "SerB", 15)
+        if self.d.get("guide") and self.kind != "caseStudy":
+            self.mid(y + 66, "UNDER THE GUIDANCE OF", "SansB", 9, T)
+            self.mid(y + 90, self.d["guide"], "SerB", 14)
+            self.mid(y + 109, self.d.get("designation", ""), "Ser", 12, S)
+        elif self.kind != "mini":
+            self.mid(y + 82, "COURSE COORDINATOR", "SansB", 9, T)
+            self.mid(y + 107, self.d["coordinator"], "SerB", 14)
+        self.rule(X, 667, R)
+        self.mid(698, self.dept, "SerB", 13, N)
+        self.mid(721, "Affiliated to JNTUA  •  Approved by AICTE", "Sans", 9.5, S)
+        self.mid(741, "NAAC ‘A’ Grade  •  NBA accreditation for EEE, ECE and CSE", "Sans", 9, S)
+        self.mid(777, "ACADEMIC YEAR  " + self.year, "SansB", 10, T)
+        self.rule(X, 799, R, N, 1.2)
+        self.rule(C - 26, 799, C + 26, O, 2.6)
+
+    def vision(self):
+        y = self.start("Vision & Mission")
+        for grp, entry in [("Institution", self.inst), ("Department", self.branch)]:
+            self.txt(X, y + 9, grp + " vision and mission", "SerB", 14.5, T)
+            self.rule(X, y + 17, R)
+            y += 28
+            for tag, body in [("Vision", entry["vision"]), *_sorted_missions(entry["mission"])]:
+                if tag in ("M1", "DM1"):
+                    self.txt(X, y + 9, "Mission", "SansB", 9.5, N)
+                    y += 17
+                label = tag.replace("DM", "DM ")
+                self.txt(X, y + 11, label, "SansB", 9.5, N)
+                y = self.text(y, body, 11.6, 14.7, X + 44, B - 44) + 6
+            y += 16
+        if y - 22 > 781:
+            raise ValueError("Branch statements overflow on the vision page.")
+
+    def sign(self, y, fields):
+        for x, (title, name) in zip([X, C + 18], fields):
+            self.rule(x, y, x + B / 2 - 18, S)
+            self.txt(x, y + 20, title, "SansB", 10, T)
+            if name:
+                self.txt(x, y + 42, name, "SerB", 12, N, limit=B / 2 - 18)
+
+    def dateplace(self, y):
+        self.txt(X, y, "Place:", "SansB", 9, T)
+        self.txt(X + 36, y, self.d["place"], limit=204)
+        self.txt(C + 18, y, "Date:", "SansB", 9, T)
+        if self.d.get("date"):
+            self.txt(C + 52, y, self.d["date"])
+        else:
+            self.rule(C + 52, y + 2, R)
+
+    def statement(self, kind, y, colour=False):
+        """Use the supplied wording and style only trusted template placeholders."""
+        values = {
+            "titleUpper": self.title.upper(),
+            "studentName": self.name,
+            "rollNumber": self.roll,
+            "assessmentLabel": self.d["assessment"],
+            "academicYear": self.year,
+        }
+
+        def substitute(m):
+            key = m[1]
+            v = values[key]
+            require_glyphs(v, "SerB")
+            col = self.prose
+            if colour and key == "titleUpper":
+                col = "#B83220"
+            if colour and key in ("rollNumber", "studentName"):
+                col = "#084D93"
+            return f'<font name="SerB" color="{col}">' + escape(v) + "</font>"
+
+        text = re.sub(r"{{(\w+)}}", substitute, escape(self.tpl["mini"][kind]))
+        para = Paragraph(
+            text,
+            ParagraphStyle(
+                "statement",
+                fontName="Ser",
+                fontSize=13,
+                leading=23,
+                alignment=4,
+                firstLineIndent=0,
+                spaceShrinkage=0.2,
+                textColor=color(self.prose),
+            ),
+        )
+        _, height = para.wrap(B, 850)
+        para.drawOn(self.c, X, H - y - height)
+        return y + height
+
+    def certificate(self):
+        self.start("Certificate", outline=True)
+        self.logo(133, 69)
+        self.mid(233, self.inst["name"], "SerB", 17)
+        self.mid(255, f"{self.inst['status']}  •  {self.inst['location']}  •  Affiliated to JNTUA  •  Approved by AICTE", "Sans", 9.4, S)
+        self.rule(C - 21, 282, C + 21, O, 1.7)
+        end = self.statement("certificate", 319)
+        end = self.text(
+            end + 18,
+            "The project was prepared under the guidance of " + self.d["guide"] + " in the " + self.dept + ".",
+            13,
+            23,
+            X,
+            B,
+            align=4,
+        )
+        if end > 575:
+            raise ValueError("Certificate fields exceed the page. Shorten the title or guide details.")
+        self.sign(632, [("Course Coordinator", self.d.get("coordinator")), ("Head of the Department", self.d.get("hod"))])
+        self.txt(X, 691, self.d.get("designation", "") if self.d["guide"] == self.d["coordinator"] else "", "Ser", 11, S, limit=B / 2 - 18)
+        self.txt(C + 18, 691, self.d.get("hodDesignation", ""), "Ser", 11, S, limit=B / 2 - 18)
+        self.dateplace(736)
+
+    def declare(self):
+        self.start("Declaration")
+        self.txt(X, 164, "PROJECT TITLE", "SansB", 9, T)
+        y = self.text(178, self.title, 18, 23, font="SerB")
+        self.rule(X, y + 18, R)
+        end = self.statement("declaration", y + 56)
+        if end > 500:
+            raise ValueError("Declaration exceeds the page.")
+        self.dateplace(541)
+        self.rule(C + 18, 666, R, S)
+        self.txt(C + 18, 686, "Course Mini Project Associate", "SansB", 10, T)
+        self.txt(C + 18, 711, self.name, "SerB", 13, limit=B / 2 - 18)
+        self.txt(C + 18, 732, self.roll, "Ser", 12)
+
+    def ack(self):
+        # Only the two named staff fields vary. The branch supplies the department.
+        y0 = self.start("Acknowledgement") + 8
+        t = self.tpl["mini"]
+        fields = {"guideName": self.d["guide"], "hodName": self.d["hod"], "department": self.dept}
+
+        def rich_text(template):
+            # Mark up only the trusted seed before substituting escaped field values.
+            s = escape(template)
+            for phrase in t["acknowledgementEmphasis"]:
+                phrase = escape(phrase)
+                s = s.replace(phrase, '<font name="SerB">' + phrase + "</font>")
+            return re.sub(r"{{(\w+)}}", lambda m: escape(fields[m[1]]), s)
+
+        for s in [*fields.values(), *t["acknowledgement"]]:
+            require_glyphs(s, "Ser")
+            require_glyphs(s, "SerB")
+        paras = [rich_text(tpl) for tpl in t["acknowledgement"]]
+        items = []
+        heights = []
+        gap = 5
+        for lead, gap in ((21, 11), (20, 10), (19.5, 10), (19, 9), (18, 8), (17, 7), (16, 6), (15, 5)):
+            style = ParagraphStyle(
+                "ack",
+                fontName="Ser",
+                fontSize=12,
+                leading=lead,
+                alignment=4,
+                firstLineIndent=30,
+                spaceShrinkage=0.2,
+                textColor=color(self.prose),
+            )
+            items = [Paragraph(s, style) for s in paras]
+            heights = [para.wrap(B, 800)[1] for para in items]
+            if y0 + sum(heights) + gap * (len(items) - 1) <= 675:
+                break
+        else:
+            raise ValueError("Shorten the guide or HOD name to fit the acknowledgement.")
+        y = y0
+        for para, height in zip(items, heights):
+            para.drawOn(self.c, X, H - y - height)
+            y += height + gap
+        self.associate(713)
+
+    def associate(self, y):
+        self.rule(C + 18, y - 16, R)
+        self.txt(R, y + 4, self.tpl["mini"]["signOff"], "SansB", 10.5, T, "r")
+        self.txt(R, y + 27, self.name + " (" + self.roll + ")", "SerB", 12, N, "r", B * 0.6)
+
+    def indexes(self, figures, tables, units, compact=False):
+        """Build clickable lists from the actual caption, table and page sequence."""
+        if not figures or not tables or not units:
+            raise ValueError("The project needs illustrations, tabulated information and units or notation.")
+        if compact:
+            y = 563
+        else:
+            y = self.start("List of Figures")
+        n = len(figures) + len(tables)
+        step = min(17 if compact else 28, ((742 - y - 68) if compact else (770 - y - 124 - len(units) * 25)) / n)
+        if step < 12:
+            raise ValueError("Too many figure and table entries to index.")
+        for idx, (label, entries) in enumerate([("Figure", figures), ("Table", tables)]):
+            if idx or compact:
+                if not compact:
+                    y += 17
+                self.txt(X, y + 13, "List of " + label + "s", "SerB", 12 if compact else 15, T)
+                y += 20 if compact else 28
+            for index, (num, title) in enumerate(entries, 1):
+                z = 10 if compact else 11.8
+                self.txt(X, y + step * 0.68, label + " " + str(index), "SerB", z, T)
+                self.txt(X + 55, y + step * 0.68, title, "Ser", z, N, limit=B - 90)
+                self.txt(R - 5, y + step * 0.68, str(num), "SerB", z, T, "r")
+                self.c.linkRect("", f"p{num}", (X, H - y - step, R, H - y), relative=0, thickness=0)
+                y += step
+                self.rule(X, y, R, L, 0.4)
+        if not compact:
+            y += 17
+        self.txt(X, y + 13, "Units", "SerB", 12 if compact else 15, T)
+        y += 20 if compact else 28
+        if compact:
+            y = self.text(y, "  •  ".join(symbol + " (" + unit + ")" for symbol, unit, _ in units), 10, 12)
+        else:
+            y = self.table(y, [["Symbol", "Unit or notation", "Use in this project"]] + units, True, [0.16, 0.31, 0.53])
+        if y > 780:
+            raise ValueError("Please shorten the names or explanations of units.")
+
+    def contents(self, rows, compact=False):
+        y = self.start("Contents") + 4
+        n = len(rows)
+        step = min(27, ((554 if compact else 770) - y - 30) / n)
+        if step < 13:
+            raise ValueError("Too many contents entries.")
+        self.rect(X, y, B, 26, N)
+        self.txt(X + 12, y + 17, "SECTION", "SansB", 9, "#ffffff")
+        self.txt(R - 12, y + 17, "PAGE", "SansB", 9, "#ffffff", "r")
+        y += 26
+        for title, num, major in rows:
+            if major:
+                self.rect(X, y, B, step, "#E9F2F3")
+            self.txt(X + (12 if major else 26), y + step * 0.68, title, "SerB" if major else "Ser", min(12, step * 0.72), N, limit=B - 74)
+            self.txt(R - 14, y + step * 0.68, str(num), "SansB", 9.6, T, "r")
+            self.c.linkRect("", f"p{num}", (X, H - y - step, R, H - y), relative=0, thickness=0)
+            y += step
+            self.rule(X, y, R, L, 0.4)
+
+    def table(self, y, rows, draw=True, widths=None, fields=False):
+        parts = widths or [1 / len(rows[0])] * len(rows[0])
+        for i, row in enumerate(rows):
+            heads = i == 0 and not fields
+            content = []
+            for j, (frac, value) in enumerate(zip(parts, row)):
+                font = "SansB" if heads or (fields and j == 0) else "Ser"
+                size = 9.3 if font == "SansB" else 11.2
+                value = str(value)
+                ls = simpleSplit(value, font, size, B * frac - 16)
+                if any(fm.stringWidth(v, font, size) > B * frac - 12 for v in ls):
+                    raise ValueError("Please shorten the table value " + value[:20])
+                content.append((ls, font, size))
+            h = 12 + max(1, max(len(k[0]) for k in content)) * 13
+            if draw:
+                self.rect(X, y, B, h, N if heads else (F if i % 2 == 1 else "#FCFDFD"))
+                x = X
+                for (ls, font, size), frac in zip(content, parts):
+                    for k, text in enumerate(ls):
+                        self.txt(x + 8, y + 16 + k * 13, text, font, size, "#FFFFFF" if heads else N)
+                    x += frac * B
+                self.rule(X, y + h, R, L, 0.45)
+            y += h
+        return y
+
+    def equation(self, y, s):
+        self.rect(X, y, B, 40, "#E9F3F3")
+        self.rect(X, y, 2.8, 40, T)
+        self.mid(y + 25, s, "SerB", 13.3, N, B - 24)
+
+    def figure(self, key, y, height, labels):
+        graphic(self.c, key, X, H - y - height, B, height, labels)
+
+    def body(self, page):
+        caption, chapter, blocks = page
+        y0 = self.start(caption, chapter)
+
+        def layout(draw, lead, gap):
+            y = y0
+            for k, block in enumerate(blocks):
+                typ, *params = block
+                s = params[0]
+                if k:
+                    y += gap * (0.64 if blocks[k - 1][0] == "h" else 1.15 if typ == "h" else 1)
+                if typ == "h":
+                    if draw:
+                        self.txt(X, y + 15, s, "SerB", 14, T, limit=B)
+                    y += 19
+                elif typ == "p":
+                    y = self.text(y, s, 12, lead, draw=draw)
+                elif typ == "eq":
+                    if draw:
+                        self.equation(y, s)
+                    y += 40
+                elif typ == "fig":
+                    gh = 174
+                    if draw:
+                        if s == "flow":
+                            for label in params[2]:
+                                require_glyphs(label, "SansB")
+                        self.figure(s, y, gh, params[2] if len(params) > 2 else None)
+                        self.fig += 1
+                    y += gh + 7
+                    y = self.text(y, "Figure " + str(self.fig if draw else 99) + ". " + params[1], 10.5, 13.2, font="It", col=S, draw=draw)
+                elif typ == "table":
+                    if self.kind == "mini":
+                        if draw:
+                            self.table_no += 1
+                            title = params[2] if len(params) > 2 else " / ".join(s[0])
+                            self.txt(X, y + 11, f"Table {self.table_no}. " + title, "It", 11, S, limit=B)
+                        y += 19
+                    y = self.table(y, s, draw, params[1] if len(params) > 1 else None)
+                elif typ == "photo_slot":
+                    if draw:
+                        self.txt(X, y + 13, s, "SerB", 13, T)
+                        self.c.saveState()
+                        self.c.setLineWidth(0.65)
+                        self.c.setStrokeColor(color(L))
+                        for px in (X, C + 6):
+                            self.c.rect(px, H - y - 112, B / 2 - 6, 89, fill=0, stroke=1)
+                        self.c.restoreState()
+                    y += 112
+                elif typ == "ref":
+                    if draw:
+                        self.txt(X, y + 12, s, "SansB", 10.3, T)
+                        if len(params) > 2 and str(params[2]).startswith("https://"):
+                            self.c.linkURL(params[2], (X + 26, H - y - 32, R, H - y + 3), relative=0, thickness=0)
+                    y = self.text(y, params[1], 11.3, 14, X + 26, B - 26, "SerB", draw=draw)
+                    if len(params) > 2 and params[2]:
+                        y = self.text(y + 2, params[2], 9.4, 12, X + 26, B - 26, "Sans", T, draw=draw)
+                else:
+                    raise ValueError("Invalid content type")
+            return y
+
+        spacing = [(21, 21), (20.3, 20)] if self.kind != "mini" else []
+        lead, gap = 15, 6
+        for lead, gap in spacing + [
+            (19.3, 18),
+            (19, 16),
+            (18.5, 15),
+            (18, 14),
+            (17.6, 12),
+            (17, 10),
+            (16.5, 8),
+            (16, 7),
+            (15, 6),
+        ]:
+            if layout(False, lead, gap) <= 774:
+                break
+        else:
+            raise ValueError(f"Content on page {self.p} is too long. Shorten it and regenerate.")
+        y = layout(True, lead, gap)
+        if y > 777:
+            raise ValueError("Page overflow.")
+
+    def course(self):
+        d = self.d
+        fields = self.tpl[self.kind]["fields"]
+        y = self.start("Course and presentation details" if self.kind == "seminar" else "Course details")
+        pairs = [(label, d[key]) for key, label in fields]
+        y = self.table(y + 10, pairs, True, [0.397, 0.603], True)
+        return y
+
+    def signatures(self, refs):
+        y = self.start("2. Evaluation Parameters" if self.kind == "seminar" else "Evaluation Parameters")
+        rubric = self.d.get("rubric") or self.tpl[self.kind]["rubric"]
+        rows = [self.tpl["evaluationColumns"]] + [[r[0], str(r[1]), ""] for r in rubric]
+        y = self.table(y, rows, True, [0.56, 0.16, 0.28])
+        self.txt(X, y + 36, "Faculty Feedback / Remarks", "SerB", 14, T)
+        for gap in (65, 94):
+            self.rule(X, y + gap, R)
+        self.txt(X, y + 131, "References", "SerB", 14, T)
+        y += 143
+        for i, ref in enumerate(refs):
+            initial = y
+            y = self.text(y, f"[{i + 1}]  " + ref, 10.7, 13.5) + 6
+            if "https://" in ref:
+                self.c.linkURL("https://" + ref.split("https://", 1)[1], (X, H - y, R, H - initial), relative=0, thickness=0)
+        if y > 684:
+            raise ValueError("Shorten the reference list or evaluation criteria to keep signatures together.")
+        if self.kind == "caseStudy":
+            self.dateplace(700)
+        self.sign(752, [(z, "") for z in self.tpl["signatureLabels"]])
+
+    def photos(self, photos):
+        self.start(self.tpl["seminar"]["photoLabel"])
+        for i, data in enumerate(photos):
+            pic = ImageReader(io.BytesIO(data))
+            self.c.drawImage(pic, X, H - 132 - i * 327 - 298, width=B, height=298, preserveAspectRatio=True, anchor="c", mask="auto")
+
+    def finish(self):
+        if self.p != self.total:
+            raise ValueError(f"Page count mismatch, got {self.p} of {self.total}")
+        self.c.save()
+        return self.file.getvalue()
+
+
+def render(d: dict[str, Any], plan: dict[str, Any], template: Optional[dict[str, Any]] = None) -> bytes:
+    """Content and page boundaries are decided before PDF layout."""
+    kind = d["kind"]
+    body = plan["body"]
+    d = {**d, "title": plan["title"]}
+    style = d.get("style", DEFAULT_STYLE)
+    if style == "classic":
+        from portal.pdf_engine.classic import ClassicReport
+
+        engine = ClassicReport
+    elif style == "original":
+        from portal.pdf_engine.original import OriginalReport
+
+        engine = OriginalReport
+    elif style == "modern":
+        engine = Report
+    else:
+        raise ValueError("Choose Modern, SRIT Classic or SRIT Original.")
+
+    merged_tpl = _deep_merge_defaults(seed, template)
+    if kind == "mini":
+        r = engine(d, d["pages"], template=merged_tpl)
+        r.cover()
+        r.vision()
+        r.certificate()
+        r.declare()
+        r.ack()
+        r.body(("Abstract", "", plan["abstract"]))
+        compact = d["pages"] == 12
+        index_page = 7 if compact else 8
+        rows = [("Abstract", 6, True)] + [(label, index_page, True) for label in merged_tpl["mini"]["indexes"]]
+        figures: list[tuple[int, str]] = []
+        tables: list[tuple[int, str]] = []
+
+        def collect(page_num, blocks):
+            for b in blocks:
+                if b[0] == "fig":
+                    figures.append((page_num, b[2]))
+                if b[0] == "table":
+                    table_title = b[3] if len(b) > 3 else " / ".join(b[1][0])
+                    tables.append((page_num, table_title))
+
+        collect(6, plan["abstract"])
+        for i, (title, chapter, blocks) in enumerate(body, index_page + 1):
+            if not chapter:
+                rows.append((title, i, True))
+            if chapter and not chapter.endswith("continued"):
+                rows.append((chapter + "  " + title, i, True))
+            for b in blocks:
+                if b[0] == "h":
+                    rows.append((b[1], i, b[1] == "References"))
+            collect(i, blocks)
+        r.contents(rows, compact)
+        r.indexes(figures, tables, plan["units"], compact)
+        for pg in body:
+            r.body(pg)
+    else:
+        photos = d.get("photos", [])
+        total = len(body) + 2 + math.ceil(len(photos) / 2)
+        r = engine(d, d["pages"] if kind == "caseStudy" else total, template=merged_tpl)
+        r.cover()
+        y = r.course()
+        first, _, parts = body[0]
+        y += 26
+        if kind == "seminar":
+            first = "1. " + first
+        r.txt(X, y + 14, first, "SerB", 15, T)
+        y += 30
+        for b in parts:
+            if b[0] != "p":
+                raise ValueError("Start the report with text.")
+            y = r.text(y, b[1], 12, 17.3) + 11
+        if y > 785:
+            raise ValueError("Shorten the opening summary to fit below the course table.")
+        for index, pg in enumerate(body[1:], 1):
+            if kind == "seminar" and not photos and index == len(body) - 1:
+                pg = (pg[0], pg[1], list(pg[2]) + [("photo_slot", merged_tpl["seminar"]["photoLabel"])])
+            r.body(pg)
+        for j in range(0, len(photos), 2):
+            r.photos(photos[j : j + 2])
+        r.signatures(plan["refs"])
+    return r.finish()
+
+
+def get_pdf_page_count(pdf_bytes: bytes) -> int:
+    with pdf_lock:
+        doc = pdfium.PdfDocument(pdf_bytes)
+        try:
+            return len(doc)
+        finally:
+            doc.close()
+
+
+def rasterize_pdf_page(pdf_bytes: bytes, page_index: int, scale: float = 1.65) -> bytes:
+    """Rasterize one exact page (0-indexed) directly from immutable PDF bytes into PNG bytes."""
+    with pdf_lock:
+        doc = pdfium.PdfDocument(pdf_bytes)
+        try:
+            if page_index < 0 or page_index >= len(doc):
+                raise IndexError("Page out of range")
+            page = doc[page_index]
+            bitmap = page.render(scale=scale)
+            try:
+                buf = io.BytesIO()
+                bitmap.to_pil().save(buf, "PNG", compress_level=3)
+                return buf.getvalue()
+            finally:
+                bitmap.close()
+                page.close()
+        finally:
+            doc.close()
+
+
+def rasterize_pdf_pages(pdf_bytes: bytes, scale: float = 1.65) -> list[str]:
+    """Rasterize all pages from immutable PDF bytes into base64 PNG strings."""
+    with pdf_lock:
+        doc = pdfium.PdfDocument(pdf_bytes)
+        pngs: list[str] = []
+        try:
+            for page in doc:
+                bitmap = page.render(scale=scale)
+                try:
+                    buf = io.BytesIO()
+                    bitmap.to_pil().save(buf, "PNG", compress_level=3)
+                    pngs.append(base64.b64encode(buf.getvalue()).decode())
+                finally:
+                    bitmap.close()
+                    page.close()
+        finally:
+            doc.close()
+    return pngs

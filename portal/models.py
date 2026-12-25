@@ -139,6 +139,20 @@ def validate_branch_code(
     return code
 
 
+VALID_PDF_STYLES = ("modern", "classic", "original")
+
+
+def validate_pdf_style(style: Optional[str], default: str = "modern") -> str:
+    if style is None:
+        return default
+    if not isinstance(style, str) or style.strip() not in VALID_PDF_STYLES:
+        raise HTTPException(
+            status_code=422,
+            detail="Choose Modern, SRIT Classic or SRIT Original.",
+        )
+    return style.strip()
+
+
 class RegisterRequest(BaseModel):
     email: str
     password: str
@@ -163,6 +177,14 @@ class StudentProfilePayload(BaseModel):
 class CreateDraftRequest(BaseModel):
     reportType: Literal["mini", "caseStudy", "seminar"]
     duplicateFromId: Optional[str] = None
+    pdfStyle: Optional[str] = "modern"
+
+
+class RenderPdfRequest(BaseModel):
+    action: Literal["generate", "rerender"] = "generate"
+    style: Optional[str] = None
+    includeAll: bool = True
+    includeInlinePages: bool = False
 
 
 class GenerateDraftRequest(BaseModel):

@@ -1,0 +1,202 @@
+"""Owner-scoped, revision-pinned, expiring immutable PDF cache.
+Prevents regenerating a different PDF at download time and rasterizes pages on demand from the exact same bytes."""
+import hashlib
+import json
+import shutil
+import threading
+import time
+import uuid
+from pathlib import Path
+from typing import Any, Optional
+
+from portal.db import EXPORTS_DIR
+from portal.pdf_engine.report import STYLES, get_pdf_page_count, rasterize_pdf_page
+
+PDF_CACHE_DIR = EXPORTS_DIR / "pdf_cache"
+DEFAULT_TTL_SECONDS = 2 * 3600  # 2 hours
+
+_cache_lock = threading.Lock()
+
+
+def _cleanup_expired() -> None:
+    if not PDF_CACHE_DIR.exists():
+        return
+    now = int(time.time())
+    for entry in PDF_CACHE_DIR.iterdir():
+        if not entry.is_dir():
+            continue
+        meta_file = entry / "meta.json"
+        try:
+            if not meta_file.exists():
+                if now - int(entry.stat().st_mtime) > DEFAULT_TTL_SECONDS:
+                    shutil.rmtree(entry, ignore_errors=True)
+                continue
+            meta = json.loads(meta_file.read_text(encoding="utf-8"))
+            if int(meta.get("expiresAt", 0)) < now:
+                shutil.rmtree(entry, ignore_errors=True)
+        except Exception:
+            pass
+
+
+def compute_draft_revision_hash(
+    *,
+    report_type: str,
+    draft_data: dict[str, Any],
+    template_revision: int,
+    files: list[dict[str, Any]],
+) -> str:
+    """Compute stable hash over draft content + uploaded files + template revision (excluding active pdfStyle)."""
+    canonical_draft = {k: v for k, v in draft_data.items() if k not in ("pdfStyle",)}
+    file_sig = [
+        (f.get("id"), f.get("sortOrder"), f.get("rotation"), f.get("caption"), f.get("isGeotagged"))
+        for f in files
+    ]
+    blob = json.dumps(
+        {
+            "reportType": report_type,
+            "templateRevision": template_revision,
+            "draft": canonical_draft,
+            "files": file_sig,
+        },
+        sort_keys=True,
+        ensure_ascii=False,
+    )
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:24]
+
+
+def store_rendered_variants(
+    *,
+    owner_id: str,
+    draft_id: str,
+    revision_hash: str,
+    template_revision: int,
+    report_title: str,
+    binaries: dict[str, bytes],
+) -> dict[str, Any]:
+    """Persist all 3 immutable PDF binaries under one owner-scoped renderId."""
+    with _cache_lock:
+        PDF_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        _cleanup_expired()
+
+        # Invalidate any older renders for this exact owner + draft so stale downloads cannot linger
+        for entry in PDF_CACHE_DIR.iterdir():
+            if not entry.is_dir():
+                continue
+            meta_file = entry / "meta.json"
+            try:
+                if meta_file.exists():
+                    old_meta = json.loads(meta_file.read_text(encoding="utf-8"))
+                    if old_meta.get("ownerId") == owner_id and old_meta.get("draftId") == draft_id:
+                        shutil.rmtree(entry, ignore_errors=True)
+            except Exception:
+                pass
+
+        render_id = uuid.uuid4().hex[:18]
+        target_dir = PDF_CACHE_DIR / render_id
+        target_dir.mkdir(parents=True, exist_ok=True)
+
+        page_counts: dict[str, int] = {}
+        for style_id, pdf_bytes in binaries.items():
+            if style_id not in STYLES:
+                raise ValueError(f"Unsupported PDF style: {style_id}")
+            if not pdf_bytes.startswith(b"%PDF"):
+                raise ValueError("Renderer did not produce a valid PDF.")
+            (target_dir / f"{style_id}.pdf").write_bytes(pdf_bytes)
+            page_counts[style_id] = get_pdf_page_count(pdf_bytes)
+
+        counts_set = set(page_counts.values())
+        if len(counts_set) != 1:
+            shutil.rmtree(target_dir, ignore_errors=True)
+            raise ValueError(f"Page count mismatch across styles: {page_counts}")
+
+        total_pages = next(iter(counts_set))
+        now = int(time.time())
+        meta = {
+            "renderId": render_id,
+            "ownerId": owner_id,
+            "draftId": draft_id,
+            "revisionHash": revision_hash,
+            "templateRevision": template_revision,
+            "title": report_title,
+            "totalPages": total_pages,
+            "styles": sorted(binaries.keys()),
+            "createdAt": now,
+            "expiresAt": now + DEFAULT_TTL_SECONDS,
+        }
+        (target_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        return meta
+
+
+def invalidate_draft_renders(owner_id: str, draft_id: str) -> None:
+    """Immediately invalidate cached PDF renders when draft content/metadata/files change."""
+    if not PDF_CACHE_DIR.exists():
+        return
+    with _cache_lock:
+        for entry in PDF_CACHE_DIR.iterdir():
+            if not entry.is_dir():
+                continue
+            meta_file = entry / "meta.json"
+            try:
+                if meta_file.exists():
+                    meta = json.loads(meta_file.read_text(encoding="utf-8"))
+                    if meta.get("ownerId") == owner_id and meta.get("draftId") == draft_id:
+                        shutil.rmtree(entry, ignore_errors=True)
+            except Exception:
+                pass
+
+
+def load_verified_render(
+    *,
+    render_id: str,
+    owner_id: str,
+    draft_id: str,
+    style: str,
+    expected_revision_hash: Optional[str] = None,
+) -> tuple[Path, dict[str, Any]]:
+    """Return immutable PDF file path and metadata after enforcing ownership, expiry, style, and revision match."""
+    safe_id = Path(render_id).name
+    if safe_id != render_id or style not in STYLES:
+        raise FileNotFoundError("Invalid render reference.")
+    target_dir = PDF_CACHE_DIR / safe_id
+    meta_file = target_dir / "meta.json"
+    pdf_file = target_dir / f"{style}.pdf"
+    if not meta_file.exists() or not pdf_file.exists():
+        raise FileNotFoundError("Rendered PDF not found or expired.")
+    meta = json.loads(meta_file.read_text(encoding="utf-8"))
+    if meta.get("ownerId") != owner_id or meta.get("draftId") != draft_id:
+        raise PermissionError("Access denied.")
+    if int(meta.get("expiresAt", 0)) < int(time.time()):
+        shutil.rmtree(target_dir, ignore_errors=True)
+        raise FileNotFoundError("Rendered PDF expired. Please re-render.")
+    if expected_revision_hash and meta.get("revisionHash") != expected_revision_hash:
+        raise ValueError("Draft changed after this PDF was rendered. Please generate or update the PDF again.")
+    return pdf_file, meta
+
+
+def get_or_rasterize_page_png(
+    *,
+    render_id: str,
+    owner_id: str,
+    draft_id: str,
+    style: str,
+    page_num_1based: int,
+    expected_revision_hash: Optional[str] = None,
+    scale: float = 1.65,
+) -> bytes:
+    """Return cached PNG bytes for 1-based page_num rasterized directly from the exact immutable PDF bytes."""
+    pdf_file, meta = load_verified_render(
+        render_id=render_id,
+        owner_id=owner_id,
+        draft_id=draft_id,
+        style=style,
+        expected_revision_hash=expected_revision_hash,
+    )
+    total = int(meta["totalPages"])
+    if page_num_1based < 1 or page_num_1based > total:
+        raise IndexError("Page out of range.")
+    png_path = pdf_file.parent / f"{style}_p{page_num_1based:03d}.png"
+    if png_path.exists():
+        return png_path.read_bytes()
+    png_bytes = rasterize_pdf_page(pdf_file.read_bytes(), page_num_1based - 1, scale=scale)
+    png_path.write_bytes(png_bytes)
+    return png_bytes

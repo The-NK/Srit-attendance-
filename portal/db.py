@@ -254,25 +254,44 @@ MIGRATIONS: list[tuple[int, str, str]] = [
 
 
 def _seed_initial_template_and_notices(conn: sqlite3.Connection) -> None:
-    existing = conn.execute(
-        "SELECT COUNT(*) AS c FROM template_revisions WHERE template_id = ?",
-        ("srit-student-reports",),
+    if not SEED_PATH.exists():
+        raise RuntimeError(f"Missing template seed file: {SEED_PATH}")
+    seed_raw = SEED_PATH.read_text(encoding="utf-8")
+    seed_data = json.loads(seed_raw)
+    seed_rev = int(seed_data.get("revision", 5))
+    tpl_id = seed_data["templateId"]
+
+    existing_max = conn.execute(
+        "SELECT MAX(revision) AS m FROM template_revisions WHERE template_id = ?",
+        (tpl_id,),
     ).fetchone()
-    if existing and existing["c"] == 0:
-        if not SEED_PATH.exists():
-            raise RuntimeError(f"Missing template seed file: {SEED_PATH}")
-        seed_raw = SEED_PATH.read_text(encoding="utf-8")
-        seed_data = json.loads(seed_raw)
-        rev = int(seed_data.get("revision", 2))
+    max_rev = int(existing_max["m"]) if existing_max and existing_max["m"] is not None else 0
+
+    if max_rev == 0:
         now = int(time.time())
         conn.execute(
             """
             INSERT INTO template_revisions (template_id, revision, status, data_json, note, created_by, created_at)
             VALUES (?, ?, 'published', ?, 'Initial SRIT Template Seed import', 'system-seed', ?)
             """,
-            (seed_data["templateId"], rev, json.dumps(seed_data, ensure_ascii=False), now),
+            (tpl_id, seed_rev, json.dumps(seed_data, ensure_ascii=False), now),
         )
-        logger.info("Imported SRIT_Template_Seed.json as published revision %d", rev)
+        logger.info("Imported SRIT_Template_Seed.json as published revision %d", seed_rev)
+    elif max_rev < seed_rev:
+        # Preserve older pinned revisions by archiving them and publishing the upgraded system seed
+        now = int(time.time())
+        conn.execute(
+            "UPDATE template_revisions SET status = 'archived' WHERE template_id = ? AND status = 'published'",
+            (tpl_id,),
+        )
+        conn.execute(
+            """
+            INSERT OR REPLACE INTO template_revisions (template_id, revision, status, data_json, note, created_by, created_at)
+            VALUES (?, ?, 'published', ?, 'Upgraded SRIT PDF Template Seed (Modern, SRIT Classic, SRIT Original)', 'system-seed', ?)
+            """,
+            (tpl_id, seed_rev, json.dumps(seed_data, ensure_ascii=False), now),
+        )
+        logger.info("Upgraded SRIT Template Seed from revision %d to %d", max_rev, seed_rev)
 
     # Seed one verified institutional profile notice derived strictly from the supplied seed JSON
     notice_count = conn.execute("SELECT COUNT(*) AS c FROM srit_notices").fetchone()

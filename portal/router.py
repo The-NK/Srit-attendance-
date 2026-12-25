@@ -97,4 +97,13 @@ def build_portal_router() -> APIRouter:
             raise HTTPException(status_code=404, detail="Not found.")
         return FileResponse(target, media_type=media_map[ext], headers={"Cache-Control": "public, max-age=86400"})
 
+    @root.get("/static/tools/covers/{kind}/{style}.png")
+    def serve_tools_cover_thumbnail(kind: str, style: str):
+        if kind not in ("mini", "caseStudy", "seminar") or style not in ("modern", "classic", "original"):
+            raise HTTPException(status_code=404, detail="Unknown cover thumbnail.")
+        target = TOOLS_STATIC_DIR / "covers" / f"{kind}-{style}.png"
+        if not target.exists() or not target.is_file():
+            raise HTTPException(status_code=404, detail="Cover thumbnail not found.")
+        return FileResponse(target, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
+
     return root

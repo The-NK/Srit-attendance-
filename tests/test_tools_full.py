@@ -4,103 +4,109 @@ from unittest.mock import AsyncMock
 from pptx import Presentation
 
 
-def test_ai_key_missing_mocked_privacy_and_regen_diff(client, monkeypatch):
-    import portal.ai_provider as ai_mod
+def test_ai_key_missing_mocked_privacy_and_edit_rerender(client, monkeypatch):
+    import portal.pdf_engine.planner as planner_mod
 
     did = client.post("/api/tools/assignments/drafts", json={"reportType": "caseStudy"}).json()["id"]
     client.put(
         f"/api/tools/assignments/drafts/{did}",
         json={
+            "contentSource": "ai",
+            "inputMode": "topic",
+            "topicInput": "Microgrid Fault Isolation",
+            "totalPages": 6,
+            "branchCode": "EEE",
             "academicYear": "2026-2027",
-            "title": "Microgrid Fault Isolation",
             "studentName": "PRIVATE_STUDENT_NAME_XYZ",
             "rollNumber": "234G1A9988",
             "coordinatorName": "PRIVATE_STAFF_XYZ",
-            "sections": {"introduction": {"paragraphs": ["Student original introduction text."], "bullets": []}},
+            "courseTitle": "Power Systems",
+            "courseCode": "23EE501",
+            "courseType": "Theory",
+            "classLine": "III B.Tech, I Sem, Sec A",
+            "regulation": "SRIT R23",
         },
     )
 
-    # 1. With no API keys configured, AI draft returns explicit AI_KEY_MISSING error (503)
-    r_no_key = client.post(f"/api/tools/assignments/drafts/{did}/generate", json={"length": "standard"})
-    assert r_no_key.status_code == 503
-    assert r_no_key.json()["detail"]["code"] == "AI_KEY_MISSING"
+    # 1. With no API keys configured, AI PDF generation fails cleanly (422) without losing form inputs
+    r_no_key = client.post(f"/api/tools/assignments/drafts/{did}/render-pdf", json={"action": "generate"})
+    assert r_no_key.status_code == 422
+    assert "AI service is not configured" in r_no_key.json()["detail"]
 
-    # 2. Strict schema rejects unexpected keys from AI output
-    try:
-        ai_mod.validate_academic_sections_output(
-            {"sections": {"introduction": {"paragraphs": ["ok"]}}, "evil_extra_key": "nope"},
-            ["introduction"],
-            set(),
-        )
-        assert False, "Should have rejected unexpected key"
-    except ai_mod.AIProviderError as exc:
-        assert exc.code == "AI_INVALID_SCHEMA"
+    # 2. Mocked AI call verifies prompt privacy (NO student name, roll, or staff sent to AI!)
+    captured_payloads = []
 
-    # 3. Mocked AI call verifies prompt privacy (NO student name, roll, or staff sent to AI!)
-    captured_prompts = []
-
-    async def fake_call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 35.0):
-        captured_prompts.append((system_prompt, user_prompt))
+    async def fake_provider(instruction, payload, search=False):
+        captured_payloads.append(str(payload))
+        if search:
+            return [
+                {
+                    "text": "Verified microgrid protection reading notes.",
+                    "annotations": [{"type": "url_citation", "url": "https://example.org/microgrid", "title": "IEEE Microgrid Guide"}],
+                }
+            ]
+        if "finalTitle" not in payload:
+            return {
+                "title": "Microgrid Fault Isolation Study",
+                "spellingSuggestion": "",
+                "chapter3": "Fault Isolation",
+                "abstract": ["Abstract paragraph."],
+                "conclusion": ["Conclusion paragraph."],
+            }
         return {
-            "sections": {
-                "background": {"paragraphs": ["Generated background section."], "bullets": []},
-            },
-            "unresolvedQuestions": ["Verify relay trip curve from lab datasheet."],
+            "pages": [
+                {
+                    "pageId": sp["pageId"],
+                    "sections": [
+                        {
+                            "heading": f"Section {sp['pageId']}-{i}",
+                            "paragraphs": (
+                                ["Measured isolation delay dropped to 12 ms. [1]", "Protection reliability improved across feeders."]
+                                if req == "Results & Benefits"
+                                else ["Microgrid relays detect overcurrent faults quickly. [1]"]
+                            ),
+                        }
+                        for i, req in enumerate(sp["requirements"])
+                    ],
+                    "nodes": [f"Detect {sp['pageId']}", "Classify", "Isolate", "Restore"] if sp["draw"] else [],
+                    "caption": "Methodology flow for microgrid isolation." if sp["draw"] else "",
+                }
+                for sp in payload["pages"]
+            ]
         }
 
-    monkeypatch.setattr(ai_mod, "_call_llm_json", fake_call_llm_json)
+    monkeypatch.setattr(planner_mod, "provider_call", fake_provider)
     r_gen = client.post(
-        f"/api/tools/assignments/drafts/{did}/generate",
-        json={"length": "standard", "sectionIds": ["background"]},
+        f"/api/tools/assignments/drafts/{did}/render-pdf",
+        json={"action": "generate", "style": "modern", "includeAll": True},
     )
-    assert r_gen.status_code == 200
-    assert captured_prompts
-    sys_p, usr_p = captured_prompts[0]
-    assert "PRIVATE_STUDENT_NAME_XYZ" not in usr_p
-    assert "234G1A9988" not in usr_p
-    assert "PRIVATE_STAFF_XYZ" not in usr_p
-    assert "Write clear undergraduate engineering prose" in sys_p
+    assert r_gen.status_code == 200, r_gen.text
+    assert captured_payloads
+    joined_prompts = "\n".join(captured_payloads)
+    assert "PRIVATE_STUDENT_NAME_XYZ" not in joined_prompts
+    assert "234G1A9988" not in joined_prompts
+    assert "PRIVATE_STAFF_XYZ" not in joined_prompts
 
-    # 4. One-section regen returns previous + candidate WITHOUT overwriting saved draft!
-    hand_prose = "Hand-edited student prose that must not be overwritten."
-    client.put(
-        f"/api/tools/assignments/drafts/{did}",
-        json={"sections": {"introduction": {"paragraphs": [hand_prose], "bullets": []}}},
+    # 3. Student edits generated prose and re-renders ALL 3 styles with ZERO AI calls!
+    plan = r_gen.json()["reportPlan"]
+    edited_sentence = "Student edited paragraph preserved verbatim across all three styles."
+    plan["body"][0][2][0] = ["p", edited_sentence]
+    assert client.put(f"/api/tools/assignments/drafts/{did}", json={"reportPlan": plan}).status_code == 200
+
+    ai_calls_before = len(captured_payloads)
+    r_re = client.post(
+        f"/api/tools/assignments/drafts/{did}/render-pdf",
+        json={"action": "rerender", "style": "classic", "includeAll": True},
     )
+    assert r_re.status_code == 200, r_re.text
+    assert len(captured_payloads) == ai_calls_before  # ZERO extra AI calls!
+    from pypdf import PdfReader
 
-    async def fake_regen_section(system_prompt: str, user_prompt: str, timeout: float = 35.0):
-        return {
-            "sections": {
-                "introduction": {"paragraphs": ["Candidate regenerated introduction prose."], "bullets": []},
-            },
-            "unresolvedQuestions": [],
-        }
+    for st in ("modern", "classic", "original"):
+        pdf_bytes = client.get(r_re.json()["variants"][st]["downloadUrl"]).content
+        txt = " ".join(pg.extract_text() or "" for pg in PdfReader(io.BytesIO(pdf_bytes)).pages)
+        assert edited_sentence in " ".join(txt.split())
 
-    monkeypatch.setattr(ai_mod, "_call_llm_json", fake_regen_section)
-    r_reg = client.post(
-        f"/api/tools/assignments/drafts/{did}/regenerate-section",
-        json={"sectionId": "introduction", "length": "concise", "guidance": "Focus on relay speed"},
-    )
-    assert r_reg.status_code == 200
-    reg_body = r_reg.json()
-    assert reg_body["previous"]["paragraphs"] == [hand_prose]
-    assert reg_body["candidate"]["paragraphs"] == ["Candidate regenerated introduction prose."]
-    # Draft itself remains unchanged until user explicitly applies candidate
-    reloaded = client.get(f"/api/tools/assignments/drafts/{did}").json()
-    assert reloaded["draft"]["sections"]["introduction"]["paragraphs"] == [hand_prose]
-
-    # 5. Provider timeout/rate-limit surfaces cleanly without corrupting draft
-    async def fake_rate_limit(system_prompt: str, user_prompt: str, timeout: float = 35.0):
-        raise ai_mod.AIProviderError("AI provider rate limit reached.", code="AI_RATE_LIMIT", status_code=429)
-
-    monkeypatch.setattr(ai_mod, "_call_llm_json", fake_rate_limit)
-    r_rl = client.post(
-        f"/api/tools/assignments/drafts/{did}/generate",
-        json={"length": "standard", "sectionIds": ["introduction"]},
-    )
-    assert r_rl.status_code == 429
-    assert r_rl.json()["detail"]["code"] == "AI_RATE_LIMIT"
-    assert client.get(f"/api/tools/assignments/drafts/{did}").json()["draft"]["sections"]["introduction"]["paragraphs"] == [hand_prose]
 
 
 def test_cross_student_data_isolation(client, second_client):

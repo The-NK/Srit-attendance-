@@ -1,452 +1,580 @@
-const AssignmentsApp = (() => {
-  const DRAFT_ID_KEY = 'srit_tools_active_draft_id';
-  let currentBundle = null; // { id, reportType, pinnedTemplate, draft, files, ... }
-  let currentStep = 1;
+(() => {
+  const esc = s => window.SRITTools.escapeHtml(s);
+  const STYLE_PREF_KEY = 'srit.pdfStyle.v1';
+  const ACTIVE_DRAFT_KEY = 'srit.activeAssignmentDraft.v1';
+  const VALID_STYLES = ['modern', 'classic', 'original'];
+
+  let cfg = null;
+  let currentBundle = null;
+  let renderBundle = null; // { renderId, revisionHash, title, totalPages, variants: {modern, classic, original} }
+  let selectedStyle = 'modern';
+  let renderVersion = 0;
+  let activeAbort = null;
   let saveTimer = null;
-  let branchReqSeq = 0;
-  let previewReqSeq = 0;
-  let previewAbort = null;
-  let aiAbort = null;
-  let pendingRegen = null; // { sectionId, previous, candidate }
-  let cachedOfferings = [];
-  let cachedPaginated = null;
+  let priorBranch = '';
+  let offeringsCache = [];
 
-  const esc = (s) => SRITTools.escapeHtml(s);
+  const $ = id => document.getElementById(id);
 
-  function isoToDmy(iso) {
-    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
-    const [y, m, d] = iso.split('-');
-    return `${d}-${m}-${y}`;
-  }
-
-  function dmyToIso(dmy) {
-    if (!dmy || !/^\d{2}-\d{2}-\d{4}$/.test(dmy)) return '';
-    const [d, m, y] = dmy.split('-');
-    return `${y}-${m}-${d}`;
-  }
-
-  function setGlobalAlert(msg, isError = true) {
-    const el = document.getElementById('globalAlertBox');
-    if (!msg) { el.classList.add('hidden'); return; }
-    el.className = `alert ${isError ? 'alert-error' : 'alert-safe'}`;
-    el.textContent = msg;
-    el.classList.remove('hidden');
-  }
-
-  function setSavePill(txt, kind = '') {
-    const el = document.getElementById('saveStatusPill');
-    const mob = document.getElementById('mobileSaveLabel');
-    if (el) {
-      el.textContent = txt;
-      el.className = `pill ${kind}`;
-    }
-    if (mob) mob.textContent = txt;
-  }
-
-  async function init() {
-    SRITTools.onIdentityChange = (me) => {
-      const hasProfile = !!(me && me.profile && me.profile.consentToReuse);
-      document.getElementById('applyProfileBtn').classList.toggle('hidden', !hasProfile);
-      document.getElementById('openTemplateEditorBtn').classList.toggle('hidden', !(me && me.isAuthor));
-    };
-    SRITTools.mountHeader('assignments');
-
-    // Build SDG 1..17 multi-select chips
-    const sdgHost = document.getElementById('sdgMultiSelect');
-    sdgHost.innerHTML = Array.from({ length: 17 }, (_, i) => {
-      const code = `SDG ${i + 1}`;
-      return `<button type="button" class="sdg-chip" data-sdg="${code}" onclick="AssignmentsApp.toggleSdg('${code}')">${code}</button>`;
-    }).join('');
-
-    // Restore last active draft on refresh, or start a fresh Mini Project
-    const savedId = localStorage.getItem(DRAFT_ID_KEY);
-    if (savedId) {
-      try {
-        const res = await fetch(`/api/tools/assignments/drafts/${savedId}`, { credentials: 'same-origin', cache: 'no-store' });
-        if (res.ok) {
-          currentBundle = await res.json();
-          renderAll();
-          return;
-        }
-      } catch (e) {}
-    }
-    await startNewReport('mini');
-  }
-
-  async function startNewReport(reportType, duplicateFromId = null) {
-    setGlobalAlert('');
-    cachedPaginated = null;
+  function getSavedStylePref() {
     try {
-      const res = await fetch('/api/tools/assignments/drafts', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ reportType, duplicateFromId }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || 'Could not create draft.');
-      currentBundle = data;
-      localStorage.setItem(DRAFT_ID_KEY, currentBundle.id);
-      currentStep = 1;
-      renderAll();
-      setSavePill('New Draft', 'pill-accent');
-    } catch (e) {
-      setGlobalAlert(e.message || 'Failed to start report.');
-    }
+      const v = localStorage.getItem(STYLE_PREF_KEY);
+      if (VALID_STYLES.includes(v)) return v;
+    } catch {}
+    return (cfg && cfg.defaultStyle) || 'modern';
   }
 
-  async function duplicateCurrentDraft() {
-    if (!currentBundle) return;
-    await startNewReport(currentBundle.reportType, currentBundle.id);
-    setGlobalAlert('Duplicated draft created. Please select Academic Year (and Branch for Mini Project).', false);
+  function saveStylePref(style) {
+    if (!VALID_STYLES.includes(style)) return;
+    try { localStorage.setItem(STYLE_PREF_KEY, style); } catch {}
   }
 
-  function setStep(step) {
-    currentStep = step;
-    document.getElementById('step1Pane').classList.toggle('hidden', step !== 1);
-    document.getElementById('step2Pane').classList.toggle('hidden', step !== 2);
-    document.getElementById('step3Pane').classList.toggle('hidden', step !== 3);
-    document.querySelectorAll('.step-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === step));
-    const mobBtn = document.getElementById('mobilePrimaryBtn');
-    if (mobBtn) mobBtn.textContent = step < 3 ? 'Next →' : 'Download .docx';
-    if (step === 3) {
-      updateExportReadiness();
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  function setSavePill(text, tone = '') {
+    const el = $('saveStatusPill');
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'pill' + (tone ? ` ${tone}` : '');
   }
 
-  function nextStepOrDownload(mode) {
-    if (mode === 'preview') {
-      document.getElementById('liveDocumentPreview').scrollIntoView({ behavior: 'smooth' });
+  function setGlobalAlert(msg, kind = 'error') {
+    const box = $('globalAlertBox');
+    if (!msg) {
+      box.classList.add('hidden');
+      box.textContent = '';
       return;
     }
-    if (currentStep < 3) setStep(currentStep + 1);
-    else downloadDocx();
+    box.className = `alert alert-${kind}`;
+    box.textContent = msg;
+    box.classList.remove('hidden');
   }
 
-  function populateBranchDropdown() {
-    const sel = document.getElementById('fBranchCode');
-    const tpl = currentBundle.pinnedTemplate;
-    const opts = tpl.mini.branchSelector.options || [];
-    const branches = tpl.branches || {};
-    sel.innerHTML = `<option value="">${esc(tpl.mini.branchSelector.placeholder || 'Select branch')}</option>` +
-      opts.map(code => {
-        const b = branches[code] || {};
-        const full = b.specialization ? `${code} — ${b.branch} (${b.specialization})` : `${code} — ${b.branch}`;
-        return `<option value="${esc(code)}">${esc(full)}</option>`;
-      }).join('');
-    sel.value = currentBundle.draft.branchCode || '';
+  function setFormStatus(msg, isError = false) {
+    const el = $('formStatusText');
+    el.textContent = msg || '';
+    el.style.color = isError ? 'var(--danger)' : 'var(--ink-secondary)';
+    el.style.fontWeight = isError ? '700' : '500';
   }
 
-  function renderAll() {
+  function getSortedMissions(missionMap) {
+    return Object.entries(missionMap || {})
+      .sort((a, b) => {
+        const na = parseInt(a[0].replace(/\D/g, ''), 10) || 999;
+        const nb = parseInt(b[0].replace(/\D/g, ''), 10) || 999;
+        return na - nb;
+      })
+      .map(([k, text]) => ({
+        key: k,
+        label: /^DM\s*\d+$/i.test(k) ? 'DM ' + k.replace(/\D/g, '') : k,
+        text,
+      }));
+  }
+
+  function ddmmyyyyToIso(val) {
+    const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(String(val || '').trim());
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
+  }
+
+  function isoToDdmmyyyy(val) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(val || '').trim());
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
+  }
+
+  function invalidatePreview(reasonText = '') {
+    renderVersion++;
+    if (activeAbort) {
+      activeAbort.abort();
+      activeAbort = null;
+    }
+    renderBundle = null;
+    if (document.fullscreenElement === $('pdfViewerCard')) {
+      document.exitFullscreen().catch(() => {});
+    }
+    $('pdfStyleBar').classList.add('hidden');
+    $('pdfControlsBar').classList.add('hidden');
+    $('downloadPdfBtn').classList.add('hidden');
+    $('downloadPdfBtn').setAttribute('href', '#');
+    $('openPdfBtn').setAttribute('href', '#');
+    $('pdfPagesWrap').replaceChildren();
+    $('pdfPagesWrap').classList.add('hidden');
+    $('pdfEmptyState').classList.remove('hidden');
+    $('pdfStage').classList.add('empty');
+    $('pdfPageJump').replaceChildren();
+    $('pdfSummaryText').textContent = 'No PDF generated';
+    $('pdfEmptyTitle').textContent = 'Preview your finished report';
+    $('pdfEmptyText').textContent =
+      reasonText || 'Generate the PDF to see every A4 page, diagram, equation, and signature line exactly as it will download.';
+    $('generatePdfBtn').disabled = false;
+    $('cancelGenerateBtn').classList.add('hidden');
+    $('tryExampleBtn').disabled = false;
+  }
+
+  function updateStyleUI() {
+    for (const input of document.querySelectorAll('input[name="pdfStyle"]')) {
+      const checked = input.value === selectedStyle;
+      input.checked = checked;
+      const card = input.closest('.style-card');
+      if (card) card.classList.toggle('selected', checked);
+    }
+    for (const btn of document.querySelectorAll('[data-preview-style]')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.previewStyle === selectedStyle));
+    }
+  }
+
+  function updateCoverThumbnails(kind) {
+    for (const st of VALID_STYLES) {
+      const img = $('sample-' + st);
+      if (img) img.src = `/static/tools/covers/${kind}/${st}.png`;
+    }
+  }
+
+  function syncDraftStyleOnly() {
+    if (!currentBundle) return;
+    currentBundle.draft.pdfStyle = selectedStyle;
+    fetch(`/api/tools/assignments/drafts/${currentBundle.id}`, {
+      method: 'PUT',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pdfStyle: selectedStyle }),
+    }).catch(() => {});
+  }
+
+  function displayRenderedPDF(isStyleSwitch) {
+    if (!renderBundle || !renderBundle.variants || !renderBundle.variants[selectedStyle]) return;
+    const variant = renderBundle.variants[selectedStyle];
+    const count = variant.pageCount;
+    const prevIndex = isStyleSwitch ? AssignmentsApp.currentPageIndex : 0;
+    const oldScrollTop = $('pdfStage').scrollTop;
+    const oldScrollLeft = $('pdfStage').scrollLeft;
+    const oldZoom = AssignmentsApp.zoom;
+
+    const dl = $('downloadPdfBtn');
+    const op = $('openPdfBtn');
+    dl.href = variant.downloadUrl;
+    dl.download = variant.filename;
+    op.href = variant.openUrl;
+
+    dl.classList.remove('hidden');
+    $('pdfStyleBar').classList.remove('hidden');
+    $('pdfControlsBar').classList.remove('hidden');
+    $('pdfEmptyState').classList.add('hidden');
+    $('pdfStage').classList.remove('empty');
+    $('pdfPagesWrap').classList.remove('hidden');
+
+    const jump = $('pdfPageJump');
+    const wrap = $('pdfPagesWrap');
+    jump.replaceChildren();
+    wrap.replaceChildren();
+
+    variant.pageUrls.forEach((url, idx) => {
+      const fig = document.createElement('figure');
+      const img = document.createElement('img');
+      const cap = document.createElement('figcaption');
+      img.alt = `${variant.label} PDF page ${idx + 1}`;
+      img.loading = idx === prevIndex || idx <= 1 ? 'eager' : 'lazy';
+      img.width = 983;
+      img.height = 1390;
+      img.src = url;
+      cap.textContent = `Page ${idx + 1} of ${count}`;
+      fig.append(img, cap);
+      wrap.append(fig);
+      jump.add(new Option(cap.textContent, String(idx)));
+    });
+
+    $('pdfSummaryText').textContent = `${variant.label} · ${count} pages · A4`;
+    updateStyleUI();
+
+    if (isStyleSwitch) {
+      AssignmentsApp.zoom = oldZoom;
+      applyZoomWidth();
+      AssignmentsApp.currentPageIndex = Math.max(0, Math.min(prevIndex, count - 1));
+      jump.value = String(AssignmentsApp.currentPageIndex);
+      updatePrevNextDisabled();
+      requestAnimationFrame(() => {
+        $('pdfStage').scrollTop = oldScrollTop;
+        $('pdfStage').scrollLeft = oldScrollLeft;
+      });
+    } else {
+      AssignmentsApp.zoom = 100;
+      applyZoomWidth();
+      AssignmentsApp.goPage(0);
+      $('pdfStage').scrollLeft = 0;
+      if (window.innerWidth < 960) {
+        $('pdfViewerCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  function applyZoomWidth() {
+    const wrap = $('pdfPagesWrap');
+    wrap.style.width = `${AssignmentsApp.zoom}%`;
+    wrap.style.minWidth = '0';
+    wrap.style.maxWidth = 'none';
+    $('pdfFitBtn').textContent = AssignmentsApp.zoom === 100 ? 'Fit width' : `${AssignmentsApp.zoom}%`;
+  }
+
+  function updatePrevNextDisabled() {
+    const count = $('pdfPagesWrap').childElementCount;
+    $('pdfPrevBtn').disabled = AssignmentsApp.currentPageIndex <= 0;
+    $('pdfNextBtn').disabled = AssignmentsApp.currentPageIndex >= count - 1;
+  }
+
+  function populateYearDropdown() {
+    const sel = $('fAcademicYear');
+    if (sel.options.length > 1) return;
+    const now = new Date().getFullYear();
+    for (let y = now - 5; y <= now + 4; y++) {
+      sel.add(new Option(`${y}–${y + 1}`, `${y}-${y + 1}`));
+    }
+  }
+
+  function populateBranchDropdown(tpl) {
+    const sel = $('fBranchCode');
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">Select branch</option>';
+    const options = (tpl.mini && tpl.mini.branchSelector && tpl.mini.branchSelector.options) || Object.keys(tpl.branches || {});
+    options.forEach(code => {
+      const b = tpl.branches[code];
+      if (!b) return;
+      const lbl = `${code} — ${b.branch}${b.specialization ? ' (' + b.specialization + ')' : ''}`;
+      sel.add(new Option(lbl, code));
+    });
+    if (cur) sel.value = cur;
+  }
+
+  function updatePageRangeUI() {
     if (!currentBundle) return;
     const rt = currentBundle.reportType;
     const d = currentBundle.draft;
+    const isSample = d.contentSource === 'sample';
+    const isMini = rt === 'mini';
+    const isSem = rt === 'seminar';
+
+    $('totalPagesWrap').classList.toggle('hidden', isSem);
+    const input = $('fTotalPages');
+    const badge = $('pageRangeBadge');
+    const help = $('totalPagesHelp');
+
+    if (isSem) {
+      help.textContent = 'Seminar pagination is 9 pages plus 1 page per two uploaded photos.';
+    } else {
+      const lo = isMini ? 12 : 6;
+      const hi = isMini ? (isSample ? 17 : 24) : (isSample ? 11 : 18);
+      input.min = String(lo);
+      input.max = String(hi);
+      badge.textContent = `${lo}–${hi} pages`;
+      let val = Number(d.totalPages || (isMini ? 17 : 9));
+      if (val < lo) val = lo;
+      if (val > hi) val = hi;
+      d.totalPages = val;
+      input.value = String(val);
+      help.textContent = `Allowed: ${lo}–${hi} pages. Counts cover, front matter, body chapters, visuals, evaluation, signatures, and references.`;
+    }
+
+    const info = $('sourceInfoBox');
+    if (isSample) {
+      info.textContent = cfg && cfg.aiConfigured
+        ? 'Trigonometry worked example uses reviewed local text and native vector diagrams (no AI call).'
+        : 'Offline Trigonometry example works without an AI key. Configure GEMINI_API_KEY or OPENAI_API_KEY on the server for other topics.';
+    } else {
+      info.textContent = 'AI receives only your subject and non-personal supporting facts. Student name, roll number, staff names, attendance, and photos stay private.';
+    }
+    $('aiNotesWrap').classList.toggle('hidden', isSample);
+  }
+
+  function updateModeUI() {
+    if (!currentBundle) return;
+    const isTopic = (currentBundle.draft.inputMode || 'topic') === 'topic';
+    $('modeOptTopic').classList.toggle('active', isTopic);
+    $('modeOptTitle').classList.toggle('active', !isTopic);
+    const rTopic = $('modeOptTopic').querySelector('input');
+    const rTitle = $('modeOptTitle').querySelector('input');
+    if (rTopic) rTopic.checked = isTopic;
+    if (rTitle) rTitle.checked = !isTopic;
+    $('topicInputLabel').textContent = isTopic ? 'Topic' : 'Exact title';
+    $('fTopicInput').placeholder = isTopic
+      ? 'e.g. Trigonometry or Solar Desalination'
+      : 'Enter the exact title to print across every page';
+    $('modeHelpText').textContent = isTopic
+      ? 'AI interprets the topic, fixes obvious spelling, generates a focused academic title, and creates all chapter/subsection headings.'
+      : 'Your supplied title is preserved verbatim across all pages. Chapter and subsection headings are created automatically.';
+
+    const hasGeneratedTitle = isTopic && currentBundle.draft.reportPlan && currentBundle.draft.title;
+    $('generatedTitleBox').classList.toggle('hidden', !hasGeneratedTitle);
+    if (hasGeneratedTitle) $('fGeneratedTitle').value = currentBundle.draft.title || '';
+
+    const sug = !isTopic ? (currentBundle.draft.titleSuggestion || '') : '';
+    const showSug = Boolean(sug && sug !== (currentBundle.draft.topicInput || ''));
+    $('titleSuggestionBox').classList.toggle('hidden', !showSug);
+    if (showSug) $('titleSuggestionText').textContent = `Spelling suggestion: “${sug}”`;
+  }
+
+  function renderBranchVmPreview(branchCode) {
+    const box = $('branchVmPreviewBox');
+    if (!currentBundle || currentBundle.reportType !== 'mini' || !branchCode) {
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      return;
+    }
+    const tpl = currentBundle.pinnedTemplate;
+    const b = tpl.branches && tpl.branches[branchCode];
+    if (!b) {
+      box.classList.add('hidden');
+      return;
+    }
+    const missions = getSortedMissions(b.mission);
+    box.classList.remove('hidden');
+    box.innerHTML = `
+      <div class="vm-title">${esc(b.department)} (${esc(branchCode)}) · Read-Only Vision &amp; Mission</div>
+      <div><strong>Vision:</strong> ${esc(b.vision)}</div>
+      <div style="margin-top:6px;"><strong>Mission (${missions.length} statements):</strong></div>
+      <ul>${missions.map(m => `<li><strong>${esc(m.label)}:</strong> ${esc(m.text)}</li>`).join('')}</ul>
+    `;
+  }
+
+  function renderPhotosList() {
+    const list = $('seminarPhotosList');
+    if (!currentBundle || currentBundle.reportType !== 'seminar') {
+      list.innerHTML = '';
+      return;
+    }
+    const files = currentBundle.files || [];
+    if (!files.length) {
+      list.innerHTML = '<div style="font-size:0.76rem;color:var(--ink-secondary);">No photos uploaded. Two clean boxes will be reserved for printed photographs.</div>';
+      return;
+    }
+    list.innerHTML = files.map((f, idx) => `
+      <div style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle);">
+        <img src="${esc(f.url)}?t=${Date.now()}" alt="Photo ${idx + 1}" style="width:52px;height:52px;object-fit:cover;border-radius:7px;transform:rotate(${Number(f.rotation || 0)}deg);" />
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:0.76rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${idx + 1}. ${esc(f.originalName)}</div>
+          <div style="font-size:0.7rem;color:var(--ink-muted);">${f.width}×${f.height} · EXIF stripped</div>
+        </div>
+        <div style="display:flex;gap:4px;">
+          <button type="button" class="btn btn-secondary btn-sm" title="Move up" ${idx === 0 ? 'disabled' : ''} onclick="AssignmentsApp.movePhoto(${idx}, -1)">↑</button>
+          <button type="button" class="btn btn-secondary btn-sm" title="Move down" ${idx === files.length - 1 ? 'disabled' : ''} onclick="AssignmentsApp.movePhoto(${idx}, 1)">↓</button>
+          <button type="button" class="btn btn-secondary btn-sm" title="Rotate 90°" onclick="AssignmentsApp.rotatePhoto('${esc(f.id)}', ${(Number(f.rotation || 0) + 90) % 360})">↻</button>
+          <button type="button" class="btn btn-danger-soft btn-sm" title="Remove" onclick="AssignmentsApp.deletePhoto('${esc(f.id)}')">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderRubricRows() {
+    const list = $('rubricRowsList');
+    if (!currentBundle || currentBundle.reportType === 'mini') {
+      list.innerHTML = '';
+      return;
+    }
+    const rows = currentBundle.draft.rubric || currentBundle.pinnedTemplate[currentBundle.reportType].rubric || [];
+    list.innerHTML = rows.map((row, idx) => `
+      <div class="criterion-row">
+        <input type="text" class="input" maxlength="62" value="${esc(row[0])}" aria-label="Criterion ${idx + 1}" oninput="AssignmentsApp.onRubricChange(${idx}, 0, this.value)" />
+        <input type="number" class="input mono" min="1" max="100" value="${Number(row[1] || 2)}" aria-label="Maximum marks ${idx + 1}" oninput="AssignmentsApp.onRubricChange(${idx}, 1, this.value)" />
+      </div>
+    `).join('');
+  }
+
+  function renderReferencesList() {
+    const list = $('referencesList');
+    const refs = (currentBundle && currentBundle.draft.references) || [];
+    $('refsCountPill').textContent = `${refs.length} added`;
+    if (!refs.length) {
+      list.innerHTML = '<div style="font-size:0.75rem;color:var(--ink-secondary);">No manual citations added yet. AI mode also gathers verified web sources automatically.</div>';
+      return;
+    }
+    list.innerHTML = refs.map((r, idx) => `
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:start;padding:8px;border:1px solid var(--border);border-radius:10px;">
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <input type="text" class="input" placeholder="Citation title / author / source" value="${esc(r.citation || '')}" oninput="AssignmentsApp.onRefChange(${idx}, 'citation', this.value)" />
+          <input type="url" class="input mono" style="font-size:0.78rem;" placeholder="https://..." value="${esc(r.url || '')}" oninput="AssignmentsApp.onRefChange(${idx}, 'url', this.value)" />
+        </div>
+        <button type="button" class="btn btn-danger-soft btn-sm" onclick="AssignmentsApp.removeReference(${idx})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function renderPostGenEditor() {
+    const card = $('postGenEditorCard');
+    const plan = currentBundle && currentBundle.draft.reportPlan;
+    const notes = (currentBundle && currentBundle.draft.unresolvedQuestions) || [];
+    if (!plan || !Array.isArray(plan.body)) {
+      card.classList.add('hidden');
+      return;
+    }
+    card.classList.remove('hidden');
+
+    const uqBox = $('unresolvedQuestionsBox');
+    const uqList = $('unresolvedQuestionsList');
+    if (notes.length) {
+      uqBox.classList.remove('hidden');
+      uqList.innerHTML = notes.map(n => `<li>${esc(n)}</li>`).join('');
+    } else {
+      uqBox.classList.add('hidden');
+      uqList.innerHTML = '';
+    }
+
+    const host = $('proseEditorList');
+    let html = '';
+
+    if (currentBundle.reportType === 'mini' && Array.isArray(plan.abstract)) {
+      const absParas = plan.abstract
+        .map((blk, bi) => ({ blk, bi }))
+        .filter(x => Array.isArray(x.blk) && x.blk[0] === 'p');
+      if (absParas.length) {
+        html += `<div class="prose-page-card"><strong style="font-size:0.82rem;">Abstract</strong>`;
+        absParas.forEach(({ blk, bi }, idx) => {
+          html += `<textarea class="textarea" rows="3" aria-label="Abstract paragraph ${idx + 1}" oninput="AssignmentsApp.onPlanAbstractEdit(${bi}, this.value)">${esc(blk[1])}</textarea>`;
+        });
+        html += `</div>`;
+      }
+    }
+
+    plan.body.forEach((pg, pi) => {
+      const heading = pg[0] || `Section ${pi + 1}`;
+      const ch = pg[1] ? ` (${pg[1]})` : '';
+      const blocks = Array.isArray(pg[2]) ? pg[2] : [];
+      html += `<div class="prose-page-card"><strong style="font-size:0.82rem;">${esc(heading + ch)}</strong>`;
+      blocks.forEach((blk, bi) => {
+        if (!Array.isArray(blk)) return;
+        if (blk[0] === 'h') {
+          html += `<input type="text" class="input" style="font-weight:700;font-size:0.82rem;" value="${esc(blk[1])}" aria-label="Heading" oninput="AssignmentsApp.onPlanBlockEdit(${pi}, ${bi}, this.value)" />`;
+        } else if (blk[0] === 'p') {
+          html += `<textarea class="textarea" rows="3" aria-label="Paragraph" oninput="AssignmentsApp.onPlanBlockEdit(${pi}, ${bi}, this.value)">${esc(blk[1])}</textarea>`;
+        }
+      });
+      html += `</div>`;
+    });
+
+    host.innerHTML = html;
+  }
+
+  function hydrateFormFromBundle() {
+    if (!currentBundle) return;
+    const rt = currentBundle.reportType;
+    const d = currentBundle.draft;
+    const tpl = currentBundle.pinnedTemplate;
+    const isMini = rt === 'mini';
+    const isSem = rt === 'seminar';
 
     document.querySelectorAll('[data-rtype]').forEach(btn => {
       const active = btn.dataset.rtype === rt;
       btn.className = `btn ${active ? 'btn-primary' : 'btn-secondary'}`;
+      btn.setAttribute('aria-pressed', String(active));
     });
-    document.getElementById('duplicateDraftBtn').classList.remove('hidden');
 
-    // Template upgrade notice
-    const upg = document.getElementById('templateUpgradeBanner');
-    upg.classList.toggle('hidden', !currentBundle.hasTemplateUpdate);
+    selectedStyle = VALID_STYLES.includes(d.pdfStyle) ? d.pdfStyle : getSavedStylePref();
+    updateCoverThumbnails(rt);
+    updateStyleUI();
+
+    populateBranchDropdown(tpl);
+    populateYearDropdown();
+
+    $('fContentSource').value = d.contentSource || 'ai';
+    if (cfg && !cfg.aiConfigured) {
+      $('fContentSource').options[0].disabled = true;
+      if ($('fContentSource').value === 'ai') {
+        $('fContentSource').value = 'sample';
+        d.contentSource = 'sample';
+      }
+    }
+    $('fTopicInput').value = d.topicInput || d.title || '';
+    $('fBranchCode').value = d.branchCode || '';
+    priorBranch = d.branchCode || '';
+    $('fAcademicYear').value = d.academicYear || '';
+    $('fStudentName').value = d.studentName || '';
+    $('fRollNumber').value = d.rollNumber || '';
+    $('fDate').value = ddmmyyyyToIso(d.date);
+    $('fPlace').value = d.place || 'Ananthapuramu';
+    $('fGuideName').value = d.guideName || '';
+    $('fGuideDesig').value = d.guideDesignation || '';
+    $('fHodName').value = d.hodName || '';
+    $('fMiniCoordName').value = d.coordinatorName || '';
+    $('fAssessmentLabel').value = d.assessmentLabel || 'CAA';
+    $('fCourseCoord').value = d.coordinatorName || '';
+    $('fCourseTitle').value = d.courseTitle || '';
+    $('fCourseCode').value = d.courseCode || '';
+    $('fCourseType').value = d.courseType || 'Theory';
+    $('fClassLine').value = d.classLine || '';
+    $('fRegulation').value = d.regulation || 'SRIT R23';
+    $('fPresDate').value = ddmmyyyyToIso(d.presentationDate);
+    const durMatch = /\d+/.exec(String(d.durationValue || d.duration || ''));
+    $('fDurationVal').value = durMatch ? durMatch[0] : '';
+    $('fMode').value = d.mode || 'Offline';
+    $('fSdgsInput').value = Array.isArray(d.sdgs) ? d.sdgs.join(', ') : String(d.sdgs || '');
+    $('fNotes').value = d.notes || '';
 
     // Visibility per report type
-    const isMini = rt === 'mini';
-    const isSeminar = rt === 'seminar';
-    document.getElementById('branchSelectorWrap').classList.toggle('hidden', !isMini);
-    document.getElementById('topSelectorGrid').className = isMini ? 'form-grid cols-2' : 'form-grid';
-    document.getElementById('topicChapterWrap').classList.toggle('hidden', !isMini);
-    document.getElementById('datePlaceWrap').classList.toggle('hidden', isSeminar);
-    document.getElementById('seminarFieldsWrap').classList.toggle('hidden', !isSeminar);
-    document.getElementById('seminarPhotosCard').classList.toggle('hidden', !isSeminar);
-    document.getElementById('rubricEditorCard').classList.toggle('hidden', isMini);
-    document.getElementById('fDeptOverrideWrap').classList.toggle('hidden', isMini);
-    document.getElementById('fAssessWrap').classList.toggle('hidden', !isMini);
-    document.getElementById('miniOfficersWrap').classList.toggle('hidden', !isMini);
-    document.getElementById('guideFieldsWrap').classList.toggle('hidden', rt === 'caseStudy');
-    document.getElementById('createPptFromSeminarBtn').classList.toggle('hidden', !isSeminar);
+    $('datePlaceWrap').classList.toggle('hidden', isSem);
+    $('guideWrap').classList.toggle('hidden', rt === 'caseStudy');
+    $('miniStaffWrap').classList.toggle('hidden', !isMini);
+    $('courseFieldsWrap').classList.toggle('hidden', isMini);
+    $('seminarFieldsWrap').classList.toggle('hidden', !isSem);
+    $('rubricDetails').classList.toggle('hidden', isMini);
+    $('createPptFromSeminarBtn').classList.toggle('hidden', !isSem);
+    $('duplicateDraftBtn').classList.remove('hidden');
 
-    if (isMini) {
-      populateBranchDropdown();
-      renderBranchVmPreview(d.branchCode);
+    // Template upgrade banner
+    const upg = $('templateUpgradeBanner');
+    if (currentBundle.hasTemplateUpdate) {
+      $('templateUpgradeText').textContent = `Template rev ${currentBundle.latestTemplateRevision} is available (this draft is pinned to rev ${currentBundle.templateRevision}).`;
+      upg.classList.remove('hidden');
     } else {
-      document.getElementById('branchVmPreviewBox').classList.add('hidden');
+      upg.classList.add('hidden');
     }
 
-    // Bind Step 1 inputs
-    document.getElementById('fAcademicYear').value = d.academicYear || '';
-    document.getElementById('fTitle').value = d.title || '';
-    document.getElementById('fTopicChapterTitle').value = d.topicChapterTitle || '';
-    document.getElementById('fStudentName').value = d.studentName || '';
-    document.getElementById('fRollNumber').value = d.rollNumber || '';
-    document.getElementById('fYearOfStudy').value = d.yearOfStudy || '';
-    document.getElementById('fSemester').value = d.semester || '';
-    document.getElementById('fSection').value = d.section || '';
-    document.getElementById('fDate').value = dmyToIso(d.date);
-    document.getElementById('fPlace').value = d.place || '';
-    document.getElementById('fPresDate').value = dmyToIso(d.presentationDate);
-    document.getElementById('fDurationVal').value = d.durationValue || '';
-    document.getElementById('fDurationUnit').value = d.durationUnit || 'Minutes';
-    document.getElementById('fMode').value = d.mode || 'Offline';
-    document.getElementById('fNotes').value = d.notes || '';
-
-    document.getElementById('fCourseTitle').value = d.courseTitle || '';
-    document.getElementById('fCourseCode').value = d.courseCode || '';
-    document.getElementById('fCourseType').value = d.courseType || 'Theory';
-    document.getElementById('fRegulation').value = d.regulation || 'SRIT R23';
-    document.getElementById('fDepartment').value = d.department || '';
-    document.getElementById('fAssessmentLabel').value = d.assessmentLabel || 'CAA';
-    document.getElementById('fGuideName').value = d.guideName || '';
-    document.getElementById('fGuideQual').value = d.guideQualifications || '';
-    document.getElementById('fGuideDesig').value = d.guideDesignation || '';
-    document.getElementById('fCoordName').value = d.coordinatorName || '';
-    document.getElementById('fCoordQual').value = d.coordinatorQualifications || '';
-    document.getElementById('fCoordDesig').value = d.coordinatorDesignation || '';
-    document.getElementById('fHodName').value = d.hodName || '';
-    document.getElementById('fHodQual').value = d.hodQualifications || '';
-    document.getElementById('fHodDesig').value = d.hodDesignation || '';
-    document.getElementById('fPrincipalName').value = d.principalName || '';
-    document.getElementById('fChairName').value = d.chairpersonName || '';
-    document.getElementById('fSecName').value = d.secretaryName || '';
-
-    // SDGs
-    const selectedSdgs = new Set(d.sdgs || []);
-    document.querySelectorAll('#sdgMultiSelect .sdg-chip').forEach(ch => {
-      ch.classList.toggle('selected', selectedSdgs.has(ch.dataset.sdg));
-    });
-
-    // Style controls
-    const st = d.style || {};
-    document.getElementById('stFont').value = st.font || 'Times New Roman';
-    document.getElementById('stPaper').value = st.paper || currentBundle.pinnedTemplate[rt].paper || 'A4';
-    document.getElementById('stBodyPt').value = st.bodyPt || 12;
-    document.getElementById('stHeadingPt').value = st.headingPt || 16;
-    document.getElementById('stSubPt').value = st.subheadingPt || 14;
-
-    renderSectionsEditor();
-    renderReferencesEditor();
-    renderRubricEditor();
-    renderSeminarPhotos();
-    renderLivePreview();
-    setStep(currentStep);
-    loadCourseOfferings();
-  }
-
-  function getSortedMissions(missionObj) {
-    return Object.keys(missionObj || {})
-      .sort((a, b) => (parseInt(a.replace(/\D/g, ''), 10) || 99) - (parseInt(b.replace(/\D/g, ''), 10) || 99))
-      .map(k => ({ key: k, label: k.replace(/^DM(\d+)$/i, 'DM $1'), text: missionObj[k] }));
-  }
-
-  async function renderBranchVmPreview(branchCode) {
-    const box = document.getElementById('branchVmPreviewBox');
-    if (!branchCode) {
-      box.innerHTML = '';
-      box.classList.add('hidden');
-      return;
-    }
-    const seq = ++branchReqSeq;
-    const pinned = currentBundle.pinnedTemplate;
-    const rec = pinned.branches[branchCode];
-    if (!rec) {
-      box.innerHTML = '';
-      box.classList.add('hidden');
-      return;
-    }
-    // Render immediately from server-pinned template record (never calls AI!)
-    const dms = getSortedMissions(rec.mission);
-    if (seq !== branchReqSeq) return;
-    box.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <h4>${esc(rec.department)} — Official Vision &amp; Mission (Read-Only)</h4>
-        <span class="pill pill-accent">${esc(branchCode)} · ${dms.length} Missions</span>
-      </div>
-      <div><strong>VISION:</strong> ${esc(rec.vision)}</div>
-      <div>
-        <strong>MISSION:</strong>
-        <ul class="vm-list" style="margin-top:4px;">
-          ${dms.map(m => `<li><strong>${esc(m.label)}:</strong> ${esc(m.text)}</li>`).join('')}
-        </ul>
-      </div>
-    `;
-    box.classList.remove('hidden');
-  }
-
-  async function onBranchChange(newCode) {
-    if (!currentBundle) return;
-    const code = newCode || null;
-    // Cancel any in-flight preview for the previous branch (stale response protection!)
-    if (previewAbort) { previewAbort.abort(); previewAbort = null; }
-    previewReqSeq += 1;
-    cachedPaginated = null;
-
-    const d = currentBundle.draft;
-    d.branchCode = code;
-    if (code && currentBundle.pinnedTemplate.branches[code]) {
-      d.department = currentBundle.pinnedTemplate.branches[code].department;
+    // CAD HOD note
+    const refHods = (cfg && cfg.referenceHods) || {};
+    if (isMini && d.branchCode && refHods[d.branchCode]) {
+      $('hodNote').textContent = `Prefilled from the SRIT ${d.branchCode} reference (${refHods[d.branchCode]}). Verify current appointment before submission.`;
     } else {
-      d.department = '';
+      $('hodNote').textContent = 'Enter the HOD’s name with title. Only Guide and HOD names change in the locked 6-paragraph acknowledgement.';
     }
-    // Clear stale branch-specific coordinator & HOD prefills (preserve student details, academicYear, topic, prose, dates, images, formatting!)
-    d.coordinatorName = '';
-    d.coordinatorQualifications = '';
-    d.coordinatorDesignation = '';
-    d.hodName = '';
-    d.hodQualifications = '';
-    d.hodDesignation = '';
 
-    document.getElementById('fCoordName').value = '';
-    document.getElementById('fCoordQual').value = '';
-    document.getElementById('fCoordDesig').value = '';
-    document.getElementById('fHodName').value = '';
-    document.getElementById('fHodQual').value = '';
-    document.getElementById('fHodDesig').value = '';
-    document.getElementById('errBranchCode').classList.add('hidden');
-
-    renderBranchVmPreview(code);
-    renderLivePreview();
-    scheduleSave();
-    loadCourseOfferings();
+    updateModeUI();
+    updatePageRangeUI();
+    renderBranchVmPreview(d.branchCode);
+    renderPhotosList();
+    renderRubricRows();
+    renderReferencesList();
+    renderPostGenEditor();
+    loadOfferingsDropdown();
   }
 
-  function onFieldChange(field, value) {
-    if (!currentBundle) return;
-    cachedPaginated = null;
-    currentBundle.draft[field] = value;
-    if (field === 'academicYear') {
-      document.getElementById('errAcademicYear').classList.add('hidden');
-      loadCourseOfferings();
-    }
-    if (field === 'title') document.getElementById('errTitle').classList.add('hidden');
-    if (field === 'rollNumber') document.getElementById('errRollNumber').classList.add('hidden');
-    renderLivePreview();
-    scheduleSave();
-  }
-
-  function onDateInput(field, isoVal) {
-    onFieldChange(field, isoToDmy(isoVal));
-  }
-
-  function onDurationChange() {
-    const v = document.getElementById('fDurationVal').value.trim();
-    const u = document.getElementById('fDurationUnit').value;
-    currentBundle.draft.durationValue = v;
-    currentBundle.draft.durationUnit = u;
-    currentBundle.draft.duration = v ? `${v} ${u}` : '';
-    cachedPaginated = null;
-    renderLivePreview();
-    scheduleSave();
-  }
-
-  function toggleSdg(code) {
-    const arr = currentBundle.draft.sdgs || [];
-    const idx = arr.indexOf(code);
-    if (idx >= 0) arr.splice(idx, 1);
-    else arr.push(code);
-    arr.sort((a, b) => parseInt(a.replace(/\D/g, ''), 10) - parseInt(b.replace(/\D/g, ''), 10));
-    currentBundle.draft.sdgs = arr;
-    document.querySelectorAll('#sdgMultiSelect .sdg-chip').forEach(ch => {
-      ch.classList.toggle('selected', arr.includes(ch.dataset.sdg));
-    });
-    cachedPaginated = null;
-    renderLivePreview();
-    scheduleSave();
-  }
-
-  function onStyleChange(key, value) {
-    currentBundle.draft.style = currentBundle.draft.style || {};
-    currentBundle.draft.style[key] = value;
-    cachedPaginated = null;
-    renderLivePreview();
-    scheduleSave();
-  }
-
-  function resetStyle() {
-    const tpl = currentBundle.pinnedTemplate;
-    currentBundle.draft.style = {
-      ...tpl.reportStyle,
-      paper: tpl[currentBundle.reportType].paper || 'A4',
-    };
-    cachedPaginated = null;
-    renderAll();
-    scheduleSave();
-  }
-
-  function applySavedProfile() {
-    const p = SRITTools.me && SRITTools.me.profile;
-    if (!p || !p.consentToReuse) return;
-    const d = currentBundle.draft;
-    if (p.name) d.studentName = p.name;
-    if (p.rollNumber) d.rollNumber = p.rollNumber;
-    if (p.yearOfStudy) d.yearOfStudy = p.yearOfStudy;
-    if (p.semester) d.semester = p.semester;
-    if (p.section) d.section = p.section;
-    // Note: Academic Year is NEVER inferred from profile; for Mini Project, branch is suggested only via hint
-    renderAll();
-    if (currentBundle.reportType === 'mini' && p.branchCode && !d.branchCode) {
-      setGlobalAlert(`Profile applied. Your profile suggests branch ${p.branchCode} — please explicitly select Branch and Academic Year.`, false);
-    } else {
-      setGlobalAlert('Private profile applied. Select Academic Year explicitly for this report.', false);
-    }
-    scheduleSave();
-  }
-
-  async function loadCourseOfferings() {
-    if (!currentBundle) return;
-    const b = currentBundle.draft.branchCode || '';
-    const y = currentBundle.draft.academicYear || '';
-    const qs = new URLSearchParams();
-    if (b) qs.set('branchCode', b);
-    if (y) qs.set('academicYear', y);
+  async function loadOfferingsDropdown() {
+    if (!currentBundle || currentBundle.reportType === 'mini') return;
     try {
-      const res = await fetch(`/api/tools/course-offerings?${qs}`, { credentials: 'same-origin' });
+      const qs = new URLSearchParams();
+      if (currentBundle.draft.branchCode) qs.set('branchCode', currentBundle.draft.branchCode);
+      if (currentBundle.draft.academicYear) qs.set('academicYear', currentBundle.draft.academicYear);
+      const res = await fetch('/api/tools/course-offerings?' + qs.toString(), { credentials: 'same-origin' });
       if (!res.ok) return;
       const data = await res.json();
-      cachedOfferings = data.offerings || [];
-      const sel = document.getElementById('fOfferingSelect');
-      sel.innerHTML = '<option value="">Manual entry</option>' +
-        cachedOfferings.map(o => `<option value="${o.id}">${esc(o.courseCode)} — ${esc(o.courseTitle)} (${esc(o.academicYear)})</option>`).join('');
-    } catch (e) {}
-  }
-
-  function applyCourseOffering(idStr) {
-    const off = cachedOfferings.find(o => String(o.id) === String(idStr));
-    if (!off) return;
-    const d = currentBundle.draft;
-    d.courseCode = off.courseCode;
-    d.courseTitle = off.courseTitle;
-    d.courseType = off.courseType;
-    d.regulation = off.regulation;
-    d.assessmentLabel = off.assessmentLabel || 'CAA';
-    d.guideName = off.guideName;
-    d.guideQualifications = off.guideQualifications;
-    d.guideDesignation = off.guideDesignation;
-    d.coordinatorName = off.coordinatorName;
-    d.coordinatorQualifications = off.coordinatorQualifications;
-    d.coordinatorDesignation = off.coordinatorDesignation;
-    d.hodName = off.hodName;
-    d.hodQualifications = off.hodQualifications;
-    d.hodDesignation = off.hodDesignation;
-    d.principalName = off.principalName;
-    d.chairpersonName = off.chairpersonName;
-    d.secretaryName = off.secretaryName;
-    cachedPaginated = null;
-    renderAll();
-    scheduleSave();
+      offeringsCache = data.offerings || [];
+      const wrap = $('offeringSelectWrap');
+      const sel = $('fOfferingSelect');
+      if (!offeringsCache.length) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      sel.innerHTML = '<option value="">Manual entry</option>';
+      offeringsCache.forEach(o => {
+        sel.add(new Option(`${o.courseCode} — ${o.courseTitle} (${o.academicYear})`, String(o.id)));
+      });
+    } catch {}
   }
 
   function scheduleSave() {
-    setSavePill('Saving...', 'pill-warn');
+    if (!currentBundle) return;
+    setSavePill('Unsaved…');
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveNow, 450);
+    saveTimer = setTimeout(() => { saveNow(); }, 450);
   }
 
   async function saveNow() {
-    if (!currentBundle) return true;
+    if (!currentBundle) return false;
     clearTimeout(saveTimer);
+    setSavePill('Saving…');
     try {
       const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}`, {
         method: 'PUT',
@@ -455,760 +583,808 @@ const AssignmentsApp = (() => {
         body: JSON.stringify({ draft: currentBundle.draft }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || 'Save failed.');
+      if (!res.ok) {
+        setSavePill('Save error', 'warn');
+        setGlobalAlert(typeof data.detail === 'string' ? data.detail : 'Could not save draft.');
+        return false;
+      }
       currentBundle = data;
-      setSavePill('Saved', 'pill-safe');
+      setSavePill('Saved', 'ok');
       return true;
-    } catch (e) {
-      setSavePill('Unsaved', 'pill-danger');
-      setGlobalAlert(e.message || 'Could not save draft.');
+    } catch {
+      setSavePill('Offline', 'warn');
       return false;
     }
   }
 
-  function getSectionDefinitions() {
-    const rt = currentBundle.reportType;
-    const tpl = currentBundle.pinnedTemplate;
-    if (rt === 'mini') {
-      return [
-        { id: 'abstract', label: 'Abstract (summarize chapters after drafting)' },
-        { id: 'ch1_1', label: '1.1 Overview' },
-        { id: 'ch1_2', label: '1.2 Core Concepts' },
-        { id: 'ch1_3', label: '1.3 Types and Components' },
-        { id: 'ch1_4', label: '1.4 Applications' },
-        { id: 'ch1_5', label: '1.5 SDGs Addressed' },
-        { id: 'ch2_1', label: '2.1 Literature Survey' },
-        { id: 'ch2_2', label: '2.2 Need for the Study' },
-        { id: 'ch2_3', label: '2.3 Topic Review I' },
-        { id: 'ch2_4', label: '2.4 Topic Review II' },
-        { id: 'ch3_1', label: '3.1 Architecture & Components' },
-        { id: 'ch3_2', label: '3.2 Working Method' },
-        { id: 'ch3_3', label: '3.3 Design Details & Diagram' },
-        { id: 'ch3_4', label: '3.4 Practical Considerations' },
-        { id: 'ch4_1', label: '4.1 Operation Workflow' },
-        { id: 'ch4_2', label: '4.2 Worked Example' },
-        { id: 'ch4_3', label: '4.3 Performance and Efficiency' },
-        { id: 'ch4_4', label: '4.4 Advantages and Limitations' },
-        { id: 'conclusion', label: 'Conclusion' },
-      ];
-    }
-    const list = rt === 'caseStudy' ? tpl.caseStudy.sections : tpl.seminar.sections;
-    return list.map((lbl, idx) => ({
-      id: lbl.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''),
-      label: `${idx + 1}. ${lbl}`,
-    }));
-  }
-
-  function renderSectionsEditor() {
-    const host = document.getElementById('sectionsEditorList');
-    const defs = getSectionDefinitions();
-    const secs = currentBundle.draft.sections || {};
-    const hist = currentBundle.draft.sectionHistory || {};
-
-    let filled = 0;
-    host.innerHTML = defs.map(def => {
-      const s = secs[def.id] || { paragraphs: [], bullets: [] };
-      const paraText = (s.paragraphs || []).join('\n\n');
-      const bulletText = (s.bullets || []).join('\n');
-      const hasContent = !!(paraText.trim() || bulletText.trim());
-      if (hasContent) filled += 1;
-      const canUndo = !!(hist[def.id] && hist[def.id].length > 0);
-      return `
-        <div style="border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong style="font-size:0.86rem;">${esc(s.title ? `${def.label} — ${s.title}` : def.label)}</strong>
-            <div style="display:flex;gap:6px;align-items:center;">
-              <span class="pill ${hasContent ? 'pill-safe' : ''}">${hasContent ? 'Filled' : 'Empty'}</span>
-              ${canUndo ? `<button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.undoSection('${esc(def.id)}')">Undo</button>` : ''}
-              <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.regenerateSection('${esc(def.id)}', '${esc(def.label)}')">Regenerate</button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="sec_p_${esc(def.id)}">Paragraphs (separate with a blank line)</label>
-            <textarea id="sec_p_${esc(def.id)}" class="textarea" oninput="AssignmentsApp.onSectionTextChange('${esc(def.id)}', 'paragraphs', this.value)">${esc(paraText)}</textarea>
-          </div>
-          <div class="field">
-            <label for="sec_b_${esc(def.id)}">Optional Bullet Points (one per line)</label>
-            <textarea id="sec_b_${esc(def.id)}" class="textarea" style="min-height:64px;" oninput="AssignmentsApp.onSectionTextChange('${esc(def.id)}', 'bullets', this.value)">${esc(bulletText)}</textarea>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    document.getElementById('sectionProgressText').textContent = `${filled} of ${defs.length} sections completed`;
-
-    const uq = currentBundle.draft.unresolvedQuestions || [];
-    const uqBox = document.getElementById('unresolvedQuestionsBox');
-    uqBox.classList.toggle('hidden', uq.length === 0);
-    document.getElementById('unresolvedQuestionsList').innerHTML = uq.map(q => `<li>${esc(q)}</li>`).join('');
-  }
-
-  function onSectionTextChange(sid, field, val) {
-    currentBundle.draft.sections = currentBundle.draft.sections || {};
-    currentBundle.draft.sections[sid] = currentBundle.draft.sections[sid] || { paragraphs: [], bullets: [] };
-    if (field === 'paragraphs') {
-      currentBundle.draft.sections[sid].paragraphs = val.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
-    } else {
-      currentBundle.draft.sections[sid].bullets = val.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-    }
-    cachedPaginated = null;
-    renderLivePreview();
-    scheduleSave();
-  }
-
-  function renderReferencesEditor() {
-    const refs = currentBundle.draft.references || [];
-    const host = document.getElementById('referencesList');
-    if (refs.length === 0) {
-      host.innerHTML = '<div class="field-hint">No references yet. Click "+ Add Source" to add real textbooks, papers, or verified websites.</div>';
-      return;
-    }
-    host.innerHTML = refs.map((r, idx) => `
-      <div class="form-grid cols-2" style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle);">
-        <div class="field">
-          <label>Citation #${idx + 1}</label>
-          <input type="text" class="input" value="${esc(r.citation || '')}" placeholder="Author, Title, Publisher, Year" oninput="AssignmentsApp.updateRef(${idx}, 'citation', this.value)" />
-        </div>
-        <div class="field">
-          <label>URL &amp; Verification Status</label>
-          <div style="display:flex;gap:6px;">
-            <input type="url" class="input" value="${esc(r.url || '')}" placeholder="https://..." oninput="AssignmentsApp.updateRef(${idx}, 'url', this.value)" />
-            <select class="select" style="width:128px;flex-shrink:0;" onchange="AssignmentsApp.updateRef(${idx}, 'status', this.value)">
-              <option value="student-entered" ${r.status === 'student-entered' ? 'selected' : ''}>Student</option>
-              <option value="verified" ${r.status === 'verified' ? 'selected' : ''}>Verified</option>
-              <option value="unverified" ${r.status === 'unverified' ? 'selected' : ''}>Needs check</option>
-            </select>
-            <button type="button" class="btn btn-danger-soft btn-sm" onclick="AssignmentsApp.removeRef(${idx})">✕</button>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function addReference() {
-    currentBundle.draft.references = currentBundle.draft.references || [];
-    currentBundle.draft.references.push({ id: `src_${Date.now()}`, citation: '', url: '', status: 'student-entered' });
-    renderReferencesEditor();
-    scheduleSave();
-  }
-
-  function updateRef(idx, key, val) {
-    if (!currentBundle.draft.references[idx]) return;
-    currentBundle.draft.references[idx][key] = val;
-    cachedPaginated = null;
-    renderLivePreview();
-    scheduleSave();
-  }
-
-  function removeRef(idx) {
-    currentBundle.draft.references.splice(idx, 1);
-    cachedPaginated = null;
-    renderReferencesEditor();
-    renderLivePreview();
-    scheduleSave();
-  }
-
-  function renderRubricEditor() {
-    if (currentBundle.reportType === 'mini') return;
-    const rubric = currentBundle.draft.rubric || currentBundle.pinnedTemplate[currentBundle.reportType].rubric || [];
-    const host = document.getElementById('rubricRowsList');
-    host.innerHTML = rubric.map((row, idx) => `
-      <div style="display:grid;grid-template-columns:1fr 84px;gap:8px;">
-        <input type="text" class="input" value="${esc(row[0] || '')}" oninput="AssignmentsApp.updateRubric(${idx}, 0, this.value)" aria-label="Criterion ${idx + 1}" />
-        <input type="number" min="1" max="20" class="input mono" value="${esc(row[1] ?? 2)}" oninput="AssignmentsApp.updateRubric(${idx}, 1, Number(this.value))" aria-label="Max Marks ${idx + 1}" />
-      </div>
-    `).join('');
-  }
-
-  function updateRubric(idx, col, val) {
-    const r = currentBundle.draft.rubric || JSON.parse(JSON.stringify(currentBundle.pinnedTemplate[currentBundle.reportType].rubric));
-    r[idx][col] = val;
-    r[idx][2] = null; // Marks obtained ALWAYS blank
-    currentBundle.draft.rubric = r;
-    cachedPaginated = null;
-    renderLivePreview();
-    scheduleSave();
-  }
-
-  function resetRubric() {
-    currentBundle.draft.rubric = JSON.parse(JSON.stringify(currentBundle.pinnedTemplate[currentBundle.reportType].rubric));
-    renderRubricEditor();
-    renderLivePreview();
-    scheduleSave();
-  }
-
-  // ==================== SEMINAR PHOTO MANAGER ====================
-  function renderSeminarPhotos() {
-    if (currentBundle.reportType !== 'seminar') return;
-    const files = (currentBundle.files || []).filter(f => f.kind === 'seminar_photo');
-    const host = document.getElementById('seminarPhotosList');
-    if (files.length === 0) {
-      host.innerHTML = '<div style="border:1.5px dashed var(--border-strong);border-radius:12px;padding:18px;text-align:center;font-size:0.8rem;color:var(--ink-muted);">No seminar photos uploaded yet. Empty photo areas are automatically omitted from the Word document.</div>';
-      return;
-    }
-    host.innerHTML = files.map((f, idx) => `
-      <div style="display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface-subtle);flex-wrap:wrap;">
-        <img src="${esc(f.url)}?r=${f.rotation}" alt="${esc(f.caption || f.originalName)}" style="width:92px;height:70px;object-fit:cover;border-radius:8px;transform:rotate(${f.rotation}deg);" />
-        <div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:8px;">
-          <input type="text" class="input" style="min-height:36px;padding:6px 10px;font-size:0.8rem;" placeholder="Optional photo caption" value="${esc(f.caption || '')}" onchange="AssignmentsApp.updatePhoto('${esc(f.id)}', {caption: this.value})" />
-          <label style="display:flex;align-items:center;gap:6px;font-size:0.76rem;cursor:pointer;">
-            <input type="checkbox" ${f.isGeotagged ? 'checked' : ''} onchange="AssignmentsApp.updatePhoto('${esc(f.id)}', {isGeotagged: this.checked})" />
-            <span>Identify as Geotagged Photo (uses "Geo tagged Photos" heading)</span>
-          </label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.updatePhoto('${esc(f.id)}', {rotation: (${f.rotation} + 90) % 360})">Rotate 90°</button>
-            ${idx > 0 ? `<button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.movePhoto(${idx}, -1)">↑</button>` : ''}
-            ${idx < files.length - 1 ? `<button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.movePhoto(${idx}, 1)">↓</button>` : ''}
-            <button type="button" class="btn btn-danger-soft btn-sm" onclick="AssignmentsApp.deletePhoto('${esc(f.id)}')">Remove</button>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  async function uploadPhotos(ev) {
-    const fileList = Array.from(ev.target.files || []);
-    if (!fileList.length || !currentBundle) return;
-    await saveNow();
-    for (const file of fileList) {
-      const fd = new FormData();
-      fd.append('file', file);
-      fd.append('kind', 'seminar_photo');
-      const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/files`, {
-        method: 'POST', credentials: 'same-origin', body: fd,
+  async function createFreshDraft(reportType, duplicateFromId = null) {
+    setGlobalAlert('');
+    invalidatePreview();
+    setSavePill('Creating…');
+    const styleToUse = getSavedStylePref();
+    try {
+      const res = await fetch('/api/tools/assignments/drafts', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reportType, duplicateFromId, pdfStyle: styleToUse }),
       });
       const data = await res.json();
-      if (!res.ok) { setGlobalAlert(data.detail || 'Photo upload failed.'); break; }
-      currentBundle.files = data.files;
+      if (!res.ok) throw new Error(data.detail || 'Could not create draft.');
+      currentBundle = data;
+      try { sessionStorage.setItem(ACTIVE_DRAFT_KEY, currentBundle.id); } catch {}
+      hydrateFormFromBundle();
+      setSavePill('Ready', 'ok');
+    } catch (e) {
+      setGlobalAlert(e.message || 'Could not create draft.');
+      setSavePill('Error', 'warn');
     }
-    ev.target.value = '';
-    cachedPaginated = null;
-    renderSeminarPhotos();
-    renderLivePreview();
   }
 
-  async function updatePhoto(fid, patch) {
-    const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/files/${fid}`, {
-      method: 'PATCH', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(patch),
-    });
-    const data = await res.json();
-    if (res.ok) { currentBundle.files = data.files; cachedPaginated = null; renderSeminarPhotos(); renderLivePreview(); }
+  function canAutoRestorePreview(bundle) {
+    if (!bundle || !bundle.draft || !bundle.draft.reportPlan) return false;
+    const d = bundle.draft;
+    if (!d.topicInput || !d.branchCode || !d.academicYear || !d.studentName || !d.rollNumber) return false;
+    if (bundle.reportType === 'mini') return Boolean(d.guideName && d.hodName);
+    return Boolean(d.courseTitle && d.courseCode && d.coordinatorName);
   }
 
-  async function movePhoto(idx, delta) {
-    const files = (currentBundle.files || []).filter(f => f.kind === 'seminar_photo');
-    const target = idx + delta;
-    if (target < 0 || target >= files.length) return;
-    [files[idx], files[target]] = [files[target], files[idx]];
-    const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/files/reorder`, {
-      method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ fileIds: files.map(f => f.id) }),
-    });
-    const data = await res.json();
-    if (res.ok) { currentBundle.files = data.files; cachedPaginated = null; renderSeminarPhotos(); renderLivePreview(); }
-  }
-
-  async function deletePhoto(fid) {
-    const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/files/${fid}`, {
-      method: 'DELETE', credentials: 'same-origin',
-    });
-    const data = await res.json();
-    if (res.ok) { currentBundle.files = data.files; cachedPaginated = null; renderSeminarPhotos(); renderLivePreview(); }
-  }
-
-  // ==================== VALIDATION & AI DRAFTING ====================
-  function validateRequiredClient() {
-    const d = currentBundle.draft;
-    let ok = true;
-    if (currentBundle.reportType === 'mini' && !d.branchCode) {
-      const el = document.getElementById('errBranchCode');
-      el.textContent = 'Please select a Branch.';
-      el.classList.remove('hidden');
-      ok = false;
-    }
-    if (!d.academicYear) {
-      const el = document.getElementById('errAcademicYear');
-      el.textContent = 'Please select an Academic Year (YYYY-YYYY).';
-      el.classList.remove('hidden');
-      ok = false;
-    }
-    if (!(d.title || '').trim()) {
-      const el = document.getElementById('errTitle');
-      el.textContent = 'Please enter a Report Title / Topic.';
-      el.classList.remove('hidden');
-      ok = false;
-    }
-    return ok;
-  }
-
-  async function generateDraftAI() {
+  async function loadExistingDraft(draftId) {
     setGlobalAlert('');
-    if (!validateRequiredClient()) { setStep(1); return; }
-    if (!(await saveNow())) return;
-
-    const btn = document.getElementById('aiGenerateBtn');
-    const cancelBtn = document.getElementById('aiCancelBtn');
-    const notice = document.getElementById('aiNoticeBox');
-    btn.disabled = true;
-    cancelBtn.classList.remove('hidden');
-    notice.className = 'alert alert-info';
-    notice.textContent = 'Generating undergraduate engineering sections from your topic & notes (personal details and institutional templates are excluded from AI)...';
-    notice.classList.remove('hidden');
-
-    aiAbort = new AbortController();
+    invalidatePreview();
     try {
-      const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/generate`, {
-        method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          length: document.getElementById('aiLengthSelect').value,
-          notes: currentBundle.draft.notes || '',
-        }),
-        signal: aiAbort.signal,
+      const res = await fetch(`/api/tools/assignments/drafts/${draftId}`, {
+        credentials: 'same-origin',
+        cache: 'no-store',
       });
-      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return false;
+      currentBundle = await res.json();
+      try { sessionStorage.setItem(ACTIVE_DRAFT_KEY, currentBundle.id); } catch {}
+      hydrateFormFromBundle();
+      setSavePill('Loaded', 'ok');
+      if (canAutoRestorePreview(currentBundle)) {
+        executeRender('rerender');
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async function executeRender(action) {
+    if (!currentBundle) return;
+    setGlobalAlert('');
+    const saved = await saveNow();
+    if (!saved) return;
+
+    invalidatePreview();
+    const myVersion = renderVersion;
+    activeAbort = new AbortController();
+    const signal = activeAbort.signal;
+
+    $('generatePdfBtn').disabled = true;
+    $('tryExampleBtn').disabled = true;
+    $('cancelGenerateBtn').classList.remove('hidden');
+    const isAI = action === 'generate' && currentBundle.draft.contentSource === 'ai';
+    const stageMsg = action === 'rerender'
+      ? 'Re-rendering Modern, SRIT Classic & SRIT Original PDFs from your edited content…'
+      : isAI
+        ? 'Drafting structured sections, visuals & verified sources, then rendering all 3 PDF styles…'
+        : 'Rendering Modern, SRIT Classic & SRIT Original PDFs…';
+    setFormStatus(stageMsg, false);
+    $('pdfEmptyTitle').textContent = 'Preparing your A4 PDFs';
+    $('pdfEmptyText').textContent = stageMsg;
+
+    try {
+      const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/render-pdf`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        signal,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action,
+          style: selectedStyle,
+          includeAll: true,
+          includeInlinePages: false,
+        }),
+      });
+      const data = await res.json();
+      if (myVersion !== renderVersion) return; // Ignore stale/canceled job!
       if (!res.ok) {
-        const msg = (data.detail && data.detail.message) || data.detail || `AI generation failed (${res.status}).`;
+        const msg = typeof data.detail === 'string'
+          ? data.detail
+          : (data.detail && data.detail.message) || 'Could not render the PDF.';
         throw new Error(msg);
       }
-      currentBundle = data;
-      notice.className = 'alert alert-safe';
-      notice.textContent = `Drafted ${(data.generatedSectionIds || []).length} sections cleanly. Review and edit any section below.`;
-      renderSectionsEditor();
-      renderLivePreview();
-    } catch (e) {
-      if (e.name === 'AbortError') {
-        notice.className = 'alert alert-warn';
-        notice.textContent = 'Generation cancelled. Your existing draft was preserved.';
-      } else {
-        notice.className = 'alert alert-error';
-        notice.textContent = e.message;
-      }
+      currentBundle.draft = data.draft;
+      currentBundle.revisionHash = data.revisionHash;
+      renderBundle = data;
+      updateModeUI();
+      renderPostGenEditor();
+      displayRenderedPDF(false);
+      setFormStatus('All three PDF styles are ready. Review every page, details, and citations before submitting.', false);
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      if (myVersion !== renderVersion) return;
+      invalidatePreview(err.message || 'Could not render the PDF.');
+      $('pdfEmptyTitle').textContent = 'PDF unavailable';
+      setFormStatus(err.message || 'Could not render the PDF.', true);
+      setGlobalAlert(err.message || 'Could not render the PDF.');
     } finally {
-      btn.disabled = false;
-      cancelBtn.classList.add('hidden');
-      aiAbort = null;
+      if (myVersion === renderVersion) {
+        $('generatePdfBtn').disabled = false;
+        $('tryExampleBtn').disabled = false;
+        $('cancelGenerateBtn').classList.add('hidden');
+        activeAbort = null;
+      }
     }
   }
 
-  function cancelAI() {
-    if (aiAbort) aiAbort.abort();
-  }
+  window.AssignmentsApp = {
+    zoom: 100,
+    currentPageIndex: 0,
 
-  async function regenerateSection(sectionId, label) {
-    setGlobalAlert('');
-    if (!validateRequiredClient()) { setStep(1); return; }
-    if (!(await saveNow())) return;
-    const guidance = prompt(`Optional focus for regenerating "${label}" (leave blank for standard refresh):`) || '';
-    const notice = document.getElementById('aiNoticeBox');
-    notice.className = 'alert alert-info';
-    notice.textContent = `Regenerating "${label}"...`;
-    notice.classList.remove('hidden');
-    try {
-      const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/regenerate-section`, {
-        method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sectionId,
-          length: document.getElementById('aiLengthSelect').value,
-          guidance,
-        }),
+    async init() {
+      window.SRITTools.mountHeader('assignments');
+      window.SRITTools.onIdentityChange = me => {
+        const isAuthor = Boolean(me && me.isAuthor);
+        $('openTemplateEditorBtn').classList.toggle('hidden', !isAuthor);
+        const hasProfile = Boolean(me && me.profile && (me.profile.name || me.profile.rollNumber));
+        $('applyProfileBtn').classList.toggle('hidden', !hasProfile);
+      };
+
+      if (document.fullscreenEnabled) {
+        $('pdfFullBtn').classList.remove('hidden');
+        document.addEventListener('fullscreenchange', () => {
+          $('pdfFullBtn').textContent = document.fullscreenElement === $('pdfViewerCard') ? 'Exit fullscreen' : 'Fullscreen';
+        });
+      }
+
+      $('pdfStage').addEventListener('scroll', () => {
+        if (!renderBundle) return;
+        const figs = $('pdfPagesWrap').children;
+        let i = 0;
+        for (const fig of figs) {
+          if (fig.offsetTop <= $('pdfStage').scrollTop + 100) i++;
+          else break;
+        }
+        const idx = Math.max(0, i - 1);
+        AssignmentsApp.currentPageIndex = idx;
+        $('pdfPageJump').value = String(idx);
+        updatePrevNextDisabled();
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error((data.detail && data.detail.message) || data.detail || 'Section regeneration failed.');
-      pendingRegen = data;
-      notice.classList.add('hidden');
-      document.getElementById('regenDiffTitle').textContent = `Compare Regenerated Section — ${label}`;
-      document.getElementById('diffOldContent').innerHTML = formatSectionDiffHtml(data.previous);
-      document.getElementById('diffNewContent').innerHTML = formatSectionDiffHtml(data.candidate);
-      document.getElementById('regenDiffModal').classList.remove('hidden');
-    } catch (e) {
-      notice.className = 'alert alert-error';
-      notice.textContent = e.message;
-    }
-  }
 
-  function formatSectionDiffHtml(sec) {
-    if (!sec) return '<em>Empty</em>';
-    const ps = (sec.paragraphs || []).map(p => `<p style="margin:0 0 8px;">${esc(p)}</p>`).join('');
-    const bs = (sec.bullets || []).length ? `<ul style="margin:0;padding-left:18px;">${sec.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : '';
-    return ps + bs || '<em>Empty</em>';
-  }
+      try {
+        const [cfgRes] = await Promise.all([
+          fetch('/api/tools/assignments/config', { credentials: 'same-origin', cache: 'no-store' }),
+          window.SRITTools.loadMe(),
+        ]);
+        if (!cfgRes.ok) throw new Error('Could not load Assignment Generator configuration.');
+        cfg = await cfgRes.json();
+        selectedStyle = getSavedStylePref();
+        updateStyleUI();
 
-  function acceptRegenCandidate() {
-    if (!pendingRegen || !currentBundle) return;
-    const { sectionId, previous, candidate } = pendingRegen;
-    currentBundle.draft.sectionHistory = currentBundle.draft.sectionHistory || {};
-    currentBundle.draft.sectionHistory[sectionId] = currentBundle.draft.sectionHistory[sectionId] || [];
-    currentBundle.draft.sectionHistory[sectionId].push(previous);
-    currentBundle.draft.sections[sectionId] = candidate;
-    pendingRegen = null;
-    closeModal('regenDiffModal');
-    cachedPaginated = null;
-    renderSectionsEditor();
-    renderLivePreview();
-    scheduleSave();
-  }
+        // Check URL ?draft= or sessionStorage restore
+        const params = new URLSearchParams(window.location.search);
+        const urlDraft = params.get('draft');
+        let restored = false;
+        if (urlDraft) {
+          restored = await loadExistingDraft(urlDraft);
+        } else {
+          let prevId = null;
+          try { prevId = sessionStorage.getItem(ACTIVE_DRAFT_KEY); } catch {}
+          if (prevId) restored = await loadExistingDraft(prevId);
+        }
+        if (!restored) {
+          await createFreshDraft('mini');
+        }
+      } catch (e) {
+        setGlobalAlert(e.message || 'Initialization failed.');
+      }
+    },
 
-  function undoSection(sectionId) {
-    const hist = currentBundle.draft.sectionHistory && currentBundle.draft.sectionHistory[sectionId];
-    if (!hist || !hist.length) return;
-    currentBundle.draft.sections[sectionId] = hist.pop();
-    cachedPaginated = null;
-    renderSectionsEditor();
-    renderLivePreview();
-    scheduleSave();
-  }
+    selectStyle(style, persist = false) {
+      if (!VALID_STYLES.includes(style)) return;
+      const changed = selectedStyle !== style;
+      selectedStyle = style;
+      if (persist) saveStylePref(style);
+      updateStyleUI();
+      if (currentBundle) syncDraftStyleOnly();
+      if (changed && renderBundle && renderBundle.variants && renderBundle.variants[style]) {
+        displayRenderedPDF(true);
+      }
+    },
 
-  // ==================== PREVIEW & DOCX DOWNLOAD ====================
-  function renderLivePreview() {
-    const host = document.getElementById('liveDocumentPreview');
-    if (!currentBundle) return;
+    async switchReportType(reportType) {
+      if (currentBundle && currentBundle.reportType === reportType) return;
+      await createFreshDraft(reportType);
+    },
 
-    if (cachedPaginated && cachedPaginated.previewImagesBase64 && cachedPaginated.previewImagesBase64.length > 0) {
-      document.getElementById('previewMetaText').textContent =
-        `Exact LibreOffice paginated preview · ${cachedPaginated.totalPages} pages (${cachedPaginated.paper})`;
-      host.innerHTML = `<div style="display:flex;flex-direction:column;gap:12px;">` +
-        cachedPaginated.previewImagesBase64.map((b64, idx) =>
-          `<div><div style="font-size:0.72rem;color:var(--ink-muted);margin-bottom:4px;">Page ${idx + 1} of ${cachedPaginated.totalPages}</div>` +
-          `<img class="png-page-img" src="data:image/png;base64,${b64}" alt="Rendered Page ${idx + 1}" /></div>`
-        ).join('') + `</div>`;
-      return;
-    }
+    async startNewReport(reportType, confirmReset = false) {
+      const rt = reportType || (currentBundle ? currentBundle.reportType : 'mini');
+      if (confirmReset && currentBundle && (currentBundle.draft.topicInput || currentBundle.draft.studentName)) {
+        if (!confirm('Start a fresh report with blank Academic Year and Branch?')) return;
+      }
+      await createFreshDraft(rt);
+    },
 
-    const rt = currentBundle.reportType;
-    const d = currentBundle.draft;
-    const tpl = currentBundle.pinnedTemplate;
-    const inst = tpl.institution;
-    const branchRec = d.branchCode ? tpl.branches[d.branchCode] : null;
-    const st = d.style || tpl.reportStyle;
+    async duplicateCurrentDraft() {
+      if (!currentBundle) return;
+      await saveNow();
+      await createFreshDraft(currentBundle.reportType, currentBundle.id);
+      setFormStatus('Duplicated draft. Select Branch (for Mini Project) and Academic Year before generating.', false);
+    },
 
-    document.getElementById('previewMetaText').textContent =
-      `Live structured draft preview · ${st.paper || tpl[rt].paper} · ${st.font || 'Times New Roman'} ${st.bodyPt || 12}pt`;
+    onSourceChange(val) {
+      if (!currentBundle) return;
+      currentBundle.draft.contentSource = val;
+      invalidatePreview('Content source changed — generate PDF to refresh preview.');
+      updatePageRangeUI();
+      scheduleSave();
+    },
 
-    let html = `<div class="doc-sheet" style="font-family:'${esc(st.font || 'Times New Roman')}', Times, serif;">`;
-    if (rt === 'mini') {
-      html += `
-        <div class="doc-center" style="padding-bottom:16px;border-bottom:1px dashed #ccc;">
-          <div style="font-style:italic;font-weight:700;">${esc(tpl.mini.coverLine)}</div>
-          <div style="font-size:1.2rem;font-weight:700;color:#99261e;margin:6px 0;">${esc(d.title || '[Report Title]')}</div>
-          <div style="font-style:italic;font-size:0.84rem;">${esc((tpl.mini.degreeLeadIn || []).join(' '))}</div>
-          <div style="font-weight:700;margin-top:6px;">${esc(tpl.programme.degree.toUpperCase())}</div>
-          <div style="font-style:italic;">in</div>
-          ${branchRec ? `<div style="font-weight:700;color:#2b542c;">${esc(branchRec.branch.toUpperCase())}</div>` : `<div style="color:#b91c1c;">[Select branch]</div>`}
-          ${branchRec && branchRec.specialization ? `<div style="font-weight:700;color:#2b542c;">(${esc(branchRec.specialization.toUpperCase())})</div>` : ''}
-          <div style="margin-top:8px;"><em>by</em><br/><strong>${esc(d.studentName || '[Student Name]')} (${esc(d.rollNumber || '[Roll Number]')})</strong></div>
-          <img src="/static/tools/assets/srit_logo.png" alt="SRIT Logo" style="height:68px;width:auto;margin:10px auto;display:block;" />
-          <div style="margin-top:6px;font-weight:700;color:#1e5b7a;">${esc(branchRec ? branchRec.department.toUpperCase() : '')}</div>
-          <div style="font-weight:700;color:#6e2b22;">${esc(inst.name.toUpperCase())} (${esc(inst.status.toUpperCase())})</div>
-          <div style="font-weight:700;margin-top:6px;">${esc(d.academicYear || '[Select academic year]')}</div>
-        </div>
-        <div style="padding-top:14px;">
-          <div class="doc-center" style="font-weight:700;font-size:1.02rem;">VISION &amp; MISSION</div>
-          <div style="margin-top:8px;"><strong>INSTITUTION VISION:</strong> ${esc(inst.vision)}</div>
-          ${branchRec ? `
-            <div style="margin-top:10px;"><strong>DEPARTMENT VISION (${esc(d.branchCode)}):</strong> ${esc(branchRec.vision)}</div>
-            <div style="margin-top:6px;"><strong>DEPARTMENT MISSION:</strong>
-              ${getSortedMissions(branchRec.mission).map(m => `<div><strong>${esc(m.label)}:</strong> ${esc(m.text)}</div>`).join('')}
+    onInputModeChange(mode) {
+      if (!currentBundle) return;
+      currentBundle.draft.inputMode = mode;
+      if (mode === 'title') {
+        currentBundle.draft.title = currentBundle.draft.topicInput || '';
+      }
+      invalidatePreview('Input mode changed — generate PDF to refresh preview.');
+      updateModeUI();
+      scheduleSave();
+    },
+
+    onTopicInputChange(val) {
+      if (!currentBundle) return;
+      currentBundle.draft.topicInput = val;
+      if (currentBundle.draft.inputMode === 'title') {
+        currentBundle.draft.title = val;
+        currentBundle.draft.titleSuggestion = '';
+      }
+      invalidatePreview('Topic/title changed — generate PDF to refresh preview.');
+      scheduleSave();
+    },
+
+    onGeneratedTitleEdit(val) {
+      if (!currentBundle) return;
+      currentBundle.draft.title = val;
+      if (currentBundle.draft.reportPlan) {
+        currentBundle.draft.reportPlan.title = val;
+      }
+      invalidatePreview('Generated title edited — click Update PDFs (No AI Call) to refresh.');
+      scheduleSave();
+    },
+
+    applyTitleSuggestion() {
+      if (!currentBundle || !currentBundle.draft.titleSuggestion) return;
+      const sug = currentBundle.draft.titleSuggestion;
+      currentBundle.draft.topicInput = sug;
+      currentBundle.draft.title = sug;
+      currentBundle.draft.titleSuggestion = '';
+      $('fTopicInput').value = sug;
+      if (currentBundle.draft.reportPlan) currentBundle.draft.reportPlan.title = sug;
+      invalidatePreview('Applied spelling suggestion — update or generate PDF to refresh.');
+      updateModeUI();
+      scheduleSave();
+    },
+
+    onTotalPagesChange(val) {
+      if (!currentBundle) return;
+      const n = parseInt(val, 10);
+      if (!Number.isNaN(n)) {
+        currentBundle.draft.totalPages = n;
+        invalidatePreview('Page count changed — generate PDF to refresh preview.');
+        scheduleSave();
+      }
+    },
+
+    onBranchChange(branchCode) {
+      if (!currentBundle) return;
+      const prev = priorBranch;
+      priorBranch = branchCode;
+      currentBundle.draft.branchCode = branchCode || null;
+      const tpl = currentBundle.pinnedTemplate;
+      if (branchCode && tpl.branches[branchCode]) {
+        currentBundle.draft.department = tpl.branches[branchCode].department;
+      } else {
+        currentBundle.draft.department = '';
+      }
+      if (branchCode !== prev) {
+        const refHods = (cfg && cfg.referenceHods) || {};
+        if (currentBundle.reportType === 'mini') {
+          const suggestedHod = refHods[branchCode] || '';
+          currentBundle.draft.hodName = suggestedHod;
+          currentBundle.draft.coordinatorName = '';
+          $('fHodName').value = suggestedHod;
+          $('fMiniCoordName').value = '';
+          $('hodNote').textContent = suggestedHod
+            ? `Prefilled from the SRIT ${branchCode} reference (${suggestedHod}). Verify current appointment before submission.`
+            : 'Enter the HOD’s name with title. Only Guide and HOD names change in the locked 6-paragraph acknowledgement.';
+        } else if (prev) {
+          currentBundle.draft.coordinatorName = '';
+          currentBundle.draft.courseTitle = '';
+          currentBundle.draft.courseCode = '';
+          currentBundle.draft.classLine = '';
+          $('fCourseCoord').value = '';
+          $('fCourseTitle').value = '';
+          $('fCourseCode').value = '';
+          $('fClassLine').value = '';
+        }
+      }
+      invalidatePreview('Branch changed — generate or update PDF to refresh preview.');
+      renderBranchVmPreview(branchCode);
+      loadOfferingsDropdown();
+      scheduleSave();
+    },
+
+    onFieldChange(key, value) {
+      if (!currentBundle) return;
+      currentBundle.draft[key] = value;
+      invalidatePreview('Report details changed — generate or update PDF to refresh preview.');
+      if (key === 'academicYear') loadOfferingsDropdown();
+      scheduleSave();
+    },
+
+    onDateInput(key, isoVal) {
+      if (!currentBundle) return;
+      currentBundle.draft[key] = isoToDdmmyyyy(isoVal);
+      invalidatePreview('Date changed — generate or update PDF to refresh preview.');
+      scheduleSave();
+    },
+
+    onDurationChange(val) {
+      if (!currentBundle) return;
+      currentBundle.draft.durationValue = String(val || '').trim();
+      currentBundle.draft.duration = val ? `${val} minutes` : '';
+      invalidatePreview('Presentation duration changed — generate or update PDF to refresh preview.');
+      scheduleSave();
+    },
+
+    onSdgsInput(val) {
+      if (!currentBundle) return;
+      currentBundle.draft.sdgs = String(val || '')
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+      invalidatePreview('SDGs changed — generate or update PDF to refresh preview.');
+      scheduleSave();
+    },
+
+    onRubricChange(idx, col, val) {
+      if (!currentBundle) return;
+      const base = currentBundle.draft.rubric || JSON.parse(JSON.stringify(currentBundle.pinnedTemplate[currentBundle.reportType].rubric));
+      if (base[idx]) {
+        base[idx][col] = col === 1 ? Math.max(1, Math.min(100, parseInt(val, 10) || 2)) : val;
+        base[idx][2] = null;
+      }
+      currentBundle.draft.rubric = base;
+      invalidatePreview('Evaluation rubric changed — generate or update PDF to refresh preview.');
+      scheduleSave();
+    },
+
+    resetRubric() {
+      if (!currentBundle || currentBundle.reportType === 'mini') return;
+      currentBundle.draft.rubric = JSON.parse(JSON.stringify(currentBundle.pinnedTemplate[currentBundle.reportType].rubric));
+      renderRubricRows();
+      invalidatePreview('Evaluation rubric reset — generate or update PDF to refresh preview.');
+      scheduleSave();
+    },
+
+    addReference() {
+      if (!currentBundle) return;
+      currentBundle.draft.references = currentBundle.draft.references || [];
+      currentBundle.draft.references.push({ id: `src_${Date.now()}`, citation: '', url: '' });
+      renderReferencesList();
+      scheduleSave();
+    },
+
+    onRefChange(idx, field, val) {
+      if (!currentBundle || !currentBundle.draft.references[idx]) return;
+      currentBundle.draft.references[idx][field] = val;
+      invalidatePreview('References changed — generate or update PDF to refresh preview.');
+      scheduleSave();
+    },
+
+    removeReference(idx) {
+      if (!currentBundle) return;
+      currentBundle.draft.references.splice(idx, 1);
+      renderReferencesList();
+      invalidatePreview('References changed — generate or update PDF to refresh preview.');
+      scheduleSave();
+    },
+
+    onPlanAbstractEdit(blockIdx, val) {
+      if (!currentBundle || !currentBundle.draft.reportPlan || !currentBundle.draft.reportPlan.abstract) return;
+      currentBundle.draft.reportPlan.abstract[blockIdx][1] = val;
+      invalidatePreview('Abstract edited — click Update PDFs (No AI Call) to refresh.');
+      scheduleSave();
+    },
+
+    onPlanBlockEdit(pageIdx, blockIdx, val) {
+      if (!currentBundle || !currentBundle.draft.reportPlan || !currentBundle.draft.reportPlan.body[pageIdx]) return;
+      currentBundle.draft.reportPlan.body[pageIdx][2][blockIdx][1] = val;
+      invalidatePreview('Report prose edited — click Update PDFs (No AI Call) to refresh.');
+      scheduleSave();
+    },
+
+    async onSubmitGenerate(event) {
+      event.preventDefault();
+      await executeRender('generate');
+    },
+
+    async rerenderEditedPlan() {
+      await executeRender('rerender');
+    },
+
+    cancelGeneration() {
+      invalidatePreview('Generation canceled. Your form inputs were preserved.');
+      setFormStatus('Generation canceled.', false);
+    },
+
+    async loadTrigonometryExample() {
+      if (!currentBundle) return;
+      if ((currentBundle.draft.studentName || currentBundle.draft.topicInput) &&
+          !confirm('Load the worked Trigonometry example with synthetic student details?')) {
+        return;
+      }
+      const rt = currentBundle.reportType;
+      const d = currentBundle.draft;
+      d.contentSource = 'sample';
+      d.inputMode = 'topic';
+      d.topicInput = 'Trigonometry';
+      d.branchCode = 'CAD';
+      d.department = currentBundle.pinnedTemplate.branches.CAD.department;
+      d.academicYear = '2026-2027';
+      d.totalPages = rt === 'mini' ? 17 : 9;
+      d.studentName = 'Example Student';
+      d.rollNumber = 'TEST01';
+      d.place = 'Ananthapuramu';
+      d.guideName = 'Example Guide';
+      d.guideDesignation = 'Assistant Professor';
+      d.hodName = 'Dr. A. Example';
+      d.coordinatorName = 'Example Coordinator';
+      d.assessmentLabel = 'CAA';
+      d.courseTitle = 'Engineering Mathematics';
+      d.courseCode = 'MATH101';
+      d.courseType = 'Theory';
+      d.classLine = 'II B.Tech, Semester I';
+      d.regulation = 'SRIT R23';
+      d.presentationDate = '25-12-2026';
+      d.durationValue = '20';
+      d.duration = '20 minutes';
+      d.mode = 'Offline';
+      d.sdgs = ['9'];
+      d.reportPlan = null;
+      hydrateFormFromBundle();
+      await executeRender('generate');
+    },
+
+    goPage(index) {
+      const figs = $('pdfPagesWrap').children;
+      if (!figs.length) return;
+      const clamped = Math.max(0, Math.min(index, figs.length - 1));
+      AssignmentsApp.currentPageIndex = clamped;
+      const fig = figs[clamped];
+      if (fig) $('pdfStage').scrollTop = Math.max(0, fig.offsetTop - 10);
+      $('pdfPageJump').value = String(clamped);
+      updatePrevNextDisabled();
+    },
+
+    zoomTo(nextZoom) {
+      AssignmentsApp.zoom = Math.max(80, Math.min(220, nextZoom));
+      applyZoomWidth();
+      AssignmentsApp.goPage(AssignmentsApp.currentPageIndex);
+    },
+
+    async toggleFullscreen() {
+      try {
+        if (document.fullscreenElement === $('pdfViewerCard')) {
+          await document.exitFullscreen();
+        } else {
+          await $('pdfViewerCard').requestFullscreen();
+        }
+      } catch {
+        setFormStatus('Use Open PDF ↗ to view the report in a full browser tab.', false);
+      }
+    },
+
+    applySavedProfile() {
+      const me = window.SRITTools.me;
+      if (!me || !me.profile || !currentBundle) return;
+      const p = me.profile;
+      if (p.name) currentBundle.draft.studentName = p.name;
+      if (p.rollNumber) currentBundle.draft.rollNumber = p.rollNumber;
+      if (p.branchCode && currentBundle.pinnedTemplate.branches[p.branchCode]) {
+        AssignmentsApp.onBranchChange(p.branchCode);
+      }
+      const cls = [p.yearOfStudy, p.semester, p.section].filter(Boolean).join(', ');
+      if (cls && !currentBundle.draft.classLine) currentBundle.draft.classLine = cls;
+      hydrateFormFromBundle();
+      invalidatePreview('Profile applied — generate or update PDF to refresh preview.');
+      scheduleSave();
+    },
+
+    applyCourseOffering(idStr) {
+      if (!idStr || !currentBundle) return;
+      const off = offeringsCache.find(o => String(o.id) === String(idStr));
+      if (!off) return;
+      const d = currentBundle.draft;
+      d.courseCode = off.courseCode || d.courseCode;
+      d.courseTitle = off.courseTitle || d.courseTitle;
+      d.courseType = off.courseType || d.courseType;
+      d.regulation = off.regulation || d.regulation;
+      d.classLine = off.classLine || d.classLine;
+      if (off.coordinatorName) d.coordinatorName = off.coordinatorName;
+      if (off.guideName) d.guideName = off.guideName;
+      if (off.guideDesignation) d.guideDesignation = off.guideDesignation;
+      hydrateFormFromBundle();
+      invalidatePreview('Course offering applied — generate or update PDF to refresh preview.');
+      scheduleSave();
+    },
+
+    async uploadPhotos(event) {
+      if (!currentBundle) return;
+      const files = Array.from(event.target.files || []);
+      event.target.value = '';
+      if (!files.length) return;
+      setGlobalAlert('');
+      for (const file of files) {
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('kind', 'seminar_photo');
+        try {
+          const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/files`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            body: fd,
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || 'Photo upload failed.');
+          currentBundle.files = data.files;
+          currentBundle.revisionHash = data.revisionHash;
+        } catch (e) {
+          setGlobalAlert(e.message || 'Could not upload photo.');
+          break;
+        }
+      }
+      invalidatePreview('Photos updated — generate or update PDF to refresh preview.');
+      renderPhotosList();
+    },
+
+    async rotatePhoto(fileId, newRot) {
+      if (!currentBundle) return;
+      const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/files/${fileId}`, {
+        method: 'PATCH',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rotation: newRot }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        currentBundle.files = data.files;
+        currentBundle.revisionHash = data.revisionHash;
+        invalidatePreview('Photo rotated — update PDF to refresh preview.');
+        renderPhotosList();
+      }
+    },
+
+    async movePhoto(idx, delta) {
+      if (!currentBundle) return;
+      const arr = [...(currentBundle.files || [])];
+      const next = idx + delta;
+      if (next < 0 || next >= arr.length) return;
+      [arr[idx], arr[next]] = [arr[next], arr[idx]];
+      const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/files/reorder`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fileIds: arr.map(f => f.id) }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        currentBundle.files = data.files;
+        currentBundle.revisionHash = data.revisionHash;
+        invalidatePreview('Photo order changed — update PDF to refresh preview.');
+        renderPhotosList();
+      }
+    },
+
+    async deletePhoto(fileId) {
+      if (!currentBundle) return;
+      const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/files/${fileId}`, {
+        method: 'DELETE',
+        credentials: 'same-origin',
+      });
+      if (res.ok) {
+        const data = await res.json();
+        currentBundle.files = data.files;
+        currentBundle.revisionHash = data.revisionHash;
+        invalidatePreview('Photo removed — update PDF to refresh preview.');
+        renderPhotosList();
+      }
+    },
+
+    async createPptFromSeminar() {
+      if (!currentBundle) return;
+      await saveNow();
+      window.location.href = `/tools/ppt?sourceDraftId=${encodeURIComponent(currentBundle.id)}`;
+    },
+
+    async openDraftsModal() {
+      $('draftsModal').classList.remove('hidden');
+      const list = $('draftsModalList');
+      list.innerHTML = '<div style="font-size:0.82rem;color:var(--ink-secondary);">Loading saved drafts…</div>';
+      try {
+        const res = await fetch('/api/tools/assignments/drafts', { credentials: 'same-origin', cache: 'no-store' });
+        const data = await res.json();
+        const drafts = data.drafts || [];
+        if (!drafts.length) {
+          list.innerHTML = '<div style="font-size:0.82rem;color:var(--ink-secondary);">No saved drafts yet.</div>';
+          return;
+        }
+        const names = { mini: 'Mini Project', caseStudy: 'Case Study', seminar: 'Seminar' };
+        list.innerHTML = drafts.map(dr => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;">
+            <div style="min-width:0;">
+              <div style="font-size:0.84rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(dr.title || 'Untitled ' + (names[dr.reportType] || dr.reportType))}</div>
+              <div style="font-size:0.72rem;color:var(--ink-muted);">${esc(names[dr.reportType] || dr.reportType)} · ${esc(dr.branchCode || 'No branch')} · ${esc(dr.academicYear || 'No year')} · ${esc(dr.pdfStyle || 'modern')}</div>
             </div>
-          ` : '<div style="margin-top:8px;color:#b91c1c;">Select a Branch to preview Department Vision &amp; Mission.</div>'}
-        </div>
-      `;
-    } else if (rt === 'caseStudy') {
-      html += `
-        <img src="/static/tools/assets/srit_letterhead.png" alt="SRIT Letterhead" style="width:100%;height:auto;margin-bottom:12px;display:block;" />
-        <div class="doc-center">
-          <div style="font-style:italic;font-weight:700;">${esc(tpl.caseStudy.coverLine)}</div>
-          <div style="font-weight:700;font-size:1.1rem;margin:6px 0;">“${esc(d.title || '[Case Study Title]')}”</div>
-          <div><strong>${esc(d.studentName || '[Student Name]')} (${esc(d.rollNumber || '[Roll Number]')})</strong></div>
-          <img src="/static/tools/assets/srit_logo.png" alt="SRIT Logo" style="height:62px;width:auto;margin:8px auto;display:block;" />
-          <div style="margin-top:4px;font-weight:700;">${esc(d.academicYear || '[Select academic year]')}</div>
-        </div>
-        <table>
-          ${tpl.caseStudy.fields.map(([k, lbl]) => `<tr><th style="text-align:left;width:42%;">${esc(lbl)}</th><td>${esc(resolvePreviewField(k, d))}</td></tr>`).join('')}
-        </table>
-      `;
-    } else {
-      html += `
-        <img src="/static/tools/assets/srit_letterhead.png" alt="SRIT Letterhead" style="width:100%;height:auto;margin-bottom:12px;display:block;" />
-        <div class="doc-center">
-          <div style="font-style:italic;font-weight:700;">${esc(tpl.seminar.coverLine)}</div>
-          <div style="font-weight:700;font-size:1.1rem;color:#99261e;margin:6px 0;">“${esc(d.title || '[Seminar Title]')}”</div>
-          <div><strong>${esc(d.studentName || '[Student Name]')} (${esc(d.rollNumber || '[Roll Number]')})</strong></div>
-          <img src="/static/tools/assets/srit_logo.png" alt="SRIT Logo" style="height:62px;width:auto;margin:8px auto;display:block;" />
-          <div style="margin-top:4px;font-weight:700;">${esc(d.academicYear || '[Select academic year]')}</div>
-        </div>
-        <table>
-          ${tpl.seminar.fields.map(([k, lbl]) => `<tr><th style="text-align:left;width:44%;">${esc(lbl)}</th><td>${esc(resolvePreviewField(k, d))}</td></tr>`).join('')}
-        </table>
-      `;
-    }
-    html += '</div>';
-    host.innerHTML = html;
-  }
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="AssignmentsApp.openDraftById('${esc(dr.id)}')">Open</button>
+              <button type="button" class="btn btn-danger-soft btn-sm" onclick="AssignmentsApp.deleteDraftById('${esc(dr.id)}')">✕</button>
+            </div>
+          </div>
+        `).join('');
+      } catch {
+        list.innerHTML = '<div class="alert alert-error">Could not load drafts.</div>';
+      }
+    },
 
-  function resolvePreviewField(key, d) {
-    if (key === 'coordinator') return d.coordinatorName || '';
-    if (key === 'classLine') return [d.yearOfStudy, d.semester, d.section].filter(Boolean).join(', ');
-    if (key === 'sdgs') return (d.sdgs || []).join(', ');
-    return d[key] || '';
-  }
+    async openDraftById(id) {
+      AssignmentsApp.closeModal('draftsModal');
+      await loadExistingDraft(id);
+    },
 
-  async function refreshPaginatedPreview() {
-    setGlobalAlert('');
-    if (!validateRequiredClient()) { setStep(1); return; }
-    if (!(await saveNow())) return;
+    async deleteDraftById(id) {
+      if (!confirm('Delete this saved draft?')) return;
+      await fetch(`/api/tools/assignments/drafts/${id}`, { method: 'DELETE', credentials: 'same-origin' });
+      if (currentBundle && currentBundle.id === id) {
+        await createFreshDraft(currentBundle.reportType);
+      }
+      AssignmentsApp.openDraftsModal();
+    },
 
-    if (previewAbort) previewAbort.abort();
-    previewAbort = new AbortController();
-    const mySeq = ++previewReqSeq;
-    const expectedBranch = currentBundle.draft.branchCode;
+    openTemplateDiffModal() {
+      if (!currentBundle) return;
+      const list = $('templateDiffList');
+      const diffs = currentBundle.templateDiff || [];
+      list.innerHTML = diffs.length
+        ? diffs.map(d => `<div class="diff-pane"><strong>${esc(d.path)}</strong><div style="margin-top:4px;font-size:0.75rem;">Old: ${esc(JSON.stringify(d.old))}<br/>New: ${esc(JSON.stringify(d.new))}</div></div>`).join('')
+        : '<div style="font-size:0.82rem;">No field differences detected.</div>';
+      $('templateDiffModal').classList.remove('hidden');
+    },
 
-    document.getElementById('previewMetaText').textContent = 'Rendering paginated Word preview...';
-    try {
-      const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/preview`, {
-        method: 'POST', credentials: 'same-origin', signal: previewAbort.signal,
+    async confirmUpgradeTemplate() {
+      if (!currentBundle) return;
+      const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/upgrade-template`, {
+        method: 'POST',
+        credentials: 'same-origin',
+      });
+      if (res.ok) {
+        currentBundle = await res.json();
+        AssignmentsApp.closeModal('templateDiffModal');
+        invalidatePreview('Template upgraded — generate or update PDF to apply latest revision.');
+        hydrateFormFromBundle();
+      }
+    },
+
+    async openTemplateEditor() {
+      $('templateEditorModal').classList.remove('hidden');
+      const alertBox = $('tplEditorAlert');
+      alertBox.classList.add('hidden');
+      try {
+        const res = await fetch('/api/tools/admin/templates', { credentials: 'same-origin' });
+        if (!res.ok) throw new Error('Author session required.');
+        const data = await res.json();
+        $('tplRevInfo').textContent = `Published Revision: ${data.publishedRevision}${data.draft ? ' · Draft ready to publish' : ''}`;
+        $('tplJsonTextarea').value = JSON.stringify(data.draft ? data.draft.data : data.published, null, 2);
+        $('tplRevisionsList').innerHTML = (data.revisions || []).map(r => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:10px;font-size:0.76rem;">
+            <span><strong>Rev ${r.revision}</strong> (${esc(r.status)}) — ${esc(r.note || '')}</span>
+            ${r.status !== 'published' && r.status !== 'draft' ? `<button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.rollbackTemplate(${r.revision})">Rollback</button>` : ''}
+          </div>
+        `).join('');
+      } catch (e) {
+        alertBox.textContent = e.message || 'Could not load template editor.';
+        alertBox.className = 'alert alert-error';
+        alertBox.classList.remove('hidden');
+      }
+    },
+
+    async saveTemplateDraft() {
+      const alertBox = $('tplEditorAlert');
+      try {
+        const parsed = JSON.parse($('tplJsonTextarea').value);
+        const res = await fetch('/api/tools/admin/templates/draft', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ data: parsed, note: $('tplChangeNote').value || '' }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Could not save template draft.');
+        alertBox.textContent = `Saved template draft (rev ${data.revision}). Click Publish Revision to make it live for new reports.`;
+        alertBox.className = 'alert alert-info';
+        alertBox.classList.remove('hidden');
+      } catch (e) {
+        alertBox.textContent = e.message || 'Invalid template JSON.';
+        alertBox.className = 'alert alert-error';
+        alertBox.classList.remove('hidden');
+      }
+    },
+
+    async publishTemplateDraft() {
+      const alertBox = $('tplEditorAlert');
+      const res = await fetch('/api/tools/admin/templates/publish', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ note: $('tplChangeNote').value || '' }),
       });
       const data = await res.json();
-      if (mySeq !== previewReqSeq || currentBundle.draft.branchCode !== expectedBranch) return; // Discard stale preview!
-      if (!res.ok) throw new Error(data.detail || 'Preview failed.');
-
-      cachedPaginated = data;
-      const fontNotice = document.getElementById('previewFontNotice');
-      const notices = [];
-      if (data.fontInfo && data.fontInfo.substituted && data.fontInfo.notice) notices.push(data.fontInfo.notice);
-      if (data.wordRefreshHint) notices.push(data.wordRefreshHint);
-      if (notices.length) {
-        fontNotice.textContent = notices.join(' ');
-        fontNotice.classList.remove('hidden');
-      } else {
-        fontNotice.classList.add('hidden');
-      }
-      renderLivePreview();
-      updateExportReadiness(data.unresolvedTokens || []);
-    } catch (e) {
-      if (e.name !== 'AbortError') setGlobalAlert(e.message);
-    }
-  }
-
-  function updateExportReadiness(unresolvedTokens = []) {
-    const box = document.getElementById('exportCheckBox');
-    const d = currentBundle.draft;
-    const warnings = [];
-    if (currentBundle.reportType === 'mini' && !d.branchCode) warnings.push('Branch is required.');
-    if (!d.academicYear) warnings.push('Academic Year is required.');
-    if (!(d.title || '').trim()) warnings.push('Report title is required.');
-    if (!(d.studentName || '').trim() || !(d.rollNumber || '').trim()) warnings.push('Student Name and Roll Number are required.');
-    if (unresolvedTokens.length) warnings.push(`Unresolved template fields: ${unresolvedTokens.join(', ')} (open "Review details" in Step 1 to fill staff names).`);
-    if (warnings.length) {
-      box.textContent = 'Before final submission: ' + warnings.join(' ');
-      box.classList.remove('hidden');
-    } else {
-      box.classList.add('hidden');
-    }
-  }
-
-  async function downloadDocx() {
-    setGlobalAlert('');
-    if (!validateRequiredClient()) { setStep(1); return; }
-    if (!(await saveNow())) return;
-    const btn = document.getElementById('downloadDocxBtn');
-    btn.disabled = true;
-    btn.textContent = 'Building .docx...';
-    try {
-      const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/export/docx`, {
-        method: 'POST', credentials: 'same-origin',
-      });
       if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.detail || `Export failed (${res.status}).`);
+        alertBox.textContent = data.detail || 'Publish failed.';
+        alertBox.className = 'alert alert-error';
+        alertBox.classList.remove('hidden');
+        return;
       }
-      const blob = await res.blob();
-      const cd = res.headers.get('content-disposition') || '';
-      const m = cd.match(/filename="([^"]+)"/);
-      const fname = m ? m[1] : 'SRIT_Report.docx';
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fname;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-    } catch (e) {
-      setGlobalAlert(e.message);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Download Word (.docx)';
-    }
-  }
+      alertBox.textContent = `Published revision ${data.revision}. Existing drafts remain pinned unless upgraded.`;
+      alertBox.className = 'alert alert-info';
+      alertBox.classList.remove('hidden');
+      AssignmentsApp.openTemplateEditor();
+    },
 
-  async function createPptFromSeminar() {
-    if (!currentBundle || currentBundle.reportType !== 'seminar') return;
-    await saveNow();
-    window.location.href = `/tools/ppt?draftId=${encodeURIComponent(currentBundle.id)}`;
-  }
+    async rollbackTemplate(rev) {
+      if (!confirm(`Roll back published template to revision ${rev}?`)) return;
+      await fetch('/api/tools/admin/templates/rollback', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ targetRevision: rev }),
+      });
+      AssignmentsApp.openTemplateEditor();
+    },
 
-  // ==================== DRAFTS MODAL & TEMPLATE DIFF ====================
-  async function openDraftsModal() {
-    const res = await fetch('/api/tools/assignments/drafts', { credentials: 'same-origin', cache: 'no-store' });
-    const data = await res.json();
-    const list = document.getElementById('draftsModalList');
-    const drafts = data.drafts || [];
-    list.innerHTML = drafts.length ? drafts.map(d => `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid var(--border);border-radius:12px;">
-        <div style="min-width:0;">
-          <div style="font-weight:700;font-size:0.86rem;">${esc(d.title || '(Untitled Draft)')}</div>
-          <div style="font-size:0.74rem;color:var(--ink-secondary);">${esc(d.reportType)} ${d.branchCode ? '· ' + esc(d.branchCode) : ''} ${d.academicYear ? '· ' + esc(d.academicYear) : ''} · rev ${d.templateRevision}</div>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="AssignmentsApp.loadDraft('${esc(d.id)}')">Open</button>
-          <button type="button" class="btn btn-danger-soft btn-sm" onclick="AssignmentsApp.deleteDraft('${esc(d.id)}')">✕</button>
-        </div>
-      </div>
-    `).join('') : '<p style="font-size:0.82rem;color:var(--ink-muted);">No saved drafts yet.</p>';
-    document.getElementById('draftsModal').classList.remove('hidden');
-  }
-
-  async function loadDraft(id) {
-    const res = await fetch(`/api/tools/assignments/drafts/${id}`, { credentials: 'same-origin', cache: 'no-store' });
-    if (res.ok) {
-      currentBundle = await res.json();
-      localStorage.setItem(DRAFT_ID_KEY, id);
-      cachedPaginated = null;
-      closeModal('draftsModal');
-      renderAll();
-    }
-  }
-
-  async function deleteDraft(id) {
-    if (!confirm('Delete this saved draft?')) return;
-    await fetch(`/api/tools/assignments/drafts/${id}`, { method: 'DELETE', credentials: 'same-origin' });
-    if (currentBundle && currentBundle.id === id) {
-      localStorage.removeItem(DRAFT_ID_KEY);
-      await startNewReport('mini');
-    }
-    openDraftsModal();
-  }
-
-  function openTemplateDiffModal() {
-    const diffs = currentBundle.templateDiff || [];
-    document.getElementById('templateDiffList').innerHTML = diffs.map(df => `
-      <div style="padding:10px;border:1px solid var(--border);border-radius:10px;font-size:0.78rem;">
-        <strong class="mono">${esc(df.path)}</strong>
-        <div style="color:var(--danger);margin-top:4px;">Old: ${esc(JSON.stringify(df.old))}</div>
-        <div style="color:var(--safe);margin-top:2px;">New: ${esc(JSON.stringify(df.new))}</div>
-      </div>
-    `).join('') || '<p>No differences found.</p>';
-    document.getElementById('templateDiffModal').classList.remove('hidden');
-  }
-
-  async function confirmUpgradeTemplate() {
-    const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/upgrade-template`, {
-      method: 'POST', credentials: 'same-origin',
-    });
-    if (res.ok) {
-      currentBundle = await res.json();
-      cachedPaginated = null;
-      closeModal('templateDiffModal');
-      renderAll();
-    }
-  }
-
-  // ==================== AUTHOR TEMPLATE EDITOR ====================
-  async function openTemplateEditor() {
-    const res = await fetch('/api/tools/admin/templates', { credentials: 'same-origin', cache: 'no-store' });
-    if (!res.ok) { setGlobalAlert('Author authentication required to open Template Editor.'); return; }
-    const data = await res.json();
-    const editing = data.draft ? data.draft.data : data.published;
-    document.getElementById('tplRevInfo').textContent = `Published Revision: ${data.publishedRevision} ${data.draft ? '(Unpublished draft exists)' : ''}`;
-    document.getElementById('tplJsonTextarea').value = JSON.stringify(editing, null, 2);
-    document.getElementById('tplRevisionsList').innerHTML = (data.revisions || []).map(r => `
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:10px;font-size:0.78rem;">
-        <span><strong>Rev ${r.revision}</strong> (${esc(r.status)}) — ${esc(r.note)}</span>
-        ${r.status !== 'draft' ? `<button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.rollbackTemplate(${r.revision})">Rollback</button>` : ''}
-      </div>
-    `).join('');
-    document.getElementById('tplEditorAlert').classList.add('hidden');
-    document.getElementById('templateEditorModal').classList.remove('hidden');
-  }
-
-  function _tplAlert(msg, isErr = false) {
-    const el = document.getElementById('tplEditorAlert');
-    el.className = `alert ${isErr ? 'alert-error' : 'alert-safe'}`;
-    el.textContent = msg;
-    el.classList.remove('hidden');
-  }
-
-  async function saveTemplateDraft() {
-    try {
-      const parsed = JSON.parse(document.getElementById('tplJsonTextarea').value);
-      const res = await fetch('/api/tools/admin/templates/draft', {
-        method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ data: parsed, note: document.getElementById('tplChangeNote').value }),
+    async uploadAsset(kind, event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('kind', kind);
+      fd.append('file', file);
+      const res = await fetch('/api/tools/admin/templates/assets', {
+        method: 'POST',
+        credentials: 'same-origin',
+        body: fd,
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || 'Draft save failed.');
-      _tplAlert(`Draft saved (revision ${data.revision}). Click Publish to make it live for new reports.`);
-    } catch (e) { _tplAlert(e.message, true); }
-  }
+      if (res.ok && data.assetId) {
+        try {
+          const parsed = JSON.parse($('tplJsonTextarea').value);
+          parsed.institution[kind === 'logo' ? 'logoAssetId' : 'letterheadAssetId'] = data.assetId;
+          $('tplJsonTextarea').value = JSON.stringify(parsed, null, 2);
+          const alertBox = $('tplEditorAlert');
+          alertBox.textContent = `Uploaded ${kind} asset (${data.assetId}). Save Draft & Publish to activate.`;
+          alertBox.className = 'alert alert-info';
+          alertBox.classList.remove('hidden');
+        } catch {}
+      }
+    },
 
-  async function publishTemplateDraft() {
-    const res = await fetch('/api/tools/admin/templates/publish', {
-      method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ note: document.getElementById('tplChangeNote').value }),
-    });
-    const data = await res.json();
-    if (!res.ok) { _tplAlert(data.detail || 'Publish failed.', true); return; }
-    _tplAlert(`Published revision ${data.revision}. Existing student drafts remain pinned until upgraded.`);
-    openTemplateEditor();
-  }
-
-  async function rollbackTemplate(rev) {
-    if (!confirm(`Roll back published template to revision ${rev}?`)) return;
-    const res = await fetch('/api/tools/admin/templates/rollback', {
-      method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ targetRevision: rev }),
-    });
-    const data = await res.json();
-    if (!res.ok) { _tplAlert(data.detail || 'Rollback failed.', true); return; }
-    _tplAlert(`Rolled back cleanly (new revision ${data.revision}).`);
-    openTemplateEditor();
-  }
-
-  async function uploadAsset(kind, ev) {
-    const f = ev.target.files[0];
-    if (!f) return;
-    const fd = new FormData();
-    fd.append('kind', kind);
-    fd.append('file', f);
-    const res = await fetch('/api/tools/admin/templates/assets', { method: 'POST', credentials: 'same-origin', body: fd });
-    const data = await res.json();
-    if (!res.ok) { _tplAlert(data.detail || 'Asset upload failed.', true); return; }
-    try {
-      const parsed = JSON.parse(document.getElementById('tplJsonTextarea').value);
-      parsed.institution[kind === 'logo' ? 'logoAssetId' : 'letterheadAssetId'] = data.assetId;
-      document.getElementById('tplJsonTextarea').value = JSON.stringify(parsed, null, 2);
-      _tplAlert(`Uploaded ${kind} (${data.assetId}). Save Draft & Publish to activate.`);
-    } catch (e) {}
-    ev.target.value = '';
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).classList.add('hidden');
-  }
-
-  document.addEventListener('DOMContentLoaded', init);
-
-  return {
-    startNewReport, duplicateCurrentDraft, setStep, nextStepOrDownload,
-    onBranchChange, onFieldChange, onDateInput, onDurationChange, toggleSdg,
-    onStyleChange, resetStyle, applySavedProfile, applyCourseOffering,
-    onSectionTextChange, addReference, updateRef, removeRef,
-    updateRubric, resetRubric, uploadPhotos, updatePhoto, movePhoto, deletePhoto,
-    generateDraftAI, cancelAI, regenerateSection, acceptRegenCandidate, undoSection,
-    refreshPaginatedPreview, downloadDocx, createPptFromSeminar,
-    openDraftsModal, loadDraft, deleteDraft, openTemplateDiffModal, confirmUpgradeTemplate,
-    openTemplateEditor, saveTemplateDraft, publishTemplateDraft, rollbackTemplate, uploadAsset,
-    closeModal,
+    closeModal(id) {
+      $(id).classList.add('hidden');
+    },
   };
+
+  document.addEventListener('DOMContentLoaded', () => AssignmentsApp.init());
 })();

@@ -1,17 +1,19 @@
+import base64
 import copy
+import datetime
+import io
 import json
 import re
-import tempfile
 import time
 import uuid
 from pathlib import Path
 from typing import Any, Optional
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, Request, UploadFile
-from fastapi.responses import FileResponse, JSONResponse
-from starlette.background import BackgroundTask
+from fastapi.responses import FileResponse, JSONResponse, Response
+from PIL import Image, ImageOps
 
-from portal.ai_provider import AIProviderError, generate_report_sections, get_ai_provider_status
+from portal.ai_provider import get_ai_provider_status
 from portal.auth import (
     attach_guest_cookie_if_needed,
     authenticate_user,
@@ -24,23 +26,40 @@ from portal.auth import (
 )
 from portal.db import ASSETS_DIR, PRIVATE_UPLOADS_DIR, db_session
 from portal.diagram_renderer import sanitize_and_save_photo
-from portal.layout_engine import build_and_stabilize_docx, has_libreoffice
 from portal.models import (
     CourseOfferingPayload,
     CreateDraftRequest,
-    GenerateDraftRequest,
     LoginRequest,
-    RegenerateSectionRequest,
     RegisterRequest,
+    RenderPdfRequest,
     StudentProfilePayload,
     TemplateDraftUpdate,
     TemplatePublishRequest,
     TemplateRollbackRequest,
+    VALID_PDF_STYLES,
     format_date_ddmmyyyy,
     reject_template_tampering,
     validate_academic_year,
     validate_branch_code,
+    validate_pdf_style,
     validate_roll_number_preserve_zeros,
+)
+from portal.pdf_engine.cache import (
+    compute_draft_revision_hash,
+    get_or_rasterize_page_png,
+    invalidate_draft_renders,
+    load_verified_render,
+    store_rendered_variants,
+)
+from portal.pdf_engine.planner import build_plan_async, repair_length_async, sanitize_edited_plan
+from portal.pdf_engine.report import (
+    DEFAULT_STYLE,
+    KIND_FILES,
+    STYLES,
+    pdf_lock,
+    rasterize_pdf_pages,
+    render as render_pdf_bytes,
+    seed as canonical_seed,
 )
 from portal.templates_repo import (
     TEMPLATE_ID,
@@ -61,85 +80,82 @@ from portal.templates_repo import (
 router = APIRouter(prefix="/api/tools", tags=["assignments-and-identity"])
 
 MAX_PHOTO_BYTES = 8 * 1024 * 1024  # 8 MB per photo
-MAX_PHOTOS_PER_DRAFT = 12
+MAX_TOTAL_PHOTO_BYTES = 11 * 1024 * 1024  # 11 MB combined
+MAX_PHOTOS_PER_DRAFT = 8
+
+# Locked leadership/template keys that must NEVER be accepted from student submissions or legacy drafts
+IGNORED_LOCKED_KEYS = {
+    "principalName",
+    "chairpersonName",
+    "secretaryName",
+    "principal",
+    "chair",
+    "chairperson",
+    "secretary",
+    "acknowledgement",
+    "topicChapterTitle",
+    "hodDesignation",
+}
 
 
 def _safe_filename(name: str, fallback: str = "SRIT_Report") -> str:
-    cleaned = re.sub(r"[^A-Za-z0-9._-]+", "_", name).strip("._")
-    return (cleaned or fallback)[:90]
+    cleaned = re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_")
+    return (cleaned or fallback)[:75]
 
 
-def _default_sections_for_report(report_type: str, template: dict[str, Any]) -> dict[str, dict[str, Any]]:
+def _pdf_filename(title: str, style: str) -> str:
+    safe_title = _safe_filename(title, "Report")
+    style_cap = style[:1].upper() + style[1:]
+    return f"SRIT_{safe_title}_{style_cap}.pdf"
+
+
+def _default_pages_for_report(report_type: str) -> int:
     if report_type == "mini":
-        keys = [
-            "abstract",
-            "ch1_1", "ch1_2", "ch1_3", "ch1_4", "ch1_5",
-            "ch2_1", "ch2_2", "ch2_3", "ch2_4",
-            "ch3_1", "ch3_2", "ch3_3", "ch3_4",
-            "ch4_1", "ch4_2", "ch4_3", "ch4_4",
-            "conclusion",
-        ]
-        return {k: {"paragraphs": [], "bullets": [], "citedSourceIds": []} for k in keys}
-    if report_type == "caseStudy":
-        return {
-            re.sub(r"[^a-z0-9]+", "_", sec.lower()).strip("_"): {"paragraphs": [], "bullets": [], "citedSourceIds": []}
-            for sec in template["caseStudy"]["sections"]
-        }
-    return {
-        re.sub(r"[^a-z0-9]+", "_", sec.lower()).strip("_"): {"paragraphs": [], "bullets": [], "citedSourceIds": []}
-        for sec in template["seminar"]["sections"]
-    }
+        return 17
+    return 9
 
 
-def _section_specs_for_report(report_type: str, template: dict[str, Any], draft: dict[str, Any]) -> list[dict[str, str]]:
+def _page_limits(report_type: str, content_source: str) -> tuple[int, int]:
     if report_type == "mini":
-        return [
-            {"id": "ch1_1", "label": "1.1 Overview"},
-            {"id": "ch1_2", "label": "1.2 Core Concept"},
-            {"id": "ch1_3", "label": "1.3 Types or Components"},
-            {"id": "ch1_4", "label": "1.4 Applications"},
-            {"id": "ch1_5", "label": "1.5 SDGs Addressed (with justified connection)"},
-            {"id": "ch2_1", "label": "2.1 Literature Survey"},
-            {"id": "ch2_2", "label": "2.2 Need for the Study"},
-            {"id": "ch2_3", "label": "2.3 Topic-Specific Review 1"},
-            {"id": "ch2_4", "label": "2.4 Topic-Specific Review 2"},
-            {"id": "ch3_1", "label": "3.1 Main Topic Architecture & Components"},
-            {"id": "ch3_2", "label": "3.2 Working Method"},
-            {"id": "ch3_3", "label": "3.3 Interactions & Labelled Diagram / Table"},
-            {"id": "ch3_4", "label": "3.4 Practical Design Considerations"},
-            {"id": "ch4_1", "label": "4.1 Operation Workflow"},
-            {"id": "ch4_2", "label": "4.2 Worked Example"},
-            {"id": "ch4_3", "label": "4.3 Performance and Efficiency"},
-            {"id": "ch4_4", "label": "4.4 Advantages and Limitations"},
-            {"id": "conclusion", "label": "Conclusion"},
-            {"id": "abstract", "label": "Abstract (summarize actual problem, approach, and supported findings from the chapters)"},
-        ]
+        return (12, 17) if content_source == "sample" else (12, 24)
     if report_type == "caseStudy":
-        return [
-            {"id": re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_"), "label": s}
-            for s in template["caseStudy"]["sections"]
-        ]
-    return [
-        {"id": re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_"), "label": s}
-        for s in template["seminar"]["sections"]
-    ]
+        return (6, 11) if content_source == "sample" else (6, 18)
+    return (9, 9)
 
 
-def _default_draft_body(report_type: str, template: dict[str, Any]) -> dict[str, Any]:
-    style = copy.deepcopy(template.get("reportStyle", {}))
-    style["paper"] = template.get(report_type, {}).get("paper", "A4")
+def _reference_hods(tpl: dict[str, Any]) -> dict[str, str]:
+    ref = tpl.get("mini", {}).get("referenceHods")
+    if isinstance(ref, dict):
+        return ref
+    return canonical_seed["mini"].get("referenceHods", {})
+
+
+def _reference_hod_designations(tpl: dict[str, Any]) -> dict[str, str]:
+    ref = tpl.get("mini", {}).get("referenceHodDesignations")
+    if isinstance(ref, dict):
+        return ref
+    return canonical_seed["mini"].get("referenceHodDesignations", {})
+
+
+def _default_draft_body(report_type: str, template: dict[str, Any], pdf_style: str = DEFAULT_STYLE) -> dict[str, Any]:
     rubric = None
     if report_type == "caseStudy":
         rubric = copy.deepcopy(template["caseStudy"]["rubric"])
     elif report_type == "seminar":
         rubric = copy.deepcopy(template["seminar"]["rubric"])
 
+    ai_ready = bool(get_ai_provider_status().get("configured"))
     return {
         "reportType": report_type,
-        "branchCode": None,  # ALWAYS null on new or duplicated Mini Project!
-        "academicYear": None,  # ALWAYS null on new or duplicated assignment!
+        "pdfStyle": pdf_style if pdf_style in STYLES else DEFAULT_STYLE,
+        "inputMode": "topic",
+        "contentSource": "ai" if ai_ready else "sample",
+        "topicInput": "",
         "title": "",
-        "topicChapterTitle": "",
+        "titleSuggestion": "",
+        "totalPages": _default_pages_for_report(report_type),
+        "branchCode": None,  # ALWAYS null on new or duplicated report
+        "academicYear": None,  # ALWAYS null on new or duplicated report
         "studentName": "",
         "rollNumber": "",
         "yearOfStudy": "",
@@ -155,16 +171,8 @@ def _default_draft_body(report_type: str, template: dict[str, Any]) -> dict[str,
         "guideName": "",
         "guideQualifications": "",
         "guideDesignation": "",
-        "guideDepartment": "",
         "coordinatorName": "",
-        "coordinatorQualifications": "",
-        "coordinatorDesignation": "",
         "hodName": "",
-        "hodQualifications": "",
-        "hodDesignation": "",
-        "principalName": "",
-        "chairpersonName": "",
-        "secretaryName": "",
         "date": "",
         "place": template["institution"].get("location", "Ananthapuramu"),
         "presentationDate": "",
@@ -174,15 +182,44 @@ def _default_draft_body(report_type: str, template: dict[str, Any]) -> dict[str,
         "mode": "Offline",
         "sdgs": [],
         "notes": "",
-        "actualResults": "",
         "rubric": rubric,
         "references": [],
-        "sections": _default_sections_for_report(report_type, template),
-        "subsectionTitles": {},
+        "reportPlan": None,
         "unresolvedQuestions": [],
-        "sectionHistory": {},
-        "style": style,
     }
+
+
+def _migrate_draft_body(draft_data: dict[str, Any], report_type: str, template: dict[str, Any]) -> dict[str, Any]:
+    """Safely upgrade legacy drafts without losing student work, while stripping stale locked fields."""
+    out = copy.deepcopy(draft_data) if isinstance(draft_data, dict) else {}
+    for locked_key in IGNORED_LOCKED_KEYS:
+        out.pop(locked_key, None)
+    if out.get("pdfStyle") not in STYLES:
+        out["pdfStyle"] = DEFAULT_STYLE
+    if out.get("inputMode") not in ("topic", "title"):
+        out["inputMode"] = "title" if str(out.get("title") or "").strip() else "topic"
+    if out.get("contentSource") not in ("ai", "sample"):
+        out["contentSource"] = "ai" if get_ai_provider_status().get("configured") else "sample"
+    if not str(out.get("topicInput") or "").strip() and str(out.get("title") or "").strip():
+        out["topicInput"] = str(out.get("title")).strip()
+    if not isinstance(out.get("totalPages"), int):
+        try:
+            out["totalPages"] = int(out.get("totalPages") or _default_pages_for_report(report_type))
+        except (TypeError, ValueError):
+            out["totalPages"] = _default_pages_for_report(report_type)
+    if report_type in ("caseStudy", "seminar") and not out.get("rubric"):
+        out["rubric"] = copy.deepcopy(template[report_type]["rubric"])
+    if not out.get("classLine"):
+        parts = [str(out.get(k) or "").strip() for k in ("yearOfStudy", "semester", "section")]
+        joined = ", ".join(x for x in parts if x)
+        if joined:
+            out["classLine"] = joined
+    out.setdefault("titleSuggestion", "")
+    out.setdefault("reportPlan", None)
+    out.setdefault("unresolvedQuestions", [])
+    out.setdefault("references", [])
+    out.setdefault("sdgs", [])
+    return out
 
 
 def _load_owned_draft(draft_id: str, owner_id: str) -> dict[str, Any]:
@@ -199,12 +236,36 @@ def _load_owned_draft(draft_id: str, owner_id: str) -> dict[str, Any]:
         ).fetchall()
 
     pinned_template = json.loads(row["pinned_template_json"])
-    draft_data = json.loads(row["draft_json"])
+    raw_draft = json.loads(row["draft_json"])
+    draft_data = _migrate_draft_body(raw_draft, row["report_type"], pinned_template)
     latest_rev, latest_tpl = get_latest_published_template()
     template_diff = (
         compute_template_diff(pinned_template, latest_tpl)
         if int(row["template_revision"]) < latest_rev
         else []
+    )
+    files_list = [
+        {
+            "id": f["id"],
+            "kind": f["kind"],
+            "originalName": f["original_name"],
+            "storedPath": f["stored_path"],
+            "mimeType": f["mime_type"],
+            "width": f["width"],
+            "height": f["height"],
+            "rotation": f["rotation"],
+            "caption": f["caption"],
+            "isGeotagged": bool(f["is_geotagged"]),
+            "sortOrder": f["sort_order"],
+            "url": f"/api/tools/assignments/drafts/{row['id']}/files/{f['id']}",
+        }
+        for f in files
+    ]
+    rev_hash = compute_draft_revision_hash(
+        report_type=row["report_type"],
+        draft_data=draft_data,
+        template_revision=int(row["template_revision"]),
+        files=files_list,
     )
     return {
         "id": row["id"],
@@ -218,23 +279,8 @@ def _load_owned_draft(draft_id: str, owner_id: str) -> dict[str, Any]:
         "templateDiff": template_diff,
         "pinnedTemplate": pinned_template,
         "draft": draft_data,
-        "files": [
-            {
-                "id": f["id"],
-                "kind": f["kind"],
-                "originalName": f["original_name"],
-                "storedPath": f["stored_path"],
-                "mimeType": f["mime_type"],
-                "width": f["width"],
-                "height": f["height"],
-                "rotation": f["rotation"],
-                "caption": f["caption"],
-                "isGeotagged": bool(f["is_geotagged"]),
-                "sortOrder": f["sort_order"],
-                "url": f"/api/tools/assignments/drafts/{row['id']}/files/{f['id']}",
-            }
-            for f in files
-        ],
+        "revisionHash": rev_hash,
+        "files": files_list,
         "createdAt": row["created_at"],
         "updatedAt": row["updated_at"],
     }
@@ -248,6 +294,7 @@ def _strip_internal_file_paths(draft_bundle: dict[str, Any]) -> dict[str, Any]:
 
 
 # ==================== IDENTITY & OPTIONAL PROFILE ====================
+
 
 @router.get("/me")
 def get_portal_me(request: Request):
@@ -276,12 +323,40 @@ def get_portal_me(request: Request):
             ),
             "profile": profile,
             "ai": get_ai_provider_status(),
-            "libreOfficeAvailable": has_libreoffice(),
+            "pdfEngine": "reportlab-a4",
         },
         headers={"Cache-Control": "no-store"},
     )
     attach_guest_cookie_if_needed(resp, request, actor)
     return resp
+
+
+@router.get("/assignments/config")
+def get_assignments_config():
+    rev, tpl = get_latest_published_template()
+    ai_status = get_ai_provider_status()
+    return JSONResponse(
+        content={
+            "templateRevision": rev,
+            "defaultStyle": DEFAULT_STYLE,
+            "styles": STYLES,
+            "ai": ai_status,
+            "aiConfigured": bool(ai_status.get("configured")),
+            "branches": tpl["branches"],
+            "referenceHods": _reference_hods(tpl),
+            "referenceHodDesignations": _reference_hod_designations(tpl),
+            "rubric": {
+                "caseStudy": tpl["caseStudy"]["rubric"],
+                "seminar": tpl["seminar"]["rubric"],
+            },
+            "pageRanges": {
+                "mini": {"min": 12, "max": 24, "exampleMin": 12, "exampleMax": 17, "default": 17},
+                "caseStudy": {"min": 6, "max": 18, "exampleMin": 6, "exampleMax": 11, "default": 9},
+                "seminar": {"fixed": 9, "default": 9},
+            },
+        },
+        headers={"Cache-Control": "no-store"},
+    )
 
 
 @router.post("/auth/register")
@@ -309,10 +384,16 @@ def portal_logout(request: Request):
 
 @router.post("/guest/clear")
 def clear_guest_data(request: Request):
-    """Clear all server-side private guest drafts, uploads, assistant chats, and PPT decks."""
+    """Clear all server-side private guest drafts, uploads, PDF caches, assistant chats, and PPT decks."""
     actor = resolve_actor(request, create_guest=False)
     if actor.owner_id.startswith("guest:") and actor.owner_id != "guest:anonymous":
         with db_session() as conn:
+            draft_rows = conn.execute(
+                "SELECT id FROM assignment_drafts WHERE owner_id = ?",
+                (actor.owner_id,),
+            ).fetchall()
+            for dr in draft_rows:
+                invalidate_draft_renders(actor.owner_id, dr["id"])
             files = conn.execute(
                 "SELECT stored_path FROM assignment_files WHERE owner_id = ?",
                 (actor.owner_id,),
@@ -393,6 +474,7 @@ def delete_student_profile(request: Request):
 
 # ==================== TEMPLATE REGISTRY & AUTHOR TEMPLATE EDITOR ====================
 
+
 @router.get("/templates/current")
 def get_current_template():
     rev, data = get_latest_published_template()
@@ -408,6 +490,7 @@ def get_branch_preview(branch_code: str, revision: Optional[int] = Query(default
     pub_rev, tpl = get_latest_published_template()
     if revision is not None:
         from portal.templates_repo import get_template_by_revision
+
         loaded = get_template_by_revision(revision)
         if loaded:
             tpl = loaded
@@ -420,6 +503,7 @@ def get_branch_preview(branch_code: str, revision: Optional[int] = Query(default
             "revision": pub_rev,
             "branchCode": code,
             "branch": branch_rec,
+            "referenceHod": _reference_hods(tpl).get(code, ""),
             "departmentMissions": [
                 {"key": raw_k, "label": disp, "text": txt}
                 for raw_k, disp, txt in get_sorted_department_missions(branch_rec)
@@ -507,35 +591,39 @@ async def admin_upload_template_asset(
 
 # ==================== ASSIGNMENT DRAFTS CRUD ====================
 
+
 @router.get("/assignments/drafts")
 def list_assignment_drafts(request: Request):
     actor = resolve_actor(request, create_guest=True)
     with db_session() as conn:
         rows = conn.execute(
             """
-            SELECT id, report_type, branch_code, academic_year, template_revision, title, created_at, updated_at
+            SELECT id, report_type, branch_code, academic_year, template_revision, title, draft_json, created_at, updated_at
             FROM assignment_drafts WHERE owner_id = ? ORDER BY updated_at DESC LIMIT 50
             """,
             (actor.owner_id,),
         ).fetchall()
-    resp = JSONResponse(
-        content={
-            "drafts": [
-                {
-                    "id": r["id"],
-                    "reportType": r["report_type"],
-                    "branchCode": r["branch_code"],
-                    "academicYear": r["academic_year"],
-                    "templateRevision": r["template_revision"],
-                    "title": r["title"],
-                    "createdAt": r["created_at"],
-                    "updatedAt": r["updated_at"],
-                }
-                for r in rows
-            ]
-        },
-        headers={"Cache-Control": "no-store"},
-    )
+    drafts_out = []
+    for r in rows:
+        try:
+            dj = json.loads(r["draft_json"])
+        except Exception:
+            dj = {}
+        drafts_out.append(
+            {
+                "id": r["id"],
+                "reportType": r["report_type"],
+                "branchCode": r["branch_code"],
+                "academicYear": r["academic_year"],
+                "templateRevision": r["template_revision"],
+                "title": r["title"] or dj.get("topicInput") or "",
+                "pdfStyle": dj.get("pdfStyle") if dj.get("pdfStyle") in STYLES else DEFAULT_STYLE,
+                "totalPages": dj.get("totalPages") or _default_pages_for_report(r["report_type"]),
+                "createdAt": r["created_at"],
+                "updatedAt": r["updated_at"],
+            }
+        )
+    resp = JSONResponse(content={"drafts": drafts_out}, headers={"Cache-Control": "no-store"})
     attach_guest_cookie_if_needed(resp, request, actor)
     return resp
 
@@ -543,26 +631,22 @@ def list_assignment_drafts(request: Request):
 @router.post("/assignments/drafts")
 def create_assignment_draft(req: CreateDraftRequest, request: Request):
     actor = resolve_actor(request, create_guest=True)
+    pdf_style = validate_pdf_style(req.pdfStyle, default=DEFAULT_STYLE)
     rev, tpl = get_latest_published_template()
-    draft_body = _default_draft_body(req.reportType, tpl)
+    draft_body = _default_draft_body(req.reportType, tpl, pdf_style=pdf_style)
 
     if req.duplicateFromId:
         src = _load_owned_draft(req.duplicateFromId, actor.owner_id)
         if src["reportType"] != req.reportType:
             raise HTTPException(status_code=400, detail="Cannot duplicate across different report types.")
         draft_body = copy.deepcopy(src["draft"])
-        # CRITICAL CONTRACT: Every new or duplicated assignment starts with academicYear=null
-        # AND every new or duplicated Mini Project starts with branchCode=null!
+        # CRITICAL CONTRACT: Every new or duplicated report has NO selected academic year
         draft_body["academicYear"] = None
         if req.reportType == "mini":
             draft_body["branchCode"] = None
             draft_body["department"] = ""
             draft_body["coordinatorName"] = ""
-            draft_body["coordinatorQualifications"] = ""
-            draft_body["coordinatorDesignation"] = ""
             draft_body["hodName"] = ""
-            draft_body["hodQualifications"] = ""
-            draft_body["hodDesignation"] = ""
 
     draft_id = uuid.uuid4().hex[:16]
     now = int(time.time())
@@ -582,7 +666,7 @@ def create_assignment_draft(req: CreateDraftRequest, request: Request):
                 rev,
                 json.dumps(tpl, ensure_ascii=False),
                 json.dumps(draft_body, ensure_ascii=False),
-                draft_body.get("title", ""),
+                draft_body.get("title") or draft_body.get("topicInput") or "",
                 now,
                 now,
             ),
@@ -617,24 +701,90 @@ async def update_assignment_draft(draft_id: str, request: Request):
     incoming = raw.get("draft") if isinstance(raw.get("draft"), dict) else raw
 
     merged = copy.deepcopy(existing["draft"])
-    # Safe field allowlist for student submission updates
+    for locked_key in IGNORED_LOCKED_KEYS:
+        merged.pop(locked_key, None)
+
     allowed_fields = {
-        "branchCode", "academicYear", "title", "topicChapterTitle",
-        "studentName", "rollNumber", "yearOfStudy", "semester", "section", "classLine", "department",
-        "courseTitle", "courseCode", "courseType", "regulation", "assessmentLabel",
-        "guideName", "guideQualifications", "guideDesignation", "guideDepartment",
-        "coordinatorName", "coordinatorQualifications", "coordinatorDesignation",
-        "hodName", "hodQualifications", "hodDesignation",
-        "principalName", "chairpersonName", "secretaryName",
-        "date", "place", "presentationDate", "durationValue", "durationUnit", "duration", "mode",
-        "sdgs", "notes", "actualResults", "rubric", "references", "sections", "subsectionTitles",
-        "unresolvedQuestions", "sectionHistory", "style",
+        "pdfStyle",
+        "inputMode",
+        "contentSource",
+        "topicInput",
+        "title",
+        "titleSuggestion",
+        "totalPages",
+        "branchCode",
+        "academicYear",
+        "studentName",
+        "rollNumber",
+        "yearOfStudy",
+        "semester",
+        "section",
+        "classLine",
+        "department",
+        "courseTitle",
+        "courseCode",
+        "courseType",
+        "regulation",
+        "assessmentLabel",
+        "guideName",
+        "guideQualifications",
+        "guideDesignation",
+        "coordinatorName",
+        "hodName",
+        "date",
+        "place",
+        "presentationDate",
+        "durationValue",
+        "durationUnit",
+        "duration",
+        "mode",
+        "sdgs",
+        "notes",
+        "rubric",
+        "references",
+        "reportPlan",
+        "sections",
+        "unresolvedQuestions",
     }
 
     prev_branch = merged.get("branchCode")
+    non_style_changed = False
+
     for k in allowed_fields:
         if k in incoming:
-            merged[k] = incoming[k]
+            if k == "pdfStyle":
+                merged["pdfStyle"] = validate_pdf_style(incoming["pdfStyle"])
+            else:
+                if merged.get(k) != incoming[k]:
+                    non_style_changed = True
+                merged[k] = incoming[k]
+
+    # Validate inputMode & contentSource
+    if merged.get("inputMode") not in ("topic", "title"):
+        raise HTTPException(status_code=422, detail="Choose 'topic' or 'title' input mode.")
+    if merged.get("contentSource") not in ("ai", "sample"):
+        raise HTTPException(status_code=422, detail="Choose 'ai' or 'sample' content source.")
+
+    # Validate totalPages integer control
+    if "totalPages" in incoming:
+        tp_raw = incoming["totalPages"]
+        if isinstance(tp_raw, bool) or (isinstance(tp_raw, str) and not tp_raw.strip().isdigit()):
+            raise HTTPException(status_code=422, detail="Choose a whole number of pages.")
+        try:
+            tp_int = int(tp_raw)
+        except (TypeError, ValueError):
+            raise HTTPException(status_code=422, detail="Choose a whole number of pages.")
+        if report_type == "mini" and not (12 <= tp_int <= 24):
+            raise HTTPException(status_code=422, detail="Mini Project total PDF pages must be between 12 and 24.")
+        if report_type == "caseStudy" and not (6 <= tp_int <= 18):
+            raise HTTPException(status_code=422, detail="Case Study total PDF pages must be between 6 and 18.")
+        merged["totalPages"] = 9 if report_type == "seminar" else tp_int
+
+    # Keep title and topicInput synchronized in title mode
+    if merged.get("inputMode") == "title" and "topicInput" in incoming and "title" not in incoming:
+        merged["title"] = str(merged.get("topicInput") or "").strip()
+    elif "title" in incoming and "topicInput" not in incoming and not merged.get("topicInput"):
+        merged["topicInput"] = str(merged.get("title") or "").strip()
 
     # Validate academicYear if non-empty
     if merged.get("academicYear"):
@@ -650,17 +800,14 @@ async def update_assignment_draft(draft_id: str, request: Request):
     if merged.get("branchCode"):
         validated_branch = validate_branch_code(merged["branchCode"], pinned_tpl, required=False)
         merged["branchCode"] = validated_branch
-        # If Mini Project branch changed, clear stale branch-specific coordinator/HOD prefills if not explicitly overwritten
-        if report_type == "mini" and validated_branch != prev_branch:
+        if validated_branch != prev_branch and validated_branch:
             merged["department"] = pinned_tpl["branches"][validated_branch]["department"]
-            if "coordinatorName" not in incoming or incoming.get("coordinatorName") == existing["draft"].get("coordinatorName"):
-                merged["coordinatorName"] = ""
-                merged["coordinatorQualifications"] = ""
-                merged["coordinatorDesignation"] = ""
-            if "hodName" not in incoming or incoming.get("hodName") == existing["draft"].get("hodName"):
-                merged["hodName"] = ""
-                merged["hodQualifications"] = ""
-                merged["hodDesignation"] = ""
+            if report_type == "mini":
+                # Populate approved CAD reference HOD when switching to CAD; clear stale HOD/coordinator on branch switch
+                if "coordinatorName" not in incoming or incoming.get("coordinatorName") == existing["draft"].get("coordinatorName"):
+                    merged["coordinatorName"] = ""
+                if "hodName" not in incoming or incoming.get("hodName") == existing["draft"].get("hodName"):
+                    merged["hodName"] = _reference_hods(pinned_tpl).get(validated_branch, "")
     else:
         merged["branchCode"] = None
 
@@ -673,10 +820,12 @@ async def update_assignment_draft(draft_id: str, request: Request):
     # Enforce blank awarded scores on any rubric edit (faculty-only!)
     if isinstance(merged.get("rubric"), list):
         sanitized_rubric = []
-        for row in merged["rubric"][:10]:
+        for row in merged["rubric"][:5]:
             if isinstance(row, list) and len(row) >= 2:
-                sanitized_rubric.append([str(row[0])[:120], int(row[1]) if str(row[1]).isdigit() else 2, None])
-        merged["rubric"] = sanitized_rubric
+                max_m = int(row[1]) if str(row[1]).isdigit() else 2
+                sanitized_rubric.append([str(row[0]).strip()[:62], max(1, min(100, max_m)), None])
+        if sanitized_rubric:
+            merged["rubric"] = sanitized_rubric
 
     now = int(time.time())
     with db_session() as conn:
@@ -690,12 +839,15 @@ async def update_assignment_draft(draft_id: str, request: Request):
                 merged.get("branchCode"),
                 merged.get("academicYear"),
                 json.dumps(merged, ensure_ascii=False),
-                str(merged.get("title") or "").strip()[:240],
+                str(merged.get("title") or merged.get("topicInput") or "").strip()[:240],
                 now,
                 draft_id,
                 actor.owner_id,
             ),
         )
+
+    if non_style_changed:
+        invalidate_draft_renders(actor.owner_id, draft_id)
 
     bundle = _strip_internal_file_paths(_load_owned_draft(draft_id, actor.owner_id))
     resp = JSONResponse(content=bundle, headers={"Cache-Control": "no-store"})
@@ -707,7 +859,7 @@ async def update_assignment_draft(draft_id: str, request: Request):
 def upgrade_draft_template(draft_id: str, request: Request):
     """Explicitly upgrade an older draft to the latest published template revision after viewing the diff."""
     actor = resolve_actor(request, create_guest=True)
-    existing = _load_owned_draft(draft_id, actor.owner_id)
+    _load_owned_draft(draft_id, actor.owner_id)
     latest_rev, latest_tpl = get_latest_published_template()
     now = int(time.time())
     with db_session() as conn:
@@ -719,6 +871,7 @@ def upgrade_draft_template(draft_id: str, request: Request):
             """,
             (latest_rev, json.dumps(latest_tpl, ensure_ascii=False), now, draft_id, actor.owner_id),
         )
+    invalidate_draft_renders(actor.owner_id, draft_id)
     bundle = _strip_internal_file_paths(_load_owned_draft(draft_id, actor.owner_id))
     resp = JSONResponse(content=bundle, headers={"Cache-Control": "no-store"})
     attach_guest_cookie_if_needed(resp, request, actor)
@@ -729,6 +882,7 @@ def upgrade_draft_template(draft_id: str, request: Request):
 def delete_assignment_draft(draft_id: str, request: Request):
     actor = resolve_actor(request, create_guest=False)
     existing = _load_owned_draft(draft_id, actor.owner_id)
+    invalidate_draft_renders(actor.owner_id, draft_id)
     for f in existing.get("files", []):
         try:
             Path(f["storedPath"]).unlink(missing_ok=True)
@@ -740,6 +894,7 @@ def delete_assignment_draft(draft_id: str, request: Request):
 
 
 # ==================== PRIVATE PHOTO / FILE UPLOADS (EXIF/GPS STRIPPED) ====================
+
 
 @router.post("/assignments/drafts/{draft_id}/files")
 async def upload_assignment_photo(
@@ -756,11 +911,19 @@ async def upload_assignment_photo(
     if kind not in ("seminar_photo", "figure", "evidence"):
         raise HTTPException(status_code=400, detail="Invalid file kind.")
     if len(existing["files"]) >= MAX_PHOTOS_PER_DRAFT:
-        raise HTTPException(status_code=400, detail=f"Maximum {MAX_PHOTOS_PER_DRAFT} files per draft.")
+        raise HTTPException(status_code=400, detail=f"Use up to {MAX_PHOTOS_PER_DRAFT} photos per report.")
 
     raw = await file.read()
     if not raw or len(raw) > MAX_PHOTO_BYTES:
         raise HTTPException(status_code=400, detail="Image must be between 1 byte and 8 MB.")
+
+    existing_bytes = sum(
+        Path(f["storedPath"]).stat().st_size
+        for f in existing["files"]
+        if f.get("storedPath") and Path(f["storedPath"]).exists()
+    )
+    if existing_bytes + len(raw) > MAX_TOTAL_PHOTO_BYTES:
+        raise HTTPException(status_code=413, detail="Use smaller images, up to 11 MB combined.")
 
     file_id = uuid.uuid4().hex[:14]
     dest = PRIVATE_UPLOADS_DIR / draft_id / f"{file_id}.jpg"
@@ -780,15 +943,28 @@ async def upload_assignment_photo(
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
-                file_id, draft_id, actor.owner_id, kind, _safe_filename(file.filename or "photo.jpg"),
-                str(dest), mime, w, h, 0, caption.strip()[:180], int(bool(isGeotagged)), sort_order, now,
+                file_id,
+                draft_id,
+                actor.owner_id,
+                kind,
+                _safe_filename(file.filename or "photo.jpg") + ".jpg",
+                str(dest),
+                mime,
+                w,
+                h,
+                0,
+                caption.strip()[:180],
+                int(bool(isGeotagged)),
+                sort_order,
+                now,
             ),
         )
 
+    invalidate_draft_renders(actor.owner_id, draft_id)
     bundle = _strip_internal_file_paths(_load_owned_draft(draft_id, actor.owner_id))
     created_file = next((f for f in bundle["files"] if f["id"] == file_id), None)
     resp = JSONResponse(
-        content={"ok": True, "fileId": file_id, "file": created_file, "files": bundle["files"]},
+        content={"ok": True, "fileId": file_id, "file": created_file, "files": bundle["files"], "revisionHash": bundle["revisionHash"]},
         headers={"Cache-Control": "no-store"},
     )
     attach_guest_cookie_if_needed(resp, request, actor)
@@ -831,8 +1007,9 @@ async def update_assignment_file(draft_id: str, file_id: str, request: Request):
             """,
             (rotation, caption, is_geo, sort_order, file_id, draft_id, actor.owner_id),
         )
+    invalidate_draft_renders(actor.owner_id, draft_id)
     bundle = _strip_internal_file_paths(_load_owned_draft(draft_id, actor.owner_id))
-    return {"ok": True, "files": bundle["files"]}
+    return {"ok": True, "files": bundle["files"], "revisionHash": bundle["revisionHash"]}
 
 
 @router.post("/assignments/drafts/{draft_id}/files/reorder")
@@ -849,8 +1026,9 @@ async def reorder_assignment_files(draft_id: str, request: Request):
                 "UPDATE assignment_files SET sort_order = ? WHERE id = ? AND draft_id = ? AND owner_id = ?",
                 (idx, str(fid), draft_id, actor.owner_id),
             )
+    invalidate_draft_renders(actor.owner_id, draft_id)
     bundle = _strip_internal_file_paths(_load_owned_draft(draft_id, actor.owner_id))
-    return {"ok": True, "files": bundle["files"]}
+    return {"ok": True, "files": bundle["files"], "revisionHash": bundle["revisionHash"]}
 
 
 @router.delete("/assignments/drafts/{draft_id}/files/{file_id}")
@@ -868,207 +1046,437 @@ def delete_assignment_file(draft_id: str, file_id: str, request: Request):
         Path(row["stored_path"]).unlink(missing_ok=True)
     except OSError:
         pass
+    invalidate_draft_renders(actor.owner_id, draft_id)
     bundle = _strip_internal_file_paths(_load_owned_draft(draft_id, actor.owner_id))
-    return {"ok": True, "files": bundle["files"]}
+    return {"ok": True, "files": bundle["files"], "revisionHash": bundle["revisionHash"]}
 
 
-# ==================== AI GENERATION & ONE-SECTION REGENERATION ====================
+# ==================== REAL A4 PDF GENERATION, PREVIEW & IMMUTABLE DOWNLOAD ====================
 
-@router.post("/assignments/drafts/{draft_id}/generate")
-async def generate_assignment_draft_ai(draft_id: str, req: GenerateDraftRequest, request: Request):
+
+def _load_prepared_seminar_photos(files: list[dict[str, Any]]) -> list[bytes]:
+    photos: list[bytes] = []
+    for f in files[:MAX_PHOTOS_PER_DRAFT]:
+        spath = f.get("storedPath")
+        if not spath or not Path(spath).exists():
+            continue
+        raw = Path(spath).read_bytes()
+        rot = int(f.get("rotation") or 0) % 360
+        with Image.open(io.BytesIO(raw)) as pic:
+            pic = ImageOps.exif_transpose(pic).convert("RGB")
+            if rot:
+                pic = pic.rotate(-rot, expand=True)
+            pic.thumbnail((1800, 1800))
+            buf = io.BytesIO()
+            pic.save(buf, "JPEG", quality=90)
+            photos.append(buf.getvalue())
+    return photos
+
+
+def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str]) -> dict[str, Any]:
+    kind = existing["reportType"]
+    tpl = existing["pinnedTemplate"]
+    draft = existing["draft"]
+
+    style = validate_pdf_style(style_override if style_override is not None else draft.get("pdfStyle"), default=DEFAULT_STYLE)
+    source = str(draft.get("contentSource") or "ai").strip()
+    if source not in ("ai", "sample"):
+        raise ValueError("Choose AI generation or the Trigonometry example.")
+    mode_input = str(draft.get("inputMode") or "topic").strip()
+    if mode_input not in ("topic", "title"):
+        raise ValueError("Choose 'I have a topic' or 'I have a title'.")
+
+    topic_or_title = str(draft.get("topicInput") or draft.get("title") or "").strip()
+    if not topic_or_title:
+        raise ValueError("Enter a topic or exact title before generating the PDF.")
+    if len(topic_or_title) > 135 or re.search(r"[\x00-\x1f]", topic_or_title):
+        raise ValueError("Keep the topic or title under 135 characters with no control characters.")
+    if source == "sample" and not re.search(r"trig(?:o)?nometry|trigonometric|tower height", topic_or_title, re.I):
+        raise ValueError("The offline example covers trigonometry only. For another subject, switch Content source to Generate with AI.")
+
+    branch_code = str(draft.get("branchCode") or "").strip().upper()
+    if not branch_code or branch_code not in tpl["branches"]:
+        raise ValueError("Select a branch.")
+
+    year = str(draft.get("academicYear") or "").strip()
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{4}", year) or int(year[-4:]) != int(year[:4]) + 1:
+        raise ValueError("Select a consecutive academic year (e.g. 2026-2027).")
+
+    student = str(draft.get("studentName") or "").strip()
+    if not student:
+        raise ValueError("Complete the student name field.")
+    roll = str(draft.get("rollNumber") or "").strip().upper()
+    if not roll or not re.fullmatch(r"[0-9A-Za-z-]{3,24}", roll):
+        raise ValueError("Check your roll number (3–24 letters, digits, or hyphens).")
+
+    lo, hi = _page_limits(kind, source)
+    pages = 9 if kind == "seminar" else int(draft.get("totalPages") or _default_pages_for_report(kind))
+    if not (lo <= pages <= hi):
+        raise ValueError(f"Choose a total of {lo} to {hi} pages.")
+
+    guide = str(draft.get("guideName") or "").strip()
+    guide_desig = str(draft.get("guideDesignation") or "").strip()
+    coord = str(draft.get("coordinatorName") or "").strip()
+    hod = str(draft.get("hodName") or "").strip()
+    hod_desig = ""
+
+    if kind == "mini":
+        if not guide:
+            raise ValueError("Complete the guide name field.")
+        if not hod:
+            raise ValueError("Complete the HOD name field.")
+        # Keep coordinator separate in saved draft; fall back to guide only at render time when blank
+        if not coord:
+            coord = guide
+        ref_hod = _reference_hods(tpl).get(branch_code, "")
+        if ref_hod and hod == ref_hod:
+            hod_desig = _reference_hod_designations(tpl).get(branch_code, "")
+
+    class_line = str(draft.get("classLine") or "").strip()
+    if not class_line:
+        class_line = ", ".join(
+            str(draft.get(k) or "").strip()
+            for k in ("yearOfStudy", "semester", "section")
+            if str(draft.get(k) or "").strip()
+        )
+    course = str(draft.get("courseTitle") or "").strip()
+    course_code = str(draft.get("courseCode") or "").strip()
+    course_type = str(draft.get("courseType") or "Theory").strip()
+    regulation = str(draft.get("regulation") or "SRIT R23").strip()
+
+    if kind in ("caseStudy", "seminar"):
+        for val, label in [
+            (course, "course title"),
+            (course_code, "course code"),
+            (coord, "course coordinator"),
+            (class_line, "class, semester, section"),
+            (regulation, "regulation"),
+            (course_type, "course type"),
+        ]:
+            if not val:
+                raise ValueError(f"Complete the {label} field.")
+
+    pres_date = ""
+    duration_str = ""
+    mode = str(draft.get("mode") or "Offline").strip()
+    sdgs_str = ""
+    photos: list[bytes] = []
+
+    if kind == "seminar":
+        if not guide:
+            raise ValueError("Complete the guide name field.")
+        raw_pdate = str(draft.get("presentationDate") or "").strip()
+        if not raw_pdate:
+            raise ValueError("Complete the presentation date field.")
+        pres_date = format_date_ddmmyyyy(raw_pdate)
+
+        dur_raw = str(draft.get("durationValue") or draft.get("duration") or "").strip()
+        dur_match = re.search(r"\d+", dur_raw)
+        if not dur_match or not (0 < int(dur_match.group(0)) <= 1440):
+            raise ValueError("Enter presentation duration in minutes (1–1440).")
+        duration_str = f"{int(dur_match.group(0))} minutes"
+
+        if mode not in ("Online", "Offline"):
+            raise ValueError("Presentation mode must be Offline or Online.")
+
+        raw_sdgs = draft.get("sdgs")
+        if isinstance(raw_sdgs, list):
+            sdg_tokens = [str(s).strip() for s in raw_sdgs if str(s).strip()]
+        else:
+            sdg_tokens = [s.strip() for s in str(raw_sdgs or "").split(",") if s.strip()]
+        if not sdg_tokens or not all(re.fullmatch(r"(?:SDG\s*)?(?:[1-9]|1[0-7])", tok, re.I) for tok in sdg_tokens):
+            raise ValueError("Enter SDGs 1 to 17 separated by commas.")
+        sdgs_str = ", ".join(sdg_tokens)
+        photos = _load_prepared_seminar_photos(existing.get("files", []))
+
+    raw_date = str(draft.get("date") or "").strip()
+    date_str = format_date_ddmmyyyy(raw_date) if raw_date else ""
+    place = str(draft.get("place") or tpl["institution"].get("location", "Ananthapuramu")).strip()
+
+    rubric = None
+    if kind in ("caseStudy", "seminar"):
+        raw_rubric = draft.get("rubric") or tpl[kind]["rubric"]
+        if not isinstance(raw_rubric, list) or len(raw_rubric) != 5:
+            raise ValueError("Use five evaluation criteria.")
+        rubric = []
+        for item in raw_rubric:
+            lbl = str(item[0]).strip()
+            mk = int(item[1])
+            if not (0 < len(lbl) <= 62 and 1 <= mk <= 100):
+                raise ValueError("Invalid evaluation rubric criterion or marks.")
+            rubric.append([lbl, mk, None])
+
+    notes = str(draft.get("notes") or "").strip()[:2200]
+    for fld_name, fld_val in [
+        ("student", student),
+        ("guide", guide),
+        ("designation", guide_desig),
+        ("coordinator", coord),
+        ("hod", hod),
+        ("place", place),
+        ("course", course),
+        ("courseCode", course_code),
+        ("classLine", class_line),
+    ]:
+        if len(fld_val) > 135 or re.search(r"[\x00-\x1f]", fld_val):
+            raise ValueError(f"Invalid value for {fld_name}.")
+
+    return {
+        "kind": kind,
+        "style": style,
+        "source": source,
+        "modeInput": mode_input,
+        "input": topic_or_title,
+        "branch": branch_code,
+        "year": year,
+        "student": student,
+        "studentName": student,
+        "roll": roll,
+        "rollNumber": roll,
+        "guide": guide,
+        "designation": guide_desig,
+        "coordinator": coord,
+        "hod": hod,
+        "hodDesignation": hod_desig,
+        "assessment": str(draft.get("assessmentLabel") or "CAA").strip()[:30] or "CAA",
+        "place": place,
+        "date": date_str,
+        "pages": pages,
+        "course": course,
+        "courseTitle": course,
+        "courseCode": course_code,
+        "courseType": course_type,
+        "classLine": class_line,
+        "regulation": regulation,
+        "presentationDate": pres_date,
+        "duration": duration_str,
+        "mode": mode,
+        "sdgs": sdgs_str,
+        "rubric": rubric,
+        "photos": photos,
+        "notes": notes,
+        "userRefs": draft.get("references") or [],
+    }
+
+
+@router.post("/assignments/drafts/{draft_id}/render-pdf")
+async def render_assignment_pdf(draft_id: str, req: RenderPdfRequest, request: Request):
+    """Generate (or re-render from edited plan without calling AI) real A4 PDFs in Modern, SRIT Classic, and SRIT Original."""
     actor = resolve_actor(request, create_guest=True)
     existing = _load_owned_draft(draft_id, actor.owner_id)
-    report_type = existing["reportType"]
     pinned_tpl = existing["pinnedTemplate"]
     draft = existing["draft"]
 
-    # Enforce required Academic Year & Mini Project Branch BEFORE calling AI!
-    validate_academic_year(draft.get("academicYear"), required=True)
-    if report_type == "mini":
-        validate_branch_code(draft.get("branchCode"), pinned_tpl, required=True)
-    topic = str(draft.get("title") or "").strip()
-    if not topic:
-        raise HTTPException(status_code=400, detail="Please enter the report topic/title before generating.")
+    try:
+        d = _prepare_render_input(existing, req.style)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except HTTPException as e:
+        raise HTTPException(status_code=422, detail=e.detail)
 
-    all_specs = _section_specs_for_report(report_type, pinned_tpl, draft)
-    if req.sectionIds:
-        allowed_set = {s["id"] for s in all_specs}
-        specs = [s for s in all_specs if s["id"] in req.sectionIds and s["id"] in allowed_set]
-        if not specs:
-            raise HTTPException(status_code=400, detail="No valid sectionIds supplied.")
-    else:
-        # Never overwrite already-edited sections unless explicitly requested!
-        existing_secs = draft.get("sections") or {}
-        def _has_content(val: Any) -> bool:
-            if isinstance(val, dict):
-                return bool(val.get("paragraphs") or val.get("bullets"))
-            return bool(str(val or "").strip())
-
-        specs = [
-            s for s in all_specs
-            if not _has_content(existing_secs.get(s["id"]))
-        ] or all_specs
+    primary_style = d["style"]
+    styles_to_render = list(STYLES.keys()) if req.includeAll else [primary_style]
 
     try:
-        gen_result = await generate_report_sections(
-            owner_id=actor.owner_id,
-            draft_id=draft_id,
-            report_type=report_type,
-            topic=topic,
-            course_title=str(draft.get("courseTitle") or ""),
-            course_type=str(draft.get("courseType") or "Theory"),
-            section_specs=specs,
-            length=req.length,
-            student_notes=(req.notes or str(draft.get("notes") or "")) + (f"\n{req.instructions}" if req.instructions else ""),
-            permitted_sources=draft.get("references") or [],
-        )
-    except AIProviderError as e:
-        raise HTTPException(status_code=e.status_code, detail={"message": e.message, "code": e.code})
+        if req.action == "rerender" and isinstance(draft.get("reportPlan"), dict):
+            plan = sanitize_edited_plan(d["kind"], draft["reportPlan"])
+            if d["modeInput"] == "title":
+                plan["title"] = d["input"]
+            elif str(draft.get("title") or "").strip():
+                plan["title"] = str(draft.get("title")).strip()[:135]
+            used_ai = False
+        else:
+            plan = await build_plan_async(d)
+            used_ai = d["source"] == "ai"
 
-    updated = copy.deepcopy(draft)
-    updated.setdefault("sections", {})
-    for sid, sec_obj in gen_result["sections"].items():
-        updated["sections"][sid] = sec_obj
-    if gen_result.get("topicChapterTitle") and not updated.get("topicChapterTitle"):
-        updated["topicChapterTitle"] = gen_result["topicChapterTitle"]
-    updated["unresolvedQuestions"] = gen_result.get("unresolvedQuestions", [])
+        binaries: dict[str, bytes] = {}
+        for attempt in range(3):
+            try:
+                with pdf_lock:
+                    binaries = {
+                        st: render_pdf_bytes({**d, "style": st}, plan, template=pinned_tpl)
+                        for st in styles_to_render
+                    }
+                break
+            except ValueError as err:
+                if not used_ai or attempt == 2 or not await repair_length_async(d["kind"], plan, str(err)):
+                    raise
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Could not render PDF: {str(e)[:180]}")
+
+    # Persist generated/sanitized plan & title back into the student's draft
+    updated_draft = copy.deepcopy(draft)
+    updated_draft["pdfStyle"] = primary_style
+    updated_draft["title"] = plan["title"]
+    updated_draft["titleSuggestion"] = str(plan.get("titleSuggestion") or "")
+    updated_draft["reportPlan"] = plan
+    updated_draft["unresolvedQuestions"] = list(plan.get("unresolvedQuestions") or [])
 
     now = int(time.time())
     with db_session() as conn:
         conn.execute(
-            "UPDATE assignment_drafts SET draft_json = ?, updated_at = ? WHERE id = ? AND owner_id = ?",
-            (json.dumps(updated, ensure_ascii=False), now, draft_id, actor.owner_id),
+            """
+            UPDATE assignment_drafts
+            SET draft_json = ?, title = ?, updated_at = ?
+            WHERE id = ? AND owner_id = ?
+            """,
+            (
+                json.dumps(updated_draft, ensure_ascii=False),
+                plan["title"][:240],
+                now,
+                draft_id,
+                actor.owner_id,
+            ),
         )
 
-    bundle = _strip_internal_file_paths(_load_owned_draft(draft_id, actor.owner_id))
-    return JSONResponse(content={"ok": True, "generatedSectionIds": list(gen_result["sections"].keys()), **bundle}, headers={"Cache-Control": "no-store"})
-
-
-@router.post("/assignments/drafts/{draft_id}/regenerate-section")
-async def regenerate_single_section(draft_id: str, req: RegenerateSectionRequest, request: Request):
-    """Regenerate one section only, returning previous + candidate for side-by-side diff and undo."""
-    actor = resolve_actor(request, create_guest=True)
-    existing = _load_owned_draft(draft_id, actor.owner_id)
-    report_type = existing["reportType"]
-    pinned_tpl = existing["pinnedTemplate"]
-    draft = existing["draft"]
-
-    validate_academic_year(draft.get("academicYear"), required=True)
-    if report_type == "mini":
-        validate_branch_code(draft.get("branchCode"), pinned_tpl, required=True)
-    topic = str(draft.get("title") or "").strip()
-    if not topic:
-        raise HTTPException(status_code=400, detail="Please enter the report topic/title first.")
-
-    all_specs = _section_specs_for_report(report_type, pinned_tpl, draft)
-    spec = next((s for s in all_specs if s["id"] == req.sectionId), None)
-    if not spec:
-        raise HTTPException(status_code=400, detail=f"Unknown sectionId '{req.sectionId}'.")
-
-    previous_section = copy.deepcopy((draft.get("sections") or {}).get(req.sectionId) or {"paragraphs": [], "bullets": []})
+    reloaded = _load_owned_draft(draft_id, actor.owner_id)
+    rev_hash = reloaded["revisionHash"]
 
     try:
-        gen_result = await generate_report_sections(
+        cache_meta = store_rendered_variants(
             owner_id=actor.owner_id,
-            draft_id=f"{draft_id}:regen:{req.sectionId}",
-            report_type=report_type,
-            topic=topic,
-            course_title=str(draft.get("courseTitle") or ""),
-            course_type=str(draft.get("courseType") or "Theory"),
-            section_specs=[spec],
-            length=req.length,
-            student_notes=(str(draft.get("notes") or "") + (f"\nRegeneration focus: {req.guidance}" if req.guidance else "")).strip(),
-            permitted_sources=draft.get("references") or [],
-            current_context={"previousDraftOfThisSection": previous_section},
+            draft_id=draft_id,
+            revision_hash=rev_hash,
+            template_revision=reloaded["templateRevision"],
+            report_title=plan["title"],
+            binaries=binaries,
         )
-    except AIProviderError as e:
-        raise HTTPException(status_code=e.status_code, detail={"message": e.message, "code": e.code})
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
 
-    candidate = gen_result["sections"].get(req.sectionId)
-    if not candidate:
-        raise HTTPException(status_code=502, detail="AI provider did not return the requested section.")
+    render_id = cache_meta["renderId"]
+    total_pages = int(cache_meta["totalPages"])
+    if d["kind"] != "seminar" and total_pages != d["pages"]:
+        raise HTTPException(status_code=422, detail=f"Expected {d['pages']} pages, rendered {total_pages}.")
 
-    # Do NOT overwrite student edits until user explicitly accepts (or allow undo via sectionHistory)
-    return JSONResponse(
+    variants_out: dict[str, Any] = {}
+    for st in styles_to_render:
+        fname = _pdf_filename(plan["title"], st)
+        v_obj: dict[str, Any] = {
+            "style": st,
+            "label": STYLES[st],
+            "pageCount": total_pages,
+            "filename": fname,
+            "openUrl": f"/api/tools/assignments/drafts/{draft_id}/pdf/{render_id}/{st}",
+            "downloadUrl": f"/api/tools/assignments/drafts/{draft_id}/pdf/{render_id}/{st}?download=1",
+            "pageUrls": [
+                f"/api/tools/assignments/drafts/{draft_id}/pdf/{render_id}/{st}/pages/{pg_num}"
+                for pg_num in range(1, total_pages + 1)
+            ],
+        }
+        if req.includeInlinePages:
+            v_obj["pages"] = rasterize_pdf_pages(binaries[st])
+            v_obj["pdf"] = base64.b64encode(binaries[st]).decode()
+        variants_out[st] = v_obj
+
+    resp = JSONResponse(
         content={
             "ok": True,
-            "sectionId": req.sectionId,
-            "previous": previous_section,
-            "candidate": candidate,
-            "unresolvedQuestions": gen_result.get("unresolvedQuestions", []),
-        },
-        headers={"Cache-Control": "no-store"},
-    )
-
-
-# ==================== PREVIEW & GENUINE DOCX EXPORT ====================
-
-@router.post("/assignments/drafts/{draft_id}/preview")
-async def preview_assignment_draft(draft_id: str, request: Request):
-    """Render paginated preview from the exact stabilized DOCX revision (never calls AI)."""
-    actor = resolve_actor(request, create_guest=True)
-    existing = _load_owned_draft(draft_id, actor.owner_id)
-    with tempfile.TemporaryDirectory(prefix="srit_prev_") as tmp_str:
-        out_docx = Path(tmp_str) / "preview.docx"
-        meta = await build_and_stabilize_docx(
-            report_type=existing["reportType"],
-            draft_data=existing["draft"],
-            template=existing["pinnedTemplate"],
-            out_docx_path=out_docx,
-            attached_files=existing["files"],
-            render_preview_pngs=True,
-            preview_dpi=100,
-        )
-    return JSONResponse(
-        content={
-            "ok": True,
+            "renderId": render_id,
+            "revisionHash": rev_hash,
             "draftId": draft_id,
-            "branchCode": existing["branchCode"],
-            "academicYear": existing["academicYear"],
-            **meta,
+            "reportType": d["kind"],
+            "style": primary_style,
+            "title": plan["title"],
+            "titleSuggestion": updated_draft["titleSuggestion"],
+            "totalPages": total_pages,
+            "reportPlan": plan,
+            "unresolvedQuestions": updated_draft["unresolvedQuestions"],
+            "variants": variants_out,
+            "draft": _strip_internal_file_paths(reloaded)["draft"],
         },
-        headers={"Cache-Control": "no-store"},
+        headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"},
     )
+    attach_guest_cookie_if_needed(resp, request, actor)
+    return resp
+
+
+@router.get("/assignments/drafts/{draft_id}/pdf/{render_id}/{style}")
+def serve_rendered_pdf(
+    draft_id: str,
+    render_id: str,
+    style: str,
+    request: Request,
+    download: int = Query(default=0),
+):
+    """Serve the exact immutable PDF bytes pinned to owner, draft revision, template revision, and style."""
+    actor = resolve_actor(request, create_guest=False)
+    existing = _load_owned_draft(draft_id, actor.owner_id)
+    style = validate_pdf_style(style)
+    try:
+        pdf_path, meta = load_verified_render(
+            render_id=render_id,
+            owner_id=actor.owner_id,
+            draft_id=draft_id,
+            style=style,
+            expected_revision_hash=existing["revisionHash"],
+        )
+    except PermissionError:
+        raise HTTPException(status_code=403, detail="Access denied.")
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=409, detail=str(e))
+
+    fname = _pdf_filename(meta.get("title") or existing["draft"].get("title") or "Report", style)
+    disp = "attachment" if download else "inline"
+    return FileResponse(
+        path=str(pdf_path),
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'{disp}; filename="{fname}"',
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+            "X-SRIT-Style": style,
+            "X-SRIT-Total-Pages": str(meta["totalPages"]),
+        },
+    )
+
+
+@router.get("/assignments/drafts/{draft_id}/pdf/{render_id}/{style}/pages/{page_num}")
+def serve_rendered_pdf_page_png(
+    draft_id: str,
+    render_id: str,
+    style: str,
+    page_num: int,
+    request: Request,
+):
+    """Rasterize and serve one exact page PNG directly from the exact immutable PDF bytes."""
+    actor = resolve_actor(request, create_guest=False)
+    existing = _load_owned_draft(draft_id, actor.owner_id)
+    style = validate_pdf_style(style)
+    try:
+        png_bytes = get_or_rasterize_page_png(
+            render_id=render_id,
+            owner_id=actor.owner_id,
+            draft_id=draft_id,
+            style=style,
+            page_num_1based=page_num,
+            expected_revision_hash=existing["revisionHash"],
+        )
+    except PermissionError:
+        raise HTTPException(status_code=403, detail="Access denied.")
+    except (FileNotFoundError, IndexError) as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=409, detail=str(e))
+
+    return Response(
+        content=png_bytes,
+        media_type="image/png",
+        headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"},
+    )
+
+
+# ==================== DISABLED LEGACY WORD EXPORTER ====================
 
 
 @router.post("/assignments/drafts/{draft_id}/export/docx")
-async def export_assignment_docx(draft_id: str, request: Request):
-    """Export genuine, editable Word (.docx) using strictly server-owned pinned template text."""
-    actor = resolve_actor(request, create_guest=True)
-    existing = _load_owned_draft(draft_id, actor.owner_id)
-
-    tmp_dir = Path(tempfile.mkdtemp(prefix="srit_export_"))
-    title_slug = _safe_filename(existing["draft"].get("title") or existing["reportType"])
-    type_tag = {"mini": "Mini_Project", "caseStudy": "Case_Study", "seminar": "Seminar_Report"}[existing["reportType"]]
-    filename = f"SRIT_{type_tag}_{title_slug}.docx"
-    out_docx = tmp_dir / filename
-
-    try:
-        meta = await build_and_stabilize_docx(
-            report_type=existing["reportType"],
-            draft_data=existing["draft"],
-            template=existing["pinnedTemplate"],
-            out_docx_path=out_docx,
-            attached_files=existing["files"],
-            render_preview_pngs=False,
-        )
-    except Exception:
-        import shutil
-        shutil.rmtree(tmp_dir, ignore_errors=True)
-        raise
-
-    import shutil
-    headers = {
-        "Content-Disposition": f'attachment; filename="{filename}"',
-        "Cache-Control": "no-store",
-        "X-SRIT-Paginated": "true" if meta.get("paginated") else "false",
-        "X-SRIT-Total-Pages": str(meta.get("totalPages") or ""),
-        "X-SRIT-Unresolved-Tokens": ",".join(meta.get("unresolvedTokens") or []),
-    }
-    return FileResponse(
-        path=str(out_docx),
-        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-        filename=filename,
-        headers=headers,
-        background=BackgroundTask(shutil.rmtree, tmp_dir, True),
+async def export_assignment_docx_disabled(draft_id: str, request: Request):
+    """Word (.docx) export is intentionally disabled in favor of real A4 PDF export."""
+    raise HTTPException(
+        status_code=410,
+        detail="Word (.docx) export has been replaced by A4 PDF export (Modern, SRIT Classic, SRIT Original). Use Download PDF instead.",
     )

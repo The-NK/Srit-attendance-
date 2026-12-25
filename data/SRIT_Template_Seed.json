@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "templateId": "srit-student-reports",
-  "revision": 2,
+  "revision": 5,
   "status": "reference_draft",
   "defaultAcademicYear": null,
   "institution": {
@@ -11,8 +11,8 @@
     "addressLine": "Rotarypuram Village, BK Samudram Mandal, Ananthapuramu - 515701",
     "letterheadLine": "Accredited by NBA & NAAC with “A” Grade, Affiliated to JNTUA, Ananthapuramu",
     "affiliationLine": "(Affiliated to JNTUA & Approved by AICTE) (Accredited by NAAC With ‘A’ Grade & Accredited by NBA (EEE, ECE & CSE))",
-    "logoAssetId": null,
-    "letterheadAssetId": null,
+    "logoAssetId": "srit.png",
+    "letterheadAssetId": "letterhead.png",
     "vision": "To become a premier Educational Institution in India offering the best teaching and learning environment for our students that will enable them to become complete individuals with professional competency, human touch, ethical values, service motto, and a strong sense of responsibility towards environment and society at large.",
     "mission": {
       "M1": "Continually enhance the quality of physical infrastructure and human resources to evolve into a center of excellence in engineering education.",
@@ -108,7 +108,26 @@
     "font": "Times New Roman",
     "headingPt": 16,
     "subheadingPt": 14,
-    "bodyPt": 12
+    "bodyPt": 12,
+    "outputFormat": "pdf",
+    "paper": "A4",
+    "fallbackFont": "Liberation Serif",
+    "previewSource": "pdf",
+    "defaultStyle": "modern",
+    "choices": [
+      {
+        "id": "modern",
+        "label": "Modern"
+      },
+      {
+        "id": "classic",
+        "label": "SRIT Classic"
+      },
+      {
+        "id": "original",
+        "label": "SRIT Original"
+      }
+    ]
   },
   "mini": {
     "branchSelector": {
@@ -129,7 +148,10 @@
     },
     "paper": "A4",
     "coverLine": "A Course Mini Project report on",
-    "degreeLeadIn": ["Submitted in partial fulfilment of the requirements.", "for the award of the degree of"],
+    "degreeLeadIn": [
+      "Submitted in partial fulfilment of the requirements",
+      "for the award of the degree of"
+    ],
     "frontMatter": [
       "Cover",
       "VISION & MISSION",
@@ -140,44 +162,111 @@
       "Contents"
     ],
     "certificate": "This is to certify that the Course Mini project report entitled {{titleUpper}} is the bona fide work carried out by {{studentName}} bearing Roll Number {{rollNumber}} in partial fulfilment of the requirements for the {{assessmentLabel}} during the academic year {{academicYear}}.",
-    "certificateRoles": ["Course Coordinator", "Head of the Department"],
+    "certificateRoles": [
+      "Course Coordinator",
+      "Head of the Department"
+    ],
     "declaration": "We hereby declare that the course mini project report entitled “{{titleUpper}}” submitted for the {{assessmentLabel}} is our original work.",
     "acknowledgement": [
-      "The satisfaction and euphoria that accompany the successful completion of any task would be incomplete without the mention of people who made it possible, whose constant guidance and encouragement crowned our efforts with success. We are grateful to everyone who helped us complete this work.",
-      "We express our sincere gratitude to our guide, {{guideName}}, for the guidance, encouragement and constructive criticism provided at every stage of this course mini project.",
-      "We thank {{hodName}}, Head of the {{department}}, for the support and facilities provided to carry out this work.",
-      "We are grateful to {{principalName}}, Principal of {{collegeName}}, for the information and support provided throughout the project. We also thank the faculty, non-teaching staff and friends who helped us complete the work on time.",
-      "We express our sincere thanks to {{chairpersonName}}, Chairperson, and {{secretaryName}}, Secretary & Correspondent of {{collegeName}}, for providing excellent facilities.",
-      "Finally, we thank our family for their encouragement and support."
+      "The satisfaction and euphoria that accompany the successful completion of any task would be incomplete without the mention of people who made it possible, whose constant guidance and encouragement crowned our efforts with success. It is a pleasant aspect that we have now the opportunity to express my gratitude for all of them.",
+      "It is with immense pleasure that we would like to express our indebted gratitude to our Guide {{guideName}} who has guided us a lot and encouraged us in every step of the course mini project work. We thank him for the stimulating guidance, constant encouragement and constructive criticism which have made possible to bring out this course mini project work.",
+      "We are very much thankful to {{hodName}}, HOD, {{department}}, for his kind support and for providing necessary facilities to carry out the work.",
+      "We wish to convey my special thanks to Dr. G. Balakrishna, Principal of Srinivasa Ramanujan Institute of Technology for giving the required information in doing our course mini project work. Not to forget, we thank all other faculty and non-teaching staff, and our friends who had directly or indirectly helped and supported us in completing our course mini project in time.",
+      "We also express our sincere thanks to Smt. J. Padmavathy, Chairperson and Sri A. Sambasiva Reddy, Secretary & Correspondent of Srinivasa Ramanujan Institute of Technology for providing excellent facilities.",
+      "Finally, we wish to convey our gratitude to our family who fostered all the requirements and facilities that we need."
     ],
     "signOff": "Course Mini Project Associate",
     "chapters": [
       "INTRODUCTION",
       "LITERATURE REVIEW",
-      "{{topicChapterTitle}}",
+      "{{generatedChapterTitle}}",
       "OPERATION AND ANALYSIS"
     ],
-    "endMatter": ["Conclusion", "References"]
+    "endMatter": [
+      "Conclusion",
+      "References"
+    ],
+    "pageCount": {
+      "minimum": 12,
+      "maximum": 24,
+      "includeAllPages": true
+    },
+    "minimumIllustrations": 2,
+    "acknowledgementEmphasis": [
+      "{{guideName}}",
+      "{{hodName}}, HOD, {{department}}",
+      "Dr. G. Balakrishna, Principal",
+      "Srinivasa Ramanujan Institute of Technology",
+      "Smt. J. Padmavathy, Chairperson",
+      "Sri A. Sambasiva Reddy, Secretary & Correspondent"
+    ],
+    "referenceHods": {
+      "CAD": "Dr. C. Sasikala"
+    },
+    "subsectionCounts": [
+      5,
+      4,
+      5,
+      4
+    ],
+    "indexes": [
+      "List of Figures",
+      "List of Tables",
+      "Units"
+    ],
+    "referenceHodDesignations": {
+      "CAD": "Associate Professor & Head of CSE (AI&DS)"
+    }
   },
   "evaluationColumns": [
     "Criteria",
     "Marks",
     "Marks Obtained"
   ],
-  "signatureLabels": ["Signature of the Student", "Signature of the Faculty"],
+  "signatureLabels": [
+    "Signature of the Student",
+    "Signature of the Faculty"
+  ],
   "caseStudy": {
-    "paper": "Letter",
+    "paper": "A4",
     "coverLine": "A Report on Case study",
     "fields": [
-      ["courseTitle", "Title of the Course"],
-      ["courseCode", "Course Code"],
-      ["classLine", "Class, Semester, Section"],
-      ["courseType", "Course Type"],
-      ["regulation", "Regulation"],
-      ["coordinator", "Course Coordinator"],
-      ["studentName", "Name of the Student"],
-      ["rollNumber", "Roll Number"],
-      ["title", "Title of the Case study"]
+      [
+        "courseTitle",
+        "Title of the Course"
+      ],
+      [
+        "courseCode",
+        "Course Code"
+      ],
+      [
+        "classLine",
+        "Class, Semester, Section"
+      ],
+      [
+        "courseType",
+        "Course Type"
+      ],
+      [
+        "regulation",
+        "Regulation"
+      ],
+      [
+        "coordinator",
+        "Course Coordinator"
+      ],
+      [
+        "studentName",
+        "Name of the Student"
+      ],
+      [
+        "rollNumber",
+        "Roll Number"
+      ],
+      [
+        "title",
+        "Title of the Case study"
+      ]
     ],
     "sections": [
       "Introduction",
@@ -191,36 +280,101 @@
       "Conclusion"
     ],
     "rubric": [
-      ["Problem Understanding & Clarity", 2, null],
-      ["Use of Aids (Figures/Charts/Models)", 2, null],
-      ["Application of Course Concepts", 2, null],
-      ["Methodology & Analysis", 2, null],
-      ["Results, Findings & Discussion", 2, null]
+      [
+        "Problem Understanding & Clarity",
+        2,
+        null
+      ],
+      [
+        "Use of Aids (Figures/Charts/Models)",
+        2,
+        null
+      ],
+      [
+        "Application of Course Concepts",
+        2,
+        null
+      ],
+      [
+        "Methodology & Analysis",
+        2,
+        null
+      ],
+      [
+        "Results, Findings & Discussion",
+        2,
+        null
+      ]
     ],
     "endMatter": [
       "Evaluation Parameters",
       "Faculty Feedback / Remarks",
       "References",
       "Signatures"
-    ]
+    ],
+    "pageCount": {
+      "minimum": 6,
+      "maximum": 18,
+      "includeAllPages": true
+    },
+    "minimumIllustrations": 2
   },
   "seminar": {
-    "paper": "Letter",
+    "paper": "A4",
     "coverLine": "A Report on Seminar",
     "fields": [
-      ["courseTitle", "Title of the Course"],
-      ["courseCode", "Course Code"],
-      ["classLine", "Class, Semester, Section"],
-      ["courseType", "Course Type"],
-      ["regulation", "Regulation"],
-      ["coordinator", "Course Coordinator"],
-      ["studentName", "Name of the Student"],
-      ["rollNumber", "Roll Number"],
-      ["title", "Title of Seminar"],
-      ["presentationDate", "Date of Presentation"],
-      ["duration", "Duration"],
-      ["mode", "Mode of Presentation (Offline / Online)"],
-      ["sdgs", "SDGs addressed (SDG1 to SDG17)"]
+      [
+        "courseTitle",
+        "Title of the Course"
+      ],
+      [
+        "courseCode",
+        "Course Code"
+      ],
+      [
+        "classLine",
+        "Class, Semester, Section"
+      ],
+      [
+        "courseType",
+        "Course Type"
+      ],
+      [
+        "regulation",
+        "Regulation"
+      ],
+      [
+        "coordinator",
+        "Course Coordinator"
+      ],
+      [
+        "studentName",
+        "Name of the Student"
+      ],
+      [
+        "rollNumber",
+        "Roll Number"
+      ],
+      [
+        "title",
+        "Title of Seminar"
+      ],
+      [
+        "presentationDate",
+        "Date of Presentation"
+      ],
+      [
+        "duration",
+        "Duration"
+      ],
+      [
+        "mode",
+        "Mode of Presentation (Offline / Online)"
+      ],
+      [
+        "sdgs",
+        "SDGs addressed (SDG1 to SDG17)"
+      ]
     ],
     "sections": [
       "Summary of the Seminar",
@@ -233,11 +387,31 @@
     ],
     "photoLabel": "Geo tagged Photos",
     "rubric": [
-      ["Relevance of Topic", 2, null],
-      ["Content & Depth", 2, null],
-      ["Presentation Skills", 2, null],
-      ["Use of Aids (Figures/Charts/Models)", 2, null],
-      ["Question Handling", 2, null]
+      [
+        "Relevance of Topic",
+        2,
+        null
+      ],
+      [
+        "Content & Depth",
+        2,
+        null
+      ],
+      [
+        "Presentation Skills",
+        2,
+        null
+      ],
+      [
+        "Use of Aids (Figures/Charts/Models)",
+        2,
+        null
+      ],
+      [
+        "Question Handling",
+        2,
+        null
+      ]
     ],
     "endMatter": [
       "Evaluation Parameters",
@@ -245,5 +419,9 @@
       "References",
       "Signatures"
     ]
-  }
+  },
+  "inputModes": [
+    "topic",
+    "title"
+  ]
 }

@@ -1,0 +1,209 @@
+"""A self-contained trigonometry example with cited educational material."""
+def h(s):return ('h',s)
+def p(s):return ('p',s)
+def eq(s):return ('eq',s)
+def fig(kind,cap):return ('fig',kind,cap)
+def tab(data,widths):
+    names={'Quantity':'Inputs and results for the tower and signal models',
+           'Function':'Ratios and reciprocals in a 3–4–5 triangle',
+           'Given':'Selecting a trigonometric relationship from the measurements'}
+    return ('table',data,widths,names.get(data[0][0],' / '.join(data[0])))
+base='https://openstax.org/books/precalculus-2e/pages/'
+refs=[
+('OpenStax, Precalculus 2e, §5.4. Right Triangle Trigonometry.',base+'5-4-right-triangle-trigonometry'),
+('OpenStax, Precalculus 2e, §5.2. Unit Circle, Sine and Cosine Functions.',base+'5-2-unit-circle-sine-and-cosine-functions'),
+('OpenStax, Precalculus 2e, §6.1. Graphs of the Sine and Cosine Functions.',base+'6-1-graphs-of-the-sine-and-cosine-functions'),
+('OpenStax, Precalculus 2e, §5.1. Angles.',base+'5-1-angles'),
+('United Nations. Sustainable Development Goal 9, target 9.1.','https://sdgs.un.org/goals/goal9')]
+abstract=[
+p('How tall is a tower that cannot be climbed, and how much confidence should we place in the answer? This project uses a right triangle to convert two accessible quantities, a horizontal distance and an angle of elevation, into an estimate of vertical height.'),
+p('In the worked example, an observer stands 50 m from a tower and sights its top at 30°. The tangent ratio gives a rise of 28.87 m above the horizontal line through the observer. For an instrument 1.50 m above level ground, the estimated total height becomes 30.37 m.'),
+p('The analysis varies the angle from 29° to 31° while keeping the distance fixed. A change of just half a degree near 30° shifts the result by about 0.58 m. This makes the choice of reference level and the precision of the angle as important as the calculation itself.'),
+p('A second example uses the unit circle to connect the geometry of a rotating point to the voltage of an ideal sinusoidal signal. The same sine and cosine functions that describe a position also predict a value at a particular instant.'),
+p('All numerical inputs are illustrative. The report separates assumptions, mathematical consequences and practical limitations so that each result can be checked without treating a calculation as a field observation.'),
+tab([['Quantity','Illustrative input','Calculated result'],['Tower rise','50 m at 30°','28.87 m'],['Height from ground','Instrument at 1.50 m','30.37 m'],['Signal period','Frequency of 50 Hz','20 ms']],[.31,.36,.33])]
+a=[
+h('1.1 Overview'),
+p('A surveyor can stand on level ground and measure the distance to the base of a tower. Measuring the height directly is harder. Trigonometry connects the two lengths through the angle between a horizontal line and the line of sight to the top.'),
+h('1.2 Right triangles and ratios'),
+p('Choose an acute angle in a right triangle. The side across from it is the opposite side. The shorter side that touches the angle is the adjacent side. The side across from the right angle is the hypotenuse, which is always the longest side. [1]'),
+fig('triangle','The 30° angle fixes which sides are called opposite and adjacent.'),
+p('Doubling every side leaves the angles unchanged. Both the numerator and the denominator of each ratio double, so their quotient stays constant. This is why the angle alone determines the ratio, even if the size of the triangle is unknown.'),
+eq('sin θ = opposite / hypotenuse   •   cos θ = adjacent / hypotenuse'),
+p('Dividing sine by cosine cancels the common hypotenuse. The resulting ratio, tan θ, compares vertical rise directly with horizontal distance.')]
+b=[
+h('1.3 Six trigonometric functions'),
+p('The three primary ratios and their reciprocals describe the same triangle. For a quick numerical check, consider a triangle with sides 3, 4 and 5. Take the side of length 3 to be opposite the angle of interest.'),
+tab([['Function','Ratio of sides','Value'],['Sine','Opposite / hypotenuse','3 / 5'],['Cosine','Adjacent / hypotenuse','4 / 5'],['Tangent','Opposite / adjacent','3 / 4'],['Cosecant','Hypotenuse / opposite','5 / 3'],['Secant','Hypotenuse / adjacent','5 / 4'],['Cotangent','Adjacent / opposite','4 / 3']],[.25,.53,.22]),
+h('1.4 Applications in engineering'),
+p('Surveyors use tangent when they know a horizontal baseline. If the available measurement is a sloping distance, sine gives the vertical component and cosine gives the horizontal component. Engineers also use these projections to resolve a force along perpendicular axes.'),
+h('1.5 Sustainable development goals addressed'),
+p('United Nations Sustainable Development Goal 9 includes resilient infrastructure under target 9.1. [5] Survey measurements help engineers check elevations and clearances during planning. This example illustrates one relevant calculation. A real infrastructure assessment would also require verified site data and engineering review.')]
+cc=[
+h('2.1 Literature survey'),
+p('OpenStax introduces the right-triangle approach through the relationship between an acute angle and the sides of a triangle. [1] This model fits the tower problem because the ground and the vertical tower supply a right angle. It also forces a useful distinction between horizontal and sloping distances.'),
+p('The unit-circle approach in the same text defines cosine and sine through coordinates. [2] It explains signs and rotations beyond a single quadrant. A triangle with positive lengths alone cannot show why the sine of 210° is negative.'),
+fig('circle','The point at 60° has coordinates (0.500, 0.866), rounded to three decimals.'),
+h('2.2 Need for the study'),
+p('A correct formula can still produce an incorrect height if the baseline is a sloping distance, if the instrument is elevated or if an angle is entered in the wrong unit. The project therefore checks the physical meaning of each input before evaluating the expression.'),
+p('The two models serve different purposes. A right triangle determines an unknown side. A point moving around the unit circle explains how a coordinate changes over time.')]
+dd=[
+h('2.3 Angle units and circular motion'),
+p('A full turn is 360 degrees or 2π radians. A radian measures the angle that subtends an arc equal in length to the radius. This definition makes radians the natural unit when the input comes from angular speed or frequency. [4]'),
+eq('Angle in radians = angle in degrees × π / 180'),
+p('For example, 30° equals π/6 radians. A calculator in degree mode accepts 30 directly. Software that expects radians must receive π/6. Keeping the unit attached to the input prevents this conversion from being overlooked.'),
+h('2.4 Periodic models in engineering'),
+p('The sine and cosine graphs repeat after a full turn. [3] The curves have equal amplitude and period, but cosine reaches its maximum one quarter of a cycle before sine.'),
+fig('wave','Sine and cosine over one revolution. The vertical axis is dimensionless.'),
+p('At 0° the point is at (1, 0). At 90° it is at (0, 1). These two positions account for the first maximum of each curve and give a simple check on the orientation of the graph.')]
+ee=[
+h('3.1 Establishing the measurement model'),
+p('Let d be the horizontal distance to the tower, θ the elevation angle and e the height of the instrument above the ground. Assume the tower is vertical and the ground at both ends is at the same elevation. The right triangle starts at the instrument, so its opposite side measures the rise above that instrument.'),
+eq('Rise h = d × tan θ      •      Total height H = e + h'),
+h('3.2 Choosing a method from the available data'),
+p('The known length determines the ratio to use. If a rangefinder gives the direct line-of-sight length s, using it in place of d would overstate the rise. Instead calculate h = s × sin θ and recover the baseline from d = s × cos θ.'),
+tab([['Given','Required','Relationship'],['Baseline d, angle θ','Rise h','h = d × tan θ'],['Sight length s, angle θ','Rise h','h = s × sin θ'],['Sight length s, angle θ','Baseline d','d = s × cos θ'],['Rise h, baseline d','Angle θ','θ = arctan(h / d)']],[.39,.29,.32]),
+p('For a 50 m horizontal baseline and a 30° angle, the line of sight is 50 / cos 30° = 57.74 m. Multiplying this unrounded length by sin 30° gives the same 28.87 m rise as the tangent calculation.'),
+p('This agreement checks the algebra. Both calculations still rely on the same input angle, so neither can detect a misaligned instrument.')]
+ff=[
+h('3.3 From rotation to a voltage signal'),
+p('A point rotating at constant speed has a vertical coordinate that varies sinusoidally. Scaling that coordinate by a peak voltage A gives a simple model for a periodic signal with frequency f and time t in seconds. [2, 3]'),
+eq('v(t) = A sin(2πft)      •      Period T = 1 / f'),
+p('Consider an ideal signal with a peak of 10 V and a frequency of 50 Hz. One cycle takes 1/50 s, or 20 ms. At 5 ms the phase is π/2 radians and the voltage reaches its positive peak.'),
+fig('period','An ideal 50 Hz sinusoid. Markers show successive quarter-cycle values.'),
+h('3.4 Practical checks for a numerical model'),
+p('At 0, 5, 10, 15 and 20 ms the predicted voltages are 0, 10, 0, −10 and 0 V. These values give a quick check on the time unit and on the sign of the signal. The swing between the two extreme values is 20 V.'),
+h('3.5 Sampling a periodic signal'),
+p('Sampling only at 20 ms intervals would return zero at every observation in this example. The signal would appear constant because every sample occurs at the same phase. A denser set of samples reveals the shape of the cycle.')]
+gg=[
+h('4.1 Measuring an inaccessible height'),
+p('Mark the tower base and choose a position from which its top is visible. Measure the horizontal distance, level the instrument and record its height. Measure the elevation angle from the horizontal through the instrument.'),
+fig('tower','The 30° sight line measures the rise above the instrument.'),
+h('4.2 Worked example at 50 metres'),
+p('With a baseline of 50.00 m and an elevation angle of 30°, divide the unknown vertical rise by the baseline to get tan 30°. Solving for the rise gives the following result.'),
+eq('h = 50 × tan 30° = 50 / √3 = 28.8675… m'),
+p('This gives a rise of 28.87 m. If the sight line starts at ground level, that is also the height of the tower. If the instrument is 1.50 m above the same ground level, add this offset once.'),
+eq('H = 1.50 m + 28.8675… m = 30.37 m (rounded)'),
+p('The rise is less than the baseline, as expected for an elevation below 45°. A result greater than 50 m would require checking the ratio, the angle unit or the measured distance.')]
+hh=[
+h('4.3 Sensitivity to measurement error'),
+p('Keep the baseline at 50 m and vary only the elevation angle. The figure compares five estimates of the rise above the instrument. The vertical axis begins at 27 m to show small changes clearly.'),
+fig('sensitivity','Estimated vertical rise when the measured angle varies by up to one degree.'),
+p('At 29.5° the rise is 28.29 m and at 30.5° it is 29.45 m. Relative to 28.87 m, this is a change of approximately 0.58 m in either direction. The range shows how the calculation responds to changes in the inputs.'),
+p('By comparison, increasing the baseline by 0.10 m while keeping the angle at 30° increases the estimate by 0.10 × tan 30°, or about 0.058 m. In this example the specified angular change has around ten times the effect of the specified distance change.'),
+h('4.4 Advantages and limitations'),
+p('The model needs only a baseline and an angle to estimate a rise. The calculation is easy to repeat from another position. A second setup can help identify a poor reading or an incorrect baseline.'),
+p('The simple formula assumes a common ground level. If the tower base is higher than the observer’s ground, subtract that elevation difference from the computed height. A leaning tower also changes the effective horizontal distance to its top.')]
+end=[
+p('The tower example gives two distinct results. The vertical rise from the instrument is 28.87 m. The total height is 30.37 m when the instrument stands 1.50 m above level ground. Both answers follow from the same triangle, but they refer to different starting levels.'),
+p('The sensitivity calculation shows why recording the angle carefully matters. A half-degree change shifts the result by about 0.58 m. Reporting the calculated value to two decimal places does not mean the measurement is accurate to a centimetre.'),
+p('The signal example extends the same geometry to periodic motion. A rotating point yields a 20 ms cycle at 50 Hz. In both applications, a sketch, explicit units and an independent check of physical meaning make a numerical result easier to evaluate.'),
+h('References')]+[('ref',f'[{i}]',*r) for i,r in enumerate(refs,1)]
+chapters=['Introduction','Literature Review','Trigonometric Models in Engineering','Operation and Analysis']
+def trig_mini(title='Trigonometry'):
+    blocks=[a,b,cc,dd,ee,ff,gg,hh]
+    return dict(title=title,abstract=abstract,
+                units=[['m','metre','Distance, rise and height'],['°','degree','Elevation angle'],
+                       ['rad','radian','Angles used in the signal model'],['s','second','Time'],['ms','millisecond','Signal period and sampling interval'],
+                       ['Hz','hertz','Cycles per second'],['V','volt','Amplitude and instantaneous voltage']],
+                body=[(chapters[i//2],f'Chapter {i//2+1}'+(' / continued' if i%2 else ''),v) for i,v in enumerate(blocks)]+[('Conclusion','',end)])
+
+# Short versions keep all required subsections while reducing the depth.
+short=[
+[h('1.1 Overview'),a[1],h('1.2 Right triangles and ratios'),a[3],fig('triangle','The 30° reference angle determines which side is opposite.'),h('1.3 Six trigonometric functions'),p('Sine, cosine and tangent give opposite / hypotenuse, adjacent / hypotenuse and opposite / adjacent, respectively. Their reciprocals are cosecant, secant and cotangent.'),h('1.4 Applications in engineering'),b[4],h('1.5 Sustainable development goals addressed'),b[6]],
+[cc[0],cc[1],cc[2],cc[4],cc[5],dd[0],dd[1],dd[2],dd[4],dd[5],dd[6]],
+[ee[0],ee[1],ee[2],ee[3],ee[4],ff[0],ff[1],ff[2],ff[3],ff[5],ff[6],ff[7],p('Sampling only at the period of 20 ms would miss every peak. Use shorter intervals to capture the changing voltage.')],
+[gg[0],gg[1],gg[2],gg[3],gg[4],gg[5],gg[6],gg[7],hh[0],hh[3],hh[5],p('A single angle and baseline suffice on level ground. On uneven ground, correct for the elevation difference between the two endpoints.')]]
+def mini_example(title,pages):
+    if not 12<=pages<=17:raise ValueError('Select 12 to 17 pages for the included example.')
+    full=trig_mini(title)
+    old=full['body']
+    result=[]
+    for i in range(4):
+        if i in [3,2,0,1][:max(0,pages-13)]:result.extend(old[2*i:2*i+2])
+        else:result.append((chapters[i],f'Chapter {i+1}',short[i]))
+    return {**full,'body':result+[old[-1]]}
+
+case_text=[
+[p('A maintenance team needs a height estimate for a vertical tower before planning a closer inspection. The base can be located from the ground, but the top is inaccessible. This illustrative case uses a 50 m horizontal baseline and an angle of elevation of 30°. It asks how far a simple trigonometric calculation can support a preliminary decision.'),
+p('The result depends on the starting point of the measurement. An instrument set above the ground measures the rise from its own level. The analysis keeps this offset visible throughout and checks the effect of small changes in the angle. No field survey was conducted.'),
+p('The team has to decide whether the initial estimate is precise enough to plan the next survey. Suppose the required accuracy is half a metre and the angle can be read only to within half a degree. A calculation at the central angle alone cannot answer that question. The readings at both limits must also be considered.'),
+p('The case therefore starts with the geometry, then changes one input at a time. Comparing the effect of an angular error with the effect of a small distance error shows which measurement needs more attention on a second visit.')],
+[p('A vertical object on level ground forms a right triangle with the horizontal line through an observer. In the right-triangle model described in OpenStax [1], tangent is the opposite length divided by the adjacent length. The ratio depends on the angle and remains constant when a triangle is enlarged.'),
+p('The reported height is measured from the tower base. Since the angle is read at the instrument, its height must be added to the vertical rise. The horizontal distance also has to be distinguished from the longer line of sight.'),fig('triangle','The horizontal baseline is adjacent to the measured angle.'),p('Consider two geometrically similar triangles with baselines of 25 m and 50 m. At 30°, their rises are approximately 14.43 m and 28.87 m. Doubling the baseline doubles the rise only if the angle remains the same.')],
+[p('The calculation uses an instrument at 1.50 m above a level observation point. The instrument and tower base share the same ground elevation. The vertical projection of the top falls directly over the base.'),
+tab([['Quantity','Value','Meaning'],['d','50.00 m','Horizontal baseline'],['θ','30°','Elevation angle'],['e','1.50 m','Instrument height'],['H','Unknown','Total tower height']],[.25,.24,.51]),p('The available values are assumed inputs. They provide a reproducible example for checking a calculation without implying any actual structure was measured.'),fig('tower','Geometry of the illustrative survey setup.')],
+[p('Estimate the vertical rise, convert it into a total height and determine how much the estimate changes when the angle varies by half a degree. The analysis also checks which measurement deserves closer attention in this particular setup.'),
+p('A usable result should identify the reference level, state units and give enough information for a second person to reproduce the calculation. It should distinguish the precision shown on a calculator from the precision supported by the inputs.'),eq('Measured rise h = d × tan θ   •   Total height H = h + e')],
+[p('The case covers a vertical structure, a level baseline and a clearly visible top. The angle is measured upwards from horizontal. The calculations treat the distance, instrument height and angle as independent inputs.'),
+p('The analysis varies one input at a time. It does not model a leaning tower, terrain changes or uncertainty in the setting of the horizontal reference. The estimate is suitable for demonstrating a method. A professional survey would need separate checks of equipment and site conditions.'),p('The baseline and angle define one vertical plane. If the top is displaced sideways, the plan position of the top must be established before the two-dimensional triangle can be used.')],
+[p('Record the horizontal baseline and the instrument height separately. Sight the top, measure the angle from horizontal and convert degrees to radians if required by the calculation software. Use the unrounded tangent value and round only the final height.'),
+('fig','flow','Methodology flow for estimating height from a horizontal baseline.',['Measure baseline','Sight the top','Compute rise','Add offset']),eq('H = 1.50 + 50 × tan 30° = 30.37 m'),p('For an algebraic check, divide 50 m by cos 30° to obtain the sloping distance. Multiplying the unrounded result by sin 30° yields the same 28.87 m rise. The check verifies the relationship between the ratios, but it cannot detect an incorrect angle reading.'),p('Repeat the calculation with the angle set to 29.5° and 30.5°. In a separate test increase the baseline by 0.10 m while holding the original angle constant.')],
+[p('The model gives a rise of 28.87 m and a total height of 30.37 m. Ignoring the instrument elevation would understate the tower height by exactly 1.50 m.'),
+fig('sensitivity','Sensitivity of rise to the angle at a fixed horizontal distance of 50 m.'),
+p('A half-degree change in the angle changes the calculated rise by about 0.58 m, compared with about 0.058 m for a 0.10 m change in horizontal distance. Checking the angle first gives the greatest benefit for these inputs.'),
+tab([['Angle','Rise','Total height'],['29.5°','28.29 m','29.79 m'],['30.0°','28.87 m','30.37 m'],['30.5°','29.45 m','30.95 m']],[.27,.32,.41])],
+[p('An unlevel instrument changes the apparent elevation angle. Check its horizontal reference and repeat the sighting. A sloping ground measurement creates a second error. Reduce it to its horizontal projection before using the tangent formula.'),
+p('If the two ground points differ in elevation, correct the result for that difference. A tower base higher than the observation point reduces the height relative to the uncorrected formula.'),
+p('Finally, record the angle unit with every reading. If software expects radians, convert the degree value using π/180. Check that the rise at 30° is positive and smaller than the horizontal baseline.')],
+[p('For this example, an observer 50 m away estimates a height of 30.37 m after accounting for the instrument. A half-degree error can change the estimate by 0.58 m, exceeding the proposed half-metre tolerance. The team should repeat the angle measurement with greater precision.'),
+p('The result is a model estimate. Before using it for a clearance decision, a surveyor would need field readings, a check of the ground levels and a record of instrument accuracy.')]
+]
+def case_example(title,pages,sections):
+    groups={6:[[1,2,3,4],[5],[6,7,8]],7:[[1,2],[3,4,5],[6],[7,8]],8:[[1,2],[3,4],[5],[6],[7,8]],9:[[1],[2],[3,4],[5],[6],[7,8]],10:[[1],[2],[3,4],[5],[6],[7],[8]],11:[[1],[2],[3],[4],[5],[6],[7],[8]]}
+    if pages not in groups:raise ValueError('Select 6 to 11 pages for the included case study.')
+    body=[('1. Introduction','',case_text[0])]
+    for group in groups[pages]:
+        first=group[0];blocks=[]
+        for i in group:
+            if i!=first:blocks.append(h(f'{i+1}. {sections[i]}'))
+            if len(group)==1:
+                blocks+=case_text[i]
+                if i==3:blocks+= [('fig','flow','From a measured baseline to an estimate.',['Locate base','Measure angle','Compute rise','Add offset'])]
+                if i==4:blocks+=[fig('triangle','The model assumes a right angle at the tower.')]
+                if i==7:blocks+=[('fig','flow','Checks before accepting the estimate.',['Level the instrument','Check units','Repeat reading','Compare heights'])]
+                if i==8:blocks+=[tab([['Output','Estimate'],['Vertical rise','28.87 m'],['Instrument offset','1.50 m'],['Total height','30.37 m']],[.64,.36]),p('An independent reading should use a newly measured baseline and a separately recorded angle. Comparing the two estimates can reveal an inconsistent observation before the result is used.')]
+                
+            elif len(group)>2:
+                blocks+=[case_text[i][0]]
+                if i==5:blocks+=[case_text[5][1],case_text[5][2]]
+                if i==6:blocks+=[case_text[6][1],case_text[6][2]]
+                if i==2:blocks.append(case_text[i][1])
+            elif i in [1,2]:blocks+=case_text[i][:2]
+            else:blocks+=case_text[i]
+        if 7 in group:
+            # Keep each challenge beside its remedy, even in the six-page version.
+            pos=blocks.index(case_text[7][0])
+            rows=[['Challenge','Solution'],
+                  ['Unlevel instrument','Check the horizontal reference and repeat the sighting.'],
+                  ['Sloping baseline','Use the horizontal projection of the measured distance.'],
+                  ['Different ground elevations','Subtract the base elevation relative to the observer’s ground.'],
+                  ['Angle unit mismatch','Convert from degrees to radians when the software requires it.']]
+            if len(group)>2:blocks[pos:pos+1]=[tab(rows[:3],[.32,.68])]
+            else:
+                blocks[pos:pos+3]=[tab(rows,[.32,.68]),
+                    p('A useful independent check is to repeat the observation at a second position. The angle will change as the observer moves, but both estimates of the same tower should agree within the precision of the instruments.'),
+                    p('For a calculated height of 30.37 m and an instrument height of 1.50 m, the expected angle at 40 m is arctan(28.87 / 40), or about 35.82°. A large discrepancy would call for a check of the baseline and the instrument level.')]
+        if 6 in group:
+            blocks.insert(blocks.index(case_text[6][0]),h('Results'))
+            blocks.insert(blocks.index(case_text[6][2]),h('Benefits'))
+        body.append((f'{first+1}. {sections[first]}','',blocks))
+    return dict(title=title,body=body,refs=['  '.join(refs[0])])
+def seminar_example(title,sections):
+    material=[
+        [p('How can the same geometry explain the height of a tower and the voltage of a signal? This seminar explores two applications of trigonometry using illustrative inputs.'),
+         p('A 50 m baseline and a 30° elevation angle give a rise of 28.87 m. The height becomes 30.37 m when the instrument is 1.50 m above level ground. A rotating point then illustrates why a 50 Hz sinusoid completes a cycle every 20 ms.'),
+         p('The examples use two simple checks. For the tower, the rise is compared with the measured baseline. For the signal, the predicted voltage is checked at each quarter of a cycle. Both checks help identify errors in units and in the choice of reference point.')],
+        [a[1],a[3],a[4],a[5]],
+        [p('The first objective is to identify the available measurements and choose a suitable ratio. The second is to distinguish the height above an instrument from the height above ground. A final objective is to relate a rotating point to a periodic signal.'),
+         ee[1],ee[2],ee[5],ee[6]],
+        [cc[1],cc[2],cc[3],p('The same geometry describes the position of a rotating point. The vertical coordinate is positive above the horizontal axis and negative below it. Tracking this coordinate through successive turns produces a sine wave.')],
+        [p('A surveyor can estimate the height of a structure from a distance. The method uses a baseline and an angle that can be recorded at ground level, with no direct measurement along the vertical face.'),
+         gg[2],gg[4],gg[5],gg[6],gg[7],
+         p('An independent check is possible using the sloping distance and sine. The two approaches should agree when the baseline and angle describe the same triangle.')],
+        [p('Small errors in the elevation angle can noticeably shift the height estimate. Consider a 50 m horizontal baseline and a range of angles centred on 30°.'),
+         hh[2],hh[3],hh[4],hh[7]],
+        [p('A second application arises when a sensor records a repeating voltage. The amplitude determines the peak value, and the frequency determines the number of cycles per second. [3]'),
+         ff[2],ff[3],ff[4],ff[6]]
+    ]
+    return dict(title=title,body=[(s,'',v) for s,v in zip(sections,material)],refs=['  '.join(r) for r in refs[:3]])

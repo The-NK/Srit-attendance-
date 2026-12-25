@@ -104,12 +104,22 @@ async def generate_ppt_deck(req: PptGenerateRequest, request: Request):
         if not drow:
             raise HTTPException(status_code=404, detail="Selected Seminar draft not found.")
         sdraft = json.loads(drow["draft_json"])
-        topic = topic or str(sdraft.get("title") or "").strip()
+        topic = topic or str(sdraft.get("title") or sdraft.get("topicInput") or "").strip()
         course_title = course_title or str(sdraft.get("courseTitle") or "").strip()
         presenter_name = presenter_name or str(sdraft.get("studentName") or "").strip()
         presenter_roll = presenter_roll or str(sdraft.get("rollNumber") or "").strip()
         department = department or str(sdraft.get("department") or "").strip()
         seminar_sections = sdraft.get("sections") or {}
+        if isinstance(sdraft.get("reportPlan"), dict) and isinstance(sdraft["reportPlan"].get("body"), list):
+            extracted: dict[str, Any] = {}
+            for pg in sdraft["reportPlan"]["body"]:
+                if isinstance(pg, (list, tuple)) and len(pg) >= 3:
+                    heading_txt = str(pg[0]).strip()
+                    paras = [str(b[1]) for b in pg[2] if isinstance(b, (list, tuple)) and len(b) >= 2 and b[0] == "p"]
+                    if heading_txt and paras:
+                        extracted[heading_txt] = {"paragraphs": paras}
+            if extracted:
+                seminar_sections = extracted
 
     if not topic:
         raise HTTPException(status_code=400, detail="Please enter a presentation topic or select a Seminar draft.")
