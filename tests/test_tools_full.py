@@ -781,9 +781,11 @@ def test_ppt_ai_slide_count_reconciliation_and_ai_single_slide_regen(client, mon
     monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyntheticPptKey123456789")
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
 
-    # Verify lenient JSON recovery tolerates prose wrapper + trailing comma
+    # Verify lenient JSON recovery tolerates prose wrapper, trailing comma, AND unescaped inner double quotes
     parsed = ai_mod._parse_llm_json_lenient('Sure, here is the JSON:\n```json\n{"ok": true, "items": [1, 2,],}\n```')
     assert parsed == {"ok": True, "items": [1, 2]}
+    parsed_q = ai_mod._parse_llm_json_lenient('{"text": "The "Adaptive" relay trips at 12 ms.", "ok": true}')
+    assert parsed_q == {"text": 'The "Adaptive" relay trips at 12 ms.', "ok": True}
 
     async def fake_llm_json(sys_p, usr_p, timeout=60.0):
         payload = __import__("json").loads(usr_p)

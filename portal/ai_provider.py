@@ -564,8 +564,47 @@ async def _call_openai_resilient(
     return last_resp, last_key
 
 
+def _escape_inner_json_quotes(raw: str) -> str:
+    """State-machine repair for stray unescaped double quotes inside JSON string values
+    (e.g. `"The "Adaptive" relay trips"` -> `"The \"Adaptive\" relay trips"`)."""
+    out: list[str] = []
+    in_str = False
+    esc = False
+    n = len(raw)
+    for i, ch in enumerate(raw):
+        if esc:
+            out.append(ch)
+            esc = False
+            continue
+        if ch == "\\" and in_str:
+            out.append(ch)
+            esc = True
+            continue
+        if ch == '"':
+            if not in_str:
+                in_str = True
+                out.append(ch)
+            else:
+                # Look ahead past whitespace: a real closing quote in JSON is followed by , } ] : or end-of-input
+                j = i + 1
+                while j < n and raw[j] in " \t\r\n":
+                    j += 1
+                if j >= n or raw[j] in ",}]:":
+                    in_str = False
+                    out.append(ch)
+                else:
+                    out.append('\\"')
+            continue
+        if in_str and ch in "\r\n":
+            out.append("\\n" if ch == "\n" else "")
+            continue
+        out.append(ch)
+    return "".join(out)
+
+
 def _parse_llm_json_lenient(text: str) -> Any:
-    """Parse AI JSON reliably, tolerating markdown fences, leading/trailing prose, trailing commas, and raw newlines."""
+    """Parse AI JSON reliably, tolerating markdown fences, leading/trailing prose, trailing commas,
+    raw newlines, and stray unescaped inner double quotes."""
     cleaned = (text or "").strip()
     if cleaned.startswith("```"):
         cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.S).strip()
@@ -581,9 +620,16 @@ def _parse_llm_json_lenient(text: str) -> Any:
     try:
         return json.loads(candidate, strict=False)
     except json.JSONDecodeError:
-        # Escape literal unescaped newlines inside quoted strings as a final repair pass
-        repaired = re.sub(r'(?<!\\)\r?\n', r'\\n', candidate)
-        return json.loads(repaired, strict=False)
+        pass
+    # Escape literal unescaped newlines inside quoted strings
+    repaired_nl = re.sub(r'(?<!\\)\r?\n', r'\\n', candidate)
+    try:
+        return json.loads(repaired_nl, strict=False)
+    except json.JSONDecodeError:
+        pass
+    # Final recovery: escape unescaped inner double quotes inside JSON string values
+    repaired_q = _escape_inner_json_quotes(candidate)
+    return json.loads(repaired_q, strict=False)
 
 
 async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 60.0) -> dict[str, Any]:
@@ -612,100 +658,114 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
             status_code=503,
         )
 
-    text = ""
     per_attempt_timeout = min(24.0, max(10.0, float(timeout)))
     total_budget = min(52.0, max(20.0, float(timeout)))
+    last_json_err: Optional[Exception] = None
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(per_attempt_timeout, connect=6.0)) as client:
             providers_order = [provider]
             if backup_provider and backup_provider not in providers_order:
                 providers_order.append(backup_provider)
 
-            last_error: Optional[AIProviderError] = None
-            for active_prov in providers_order:
-                if active_prov == "gemini":
-                    body = {
-                        "systemInstruction": {"parts": [{"text": system_prompt}]},
-                        "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-                        "generationConfig": {
-                            "responseMimeType": "application/json",
-                        },
-                    }
-                    resp, used_gw, used_model, used_key = await _call_gemini_resilient(
-                        client, body, gemini_model, retry_rounds=2, total_budget=total_budget
-                    )
-                    if resp is not None and resp.status_code < 400:
-                        text = _extract_gemini_text(resp.json())
-                        last_error = None
-                        break
-                    if resp is None:
-                        last_error = AIProviderError(
-                            "AI servers are momentarily busy due to high demand. Your inputs are saved — please retry in 15 seconds.",
-                            "AI_HIGH_DEMAND",
-                            503,
+            for json_attempt in range(2):
+                text = ""
+                last_error: Optional[AIProviderError] = None
+                for active_prov in providers_order:
+                    if active_prov == "gemini":
+                        body = {
+                            "systemInstruction": {"parts": [{"text": system_prompt}]},
+                            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+                            "generationConfig": {
+                                "responseMimeType": "application/json",
+                            },
+                        }
+                        resp, used_gw, used_model, used_key = await _call_gemini_resilient(
+                            client, body, gemini_model, retry_rounds=2, total_budget=total_budget
                         )
-                        continue
-                    detail = _extract_upstream_error_detail(resp, used_key)
-                    logger.warning(
-                        "Gemini upstream HTTP %s (gateway=%s, model=%s): %s",
-                        resp.status_code,
-                        used_gw,
-                        used_model,
-                        detail or "no detail",
-                    )
-                    if resp.status_code == 429:
-                        last_error = AIProviderError(
-                            "AI provider rate limit reached during peak student traffic. Your inputs are saved — please retry in 20 seconds.",
-                            "AI_RATE_LIMIT",
-                            429,
+                        if resp is not None and resp.status_code < 400:
+                            text = _extract_gemini_text(resp.json())
+                            last_error = None
+                            break
+                        if resp is None:
+                            last_error = AIProviderError(
+                                "AI servers are momentarily busy due to high demand. Your inputs are saved — please retry in 15 seconds.",
+                                "AI_HIGH_DEMAND",
+                                503,
+                            )
+                            continue
+                        detail = _extract_upstream_error_detail(resp, used_key)
+                        logger.warning(
+                            "Gemini upstream HTTP %s (gateway=%s, model=%s): %s",
+                            resp.status_code,
+                            used_gw,
+                            used_model,
+                            detail or "no detail",
                         )
-                        continue
-                    if resp.status_code in TRANSIENT_STATUS_CODES:
-                        last_error = AIProviderError(
-                            "AI servers are temporarily experiencing high demand. Your inputs are saved — please retry in 15 seconds.",
-                            "AI_HIGH_DEMAND",
-                            503,
+                        if resp.status_code == 429:
+                            last_error = AIProviderError(
+                                "AI provider rate limit reached during peak student traffic. Your inputs are saved — please retry in 20 seconds.",
+                                "AI_RATE_LIMIT",
+                                429,
+                            )
+                            continue
+                        if resp.status_code in TRANSIENT_STATUS_CODES:
+                            last_error = AIProviderError(
+                                "AI servers are temporarily experiencing high demand. Your inputs are saved — please retry in 15 seconds.",
+                                "AI_HIGH_DEMAND",
+                                503,
+                            )
+                            continue
+                        suffix = f" ({detail})" if detail else ""
+                        raise AIProviderError(f"AI provider returned HTTP {resp.status_code}{suffix}.", "AI_UPSTREAM_ERROR", 502)
+                    else:
+                        resp, used_key = await _call_openai_resilient(
+                            client, system_prompt, user_prompt, openai_model, retry_rounds=2, total_budget=total_budget
                         )
-                        continue
-                    suffix = f" ({detail})" if detail else ""
-                    raise AIProviderError(f"AI provider returned HTTP {resp.status_code}{suffix}.", "AI_UPSTREAM_ERROR", 502)
-                else:
-                    resp, used_key = await _call_openai_resilient(
-                        client, system_prompt, user_prompt, openai_model, retry_rounds=2, total_budget=total_budget
-                    )
-                    if resp is not None and resp.status_code < 400:
-                        data = resp.json()
-                        text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
-                        last_error = None
-                        break
-                    if resp is None:
-                        last_error = AIProviderError(
-                            "AI servers are momentarily busy. Your inputs are saved — please retry in 15 seconds.",
-                            "AI_HIGH_DEMAND",
-                            503,
-                        )
-                        continue
-                    detail = _extract_upstream_error_detail(resp, used_key)
-                    logger.warning("OpenAI upstream HTTP %s (model=%s): %s", resp.status_code, openai_model, detail or "no detail")
-                    if resp.status_code == 429:
-                        last_error = AIProviderError(
-                            "AI provider rate limit reached during peak student traffic. Your inputs are saved — please retry in 20 seconds.",
-                            "AI_RATE_LIMIT",
-                            429,
-                        )
-                        continue
-                    if resp.status_code in TRANSIENT_STATUS_CODES:
-                        last_error = AIProviderError(
-                            "AI servers are temporarily experiencing high demand. Your inputs are saved — please retry in 15 seconds.",
-                            "AI_HIGH_DEMAND",
-                            503,
-                        )
-                        continue
-                    suffix = f" ({detail})" if detail else ""
-                    raise AIProviderError(f"AI provider returned HTTP {resp.status_code}{suffix}.", "AI_UPSTREAM_ERROR", 502)
+                        if resp is not None and resp.status_code < 400:
+                            data = resp.json()
+                            text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
+                            last_error = None
+                            break
+                        if resp is None:
+                            last_error = AIProviderError(
+                                "AI servers are momentarily busy. Your inputs are saved — please retry in 15 seconds.",
+                                "AI_HIGH_DEMAND",
+                                503,
+                            )
+                            continue
+                        detail = _extract_upstream_error_detail(resp, used_key)
+                        logger.warning("OpenAI upstream HTTP %s (model=%s): %s", resp.status_code, openai_model, detail or "no detail")
+                        if resp.status_code == 429:
+                            last_error = AIProviderError(
+                                "AI provider rate limit reached during peak student traffic. Your inputs are saved — please retry in 20 seconds.",
+                                "AI_RATE_LIMIT",
+                                429,
+                            )
+                            continue
+                        if resp.status_code in TRANSIENT_STATUS_CODES:
+                            last_error = AIProviderError(
+                                "AI servers are temporarily experiencing high demand. Your inputs are saved — please retry in 15 seconds.",
+                                "AI_HIGH_DEMAND",
+                                503,
+                            )
+                            continue
+                        suffix = f" ({detail})" if detail else ""
+                        raise AIProviderError(f"AI provider returned HTTP {resp.status_code}{suffix}.", "AI_UPSTREAM_ERROR", 502)
 
-            if last_error is not None:
-                raise last_error
+                if last_error is not None:
+                    raise last_error
+
+                try:
+                    parsed = _parse_llm_json_lenient(text)
+                    if isinstance(parsed, dict):
+                        return parsed
+                    last_json_err = ValueError("AI output must be a JSON object.")
+                except json.JSONDecodeError as e:
+                    last_json_err = e
+                    logger.info("AI JSON parse failed on attempt %d (%s); retrying once.", json_attempt + 1, e)
+                    if json_attempt == 0:
+                        continue
+            raise AIProviderError(f"AI provider returned malformed JSON: {last_json_err}", "AI_INVALID_SCHEMA", 502)
     except AIProviderError:
         raise
     except httpx.TimeoutException:
@@ -715,14 +775,6 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
         raise AIProviderError("Could not reach the AI provider right now. Manual editing remains available.", "AI_NETWORK", 502)
     finally:
         sem.release()
-
-    try:
-        parsed = _parse_llm_json_lenient(text)
-    except json.JSONDecodeError as e:
-        raise AIProviderError(f"AI provider returned malformed JSON: {e}", "AI_INVALID_SCHEMA", 502)
-    if not isinstance(parsed, dict):
-        raise AIProviderError("AI output must be a JSON object.", "AI_INVALID_SCHEMA", 502)
-    return parsed
 
 
 async def call_llm_grounded_sources(topic: str, timeout: float = 16.0) -> tuple[list[tuple[str, str]], str]:
