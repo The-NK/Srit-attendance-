@@ -434,3 +434,196 @@ def test_gemini_404_model_fallback_and_thought_part_filtering(monkeypatch):
     assert attempts == [(ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-3.8-flash")]
 
 
+def test_gemini_503_model_failover_and_cooldown(monkeypatch):
+    """When primary Gemini model returns HTTP 503 high demand, automatically fail over to next healthy model
+    and cool down the overloaded model so subsequent student requests skip it directly."""
+    import asyncio
+    import httpx
+    import portal.ai_provider as ai_mod
+
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSynthetic503FailoverKey111111")
+    monkeypatch.delenv("GEMINI_API_KEYS", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY_2", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    ai_mod._gemini_route_cache.clear()
+    ai_mod._key_cooldown_until.clear()
+    ai_mod._model_cooldown_until.clear()
+
+    async def no_sleep(_attempt):
+        return None
+
+    monkeypatch.setattr(ai_mod, "_backoff_sleep", no_sleep)
+    seen = []
+
+    async def fake_post(client, base_url, model, api_key, body):
+        seen.append((base_url, model))
+        if model == "gemini-3.5-flash-lite":
+            return httpx.Response(
+                503,
+                json={"error": {"message": "This model is currently experiencing high demand."}},
+            )
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": [{"text": f'{{"used": "{model}"}}'}]}}]},
+        )
+
+    monkeypatch.setattr(ai_mod, "_post_gemini_generate", fake_post)
+    out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
+    assert out == {"used": "gemini-3.8-flash"}
+    assert seen == [
+        (ai_mod.GEMINI_STUDIO_BASE, "gemini-3.5-flash-lite"),
+        (ai_mod.GEMINI_STUDIO_BASE, "gemini-3.8-flash"),
+    ]
+
+    # Next student goes straight to gemini-3.8-flash without hitting the overloaded 503 model again!
+    seen.clear()
+    out2 = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
+    assert out2 == {"used": "gemini-3.8-flash"}
+    assert seen == [(ai_mod.GEMINI_STUDIO_BASE, "gemini-3.8-flash")]
+
+
+def test_gemini_multi_key_rotation_on_429_and_key_env_parsing(monkeypatch):
+    """Support GEMINI_API_KEY + GEMINI_API_KEY_2 + GEMINI_API_KEYS; rotate seamlessly when one key hits 429."""
+    import asyncio
+    import httpx
+    import portal.ai_provider as ai_mod
+
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyntheticMultiKeyOne111111")
+    monkeypatch.setenv("GEMINI_API_KEY_2", "AIzaSyntheticMultiKeyTwo222222")
+    monkeypatch.setenv("GEMINI_API_KEYS", "AIzaSyntheticMultiKeyTwo222222, AIzaSyntheticMultiKeyThree333333")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    ai_mod._gemini_route_cache.clear()
+    ai_mod._key_cooldown_until.clear()
+    ai_mod._model_cooldown_until.clear()
+    ai_mod._key_rr_counter = 0
+
+    status = ai_mod.get_ai_provider_status()
+    assert status["geminiKeyCount"] == 3
+
+    async def no_sleep(_attempt):
+        return None
+
+    monkeypatch.setattr(ai_mod, "_backoff_sleep", no_sleep)
+    used_keys = []
+
+    async def fake_post(client, base_url, model, api_key, body):
+        used_keys.append(api_key)
+        if api_key == "AIzaSyntheticMultiKeyOne111111":
+            return httpx.Response(429, json={"error": {"message": "RESOURCE_EXHAUSTED"}})
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": [{"text": '{"ok": true}'}]}}]},
+        )
+
+    monkeypatch.setattr(ai_mod, "_post_gemini_generate", fake_post)
+    out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
+    assert out == {"ok": True}
+    assert used_keys == ["AIzaSyntheticMultiKeyOne111111", "AIzaSyntheticMultiKeyTwo222222"]
+
+
+def test_cross_provider_failover_gemini_503_to_openai(monkeypatch):
+    """When Gemini exhausts all models/retries with HTTP 503 and OPENAI_API_KEY is set, fail over to OpenAI."""
+    import asyncio
+    import httpx
+    import portal.ai_provider as ai_mod
+
+    monkeypatch.setenv("AI_PROVIDER", "auto")
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyntheticGeminiDown11111")
+    monkeypatch.delenv("GEMINI_API_KEYS", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY_2", raising=False)
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-SyntheticBackupOpenAIKey1234567890")
+    ai_mod._gemini_route_cache.clear()
+    ai_mod._key_cooldown_until.clear()
+    ai_mod._model_cooldown_until.clear()
+
+    async def no_sleep(_attempt):
+        return None
+
+    monkeypatch.setattr(ai_mod, "_backoff_sleep", no_sleep)
+
+    async def fake_gemini(client, base_url, model, api_key, body):
+        return httpx.Response(503, json={"error": {"message": "High demand"}})
+
+    async def fake_openai(client, url, model, api_key, system_prompt, user_prompt):
+        return httpx.Response(
+            200,
+            json={"choices": [{"message": {"content": '{"provider": "openai-backup"}'}}]},
+        )
+
+    monkeypatch.setattr(ai_mod, "_post_gemini_generate", fake_gemini)
+    monkeypatch.setattr(ai_mod, "_post_openai_chat", fake_openai)
+
+    out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
+    assert out == {"provider": "openai-backup"}
+
+
+def test_ai_concurrency_queue_and_grounded_source_cache(monkeypatch):
+    """Verify AI_MAX_CONCURRENT limits simultaneous upstream LLM calls and grounded topic research is cached."""
+    import asyncio
+    import httpx
+    import portal.ai_provider as ai_mod
+
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyntheticQueueAndCacheKey1234")
+    monkeypatch.delenv("GEMINI_API_KEYS", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY_2", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setenv("AI_MAX_CONCURRENT", "2")
+    ai_mod._gemini_route_cache.clear()
+    ai_mod._key_cooldown_until.clear()
+    ai_mod._model_cooldown_until.clear()
+    ai_mod._grounded_source_cache.clear()
+
+    in_flight = 0
+    max_seen = 0
+
+    async def fake_post(client, base_url, model, api_key, body):
+        nonlocal in_flight, max_seen
+        in_flight += 1
+        max_seen = max(max_seen, in_flight)
+        await asyncio.sleep(0.03)
+        in_flight -= 1
+        if body.get("tools"):
+            return httpx.Response(
+                200,
+                json={
+                    "candidates": [
+                        {
+                            "content": {"parts": [{"text": "Smart grid telemetry improves voltage stability."}]},
+                            "groundingMetadata": {
+                                "groundingChunks": [
+                                    {"web": {"uri": "https://www.nist.gov/smartgrid", "title": "NIST Smart Grid"}}
+                                ]
+                            },
+                        }
+                    ]
+                },
+            )
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": '{"ok": 1}'}]}}]})
+
+    monkeypatch.setattr(ai_mod, "_post_gemini_generate", fake_post)
+
+    async def run_all():
+        results = await asyncio.gather(*(ai_mod._call_llm_json("sys", f"u{i}") for i in range(6)))
+        assert len(results) == 6 and all(r == {"ok": 1} for r in results)
+
+        # Grounded topic cache: two students with same normalized topic only call upstream once!
+        call_count_before = {"n": 0}
+        orig_fake = fake_post
+
+        async def counting_post(client, base_url, model, api_key, body):
+            call_count_before["n"] += 1
+            return await orig_fake(client, base_url, model, api_key, body)
+
+        monkeypatch.setattr(ai_mod, "_post_gemini_generate", counting_post)
+        s1, f1 = await ai_mod.call_llm_grounded_sources("Smart Grid IoT")
+        s2, f2 = await ai_mod.call_llm_grounded_sources("  smart   grid iot  ")
+        assert s1 == s2 and len(s1) == 1
+        assert f1 == f2 and "voltage stability" in f1
+        assert call_count_before["n"] == 1
+
+    asyncio.run(run_all())
+    assert max_seen <= 2
