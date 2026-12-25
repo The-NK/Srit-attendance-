@@ -31,6 +31,14 @@
           await this.onSeminarDraftChange(draftId);
         }
       }
+
+      document.addEventListener('keydown', (ev) => {
+        if (!this.currentDeck || !this.currentDeck.slides || !this.currentDeck.slides.length) return;
+        const tag = (ev.target && ev.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || ev.target.isContentEditable) return;
+        if (ev.key === 'ArrowLeft') { ev.preventDefault(); this.stepSlide(-1); }
+        else if (ev.key === 'ArrowRight') { ev.preventDefault(); this.stepSlide(1); }
+      });
     },
 
     setStatus(text, cls = 'pill') {
@@ -337,21 +345,22 @@
 
     async regenerateCurrentSlide() {
       if (!this.currentDeckId) return;
-      const guidance = prompt('Optional guidance for regenerating this slide (leave blank for default):') || '';
+      const guidance = prompt('Optional guidance for regenerating this slide with AI (e.g., "add concrete metrics", "simplify into 3 bullets"):');
+      if (guidance === null) return;
       if (this.dirty) await this.saveDeck(true);
-      this.setStatus('Regenerating slide...', 'pill pill-accent');
+      this.setStatus('Regenerating slide with AI...', 'pill pill-accent');
       try {
         const res = await fetch(`/api/tools/ppt/decks/${encodeURIComponent(this.currentDeckId)}/regenerate-slide`, {
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ slideIndex: this.selectedIndex, guidance }),
+          body: JSON.stringify({ slideIndex: this.selectedIndex, guidance: guidance.trim() }),
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.detail || 'Slide regeneration failed.');
+        if (!res.ok) throw new Error((data.detail && data.detail.message) || data.detail || 'Slide regeneration failed.');
         this.currentDeck = data.deck;
         this.dirty = false;
-        this.setStatus('Slide regenerated', 'pill pill-safe');
+        this.setStatus(data.aiUsed ? 'Slide regenerated with AI' : 'Slide regenerated', 'pill pill-safe');
         this.renderDeckWorkspace();
       } catch (err) {
         this.setStatus('Error', 'pill pill-danger');

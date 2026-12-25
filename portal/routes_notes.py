@@ -109,6 +109,8 @@ def list_notes(
     notes = []
     for r in rows:
         can_delete = actor.is_author or (actor.owner_id == r["uploader_owner_id"])
+        ext = Path(r["original_name"] or "").suffix.lower()
+        can_preview = ext in {".pdf", ".png", ".jpg", ".jpeg", ".txt"}
         notes.append(
             {
                 "id": r["id"],
@@ -126,6 +128,8 @@ def list_notes(
                 "ratingCount": int(r["rating_count"]),
                 "myRating": user_ratings.get(r["id"]),
                 "canDelete": can_delete,
+                "canPreview": can_preview,
+                "previewUrl": f"/api/tools/notes/{r['id']}/preview" if can_preview else None,
                 "createdAt": r["created_at"],
                 "downloadUrl": f"/api/tools/notes/{r['id']}/download",
             }
@@ -189,6 +193,30 @@ async def upload_note(
     )
     attach_guest_cookie_if_needed(resp, request, actor)
     return resp
+
+
+@router.get("/{note_id}/preview")
+def preview_note(note_id: str):
+    """Serve safe inline preview for PDF, image, and plain-text notes without incrementing download count."""
+    with db_session() as conn:
+        row = conn.execute(
+            "SELECT * FROM shared_notes WHERE id = ? AND is_removed = 0",
+            (note_id,),
+        ).fetchone()
+    if not row or not Path(row["stored_path"]).exists():
+        raise HTTPException(status_code=404, detail="Note not found.")
+    ext = Path(row["original_name"] or "").suffix.lower()
+    if ext not in {".pdf", ".png", ".jpg", ".jpeg", ".txt"}:
+        raise HTTPException(status_code=415, detail="Inline preview is supported for PDF, PNG, JPG, and TXT notes. Please download to view.")
+    return FileResponse(
+        path=row["stored_path"],
+        media_type=row["mime_type"],
+        headers={
+            "Content-Disposition": f'inline; filename="{row["original_name"]}"',
+            "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "private, no-store",
+        },
+    )
 
 
 @router.get("/{note_id}/download")

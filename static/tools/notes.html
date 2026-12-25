@@ -101,6 +101,19 @@
         <button type="button" class="btn btn-primary" onclick="NotesApp.openUploadModal()">+ Upload Notes</button>
       </div>
 
+      <!-- Quick Branch Pills -->
+      <div class="branch-pill-row" id="quickBranchPills" role="group" aria-label="Quick Branch Filter">
+        <button type="button" class="branch-pill active" data-branch="ALL" onclick="NotesApp.selectBranch('ALL')">All</button>
+        <button type="button" class="branch-pill" data-branch="CSE" onclick="NotesApp.selectBranch('CSE')">CSE</button>
+        <button type="button" class="branch-pill" data-branch="CSM" onclick="NotesApp.selectBranch('CSM')">CSM</button>
+        <button type="button" class="branch-pill" data-branch="CAD" onclick="NotesApp.selectBranch('CAD')">CAD</button>
+        <button type="button" class="branch-pill" data-branch="ECE" onclick="NotesApp.selectBranch('ECE')">ECE</button>
+        <button type="button" class="branch-pill" data-branch="EEE" onclick="NotesApp.selectBranch('EEE')">EEE</button>
+        <button type="button" class="branch-pill" data-branch="MEC" onclick="NotesApp.selectBranch('MEC')">MEC</button>
+        <button type="button" class="branch-pill" data-branch="CIVIL" onclick="NotesApp.selectBranch('CIVIL')">CIVIL</button>
+        <button type="button" class="branch-pill" data-branch="COMMON" onclick="NotesApp.selectBranch('COMMON')">1st Year</button>
+      </div>
+
       <!-- Search & Combined Filters -->
       <div class="form-grid cols-3">
         <div class="field">
@@ -109,7 +122,7 @@
         </div>
         <div class="field">
           <label for="fNoteBranch">Branch</label>
-          <select id="fNoteBranch" class="select" onchange="NotesApp.loadNotes()">
+          <select id="fNoteBranch" class="select" onchange="NotesApp.syncBranchPills(); NotesApp.loadNotes()">
             <option value="ALL">All Branches</option>
             <option value="CSE">CSE</option>
             <option value="CSM">CSM</option>
@@ -165,6 +178,23 @@
 
     <footer class="site-footer">SRIT Attendance Tracker · <strong>Created by Dept of CAD</strong></footer>
   </main>
+
+  <!-- Inline Note Preview Modal -->
+  <div id="previewNoteModal" class="hidden modal-backdrop" onclick="if(event.target===this) NotesApp.closePreviewModal()">
+    <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="previewNoteTitle">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div style="min-width:0;">
+          <h2 id="previewNoteTitle" style="margin:0;font-size:1.02rem;font-weight:800;overflow-wrap:anywhere;">Preview Note</h2>
+          <p id="previewNoteMeta" style="margin:3px 0 0;font-size:0.76rem;color:var(--ink-secondary);"></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-shrink:0;">
+          <a id="previewNoteDownloadBtn" href="#" class="btn btn-primary btn-sm" onclick="NotesApp.onDownloadClick()">Download</a>
+          <button type="button" class="icon-btn" aria-label="Close" onclick="NotesApp.closePreviewModal()">✕</button>
+        </div>
+      </div>
+      <div id="previewNoteBody"></div>
+    </div>
+  </div>
 
   <!-- Upload Note Modal -->
   <div id="uploadNoteModal" class="hidden modal-backdrop" onclick="if(event.target===this) NotesApp.closeUploadModal()">
@@ -223,7 +253,10 @@
         </div>
         <div class="field">
           <label for="upFile">File (PDF, DOCX, PPTX, PNG, JPG, TXT — max 10 MB) <span class="req-star">*</span></label>
-          <input id="upFile" type="file" class="input" required accept=".pdf,.docx,.pptx,.png,.jpg,.jpeg,.txt" />
+          <div id="noteDropzone" class="photo-dropzone">
+            <input id="upFile" type="file" class="input" required accept=".pdf,.docx,.pptx,.png,.jpg,.jpeg,.txt" onchange="NotesApp.onFileSelected()" />
+            <span id="upFileInfo" class="field-hint">Drop a file here or choose from your device.</span>
+          </div>
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
           <button type="button" class="btn btn-secondary" onclick="NotesApp.closeUploadModal()">Cancel</button>

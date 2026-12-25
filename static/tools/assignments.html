@@ -384,6 +384,13 @@
             <button type="submit" id="generatePdfBtn" class="btn btn-primary btn-full" style="flex:1;">Generate A4 PDF Preview</button>
             <button type="button" id="cancelGenerateBtn" class="hidden btn btn-danger-soft" onclick="AssignmentsApp.cancelGeneration()">Cancel</button>
           </div>
+          <div id="genProgressWrap" class="hidden gen-progress-wrap" aria-live="polite">
+            <div class="gen-progress-track"><div id="genProgressFill" class="gen-progress-fill"></div></div>
+            <div class="gen-progress-meta">
+              <span id="genProgressLabel">Starting…</span>
+              <span id="genProgressPct" class="mono" style="font-weight:700;">0%</span>
+            </div>
+          </div>
           <p id="formStatusText" role="status" aria-live="polite" style="margin:0;font-size:0.8rem;color:var(--ink-secondary);"></p>
 
           <!-- Seminar -> PPT cross-tool button -->
@@ -460,6 +467,9 @@
             </svg>
             <h3 id="pdfEmptyTitle">Your clean A4 workspace is ready</h3>
             <p id="pdfEmptyText">Enter your own topic, branch/department, and student details on the left — then generate to inspect every page exactly as it downloads.</p>
+            <div id="stageProgressWrap" class="hidden gen-progress-wrap" style="width:min(100%, 340px);margin:4px auto;">
+              <div class="gen-progress-track"><div id="stageProgressFill" class="gen-progress-fill"></div></div>
+            </div>
             <button type="button" id="tryExampleBtn" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.loadTrigonometryExample()">Try the trigonometry example</button>
           </div>
           <div id="pdfPagesWrap" class="pdf-pages-wrap hidden"></div>

@@ -681,3 +681,114 @@ def test_gemini_low_thinking_fallback_and_dead_model_cache(monkeypatch):
     assert out2 == {"fast": True}
     assert all(m != "gemini-helium" for m, _ in seen_calls)
 
+
+def test_ppt_ai_slide_count_reconciliation_and_ai_single_slide_regen(client, monkeypatch):
+    """Verify PPT generation preserves AI slides when count drifts slightly, and single-slide regen uses AI."""
+    import portal.ai_provider as ai_mod
+
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyntheticPptKey123456789")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+
+    # Verify lenient JSON recovery tolerates prose wrapper + trailing comma
+    parsed = ai_mod._parse_llm_json_lenient('Sure, here is the JSON:\n```json\n{"ok": true, "items": [1, 2,],}\n```')
+    assert parsed == {"ok": True, "items": [1, 2]}
+
+    async def fake_llm_json(sys_p, usr_p, timeout=60.0):
+        payload = __import__("json").loads(usr_p)
+        if "exactSlideCount" in payload:
+            # Deliberately return 7 slides when 6 were requested (tests reconciliation without discarding AI slides!)
+            return {
+                "slides": [
+                    {"title": "Edge AI Inference", "subtitle": "ECE Seminar", "layout": "title", "bullets": [], "speakerNotes": "Intro"},
+                    {"title": "Agenda", "layout": "agenda", "bullets": ["Motivation", "Quantization", "Benchmarks"], "speakerNotes": "Agenda"},
+                    {"title": "INT8 Quantization", "layout": "content", "bullets": ["4x memory shrink", "Sub-1% accuracy drop"], "speakerNotes": "Quant"},
+                    {"title": "Architecture Flow", "layout": "diagram", "bullets": ["Low latency pipeline"], "diagram": {"type": "flow", "title": "Edge Flow", "nodes": [{"label": "Sensor"}, {"label": "NPU"}, {"label": "Actuator"}]}, "speakerNotes": "Flow"},
+                    {"title": "Hardware Table", "layout": "table", "table": {"headers": ["Device", "TOPS", "Power"], "rows": [["Jetson", "40", "15W"], ["Coral", "4", "2W"]]}, "speakerNotes": "Bench"},
+                    {"title": "Extra Slide Beyond Count", "layout": "content", "bullets": ["Extra detail"], "speakerNotes": "Extra"},
+                    {"title": "Thank You", "layout": "closing", "bullets": ["Questions welcome"], "speakerNotes": "Close"},
+                ]
+            }
+        # Single-slide AI regeneration
+        return {
+            "slide": {
+                "title": "Quantization & Pruning Deep Dive",
+                "subtitle": "AI-Refined Slide",
+                "layout": "content",
+                "bullets": [
+                    "Post-training INT8 cuts SRAM footprint by 75%",
+                    "Structured 2:4 pruning accelerates NPU throughput by 1.8x",
+                    "Calibration dataset of 500 samples preserves top-1 accuracy",
+                ],
+                "speakerNotes": "Highlight concrete latency and power numbers for viva.",
+            }
+        }
+
+    monkeypatch.setattr(ai_mod, "_call_llm_json", fake_llm_json)
+
+    r = client.post(
+        "/api/tools/ppt/generate",
+        json={"topic": "Edge AI Inference", "slideCount": 6, "simplicity": "Balanced", "tone": "Technical"},
+    )
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["aiUsed"] is True
+    assert len(body["deck"]["slides"]) == 6
+    assert body["deck"]["slides"][0]["layout"] == "title"
+    assert body["deck"]["slides"][-1]["layout"] == "closing"
+    assert body["deck"]["slides"][2]["title"] == "INT8 Quantization"
+
+    # Now test real AI single-slide regeneration
+    did = body["id"]
+    r_reg = client.post(
+        f"/api/tools/ppt/decks/{did}/regenerate-slide",
+        json={"slideIndex": 2, "guidance": "Add concrete INT8 and pruning numbers"},
+    )
+    assert r_reg.status_code == 200, r_reg.text
+    reg_body = r_reg.json()
+    assert reg_body["aiUsed"] is True
+    assert reg_body["slide"]["title"] == "Quantization & Pruning Deep Dive"
+    assert any("75%" in b for b in reg_body["slide"]["bullets"])
+
+
+def test_notes_inline_preview_and_download_count_isolation(client):
+    """Verify inline preview serves PDF/TXT with Content-Disposition: inline without inflating download counts."""
+    r_up = client.post(
+        "/api/tools/notes",
+        data={
+            "title": "Operating Systems Deadlock Notes",
+            "subject": "Operating Systems",
+            "branchCode": "CSE",
+            "semester": "2-2",
+            "description": "Banker's algorithm worked example",
+        },
+        files={"file": ("deadlocks.txt", b"Banker's Algorithm Safe Sequence Example\nP1 -> P3 -> P0", "text/plain")},
+    )
+    assert r_up.status_code == 201, r_up.text
+    note_id = r_up.json()["id"]
+
+    # Listing reports canPreview + previewUrl
+    lst = client.get("/api/tools/notes?branch=CSE").json()["notes"]
+    item = next(n for n in lst if n["id"] == note_id)
+    assert item["canPreview"] is True
+    assert item["previewUrl"] == f"/api/tools/notes/{note_id}/preview"
+    assert item["downloads"] == 0
+
+    # Preview returns inline content WITHOUT incrementing download count
+    r_prev = client.get(f"/api/tools/notes/{note_id}/preview")
+    assert r_prev.status_code == 200
+    assert "inline;" in r_prev.headers.get("content-disposition", "")
+    assert b"Banker's Algorithm" in r_prev.content
+
+    lst_after_prev = client.get("/api/tools/notes?branch=CSE").json()["notes"]
+    item_after_prev = next(n for n in lst_after_prev if n["id"] == note_id)
+    assert item_after_prev["downloads"] == 0
+
+    # Download DOES increment download count
+    r_dl = client.get(f"/api/tools/notes/{note_id}/download")
+    assert r_dl.status_code == 200
+    assert "attachment;" in r_dl.headers.get("content-disposition", "")
+    lst_after_dl = client.get("/api/tools/notes?branch=CSE").json()["notes"]
+    item_after_dl = next(n for n in lst_after_dl if n["id"] == note_id)
+    assert item_after_dl["downloads"] == 1
+
+

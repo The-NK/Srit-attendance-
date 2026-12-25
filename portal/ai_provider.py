@@ -1,4 +1,5 @@
 import asyncio
+import copy
 import hashlib
 import json
 import logging
@@ -551,7 +552,29 @@ async def _call_openai_resilient(
     return last_resp, last_key
 
 
-async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 55.0) -> dict[str, Any]:
+def _parse_llm_json_lenient(text: str) -> Any:
+    """Parse AI JSON reliably, tolerating markdown fences, leading/trailing prose, trailing commas, and raw newlines."""
+    cleaned = (text or "").strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.S).strip()
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        pass
+    # Extract outermost JSON object
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    candidate = cleaned[start : end + 1] if (start != -1 and end > start) else cleaned
+    candidate = re.sub(r",\s*([}\]])", r"\1", candidate)
+    try:
+        return json.loads(candidate, strict=False)
+    except json.JSONDecodeError:
+        # Escape literal unescaped newlines inside quoted strings as a final repair pass
+        repaired = re.sub(r'(?<!\\)\r?\n', r'\\n', candidate)
+        return json.loads(repaired, strict=False)
+
+
+async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 60.0) -> dict[str, Any]:
     status = get_ai_provider_status()
     if not status["configured"]:
         raise AIProviderError(
@@ -578,8 +601,8 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
         )
 
     text = ""
-    per_attempt_timeout = min(26.0, max(10.0, float(timeout)))
-    total_budget = min(52.0, max(20.0, float(timeout)))
+    per_attempt_timeout = min(38.0, max(12.0, float(timeout)))
+    total_budget = min(65.0, max(24.0, float(timeout)))
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(per_attempt_timeout, connect=8.0)) as client:
             providers_order = [provider]
@@ -681,11 +704,8 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
     finally:
         sem.release()
 
-    cleaned = text.strip()
-    if cleaned.startswith("```"):
-        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.S).strip()
     try:
-        parsed = json.loads(cleaned)
+        parsed = _parse_llm_json_lenient(text)
     except json.JSONDecodeError as e:
         raise AIProviderError(f"AI provider returned malformed JSON: {e}", "AI_INVALID_SCHEMA", 502)
     if not isinstance(parsed, dict):
@@ -1056,9 +1076,12 @@ async def answer_academic_question(
         )
 
     system_prompt = (
-        "You are an academic study assistant for undergraduate B.Tech engineering students at SRIT.\n"
+        "You are a senior B.Tech engineering tutor and academic study assistant for students at SRIT.\n"
         "Rules:\n"
-        "1. Explain engineering concepts clearly with concrete examples and step-by-step reasoning.\n"
+        "1. Deliver crisp, publication-grade engineering explanations formatted in clean Markdown:\n"
+        "   - Use clear `###` subheadings, concise bullet points, bold key terms, Unicode formulas (θ, π, Σ, ≤, ≥, ×), and fenced code blocks (```python, ```c, ```sql) whenever code or algorithms help.\n"
+        "   - Structure technical answers smoothly: Core Concept -> Step-by-Step Mechanism / Formula -> Concrete Worked Example -> Quick Exam / Viva Takeaway.\n"
+        "   - Use compact Markdown tables when comparing algorithms, complexities, or trade-offs.\n"
         "2. For ANY SRIT college-specific fact (rules, exams, schedules, results, attendance, fees, faculty), "
         "you may ONLY state facts present in the supplied officialNotices list, and you MUST cite the notice title and noticeDate.\n"
         "3. If a college-specific detail is NOT in officialNotices or appears outdated, explicitly state what cannot be confirmed. "
@@ -1343,6 +1366,71 @@ def build_deterministic_ppt_slides(
     return slides[:slide_count]
 
 
+_VALID_PPT_LAYOUTS = {"title", "agenda", "content", "two_column", "diagram", "table", "closing"}
+
+
+def _normalize_ppt_slide(raw: Any, fallback_title: str, simplicity: str, default_layout: str = "content") -> dict[str, Any]:
+    """Normalize an AI or user slide dict so PPTX builder and live preview always render cleanly."""
+    bullet_cap = 3 if simplicity == "Simple" else (5 if simplicity == "Balanced" else 6)
+    if not isinstance(raw, dict):
+        raw = {}
+    lay = str(raw.get("layout") or default_layout).strip().lower()
+    if lay not in _VALID_PPT_LAYOUTS:
+        lay = default_layout
+    bullets = [str(b).strip()[:160] for b in (raw.get("bullets") or []) if str(b).strip()][:bullet_cap]
+    slide: dict[str, Any] = {
+        "title": str(raw.get("title") or fallback_title).strip()[:110] or fallback_title,
+        "subtitle": str(raw.get("subtitle") or "").strip()[:140],
+        "layout": lay,
+        "bullets": bullets,
+        "speakerNotes": str(raw.get("speakerNotes") or "").strip()[:900],
+    }
+    if lay == "two_column":
+        lb = [str(b).strip()[:140] for b in (raw.get("leftBullets") or []) if str(b).strip()][:bullet_cap]
+        rb = [str(b).strip()[:140] for b in (raw.get("rightBullets") or []) if str(b).strip()][:bullet_cap]
+        if not lb and bullets:
+            half = max(1, len(bullets) // 2)
+            lb, rb = bullets[:half], bullets[half:] or bullets[:1]
+        slide["leftHeading"] = str(raw.get("leftHeading") or "Key Strengths").strip()[:48]
+        slide["rightHeading"] = str(raw.get("rightHeading") or "Trade-Offs & Practice").strip()[:48]
+        slide["leftBullets"] = lb or [f"Core aspect of {slide['title']}"]
+        slide["rightBullets"] = rb or [f"Practical considerations for {slide['title']}"]
+    elif lay == "table":
+        tbl = raw.get("table") if isinstance(raw.get("table"), dict) else {}
+        headers = [str(h).strip()[:36] for h in (tbl.get("headers") or []) if str(h).strip()][:4]
+        rows = []
+        for r in (tbl.get("rows") or [])[:5]:
+            if isinstance(r, list) and r:
+                rows.append([str(c).strip()[:85] for c in r[: max(2, len(headers) or 3)]])
+        if len(headers) >= 2 and len(rows) >= 2:
+            slide["table"] = {"headers": headers, "rows": rows}
+        else:
+            slide["layout"] = "content"
+    elif lay == "diagram":
+        diag = raw.get("diagram") if isinstance(raw.get("diagram"), dict) else {}
+        nodes_in = diag.get("nodes") if isinstance(diag.get("nodes"), list) else []
+        norm_nodes = []
+        for idx, n in enumerate(nodes_in[:5], 1):
+            if isinstance(n, dict):
+                lbl = str(n.get("label") or f"Stage {idx}").strip()[:32]
+                sub = str(n.get("sublabel") or "").strip()[:48]
+            else:
+                lbl = str(n).strip()[:32] or f"Stage {idx}"
+                sub = ""
+            norm_nodes.append({"id": f"n{idx}", "label": lbl, "sublabel": sub})
+        if len(norm_nodes) >= 3:
+            slide["diagram"] = {
+                "type": "flow",
+                "title": str(diag.get("title") or slide["title"]).strip()[:72],
+                "nodes": norm_nodes,
+            }
+        else:
+            slide["layout"] = "content"
+    if slide["layout"] not in ("title",) and not slide["bullets"] and slide["layout"] in ("agenda", "content", "closing"):
+        slide["bullets"] = [f"Key engineering insight on {slide['title']}"]
+    return slide
+
+
 async def generate_ppt_outline_with_optional_ai(
     *,
     topic: str,
@@ -1354,7 +1442,8 @@ async def generate_ppt_outline_with_optional_ai(
     notes: str = "",
 ) -> tuple[list[dict[str, Any]], bool, str]:
     """Generate exact-count PPT slide outline. Uses configured AI provider when available,
-    falling back transparently to deterministic structured outline when API key is missing."""
+    reconciling minor slide-count drift without discarding AI prose, and falls back transparently
+    when API key is missing."""
     status = get_ai_provider_status()
     if not status["configured"]:
         slides = build_deterministic_ppt_slides(
@@ -1373,12 +1462,13 @@ async def generate_ppt_outline_with_optional_ai(
         )
 
     system_prompt = (
-        "Create a crisp undergraduate engineering presentation outline.\n"
-        f"CRITICAL: Return EXACTLY {slide_count} slides in the 'slides' array (including Slide 1 title slide and final closing slide). "
+        "Create a crisp, seminar-ready undergraduate engineering presentation outline.\n"
+        f"CRITICAL: Return EXACTLY {slide_count} slides in the 'slides' array (Slide 1 = layout 'title', final slide = layout 'closing'). "
         "Do not add or remove slides.\n"
-        f"Simplicity setting: {simplicity} (Simple=max 3 short bullets/slide; Balanced=3-4 concise bullets; Detailed=4-6 rich points + thorough speaker notes).\n"
-        f"Tone setting: {tone} (Formal=academic third-person; Technical=architecture/metrics/specs; Simple=plain intuitive explanations).\n"
-        "Vary layouts across slides: title, agenda, content, two_column, diagram, table, closing. "
+        f"Simplicity setting: {simplicity} (Simple=max 3 punchy bullets/slide; Balanced=3-4 concise concrete bullets; Detailed=4-6 rich technical points + thorough speaker notes).\n"
+        f"Tone setting: {tone} (Formal=academic third-person; Technical=architecture/metrics/formulas/specs; Simple=clear intuitive walkthrough with analogies).\n"
+        "Vary layouts intentionally across body slides (agenda, content, diagram, two_column, table) so the deck looks professionally designed. "
+        "Include real engineering numbers, architectures, trade-offs, and concise presenter speaker notes on every slide. "
         "Never include attendance, faculty feedback, awarded marks, or signatures.\n"
         'Return JSON ONLY: {"slides": [{"title": "...", "subtitle": "...", "layout": "title|agenda|content|two_column|diagram|table|closing", '
         '"bullets": ["..."], "leftHeading": "...", "rightHeading": "...", "leftBullets": [...], "rightBullets": [...], '
@@ -1400,13 +1490,40 @@ async def generate_ppt_outline_with_optional_ai(
     }
     try:
         raw = await _call_llm_json(system_prompt, json.dumps(user_payload, ensure_ascii=False))
-        slides = raw.get("slides")
-        if isinstance(slides, list) and len(slides) == slide_count:
-            return slides, True, f"Generated with {status['provider']} ({status['model']})."
+        raw_slides = raw.get("slides")
+        if isinstance(raw_slides, list) and len(raw_slides) >= 2:
+            norm = [
+                _normalize_ppt_slide(
+                    s,
+                    fallback_title=topic if idx == 0 else ("Summary & Questions" if idx == len(raw_slides) - 1 else f"{topic} — Part {idx}"),
+                    simplicity=simplicity,
+                    default_layout="title" if idx == 0 else ("closing" if idx == len(raw_slides) - 1 else "content"),
+                )
+                for idx, s in enumerate(raw_slides)
+            ]
+            # Guarantee Slide 1 is title and final slide is closing
+            norm[0]["layout"] = "title"
+            norm[-1]["layout"] = "closing"
+            # Reconcile slight drift (±1..3 slides) while keeping all generated AI content!
+            if len(norm) > slide_count:
+                norm = [norm[0], *norm[1 : slide_count - 1], norm[-1]]
+            elif len(norm) < slide_count:
+                pad_pool = build_deterministic_ppt_slides(
+                    topic=topic,
+                    course_title=course_title,
+                    slide_count=slide_count,
+                    simplicity=simplicity,
+                    tone=tone,
+                    seminar_sections=seminar_sections,
+                    notes=notes,
+                )
+                needed = slide_count - len(norm)
+                extras = pad_pool[1 : 1 + needed]
+                norm = [*norm[:-1], *extras, norm[-1]]
+            return norm[:slide_count], True, f"Generated with {status['provider']} ({status['model']})."
     except AIProviderError:
         raise
 
-    # Enforce exact slide count if model drifted
     fallback = build_deterministic_ppt_slides(
         topic=topic,
         course_title=course_title,
@@ -1417,3 +1534,66 @@ async def generate_ppt_outline_with_optional_ai(
         notes=notes,
     )
     return fallback, False, "Enforced exact slide count via structured outline builder."
+
+
+async def regenerate_single_ppt_slide_with_optional_ai(
+    *,
+    deck: dict[str, Any],
+    slide_index: int,
+    guidance: str = "",
+) -> tuple[dict[str, Any], bool]:
+    """Regenerate ONE slide in an existing PPT deck using AI when configured, preserving deck coherence."""
+    slides = deck.get("slides") or []
+    current_slide = slides[slide_index]
+    simplicity = deck.get("simplicity", "Balanced")
+    tone = deck.get("tone", "Formal")
+    topic = deck.get("title", "Engineering Presentation")
+    default_layout = current_slide.get("layout") or ("title" if slide_index == 0 else ("closing" if slide_index == len(slides) - 1 else "content"))
+
+    status = get_ai_provider_status()
+    if status["configured"]:
+        system_prompt = (
+            "Rewrite ONE slide of an undergraduate engineering PowerPoint presentation so it is sharper, more concrete, and tailored to the student's guidance.\n"
+            f"Keep layout '{default_layout}' (or choose the best matching layout among agenda/content/two_column/diagram/table for body slides).\n"
+            f"Simplicity: {simplicity}. Tone: {tone}. Include substantive speakerNotes.\n"
+            'Return JSON ONLY as {"slide": {"title":"...","subtitle":"...","layout":"...","bullets":[...],'
+            '"leftHeading":"...","rightHeading":"...","leftBullets":[...],"rightBullets":[...],'
+            '"table":{"headers":[...],"rows":[[...]]},"diagram":{"type":"flow","title":"...","nodes":[{"id":"n1","label":"...","sublabel":"..."}]},"speakerNotes":"..."}}'
+        )
+        user_payload = {
+            "deckTitle": topic,
+            "courseTitle": deck.get("courseTitle", ""),
+            "slideNumber": slide_index + 1,
+            "totalSlides": len(slides),
+            "otherSlideTitles": [str(s.get("title", "")) for i, s in enumerate(slides) if i != slide_index],
+            "currentSlide": current_slide,
+            "studentGuidance": guidance.strip()[:500],
+        }
+        try:
+            raw = await _call_llm_json(system_prompt, json.dumps(user_payload, ensure_ascii=False), timeout=35.0)
+            cand = raw.get("slide") if isinstance(raw.get("slide"), dict) else raw
+            if isinstance(cand, dict) and (cand.get("title") or cand.get("bullets")):
+                norm = _normalize_ppt_slide(
+                    cand,
+                    fallback_title=current_slide.get("title") or topic,
+                    simplicity=simplicity,
+                    default_layout=default_layout,
+                )
+                return norm, True
+        except AIProviderError:
+            pass
+
+    # Deterministic fallback when no API key is configured or AI transiently fails
+    fresh_pool = build_deterministic_ppt_slides(
+        topic=f"{topic} — {current_slide.get('title', '')}",
+        course_title=deck.get("courseTitle", ""),
+        slide_count=max(4, len(slides)),
+        simplicity=simplicity,
+        tone=tone,
+        notes=guidance,
+    )
+    replacement = copy.deepcopy(fresh_pool[min(slide_index, len(fresh_pool) - 1)])
+    replacement["title"] = current_slide.get("title") or replacement["title"]
+    if guidance.strip():
+        replacement.setdefault("bullets", []).append(f"Focus note: {guidance.strip()[:120]}")
+    return replacement, False

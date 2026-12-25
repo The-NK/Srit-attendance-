@@ -666,3 +666,111 @@ def test_async_background_render_job_and_privacy(client, second_client):
     assert final["totalPages"] == 9
 
 
+def test_self_healing_omitted_subsections_markdown_latex_duplicate_headings_and_bad_citations(client, monkeypatch):
+    """Verify the PDF planner self-heals instead of throwing 'The generated project omitted a subsection'
+    when an LLM returns omitted subsections, string pageIds, markdown/LaTeX, generic/repeated headings,
+    string bar percentages, overly long table cells, identical diagrams, or out-of-range [9] citations."""
+    from portal.pdf_engine import planner as planner_mod
+
+    async def imperfect_llm(instruction, payload, search=False):
+        if search:
+            return [
+                {
+                    "text": "Verified technical reading notes on smart irrigation telemetry.",
+                    "annotations": [
+                        {"type": "url_citation", "url": "https://openstax.org/books/physics", "title": "OpenStax Physics"},
+                        {"type": "url_citation", "url": "https://www.nist.gov/iot", "title": "NIST IoT"},
+                    ],
+                }
+            ]
+        if isinstance(payload, dict) and "pages" in payload:
+            pages = []
+            for sp in payload["pages"]:
+                # Deliberately return ONLY 1 section even when 2+ requirements were requested,
+                # use string pageId, generic/duplicate headings, markdown **bold**, LaTeX \theta, and [9] citation!
+                sec = {
+                    "heading": "Topic-Specific Review 1",
+                    "paragraphs": [
+                        "This **critical** engineering paragraph evaluates $\\theta = \\pi / 4$ with illustrative gain 91.5% [9]. "
+                        "A second complete sentence explains closed-loop calibration accuracy across field operating points [1].",
+                        "### Additional analysis shows how sensor latency stays below 45 ms under peak load [2]. "
+                        "Boundary validation checks prevent actuator saturation during dry-soil transients.",
+                    ],
+                }
+                obj = {
+                    "pageId": str(sp["pageId"]),
+                    "sections": [sec],  # Intentionally omitted subsections!
+                    "diagram": (
+                        {
+                            "type": "bar",
+                            "title": "Efficiency (%)",
+                            "bars": [["Case A", "74.5%"], ["Case B", "82.1%"], ["Case C", "91.5%"]],
+                            "highlight": 2,
+                        }
+                        if sp.get("diagramType") == "bar"
+                        else {"type": "flow", "nodes": ["Sense", "Filter", "Decide", "Actuate"]}
+                    )
+                    if sp["draw"]
+                    else {},
+                    "nodes": ["Sense", "Filter", "Decide", "Actuate"] if sp["draw"] else [],
+                    "caption": "Identical diagram caption across pages" if sp["draw"] else "",
+                }
+                pages.append(obj)
+            return {"pages": pages}
+
+        # Outline reply with overly long table cells & markdown markers
+        return {
+            "title": "Smart Precision Irrigation Telemetry and Control Architecture",
+            "spellingSuggestion": "",
+            "chapter3": "System Architecture and Control Design",
+            "abstract": [
+                "This **project** studies precision irrigation telemetry using $\\theta$ thresholds [9].",
+                "Illustrative calculations demonstrate 28% water savings across four test plots [1].",
+            ],
+            "conclusion": [
+                "The telemetry controller achieves repeatable accuracy within ±2.5% bounds [2].",
+                "Limitations include solar battery sizing during extended monsoon cloud cover.",
+            ],
+            "units": [
+                ["θ_m", "Volumetric Soil Moisture Content", "Measured moisture ratio (%) across root depth zone"],
+                ["Q_f", "Flow Rate", "Illustrative drip discharge in liters per minute"],
+            ],
+            "table": {
+                "title": "Illustrative Performance Summary Across Irrigation Regimes",
+                "rows": [
+                    ["Control Regime", "Illustrative Trigger Threshold", "Measured Water Saving Outcome"],
+                    ["Manual Timer", "Fixed 30 min daily schedule", "Baseline 0% reduction reference"],
+                    ["Threshold Loop", "Soil moisture below 22% limit", "Illustrative 21% water reduction"],
+                    ["Adaptive PID", "Moisture + evapotranspiration model", "Illustrative 28% water reduction"],
+                ],
+            },
+        }
+
+    monkeypatch.setattr(planner_mod, "provider_call", imperfect_llm)
+    did = _create_and_fill(
+        client,
+        "mini",
+        contentSource="ai",
+        inputMode="topic",
+        topicInput="Smart Precision Irrigation Telemetry",
+        totalPages=24,
+    )
+    r = client.post(
+        f"/api/tools/assignments/drafts/{did}/render-pdf",
+        json={"action": "generate", "style": "modern", "includeAll": True},
+    )
+    assert r.status_code == 200, r.text
+    data = r.json()
+    assert data["totalPages"] == 24
+    for st in STYLES:
+        raw = client.get(data["variants"][st]["downloadUrl"]).content
+        rd = PdfReader(io.BytesIO(raw))
+        assert len(rd.pages) == 24
+        full_text = " ".join(_words(pg) for pg in rd.pages)
+        assert "**critical**" not in full_text
+        assert "\\theta" not in full_text
+        assert "[9]" not in full_text
+        assert "Topic-Specific Review 1" not in full_text
+
+
+

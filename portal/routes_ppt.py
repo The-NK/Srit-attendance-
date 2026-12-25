@@ -16,6 +16,7 @@ from portal.ai_provider import (
     AIProviderError,
     build_deterministic_ppt_slides,
     generate_ppt_outline_with_optional_ai,
+    regenerate_single_ppt_slide_with_optional_ai,
 )
 from portal.auth import attach_guest_cookie_if_needed, resolve_actor
 from portal.db import db_session
@@ -242,20 +243,11 @@ async def regenerate_ppt_slide(deck_id: str, req: PptRegenerateSlideRequest, req
     if req.slideIndex < 0 or req.slideIndex >= len(slides):
         raise HTTPException(status_code=400, detail="Invalid slideIndex.")
 
-    current_slide = slides[req.slideIndex]
-    # Regenerate only the requested slide using the deck's simplicity & tone settings
-    fresh_pool = build_deterministic_ppt_slides(
-        topic=f"{deck['title']} — {current_slide.get('title', '')}",
-        course_title=deck.get("courseTitle", ""),
-        slide_count=max(4, len(slides)),
-        simplicity=deck["simplicity"],
-        tone=deck["tone"],
-        notes=req.guidance,
+    replacement, ai_used = await regenerate_single_ppt_slide_with_optional_ai(
+        deck=deck,
+        slide_index=req.slideIndex,
+        guidance=req.guidance,
     )
-    replacement = copy.deepcopy(fresh_pool[min(req.slideIndex, len(fresh_pool) - 1)])
-    replacement["title"] = current_slide.get("title") or replacement["title"]
-    if req.guidance.strip():
-        replacement.setdefault("bullets", []).append(f"Focus note: {req.guidance.strip()[:120]}")
     slides[req.slideIndex] = replacement
     deck["slides"] = slides
 
@@ -265,7 +257,13 @@ async def regenerate_ppt_slide(deck_id: str, req: PptRegenerateSlideRequest, req
             "UPDATE ppt_decks SET deck_json = ?, updated_at = ? WHERE id = ? AND owner_id = ?",
             (json.dumps(deck, ensure_ascii=False), now, deck_id, actor.owner_id),
         )
-    return {"ok": True, "slideIndex": req.slideIndex, "slide": replacement, **_load_owned_deck(deck_id, actor.owner_id)}
+    return {
+        "ok": True,
+        "aiUsed": ai_used,
+        "slideIndex": req.slideIndex,
+        "slide": replacement,
+        **_load_owned_deck(deck_id, actor.owner_id),
+    }
 
 
 @router.delete("/decks/{deck_id}")

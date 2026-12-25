@@ -1,6 +1,114 @@
 (() => {
   const esc = (s) => window.SRITTools.escapeHtml(s);
 
+  function renderInlineMd(raw) {
+    let html = esc(raw);
+    html = html.replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
+    html = html.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+    return html;
+  }
+
+  function renderMarkdown(rawText) {
+    const text = String(rawText || '').replace(/\r\n/g, '\n');
+    const codeBlocks = [];
+    const withPlaceholders = text.replace(/```([a-zA-Z0-9_+#.-]*)\n([\s\S]*?)```/g, (_m, lang, code) => {
+      const idx = codeBlocks.length;
+      codeBlocks.push({ lang: (lang || 'code').trim(), code: code.replace(/\n$/, '') });
+      return `\n@@CODEBLOCK_${idx}@@\n`;
+    });
+
+    const lines = withPlaceholders.split('\n');
+    const out = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const line = lines[i];
+      const trimmed = line.trim();
+      if (!trimmed) { i += 1; continue; }
+
+      const cbMatch = trimmed.match(/^@@CODEBLOCK_(\d+)@@$/);
+      if (cbMatch) {
+        const blk = codeBlocks[Number(cbMatch[1])];
+        const bId = `cb_${Math.random().toString(36).slice(2, 9)}`;
+        out.push(
+          `<div class="md-code-block">` +
+            `<div class="md-code-head"><span>${esc(blk.lang)}</span><button type="button" class="md-code-copy" onclick="AssistantApp.copyEl('${bId}', this)">Copy</button></div>` +
+            `<pre id="${bId}"><code>${esc(blk.code)}</code></pre>` +
+          `</div>`
+        );
+        i += 1;
+        continue;
+      }
+
+      // Markdown table
+      if (trimmed.includes('|') && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(lines[i + 1])) {
+        const splitRow = (rw) => rw.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+        const headers = splitRow(trimmed);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && lines[i].trim().includes('|')) {
+          rows.push(splitRow(lines[i]));
+          i += 1;
+        }
+        out.push(
+          `<div class="md-table-wrap"><table class="md-table">` +
+            `<thead><tr>${headers.map((h) => `<th>${renderInlineMd(h)}</th>`).join('')}</tr></thead>` +
+            `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${renderInlineMd(c)}</td>`).join('')}</tr>`).join('')}</tbody>` +
+          `</table></div>`
+        );
+        continue;
+      }
+
+      // Headings
+      const hMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+      if (hMatch) {
+        const tag = hMatch[1].length <= 3 ? 'h3' : 'h4';
+        out.push(`<${tag}>${renderInlineMd(hMatch[2])}</${tag}>`);
+        i += 1;
+        continue;
+      }
+
+      // Unordered list
+      if (/^([-*•])\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^([-*•])\s+/.test(lines[i].trim())) {
+          items.push(lines[i].trim().replace(/^([-*•])\s+/, ''));
+          i += 1;
+        }
+        out.push(`<ul>${items.map((it) => `<li>${renderInlineMd(it)}</li>`).join('')}</ul>`);
+        continue;
+      }
+
+      // Ordered list
+      if (/^\d+[.)]\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^\d+[.)]\s+/.test(lines[i].trim())) {
+          items.push(lines[i].trim().replace(/^\d+[.)]\s+/, ''));
+          i += 1;
+        }
+        out.push(`<ol>${items.map((it) => `<li>${renderInlineMd(it)}</li>`).join('')}</ol>`);
+        continue;
+      }
+
+      // Paragraph
+      const pLines = [trimmed];
+      i += 1;
+      while (
+        i < lines.length &&
+        lines[i].trim() &&
+        !/^(#{1,4}\s+|[-*•]\s+|\d+[.)]\s+|@@CODEBLOCK_\d+@@$)/.test(lines[i].trim()) &&
+        !(lines[i].trim().includes('|') && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}:?/.test(lines[i + 1]))
+      ) {
+        pLines.push(lines[i].trim());
+        i += 1;
+      }
+      out.push(`<p>${renderInlineMd(pLines.join(' '))}</p>`);
+    }
+
+    return `<div class="md-body">${out.join('')}</div>`;
+  }
+
   window.AssistantApp = {
     messages: [],
     notices: [],
@@ -35,10 +143,30 @@
     },
 
     onKeyDown(ev) {
-      if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') {
+      if (ev.key === 'Enter' && (!ev.shiftKey || ev.ctrlKey || ev.metaKey)) {
         ev.preventDefault();
         this.sendMessage(ev);
       }
+    },
+
+    copyText(text, btn) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        if (!btn) return;
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      }).catch(() => {});
+    },
+
+    copyEl(id, btn) {
+      const el = document.getElementById(id);
+      if (el) this.copyText(el.textContent || '', btn);
+    },
+
+    copyMessage(idx, btn) {
+      const m = this.messages[idx];
+      if (m && m.content) this.copyText(m.content, btn);
     },
 
     async loadHistory() {
@@ -68,19 +196,28 @@
       const box = document.getElementById('chatMessages');
       if (!this.messages.length) {
         box.innerHTML = `
-          <div style="text-align:center;color:var(--ink-secondary);font-size:0.84rem;margin:auto;max-width:420px;">
+          <div style="text-align:center;color:var(--ink-secondary);font-size:0.84rem;margin:auto;max-width:440px;">
             <div style="font-weight:800;color:var(--ink);margin-bottom:6px;">Start a Private Academic Conversation</div>
-            <div>Ask about engineering subjects, lab concepts, algorithms, exam preparation, or verified SRIT notices.</div>
+            <div>Ask about engineering subjects, 10-mark exam answers, code &amp; algorithms, viva prep, or verified SRIT notices.</div>
           </div>`;
         return;
       }
 
-      box.innerHTML = this.messages.map((m) => {
+      box.innerHTML = this.messages.map((m, idx) => {
+        if (m.role === 'user') {
+          return `<div class="chat-msg user">${esc(m.content)}</div>`;
+        }
         const sources = Array.isArray(m.sources) ? m.sources : [];
         const srcHtml = sources.length
           ? `<div class="chat-sources">${sources.map((s) => `<span class="pill pill-accent">Source: ${esc(s.title || s.officialSource || 'SRIT Notice')} (${esc(s.noticeDate || '')})</span>`).join('')}</div>`
           : '';
-        return `<div class="chat-msg ${m.role === 'user' ? 'user' : 'assistant'}">${esc(m.content)}${srcHtml}</div>`;
+        return (
+          `<div class="chat-msg assistant rich-md">` +
+            renderMarkdown(m.content) +
+            srcHtml +
+            `<div class="chat-msg-actions"><button type="button" class="chat-copy-btn" onclick="AssistantApp.copyMessage(${idx}, this)">Copy answer</button></div>` +
+          `</div>`
+        );
       }).join('');
       box.scrollTop = box.scrollHeight;
     },

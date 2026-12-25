@@ -727,7 +727,24 @@
     };
   }
 
+  function setGenProgress(show, pct = 0, label = '') {
+    const wrap = $('genProgressWrap');
+    const fill = $('genProgressFill');
+    const lbl = $('genProgressLabel');
+    const pctEl = $('genProgressPct');
+    const stageWrap = $('stageProgressWrap');
+    const stageFill = $('stageProgressFill');
+    const clamped = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    if (wrap) wrap.classList.toggle('hidden', !show);
+    if (stageWrap) stageWrap.classList.toggle('hidden', !show);
+    if (fill) fill.style.width = `${clamped}%`;
+    if (stageFill) stageFill.style.width = `${clamped}%`;
+    if (lbl && label) lbl.textContent = label;
+    if (pctEl) pctEl.textContent = `${clamped}%`;
+  }
+
   function cancelServerJobIfActive() {
+    setGenProgress(false, 0, '');
     if (activeJobId && currentBundle) {
       const jid = activeJobId;
       const did = currentBundle.id;
@@ -758,9 +775,10 @@
     const stageMsg = action === 'rerender'
       ? 'Re-rendering Modern, SRIT Classic & SRIT Original PDFs from your edited content…'
       : isAI
-        ? 'Starting AI generation (sources, outline, parallel chapters & 3 PDF styles)…'
+        ? 'Starting fast parallel AI generation & 3 PDF styles…'
         : 'Rendering Modern, SRIT Classic & SRIT Original PDFs…';
     setFormStatus(stageMsg, false);
+    setGenProgress(true, isAI ? 6 : 35, stageMsg);
     $('pdfEmptyTitle').textContent = 'Preparing your A4 PDFs';
     $('pdfEmptyText').textContent = stageMsg;
 
@@ -795,7 +813,7 @@
         const pollStart = Date.now();
         let transientPollErrors = 0;
         while (myVersion === renderVersion) {
-          await new Promise(resolve => setTimeout(resolve, 1100));
+          await new Promise(resolve => setTimeout(resolve, 1000));
           if (myVersion !== renderVersion || signal.aborted) return;
           if (Date.now() - pollStart > maxPollMs) {
             cancelServerJobIfActive();
@@ -826,13 +844,16 @@
           transientPollErrors = 0;
           if (job.status === 'running') {
             const elapsed = Number(job.elapsedSeconds || 0);
+            const pct = Math.max(8, Math.min(96, Number(job.progress || 10)));
             const liveMsg = `${job.stage || 'Drafting report…'}${elapsed > 0 ? ` (${elapsed}s)` : ''}`;
+            setGenProgress(true, pct, liveMsg);
             setFormStatus(liveMsg, false);
             $('pdfEmptyText').textContent = liveMsg;
             continue;
           }
           activeJobId = null;
           if (job.status === 'done' && job.result) {
+            setGenProgress(true, 100, 'Complete!');
             data = job.result;
             break;
           }
@@ -864,11 +885,13 @@
       updateModeUI();
       renderPostGenEditor();
       displayRenderedPDF(false);
+      setGenProgress(false, 100, '');
       setFormStatus('All three PDF styles are ready. Review every page, details, and citations before submitting.', false);
     } catch (err) {
       if (err && err.name === 'AbortError') return;
       if (myVersion !== renderVersion) return;
       activeJobId = null;
+      setGenProgress(false, 0, '');
       invalidatePreview(err.message || 'Could not render the PDF.');
       $('pdfEmptyTitle').textContent = 'PDF unavailable';
       setFormStatus(err.message || 'Could not render the PDF.', true);
@@ -878,6 +901,7 @@
         $('generatePdfBtn').disabled = false;
         $('tryExampleBtn').disabled = false;
         $('cancelGenerateBtn').classList.add('hidden');
+        setGenProgress(false, 0, '');
         activeAbort = null;
       }
     }

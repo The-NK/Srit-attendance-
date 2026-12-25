@@ -29,7 +29,59 @@
     init() {
       window.SRITTools.onIdentityChange = () => this.loadNotes();
       window.SRITTools.mountHeader('notes');
+      this.bindDropzone();
       this.loadNotes();
+    },
+
+    bindDropzone() {
+      const dz = document.getElementById('noteDropzone');
+      const inp = document.getElementById('upFile');
+      if (!dz || !inp) return;
+      ['dragenter', 'dragover'].forEach((evName) => {
+        dz.addEventListener(evName, (ev) => {
+          ev.preventDefault();
+          dz.classList.add('drag-over');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evName) => {
+        dz.addEventListener(evName, (ev) => {
+          ev.preventDefault();
+          dz.classList.remove('drag-over');
+        });
+      });
+      dz.addEventListener('drop', (ev) => {
+        const files = ev.dataTransfer && ev.dataTransfer.files;
+        if (files && files.length) {
+          inp.files = files;
+          this.onFileSelected();
+        }
+      });
+    },
+
+    onFileSelected() {
+      const inp = document.getElementById('upFile');
+      const info = document.getElementById('upFileInfo');
+      if (!info) return;
+      const file = inp && inp.files && inp.files[0];
+      if (!file) {
+        info.textContent = 'Drop a file here or choose from your device.';
+        return;
+      }
+      info.textContent = `Selected: ${file.name} (${formatBytes(file.size)})`;
+    },
+
+    selectBranch(branch) {
+      const sel = document.getElementById('fNoteBranch');
+      if (sel) sel.value = branch;
+      this.syncBranchPills();
+      this.loadNotes();
+    },
+
+    syncBranchPills() {
+      const val = (document.getElementById('fNoteBranch') || {}).value || 'ALL';
+      document.querySelectorAll('#quickBranchPills .branch-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-branch') === val);
+      });
     },
 
     showAlert(msg) {
@@ -64,6 +116,7 @@
       document.getElementById('fNoteSemester').value = 'ALL';
       document.getElementById('fNoteSubject').value = '';
       document.getElementById('fNoteSort').value = 'newest';
+      this.syncBranchPills();
       this.loadNotes();
     },
 
@@ -148,7 +201,10 @@
             </div>
 
             <div class="note-footer">
-              <a href="${esc(n.downloadUrl)}" class="btn btn-primary btn-sm" onclick="NotesApp.onDownloadClick()">Download</a>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <a href="${esc(n.downloadUrl)}" class="btn btn-primary btn-sm" onclick="NotesApp.onDownloadClick()">Download</a>
+                ${n.canPreview ? `<button type="button" class="btn btn-secondary btn-sm" onclick="NotesApp.openPreviewModal('${esc(n.id)}')">Preview</button>` : ''}
+              </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-secondary btn-sm" onclick="NotesApp.openReportModal('${esc(n.id)}')">Report</button>
                 ${n.canDelete ? `<button type="button" class="btn btn-danger-soft btn-sm" onclick="NotesApp.deleteNote('${esc(n.id)}')">Delete</button>` : ''}
@@ -156,6 +212,38 @@
             </div>
           </article>`;
       }).join('');
+    },
+
+    async openPreviewModal(noteId) {
+      const note = this.notes.find((x) => x.id === noteId);
+      if (!note || !note.previewUrl) return;
+      document.getElementById('previewNoteTitle').textContent = note.title || 'Preview Note';
+      document.getElementById('previewNoteMeta').textContent = `${note.branchCode} · Sem ${note.semester} · ${note.subject} · ${formatBytes(note.fileSize)}`;
+      const dl = document.getElementById('previewNoteDownloadBtn');
+      if (dl) dl.href = note.downloadUrl;
+      const body = document.getElementById('previewNoteBody');
+      const ext = fileExtLabel(note.originalName);
+      if (ext === 'PDF') {
+        body.innerHTML = `<iframe class="note-preview-frame" src="${esc(note.previewUrl)}" title="PDF Preview"></iframe>`;
+      } else if (ext === 'PNG' || ext === 'JPG' || ext === 'JPEG') {
+        body.innerHTML = `<img class="note-preview-img" src="${esc(note.previewUrl)}" alt="${esc(note.title)}" />`;
+      } else if (ext === 'TXT') {
+        body.innerHTML = '<div class="field-hint">Loading text preview...</div>';
+        try {
+          const res = await fetch(note.previewUrl, { credentials: 'same-origin', cache: 'no-store' });
+          const txt = await res.text();
+          body.innerHTML = `<pre class="note-preview-text">${esc(txt.slice(0, 60000))}</pre>`;
+        } catch {
+          body.innerHTML = '<div class="alert alert-error">Could not load text preview. Please use Download instead.</div>';
+        }
+      }
+      document.getElementById('previewNoteModal').classList.remove('hidden');
+    },
+
+    closePreviewModal() {
+      document.getElementById('previewNoteModal').classList.add('hidden');
+      const body = document.getElementById('previewNoteBody');
+      if (body) body.innerHTML = '';
     },
 
     onDownloadClick() {
@@ -187,6 +275,8 @@
     openUploadModal() {
       document.getElementById('uploadErrorBox').classList.add('hidden');
       document.getElementById('uploadNoteForm').reset();
+      const info = document.getElementById('upFileInfo');
+      if (info) info.textContent = 'Drop a file here or choose from your device.';
       document.getElementById('uploadNoteModal').classList.remove('hidden');
     },
 

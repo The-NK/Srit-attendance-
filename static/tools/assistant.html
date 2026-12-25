@@ -102,9 +102,10 @@
       <!-- Chat Column -->
       <section class="card chat-shell">
         <div class="starter-row" aria-label="Starter Prompts">
-          <button type="button" class="sdg-chip" onclick="AssistantApp.useStarter('Explain process scheduling algorithms in Operating Systems with a short example.')">OS Scheduling</button>
-          <button type="button" class="sdg-chip" onclick="AssistantApp.useStarter('Explain Normalization (1NF, 2NF, 3NF, BCNF) in DBMS simply for exams.')">DBMS Normal Forms</button>
-          <button type="button" class="sdg-chip" onclick="AssistantApp.useStarter('What is the difference between supervised and unsupervised machine learning?')">ML Basics</button>
+          <button type="button" class="sdg-chip" onclick="AssistantApp.useStarter('Write a structured 10-mark exam answer on Process Scheduling Algorithms in Operating Systems with a Gantt chart example.')">10-Mark Exam Answer</button>
+          <button type="button" class="sdg-chip" onclick="AssistantApp.useStarter('Explain Normalization (1NF, 2NF, 3NF, BCNF) in DBMS with a clear comparison table and example.')">DBMS Normal Forms</button>
+          <button type="button" class="sdg-chip" onclick="AssistantApp.useStarter('Explain Dijkstra shortest path algorithm with clean Python code, time complexity, and a worked graph example.')">Algorithm &amp; Code</button>
+          <button type="button" class="sdg-chip" onclick="AssistantApp.useStarter('Give me 6 likely viva questions with crisp model answers on Machine Learning model evaluation (precision, recall, F1, ROC-AUC).')">Viva Prep</button>
           <button type="button" class="sdg-chip" onclick="AssistantApp.useStarter('Tell me verified official SRIT college profile details.')">SRIT Official Profile</button>
         </div>
 
@@ -115,10 +116,10 @@
         <form class="chat-composer" onsubmit="AssistantApp.sendMessage(event)">
           <div class="field">
             <label for="chatInput">Ask an academic or study question</label>
-            <textarea id="chatInput" class="textarea" rows="3" maxlength="3000" placeholder="Type your engineering question, syllabus topic, or SRIT notice query..." onkeydown="AssistantApp.onKeyDown(event)"></textarea>
+            <textarea id="chatInput" class="textarea" rows="3" maxlength="3000" placeholder="Type your engineering question, syllabus topic, code doubt, or SRIT notice query..." onkeydown="AssistantApp.onKeyDown(event)"></textarea>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <span class="field-hint">Press Ctrl+Enter (or click Send). Your chat stays private to your browser/account.</span>
+            <span class="field-hint">Press Enter to send (Shift+Enter for new line). Your chat stays private to your browser/account.</span>
             <div style="display:flex;gap:8px;">
               <button type="button" id="stopChatBtn" class="hidden btn btn-danger-soft btn-sm" onclick="AssistantApp.stopRequest()">Stop</button>
               <button type="submit" id="sendChatBtn" class="btn btn-primary btn-sm">Send Question</button>
