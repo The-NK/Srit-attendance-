@@ -105,11 +105,21 @@ class OriginalReport(ClassicReport):
         self.mid(y + 56, "(Accredited by NAAC with ‘A’ Grade & Accredited by NBA (EEE, ECE & CSE))", "SerB", 9.2, PINK)
 
     def department(self, y, colour=TEAL):
-        dept = "Department of " + self.branch["branch"]
-        specialization = self.branch["specialization"]
+        if self.d.get("customDepartment") or self.d.get("branch") == "CUSTOM":
+            raw = self.dept.strip()
+            m_sp = re.search(r"\s*\(([^)]+)\)\s*$", raw)
+            if m_sp:
+                dept = raw[: m_sp.start()].strip()
+                specialization = m_sp.group(1).strip()
+            else:
+                dept = raw
+                specialization = ""
+        else:
+            dept = "Department of " + self.branch["branch"]
+            specialization = self.branch["specialization"]
         self.mid(y - (9 if specialization else 0), dept.upper(), "SerB", 14, colour, 488)
         if specialization:
-            self.mid(y + 10, "(" + specialization.upper() + ")", "SerB", 13.4, colour)
+            self.mid(y + 10, "(" + specialization.upper() + ")", "SerB", 13.4, colour, 488)
 
     def banner(self):
         w = 511
@@ -152,9 +162,16 @@ class OriginalReport(ClassicReport):
                 self.mid(345, "Under the Guidance of", "SerB", 13)
                 self.mid(372, self.d["guide"], "SerB", 14)
                 self.mid(391, self.d.get("designation", ""), "Ser", 12.3)
-                self.mid(417, "Department of " + self.branch["branch"], "SerB", 13)
-                if self.branch["specialization"]:
-                    self.mid(438, "(" + self.branch["specialization"] + ")", "SerB", 12.5)
+                if self.d.get("customDepartment") or self.d.get("branch") == "CUSTOM":
+                    m_sp = re.search(r"\s*\(([^)]+)\)\s*$", self.dept)
+                    d1 = self.dept[: m_sp.start()].strip() if m_sp else self.dept
+                    d2 = m_sp.group(1).strip() if m_sp else ""
+                else:
+                    d1 = "Department of " + self.branch["branch"]
+                    d2 = self.branch["specialization"]
+                self.mid(417, d1, "SerB", 13, limit=B)
+                if d2:
+                    self.mid(438, "(" + d2 + ")", "SerB", 12.5, limit=B)
                 self.logo(459, 110)
             else:
                 self.logo(391, 142)

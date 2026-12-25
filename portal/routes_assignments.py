@@ -155,6 +155,11 @@ def _default_draft_body(report_type: str, template: dict[str, Any], pdf_style: s
         "titleSuggestion": "",
         "totalPages": _default_pages_for_report(report_type),
         "branchCode": None,  # ALWAYS null on new or duplicated report
+        "customBranch": "",
+        "customSpecialization": "",
+        "customDepartment": "",
+        "customVision": "",
+        "customMission": "",
         "academicYear": None,  # ALWAYS null on new or duplicated report
         "studentName": "",
         "rollNumber": "",
@@ -214,6 +219,11 @@ def _migrate_draft_body(draft_data: dict[str, Any], report_type: str, template: 
         joined = ", ".join(x for x in parts if x)
         if joined:
             out["classLine"] = joined
+    out.setdefault("customBranch", "")
+    out.setdefault("customSpecialization", "")
+    out.setdefault("customDepartment", "")
+    out.setdefault("customVision", "")
+    out.setdefault("customMission", "")
     out.setdefault("titleSuggestion", "")
     out.setdefault("reportPlan", None)
     out.setdefault("unresolvedQuestions", [])
@@ -644,6 +654,11 @@ def create_assignment_draft(req: CreateDraftRequest, request: Request):
         draft_body["academicYear"] = None
         if req.reportType == "mini":
             draft_body["branchCode"] = None
+            draft_body["customBranch"] = ""
+            draft_body["customSpecialization"] = ""
+            draft_body["customDepartment"] = ""
+            draft_body["customVision"] = ""
+            draft_body["customMission"] = ""
             draft_body["department"] = ""
             draft_body["coordinatorName"] = ""
             draft_body["hodName"] = ""
@@ -713,6 +728,11 @@ async def update_assignment_draft(draft_id: str, request: Request):
         "titleSuggestion",
         "totalPages",
         "branchCode",
+        "customBranch",
+        "customSpecialization",
+        "customDepartment",
+        "customVision",
+        "customMission",
         "academicYear",
         "studentName",
         "rollNumber",
@@ -796,18 +816,31 @@ async def update_assignment_draft(draft_id: str, request: Request):
     if merged.get("rollNumber"):
         merged["rollNumber"] = validate_roll_number_preserve_zeros(merged["rollNumber"], required=False)
 
-    # Validate branchCode against pinned template
+    # Validate branchCode against pinned template (or CUSTOM)
     if merged.get("branchCode"):
         validated_branch = validate_branch_code(merged["branchCode"], pinned_tpl, required=False)
         merged["branchCode"] = validated_branch
         if validated_branch != prev_branch and validated_branch:
-            merged["department"] = pinned_tpl["branches"][validated_branch]["department"]
-            if report_type == "mini":
-                # Populate approved CAD reference HOD when switching to CAD; clear stale HOD/coordinator on branch switch
-                if "coordinatorName" not in incoming or incoming.get("coordinatorName") == existing["draft"].get("coordinatorName"):
-                    merged["coordinatorName"] = ""
-                if "hodName" not in incoming or incoming.get("hodName") == existing["draft"].get("hodName"):
-                    merged["hodName"] = _reference_hods(pinned_tpl).get(validated_branch, "")
+            if validated_branch == "CUSTOM":
+                if "customDepartment" not in incoming or incoming.get("customDepartment") == existing["draft"].get("customDepartment"):
+                    merged["customDepartment"] = ""
+                merged["department"] = str(merged.get("customDepartment") or "").strip()
+                if report_type == "mini":
+                    if "coordinatorName" not in incoming or incoming.get("coordinatorName") == existing["draft"].get("coordinatorName"):
+                        merged["coordinatorName"] = ""
+                    if "hodName" not in incoming or incoming.get("hodName") == existing["draft"].get("hodName"):
+                        merged["hodName"] = ""
+            else:
+                official_dept = pinned_tpl["branches"][validated_branch]["department"]
+                merged["department"] = official_dept
+                if "customDepartment" not in incoming or incoming.get("customDepartment") == existing["draft"].get("customDepartment"):
+                    merged["customDepartment"] = official_dept
+                if report_type == "mini":
+                    # Populate approved CAD reference HOD when switching to CAD; clear stale HOD/coordinator on branch switch
+                    if "coordinatorName" not in incoming or incoming.get("coordinatorName") == existing["draft"].get("coordinatorName"):
+                        merged["coordinatorName"] = ""
+                    if "hodName" not in incoming or incoming.get("hodName") == existing["draft"].get("hodName"):
+                        merged["hodName"] = _reference_hods(pinned_tpl).get(validated_branch, "")
     else:
         merged["branchCode"] = None
 
@@ -1095,8 +1128,52 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
         raise ValueError("The offline example covers trigonometry only. For another subject, switch Content source to Generate with AI.")
 
     branch_code = str(draft.get("branchCode") or "").strip().upper()
-    if not branch_code or branch_code not in tpl["branches"]:
+    custom_branch = str(draft.get("customBranch") or "").strip()
+    custom_spec = str(draft.get("customSpecialization") or "").strip()
+    custom_dept_raw = str(draft.get("customDepartment") or "").strip()
+    custom_vision = str(draft.get("customVision") or "").strip()
+    custom_mission = str(draft.get("customMission") or "").strip()
+
+    if branch_code == "CUSTOM":
+        if not (custom_branch or custom_dept_raw):
+            raise ValueError("Enter your branch or department name.")
+        if not custom_branch:
+            custom_branch = re.sub(r"^Department\s+of\s+", "", custom_dept_raw, flags=re.I).strip()
+            m_sp = re.search(r"\(([^)]+)\)\s*$", custom_branch)
+            if m_sp and not custom_spec:
+                custom_spec = m_sp.group(1).strip()
+                custom_branch = custom_branch[: m_sp.start()].strip()
+        if not custom_dept_raw:
+            custom_dept = ("Department of " + custom_branch + (f" ({custom_spec})" if custom_spec else "")).strip()
+        elif not re.match(r"^Department\s+of\s+", custom_dept_raw, flags=re.I):
+            custom_dept = "Department of " + custom_dept_raw
+        else:
+            custom_dept = custom_dept_raw
+    elif branch_code in tpl["branches"]:
+        official_dept = tpl["branches"][branch_code]["department"]
+        if custom_dept_raw and custom_dept_raw != official_dept:
+            if not re.match(r"^Department\s+of\s+", custom_dept_raw, flags=re.I):
+                custom_dept = "Department of " + custom_dept_raw
+            else:
+                custom_dept = custom_dept_raw
+        else:
+            # Leave empty when identical to official seed so Original cover keeps full branch+specialization lines
+            custom_dept = ""
+        custom_vision = ""
+        custom_mission = ""
+    else:
         raise ValueError("Select a branch.")
+
+    for cf_name, cf_val in [
+        ("customBranch", custom_branch),
+        ("customSpecialization", custom_spec),
+        ("customDepartment", custom_dept),
+    ]:
+        if len(cf_val) > 135 or re.search(r"[\x00-\x1f]", cf_val):
+            raise ValueError(f"Invalid value for {cf_name}.")
+    for cm_name, cm_val in [("customVision", custom_vision), ("customMission", custom_mission)]:
+        if len(cm_val) > 480:
+            raise ValueError(f"Keep {cm_name} within 480 characters.")
 
     year = str(draft.get("academicYear") or "").strip()
     if not re.fullmatch(r"[0-9]{4}-[0-9]{4}", year) or int(year[-4:]) != int(year[:4]) + 1:
@@ -1125,10 +1202,11 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
             raise ValueError("Complete the guide name field.")
         if not hod:
             raise ValueError("Complete the HOD name field.")
-        # Keep coordinator separate in saved draft; fall back to guide only at render time when blank
-        if not coord:
+        # Keep coordinator separate in saved draft; fall back to guide at render time when blank
+        # and prevent stale demo coordinator values from leaking into real student certificates.
+        if not coord or (coord == "Example Coordinator" and guide != "Example Guide"):
             coord = guide
-        ref_hod = _reference_hods(tpl).get(branch_code, "")
+        ref_hod = _reference_hods(tpl).get(branch_code, "") if branch_code in tpl["branches"] else ""
         if ref_hod and hod == ref_hod:
             hod_desig = _reference_hod_designations(tpl).get(branch_code, "")
 
@@ -1228,6 +1306,11 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
         "modeInput": mode_input,
         "input": topic_or_title,
         "branch": branch_code,
+        "customBranch": custom_branch,
+        "customSpecialization": custom_spec,
+        "customDepartment": custom_dept,
+        "customVision": custom_vision,
+        "customMission": custom_mission,
         "year": year,
         "student": student,
         "studentName": student,

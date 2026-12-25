@@ -125,6 +125,35 @@ def _sorted_missions(mission_map: dict[str, str]) -> list[tuple[str, str]]:
     return sorted(mission_map.items(), key=_key)
 
 
+def resolve_branch(d: dict[str, Any], tpl: dict[str, Any]) -> tuple[dict[str, Any], str, str]:
+    code = str(d.get("branch") or "").strip().upper()
+    if code == "CUSTOM":
+        br = str(d.get("customBranch") or "").strip() or "Engineering"
+        sp = str(d.get("customSpecialization") or "").strip()
+        dept = str(d.get("customDepartment") or "").strip() or ("Department of " + br + (f" ({sp})" if sp else ""))
+        vis = str(d.get("customVision") or "").strip() or (
+            f"To evolve as a leading department in {br} by offering comprehensive teaching, "
+            "practical engineering training, professional ethics, and social responsibility."
+        )
+        raw_m = str(d.get("customMission") or "").strip()
+        if raw_m:
+            lines = [ln.strip() for ln in raw_m.splitlines() if ln.strip()][:4]
+            mis = {f"DM{i}": re.sub(r"^DM\s*\d+[:.)\s-]*", "", ln, flags=re.I) for i, ln in enumerate(lines, 1)}
+        else:
+            mis = {
+                "DM1": f"Deliver strong theoretical and hands-on engineering foundations in {br} through outcome-based teaching and laboratory practice.",
+                "DM2": "Promote research, emerging technologies, self-learning abilities, and ethical professional conduct among students.",
+                "DM3": "Strengthen industry-institute interaction so students solve real-world engineering problems for societal benefit.",
+            }
+        words = [w[0].upper() for w in re.findall(r"[A-Za-z]+", br) if w.lower() not in ("and", "of", "in", "the", "for")]
+        short = "".join(words[:4]) or "DEPT"
+        return {"branch": br, "specialization": sp, "department": dept, "vision": vis, "mission": mis}, dept, short
+    entry = copy.deepcopy(tpl["branches"][code])
+    dept = str(d.get("customDepartment") or "").strip() or entry["department"]
+    entry["department"] = dept
+    return entry, dept, code
+
+
 class Report:
     prose = "#1C3041"
 
@@ -137,8 +166,7 @@ class Report:
         self.kind = d["kind"]
         self.tpl = _deep_merge_defaults(seed, template)
         self.inst = self.tpl["institution"]
-        self.branch = self.tpl["branches"][d["branch"]]
-        self.dept = self.branch["department"]
+        self.branch, self.dept, self.branch_code = resolve_branch(d, self.tpl)
         self.year = d["year"]
         self.name = d["student"]
         self.roll = d["roll"]
@@ -209,7 +237,7 @@ class Report:
             return
         self.txt(X, 42, "SRIT", "SansB", 10, N)
         self.txt(X + 30, 42, self.note.upper(), "SansB", 8.3, T)
-        self.txt(R, 42, self.d["branch"] + " / " + self.year, "SansB", 8.5, S, "r")
+        self.txt(R, 42, self.branch_code + " / " + self.year, "SansB", 8.5, S, "r")
         self.rule(X, 54, R)
         self.rule(X, 54, X + 20, O, 1.8)
         self.rule(X, 790, R)
@@ -272,7 +300,7 @@ class Report:
             self.mid(y + 82, "COURSE COORDINATOR", "SansB", 9, T)
             self.mid(y + 107, self.d["coordinator"], "SerB", 14)
         self.rule(X, 667, R)
-        self.mid(698, self.dept, "SerB", 13, N)
+        self.mid(698, self.dept, "SerB", 13, N, B)
         self.mid(721, "Affiliated to JNTUA  •  Approved by AICTE", "Sans", 9.5, S)
         self.mid(741, "NAAC ‘A’ Grade  •  NBA accreditation for EEE, ECE and CSE", "Sans", 9, S)
         self.mid(777, "ACADEMIC YEAR  " + self.year, "SansB", 10, T)
@@ -550,9 +578,20 @@ class Report:
                 elif typ == "fig":
                     gh = 174
                     if draw:
-                        if s == "flow":
+                        if s == "flow" and len(params) > 2 and isinstance(params[2], list):
                             for label in params[2]:
-                                require_glyphs(label, "SansB")
+                                require_glyphs(str(label), "SansB")
+                        elif s in ("architecture", "bar", "compare") and len(params) > 2 and isinstance(params[2], dict):
+                            for val in params[2].values():
+                                if isinstance(val, str):
+                                    require_glyphs(val, "SansB")
+                                elif isinstance(val, list):
+                                    for it in val:
+                                        if isinstance(it, (list, tuple)):
+                                            for sub in it:
+                                                require_glyphs(str(sub), "SansB")
+                                        else:
+                                            require_glyphs(str(it), "SansB")
                         self.figure(s, y, gh, params[2] if len(params) > 2 else None)
                         self.fig += 1
                     y += gh + 7
@@ -587,9 +626,15 @@ class Report:
                     raise ValueError("Invalid content type")
             return y
 
-        spacing = [(21, 21), (20.3, 20)] if self.kind != "mini" else []
+        # Select comfortable vertical rhythm that fills the page cleanly without awkward empty bottoms
+        # or cramped lines (stays strictly within scholarly 15pt-21.5pt leading).
+        if self.kind == "mini":
+            base_h = layout(False, 19.3, 18)
+            candidates = [(21.5, 22), (20.8, 20), (20, 19)] if base_h < 620 else ([(20.2, 19)] if base_h < 700 else [])
+        else:
+            candidates = [(21.5, 22), (20.6, 20)]
         lead, gap = 15, 6
-        for lead, gap in spacing + [
+        for lead, gap in candidates + [
             (19.3, 18),
             (19, 16),
             (18.5, 15),

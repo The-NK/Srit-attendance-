@@ -20,11 +20,12 @@
       <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;">
         <div>
           <h1 style="margin:0;font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;">Assignment Generator</h1>
-          <p style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-secondary);">Prepare an A4 SRIT report in Modern, SRIT Classic, or SRIT Original, verify every page, and download the PDF.</p>
+          <p style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-secondary);">Create full-page, print-ready A4 PDFs with official SRIT formatting, custom departments, and instant 3-style switching.</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
           <span id="saveStatusPill" class="pill">Ready</span>
           <button type="button" id="openTemplateEditorBtn" class="hidden btn btn-amber btn-sm" onclick="AssignmentsApp.openTemplateEditor()">Template Editor</button>
+          <button type="button" id="clearAllFieldsBtn" class="btn btn-danger-soft btn-sm" title="Clear every input on the form" onclick="AssignmentsApp.clearAllFields()">Clear all fields</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.openDraftsModal()">My Drafts</button>
           <button type="button" id="duplicateDraftBtn" class="hidden btn btn-secondary btn-sm" onclick="AssignmentsApp.duplicateCurrentDraft()">Duplicate</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.startNewReport(null, true)">New Report</button>
@@ -47,14 +48,14 @@
 
     <div id="globalAlertBox" class="hidden alert alert-error" role="alert"></div>
 
-    <!-- Main Split Workspace: Simplified Form (Left) + Real PDF Preview (Right) -->
+    <!-- Main Split Workspace: Step-by-Step Form (Left) + Sticky Real PDF Studio Preview (Right) -->
     <div class="pdf-workspace">
       <div id="editorColumn" style="display:flex;flex-direction:column;gap:16px;min-width:0;">
 
-        <!-- 1. PDF Style Chooser -->
+        <!-- STEP 1: PDF Style Chooser -->
         <section class="card">
           <fieldset class="designs-fieldset" aria-describedby="styleNote">
-            <legend>PDF style</legend>
+            <legend style="display:flex;align-items:center;gap:8px;"><span class="step-badge">1</span> PDF Style</legend>
             <div class="style-cards">
               <label class="style-card selected" data-style-card="modern">
                 <span class="cover-sample">
@@ -85,23 +86,23 @@
               </label>
             </div>
             <p id="styleNote" style="margin:9px 0 0;font-size:0.76rem;color:var(--ink-secondary);">
-              Example covers for reference only. Switch styles in the preview anytime without changing your text, page count, or calling AI again.
+              Example covers for reference only. Switch styles in the preview anytime without changing your text, diagrams, page count, or calling AI again.
             </p>
           </fieldset>
         </section>
 
-        <!-- 2. Simplified Report Details Form -->
+        <!-- STEP 2 & 3: Report, Department, Student & Faculty Details Form -->
         <form id="assignmentForm" class="card" style="display:flex;flex-direction:column;gap:14px;" onsubmit="AssignmentsApp.onSubmitGenerate(event)" novalidate>
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <h2 style="margin:0;font-size:1.02rem;font-weight:800;">Report Details</h2>
+          <div class="step-head">
+            <h2 class="step-title"><span class="step-badge">2</span> Report &amp; Department</h2>
             <button type="button" id="applyProfileBtn" class="hidden btn btn-secondary btn-sm" onclick="AssignmentsApp.applySavedProfile()">Fill from Private Profile</button>
           </div>
 
           <div class="field">
             <label for="fContentSource">Content source</label>
             <select id="fContentSource" class="select" onchange="AssignmentsApp.onSourceChange(this.value)">
-              <option value="ai">Generate with AI</option>
-              <option value="sample">Example · Trigonometry (offline)</option>
+              <option value="ai">Generate with AI (any engineering topic)</option>
+              <option value="sample">Offline Sample · Trigonometry</option>
             </select>
           </div>
           <div id="sourceInfoBox" class="alert alert-info" style="font-size:0.78rem;"></div>
@@ -122,7 +123,7 @@
 
           <div class="field">
             <label for="fTopicInput"><span id="topicInputLabel">Topic</span> <span class="req-star">*</span></label>
-            <input id="fTopicInput" type="text" class="input" maxlength="135" placeholder="e.g. Trigonometry" oninput="AssignmentsApp.onTopicInputChange(this.value)" required />
+            <input id="fTopicInput" type="text" class="input" maxlength="135" placeholder="e.g. Autonomous Agent Architectures, Smart Grid IoT, Solar Microgrid" oninput="AssignmentsApp.onTopicInputChange(this.value)" required />
             <div id="modeHelpText" style="font-size:0.75rem;color:var(--ink-secondary);"></div>
           </div>
 
@@ -137,17 +138,61 @@
             <button type="button" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.applyTitleSuggestion()">Use suggestion</button>
           </div>
 
-          <!-- Branch + Read-only Department Vision & Mission -->
-          <div class="field">
-            <label for="fBranchCode">Branch <span class="req-star">*</span></label>
-            <select id="fBranchCode" class="select" onchange="AssignmentsApp.onBranchChange(this.value)" required>
-              <option value="">Select branch</option>
-            </select>
+          <!-- Branch + Custom Department Controls + Live Department Print-Preview Badge -->
+          <div class="dept-box">
+            <div class="field">
+              <label for="fBranchCode">Branch / Department <span class="req-star">*</span></label>
+              <select id="fBranchCode" class="select" onchange="AssignmentsApp.onBranchChange(this.value)" required>
+                <option value="">Select your branch or choose Custom</option>
+              </select>
+            </div>
+
+            <div id="customDeptWrap" class="hidden form-grid cols-2">
+              <div class="field">
+                <label for="fCustomBranch">Programme / Branch name <span class="req-star">*</span></label>
+                <input id="fCustomBranch" type="text" class="input" maxlength="85" placeholder="e.g. Information Technology" oninput="AssignmentsApp.onCustomDeptField('customBranch', this.value)" />
+              </div>
+              <div class="field">
+                <label for="fCustomSpecialization">Specialization (optional)</label>
+                <input id="fCustomSpecialization" type="text" class="input" maxlength="75" placeholder="e.g. Cyber Security" oninput="AssignmentsApp.onCustomDeptField('customSpecialization', this.value)" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fCustomDepartment">Department name (prints on Cover, Certificate &amp; Acknowledgement)</label>
+              <input id="fCustomDepartment" type="text" class="input" maxlength="120" placeholder="Auto-filled from branch — or enter any department name" oninput="AssignmentsApp.onCustomDeptField('customDepartment', this.value)" />
+            </div>
+
+            <div id="customStatementsWrap" class="hidden">
+              <details class="review-details">
+                <summary>
+                  <span>Custom Department Vision &amp; Mission (optional)</span>
+                  <span class="pill">Custom Branch</span>
+                </summary>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div class="field">
+                    <label for="fCustomVision">Department Vision</label>
+                    <textarea id="fCustomVision" class="textarea" rows="2" maxlength="460" placeholder="Leave blank to use a standard SRIT-aligned departmental vision statement." oninput="AssignmentsApp.onCustomDeptField('customVision', this.value)"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="fCustomMission">Department Mission (one per line, up to 4)</label>
+                    <textarea id="fCustomMission" class="textarea" rows="3" maxlength="460" placeholder="Leave blank for default mission points (DM 1 – DM 3)." oninput="AssignmentsApp.onCustomDeptField('customMission', this.value)"></textarea>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <div id="deptBadge" class="hidden dept-badge" aria-live="polite">
+              <div>
+                <strong id="deptBadgeName"></strong>
+                <span>Applied live to Cover Page, Vision &amp; Mission, Certificate, and Acknowledgement</span>
+              </div>
+            </div>
           </div>
 
           <div id="branchVmPreviewBox" class="hidden vm-box" aria-live="polite"></div>
 
-          <!-- Academic Year + Total PDF Pages -->
+          <!-- Academic Year + Total PDF Pages + Live Page Structure Breakdown Pills -->
           <div class="form-grid cols-2">
             <div class="field">
               <label for="fAcademicYear">Academic year <span class="req-star">*</span></label>
@@ -160,12 +205,15 @@
               <input id="fTotalPages" type="number" step="1" min="12" max="24" value="17" class="input mono" oninput="AssignmentsApp.onTotalPagesChange(this.value)" required />
             </div>
           </div>
+          <div id="pageBreakdown" class="page-breakdown" aria-label="Page structure breakdown"></div>
           <p id="totalPagesHelp" style="margin:-6px 0 0;font-size:0.75rem;color:var(--ink-secondary);"></p>
 
           <hr style="border:0;border-top:1px solid var(--border);margin:2px 0;" />
 
-          <!-- Student & Staff Details -->
-          <h3 style="margin:0;font-size:0.94rem;font-weight:800;">Student &amp; Staff Details</h3>
+          <!-- STEP 3: Student & Faculty Details -->
+          <div class="step-head">
+            <h3 class="step-title"><span class="step-badge">3</span> Student &amp; Faculty Details</h3>
+          </div>
 
           <div class="form-grid cols-2">
             <div class="field">
@@ -181,7 +229,7 @@
           <!-- Editable Date & Place (Mini Project & Case Study) -->
           <div id="datePlaceWrap" class="form-grid cols-2">
             <div class="field">
-              <label for="fDate">Date (optional)</label>
+              <label for="fDate">Submission Date (optional)</label>
               <input id="fDate" type="date" class="input mono" onchange="AssignmentsApp.onDateInput('date', this.value)" />
             </div>
             <div class="field">
@@ -194,7 +242,7 @@
           <div id="guideWrap" class="form-grid cols-2">
             <div class="field">
               <label for="fGuideName">Guide Name <span class="req-star">*</span></label>
-              <input id="fGuideName" type="text" class="input" maxlength="60" placeholder="e.g. Dr. R. Rao" oninput="AssignmentsApp.onFieldChange('guideName', this.value)" required />
+              <input id="fGuideName" type="text" class="input" maxlength="60" placeholder="e.g. Dr. R. Ramesh" oninput="AssignmentsApp.onFieldChange('guideName', this.value)" required />
             </div>
             <div class="field">
               <label for="fGuideDesig">Guide Designation (optional)</label>
@@ -208,13 +256,13 @@
               <label for="fHodName">Head of Department (HOD) <span class="req-star">*</span></label>
               <input id="fHodName" type="text" class="input" maxlength="60" placeholder="Enter HOD name with title" aria-describedby="hodNote" oninput="AssignmentsApp.onFieldChange('hodName', this.value)" required />
               <div id="hodNote" style="font-size:0.74rem;color:var(--ink-secondary);">
-                Only the Guide and HOD names change in the locked 6-paragraph acknowledgement. Principal, Chairperson, and Secretary remain fixed by SRIT template.
+                Only the Guide, HOD, and Department change in the locked 6-paragraph acknowledgement. Principal, Chairperson, and Secretary remain fixed by SRIT template.
               </div>
             </div>
             <div class="form-grid cols-2">
               <div class="field">
                 <label for="fMiniCoordName">Course Coordinator (optional)</label>
-                <input id="fMiniCoordName" type="text" class="input" maxlength="55" placeholder="Same as guide" oninput="AssignmentsApp.onFieldChange('coordinatorName', this.value)" />
+                <input id="fMiniCoordName" type="text" class="input" maxlength="55" placeholder="Defaults to Guide name" oninput="AssignmentsApp.onFieldChange('coordinatorName', this.value)" />
               </div>
               <div class="field">
                 <label for="fAssessmentLabel">Assessment <span class="req-star">*</span></label>
@@ -234,15 +282,15 @@
             <div class="form-grid cols-2">
               <div class="field">
                 <label for="fCourseCoord">Course Coordinator <span class="req-star">*</span></label>
-                <input id="fCourseCoord" type="text" class="input" maxlength="55" oninput="AssignmentsApp.onFieldChange('coordinatorName', this.value)" />
+                <input id="fCourseCoord" type="text" class="input" maxlength="55" placeholder="Faculty name" oninput="AssignmentsApp.onFieldChange('coordinatorName', this.value)" />
               </div>
               <div class="field">
                 <label for="fCourseTitle">Course Title <span class="req-star">*</span></label>
-                <input id="fCourseTitle" type="text" class="input" maxlength="85" oninput="AssignmentsApp.onFieldChange('courseTitle', this.value)" />
+                <input id="fCourseTitle" type="text" class="input" maxlength="85" placeholder="e.g. Machine Learning" oninput="AssignmentsApp.onFieldChange('courseTitle', this.value)" />
               </div>
               <div class="field">
                 <label for="fCourseCode">Course Code <span class="req-star">*</span></label>
-                <input id="fCourseCode" type="text" class="input mono" maxlength="28" oninput="AssignmentsApp.onFieldChange('courseCode', this.value)" />
+                <input id="fCourseCode" type="text" class="input mono" maxlength="28" placeholder="e.g. 23A05401" oninput="AssignmentsApp.onFieldChange('courseCode', this.value)" />
               </div>
               <div class="field">
                 <label for="fCourseType">Course Type <span class="req-star">*</span></label>
@@ -250,7 +298,7 @@
               </div>
               <div class="field">
                 <label for="fClassLine">Class, Semester, Section <span class="req-star">*</span></label>
-                <input id="fClassLine" type="text" class="input" maxlength="65" placeholder="e.g. II B.Tech, Semester I, Section A" oninput="AssignmentsApp.onFieldChange('classLine', this.value)" />
+                <input id="fClassLine" type="text" class="input" maxlength="65" placeholder="e.g. III B.Tech, Sem I, Sec A" oninput="AssignmentsApp.onFieldChange('classLine', this.value)" />
               </div>
               <div class="field">
                 <label for="fRegulation">Regulation <span class="req-star">*</span></label>
@@ -259,7 +307,7 @@
             </div>
           </div>
 
-          <!-- Seminar-Specific Details & Photo Manager -->
+          <!-- Seminar-Specific Details & Drag-and-Drop Photo Manager -->
           <div id="seminarFieldsWrap" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
             <div class="form-grid cols-2">
               <div class="field">
@@ -283,11 +331,14 @@
               </div>
             </div>
 
-            <div style="border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;">
+            <div id="seminarDropzone" class="photo-dropzone"
+                 ondragover="event.preventDefault(); this.classList.add('drag-over')"
+                 ondragleave="this.classList.remove('drag-over')"
+                 ondrop="AssignmentsApp.onPhotoDrop(event)">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                 <div>
                   <strong style="font-size:0.84rem;">Geo tagged Photos (optional)</strong>
-                  <div style="font-size:0.73rem;color:var(--ink-secondary);">Up to 8 photos (11 MB total). EXIF/GPS stripped automatically; excluded from AI. Without uploads, print boxes are reserved.</div>
+                  <div style="font-size:0.73rem;color:var(--ink-secondary);">Drag &amp; drop or upload up to 8 photos (11 MB total). EXIF/GPS stripped automatically; excluded from AI. Without uploads, print boxes are reserved.</div>
                 </div>
                 <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
                   + Upload Photos
@@ -313,8 +364,8 @@
           <!-- Supporting Facts & Optional Real References (AI Mode) -->
           <div id="aiNotesWrap" style="display:flex;flex-direction:column;gap:10px;">
             <div class="field">
-              <label for="fNotes">Supporting facts (optional — non-personal notes for AI)</label>
-              <textarea id="fNotes" class="textarea" rows="3" maxlength="2200" placeholder="Include only technical facts or observations suitable for AI. Never include roll numbers, personal details, or attendance." oninput="AssignmentsApp.onFieldChange('notes', this.value)"></textarea>
+              <label for="fNotes">Supporting facts or focus points (optional — non-personal notes for AI)</label>
+              <textarea id="fNotes" class="textarea" rows="3" maxlength="2200" placeholder="Optional technical parameters, equations, or subtopics to emphasize (never enter roll numbers, personal details, or attendance)." oninput="AssignmentsApp.onFieldChange('notes', this.value)"></textarea>
             </div>
             <details class="review-details">
               <summary>
@@ -330,7 +381,7 @@
 
           <!-- Generate / Cancel Actions -->
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="submit" id="generatePdfBtn" class="btn btn-primary btn-full" style="flex:1;">Generate PDF Preview</button>
+            <button type="submit" id="generatePdfBtn" class="btn btn-primary btn-full" style="flex:1;">Generate A4 PDF Preview</button>
             <button type="button" id="cancelGenerateBtn" class="hidden btn btn-danger-soft" onclick="AssignmentsApp.cancelGeneration()">Cancel</button>
           </div>
           <p id="formStatusText" role="status" aria-live="polite" style="margin:0;font-size:0.8rem;color:var(--ink-secondary);"></p>
@@ -339,7 +390,7 @@
           <button type="button" id="createPptFromSeminarBtn" class="hidden btn btn-safe-soft btn-sm" onclick="AssignmentsApp.createPptFromSeminar()">Create PPT from this Seminar →</button>
         </form>
 
-        <!-- 3. Post-Generation Editable Academic Prose & Editor Notes -->
+        <!-- Post-Generation Editable Academic Prose & Editor Notes -->
         <section id="postGenEditorCard" class="hidden card" style="display:flex;flex-direction:column;gap:12px;">
           <div id="unresolvedQuestionsBox" class="hidden alert alert-warn" style="flex-direction:column;gap:6px;font-size:0.78rem;">
             <strong>Editor-Only Verification Notes (excluded from exported PDF):</strong>
@@ -362,7 +413,7 @@
         </section>
       </div>
 
-      <!-- ==================== RIGHT: REAL PDF PREVIEW VIEWER ==================== -->
+      <!-- ==================== RIGHT: STICKY PDF STUDIO PREVIEW VIEWER ==================== -->
       <article id="pdfViewerCard" class="pdf-viewer-card" aria-label="PDF preview">
         <div class="pdf-viewer-top">
           <div>
@@ -379,7 +430,7 @@
             <button type="button" data-preview-style="classic" aria-pressed="false" onclick="AssignmentsApp.selectStyle('classic', true)">SRIT Classic</button>
             <button type="button" data-preview-style="original" aria-pressed="false" onclick="AssignmentsApp.selectStyle('original', true)">SRIT Original</button>
           </div>
-          <small style="font-size:0.73rem;color:var(--ink-secondary);">One report, three styles · zero AI cost</small>
+          <small style="font-size:0.73rem;color:var(--ink-secondary);">Instant style switch · same content &amp; page count</small>
         </div>
 
         <!-- Page Navigation, Zoom, Fullscreen & Open PDF -->
@@ -407,8 +458,8 @@
               <path d="M66 4v20h20M31 41h42M31 53h42M31 65h24" stroke="#176663" stroke-width="3"/>
               <circle cx="37" cy="23" r="7" fill="#e57435"/>
             </svg>
-            <h3 id="pdfEmptyTitle">Preview your finished report</h3>
-            <p id="pdfEmptyText">Generate the PDF to see every A4 page, diagram, equation, and signature line exactly as it will download.</p>
+            <h3 id="pdfEmptyTitle">Your clean A4 workspace is ready</h3>
+            <p id="pdfEmptyText">Enter your own topic, branch/department, and student details on the left — then generate to inspect every page exactly as it downloads.</p>
             <button type="button" id="tryExampleBtn" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.loadTrigonometryExample()">Try the trigonometry example</button>
           </div>
           <div id="pdfPagesWrap" class="pdf-pages-wrap hidden"></div>

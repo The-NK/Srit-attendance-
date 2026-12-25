@@ -389,3 +389,247 @@ def test_invalidation_on_edit_cross_owner_privacy_and_special_chars(client, seco
     r_glyph = client.post(f"/api/tools/assignments/drafts/{did}/render-pdf", json={"action": "generate"})
     assert r_glyph.status_code == 422
     assert "Unsupported character" in r_glyph.json()["detail"]
+
+
+def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(client, monkeypatch):
+    """Verify v3 vector diagram types (flow, compare, architecture, bar), chapter tables, equations,
+    Unicode math glyph normalization, and automatic underfill expansion across all 3 PDF styles."""
+    from portal.pdf_engine import planner as planner_mod
+
+    # Direct glyph normalization check
+    norm = planner_mod.clean("U(s) = ∑ wᵢ·a₀ → x₁ ≈ 94.5")
+    assert norm == "U(s) = Σ wi·a0 -> x1 ~ 94.5"
+
+    expand_calls = []
+
+    async def fake_v3_provider(instruction, payload, search=False):
+        if search:
+            return [
+                {
+                    "text": "Verified technical notes on autonomous grid control with 94.2% efficiency.",
+                    "annotations": [
+                        {"type": "url_citation", "url": "https://openstax.org/books/physics", "title": "OpenStax Physics"},
+                        {"type": "url_citation", "url": "https://www.nist.gov/smartgrid", "title": "NIST Smart Grid"},
+                        {"type": "url_citation", "url": "https://sdgs.un.org/goals/goal7", "title": "UN SDG 7"},
+                        {"type": "url_citation", "url": "https://ocw.mit.edu/courses/ee", "title": "MIT OCW EE"},
+                    ],
+                }
+            ]
+        if "paragraphs" in payload:
+            # Handle surgical 85% condensation repair_length_async call cleanly
+            return {"paragraphs": [p[: max(20, int(len(p) * 0.8))] for p in payload["paragraphs"]]}
+        if "pages" in payload:
+            pages_req = payload["pages"]
+            is_expand = any("expansionNote" in p for p in pages_req)
+            if is_expand:
+                expand_calls.append(len(pages_req))
+            out_pages = []
+            for p_idx, sp in enumerate(pages_req):
+                # Deliberately make page 0 short on the first call (~25 words, <66% of 360) to verify _expand_short_pages_async
+                short_first = (not is_expand) and sp["pageId"] == 0
+                many_items = len(sp["requirements"]) >= 3 and (sp.get("draw") or sp.get("includeEquation"))
+                secs = []
+                for j, req_name in enumerate(sp["requirements"]):
+                    if short_first:
+                        paras = [f"Brief draft covering {req_name} for smart grid telemetry with wᵢ and x₀ -> y₁ metrics [1]."]
+                    elif many_items:
+                        paras = [
+                            f"Detailed engineering analysis of {req_name} across distributed sensors showing 94.2% reliability and ∑ aᵢ·x₀ -> y₁ response [1]. "
+                            + "Converter dynamics and impedance bounds stay within ±1.5% across voltage tiers [2]."
+                        ]
+                    else:
+                        paras = [
+                            f"Detailed engineering analysis of {req_name} across distributed sensors showing 94.2% reliability and ∑ aᵢ·x₀ -> y₁ response [1]. "
+                            + "This paragraph evaluates converter dynamics, impedance matching, and thermal margins across operating loads [2].",
+                            f"Quantitative comparison for {req_name} confirms stable dispatch under peak demand with zero uncontrolled oscillations [3]. "
+                            + "Field calibration bounds remain within ±1.5% across voltage tiers as documented in standards [4].",
+                        ]
+                    sec_obj = {"heading": f"Aspect {sp['pageId']}-{j + 1}", "paragraphs": paras}
+                    if sp.get("includeEquation") and j == 0:
+                        sec_obj["equation"] = "η = (P₀ / Pᵢ) × 100 → 94.2%"
+                    secs.append(sec_obj)
+                pg_entry = {"pageId": sp["pageId"], "sections": secs, "nodes": [], "caption": ""}
+                if sp.get("includeTable"):
+                    pg_entry["table"] = {
+                        "title": f"Operating Matrix {sp['pageId']}",
+                        "rows": [
+                            ["Mode", "Load Basis", "Efficiency"],
+                            ["Nominal", "50 kW bus", "94.2%"],
+                            ["Peak", "85 kW bus", "91.8%"],
+                            ["Standby", "10 kW bus", "96.1%"],
+                        ],
+                    }
+                if sp.get("draw"):
+                    dtype = sp["diagramType"]
+                    pg_entry["caption"] = f"{dtype.title()} view for page {sp['pageId']}"
+                    if dtype == "flow":
+                        nodes = [f"Sense {sp['pageId']}", "Filter", "Dispatch", "Verify"]
+                        pg_entry["nodes"] = nodes
+                        pg_entry["diagram"] = {"type": "flow", "nodes": nodes}
+                    elif dtype == "compare":
+                        pg_entry["diagram"] = {
+                            "type": "compare",
+                            "leftTitle": "Central SCADA",
+                            "rightTitle": "Edge Microgrid",
+                            "leftPoints": ["Single control hub", "Higher round-trip delay", "Simple audit log"],
+                            "rightPoints": ["Distributed agents", "Sub-20 ms reaction", "Resilient islanding"],
+                        }
+                    elif dtype == "architecture":
+                        pg_entry["diagram"] = {
+                            "type": "architecture",
+                            "title": "Microgrid Control Pipeline",
+                            "blocks": [
+                                ["Telemetry", "PMU & sensors"],
+                                ["Estimator", "State fusion"],
+                                ["Optimizer", "MPC solver"],
+                                ["Inverter", "PWM actuation"],
+                            ],
+                            "feedback": "Closed-loop voltage & frequency feedback",
+                        }
+                    elif dtype == "bar":
+                        pg_entry["diagram"] = {
+                            "type": "bar",
+                            "title": "Efficiency Across Load Cases (%)",
+                            "bars": [["25%", 89.4], ["50%", 92.8], ["75%", 94.2], ["100%", 91.5]],
+                            "highlight": 2,
+                        }
+                out_pages.append(pg_entry)
+            return {"pages": out_pages}
+
+        return {
+            "title": "Autonomous Smart Microgrid Control",
+            "spellingSuggestion": "",
+            "chapter3": "Distributed Microgrid Architecture",
+            "abstract": [
+                "Paragraph one introduces distributed autonomous microgrid balancing for campus feeders using real-time telemetry [1].",
+                "Paragraph two explains the four-stage architecture integrating state estimation and model predictive control [2].",
+                "Paragraph three summarizes an illustrative 50 kW bus scenario achieving 94.2% conversion efficiency [3].",
+                "Paragraph four highlights grid resilience, renewable utilization, and alignment with SDG 7 targets [4].",
+            ],
+            "conclusion": [
+                "Distributed control improves transient stability and maintains voltage deviation below 1.5% across load steps [1].",
+                "Sensitivity analysis confirms optimal efficiency near 75% rated capacity under balanced feeder dispatch [2].",
+                "Practical adoption requires calibrated sensing and bounded communication latency across edge nodes [3].",
+            ],
+            "units": [
+                ["V", "Volt", "Bus line voltage"],
+                ["kW", "Kilowatt", "Active feeder power"],
+                ["Hz", "Hertz", "Grid frequency"],
+                ["η", "Efficiency", "Power conversion ratio"],
+            ],
+            "table": {
+                "title": "Microgrid Performance Summary",
+                "rows": [
+                    ["Metric", "Illustrative Basis", "Result"],
+                    ["Bus Power", "Nominal 50 kW load", "94.2% efficiency"],
+                    ["Latency", "Edge MQTT loop", "14 ms response"],
+                    ["Stability", "Step load change", "< 1.5% voltage sag"],
+                ],
+            },
+        }
+
+    monkeypatch.setattr(planner_mod, "provider_call", fake_v3_provider)
+
+    did = _create_and_fill(
+        client,
+        "mini",
+        contentSource="ai",
+        topicInput="Smart Microgrid Control",
+        totalPages=16,
+    )
+    r = client.post(
+        f"/api/tools/assignments/drafts/{did}/render-pdf",
+        json={"action": "generate", "style": "modern", "includeAll": True},
+    )
+    assert r.status_code == 200, r.text
+    assert expand_calls, "Expected _expand_short_pages_async to trigger on underfilled page 0"
+
+    variants = r.json()["variants"]
+    for st in ("modern", "classic", "original"):
+        pdf_bytes = client.get(variants[st]["downloadUrl"]).content
+        rd = PdfReader(io.BytesIO(pdf_bytes))
+        assert len(rd.pages) == 16
+        full_text = " ".join((pg.extract_text() or "") for pg in rd.pages)
+        # Verify all 4 diagram engines rendered content + chapter tables + normalized Unicode math
+        assert "Central SCADA" in full_text
+        assert "Microgrid Control Pipeline" in full_text
+        assert "Efficiency Across Load Cases (%)" in full_text
+        assert "ai·x0 -> y1" in full_text or "P0 / Pi" in full_text
+
+    # Re-render after edit preserves architecture/compare/bar payloads cleanly (zero AI call)
+    draft_now = client.get(f"/api/tools/assignments/drafts/{did}").json()["draft"]
+    draft_now["reportPlan"]["abstract"][0][1] = "Edited abstract paragraph preserving all v3 vector diagrams [1]."
+    assert client.put(f"/api/tools/assignments/drafts/{did}", json={"draft": draft_now}).status_code == 200
+    r_re = client.post(
+        f"/api/tools/assignments/drafts/{did}/render-pdf",
+        json={"action": "rerender", "style": "classic", "includeAll": True},
+    )
+    assert r_re.status_code == 200, r_re.text
+
+
+def test_v3_custom_department_override_and_demo_coordinator_guard(client):
+    """Verify CUSTOM branch + editable customDepartment across Mini Project, Case Study, and Seminar
+    in all 3 styles, and verify stale 'Example Coordinator' never leaks into real student Mini Project certificates."""
+    # 1. CUSTOM branch across Mini Project, Case Study, and Seminar
+    for kind in ("mini", "caseStudy", "seminar"):
+        did = _create_and_fill(
+            client,
+            kind,
+            branchCode="CUSTOM",
+            customBranch="Information Technology",
+            customSpecialization="Cyber Security",
+            customDepartment="Department of Information Technology (Cyber Security)",
+            customVision="To lead academic excellence in Information Technology and Cyber Security.",
+            customMission="DM1: Deliver hands-on security engineering foundations.\nDM2: Advance ethical cyber defense research.",
+            studentName="Test Learner",
+            rollNumber="254G1A1201",
+            guideName="Dr. K. Reddy",
+            hodName="Dr. M. Lakshmi",
+            # Deliberately pass stale demo coordinator on Mini Project to confirm guard strips it!
+            coordinatorName="Example Coordinator",
+            totalPages=12 if kind == "mini" else 9,
+        )
+        r = client.post(
+            f"/api/tools/assignments/drafts/{did}/render-pdf",
+            json={"action": "generate", "style": "modern", "includeAll": True},
+        )
+        assert r.status_code == 200, f"{kind} CUSTOM failed: {r.text}"
+        variants = r.json()["variants"]
+        for st in ("modern", "classic", "original"):
+            rd = PdfReader(io.BytesIO(client.get(variants[st]["downloadUrl"]).content))
+            cover_txt = " ".join((rd.pages[0].extract_text() or "").split())
+            assert "INFORMATION TECHNOLOGY" in cover_txt.upper(), f"{kind}/{st} missing custom dept on cover"
+            if kind == "mini":
+                vm_txt = " ".join((rd.pages[1].extract_text() or "").split())
+                cert_txt = " ".join((rd.pages[2].extract_text() or "").split())
+                ack_txt = " ".join((rd.pages[4].extract_text() or "").split())
+                assert "Information Technology and Cyber Security" in vm_txt
+                if st in ("modern", "classic"):
+                    assert "Department of Information Technology (Cyber Security)" in cert_txt
+                assert "Department of Information Technology (Cyber Security)" in ack_txt
+                assert "Example Coordinator" not in cert_txt, f"{st} leaked stale Example Coordinator!"
+                assert "Dr. K. Reddy" in cert_txt
+                assert "Dr. G. Balakrishna" in ack_txt
+
+    # 2. Editable customDepartment override on an official branch (CSE)
+    did_ovr = _create_and_fill(
+        client,
+        "mini",
+        branchCode="CSE",
+        customDepartment="Computer Science and Cloud Systems",
+        guideName="Dr. P. Sharma",
+        hodName="Dr. S. Rao",
+        totalPages=12,
+    )
+    r_ovr = client.post(
+        f"/api/tools/assignments/drafts/{did_ovr}/render-pdf",
+        json={"action": "generate", "style": "original", "includeAll": True},
+    )
+    assert r_ovr.status_code == 200, r_ovr.text
+    for st in ("modern", "classic", "original"):
+        rd = PdfReader(io.BytesIO(client.get(r_ovr.json()["variants"][st]["downloadUrl"]).content))
+        cover_txt = " ".join((rd.pages[0].extract_text() or "").split())
+        ack_txt = " ".join((rd.pages[4].extract_text() or "").split())
+        assert "COMPUTER SCIENCE AND CLOUD SYSTEMS" in cover_txt.upper()
+        assert "Department of Computer Science and Cloud Systems" in ack_txt
+

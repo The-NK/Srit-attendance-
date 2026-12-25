@@ -100,9 +100,9 @@
     $('pdfStage').classList.add('empty');
     $('pdfPageJump').replaceChildren();
     $('pdfSummaryText').textContent = 'No PDF generated';
-    $('pdfEmptyTitle').textContent = 'Preview your finished report';
+    $('pdfEmptyTitle').textContent = 'Your clean A4 workspace is ready';
     $('pdfEmptyText').textContent =
-      reasonText || 'Generate the PDF to see every A4 page, diagram, equation, and signature line exactly as it will download.';
+      reasonText || 'Enter your own topic, branch/department, and student details on the left — then generate to inspect every page exactly as it downloads.';
     $('generatePdfBtn').disabled = false;
     $('cancelGenerateBtn').classList.add('hidden');
     $('tryExampleBtn').disabled = false;
@@ -230,7 +230,7 @@
   function populateBranchDropdown(tpl) {
     const sel = $('fBranchCode');
     const cur = sel.value;
-    sel.innerHTML = '<option value="">Select branch</option>';
+    sel.innerHTML = '<option value="">Select your branch or choose Custom</option>';
     const options = (tpl.mini && tpl.mini.branchSelector && tpl.mini.branchSelector.options) || Object.keys(tpl.branches || {});
     options.forEach(code => {
       const b = tpl.branches[code];
@@ -238,7 +238,59 @@
       const lbl = `${code} — ${b.branch}${b.specialization ? ' (' + b.specialization + ')' : ''}`;
       sel.add(new Option(lbl, code));
     });
+    sel.add(new Option('Other / Custom Department…', 'CUSTOM'));
     if (cur) sel.value = cur;
+  }
+
+  function updatePageBreakdown() {
+    const box = $('pageBreakdown');
+    if (!box || !currentBundle) return;
+    box.replaceChildren();
+    const rt = currentBundle.reportType;
+    const n = Number(currentBundle.draft.totalPages) || (rt === 'mini' ? 17 : 9);
+    const photoPages = rt === 'seminar' ? Math.ceil(((currentBundle.files || []).length) / 2) : 0;
+    const pills = rt === 'mini'
+      ? [`Cover (1)`, `Front Matter (${n === 12 ? 6 : 7})`, `Chapters 1–4 (${Math.max(4, n - (n === 12 ? 8 : 9))})`, `Conclusion & Refs (1)`]
+      : rt === 'caseStudy'
+        ? [`Cover (1)`, `Course + Intro (1)`, `Analysis & Diagrams (${Math.max(3, n - 3)})`, `Rubric & Signatures (1)`]
+        : [`Cover (1)`, `13-Row Table + Summary (1)`, `Sections & Photos (${6 + photoPages})`, `Evaluation & Refs (1)`];
+    pills.forEach(t => {
+      const sp = document.createElement('span');
+      sp.textContent = t;
+      box.append(sp);
+    });
+  }
+
+  function updateDeptBadge() {
+    const badge = $('deptBadge');
+    const nameEl = $('deptBadgeName');
+    if (!badge || !nameEl || !currentBundle) return;
+    const d = currentBundle.draft;
+    const code = d.branchCode || '';
+    const isCustom = code === 'CUSTOM';
+    $('customDeptWrap').classList.toggle('hidden', !isCustom);
+    $('customStatementsWrap').classList.toggle('hidden', !(isCustom && currentBundle.reportType === 'mini'));
+
+    const customDept = String(d.customDepartment || '').trim();
+    let shown = '';
+    if (isCustom) {
+      const cb = String(d.customBranch || '').trim();
+      const cs = String(d.customSpecialization || '').trim();
+      if (customDept) {
+        shown = /^Department\s+of\s+/i.test(customDept) ? customDept : `Department of ${customDept}`;
+      } else if (cb) {
+        shown = `Department of ${cb}${cs ? ' (' + cs + ')' : ''}`;
+      }
+    } else if (code && currentBundle.pinnedTemplate.branches && currentBundle.pinnedTemplate.branches[code]) {
+      const base = currentBundle.pinnedTemplate.branches[code].department;
+      if (customDept) {
+        shown = /^Department\s+of\s+/i.test(customDept) ? customDept : `Department of ${customDept}`;
+      } else {
+        shown = base;
+      }
+    }
+    badge.classList.toggle('hidden', !shown);
+    nameEl.textContent = shown;
   }
 
   function updatePageRangeUI() {
@@ -267,23 +319,25 @@
       if (val > hi) val = hi;
       d.totalPages = val;
       input.value = String(val);
-      help.textContent = `Allowed: ${lo}–${hi} pages. Counts cover, front matter, body chapters, visuals, evaluation, signatures, and references.`;
+      help.textContent = `Allowed: ${lo}–${hi} pages. Counts cover, front matter, body chapters, visuals, tables, evaluation, signatures, and references.`;
     }
 
     const info = $('sourceInfoBox');
     if (isSample) {
       info.textContent = cfg && cfg.aiConfigured
-        ? 'Trigonometry worked example uses reviewed local text and native vector diagrams (no AI call).'
-        : 'Offline Trigonometry example works without an AI key. Configure GEMINI_API_KEY or OPENAI_API_KEY on the server for other topics.';
+        ? 'Offline sample mode uses built-in trigonometry content and native vector diagrams (no AI call). Switch to Generate with AI for any topic.'
+        : 'Offline Trigonometry example works without an AI key. Configure GEMINI_API_KEY or OPENAI_API_KEY on the server for any custom topic.';
     } else {
-      info.textContent = 'AI receives only your subject and non-personal supporting facts. Student name, roll number, staff names, attendance, and photos stay private.';
+      info.textContent = 'AI generates full-page chapters, worked examples, tables, and 4 vector diagram types. Student name, roll number, staff names, attendance, and photos stay private.';
     }
     $('aiNotesWrap').classList.toggle('hidden', isSample);
+    updatePageBreakdown();
   }
 
   function updateModeUI() {
     if (!currentBundle) return;
     const isTopic = (currentBundle.draft.inputMode || 'topic') === 'topic';
+    const isSample = currentBundle.draft.contentSource === 'sample';
     $('modeOptTopic').classList.toggle('active', isTopic);
     $('modeOptTitle').classList.toggle('active', !isTopic);
     const rTopic = $('modeOptTopic').querySelector('input');
@@ -292,10 +346,10 @@
     if (rTitle) rTitle.checked = !isTopic;
     $('topicInputLabel').textContent = isTopic ? 'Topic' : 'Exact title';
     $('fTopicInput').placeholder = isTopic
-      ? 'e.g. Trigonometry or Solar Desalination'
-      : 'Enter the exact title to print across every page';
+      ? (isSample ? 'Enter Trigonometry (offline sample)' : 'e.g. Autonomous Agent Architectures, Smart Grid IoT, Solar Microgrid')
+      : 'Enter the exact title to print verbatim across every page';
     $('modeHelpText').textContent = isTopic
-      ? 'AI interprets the topic, fixes obvious spelling, generates a focused academic title, and creates all chapter/subsection headings.'
+      ? 'AI interprets the topic, fixes obvious spelling, generates a crisp academic title, and writes every chapter & subsection heading.'
       : 'Your supplied title is preserved verbatim across all pages. Chapter and subsection headings are created automatically.';
 
     const hasGeneratedTitle = isTopic && currentBundle.draft.reportPlan && currentBundle.draft.title;
@@ -310,7 +364,7 @@
 
   function renderBranchVmPreview(branchCode) {
     const box = $('branchVmPreviewBox');
-    if (!currentBundle || currentBundle.reportType !== 'mini' || !branchCode) {
+    if (!currentBundle || currentBundle.reportType !== 'mini' || !branchCode || branchCode === 'CUSTOM') {
       box.classList.add('hidden');
       box.innerHTML = '';
       return;
@@ -480,6 +534,11 @@
     $('fTopicInput').value = d.topicInput || d.title || '';
     $('fBranchCode').value = d.branchCode || '';
     priorBranch = d.branchCode || '';
+    $('fCustomBranch').value = d.customBranch || '';
+    $('fCustomSpecialization').value = d.customSpecialization || '';
+    $('fCustomDepartment').value = d.customDepartment || (d.branchCode && tpl.branches && tpl.branches[d.branchCode] ? tpl.branches[d.branchCode].department : '');
+    $('fCustomVision').value = d.customVision || '';
+    $('fCustomMission').value = d.customMission || '';
     $('fAcademicYear').value = d.academicYear || '';
     $('fStudentName').value = d.studentName || '';
     $('fRollNumber').value = d.rollNumber || '';
@@ -527,10 +586,11 @@
     if (isMini && d.branchCode && refHods[d.branchCode]) {
       $('hodNote').textContent = `Prefilled from the SRIT ${d.branchCode} reference (${refHods[d.branchCode]}). Verify current appointment before submission.`;
     } else {
-      $('hodNote').textContent = 'Enter the HOD’s name with title. Only Guide and HOD names change in the locked 6-paragraph acknowledgement.';
+      $('hodNote').textContent = 'Enter the HOD’s name with title. Only Guide, HOD, and Department change in the locked 6-paragraph acknowledgement.';
     }
 
     updateModeUI();
+    updateDeptBadge();
     updatePageRangeUI();
     renderBranchVmPreview(d.branchCode);
     renderPhotosList();
@@ -544,7 +604,7 @@
     if (!currentBundle || currentBundle.reportType === 'mini') return;
     try {
       const qs = new URLSearchParams();
-      if (currentBundle.draft.branchCode) qs.set('branchCode', currentBundle.draft.branchCode);
+      if (currentBundle.draft.branchCode && currentBundle.draft.branchCode !== 'CUSTOM') qs.set('branchCode', currentBundle.draft.branchCode);
       if (currentBundle.draft.academicYear) qs.set('academicYear', currentBundle.draft.academicYear);
       const res = await fetch('/api/tools/course-offerings?' + qs.toString(), { credentials: 'same-origin' });
       if (!res.ok) return;
@@ -625,6 +685,7 @@
     if (!bundle || !bundle.draft || !bundle.draft.reportPlan) return false;
     const d = bundle.draft;
     if (!d.topicInput || !d.branchCode || !d.academicYear || !d.studentName || !d.rollNumber) return false;
+    if (d.branchCode === 'CUSTOM' && !(d.customBranch || d.customDepartment)) return false;
     if (bundle.reportType === 'mini') return Boolean(d.guideName && d.hodName);
     return Boolean(d.courseTitle && d.courseCode && d.coordinatorName);
   }
@@ -815,10 +876,63 @@
       setFormStatus('Duplicated draft. Select Branch (for Mini Project) and Academic Year before generating.', false);
     },
 
+    async clearAllFields() {
+      if (!currentBundle) return;
+      const rt = currentBundle.reportType;
+      const tpl = currentBundle.pinnedTemplate;
+      const d = currentBundle.draft;
+      const aiReady = Boolean(cfg && cfg.aiConfigured);
+      d.contentSource = aiReady ? 'ai' : 'sample';
+      d.inputMode = 'topic';
+      d.topicInput = '';
+      d.title = '';
+      d.titleSuggestion = '';
+      d.totalPages = rt === 'mini' ? 17 : 9;
+      d.branchCode = null;
+      d.customBranch = '';
+      d.customSpecialization = '';
+      d.customDepartment = '';
+      d.customVision = '';
+      d.customMission = '';
+      d.department = '';
+      d.academicYear = null;
+      d.studentName = '';
+      d.rollNumber = '';
+      d.classLine = '';
+      d.courseTitle = '';
+      d.courseCode = '';
+      d.courseType = 'Theory';
+      d.regulation = 'SRIT R23';
+      d.assessmentLabel = 'CAA';
+      d.guideName = '';
+      d.guideDesignation = '';
+      d.coordinatorName = '';
+      d.hodName = '';
+      d.date = '';
+      d.place = (tpl.institution && tpl.institution.location) || 'Ananthapuramu';
+      d.presentationDate = '';
+      d.durationValue = '';
+      d.duration = '';
+      d.mode = 'Offline';
+      d.sdgs = [];
+      d.notes = '';
+      d.references = [];
+      d.reportPlan = null;
+      d.unresolvedQuestions = [];
+      if (rt !== 'mini' && tpl[rt] && tpl[rt].rubric) {
+        d.rubric = JSON.parse(JSON.stringify(tpl[rt].rubric));
+      }
+      invalidatePreview();
+      hydrateFormFromBundle();
+      setFormStatus('All fields cleared. Ready for a fresh report.', false);
+      await saveNow();
+    },
+
     onSourceChange(val) {
       if (!currentBundle) return;
       currentBundle.draft.contentSource = val;
       invalidatePreview('Content source changed — generate PDF to refresh preview.');
+      updateModeUI();
       updatePageRangeUI();
       scheduleSave();
     },
@@ -873,6 +987,7 @@
       const n = parseInt(val, 10);
       if (!Number.isNaN(n)) {
         currentBundle.draft.totalPages = n;
+        updatePageBreakdown();
         invalidatePreview('Page count changed — generate PDF to refresh preview.');
         scheduleSave();
       }
@@ -884,22 +999,34 @@
       priorBranch = branchCode;
       currentBundle.draft.branchCode = branchCode || null;
       const tpl = currentBundle.pinnedTemplate;
-      if (branchCode && tpl.branches[branchCode]) {
-        currentBundle.draft.department = tpl.branches[branchCode].department;
+      const isCustom = branchCode === 'CUSTOM';
+      if (branchCode && !isCustom && tpl.branches && tpl.branches[branchCode]) {
+        const officialDept = tpl.branches[branchCode].department;
+        currentBundle.draft.department = officialDept;
+        currentBundle.draft.customDepartment = officialDept;
+        $('fCustomDepartment').value = officialDept;
+      } else if (isCustom) {
+        currentBundle.draft.department = '';
+        if (branchCode !== prev) {
+          currentBundle.draft.customDepartment = '';
+          $('fCustomDepartment').value = '';
+        }
       } else {
         currentBundle.draft.department = '';
+        currentBundle.draft.customDepartment = '';
+        $('fCustomDepartment').value = '';
       }
       if (branchCode !== prev) {
         const refHods = (cfg && cfg.referenceHods) || {};
         if (currentBundle.reportType === 'mini') {
-          const suggestedHod = refHods[branchCode] || '';
+          const suggestedHod = (!isCustom && refHods[branchCode]) ? refHods[branchCode] : '';
           currentBundle.draft.hodName = suggestedHod;
           currentBundle.draft.coordinatorName = '';
           $('fHodName').value = suggestedHod;
           $('fMiniCoordName').value = '';
           $('hodNote').textContent = suggestedHod
             ? `Prefilled from the SRIT ${branchCode} reference (${suggestedHod}). Verify current appointment before submission.`
-            : 'Enter the HOD’s name with title. Only Guide and HOD names change in the locked 6-paragraph acknowledgement.';
+            : 'Enter the HOD’s name with title. Only Guide, HOD, and Department change in the locked 6-paragraph acknowledgement.';
         } else if (prev) {
           currentBundle.draft.coordinatorName = '';
           currentBundle.draft.courseTitle = '';
@@ -912,8 +1039,20 @@
         }
       }
       invalidatePreview('Branch changed — generate or update PDF to refresh preview.');
+      updateDeptBadge();
       renderBranchVmPreview(branchCode);
       loadOfferingsDropdown();
+      scheduleSave();
+    },
+
+    onCustomDeptField(key, value) {
+      if (!currentBundle) return;
+      currentBundle.draft[key] = value;
+      if (key === 'customDepartment') {
+        currentBundle.draft.department = value;
+      }
+      updateDeptBadge();
+      invalidatePreview('Department details changed — generate or update PDF to refresh preview.');
       scheduleSave();
     },
 
@@ -1033,6 +1172,11 @@
       d.inputMode = 'topic';
       d.topicInput = 'Trigonometry';
       d.branchCode = 'CAD';
+      d.customBranch = '';
+      d.customSpecialization = '';
+      d.customDepartment = currentBundle.pinnedTemplate.branches.CAD.department;
+      d.customVision = '';
+      d.customMission = '';
       d.department = currentBundle.pinnedTemplate.branches.CAD.department;
       d.academicYear = '2026-2027';
       d.totalPages = rt === 'mini' ? 17 : 9;
@@ -1042,7 +1186,8 @@
       d.guideName = 'Example Guide';
       d.guideDesignation = 'Assistant Professor';
       d.hodName = 'Dr. A. Example';
-      d.coordinatorName = 'Example Coordinator';
+      // Only set Example Coordinator on Case Study/Seminar so Mini Project never leaks stale demo coordinator
+      d.coordinatorName = rt !== 'mini' ? 'Example Coordinator' : '';
       d.assessmentLabel = 'CAA';
       d.courseTitle = 'Engineering Mathematics';
       d.courseCode = 'MATH101';
@@ -1122,10 +1267,20 @@
       scheduleSave();
     },
 
+    onPhotoDrop(event) {
+      event.preventDefault();
+      const dz = $('seminarDropzone');
+      if (dz) dz.classList.remove('drag-over');
+      const files = event.dataTransfer && event.dataTransfer.files;
+      if (files && files.length) {
+        AssignmentsApp.uploadPhotos({ target: { files, value: '' } });
+      }
+    },
+
     async uploadPhotos(event) {
       if (!currentBundle) return;
       const files = Array.from(event.target.files || []);
-      event.target.value = '';
+      if (event.target) event.target.value = '';
       if (!files.length) return;
       setGlobalAlert('');
       for (const file of files) {
@@ -1149,6 +1304,7 @@
       }
       invalidatePreview('Photos updated — generate or update PDF to refresh preview.');
       renderPhotosList();
+      updatePageBreakdown();
     },
 
     async rotatePhoto(fileId, newRot) {
@@ -1201,6 +1357,7 @@
         currentBundle.revisionHash = data.revisionHash;
         invalidatePreview('Photo removed — update PDF to refresh preview.');
         renderPhotosList();
+        updatePageBreakdown();
       }
     },
 

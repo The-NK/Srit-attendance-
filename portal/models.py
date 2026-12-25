@@ -123,12 +123,14 @@ def validate_branch_code(
             )
         return None
     code = str(branch_code).strip().upper()
+    if code == "CUSTOM":
+        return "CUSTOM"
     options = template_data.get("mini", {}).get("branchSelector", {}).get("options", [])
     branches = template_data.get("branches", {})
     if code not in options or code not in branches:
         raise HTTPException(
             status_code=400,
-            detail=f"Unsupported branch code '{code}'. Valid options: {', '.join(options)}.",
+            detail=f"Unsupported branch code '{code}'. Valid options: {', '.join(options)}, CUSTOM.",
         )
     rec = branches[code]
     if not rec.get("branch") or not rec.get("department") or not rec.get("vision") or not rec.get("mission"):
