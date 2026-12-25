@@ -57,15 +57,22 @@ _FORBIDDEN_SUBSTRINGS = (
     "[insert", "[placeholder", "###", "___", "verify edition", "course textbook & verified",
 )
 
-DANGLING_ENDS: frozenset[str] = frozenset(
+ALWAYS_DANGLING_ENDS: frozenset[str] = frozenset(
     {
         "in", "of", "for", "to", "at", "by", "on", "with", "from", "the", "a", "an", "and", "or", "as",
         "is", "are", "be", "into", "per", "via", "that", "which", "using", "based", "between", "across",
         "during", "under", "within", "through", "toward", "towards", "than", "over", "its", "their",
+    }
+)
+# Adjectives that are valid standalone 1-word category labels (e.g. bar chart "Adaptive", "Optimal", "Dynamic")
+# but indicate mid-phrase slicing when left dangling at the end of a multi-word phrase.
+MODIFIER_DANGLING_ENDS: frozenset[str] = frozenset(
+    {
         "stochastic", "measured", "quantified", "multi-agent", "computational", "architectural",
         "dynamic", "adaptive", "optimal", "iterative", "numerical",
     }
 )
+DANGLING_ENDS: frozenset[str] = ALWAYS_DANGLING_ENDS | MODIFIER_DANGLING_ENDS
 # Nouns valid at the end of a short heading (e.g. "Markov Transition Matrix") but indicative
 # of mid-phrase slicing inside sentence-like cells, captions, or units descriptions.
 WEAK_NOUN_ENDS: frozenset[str] = frozenset({"transition", "matrix"})
@@ -226,10 +233,17 @@ def phrase_problem(text: Any, context: str = "entry") -> Optional[str]:
         return f'{context} has an unclosed bracket: "{s}"'
     last_raw = re.sub(r"[^A-Za-z0-9-]+", "", _last_token(s))
     last = last_raw.lower()
-    if last in DANGLING_ENDS and not (last_raw.isupper() and len(last_raw) > 1) and last_raw != "A":
+    word_count = len(s.split())
+    if last in ALWAYS_DANGLING_ENDS and not (last_raw.isupper() and len(last_raw) > 1) and last_raw != "A":
         return f'{context} ends on unfinished word "{last_raw}": "{s}"'
+    if last in MODIFIER_DANGLING_ENDS:
+        # Standalone 1-word labels ("Adaptive", "Dynamic", "Optimal") or 2-word chart labels ("PI Adaptive")
+        # are valid categories, whereas multi-word phrases ending on a bare modifier indicate slicing.
+        min_words = 3 if ("bar label" in ctx or "diagram label" in ctx) else 2
+        if word_count >= min_words:
+            return f'{context} ends on unfinished word "{last_raw}": "{s}"'
     if any(k in ctx for k in ("cell", "caption", "unit", "sentence")) and last in WEAK_NOUN_ENDS:
-        if len(s.split()) >= 3 and s[-1] not in ".!?":
+        if word_count >= 3 and s[-1] not in ".!?":
             return f'{context} looks cut off after "{last_raw}": "{s}"'
     return None
 

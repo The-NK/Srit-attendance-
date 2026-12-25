@@ -128,9 +128,9 @@ def _get_max_concurrent() -> int:
             return max(1, min(16, int(raw)))
         except ValueError:
             pass
-    # Scale smoothly with number of configured keys while allowing parallel page batches for a single student
+    # Scale smoothly with number of configured keys while avoiding 9+ simultaneous burst 429 storms on free-tier keys
     total_keys = max(1, len(_get_gemini_api_keys()) + len(_get_openai_api_keys()))
-    return max(4, min(12, total_keys * 3))
+    return max(4, min(6, total_keys * 2))
 
 
 def _get_ai_semaphore() -> asyncio.Semaphore:
@@ -405,16 +405,19 @@ async def _call_gemini_resilient(
         ordered_keys = _order_keys_round_robin(keys)
         saw_transient = False
 
-        for api_key in ordered_keys:
+        for key_idx, api_key in enumerate(ordered_keys):
             if time.monotonic() >= deadline:
                 break
             last_key = api_key
+            has_more_keys = key_idx < len(ordered_keys) - 1
             key_fp = hashlib.sha256(f"{api_key}:{custom_base}:{primary_model}".encode("utf-8")).hexdigest()[:16]
+            key_family = "aq" if api_key.startswith("AQ.") else "std"
+            hint_fp = f"__hint__:{key_family}:{custom_base}:{primary_model}"
             models_to_try = _order_gemini_models(primary_model)
             tried_pairs: set[tuple[str, str]] = set()
 
-            # 1) Fast path: use cached (gateway, model) if that model is not currently in 503 cooldown
-            cached_route = _gemini_route_cache.get(key_fp)
+            # 1) Fast path: use cached (gateway, model) for this key OR sibling key hint if model is healthy
+            cached_route = _gemini_route_cache.get(key_fp) or _gemini_route_cache.get(hint_fp)
             if cached_route:
                 c_gw_name, c_base_url, c_model = cached_route
                 if _model_cooldown_until.get(c_model, 0.0) <= time.monotonic() and not _is_dead_model(c_base_url, c_model):
@@ -428,17 +431,22 @@ async def _call_gemini_resilient(
                     if r is not None:
                         last_resp, last_gw, last_model = r, c_gw_name, c_model
                         if r.status_code < 400:
+                            _gemini_route_cache[key_fp] = (c_gw_name, c_base_url, c_model)
+                            _gemini_route_cache[hint_fp] = (c_gw_name, c_base_url, c_model)
                             return r, c_gw_name, c_model, api_key
                         if r.status_code == 404:
                             _gemini_route_cache.pop(key_fp, None)
+                            _gemini_route_cache.pop(hint_fp, None)
                             _mark_dead_model(c_base_url, c_model)
                         elif r.status_code in (401, 403) or _is_gateway_auth_error(r):
                             _gemini_route_cache.pop(key_fp, None)
                         elif r.status_code == 429:
                             saw_transient = True
                             _mark_key_cooldown(api_key, 25.0)
-                            if len(ordered_keys) > 1:
+                            if has_more_keys and round_idx == 0:
                                 continue
+                            # Every key in this round hit 429 on c_model -> cool down c_model & try next fallback model!
+                            _mark_model_cooldown(c_model, 25.0)
                         elif r.status_code in TRANSIENT_STATUS_CODES:
                             saw_transient = True
                             _mark_model_cooldown(c_model, 20.0)
@@ -471,6 +479,7 @@ async def _call_gemini_resilient(
                     last_resp, last_gw, last_model = r, gw_name, m
                     if r.status_code < 400:
                         _gemini_route_cache[key_fp] = (gw_name, base_url, m)
+                        _gemini_route_cache[hint_fp] = (gw_name, base_url, m)
                         return r, gw_name, m, api_key
                     if _is_gateway_auth_error(r):
                         gw_failed_auth = True
@@ -481,9 +490,12 @@ async def _call_gemini_resilient(
                     if r.status_code == 429:
                         saw_transient = True
                         _mark_key_cooldown(api_key, 25.0)
-                        if len(ordered_keys) > 1:
+                        if has_more_keys and round_idx == 0:
+                            # Try remaining keys on this preferred model first
                             key_rate_limited = True
                             break
+                        # All keys exhausted on model m (or round 2) -> cool down m and fall back to next model!
+                        _mark_model_cooldown(m, 25.0)
                         continue
                     if r.status_code in TRANSIENT_STATUS_CODES:
                         saw_transient = True
@@ -601,10 +613,10 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
         )
 
     text = ""
-    per_attempt_timeout = min(38.0, max(12.0, float(timeout)))
-    total_budget = min(65.0, max(24.0, float(timeout)))
+    per_attempt_timeout = min(24.0, max(10.0, float(timeout)))
+    total_budget = min(52.0, max(20.0, float(timeout)))
     try:
-        async with httpx.AsyncClient(timeout=httpx.Timeout(per_attempt_timeout, connect=8.0)) as client:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(per_attempt_timeout, connect=6.0)) as client:
             providers_order = [provider]
             if backup_provider and backup_provider not in providers_order:
                 providers_order.append(backup_provider)

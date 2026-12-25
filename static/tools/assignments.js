@@ -819,15 +819,16 @@
           throw new Error(msg);
         }
         activeJobId = startData.jobId;
-        const maxPollMs = 180000;
+        const maxPollMs = 240000;
         const pollStart = Date.now();
         let transientPollErrors = 0;
+        let lastKnownStage = startData.stage || 'Starting PDF generation…';
         while (myVersion === renderVersion) {
           await new Promise(resolve => setTimeout(resolve, 1000));
           if (myVersion !== renderVersion || signal.aborted) return;
           if (Date.now() - pollStart > maxPollMs) {
             cancelServerJobIfActive();
-            throw new Error('AI generation took longer than expected due to high demand. Your inputs are saved — please retry.');
+            throw new Error(`AI generation took longer than expected during "${lastKnownStage}". Your inputs are saved — please retry.`);
           }
           let pollRes;
           try {
@@ -855,7 +856,8 @@
           if (job.status === 'running') {
             const elapsed = Number(job.elapsedSeconds || 0);
             const pct = Math.max(8, Math.min(96, Number(job.progress || 10)));
-            const liveMsg = `${job.stage || 'Drafting report…'}${elapsed > 0 ? ` (${elapsed}s)` : ''}`;
+            lastKnownStage = job.stage || lastKnownStage;
+            const liveMsg = `${lastKnownStage}${elapsed > 0 ? ` (${elapsed}s)` : ''}`;
             setGenProgress(true, pct, liveMsg);
             setFormStatus(liveMsg, false);
             $('pdfEmptyText').textContent = liveMsg;

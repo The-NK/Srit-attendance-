@@ -140,6 +140,9 @@ class QualityGateTests(unittest.TestCase):
             "pp. 1–78, 2020. https://standards.ieee.org/ieee/946/7164/"
         )
         self.assertEqual(check_complete_phrase(url_ref, "reference"), url_ref)
+        # Standalone 1-word engineering category labels must not trigger false-positive truncation errors
+        for label in ("Adaptive", "Optimal", "Dynamic"):
+            self.assertEqual(check_complete_phrase(label, "bar label"), label)
         # Valid engineering heading ending in 'Matrix' must not trigger a false positive
         self.assertEqual(
             check_complete_phrase("Markov Transition Matrix", "section heading"),
@@ -319,6 +322,42 @@ class QualityGateTests(unittest.TestCase):
             pdf_bytes = render(d, build_offline_example(d))
             qa = audit_pdf_bytes(pdf_bytes, expected_pages=16, kind="mini")
             self.assertTrue(qa["ok"], f"Branch {code} failed audit: {qa}")
+
+    def test_sentence_safe_overflow_fallback_preserves_worked_equations(self):
+        import asyncio
+        from portal.pdf_engine.planner import repair_length_async
+
+        plan = {
+            "bodyStart": 9,
+            "body": [
+                (
+                    "Results",
+                    "Chapter 4",
+                    [
+                        (
+                            "p",
+                            "Calculated clearing energy is 40.0 + 7.81 = 47.81 J across the bus [1]. "
+                            "Thermal margins remain stable under normal operating loads [1]. "
+                            "Routine visual inspection further confirms enclosure integrity.",
+                        )
+                    ],
+                )
+            ],
+        }
+        repaired = asyncio.run(
+            repair_length_async(
+                "mini",
+                plan,
+                "Content on page 9 is too long. Shorten it and regenerate.",
+                allow_sentence_fallback=True,
+                allow_ai=False,
+            )
+        )
+        self.assertTrue(repaired)
+        trimmed = plan["body"][0][2][0][1]
+        self.assertIn("40.0 + 7.81 = 47.81 J", trimmed)
+        self.assertNotIn("Routine visual inspection", trimmed)
+        self.assertTrue(trimmed.endswith("[1]."))
 
 
 if __name__ == "__main__":

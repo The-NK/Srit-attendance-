@@ -1470,17 +1470,32 @@ async def _execute_render_pipeline(
         _emit("Step 4/4: Typesetting & auditing Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)
         binaries: dict[str, bytes] = {}
         primary_qa: dict[str, Any] = {"pages": 0, "warnings": [], "fill": {}}
-        for attempt in range(3):
+        ai_repairs_used = 0
+        for attempt in range(6):
             try:
                 binaries, primary_qa = await asyncio.to_thread(
                     _render_binaries_sync, d, plan, styles_to_render, pinned_tpl
                 )
                 break
             except ValueError as err:
-                if not used_ai or attempt == 2:
+                if not used_ai or attempt == 5:
                     raise
-                _emit(f"Step 4/4: Tightening page fit (pass {attempt + 1})…", 90)
-                repaired = await repair_length_async(d["kind"], plan, str(err))
+                err_msg = str(err)
+                is_fill_short = "content fill is" in err_msg.lower()
+                _emit(
+                    f"Step 4/4: {'Deepening sparse page' if is_fill_short else 'Tightening page fit'} (pass {attempt + 1})…",
+                    min(94, 88 + attempt),
+                )
+                use_ai_here = ai_repairs_used < 2
+                repaired = await repair_length_async(
+                    d["kind"],
+                    plan,
+                    err_msg,
+                    allow_sentence_fallback=True,
+                    allow_ai=use_ai_here,
+                )
+                if use_ai_here:
+                    ai_repairs_used += 1
                 if not repaired:
                     raise
     except HTTPException:

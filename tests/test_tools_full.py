@@ -576,6 +576,49 @@ def test_gemini_multi_key_rotation_on_429_and_key_env_parsing(monkeypatch):
     assert used_keys == ["AIzaSyntheticMultiKeyOne111111", "AIzaSyntheticMultiKeyTwo222222"]
 
 
+def test_gemini_three_keys_429_falls_back_to_next_model(monkeypatch):
+    """When all 3 Gemini keys hit HTTP 429 on primary model (e.g. shared project or per-model quota),
+    cool down that model and fall back immediately to the next healthy Gemini model instead of looping."""
+    import asyncio
+    import httpx
+    import portal.ai_provider as ai_mod
+
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyntheticKeyA1111111111")
+    monkeypatch.setenv("GEMINI_API_KEY_2", "AIzaSyntheticKeyB2222222222")
+    monkeypatch.setenv("GEMINI_API_KEY_3", "AIzaSyntheticKeyC3333333333")
+    monkeypatch.delenv("GEMINI_API_KEYS", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    ai_mod._gemini_route_cache.clear()
+    ai_mod._key_cooldown_until.clear()
+    ai_mod._model_cooldown_until.clear()
+    ai_mod._dead_model_until.clear()
+    ai_mod._key_rr_counter = 0
+
+    async def no_sleep(_attempt):
+        return None
+
+    monkeypatch.setattr(ai_mod, "_backoff_sleep", no_sleep)
+    attempts = []
+
+    async def fake_post(client, base_url, model, api_key, body):
+        attempts.append((api_key, model))
+        if model == "gemini-helium":
+            return httpx.Response(429, json={"error": {"message": "RESOURCE_EXHAUSTED"}})
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": [{"text": f'{{"fallbackModel": "{model}"}}'}]}}]},
+        )
+
+    monkeypatch.setattr(ai_mod, "_post_gemini_generate", fake_post)
+    out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
+    assert out == {"fallbackModel": "gemini-3.8-flash"}
+    # Keys 1, 2, 3 try primary model first, then immediately fall back to gemini-3.8-flash
+    assert [m for _, m in attempts[:3]] == ["gemini-helium", "gemini-helium", "gemini-helium"]
+    assert attempts[3][1] == "gemini-3.8-flash"
+
+
 def test_cross_provider_failover_gemini_503_to_openai(monkeypatch):
     """When Gemini exhausts all models/retries with HTTP 503 and OPENAI_API_KEY is set, fail over to OpenAI."""
     import asyncio
