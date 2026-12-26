@@ -1,0 +1,69 @@
+"""Bounded topic-only scholarly lookup. Never fetch links supplied by results."""
+import asyncio
+import html
+import re
+from urllib.parse import quote
+
+import httpx
+
+_STOP = set("the and with for from into about using through study case project analysis effects impact how does design implementation research review based report seminar mini applications".split())
+
+
+def terms(text):
+    return list(dict.fromkeys(
+        word for word in re.findall(r"[^\W_]+", text.casefold())
+        if len(word) >= 2 and word not in _STOP and not word.isnumeric()
+        and word not in {"of", "to", "on", "in", "an", "by", "at", "as", "is"}
+    ))[:14]
+
+
+def clean_text(value):
+    return " ".join(re.sub(r"<[^>]*>", " ", html.unescape(str(value or ""))).split())
+
+
+async def _query(client, service, query):
+    if service.startswith("crossref"):
+        response = await client.get("https://api.crossref.org/works", params={
+            ("query.title" if service == "crossref" else "query.bibliographic"): query, "rows": 20, "select": "title,DOI,abstract",
+        })
+        response.raise_for_status()
+        return [((row.get("title") or [""])[0], row.get("DOI"), row.get("abstract"))
+                for row in response.json()["message"]["items"]]
+    response = await client.get("https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+                                params={"query": query, "format": "json", "resultType": "core", "pageSize": 15})
+    response.raise_for_status()
+    return [(row.get("title"), row.get("doi"), row.get("abstractText"))
+            for row in response.json()["resultList"]["result"] if row.get("isRetracted") not in ("Y", True)]
+
+
+async def scholarly_sources(topic, *, retry=False):
+    keywords = terms(topic)
+    if not keywords:
+        return []
+    query = " ".join(keywords)
+    services = ("crossref-broad",) if retry else ("crossref", "europepmc")
+    async with httpx.AsyncClient(timeout=9) as client:
+        results = await asyncio.gather(*(
+            asyncio.wait_for(_query(client, service, query), 11)
+            for service in services
+        ), return_exceptions=True)
+    candidates = []
+    for rows in results:
+        if isinstance(rows, BaseException):
+            continue
+        for title, doi, abstract in rows:
+            title = clean_text(title)
+            abstract = clean_text(abstract)
+            if not re.fullmatch(r"10\.\d{4,9}/[^\s?#]+", str(doi or "")) or len(abstract) < 100:
+                continue
+            if re.search(r"\b(retracted|retraction|erratum|corrigendum)\b", title, re.I):
+                continue
+            heading = set(terms(title))
+            body = set(re.findall(r"\w+", abstract.casefold()))
+            matches = len(heading.intersection(keywords))
+            coverage = len((heading | body).intersection(keywords))
+            if matches < min(2, len(keywords)) or coverage * 3 < len(keywords) * 2:
+                continue
+            url = "https://doi.org/" + quote(doi.lower(), safe="/:().-")
+            candidates.append((matches + coverage, title, url, abstract[:850]))
+    return [(title, url, note) for _, title, url, note in sorted(candidates, reverse=True)]

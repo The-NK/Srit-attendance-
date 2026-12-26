@@ -10,6 +10,7 @@ from typing import Any, Optional
 from urllib.parse import urlparse
 
 from portal.ai_provider import AIProviderError, _call_llm_json, call_llm_grounded_sources, get_ai_provider_status
+from portal.pdf_engine.research import scholarly_sources
 from portal.pdf_engine.library_content import case_example, chapters, h, mini_example, p, seminar_example
 from portal.pdf_engine.quality_gate import (
     DANGLING_ENDS as _QG_DANGLING_ENDS,
@@ -683,31 +684,51 @@ async def discover_sources(
     for title, url in _normalize_user_sources(user_refs):
         _add_ref(title, url)
 
-    # Keep source notes tied to their titles when combining search results.
-    for query in (topic, f"Academic studies and official technical guidance on {topic}"):
-        if len(found) >= min_required:
-            break
-        collect(await provider_call("Find authoritative academic sources", query, True))
-        if len(found) < min_required and re.search(
-            r"\b(?:nuclear|radioactive)\s+wastes?\b", topic, re.I
-        ) and re.search(r"\benvironment(?:al)?\b", topic, re.I):
-            for title, path, note in (
-                ("Radioactive Waste", "radtown/radioactive-waste",
-                 "Contaminated tools and laboratory equipment can be transuranic waste."),
-                ("Radioactive Waste From Uranium Mining and Milling",
-                 "radtown/radioactive-waste-uranium-mining-and-milling",
-                 "Poorly managed tailings can contaminate the environment. Elevated radium can contaminate water supplies."),
-                ("EPA’s Role at the Waste Isolation Pilot Plant (WIPP)",
-                 "radiation/epas-role-waste-isolation-pilot-plant-wipp",
-                 "WIPP is a US deep geological disposal facility for defense-related transuranic waste."),
-            ):
-                _add_ref(f"US EPA — {title}", f"https://www.epa.gov/{path}")
-                facts.insert(0, f"US EPA — {title}. {note}")
+    async def search(query):
+        try:
+            collect(await provider_call("Find authoritative academic sources", query, True))
+        except (ValueError, asyncio.TimeoutError):
+            logger.info("Grounded search unavailable, continuing with scholarly lookup")
+
+    if len(found) < min_required:
+        await search(topic)
+    def add_papers(papers):
+        for title, url, abstract in papers:
+            before = len(found)
+            _add_ref(title, url)
+            if len(found) > before:
+                facts.insert(0, f"Source [{len(found)}] abstract excerpt: {abstract}")
+            if len(found) >= min_required:
+                break
+    if len(found) < min_required:
+        add_papers(await scholarly_sources(topic))
+    if len(found) < min_required:
+        _, papers = await asyncio.gather(
+            search(f"Academic studies and official technical guidance on {topic}"),
+            scholarly_sources(topic, retry=True),
+        )
+        if len(found) < min_required:
+            add_papers(papers)
+    if len(found) < min_required and re.search(
+        r"\b(?:nuclear|radioactive)\s+wastes?\b", topic, re.I
+    ) and re.search(r"\benvironment(?:al)?\b", topic, re.I):
+        for title, path, note in (
+            ("Radioactive Waste", "radtown/radioactive-waste",
+             "Contaminated tools and laboratory equipment can be transuranic waste."),
+            ("Radioactive Waste From Uranium Mining and Milling",
+             "radtown/radioactive-waste-uranium-mining-and-milling",
+             "Poorly managed tailings can contaminate the environment. Elevated radium can contaminate water supplies."),
+            ("EPA’s Role at the Waste Isolation Pilot Plant (WIPP)",
+             "radiation/epas-role-waste-isolation-pilot-plant-wipp",
+             "WIPP is a US deep geological disposal facility for defense-related transuranic waste."),
+        ):
+            _add_ref(f"US EPA — {title}", f"https://www.epa.gov/{path}")
+            facts.insert(0, f"US EPA — {title}. {note}")
 
     if len(found) < min_required:
         raise ValueError(
-            f"At least {min_required} verifiable web or textbook source(s) required. "
-            f"Automatic research found {len(found)}. Retry or add sources under Verified References."
+            "Automatic research could not verify enough relevant sources after retries. "
+            "Please try again later. No manual references are required."
         )
 
     return found[:5], " ".join(facts)[:4500], notes_flags

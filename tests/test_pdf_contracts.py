@@ -1068,12 +1068,16 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
     async def empty_search(_instr, _payload, search=False):
         return [] if search else {"references": [{"citation": "Course Textbook & Verified Lecture Notes on AI (verify edition before submission)", "url": ""}]}
 
+    async def empty_index(topic, **kwargs):
+        return []
+
+    monkeypatch.setattr(planner_mod, "scholarly_sources", empty_index)
     monkeypatch.setattr(planner_mod, "provider_call", empty_search)
     try:
         asyncio.run(planner_mod.discover_sources("Autonomous Agents", kind="mini"))
         assert False, "Expected discover_sources to reject <3 / placeholder references for Mini Project"
     except ValueError as exc:
-        assert "At least 3 verifiable" in str(exc)
+        assert "could not verify enough" in str(exc)
 
     # ── DEFECT 7: CROSS-BRANCH HOD LEAK GUARD (CAD -> ECE & CUSTOM) ──
     did_hod = client.post("/api/tools/assignments/drafts", json={"reportType": "mini"}).json()["id"]
