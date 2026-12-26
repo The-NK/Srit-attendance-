@@ -767,7 +767,7 @@ async def _expand_short_pages_async(
                 "currentDraft": pages_out[i]["sections"],
                 "expansionNote": (
                     f"Your previous draft was too short and left blank space on the page. Expand each subsection "
-                    f"with concrete engineering mechanics, quantitative reasoning, worked details, and "
+                    f"with concrete mechanisms, cause-and-effect reasoning, worked details, and "
                     f"domain-specific analysis to hit {max(125, int(specs[i]['targetWords'] * 0.92))} words (±5%) "
                     f"so the A4 page reaches 88-95% vertical fill without overflowing. "
                     f"Keep the exact same pageId and exactSectionCount={len(specs[i]['requirements'])}."
@@ -1585,6 +1585,13 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
         "For bars and line charts use the exact label, quantity and common unit from the supplied notes together on this page. "
         "Do not claim fieldwork or fabricate experiments. For a nontechnical topic trace an actual decision and its consequences."
     )
+    if not has_notes_evidence:
+        instruction += (
+            " For this request use qualitative explanations ONLY. Omit all distances, depths, "
+            "durations, doses, rates, percentages and other numerical quantities even if mentioned "
+            "in an abstract. Use mechanisms, causes and observable consequences instead. "
+            "This applies to every table, diagram, caption and paragraph. Keep citation indices."
+        )
     total_batches = len(batches)
     completed_batches = 0
     completed_pages = 0
@@ -1684,7 +1691,9 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
                         ),
                     }
                 )
-        if defective and (time.monotonic() - t0 < 65.0):
+        # Validation repairs must run even after slow research. One request per batch.
+        if defective:
+            _emit("Step 3/4: Rechecking claims and repairing draft pages…", 55)
             try:
                 fix_ans = await provider_call(
                     instruction,
@@ -1694,9 +1703,7 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
                 for sp in defective:
                     cand = fixed_map.get(sp["pageId"])
                     if isinstance(cand, dict) and isinstance(cand.get("sections"), list) and cand["sections"]:
-                        old = mapped.get(sp["pageId"])
-                        old_len = len(old.get("sections", [])) if isinstance(old, dict) else 0
-                        if not _page_defect_reason(cand, sp) or len(cand["sections"]) >= old_len:
+                        if not _page_defect_reason(cand, sp):
                             mapped[sp["pageId"]] = cand
             except Exception:
                 pass
@@ -1725,7 +1732,13 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
     # Deepen ANY underfilled pages (<76% targetWords) in parallel while within comfortable latency budget (<75s elapsed)
     if time.monotonic() - t0 < 75.0:
         _emit("Step 3/4: Verifying full-page density (76% threshold)…", 74)
+        originals = copy.deepcopy(result)
         await _expand_short_pages_async(result, specs, page_payload, instruction)
+        for idx, page in enumerate(result):
+            if page != originals[idx] and not has_notes_evidence and provenance_quantities(
+                json.dumps(page, ensure_ascii=False)
+            ):
+                result[idx] = originals[idx]
 
     # Hard server-side table uniqueness check across ALL body pages (with targeted regeneration for duplicates)
     async def _regenerate_unique_table(
