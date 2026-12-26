@@ -1519,6 +1519,8 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
             words = 295 if len(tasks) >= 3 else (320 if len(tasks) == 2 else 345)
         else:
             words = 335 if len(tasks) >= 3 else (365 if len(tasks) == 2 else 395)
+        if diagram and len(tasks) >= 3:
+            words = min(words, 165 if len(tasks) >= 4 else 190)
         spec_obj: dict[str, Any] = {
             "pageId": idx,
             "role": role,
@@ -1546,7 +1548,7 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
         "CRITICAL STRUCTURE, UNIQUENESS, ACADEMIC INTEGRITY & FULL-PAGE DENSITY RULES:\n"
         "- For EVERY page in pages, return an object with matching integer pageId and EXACTLY exactSectionCount items inside sections (1-to-1 with requirements in the same order — NEVER omit or merge any requirement).\n"
         "- Every A4 page MUST be richly filled (88-95% vertical span, >=45% occupied bands, no blank gap >80pt) — NEVER produce short, sparse, half-empty pages or repeat sentences across pages.\n"
-        "- Hit targetWords within ±7% on EVERY page (e.g., 365-395 words on single-subsection text pages, 270-325 words on table pages, 245-285 words on diagram pages).\n"
+        "- Hit targetWords within ±7% on EVERY page. The budget covers ALL sections combined. On multi-section diagram pages use one compact paragraph per section.\n"
         "- On a single-subsection page (only 1 item in requirements, e.g., 2.1, 2.2, 4.1, or 4.2), write 3 to 4 rich, concrete paragraphs (totaling targetWords ±7%) so the page fills 88-95% of the A4 sheet — NEVER leave the bottom half blank.\n"
         "- For multi-item pages (2-3 items in requirements), write 2 substantial undergraduate engineering paragraphs per item (70-105 words each); for 4+ items, write 1 thorough 75-word paragraph each.\n"
         "- Use distinct, specific subheadings across mini report pages. Never use generic labels like Topic-Specific Review 1.\n"
@@ -1703,7 +1705,9 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
                 for sp in defective:
                     cand = fixed_map.get(sp["pageId"])
                     if isinstance(cand, dict) and isinstance(cand.get("sections"), list) and cand["sections"]:
-                        if not _page_defect_reason(cand, sp):
+                        # Missing sections can be reconciled below. Preserve citation repairs.
+                        issue = _page_defect_reason(cand, sp)
+                        if not issue or issue.startswith("returned "):
                             mapped[sp["pageId"]] = cand
             except Exception:
                 pass
@@ -2018,30 +2022,18 @@ def _trim_overflow_blocks_sentence_safe(blocks: list[Any]) -> bool:
     p_indices = [i for i, b in enumerate(blocks) if isinstance(b, (list, tuple)) and len(b) >= 2 and b[0] == "p"]
     if not p_indices:
         return False
-    all_cits_count: dict[str, int] = {}
-    for i in p_indices:
-        for c in re.findall(r"\[\d+(?:\s*,\s*\d+)*\]", str(blocks[i][1])):
-            all_cits_count[c] = all_cits_count.get(c, 0) + 1
-
-    # Rank candidate paragraphs by length (longest first)
-    ranked = sorted(p_indices, key=lambda idx: len(str(blocks[idx][1])), reverse=True)
-    for allow_cit_drop in (False, True):
-        for idx in ranked:
-            sents = _split_complete_sentences(str(blocks[idx][1]))
-            if len(sents) < 2:
-                continue
-            last_sent = sents[-1]
-            # Never drop a worked arithmetic sentence containing '='
-            if "=" in last_sent:
-                continue
-            if not allow_cit_drop:
-                cits_in_last = re.findall(r"\[\d+(?:\s*,\s*\d+)*\]", last_sent)
-                if any(all_cits_count.get(c, 0) <= 1 for c in cits_in_last):
-                    continue
-            new_para = " ".join(sents[:-1]).strip()
-            if len(new_para) >= 45:
-                blocks[idx] = p(new_para)
-                return True
+    for idx in sorted(p_indices, key=lambda i: len(str(blocks[i][1])), reverse=True):
+        original = str(blocks[idx][1])
+        sentences = _split_complete_sentences(original)
+        if len(sentences) < 2 or not original.endswith(sentences[-1]):
+            continue
+        tail = sentences[-1]
+        if re.search(r"[=0-9%]|\b(?:table|figure|equation|diagram)\b", tail, re.I):
+            continue
+        kept = original[:-len(tail)].rstrip()
+        if len(kept) >= 45 and kept.endswith((".", "!", "?")):
+            blocks[idx] = p(kept)
+            return True
     return False
 
 

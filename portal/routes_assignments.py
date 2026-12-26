@@ -1588,7 +1588,7 @@ async def _execute_render_pipeline(
                     d["kind"],
                     plan,
                     err_msg,
-                    allow_sentence_fallback=False,
+                    allow_sentence_fallback=True,
                     allow_ai=use_ai_here,
                 )
                 if use_ai_here:

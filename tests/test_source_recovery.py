@@ -81,3 +81,10 @@ def test_broader_lookup_after_catalog_timeout(monkeypatch):
     monkeypatch.setattr(research, "_query", query)
     refs, _, _ = asyncio.run(planner.discover_sources("Oral history archives"))
     assert len(refs) == 3
+
+
+@pytest.mark.parametrize("tail", ["Use the control sample [1].", "Depth was 1000 m.", "See Figure A."])
+def test_fit_keeps_evidence_and_visual_links(tail):
+    blocks = [("p", "The evaluation compares the main pathways for environmental contamination. " + tail)]
+    assert not planner._trim_overflow_blocks_sentence_safe(blocks)
+    assert blocks[0][1].endswith(tail)
