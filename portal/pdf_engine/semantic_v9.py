@@ -338,19 +338,29 @@ def semantic_issues(plan):
                             errors.append("Duplicate figure payload.")
                         seen.add(sig)
                     if b[1] == "bar":
-                        from .provenance import check_chart
+                        from .provenance import check_chart, unit as canonical_unit
 
                         prose = " ".join(x[1] for x in entry[2] if x[0] == "p")
                         chart = b[3]
                         check_chart(chart, prose, prose)
+                        chart_u = canonical_unit(str(chart["unit"]))
+                        evidence_pool = list(plan.get("numericEvidence") or []) + list(
+                            plan.get("quantitySources") or []
+                        )
+
+                        def _matches_bar(rec, target_val):
+                            if not isinstance(rec, dict):
+                                return False
+                            try:
+                                return (
+                                    canonical_unit(str(rec.get("unit", ""))) == chart_u
+                                    and math.isclose(float(rec["value"]), float(target_val), rel_tol=1e-9, abs_tol=1e-9)
+                                )
+                            except (TypeError, ValueError, KeyError):
+                                return False
+
                         if not all(
-                            any(
-                                str(r.get("unit")).casefold()
-                                == chart["unit"].casefold()
-                                and float(r["value"]) == v
-                                for r in (plan.get("numericEvidence") or [])
-                                + plan.get("quantitySources", [])
-                            )
+                            any(_matches_bar(r, v) for r in evidence_pool)
                             for _, v in chart["bars"]
                         ):
                             errors.append(

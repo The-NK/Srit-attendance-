@@ -10,8 +10,9 @@ from .quality_gate import (
 )
 
 NUMBER = r"(?<![\w.])[-+−]?\d+(?:,\d{3})*(?:\.\d+)?(?!\d|\.\d)"
-UNIT = r"%|°|percent|milliseconds?|ms|seconds?|s|minutes?|min|hours?|hz|khz|[km]?wh?|[gmk]?bytes?|[tgmk]?b(?:ps)?|[cmk]?m|kg|volts?|[km]?v|db|fps|tps|qps|requests?/s|transactions?/s|ops/s|rows/s|/s|iterations?|cycles?|points?|utils?|units?|tasks?"
-QUANTITY = re.compile(rf"({NUMBER})\s*({UNIT})(?!\w)", re.I)
+UNIT = r"%|°|percent|milliseconds?|ms|seconds?|s|minutes?|min|hours?|hz|khz|[km]?wh?|[gmk]?bytes?|[tgmk]b(?:ps)?|bps|b|[cmk]?m|kg|volts?|[km]v|v|db|fps|tps|qps|requests?/s|transactions?/s|ops/s|rows/s|/s|iterations?|cycles?|points?|utils?|units?|tasks?"
+QUANTITY = re.compile(rf"({NUMBER})(\s*)({UNIT})(?!\w)", re.I)
+_DECADE = re.compile(r"^(?:1[5-9]\d0|20\d0)$")
 
 
 def number(v):
@@ -27,13 +28,45 @@ def unit(s):
         "second": "s",
         "percent": "%",
         "byte": "bytes",
+        "kbyte": "kb",
+        "kbytes": "kb",
+        "mbyte": "mb",
+        "mbytes": "mb",
+        "gbyte": "gb",
+        "gbytes": "gb",
         "minutes": "min",
         "minute": "min",
+        "hour": "hours",
+        "volt": "v",
+        "volts": "v",
+        "point": "points",
+        "iteration": "iterations",
+        "cycle": "cycles",
+        "util": "utils",
+        "unit": "units",
+        "task": "tasks",
+        "request/s": "requests/s",
+        "transaction/s": "tps",
+        "transactions/s": "tps",
     }.get(word, word)
 
 
+def _valid_quantity_match(raw_num, ws, raw_unit):
+    # Decades like "1970s" or "2020s" are calendar spans, never seconds.
+    if not ws and raw_unit == "s" and _DECADE.fullmatch(raw_num):
+        return False
+    # Lowercase glued single-letter "b" or "v" (e.g. "Section 2b", "Clause 4b") are item labels, not bytes/volts.
+    if not ws and raw_unit in ("b", "v"):
+        return False
+    return True
+
+
 def quantities(s):
-    return {(number(m[1]), unit(m[2])) for m in QUANTITY.finditer(strip_citations(s))}
+    return {
+        (number(m[1]), unit(m[3]))
+        for m in QUANTITY.finditer(strip_citations(s))
+        if _valid_quantity_match(m[1], m[2], m[3])
+    }
 
 
 def chart_available(notes):
@@ -43,21 +76,23 @@ def chart_available(notes):
         match = re.fullmatch(
             r"\s*((?:[0-9]+% )?[A-Za-z][\w -]{0,35}?)\s*[:= ]\s*("
             + NUMBER
-            + r")\s*("
+            + r")(\s*)("
             + UNIT
             + r")\.?\s*",
             field,
             re.I,
         )
-        if match:
-            groups[unit(match[3])].add(match[1].casefold())
+        if match and _valid_quantity_match(match[2], match[3], match[4]):
+            groups[unit(match[4])].add(match[1].casefold())
     return any(len(v) >= 3 for v in groups.values())
 
 
 def check_chart(data, prose, notes):
     """Bind labels to the first following measurement, never to dates or citations."""
-    u = unit(data.get("unit", ""))
-    if not u or u not in data["title"].casefold():
+    raw_unit = str(data.get("unit", "")).strip().casefold()
+    u = unit(raw_unit)
+    title_low = str(data.get("title", "")).casefold()
+    if not u or (u not in title_low and raw_unit not in title_low):
         raise ValueError("Include the common unit in the chart title.")
     if (
         data.get("basis") not in ("illustrative", "computed", "cited")
@@ -73,7 +108,8 @@ def check_chart(data, prose, notes):
             )
             if not any(
                 (m := QUANTITY.search(text_after))
-                and (number(m[1]), unit(m[2])) == (number(value), u)
+                and _valid_quantity_match(m[1], m[2], m[3])
+                and (number(m[1]), unit(m[3])) == (number(value), u)
                 for text_after in (
                     match.string[match.end() : match.end() + 45] for match in matches
                 )

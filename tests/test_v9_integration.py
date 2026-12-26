@@ -236,6 +236,193 @@ class TestPortalV9(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unsupported quantity"):
                 verify_example_edits(planner.sanitize_edited_plan(kind, plan), original)
 
+    def test_provenance_decades_section_labels_and_plural_units(self):
+        from decimal import Decimal
+        from portal.pdf_engine.provenance import check_chart, quantities, unit
+
+        # Decades and glued lowercase section/clause labels must never look like seconds/bytes/volts.
+        self.assertEqual(quantities("Codd introduced the relational model in the 1970s and 1980s [5]."), set())
+        self.assertEqual(quantities("See Section 2b, Clause 4b, and Part 3v for policy definitions."), set())
+        # Real measurements (with or without space) must still be captured cleanly.
+        self.assertEqual(
+            quantities("Measured 140ms, 45 ms, 40%, 12 MB, 240 B, 5 V, 30°, and 10s."),
+            {
+                (Decimal("140"), "ms"),
+                (Decimal("45"), "ms"),
+                (Decimal("40"), "%"),
+                (Decimal("12"), "mb"),
+                (Decimal("240"), "b"),
+                (Decimal("5"), "v"),
+                (Decimal("30"), "°"),
+                (Decimal("10"), "s"),
+            },
+        )
+        # Singular/plural units normalize consistently across notes, prose, tables, and charts.
+        self.assertEqual(unit("point"), unit("points"))
+        self.assertEqual(unit("iteration"), unit("iterations"))
+        self.assertEqual(unit("milliseconds"), unit("ms"))
+        verify_claims(
+            section("Waiting earns 1.0 points whereas running earns 6 points."),
+            "Worn wait earns 1 point then worn. Ready run yields 6 points.",
+        )
+        # Chart title with full unit name ("milliseconds") matches canonical unit ("ms") in evidence.
+        plan = {
+            "title": "Station timing",
+            "body": [
+                (
+                    "Results",
+                    "",
+                    [
+                        ("p", "Illustrative timing: North 12 ms, East 18 ms, West 23 ms."),
+                        (
+                            "fig",
+                            "bar",
+                            "Bar chart of illustrative timing by station.",
+                            {
+                                "title": "Execution Duration (milliseconds)",
+                                "unit": "milliseconds",
+                                "basis": "illustrative",
+                                "dataExplanation": "Assumed durations supplied in draft notes.",
+                                "bars": [["North", 12], ["East", 18], ["West", 23]],
+                                "highlight": 1,
+                            },
+                        ),
+                    ],
+                )
+            ],
+            "quantitySources": [
+                {"value": "12", "unit": "ms", "source": "draft notes"},
+                {"value": "18", "unit": "ms", "source": "draft notes"},
+                {"value": "23", "unit": "ms", "source": "draft notes"},
+            ],
+        }
+        check_chart(plan["body"][0][2][1][3], plan["body"][0][2][0][1], "North 12 ms, East 18 ms, West 23 ms.")
+        validate_semantics(plan)
+
+    def test_step2_and_step3_bounded_qualitative_retry_on_unsupported_claims(self):
+        d = _make_render_input(
+            "caseStudy",
+            "modern",
+            contentSource="ai",
+            topicInput="Access Control Governance in Campus Portals",
+            totalPages=6,
+            notes="",
+        )
+        sources = [
+            {
+                "text": "Role-based access control principles.",
+                "annotations": [
+                    {
+                        "type": "url_citation",
+                        "url": "https://csrc.nist.gov/projects/role-based-access-control",
+                        "title": "NIST RBAC Project",
+                    },
+                    {
+                        "type": "url_citation",
+                        "url": "https://owasp.org/www-project-top-ten/",
+                        "title": "OWASP Access Control Guidance",
+                    },
+                ],
+            }
+        ]
+        bad_outline = {
+            "title": "Access Control Governance in Campus Portals",
+            "spellingSuggestion": "",
+            "abstract": [
+                "Campus portals enforce role separation and audit trails.",
+                "The authentication filter reduced login latency by 45 ms.",
+            ],
+            "conclusion": ["Role separation prevents privilege escalation [1]."],
+        }
+        good_outline = {
+            "title": "Access Control Governance in Campus Portals",
+            "spellingSuggestion": "",
+            "abstract": [
+                "Campus portals require clear authorization rules separating students, faculty, and administrators.",
+                "This case study examines role-based access control governance without unverified runtime claims.",
+            ],
+            "conclusion": [
+                "Least-privilege policies reduce administrative risk across shared academic portals [1].",
+                "Regular permission audits keep role assignments aligned with semester staffing changes [2].",
+            ],
+        }
+
+        def make_pages(pages_spec, bad=False):
+            out = []
+            for sp in pages_spec:
+                pid = sp["pageId"]
+                secs = []
+                for idx_r, req in enumerate(sp["requirements"]):
+                    body_txt = (
+                        f"Qualitative governance analysis for {req} demonstrating explicit role boundaries and audit accountability [1]."
+                        if not bad
+                        else f"Measured throughput improved by 40% during {req} [1]."
+                    )
+                    secs.append({"heading": req, "paragraphs": [body_txt, f"Second distinct operational implication for {req} covering review logs and revocation controls [2]."]})
+                page_obj = {"pageId": pid, "sections": secs}
+                if sp.get("draw"):
+                    if sp["diagramType"] == "architecture":
+                        page_obj["diagram"] = {
+                            "type": "architecture",
+                            "title": "Portal Access Layers",
+                            "blocks": [
+                                ["Identity", "Session check"],
+                                ["Role Map", "Scope rules"],
+                                ["Policy Gate", "Route guard"],
+                                ["Audit Log", "Trace review"],
+                            ],
+                            "feedback": "Periodic privilege audit",
+                        }
+                        page_obj["caption"] = "Layered portal access governance architecture."
+                    elif sp["diagramType"] == "flow":
+                        page_obj["diagram"] = {
+                            "type": "flow",
+                            "nodes": ["Verify user", "Resolve role", "Check route", "Record audit"],
+                        }
+                        page_obj["caption"] = "Methodology flow. Sequential authorization decision path."
+                    elif sp["diagramType"] == "compare":
+                        page_obj["diagram"] = {
+                            "type": "compare",
+                            "leftTitle": "Ad-hoc Checks",
+                            "rightTitle": "Role Governance",
+                            "leftPoints": ["Scattered rules", "Harder audits"],
+                            "rightPoints": ["Central policy", "Clear revocation"],
+                        }
+                        page_obj["caption"] = "Comparison of ad-hoc route checks and role-based governance."
+                if sp.get("includeTable"):
+                    page_obj["table"] = {
+                        "title": f"Governance Controls for Page {pid}",
+                        "rows": [
+                            ["Control", "Governance Effect"],
+                            [f"Scope {pid} A", f"Separates student and staff routes on stage {pid}"],
+                            [f"Scope {pid} B", f"Logs rejected elevation attempts for review {pid}"],
+                        ],
+                    }
+                out.append(page_obj)
+            return {"pages": out}
+
+        state = {"step2": 0, "batch_calls": 0}
+
+        async def fake_provider(instruction, payload, search=False, timeout=60.0):
+            if search:
+                return sources
+            if isinstance(payload, dict) and "pages" not in payload:
+                state["step2"] += 1
+                return bad_outline if state["step2"] == 1 else good_outline
+            state["batch_calls"] += 1
+            pages_req = payload["pages"]
+            is_repair = any("repairNote" in sp for sp in pages_req)
+            # First batch emits an unsupported 40% claim; repair pass fixes it cleanly.
+            return make_pages(pages_req, bad=(not is_repair and pages_req[0]["pageId"] == 0))
+
+        with patch.object(planner, "provider_call", side_effect=fake_provider):
+            plan = asyncio.run(planner.automatic_async(d))
+        self.assertEqual(state["step2"], 2)
+        self.assertGreaterEqual(state["batch_calls"], 3)
+        self.assertEqual(plan["title"], "Access Control Governance in Campus Portals")
+        verify_claims(plan, "")
+        validate_semantics(plan)
+
 
 def test_single_style_request_audits_every_variant_and_rejects_stale_plan(client):
     did = _create_and_fill(client, "caseStudy", totalPages=9)
