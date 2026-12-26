@@ -592,13 +592,17 @@ class Report:
                         if s == "flow" and len(params) > 2 and isinstance(params[2], list):
                             for label in params[2]:
                                 require_glyphs(str(label), "SansB")
-                        elif s in ("architecture", "bar", "compare") and len(params) > 2 and isinstance(params[2], dict):
+                        elif s in ("architecture", "bar", "compare", "er") and len(params) > 2 and isinstance(params[2], dict):
                             for val in params[2].values():
                                 if isinstance(val, str):
                                     require_glyphs(val, "SansB")
                                 elif isinstance(val, list):
                                     for it in val:
-                                        if isinstance(it, (list, tuple)):
+                                        if isinstance(it, dict):
+                                            for sub in it.values():
+                                                if isinstance(sub, str):
+                                                    require_glyphs(sub, "SansB")
+                                        elif isinstance(it, (list, tuple)):
                                             for sub in it:
                                                 require_glyphs(str(sub), "SansB")
                                         else:
@@ -643,15 +647,14 @@ class Report:
                     raise ValueError("Invalid content type")
             return y
 
-        # Select comfortable vertical rhythm that fills the page cleanly without awkward empty bottoms
-        # or cramped lines (stays strictly within scholarly 15pt-21.5pt leading).
+        # v8 measured layout: choose a comfortable scholarly rhythm (15pt-21.5pt leading) closest
+        # to the usable-page target (y=744) rather than greedily taking the widest spacing that fits.
         if self.kind == "mini":
             base_h = layout(False, 19.3, 18)
             candidates = [(21.5, 22), (20.8, 20), (20, 19)] if base_h < 620 else ([(20.2, 19)] if base_h < 700 else [])
         else:
             candidates = [(21.5, 22), (20.6, 20)]
-        lead, gap = 15, 6
-        for lead, gap in candidates + [
+        options = candidates + [
             (19.3, 18),
             (19, 16),
             (18.5, 15),
@@ -661,11 +664,12 @@ class Report:
             (16.5, 8),
             (16, 7),
             (15, 6),
-        ]:
-            if layout(False, lead, gap) <= 774:
-                break
-        else:
+        ]
+        fitted = [(layout(False, l, g), l, g) for l, g in options]
+        fitted = [item for item in fitted if item[0] <= 774]
+        if not fitted:
             raise ValueError(f"Content on page {self.p} is too long. Shorten it and regenerate.")
+        _, lead, gap = min(fitted, key=lambda item: (abs(item[0] - 744), abs(item[1] - 18), abs(item[2] - 14)))
         y = layout(True, lead, gap)
         if y > 777:
             raise ValueError("Page overflow.")
@@ -790,12 +794,25 @@ def render(d: dict[str, Any], plan: dict[str, Any], template: Optional[dict[str,
             first = "1. " + first
         r.txt(X, y + 14, first, "SerB", 15, T)
         y += 30
-        for b in parts:
-            if b[0] != "p":
-                raise ValueError("Start the report with text.")
-            y = r.text(y, b[1], 12, 17.3) + 11
-        if y > 785:
+        if any(b[0] != "p" for b in parts):
+            raise ValueError("Start the report with text.")
+        opening = y
+
+        def opening_layout(lead: float, gap: float, draw: bool) -> float:
+            pos = opening
+            for b in parts:
+                pos = r.text(pos, b[1], 12, lead, draw=draw) + gap
+            return pos
+
+        open_candidates = [
+            (opening_layout(l, g, False), l, g)
+            for l, g in ((18, 11), (17.3, 11), (17, 9), (16.5, 8), (16, 7), (15.5, 6))
+        ]
+        open_fits = [t for t in open_candidates if t[0] <= 780]
+        if not open_fits:
             raise ValueError("Shorten the opening summary to fit below the course table.")
+        _, o_lead, o_gap = min(open_fits, key=lambda t: abs(t[0] - 752))
+        y = opening_layout(o_lead, o_gap, True)
         for index, pg in enumerate(body[1:], 1):
             if kind == "seminar" and not photos and index == len(body) - 1:
                 pg = (pg[0], pg[1], list(pg[2]) + [("photo_slot", merged_tpl["seminar"]["photoLabel"])])

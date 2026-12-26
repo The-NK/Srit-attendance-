@@ -245,11 +245,10 @@ class ClassicReport(Report):
                     if j:
                         self.rect(x, y, 0.5, height, MUTED)
                     x += width
+                self.outline(X, y, B, height, MUTED, 0.55)
                 edges.append(y + height)
             y += height
         if draw:
-            for edge in edges[:-1]:
-                self.rule(X, edge, R, MUTED, 0.55)
             self.outline(X, top, B, y - top, MUTED, 0.7)
         return y
 

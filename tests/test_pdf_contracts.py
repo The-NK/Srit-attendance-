@@ -515,9 +515,9 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
     Unicode math glyph normalization, and automatic underfill expansion across all 3 PDF styles."""
     from portal.pdf_engine import planner as planner_mod
 
-    # Direct glyph normalization check
+    # Direct glyph normalization check (v7/v8 preserves Liberation-supported ∑, ₀, ₁, →, ≈ while mapping missing ᵢ -> i)
     norm = planner_mod.clean("U(s) = ∑ wᵢ·a₀ → x₁ ≈ 94.5")
-    assert norm == "U(s) = Σ wi·a0 -> x1 ~ 94.5"
+    assert norm == "U(s) = ∑ wi·a₀ → x₁ ≈ 94.5"
 
     expand_calls = []
 
@@ -619,11 +619,14 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
                         pg_entry["diagram"] = {
                             "type": "bar",
                             "title": "Efficiency Across Load Cases (%)",
+                            "unit": "%",
+                            "basis": "illustrative",
+                            "dataExplanation": "Illustrative converter efficiency profile across four nominal microgrid load fractions.",
                             "bars": [["25% Load", 89.4], ["50% Load", 92.8], ["75% Load", 94.2], ["100% Load", 91.5]],
                             "highlight": 2,
                         }
-                        # Ensure all 4 bar values are grounded in prose on this page
-                        pg_entry["sections"][0]["paragraphs"][0] += " Load cases reach 89.4%, 92.8%, 94.2%, and 91.5% across quarters."
+                        # Ensure all 4 bar values are grounded and labelled illustrative in prose on this page
+                        pg_entry["sections"][0]["paragraphs"][0] += " Illustrative load cases reach 89.4%, 92.8%, 94.2%, and 91.5% across quarters."
                 out_pages.append(pg_entry)
             return {"pages": out_pages}
 
@@ -685,7 +688,7 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
         assert "Central SCADA" in full_text
         assert "Microgrid Control Pipeline" in full_text
         assert "Efficiency Across Load Cases (%)" in full_text
-        assert "ai·x0 -> y1" in full_text or "P0 / Pi" in full_text
+        assert "ai·x₀ → y₁" in full_text or "P₀ / Pi" in full_text
 
     # Re-render after edit preserves architecture/compare/bar payloads cleanly (zero AI call)
     draft_now = client.get(f"/api/tools/assignments/drafts/{did}").json()["draft"]
@@ -1125,7 +1128,7 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
                         }
                 if sp["draw"]:
                     dtype = sp["diagramType"]
-                    obj["caption"] = f"Figure for {sp['role'][:45]}"
+                    obj["caption"] = f"Figure illustrating {sp['role']}."
                     if dtype == "architecture":
                         obj["diagram"] = {
                             "type": "architecture",
@@ -1150,7 +1153,10 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
                         # Deliberately include an UNMENTIONED 4th bar ("Max Theory", 19.5) to test Defect 5 bar grounding!
                         obj["diagram"] = {
                             "type": "bar",
-                            "title": "Illustrative Policy Utility Score",
+                            "title": "Illustrative Policy Utility Score (utils)",
+                            "unit": "utils",
+                            "basis": "illustrative",
+                            "dataExplanation": "Illustrative policy utility scores computed across reflexive, greedy and utility agents.",
                             "bars": [
                                 ["Reflexive", 71.2],
                                 ["Greedy", 84.6],

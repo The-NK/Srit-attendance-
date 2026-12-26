@@ -139,7 +139,7 @@ def test_ai_key_missing_mocked_privacy_and_edit_rerender(client, monkeypatch):
     # 3. Student edits generated prose and re-renders ALL 3 styles with ZERO AI calls!
     plan = r_gen.json()["reportPlan"]
     edited_sentence = "Student edited paragraph preserved verbatim across all three styles."
-    plan["body"][0][2][0] = ["p", edited_sentence]
+    plan["body"][0][2][0] = ["p", edited_sentence + " " + plan["body"][0][2][0][1]]
     assert client.put(f"/api/tools/assignments/drafts/{did}", json={"reportPlan": plan}).status_code == 200
 
     ai_calls_before = len(captured_payloads)

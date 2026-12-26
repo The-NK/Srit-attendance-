@@ -1,315 +1,255 @@
 """Native vector artwork in points, with one coordinate system per figure."""
-from math import cos, pi, radians, sin, tan
+from math import sin,cos,radians,pi,tan,isfinite
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import simpleSplit
-
-N = "#152F49"
-T = "#006C70"
-O = "#BC5123"
-L = "#C9D9DE"
-S = "#466074"
-F = "#F3F7F8"
-MODERN = (N, T, O, L, S, F)
-
-
-def graphic(c, key, x, y, w, h, items=None, classic=False):
+from reportlab.pdfbase import pdfmetrics
+N='#152F49'; T='#006C70'; O='#BC5123'; L='#C9D9DE'; S='#466074'; F='#F3F7F8'
+MODERN=(N,T,O,L,S,F)
+def graphic(c,key,x,y,w,h,items=None,classic=False):
     if classic:
-        n_col, t_col, o_col, l_col, s_col, f_col = "#28201F", "#285346", "#922B26", "#D8D0C2", "#524A41", "#FAF8F3"
-        card_col = "#FFFFFF"
+        N,T,O,L,S,F='#28201F','#285346','#922B26','#D8D0C2','#524A41','#FAF8F3'
+        CARD='#FFFFFF'
     else:
-        n_col, t_col, o_col, l_col, s_col, f_col = MODERN
-        card_col = "#FFFFFF"
+        N,T,O,L,S,F=MODERN
+        CARD='#FFFFFF'
     c.saveState()
-    c.translate(x, y)
-    c.scale(w / 460, h / 176)
-
-    def line(a, b, u, v, col=n_col, sz=1):
-        c.setStrokeColor(HexColor(col))
-        c.setLineWidth(sz)
-        c.line(a, b, u, v)
-
-    def box(bx, by, bw, bh, col, stroke=None, sw=0.8, r=0):
+    c.translate(x,y)
+    c.scale(w/460,h/176)
+    def line(a,b,u,v,col=N,sz=1):
+        c.setStrokeColor(HexColor(col));c.setLineWidth(sz);c.line(a,b,u,v)
+    def box(x,y,w,h,col,stroke=None,sw=.8,r=0):
         c.setFillColor(HexColor(col))
         if stroke:
-            c.setStrokeColor(HexColor(stroke))
-            c.setLineWidth(sw)
+            c.setStrokeColor(HexColor(stroke));c.setLineWidth(sw)
         if r:
-            c.roundRect(bx, by, bw, bh, r, stroke=1 if stroke else 0, fill=1)
+            c.roundRect(x,y,w,h,r,stroke=1 if stroke else 0,fill=1)
         else:
-            c.rect(bx, by, bw, bh, stroke=1 if stroke else 0, fill=1)
-
-    def txt(tx, ty, s, size=10, col=n_col, font="Sans", align="center"):
-        c.setFont(font, size)
-        c.setFillColor(HexColor(col))
-        getattr(c, {"center": "drawCentredString", "left": "drawString", "right": "drawRightString"}[align])(tx, ty, s)
-
-    def dot(dx, dy, col=t_col, r=3):
-        c.setFillColor(HexColor(col))
-        c.circle(dx, dy, r, stroke=0, fill=1)
-
-    def arc(ax, ay, r, a, b, col=o_col):
-        c.setLineWidth(1.3)
-        c.setStrokeColor(HexColor(col))
-        c.arc(ax - r, ay - r, ax + r, ay + r, a, b)
-
-    def path(coords, col=t_col, weight=2):
-        p = c.beginPath()
-        p.moveTo(*coords[0])
-        for pos in coords[1:]:
-            p.lineTo(*pos)
-        c.setLineWidth(weight)
-        c.setStrokeColor(HexColor(col))
-        c.drawPath(p)
-
-    box(0, 0, 460, 176, f_col)
-    if key in ["tower", "triangle"]:
-        a, b = 58, 35
-        dx = 200
-        dy = dx * tan(pi / 6)
-        u, v = a + dx, b + dy
-        if key == "tower":
-            box(u, b - 9, 24, dy + 9, "#DFE6DD" if classic else "#D2E2E6")
+            c.rect(x,y,w,h,stroke=1 if stroke else 0,fill=1)
+    def txt(x,y,s,size=10,col=N,font='Sans',align='center'):
+        c.setFont(font,size);c.setFillColor(HexColor(col));getattr(c,{'center':'drawCentredString','left':'drawString','right':'drawRightString'}[align])(x,y,s)
+    def dot(x,y,col=T,r=3):
+        c.setFillColor(HexColor(col));c.circle(x,y,r,stroke=0,fill=1)
+    def arc(x,y,r,a,b,col=O):
+        c.setLineWidth(1.3);c.setStrokeColor(HexColor(col));c.arc(x-r,y-r,x+r,y+r,a,b)
+    def path(coords,col=T,weight=2):
+        p=c.beginPath();p.moveTo(*coords[0])
+        for pos in coords[1:]:p.lineTo(*pos)
+        c.setLineWidth(weight);c.setStrokeColor(HexColor(col));c.drawPath(p)
+    def wrap(value,font,size,width,max_lines):
+        value=str(value).strip()
+        glyphs=pdfmetrics.getFont(font).face.charToGlyph
+        if any(not ch.isspace() and not glyphs.get(ord(ch)) for ch in value):raise ValueError('Unsupported character in diagram label.')
+        lines=simpleSplit(value,font,size,width)
+        if not lines or len(lines)>max_lines or any(c.stringWidth(z,font,size)>width+.1 for z in lines):
+            raise ValueError('Diagram label cannot fit at readable size: '+value[:80]+'. Rewrite the complete label.')
+        return lines
+    box(0,0,460,176,F)
+    if key in ['tower','triangle']:
+        a,b=58,35
+        dx=200;dy=dx*tan(pi/6);u,v=a+dx,b+dy
+        if key=='tower':
+            box(u,b-9,24,dy+9,'#DFE6DD' if classic else '#D2E2E6')
             for i in range(8):
-                line(u + 6, b + i * 14, u + 18, b + i * 14, t_col, 2.8)
-            line(u - 4, v, u + 28, v, n_col, 2.6)
-            line(25, b - 9, 310, b - 9, l_col, 2)
-            line(a, b, a - 6, b - 9, n_col)
-            line(a, b, a + 6, b - 9, n_col)
-            txt(u + 39, 88, "Vertical rise", 10, t_col, "SansB", "left")
-            txt(u + 39, 72, "28.87 m", 14, t_col, "SerB", "left")
-            txt(a + 68, 103, "Line of sight", 10, o_col, "SansB")
-            txt(a + dx / 2, 13, "Horizontal distance: 50.00 m", 10, n_col, "SansB")
-            txt(22, b + 10, "Observer", 9, n_col, "Sans", "left")
-            line(u + 34, 38, u + 34, v - 2, t_col, 0.6)
+                line(u+6,b+i*14,u+18,b+i*14,T,2.8)
+            line(u-4,v,u+28,v,N,2.6);line(25,b-9,310,b-9,L,2)
+            line(a,b,a-6,b-9,N);line(a,b,a+6,b-9,N)
+            txt(u+39,88,'Vertical rise',10,T,'SansB','left');txt(u+39,72,'28.87 m',14,T,'SerB','left')
+            txt(a+68,103,'Line of sight',10,O,'SansB')
+            txt(a+dx/2,13,'Horizontal distance: 50.00 m',10,N,'SansB')
+            txt(22,b+10,'Observer',9,N,'Sans','left')
+            line(u+34,38,u+34,v-2,T,.6)
         else:
-            txt(a + dx / 2, 13, "Adjacent side", 11, n_col, "SansB")
-            txt(u + 12, 87, "Opposite side", 11, t_col, "SansB", "left")
-            txt(a + 64, 101, "Hypotenuse", 11, o_col, "SansB")
-        line(a, b, u, b, n_col, 1.8)
-        line(u, b, u, v, t_col, 2.3)
-        line(a, b, u, v, o_col, 2)
-        path([(u - 11, b), (u - 11, b + 11), (u, b + 11)], n_col, 1)
-        arc(a, b, 37, 0, 30)
-        txt(a + 53, b + 9, "30°", 11, o_col, "SansB")
-        dot(a, b, n_col)
-        dot(u, v, o_col)
-    elif key == "circle":
-        cx, cy, r = 130, 87, 65
-        line(cx - r - 16, cy, cx + r + 18, cy, l_col)
-        line(cx, cy - r - 9, cx, cy + r + 10, l_col)
-        arc(cx, cy, r, 0, 360, n_col)
-        u = cx + r * cos(pi / 3)
-        v = cy + r * sin(pi / 3)
-        line(cx, cy, u, v, o_col, 2)
-        line(cx, cy, u, cy, t_col, 2)
-        line(u, cy, u, v, t_col, 1.6)
-        arc(cx, cy, 17, 0, 60)
-        dot(u, v, o_col)
-        txt(u + 10, v + 6, "P", 10, o_col, "SansB", "left")
-        txt(cx - 7, cy - 13, "O")
-        txt(cx + 85, cy - 10, "x")
-        txt(cx - 8, cy + 71, "y")
-        txt(140, 123, "1", 11, o_col, "SansB")
-        txt(180, 110, "sin", 9, t_col, "SansB")
-        txt(148, 75, "cos", 9, t_col, "SansB")
-        line(242, 23, 242, 153, l_col)
-        for yy, s, fnt, col in [
-            (135, "POINT P AT 60°", 10, t_col),
-            (105, "x = cos 60° = 0.500", 14, n_col),
-            (78, "y = sin 60° = 0.866", 14, n_col),
-            (40, "Radius = 1 unit", 10, s_col),
-        ]:
-            txt(270, yy, s, fnt, col, "SerB" if fnt > 10 else "SansB", "left")
-    elif key in ["wave", "phase"]:
-        a, b = 43, 82
+            txt(a+dx/2,13,'Adjacent side',11,N,'SansB')
+            txt(u+12,87,'Opposite side',11,T,'SansB','left')
+            txt(a+64,101,'Hypotenuse',11,O,'SansB')
+        line(a,b,u,b,N,1.8);line(u,b,u,v,T,2.3);line(a,b,u,v,O,2)
+        path([(u-11,b),(u-11,b+11),(u,b+11)],N,1)
+        arc(a,b,37,0,30);txt(a+53,b+9,'30°',11,O,'SansB')
+        dot(a,b,N);dot(u,v,O)
+    elif key=='circle':
+        x,y,r=130,87,65
+        line(x-r-16,y,x+r+18,y,L);line(x,y-r-9,x,y+r+10,L)
+        arc(x,y,r,0,360,N);u=x+r*cos(pi/3);v=y+r*sin(pi/3)
+        line(x,y,u,v,O,2);line(x,y,u,y,T,2);line(u,y,u,v,T,1.6);arc(x,y,17,0,60)
+        dot(u,v,O);txt(u+10,v+6,'P',10,O,'SansB','left')
+        txt(x-7,y-13,'O');txt(x+85,y-10,'x');txt(x-8,y+71,'y')
+        txt(140,123,'1',11,O,'SansB');txt(180,110,'sin',9,T,'SansB');txt(148,75,'cos',9,T,'SansB')
+        line(242,23,242,153,L)
+        for yy,s,f,col in [(135,'POINT P AT 60°',10,T),(105,'x = cos 60° = 0.500',14,N),(78,'y = sin 60° = 0.866',14,N),(40,'Radius = 1 unit',10,S)]:
+            txt(270,yy,s,f,col,'SerB' if f>10 else 'SansB','left')
+    elif key in ['wave','phase']:
+        a,b=43,82
         for n in range(5):
-            gx = a + 95 * n
-            line(gx, 30, gx, 134, l_col, 0.65)
-            txt(gx, 14, str(90 * n) + "°", 9, s_col)
-        for j in [-1, 0, 1]:
-            gy = b + 50 * j
-            line(a, gy, 423, gy, s_col if not j else l_col, 0.8)
-            txt(29, gy - 3, str(j), 9, s_col)
-        for ph, col in ([(0, t_col), (90, o_col)] if key == "wave" else [(0, t_col), (45, o_col)]):
-            path([(a + i * 380 / 360, b + 50 * sin(radians(i + ph))) for i in range(361)], col, 2)
-        for lx, cap, col in [(58, "Sine", t_col), (236, "Cosine" if key == "wave" else "Sine shifted by 45°", o_col)]:
-            line(lx, 155, lx + 22, 155, col, 2.5)
-            txt(lx + 30, 151, cap, 10, col, "SansB", "left")
-    elif key == "sensitivity":
-        for i in range(27, 32):
-            yy = 30 + 26 * (i - 27)
-            line(52, yy, 433, yy, l_col, 0.7)
-            txt(42, yy - 3, str(i), 9, s_col, "Sans", "right")
-        txt(53, 153, "Calculated rise (m)", 10, n_col, "SansB", "left")
-        for i in range(5):
-            ang = 29 + i * 0.5
-            bx = 82 + i * 79
-            height = 50 * tan(radians(ang))
-            by = 30 + (height - 27) * 26
-            box(bx - 18, 30, 36, by - 30, o_col if i == 2 else t_col)
-            box(bx - 16, by + 3.5, 32, 11.5, f_col)
-            txt(bx, by + 6, f"{height:.2f}", 10, n_col, "SansB")
-            txt(bx, 12, f"{ang:g}°", 10, s_col)
-    elif key == "period":
+            x=a+95*n;line(x,30,x,134,L,.65);txt(x,14,str(90*n)+'°',9,S)
+        for j in [-1,0,1]:
+            y=b+50*j;line(a,y,423,y,S if not j else L,.8);txt(29,y-3,str(j),9,S)
+        for ph,col in ([(0,T),(90,O)] if key=='wave' else [(0,T),(45,O)]):
+            path([(a+i*380/360,b+50*sin(radians(i+ph))) for i in range(361)],col,2)
+        for x,cap,col in [(58,'Sine',T),(236,'Cosine' if key=='wave' else 'Sine shifted by 45°',O)]:
+            line(x,155,x+22,155,col,2.5);txt(x+30,151,cap,10,col,'SansB','left')
+    elif key=='sensitivity':
+        # A zoomed continuous response plot, not bars misleadingly starting at 27 m.
+        x0,x1=68,432; y0,y1=34,130; low,high=27,31
+        def gx(deg):return x0+(deg-29)/2*(x1-x0)
+        def gy(rise):return y0+(rise-low)/(high-low)*(y1-y0)
+        txt(68,157,'Vertical rise (m) vs elevation angle',11,N,'SansB','left')
+        txt(68,143,'50 m baseline | expanded y-axis (27–31 m)',10,S,'Sans','left')
+        for v in range(low,high+1):
+            line(x0,gy(v),x1,gy(v),L,.7);txt(x0-8,gy(v)-3,str(v),10,S,'Sans','right')
+        line(x0,y0,x0,y1,S,1);line(x0,y0,x1,y0,S,1)
+        pts=[(gx(29+j*.5),gy(50*tan(radians(29+j*.5)))) for j in range(5)]
+        path(pts,T,2)
+        for i,(x,y) in enumerate(pts):
+            ang=29+i*.5;rise=50*tan(radians(ang))
+            dot(x,y,O if i==2 else T,3.2)
+            txt(x+(13 if i==0 else 0),y+9,f'{rise:.2f}',10,N,'SansB')
+            txt(x,18,f'{ang:g}°',10,S)
+        txt(250,5,'Elevation angle',10,S)
+    elif key=='survey_method':
+        cards=[('1. Measure baseline','Use horizontal distance,','not distance along slope.'),
+               ('2. Record the datum','Measure instrument height;','level the sighting device.'),
+               ('3. Calculate rise','Evaluate d × tan θ;','retain unrounded values.'),
+               ('4. Verify and report','Add e, repeat from a new','station, report uncertainty.')]
+        for i,(title,l1,l2) in enumerate(cards):
+            x=16+(i%2)*226;y=94-(i//2)*80
+            box(x,y,202,68,CARD,L,.8,r=5)
+            box(x,y+49,202,19,T)
+            txt(x+101,y+55,title,10,'#FFFFFF','SansB')
+            txt(x+101,y+31,l1,10,N);txt(x+101,y+17,l2,10,N)
+        # Simple numbered boxes are read in row-major order; no misleading process links.
+    elif key=='survey_tower':
+        # Diagram: correct 30° triangle with separately labelled instrument offset.
+        a=62;b=39;dx=200;dy=dx*tan(pi/6);u=a+dx;v=b+dy;ground=20
+        line(18,ground,436,ground,S,1.0)
+        box(u-3,ground,20,v-ground,'#D2E2E6',L,.6)
+        line(u-8,v,u+22,v,N,2)
+        # Telescope and tripod; offset enlarged slightly for legibility
+        line(a,ground,a,b,N,1.5);line(a-9,ground,a,b,N,.9);line(a+9,ground,a,b,N,.9)
+        dot(a,b,O,2.8)
+        line(a,b,u,b,T,1.2);line(a,b,u,v,O,2.0);line(u,b,u,v,T,1.8)
+        path([(u-9,b),(u-9,b+9),(u,b+9)],N,.8)
+        arc(a,b,28,0,30);txt(a+40,b+5,'30°',10,O,'SansB')
+        txt(a+90,b+75,'Sight line',10,O,'SansB')
+        txt(a+dx/2,b-13,'50.00 m horizontal',10,N,'SansB')
+        txt(a-12,ground+10,'1.50 m',10,N,'SansB','right')
+        line(a-8,ground+2,a-8,b-1,S,.7)
+        line(u+31,b,u+31,v,T,1.1);line(u+27,b,u+36,b,T);line(u+27,v,u+36,v,T)
+        txt(u+40,b+78,'Rise',10,T,'SansB','left');txt(u+40,b+64,'28.87 m',11,T,'SansB','left')
+        line(u+116,ground,u+116,v,N,.9);line(u+111,ground,u+121,ground,N);line(u+111,v,u+121,v,N)
+        txt(u+104,b+33,'Total',10,N,'SansB','right');txt(u+104,b+19,'30.37 m',10,N,'SansB','right')
+        txt(32,6,'Common ground datum | instrument offset schematic',10,S,'Sans','left')
+    elif key=='period':
         for n in range(5):
-            gx = 39 + 95 * n
-            line(gx, 31, gx, 132, l_col, 0.65)
-            txt(gx, 14, str(n * 5) + " ms", 9, s_col)
-        line(39, 81, 419, 81, s_col, 0.7)
-        for i in (-1, 1):
-            txt(32, 77 + 50 * i, str(i * 10), 9, s_col, "Sans", "right")
-        path([(39 + i * 380 / 360, 81 + 50 * sin(radians(i))) for i in range(361)], t_col, 2)
+            x=39+95*n;line(x,31,x,132,L,.65);txt(x,14,str(n*5)+' ms',9,S)
+        line(39,81,419,81,S,.7)
+        for i in (-1,1):txt(32,77+50*i,str(i*10),9,S,'Sans','right')
+        path([(39+i*380/360,81+50*sin(radians(i))) for i in range(361)],T,2)
         for i in range(5):
-            px = 39 + 95 * i
-            py = 81 + 50 * sin(i * pi / 2)
-            dot(px, py, o_col, 3.5)
-        txt(39, 151, "Voltage (V)", 10, n_col, "SansB", "left")
-        txt(419, 151, "50 Hz / 20 ms per cycle", 10, t_col, "SansB", "right")
-    elif key == "flow":
-        if not items or not (3 <= len(items) <= 5):
-            raise ValueError("Shorten the diagram labels and retry.")
-        width = 436 / len(items)
-        for i, s in enumerate(items):
-            mid = 12 + width * (i + 0.5)
-            if i < len(items) - 1:
-                x2 = mid + width - 20
-                line(mid + 19, 117, x2, 117, l_col, 1.6)
-                path([(x2 - 6, 121), (x2, 117), (x2 - 6, 113)], t_col, 1.5)
-            dot(mid, 117, t_col if i else n_col, 16)
-            txt(mid, 113, str(i + 1), 11, "#ffffff", "SansB")
-            words = simpleSplit(str(s), "SansB", 10.5, width - 9)
-            if len(words) > 4 or any(c.stringWidth(z, "SansB", 10.5) > width - 4 for z in words):
-                raise ValueError("Shorten the diagram labels and retry.")
-            for j, z in enumerate(words):
-                txt(mid, 79 - 14 * j, z, 10.5, n_col, "SansB")
-    elif key == "architecture":
-        if isinstance(items, dict):
-            blocks = items.get("blocks", [])
-            header = items.get("title", "System Architecture")
-            fb = items.get("feedback", "Closed-loop feedback & validation path")
-        else:
-            blocks = [(s, "") for s in (items or [])]
-            header = "System Architecture"
-            fb = "Closed-loop feedback & validation path"
-        if not (3 <= len(blocks) <= 4):
-            raise ValueError("Architecture diagram requires 3 to 4 stages.")
-        h_str = str(header).strip()
-        hs = min(10.2, 10.2 * 415 / max(1, c.stringWidth(h_str, "SansB", 10.2)))
-        txt(20, 156, h_str, max(7.6, hs), n_col, "SansB", "left")
-        line(20, 148, 440, 148, l_col, 0.8)
-        n = len(blocks)
-        gap = 14
-        bw = (420 - gap * (n - 1)) / n
-        for i, entry in enumerate(blocks):
-            title_s, sub_s = entry if isinstance(entry, (list, tuple)) and len(entry) >= 2 else (str(entry), "")
-            bx = 20 + i * (bw + gap)
-            by = 52
-            bh = 82
-            accent = o_col if i == len(blocks) - 1 else (n_col if i == 0 else t_col)
-            box(bx, by, bw, bh, card_col, l_col, 0.9, r=5)
-            box(bx, by + bh - 18, bw, 18, accent)
-            txt(bx + bw / 2, by + bh - 12.5, f"STAGE {i + 1}", 7.8, "#FFFFFF", "SansB")
-            t_sz = 9.4
-            ls = simpleSplit(str(title_s).strip(), "SansB", t_sz, bw - 12)
-            while (len(ls) > 2 or any(c.stringWidth(z, "SansB", t_sz) > bw - 8 for z in ls)) and t_sz > 7.4:
-                t_sz -= 0.5
-                ls = simpleSplit(str(title_s).strip(), "SansB", t_sz, bw - 12)
-            for j, z in enumerate(ls[:2]):
-                txt(bx + bw / 2, by + 45 - j * 11.5, z, t_sz, n_col, "SansB")
-            if sub_s:
-                s_sz = 7.8
-                sl = simpleSplit(str(sub_s).strip(), "Sans", s_sz, bw - 12)
-                while (len(sl) > 2 or any(c.stringWidth(z, "Sans", s_sz) > bw - 8 for z in sl)) and s_sz > 6.6:
-                    s_sz -= 0.4
-                    sl = simpleSplit(str(sub_s).strip(), "Sans", s_sz, bw - 12)
-                for j, z in enumerate(sl[:2]):
-                    txt(bx + bw / 2, by + 20 - j * 9.2, z, s_sz, s_col, "Sans")
-            if i < n - 1:
-                ax1 = bx + bw + 2
-                ax2 = bx + bw + gap - 2
-                ay = by + bh / 2 - 5
-                line(ax1, ay, ax2, ay, t_col, 1.6)
-                path([(ax2 - 4.5, ay + 3.2), (ax2, ay), (ax2 - 4.5, ay - 3.2)], t_col, 1.4)
-        rx1 = 20 + bw / 2
-        rx2 = 20 + (n - 1) * (bw + gap) + bw / 2
-        path([(rx2, 52), (rx2, 27), (rx1, 27), (rx1, 49)], s_col, 1.2)
-        path([(rx1 - 3.5, 44.5), (rx1, 50), (rx1 + 3.5, 44.5)], s_col, 1.2)
-        fb_str = str(fb).strip()
-        fb_sz = min(8.4, 8.4 * 230 / max(1, c.stringWidth(fb_str, "SansB", 8.4)))
-        fb_w = min(260, c.stringWidth(fb_str, "SansB", max(7.0, fb_sz)) + 16)
-        box(230 - fb_w / 2, 20, fb_w, 14, f_col)
-        txt(230, 24, fb_str, max(7.0, fb_sz), t_col, "SansB")
-    elif key == "bar":
-        title_s = items.get("title", "Performance Comparison") if isinstance(items, dict) else "Performance Comparison"
-        bars = items.get("bars", []) if isinstance(items, dict) else []
-        hi = items.get("highlight", len(bars) // 2) if isinstance(items, dict) else 0
-        if not (3 <= len(bars) <= 6):
-            raise ValueError("Bar chart requires 3 to 6 bars.")
-        vals = [float(v) for _, v in bars]
-        vmax = max(vals)
-        vmin = min(vals)
-        lo = 0.0 if (vmin >= 0 and (vmax - vmin) >= vmax * 0.3) else max(0.0, vmin - (vmax - vmin) * 0.25)
-        span = max(1e-6, (vmax - lo) * 1.18)
-        t_str = str(title_s).strip()
-        t_sz = min(10.0, 10.0 * 380 / max(1, c.stringWidth(t_str, "SansB", 10.0)))
-        txt(52, 155, t_str, max(7.8, t_sz), n_col, "SansB", "left")
-        for step_i in range(5):
-            gv = lo + span * step_i / 4
-            gy = 30 + 106 * step_i / 4
-            line(52, gy, 436, gy, l_col, 0.7)
-            lbl = f"{gv:.1f}" if span < 10 else f"{gv:.0f}"
-            txt(45, gy - 3, lbl, 8.5, s_col, "Sans", "right")
-        n = len(bars)
-        slot = 376 / n
-        bw = min(42, slot * 0.56)
-        any_dec = any(abs(v - round(v)) > 1e-3 for v in vals)
-        two_dec = any(abs(v * 10 - round(v * 10)) > 1e-3 for v in vals)
-        for i, (blabel, bval) in enumerate(bars):
-            fv = float(bval)
-            cx = 58 + slot * (i + 0.5)
-            bh = max(4, (fv - lo) / span * 106)
-            box(cx - bw / 2, 30, bw, bh, o_col if i == hi else t_col)
-            vtxt = f"{fv:.2f}" if two_dec else (f"{fv:.1f}" if any_dec else f"{int(round(fv))}")
-            box(cx - 19, 30 + bh + 3, 38, 11.5, f_col)
-            txt(cx, 30 + bh + 5.5, vtxt, 9.5, n_col, "SansB")
-            # Wrap long x-axis labels cleanly across up to 2 lines (never hard-slice mid-word)
-            b_str = str(blabel).strip()
-            lbl_sz = 8.4
-            lbl_lines = simpleSplit(b_str, "Sans", lbl_sz, slot - 6)
-            while (len(lbl_lines) > 2 or any(c.stringWidth(z, "Sans", lbl_sz) > slot - 4 for z in lbl_lines)) and lbl_sz > 6.8:
-                lbl_sz -= 0.4
-                lbl_lines = simpleSplit(b_str, "Sans", lbl_sz, slot - 6)
-            lbl_lines = lbl_lines[:2]
-            if len(lbl_lines) == 1:
-                txt(cx, 13, lbl_lines[0], lbl_sz, s_col, "Sans")
+            x=39+95*i;y=81+50*sin(i*pi/2);dot(x,y,O,3.5)
+        txt(39,151,'Voltage (V)',10,N,'SansB','left');txt(419,151,'50 Hz / 20 ms per cycle',10,T,'SansB','right')
+    elif key=='flow':
+        assert 3<=len(items)<=5
+        width=436/len(items)
+        for i,s in enumerate(items):
+            mid=12+width*(i+.5)
+            if i<len(items)-1:
+                x2=mid+width-20
+                line(mid+19,117,x2,117,L,1.6);path([(x2-6,121),(x2,117),(x2-6,113)],T,1.5)
+            dot(mid,117,T if i else N,16);txt(mid,113,str(i+1),11,'#ffffff','SansB')
+            words=simpleSplit(s,'SansB',10.5,width-9)
+            if len(words)>4 or any(c.stringWidth(z,'SansB',10.5)>width-4 for z in words):raise ValueError('Shorten the diagram labels and retry.')
+            for j,z in enumerate(words):txt(mid,79-14*j,z,10.5,N,'SansB')
+    elif key=='er':
+        entities=items['entities'];links=items['relationships']
+        for j,z in enumerate(wrap(items['title'],'SansB',10,420,2)):txt(20,168-j*11,z,10,N,'SansB','left')
+        # 2×2 grid with clear connector lanes between cards.
+        coords=[(20,86),(274,86),(20,8),(274,8)]
+        bw,bh=166,57
+        for i,entity in enumerate(entities):
+            px,py=coords[i];box(px,py,bw,bh,CARD,L,.9,r=4)
+            box(px,py+bh-17,bw,17,T)
+            names=wrap(entity['name'],'SansB',10,bw-12,1)
+            txt(px+bw/2,py+bh-12,names[0],10,'#FFFFFF','SansB')
+            for j,z in enumerate(wrap(entity['keys'],'Sans',10,bw-12,3)):txt(px+bw/2,py+29-11*j,z,10,N,'Sans')
+        for edge in links:
+            a,b=edge['from'],edge['to'];ax,ay=coords[a];bx,by=coords[b]
+            if ay==by:
+                u=ax+bw if ax<bx else ax;v=bx if ax<bx else bx+bw;y=ay+bh/2
+                line(u,y,v,y,S,1.3);txt((u+v)/2,y+5,edge['cardinality'],10,T,'SansB')
             else:
-                two_sz = min(8.0, lbl_sz)
-                txt(cx, 17, lbl_lines[0], two_sz, s_col, "Sans")
-                txt(cx, 7.5, lbl_lines[1], two_sz, s_col, "Sans")
-    elif key == "compare":
-        lt = items.get("leftTitle", "Approach A") if isinstance(items, dict) else "Approach A"
-        rt = items.get("rightTitle", "Approach B") if isinstance(items, dict) else "Approach B"
-        lp = (items.get("leftPoints", []) if isinstance(items, dict) else [])[:4]
-        rp = (items.get("rightPoints", []) if isinstance(items, dict) else [])[:4]
-        for px, pt, pts, col in [(18, lt, lp, t_col), (242, rt, rp, o_col)]:
-            box(px, 16, 200, 144, card_col, l_col, 0.9, r=6)
-            box(px, 137, 200, 23, col)
-            pt_str = str(pt).strip()
-            pt_sz = min(9.6, 9.6 * 186 / max(1, c.stringWidth(pt_str, "SansB", 9.6)))
-            txt(px + 100, 144.5, pt_str, max(7.4, pt_sz), "#FFFFFF", "SansB")
-            yy = 119
+                if ax!=bx:raise ValueError('ER relationship requires adjacent aligned entities.')
+                u=ay+bh if ay<by else ay;v=by if ay<by else by+bh;x=ax+bw/2
+                line(x,u,x,v,S,1.3);txt(x+23,(u+v)/2-3,edge['cardinality'],10,T,'SansB')
+    elif key=='architecture':
+        if isinstance(items,dict):
+            blocks=items.get('blocks',[])
+            header=items.get('title','System Architecture')
+            fb=items.get('feedback','Feedback and validation')
+        else:
+            blocks=[(item,'') for item in (items or [])]
+            header='System Architecture'; fb='Feedback and validation'
+        if not 3<=len(blocks)<=4:raise ValueError('Architecture requires three or four complete nodes.')
+        for j,z in enumerate(wrap(header,'SansB',10,420,2)):txt(20,165-j*11,z,10,N,'SansB','left')
+        line(20,142,440,142,L,.8)
+        n=len(blocks); gap=14; bw=(420-gap*(n-1))/n
+        for i,entry in enumerate(blocks):
+            title_s,sub_s=entry if isinstance(entry,(list,tuple)) and len(entry)>=2 else (str(entry),'')
+            bx=20+i*(bw+gap); by=46; bh=90
+            accent=O if i==n-1 else (N if i==0 else T)
+            box(bx,by,bw,bh,CARD,L,.9,r=5)
+            box(bx,by+bh-18,bw,18,accent)
+            txt(bx+bw/2,by+bh-13,f'STAGE {i+1}',10,'#FFFFFF','SansB')
+            ls=wrap(title_s,'SansB',10,bw-10,3)
+            for j,z in enumerate(ls):txt(bx+bw/2,by+57-j*11,z,10,N,'SansB')
+            if sub_s:
+                sl=wrap(sub_s,'Sans',10,bw-10,3)
+                if len(ls)+len(sl)>5:raise ValueError('Architecture node needs shorter complete title/detail.')
+                for j,z in enumerate(sl):txt(bx+bw/2,by+57-len(ls)*11-4-j*11,z,10,S,'Sans')
+            if i<n-1:
+                ax1=bx+bw+2; ax2=bx+bw+gap-2; ay=by+bh/2-5
+                line(ax1,ay,ax2,ay,T,1.6)
+                path([(ax2-4.5,ay+3.2),(ax2,ay),(ax2-4.5,ay-3.2)],T,1.4)
+        rx1=20+bw/2; rx2=20+(n-1)*(bw+gap)+bw/2
+        path([(rx2,46),(rx2,32),(rx1,32),(rx1,43)],S,1.2)
+        path([(rx1-3.5,39),(rx1,44),(rx1+3.5,39)],S,1.2)
+        for j,z in enumerate(wrap(fb,'SansB',10,420,2)):txt(230,19-j*11,z,10,T,'SansB')
+    elif key=='bar':
+        title_s=items.get('title','Performance Comparison') if isinstance(items,dict) else 'Performance Comparison'
+        bars=items.get('bars',[]) if isinstance(items,dict) else []
+        hi=items.get('highlight',len(bars)//2) if isinstance(items,dict) else 0
+        if not 3<=len(bars)<=6:raise ValueError('Use three to six complete chart labels.')
+        vals=[float(v) for _,v in bars]
+        if any(not isfinite(v) for v in vals):raise ValueError('Invalid non-finite chart value.')
+        lo=min(0,min(vals));upper=max(0,max(vals))
+        span=max(1,upper-lo)*1.25; upper=lo+span
+        for j,z in enumerate(wrap(title_s,'SansB',10,420,2)):txt(20,165-j*11,z,10,N,'SansB','left')
+        n=len(bars);slot=374/n;bw=min(42,slot*.52);bottom=45;top=138
+        def yval(v):return bottom+(v-lo)/span*(top-bottom)
+        zero=yval(0)
+        for step_i in range(5):
+            gv=lo+span*step_i/4;gy=yval(gv)
+            line(55,gy,438,gy,L,.7); txt(49,gy-3,f'{gv:.4g}',10,S,'Sans','right')
+        line(55,zero,438,zero,S,1.1)
+        for i,(blabel,bval) in enumerate(bars):
+            fv=float(bval);cx=61+slot*(i+.5);yy=yval(fv)
+            box(cx-bw/2,min(yy,zero),bw,max(.3,abs(yy-zero)),O if i==hi else T)
+            label=f'{fv:g}'
+            ly=yy+5 if fv>=0 else yy-12
+            txt(cx,max(bottom+1,min(top+3,ly)),label,10,N,'SansB')
+            for j,z in enumerate(wrap(blabel,'Sans',10,slot-4,3)):txt(cx,31-j*11,z,10,S,'Sans')
+    elif key=='compare':
+        lt=items.get('leftTitle','Approach A');rt=items.get('rightTitle','Approach B')
+        lp=items.get('leftPoints',[]);rp=items.get('rightPoints',[])
+        if len(lp)>4 or len(rp)>4:raise ValueError('Comparison needs at most four complete points on each side.')
+        for px,pt,pts,col in [(18,lt,lp,T),(242,rt,rp,O)]:
+            box(px,8,200,160,CARD,L,.9,r=6);box(px,135,200,33,col)
+            for j,z in enumerate(wrap(pt,'SansB',10,186,2)):txt(px+100,154-j*11,z,10,'#FFFFFF','SansB')
+            yy=121
             for pt_s in pts:
-                dot(px + 12, yy + 3, col, 2.6)
-                p_sz = 8.6
-                ls = simpleSplit(str(pt_s).strip(), "Sans", p_sz, 172)
-                while (len(ls) > 2 or any(c.stringWidth(z, "Sans", p_sz) > 174 for z in ls)) and p_sz > 7.2:
-                    p_sz -= 0.4
-                    ls = simpleSplit(str(pt_s).strip(), "Sans", p_sz, 172)
-                for k_l, z in enumerate(ls[:2]):
-                    txt(px + 21, yy - k_l * 10.0, z, p_sz, n_col, "Sans", "left")
-                yy -= 27.5
-        box(219, 78, 22, 18, f_col)
-        txt(230, 84, "vs", 10, s_col, "SerB")
-    else:
-        raise ValueError("Unknown figure")
+                dot(px+12,yy+3,col,2.6)
+                ls=wrap(pt_s,'Sans',10,172,2)
+                for j,z in enumerate(ls):txt(px+21,yy-j*11,z,10,N,'Sans','left')
+                yy-=27.5
+        box(219,78,22,18,F);txt(230,84,'vs',10,S,'SerB')
+    else:raise ValueError('Unknown figure')
     c.restoreState()

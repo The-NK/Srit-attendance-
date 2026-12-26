@@ -19,6 +19,8 @@ from __future__ import annotations
 import ast
 import math
 import re
+import unicodedata
+from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 from typing import Any, Iterable, Optional
 
@@ -29,9 +31,8 @@ GLYPH_MAP = str.maketrans(
     {
         "ᵢ": "i", "ⱼ": "j", "ₖ": "k", "ₙ": "n", "ₘ": "m", "ₓ": "x", "ₐ": "a", "ₑ": "e", "ₒ": "o",
         "ᵣ": "r", "ₜ": "t", "ᵤ": "u", "ᵥ": "v",
-        "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9",
         "⁰": "0", "⁺": "+", "⁻": "-", "⁼": "=", "⁽": "(", "⁾": ")",
-        "∑": "Σ", "∏": "Π", "∙": "·", "⋅": "·", "∗": "*", "→": "->", "←": "<-", "⇒": "=>", "≈": "~",
+        "∏": "Π", "∙": "·", "⋅": "·", "∗": "*", "⇒": "=>",
         "≪": "<<", "≫": ">>", "∇": "grad ", "℃": "°C", "ℝ": "R", "∠": "angle ", "⊥": "perp ",
         "∥": "||", "∴": "so ", "∵": "since ", "∧": " and ", "∨": " or ", "⊕": "(+)", "⊗": "(x)",
         "‐": "-", "‑": "-", "‒": "-", "―": "—", "\u00a0": " ", "\u2009": " ", "\u202f": " ", "\u200b": "",
@@ -42,13 +43,13 @@ _SUPERSCRIPT_RUN = re.compile(r"[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|[⁺⁻]
 _SUP_DIGITS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 
 # Leading backslash is REQUIRED so ordinary English words ("begin", "example",
-# "usage", "one", "sometimes", "within", "domain") are never corrupted.
+# "usage", "one", "sometimes", "within", "domain", "title", "file", "table") are never corrupted.
 _BACKSLASH_TOKENS: tuple[tuple[str, str], ...] = (
     (r"gamma", "γ"), (r"alpha", "α"), (r"beta", "β"), (r"theta", "θ"), (r"lambda", "λ"),
     (r"varepsilon", "ε"), (r"epsilon", "ε"), (r"sigma", "σ"), (r"delta", "δ"), (r"Delta", "Δ"),
     (r"omega", "ω"), (r"Omega", "Ω"), (r"mu", "μ"), (r"pi", "π"),
     (r"times", "×"), (r"cdot", "·"), (r"div", "÷"), (r"pm", "±"), (r"infty", "∞"),
-    (r"leq?", "≤"), (r"geq?", "≥"), (r"neq?", "≠"), (r"approx", "~"),
+    (r"leq?", "≤"), (r"geq?", "≥"), (r"neq?", "≠"), (r"approx", "≈"),
     (r"notin", " not in "), (r"in", " in "),
 )
 
@@ -145,8 +146,8 @@ def normalize_math_and_prose(
         s = re.sub(r"\\" + name + r"(?![A-Za-z])", rep, s)
     s = re.sub(r"\\sum(?![A-Za-z])", "Σ", s)
     s = re.sub(r"\\prod(?![A-Za-z])", "Π", s)
-    s = re.sub(r"\\(?:rightarrow|to)(?![A-Za-z])", "->", s)
-    s = re.sub(r"\\leftarrow(?![A-Za-z])", "<-", s)
+    s = re.sub(r"\\(?:rightarrow|to)(?![A-Za-z])", "→", s)
+    s = re.sub(r"\\leftarrow(?![A-Za-z])", "←", s)
     s = re.sub(r"\\Rightarrow(?![A-Za-z])", "=>", s)
     s = re.sub(r"\\degree(?![A-Za-z])", "°", s)
     s = s.replace("∈", " in ").replace("∉", " not in ")
@@ -178,6 +179,8 @@ def normalize_math_and_prose(
         )
     s = _SUPERSCRIPT_RUN.sub(_superscripts, s)
     s = s.translate(GLYPH_MAP)
+    if "://" not in s:
+        s = s.replace("->", "→").replace("<-", "←")
 
     # 2. Merge adjacent citations; strip inline citations from Abstract
     s = merge_citations(s)
@@ -307,7 +310,7 @@ def ensure_sentence(text: Any) -> str:
 
 
 # -----------------------------------------------------------------------------
-# Exact worked arithmetic verification
+# Exact worked arithmetic verification (Decimal elementary + scientific AST)
 # -----------------------------------------------------------------------------
 class _Skip(Exception):
     pass
@@ -315,7 +318,49 @@ class _Skip(Exception):
 
 _RHS_RE = re.compile(r"(?:=|≈|~)\s*(?P<rhs>[+\-−]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?P<tail>\s*[%°]?)")
 _OPS = "+-−×*/÷^"
-_SAFE_FUNCS = {"sin", "cos", "tan", "sqrt", "ln", "log10", "exp", "deg"}
+_SAFE_FUNCS = {"sin", "cos", "tan", "arctan", "atan", "sqrt", "ln", "log10", "exp", "deg"}
+
+
+def _safe_eval_decimal(expr: str) -> Optional[Decimal]:
+    """Evaluate bounded elementary Decimal arithmetic (+, -, *, /, unary, parens) without eval."""
+    cleaned = (
+        expr.replace("×", "*")
+        .replace("÷", "/")
+        .replace("−", "-")
+        .replace("–", "-")
+        .replace(",", "")
+        .strip()
+    )
+    if not cleaned or len(cleaned) > 200 or not re.fullmatch(r"[0-9.+*/()\s-]+", cleaned):
+        return None
+    try:
+        tree = ast.parse(cleaned, mode="eval")
+
+        def calc(node: ast.AST, depth: int = 0) -> Decimal:
+            if depth > 20:
+                raise ValueError("Expression too deep")
+            if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+                seg = ast.get_source_segment(cleaned, node)
+                return Decimal(seg if seg is not None else str(node.value))
+            if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+                val = calc(node.operand, depth + 1)
+                return -val if isinstance(node.op, ast.USub) else val
+            if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div)):
+                x, y = calc(node.left, depth + 1), calc(node.right, depth + 1)
+                if isinstance(node.op, ast.Add):
+                    return x + y
+                if isinstance(node.op, ast.Sub):
+                    return x - y
+                if isinstance(node.op, ast.Mult):
+                    return x * y
+                return x / y
+            raise ValueError("Unsupported arithmetic")
+
+        with localcontext() as ctx:
+            ctx.prec = 40
+            return calc(tree.body) if isinstance(tree.body, ast.BinOp) else None
+    except (ValueError, TypeError, SyntaxError, ArithmeticError, InvalidOperation, RecursionError):
+        return None
 
 
 def _to_py(expr: str) -> str:
@@ -323,22 +368,22 @@ def _to_py(expr: str) -> str:
     e = re.sub(r"(?<=\d),(?=\d{3}\b)", "", e)
     e = re.sub(r"(\d+(?:\.\d+)?)\s*°", r"deg(\1)", e)
     e = e.replace("π", "pi")
-    e = re.sub(r"\b(sin|cos|tan|sqrt|ln|log10|exp)\s+(?=[\d(])(deg\([^)]*\)|[\d.]+|\([^)]*\))", r"\1(\2)", e)
+    e = re.sub(r"\b(sin|cos|tan|arctan|atan|sqrt|ln|log10|exp)\s+(?=[\d(])(deg\([^)]*\)|[\d.]+|\([^)]*\))", r"\1(\2)", e)
     return e
 
 
-def _eval_node(node: ast.AST) -> float:
+def _eval_node(node: ast.AST, *, deg_out: bool = False) -> float:
     if isinstance(node, ast.Expression):
-        return _eval_node(node.body)
+        return _eval_node(node.body, deg_out=deg_out)
     if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
         return float(node.value)
     if isinstance(node, ast.Name) and node.id == "pi":
         return math.pi
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
-        v = _eval_node(node.operand)
+        v = _eval_node(node.operand, deg_out=deg_out)
         return v if isinstance(node.op, ast.UAdd) else -v
     if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Pow)):
-        a, b = _eval_node(node.left), _eval_node(node.right)
+        a, b = _eval_node(node.left, deg_out=deg_out), _eval_node(node.right, deg_out=deg_out)
         if isinstance(node.op, ast.Add):
             return a + b
         if isinstance(node.op, ast.Sub):
@@ -353,7 +398,7 @@ def _eval_node(node: ast.AST) -> float:
     if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in _SAFE_FUNCS and len(node.args) == 1:
         name = node.func.id
         arg = node.args[0]
-        v = _eval_node(arg)
+        v = _eval_node(arg, deg_out=deg_out)
         if name == "deg":
             return math.radians(v)
         if name in ("sin", "cos", "tan"):
@@ -361,6 +406,9 @@ def _eval_node(node: ast.AST) -> float:
             if "deg" not in src and "pi" not in src:
                 raise _Skip()
             return getattr(math, name)(v)
+        if name in ("arctan", "atan"):
+            rad = math.atan(v)
+            return math.degrees(rad) if deg_out else rad
         if name == "sqrt":
             return math.sqrt(v)
         if name == "ln":
@@ -371,21 +419,25 @@ def _eval_node(node: ast.AST) -> float:
     raise _Skip()
 
 
-def evaluate_numeric_expression(expr: str) -> Optional[float]:
+def evaluate_numeric_expression(expr: str, *, deg_out: bool = False) -> Optional[float]:
     """Safely evaluate a purely numeric expression via AST (digits, operators, pi, degree-marked trig)."""
+    dec = _safe_eval_decimal(expr)
+    if dec is not None:
+        val = float(dec)
+        return val if math.isfinite(val) else None
     try:
-        val = _eval_node(ast.parse(_to_py(expr).strip(), mode="eval"))
+        val = _eval_node(ast.parse(_to_py(expr).strip(), mode="eval"), deg_out=deg_out)
     except (_Skip, SyntaxError, ValueError, ZeroDivisionError, OverflowError, RecursionError, TypeError):
         return None
     return float(val) if math.isfinite(val) else None
 
 
-_LHS_START = re.compile(r"(?:\d|\(|π|sin\b|cos\b|tan\b|sqrt\b|ln\b|log10\b|exp\b)")
+_LHS_START = re.compile(r"(?:\d|\(|π|sin\b|cos\b|tan\b|arctan\b|atan\b|sqrt\b|ln\b|log10\b|exp\b)")
 _LHS_CHARS = re.compile(r"[0-9.,+\-−–×*/÷^()°π\sA-Za-z]+$")
 
 
-def _candidate_lhs(before: str) -> Optional[tuple[str, float]]:
-    tail = before[-90:]
+def _candidate_lhs(before: str, *, deg_out: bool = False) -> Optional[tuple[str, Optional[Decimal], Optional[float]]]:
+    tail = before[-110:]
     m = _LHS_CHARS.search(tail)
     if not m:
         return None
@@ -399,34 +451,92 @@ def _candidate_lhs(before: str) -> Optional[tuple[str, float]]:
         if prev and prev[-1] in _OPS + "(":
             continue
         cand = seg[start:].strip()
-        if not re.search(r"[+\-−×*/÷^]|sin|cos|tan|sqrt|ln|log10|exp", cand):
+        if not re.search(r"[+\-−×*/÷^]|sin|cos|tan|arctan|atan|sqrt|ln|log10|exp", cand):
             continue
-        val = evaluate_numeric_expression(cand)
+        dec = _safe_eval_decimal(cand)
+        if dec is not None:
+            return cand, dec, None
+        val = evaluate_numeric_expression(cand, deg_out=deg_out)
         if val is not None:
-            return cand, val
+            return cand, None, val
     return None
 
 
 def check_inline_arithmetic(text: Any) -> list[str]:
-    """Find explicit numeric equations like '8.40 - 2.10 + 0.95 × 12.50 = 18.175' and return mismatches.
+    """Check explicit numeric equations against the exact precision actually printed.
 
-    The stated value must match the exact evaluation rounded to the stated number of decimal places."""
+    Uses exact Decimal arithmetic for elementary operations (+, -, ×, ÷, parentheses) and
+    AST evaluation for degree-marked trig / sqrt / log / exp formulas. Not a general symbolic
+    solver: symbolic or domain-specific expressions still require independent verification."""
     s = " ".join(str(text or "").split())
     errors: list[str] = []
     for m in _RHS_RE.finditer(s):
         after = s[m.end(): m.end() + 6]
         if re.match(r"\s*[+\-−×*/÷^]\s*[\d(π]", after) or re.match(r"\s*\^", after):
             continue
-        found = _candidate_lhs(s[: m.start()])
+        deg_out = "°" in (m.group("tail") or "")
+        found = _candidate_lhs(s[: m.start()], deg_out=deg_out)
         if not found:
             continue
-        lhs, calc = found
+        lhs, dec_val, flt_val = found
         rhs_s = m.group("rhs")
-        stated = float(rhs_s.replace(",", "").replace("−", "-"))
-        decimals = len(rhs_s.split(".")[1]) if "." in rhs_s else 0
-        if abs(calc - stated) > 0.5 * 10 ** (-decimals) * (1 + 1e-9) + 1e-12:
-            errors.append(f'Arithmetic mismatch: "{lhs.strip()} = {rhs_s}" (exact value is {calc:.{max(decimals, 3) + 1}g}).')
+        rhs_norm = rhs_s.replace(",", "").replace("−", "-")
+        if dec_val is not None:
+            shown = Decimal(rhs_norm)
+            exp = shown.as_tuple().exponent
+            tolerance = Decimal("0.5") * (Decimal(10) ** (exp if isinstance(exp, int) else 0))
+            if abs(dec_val - shown) > tolerance + Decimal("1e-30"):
+                errors.append(f'Arithmetic mismatch: "{lhs.strip()} = {rhs_s}" (calculated {dec_val}).')
+        elif flt_val is not None:
+            stated = float(rhs_norm)
+            decimals = len(rhs_norm.split(".")[1]) if "." in rhs_norm else 0
+            if abs(flt_val - stated) > 0.5 * 10 ** (-decimals) * (1 + 1e-9) + 1e-12:
+                errors.append(f'Arithmetic mismatch: "{lhs.strip()} = {rhs_s}" (exact value is {flt_val:.{max(decimals, 3) + 1}g}).')
     return errors
+
+
+def check_topic_relevance(title: Any, content: Any) -> Any:
+    """Targeted cross-topic regression guard (not a universal subject verifier).
+
+    Rejects, for example, reinforcement-learning equations leaking into a relational
+    database report. Source truth and domain correctness still need human review.
+    """
+    topic = str(title or "").casefold()
+    if isinstance(content, dict):
+        values = [str(b[1]) for _w, b in _iter_blocks(content) if b[0] in ("p", "eq")]
+        text = " ".join(values)
+    else:
+        text = str(content)
+    database = bool(re.search(r"database|normaliz|relational schema|e-commerce|sql\b", topic))
+    rl = bool(re.search(r"markov|reinforcement learning|bellman|agent policy|\bmdp\b|q-learning", topic))
+    if database and not rl and (
+        re.search(r"\b[UVQ]\s*\(\s*s\s*,\s*a\s*\)\s*=\s*R\s*\(", text, re.I)
+        or re.search(r"Bellman (?:equation|optimality|iteration)", text, re.I)
+    ):
+        raise ValueError("Unrelated reinforcement-learning equation or method in a database report.")
+    return content
+
+
+def figure_fit_problem(key: str, payload: Any) -> Optional[str]:
+    """Dry-run the vector renderer; return its explicit error text if a label cannot fit readably.
+
+    Labels are never sliced or silently shrunk: they either fit the figure at >=10pt or the
+    caller must supply a complete shorter label.
+    """
+    if payload is None:
+        return None
+    import io
+
+    from reportlab.pdfgen.canvas import Canvas
+
+    import portal.pdf_engine.report  # noqa: F401  (registers the Sans/Serif font faces)
+    from portal.pdf_engine.graphics import graphic
+
+    try:
+        graphic(Canvas(io.BytesIO()), key, 0, 0, 460, 176, payload)
+    except ValueError as exc:
+        return str(exc)
+    return None
 
 
 # -----------------------------------------------------------------------------
@@ -508,11 +618,20 @@ def _polish_fig(blk: tuple[Any, ...], kind: Optional[str]) -> tuple[Any, ...]:
                 new[k] = [[_lab(b[0], "bar label"), b[1]] for b in v]
             elif k == "blocks":
                 new[k] = [[_lab(b[0])] + [_lab(b[1]) if len(b) > 1 and str(b[1]).strip() else ""] for b in v]
+            elif k == "entities":
+                new[k] = [
+                    {"name": _lab(ent.get("name", ""), "ER entity"), "keys": _lab(ent.get("keys", ""), "ER keys")}
+                    for ent in v
+                    if isinstance(ent, dict)
+                ]
             elif isinstance(v, list):
                 new[k] = [_lab(x) if isinstance(x, str) else x for x in v]
             else:
                 new[k] = v
         payload = new
+    problem = figure_fit_problem(key, payload)
+    if problem:
+        raise ValueError(problem)
     return ("fig", key, cap, payload)
 
 
@@ -529,6 +648,8 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
                 arith.extend(check_inline_arithmetic(txt))
                 new_abs.append(("p", txt))
             elif blk[0] == "table":
+                if not blk[1] or any(len(r) != len(blk[1][0]) for r in blk[1]):
+                    raise ValueError("Malformed table rows.")
                 rows = [[check_clean(c, kind=kind) for c in row] for row in blk[1]]
                 for ridx, row in enumerate(rows):
                     for cell in row:
@@ -548,7 +669,9 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
     for blk in plan.get("abstract") or []:
         if blk[0] == "table" and len(blk) > 3:
             seen_tables.add(str(blk[3]).strip().casefold())
-            seen_row_sigs.add(tuple(tuple(str(c).strip().casefold() for c in r) for r in blk[1][1:]))
+            seen_row_sigs.add(tuple(tuple(str(c).strip().casefold() for c in r) for r in blk[1]))
+            if len(blk[1]) > 1:
+                seen_row_sigs.add(tuple(tuple(str(c).strip().casefold() for c in r) for r in blk[1][1:]))
 
     new_body: list[Any] = []
     for name, chapter, blocks in plan.get("body", []):
@@ -571,6 +694,8 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
                 check_complete_phrase(head, "section heading")
                 out_blocks.append(("h", head))
             elif btype == "table":
+                if not blk[1] or any(len(r) != len(blk[1][0]) for r in blk[1]):
+                    raise ValueError("Malformed table rows.")
                 rows = [[check_clean(c, kind=kind) for c in row] for row in blk[1]]
                 for ridx, row in enumerate(rows):
                     for cell in row:
@@ -578,12 +703,16 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
                 title = check_clean(blk[3] if len(blk) > 3 else " / ".join(rows[0]), kind=kind)
                 check_complete_phrase(title, "table title")
                 key = title.strip().casefold()
-                row_sig = tuple(tuple(str(c).strip().casefold() for c in r) for r in rows[1:])
-                if key in seen_tables or (row_sig and row_sig in seen_row_sigs):
+                full_sig = tuple(tuple(str(c).strip().casefold() for c in r) for r in rows)
+                data_sig = full_sig[1:] if len(full_sig) > 1 else full_sig
+                if full_sig in seen_row_sigs or (data_sig and data_sig in seen_row_sigs):
+                    raise ValueError(f'Duplicate table data detected across pages ("{title}").')
+                if key in seen_tables:
                     raise ValueError(f'Duplicate table "{title}" detected across pages.')
                 seen_tables.add(key)
-                if row_sig:
-                    seen_row_sigs.add(row_sig)
+                seen_row_sigs.add(full_sig)
+                if data_sig:
+                    seen_row_sigs.add(data_sig)
                 out_blocks.append(("table", rows, blk[2] if len(blk) > 2 else None, title))
             elif btype == "fig":
                 out_blocks.append(_polish_fig(blk, kind))
@@ -614,6 +743,7 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
 
     if arith:
         raise ValueError("Worked calculation error detected: " + arith[0])
+    check_topic_relevance(plan.get("title"), plan)
     errs, warns = check_consistency(plan)
     if errs:
         raise ValueError("Cross-page consistency error: " + errs[0])
@@ -672,15 +802,26 @@ def _detect_photo_pages(pages: list[dict[str, Any]]) -> int:
     return count
 
 
-def default_body_pages(kind: Optional[str], total: int, photo_pages: int = 0) -> list[int]:
-    """1-based page numbers that must meet the genuine fill target (front matter & sign-off excluded)."""
+def default_body_pages(
+    kind: Optional[str],
+    total: int,
+    photo_pages: int = 0,
+    plan: Optional[dict[str, Any]] = None,
+) -> list[int]:
+    """1-based body page numbers subject to the vertical span / band-coverage / gap gate.
+
+    Front matter (cover, vision, certificate, declaration, acknowledgement, abstract, contents,
+    indexes), photo pages, and evaluation/signature pages are excluded per the SRIT template."""
     if kind == "mini":
-        index_page = 7 if total == 12 else 8
-        return [6] + list(range(index_page + 1, total + 1))
+        body_start = int(plan.get("bodyStart", 8 if total == 12 else 9)) if plan else (8 if total == 12 else 9)
+        body_end = (body_start + len(plan["body"]) - 1) if (plan and plan.get("body")) else total
+        return list(range(body_start, min(total, body_end) + 1))
     if kind == "caseStudy":
-        return list(range(2, total))
+        body_end = (2 + len(plan["body"]) - 1) if (plan and plan.get("body")) else (total - 1)
+        return list(range(2, min(total, body_end) + 1))
     if kind == "seminar":
-        return list(range(2, max(2, total - photo_pages)))
+        body_end = (2 + len(plan["body"]) - 1) if (plan and plan.get("body")) else max(1, total - 1 - photo_pages)
+        return list(range(2, min(total, body_end) + 1))
     return []
 
 
@@ -744,48 +885,116 @@ def _visual_rows(pg: dict[str, Any], *, min_y: float = 52.0, max_y: float = 785.
     return [(yt, sorted(cells, key=lambda c: c[0])) for yt, cells in rows]
 
 
-def _fill_ratios(pdf_bytes: bytes, pages_wanted: list[int]) -> dict[int, float]:
-    """Measure genuine occupied vertical fraction of the usable content area (top margin to y=774pt)."""
-    import pypdfium2 as pdfium
+def _density_metrics(
+    pdf_bytes: bytes,
+    pages_wanted: list[int],
+    *,
+    style: Optional[str] = None,
+) -> tuple[dict[int, dict[str, float]], list[str]]:
+    """Measure per-page vertical span, occupied-band coverage and largest internal gap.
 
-    out: dict[int, float] = {}
+    Uses the declared style-specific usable frame (y=60..778pt for Modern; y=48..778pt for
+    Classic/Original) via PyMuPDF text-line bboxes + nontrivial vector drawing bounds, with a
+    pypdfium2 fallback if PyMuPDF is unavailable. Reports vertical span / occupied bands — not
+    true ink or page-area coverage — and must be paired with visual review.
+    """
+    start = 60.0 if style == "modern" else 48.0
+    end = 778.0
+    frame_h = end - start
+    out: dict[int, dict[str, float]] = {}
+    off_page_errors: list[str] = []
+
+    try:
+        import pymupdf
+    except ImportError:
+        pymupdf = None
+
+    if pymupdf is not None:
+        with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
+            for pno in pages_wanted:
+                if not 1 <= pno <= len(doc):
+                    continue
+                visual = doc[pno - 1]
+                bands: list[tuple[float, float]] = []
+                flagged_off = False
+                for block in visual.get_text("dict").get("blocks", []):
+                    for line in block.get("lines", []):
+                        x0, y0, x1, y1 = line["bbox"]
+                        if not flagged_off and (
+                            x0 < 0 or y0 < 0 or x1 > visual.rect.width + 0.5 or y1 > visual.rect.height + 0.5
+                        ):
+                            off_page_errors.append(f"Page {pno}: text extends outside page.")
+                            flagged_off = True
+                        if y0 >= start and y1 <= end:
+                            bands.append((float(y0), float(y1)))
+                for drawing in visual.get_drawings():
+                    r = drawing["rect"]
+                    if r.width >= 35 and 15 <= r.height <= 210 and start <= r.y0 <= r.y1 <= end:
+                        bands.append((float(r.y0), float(r.y1)))
+                bands.sort()
+                merged: list[list[float]] = []
+                for a, b in bands:
+                    if merged and a <= merged[-1][1] + 1.0:
+                        merged[-1][1] = max(merged[-1][1], b)
+                    else:
+                        merged.append([a, b])
+                span = max(0.0, min(1.0, (merged[-1][1] - start) / frame_h)) if merged else 0.0
+                coverage = max(0.0, min(1.0, sum(b - a for a, b in merged) / frame_h))
+                gap = max([b[0] - a[1] for a, b in zip(merged, merged[1:])] + [0.0])
+                out[pno] = {"fill": span, "coverage": coverage, "gap": gap}
+        return out, off_page_errors
+
+    import pypdfium2 as pdfium
+    import pypdfium2.raw as pdfium_c
+
     doc = pdfium.PdfDocument(pdf_bytes)
     try:
         for pno in pages_wanted:
             if not 1 <= pno <= len(doc):
                 continue
             page = doc[pno - 1]
-            bmp = page.render(scale=1.0)
             try:
-                pil = bmp.to_pil().convert("L")
-                w_im, h_im = pil.size
-                px = pil.load()
-                x0, x1 = int(w_im * 0.09), int(w_im * 0.91)
-                scale = h_im / 841.89
-                scan_top = int(CONTENT_TOP_PT * scale)
-                scan_bot = min(h_im - 1, int(778 * scale))
-                first = None
-                for y in range(scan_top, scan_bot):
-                    if any(px[x, y] < 235 for x in range(x0, x1, 2)):
-                        first = y
-                        break
-                last = scan_top
-                for y in range(scan_bot, scan_top, -1):
-                    if any(px[x, y] < 235 for x in range(x0, x1, 2)):
-                        last = y
-                        break
-                if first is None or last <= first:
-                    out[pno] = 0.0
-                else:
-                    usable_top = min(first, int(86 * scale))
-                    span = max(1.0, CONTENT_BOTTOM_PT * scale - usable_top)
-                    out[pno] = max(0.0, min(1.0, (last - first) / span))
+                _w, h = page.get_size()
+                bands = []
+                tp = page.get_textpage()
+                try:
+                    for r in range(tp.count_rects()):
+                        l, b, rr, t = tp.get_rect(r)
+                        if not (tp.get_text_bounded(l, b, rr, t) or "").strip():
+                            continue
+                        y0, y1 = h - t, h - b
+                        if y0 >= start and y1 <= end:
+                            bands.append((y0, y1))
+                finally:
+                    tp.close()
+                for obj in page.get_objects(filter=[pdfium_c.FPDF_PAGEOBJ_PATH, pdfium_c.FPDF_PAGEOBJ_IMAGE]):
+                    l, b, rr, t = obj.get_bounds()
+                    rw, rh = rr - l, t - b
+                    y0, y1 = h - t, h - b
+                    if rw >= 35.0 and 15.0 <= rh <= 210.0 and start <= y0 <= y1 <= end:
+                        bands.append((y0, y1))
+                bands.sort()
+                merged = []
+                for a, b in bands:
+                    if merged and a <= merged[-1][1] + 1.0:
+                        merged[-1][1] = max(merged[-1][1], b)
+                    else:
+                        merged.append([a, b])
+                span = max(0.0, min(1.0, (merged[-1][1] - start) / frame_h)) if merged else 0.0
+                coverage = max(0.0, min(1.0, sum(b - a for a, b in merged) / frame_h))
+                gap = max([b[0] - a[1] for a, b in zip(merged, merged[1:])] + [0.0])
+                out[pno] = {"fill": span, "coverage": coverage, "gap": gap}
             finally:
-                bmp.close()
                 page.close()
     finally:
         doc.close()
-    return out
+    return out, off_page_errors
+
+
+def _fill_ratios(pdf_bytes: bytes, pages_wanted: list[int], *, style: Optional[str] = None) -> dict[int, float]:
+    """Measure genuine occupied vertical fraction of the usable content frame."""
+    metrics, _ = _density_metrics(pdf_bytes, pages_wanted, style=style)
+    return {p: m["fill"] for p, m in metrics.items()}
 
 
 def _words_in(label: str, page_text: str) -> bool:
@@ -1043,19 +1252,120 @@ def _audit_glyphs(pages: list[dict[str, Any]], errors: list[str]) -> None:
             )
 
 
+def _norm_key(value: Any) -> str:
+    """Alphanumeric casefold key (NFKC) used for order-insensitive-to-layout text matching."""
+    return "".join(ch for ch in unicodedata.normalize("NFKC", str(value)).casefold() if ch.isalnum())
+
+
+def _audit_plan_content(
+    pages: list[dict[str, Any]],
+    plan: dict[str, Any],
+    detected_kind: Optional[str],
+    errors: list[str],
+) -> None:
+    """Verify every planned paragraph, heading, equation and figure caption appears on its
+    target page in plan order, and every table cell and diagram label is present."""
+    n = len(pages)
+    expected: dict[int, list[Any]] = {}
+    if detected_kind == "mini":
+        if plan.get("abstract"):
+            expected[6] = list(plan.get("abstract") or [])
+        body_start = int(plan.get("bodyStart", 8 if n == 12 else 9))
+        for i, (_name, _ch, blks) in enumerate(plan.get("body") or []):
+            expected[body_start + i] = list(blks or [])
+    else:
+        for i, (_name, _ch, blks) in enumerate(plan.get("body") or []):
+            expected[2 + i] = list(blks or [])
+
+    for pno, blocks in sorted(expected.items()):
+        if not 1 <= pno <= n:
+            continue
+        hay = _norm_key(pages[pno - 1]["text"])
+        cursor = 0
+        for blk in blocks:
+            if not blk:
+                continue
+            btype = blk[0]
+            if btype in ("p", "h", "eq"):
+                what = {"p": "paragraph", "h": "heading", "eq": "equation"}[btype]
+                val = str(blk[1])
+            elif btype == "fig" and len(blk) > 2:
+                what = "figure caption"
+                val = str(blk[2])
+            else:
+                continue
+            needle = _norm_key(val)
+            if not needle:
+                continue
+            pos = hay.find(needle, cursor)
+            if pos < 0:
+                if hay.find(needle) >= 0:
+                    errors.append(f'Page {pno}: planned {what} is out of order: "{_norm_ws(val)[:80]}".')
+                else:
+                    errors.append(f'Page {pno}: planned {what} is missing or altered: "{_norm_ws(val)[:80]}".')
+                continue
+            cursor = pos + len(needle)
+
+        for blk in blocks:
+            if not blk:
+                continue
+            if blk[0] == "table":
+                for row in blk[1]:
+                    for cell in row:
+                        needle = _norm_key(cell)
+                        if len(needle) > 3 and needle not in hay:
+                            errors.append(f'Page {pno}: table value missing or incomplete: "{_norm_ws(cell)[:80]}".')
+            elif blk[0] == "fig" and len(blk) > 3 and blk[3] is not None:
+                labels: list[Any] = []
+                value = blk[3]
+                if isinstance(value, (list, tuple)):
+                    labels.extend(value)
+                elif isinstance(value, dict):
+                    for key in ("title", "leftTitle", "rightTitle", "feedback"):
+                        if value.get(key):
+                            labels.append(value[key])
+                    for key in ("leftPoints", "rightPoints"):
+                        labels.extend(value.get(key, []))
+                    for pair in value.get("blocks", []):
+                        labels.extend(pair)
+                    for bar in value.get("bars", []):
+                        labels.append(bar[0])
+                    for entity in value.get("entities", []):
+                        labels.extend([entity.get("name", ""), entity.get("keys", "")])
+                for label in labels:
+                    needle = _norm_key(label)
+                    if len(needle) > 3 and needle not in hay:
+                        errors.append(f'Page {pno}: diagram label missing or incomplete: "{_norm_ws(label)[:80]}".')
+
+
+MIN_BAND_COVERAGE = 0.45
+MAX_INTERNAL_GAP_PT = 100.0
+
+
 def audit_pdf_bytes(
     pdf_bytes: bytes,
     expected_pages: Optional[int] = None,
     *,
     kind: Optional[str] = None,
+    style: Optional[str] = None,
+    plan: Optional[dict[str, Any]] = None,
     body_pages: Optional[list[int]] = None,
     photo_pages: Optional[int] = None,
     min_fill: float = MIN_FILL,
+    strict_fill: bool = False,
 ) -> dict[str, Any]:
     """Post-render programmatic audit of final PDF bytes.
 
-    Returns `{ok, pages, errors, warnings, fill, words, bodyPages}` where `fill` maps each
-    applicable 1-based body page to its genuine vertical content coverage percentage (0..100).
+    Returns `{ok, pages, style, errors, warnings, fill, words, bodyPages, page_metrics}`.
+    ``fill`` maps each applicable 1-based body page to its vertical content span (0..100).
+    ``page_metrics`` reports, for every page, ``vertical_fill_pct`` (declared-frame vertical span),
+    ``band_coverage_pct`` (union of occupied vertical bands) and ``largest_internal_gap_pt``.
+    These are geometry metrics, not true ink or page-area coverage; pair them with visual review.
+    Applicable body pages must reach >=76% span (always a hard error) plus >=45% band coverage
+    and <=100pt internal gap; with ``strict_fill=True`` (production) the latter two are hard
+    errors, otherwise warnings that are surfaced to the user.
+    When ``plan`` is supplied every planned paragraph/heading/equation/caption must appear on its
+    page in order and every table cell and diagram label must be present.
     """
     from portal.pdf_engine.report import pdf_lock
 
@@ -1067,8 +1377,10 @@ def audit_pdf_bytes(
         detected_kind = kind or _detect_kind(pages)
         p_pages = photo_pages if photo_pages is not None else (_detect_photo_pages(pages) if detected_kind == "seminar" else 0)
         if body_pages is None:
-            body_pages = default_body_pages(detected_kind, n, p_pages)
-        fill = _fill_ratios(pdf_bytes, body_pages) if body_pages else {}
+            body_pages = default_body_pages(detected_kind, n, p_pages, plan=plan)
+        metrics_raw, off_page_errors = _density_metrics(pdf_bytes, list(range(1, n + 1)), style=style)
+    errors.extend(off_page_errors)
+    fill = {p: metrics_raw[p]["fill"] for p in body_pages if p in metrics_raw}
 
     if expected_pages is not None and n != expected_pages:
         errors.append(f"Page count mismatch: expected {expected_pages}, got {n}.")
@@ -1092,19 +1404,48 @@ def audit_pdf_bytes(
     _audit_duplicates(pages, detected_kind, errors)
     if detected_kind == "mini":
         _audit_contents(pages, errors, warnings)
+    if plan:
+        _audit_plan_content(pages, plan, detected_kind, errors)
 
+    sink = errors if strict_fill else warnings
+    page_metrics: list[dict[str, Any]] = []
+    body_set = set(body_pages or [])
+    for pno in range(1, n + 1):
+        m = metrics_raw.get(pno)
+        if not m:
+            continue
+        page_metrics.append(
+            {
+                "page": pno,
+                "body": pno in body_set,
+                "vertical_fill_pct": round(m["fill"] * 100, 2),
+                "band_coverage_pct": round(m["coverage"] * 100, 2),
+                "largest_internal_gap_pt": round(m["gap"], 1),
+            }
+        )
     for pno, ratio in sorted(fill.items()):
+        m = metrics_raw[pno]
         if ratio < min_fill:
-            errors.append(f"Page {pno} content fill is {ratio * 100:.1f}% (minimum {min_fill * 100:.0f}%).")
+            errors.append(
+                f"Page {pno}: sparse body — content fill is {ratio * 100:.1f}% (minimum {min_fill * 100:.0f}%, "
+                f"bands {m['coverage'] * 100:.1f}%, internal gap {m['gap']:.0f} pt)."
+            )
+        elif m["coverage"] < MIN_BAND_COVERAGE or m["gap"] > MAX_INTERNAL_GAP_PT:
+            sink.append(
+                f"Page {pno}: sparse or imbalanced body (span {ratio * 100:.1f}%, bands {m['coverage'] * 100:.1f}%, "
+                f"internal gap {m['gap']:.0f} pt)."
+            )
         if words.get(pno, 0) < 110 and (detected_kind != "mini" or pno > 8):
             warnings.append(f"Page {pno} looks sparse ({words[pno]} words).")
 
     return {
         "ok": not errors,
         "pages": n,
-        "errors": errors,
-        "warnings": warnings,
+        "style": style,
+        "errors": list(dict.fromkeys(errors)),
+        "warnings": list(dict.fromkeys(warnings)),
         "fill": {p: round(v * 100, 1) for p, v in fill.items()},
         "words": words,
         "bodyPages": list(body_pages or []),
+        "page_metrics": page_metrics,
     }

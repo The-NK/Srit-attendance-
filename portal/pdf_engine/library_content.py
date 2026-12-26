@@ -130,7 +130,7 @@ p('The result depends on the starting point of the measurement. An instrument se
 p('The team has to decide whether the initial estimate is precise enough to plan the next survey. Suppose the required accuracy is half a metre and the angle can be read only to within half a degree. A calculation at the central angle alone cannot answer that question. The readings at both limits must also be considered.'),
 p('The case therefore starts with the geometry, then changes one input at a time. Comparing the effect of an angular error with the effect of a small distance error shows which measurement needs more attention on a second visit.')],
 [p('A vertical object on level ground forms a right triangle with the horizontal line through an observer. In the right-triangle model described in OpenStax [1], tangent is the opposite length divided by the adjacent length. The ratio depends on the angle and remains constant when a triangle is enlarged.'),
-p('The reported height is measured from the tower base. Since the angle is read at the instrument, its height must be added to the vertical rise. The horizontal distance also has to be distinguished from the longer line of sight.'),fig('triangle','The horizontal baseline is adjacent to the measured angle.'),p('Consider two geometrically similar triangles with baselines of 25 m and 50 m. At 30°, their rises are approximately 14.43 m and 28.87 m. Doubling the baseline doubles the rise only if the angle remains the same.'),p('The complementary acute angle at the tower top equals 60°, and the line-of-sight hypotenuse at a 50 m baseline equals 50 / cos 30° = 57.74 m. Checking that 57.74 × sin 30° = 28.87 m confirms consistency across sine, cosine and tangent before any offset is added.')],
+p('The reported height is measured from the tower base. Since the angle is read at the instrument, its height must be added to the vertical rise. The horizontal distance also has to be distinguished from the longer line of sight.'),fig('triangle','The horizontal baseline is adjacent to the measured angle.'),p('Consider two geometrically similar triangles with baselines of 25 m and 50 m. At 30°, their rises are approximately 14.43 m and 28.87 m. Doubling the baseline doubles the rise only if the angle remains the same.')],
 [p('The calculation uses an instrument at 1.50 m above a level observation point. The instrument and tower base share the same ground elevation. The vertical projection of the top falls directly over the base.'),
 tab([['Quantity','Value','Meaning'],['d','50.00 m','Horizontal baseline'],['θ','30°','Elevation angle'],['e','1.50 m','Instrument height'],['H','Unknown','Total tower height']],[.25,.24,.51]),p('The available values are assumed inputs. They provide a reproducible example for checking a calculation without implying any actual structure was measured. Separating horizontal distance, elevation angle and tripod offset prevents sign or datum mistakes during later sensitivity checks.'),fig('tower','Geometry of the illustrative survey setup.')],
 [p('Estimate the vertical rise, convert it into a total height and determine how much the estimate changes when the angle varies by half a degree. The analysis also checks which measurement deserves closer attention in this particular setup.'),
@@ -189,7 +189,34 @@ def case_example(title,pages,sections):
             blocks.insert(blocks.index(case_text[6][0]),h('Results'))
             blocks.insert(blocks.index(case_text[6][2]),h('Benefits'))
         body.append((f'{first+1}. {sections[first]}','',blocks))
-    return dict(title=title,body=body,refs=['  '.join(refs[0])])
+    # Publication-grade nine-page offline case. Each added block is substantive,
+    # reproducible, and tied to a particular page rather than generic filler.
+    if pages==9:
+        additions={
+            0:[p('The study defines a consistent measurement record: horizontal baseline, elevation angle, instrument height, and ground reference. In a real survey the corresponding instrument checks and repeated observations would also be recorded. Here the stated values remain illustrative, so the analysis is reproducible without suggesting that a field visit occurred.')],
+            1:[p('The angle between the vertical tower and the sloping sight line is 60°. At the 50 m station the sight line is 57.74 m. An independent check multiplies the unrounded sloping distance by sin 30°, yielding the same 28.87 m rise. This check verifies the triangle but cannot detect an incorrect field input.')],
+            2:[p('The datum is the ground plane shared by the tripod and tower base. The instrument sits 1.50 m above it; the measured angle begins at that raised point. Distinguishing the rise from total height prevents a systematic error in every subsequent calculation.'),
+               p('If the tower base stood 0.40 m higher than the observer station, the same inputs would give 29.97 m above the tower base. This is an illustrative correction, not a measured elevation difference. Record the datum before taking readings.')],
+            3:[p('The stated tolerance is an illustrative decision criterion rather than a professional surveying standard. The two inputs are varied individually, so the study identifies which input deserves attention without pretending to establish a statistical confidence interval.'),tab([['Included in model','Outside the model'],['Level datum and straight sight','Uneven or obstructed terrain'],['Single-variable sensitivity','Statistical confidence interval'],['Calculated preliminary estimate','Certified survey or clearance approval']],[.48,.52])],
+            4:[p('Use a level or inclinometer, a tape or distance instrument, and a field notebook. Verify horizontal reference and document both stations before taking the sight. USGS survey guidance emphasizes instrument checks and redundant observations [3]. This classroom procedure borrows those principles without claiming survey-grade certification.'),
+               p('For reproducibility, store d, θ and e separately in the notebook. Calculate rise first, add the offset next, and round only at the end. Then recompute at the angular limits; do not average rounded heights as a substitute for the central calculation.')],
+            5:[p('The calculated interval from 29.79 m to 30.95 m spans 1.16 m. Its width is not a confidence interval: it is the response to the stated angle bounds with the remaining inputs fixed. A real uncertainty analysis also requires uncertainties in distance and instrument offset [2].')],
+            6:[p('For a real measurement, record the instrument identification, level check, actual station coordinates, height datum, repeated readings and instrument resolution. The repeat observation should be compared against a documented acceptance limit. If it differs appreciably, examine the setup rather than averaging away the discrepancy.'),
+               p('The study therefore recommends improving angular precision before collecting a more precise baseline under these particular assumptions. The final height is a preliminary model estimate only; site measurements and documented uncertainty are needed before relying on it for clearance or construction.')],
+        }
+        revised=[]
+        for i,(title_i,chapter,blocks) in enumerate(body):
+            if i==2:
+                blocks=[('fig','survey_tower','Survey geometry showing the instrument offset, vertical rise, and total height.') if b[0]=='fig' and b[1]=='tower' else b for b in blocks]
+            elif i==4:
+                blocks=[('fig','survey_method','Methodology flow: collect the inputs, calculate, and independently check.') if b[0]=='fig' and b[1]=='flow' else b for b in blocks]
+            revised.append((title_i,chapter,blocks+additions.get(i,[])))
+        body=revised
+        case_refs=[refs[0],
+            ('NIST Technical Note 1297, Appendix A. Law of propagation of uncertainty.','https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty'),
+            ('U.S. Geological Survey. Procedures and best practices for trigonometric leveling.','https://www.usgs.gov/publications/procedures-and-best-practices-trigonometric-leveling-us-geological-survey')]
+    else:case_refs=[refs[0]]
+    return dict(title=title,body=body,refs=['  '.join(r) for r in case_refs])
 def seminar_example(title,sections):
     material=[
         [p('How can the same geometry explain the height of a tower and the voltage of a signal? This seminar explores two applications of trigonometry using illustrative inputs.'),

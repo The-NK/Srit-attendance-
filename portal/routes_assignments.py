@@ -53,7 +53,7 @@ from portal.pdf_engine.cache import (
     load_verified_render,
     store_rendered_variants,
 )
-from portal.pdf_engine.planner import build_plan_async, repair_length_async, sanitize_edited_plan
+from portal.pdf_engine.planner import build_plan_async, repair_density_async, repair_length_async, sanitize_edited_plan
 from portal.pdf_engine.quality_gate import audit_pdf_bytes
 from portal.pdf_engine.report import (
     DEFAULT_STYLE,
@@ -1399,32 +1399,49 @@ def _prune_render_jobs() -> None:
                 _render_jobs.pop(jid, None)
 
 
+class _QualityAuditError(ValueError):
+    """Internal error carrying per-style audit failures so the bounded repair loop can inspect every sparse page."""
+
+    def __init__(self, failures: list[tuple[str, str]]) -> None:
+        self.failures = failures
+        st, err = failures[0]
+        super().__init__(f"Quality check failed ({st}): {err}")
+
+
 def _render_binaries_sync(
     d: dict[str, Any],
     plan: dict[str, Any],
     styles_to_render: list[str],
     pinned_tpl: dict[str, Any],
-) -> tuple[dict[str, bytes], dict[str, Any]]:
+) -> tuple[dict[str, bytes], dict[str, Any], dict[str, dict[str, Any]], bool]:
     with pdf_lock:
         binaries = {
             st: render_pdf_bytes({**d, "style": st}, plan, template=pinned_tpl)
             for st in styles_to_render
         }
-    exp_pages = d["pages"] if d["kind"] != "seminar" else None
     photo_pages = math.ceil(len(d.get("photos", [])) / 2) if d["kind"] == "seminar" else 0
+    exp_pages = d["pages"] if d["kind"] != "seminar" else 9 + photo_pages
+    strict = d["source"] == "ai" or (d["source"] == "sample" and d["kind"] == "caseStudy" and d["pages"] == 9)
     qa_by_style: dict[str, dict[str, Any]] = {}
+    failures: list[tuple[str, str]] = []
     for st, pdf_bytes in binaries.items():
         qa = audit_pdf_bytes(
             pdf_bytes,
             expected_pages=exp_pages,
             kind=d["kind"],
+            style=st,
+            plan=plan,
             photo_pages=photo_pages,
+            strict_fill=strict,
         )
-        if not qa["ok"]:
-            raise ValueError(f"Quality check failed ({st}): " + qa["errors"][0])
         qa_by_style[st] = qa
+        if not qa.get("ok") or qa.get("errors"):
+            for err in qa.get("errors") or ["Quality gate rejected the rendered PDF."]:
+                failures.append((st, err))
+    if failures:
+        raise _QualityAuditError(failures)
     primary_qa = qa_by_style.get(d["style"]) or next(iter(qa_by_style.values()))
-    return binaries, primary_qa
+    return binaries, primary_qa, qa_by_style, strict
 
 
 async def _execute_render_pipeline(
@@ -1469,24 +1486,46 @@ async def _execute_render_pipeline(
 
         _emit("Step 4/4: Typesetting & auditing Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)
         binaries: dict[str, bytes] = {}
-        primary_qa: dict[str, Any] = {"pages": 0, "warnings": [], "fill": {}}
-        ai_repairs_used = 0
-        for attempt in range(6):
+        primary_qa: dict[str, Any] = {"pages": 0, "warnings": [], "fill": {}, "page_metrics": []}
+        qa_by_style: dict[str, dict[str, Any]] = {}
+        strict_audit = False
+        ai_overflow_repairs = 0
+        density_repairs = 0
+        repaired_sparse: set[int] = set()
+        _sparse_pat = re.compile(r"Page (\d+): sparse(?: or imbalanced)? body")
+
+        for attempt in range(7):
             try:
-                binaries, primary_qa = await asyncio.to_thread(
+                binaries, primary_qa, qa_by_style, strict_audit = await asyncio.to_thread(
                     _render_binaries_sync, d, plan, styles_to_render, pinned_tpl
                 )
                 break
+            except _QualityAuditError as qerr:
+                if not used_ai or attempt == 6:
+                    raise
+                sparse_pages: set[int] = set()
+                all_sparse = True
+                for _st, msg in qerr.failures:
+                    m_sp = _sparse_pat.search(msg)
+                    if m_sp:
+                        sparse_pages.add(int(m_sp.group(1)))
+                    else:
+                        all_sparse = False
+                pending_sparse = sparse_pages - repaired_sparse
+                if all_sparse and pending_sparse and density_repairs < 2:
+                    _emit(f"Step 4/4: Deepening sparse page(s) (pass {density_repairs + 1})…", min(94, 88 + attempt))
+                    repaired = await repair_density_async(d["kind"], plan, pending_sparse, d["pages"])
+                    density_repairs += 1
+                    repaired_sparse.update(sorted(pending_sparse)[:4])
+                    if repaired:
+                        continue
+                raise
             except ValueError as err:
-                if not used_ai or attempt == 5:
+                if not used_ai or attempt == 6:
                     raise
                 err_msg = str(err)
-                is_fill_short = "content fill is" in err_msg.lower()
-                _emit(
-                    f"Step 4/4: {'Deepening sparse page' if is_fill_short else 'Tightening page fit'} (pass {attempt + 1})…",
-                    min(94, 88 + attempt),
-                )
-                use_ai_here = ai_repairs_used < 2
+                _emit(f"Step 4/4: Tightening page fit (pass {attempt + 1})…", min(94, 88 + attempt))
+                use_ai_here = ai_overflow_repairs < 2
                 repaired = await repair_length_async(
                     d["kind"],
                     plan,
@@ -1495,7 +1534,7 @@ async def _execute_render_pipeline(
                     allow_ai=use_ai_here,
                 )
                 if use_ai_here:
-                    ai_repairs_used += 1
+                    ai_overflow_repairs += 1
                 if not repaired:
                     raise
     except HTTPException:
@@ -1510,9 +1549,14 @@ async def _execute_render_pipeline(
     _emit("Step 4/4: Saving draft & preparing preview pages…", 95)
 
     qa_warnings: list[str] = []
-    for w in list(plan.get("qaWarnings") or []) + list(primary_qa.get("warnings") or []):
+    for w in list(plan.get("qaWarnings") or []):
         if w and w not in qa_warnings:
             qa_warnings.append(w)
+    for st, st_qa in qa_by_style.items():
+        for w in list(st_qa.get("warnings") or []):
+            tagged = f"{st}: {w}" if len(qa_by_style) > 1 else w
+            if tagged and tagged not in qa_warnings:
+                qa_warnings.append(tagged)
     if d.get("date") and d.get("year"):
         m_dy = re.search(r"(\d{4})$", str(d["date"]).strip())
         if m_dy and re.fullmatch(r"\d{4}-\d{4}", str(d["year"]).strip()):
@@ -1564,8 +1608,9 @@ async def _execute_render_pipeline(
 
     render_id = cache_meta["renderId"]
     total_pages = int(cache_meta["totalPages"])
-    if d["kind"] != "seminar" and total_pages != d["pages"]:
-        raise HTTPException(status_code=422, detail=f"Expected {d['pages']} pages, rendered {total_pages}.")
+    expected_total = d["pages"] if d["kind"] != "seminar" else 9 + math.ceil(len(d.get("photos", [])) / 2)
+    if total_pages != expected_total:
+        raise HTTPException(status_code=422, detail=f"Expected {expected_total} pages, rendered {total_pages}.")
 
     variants_out: dict[str, Any] = {}
     for st in styles_to_render:
@@ -1601,7 +1646,19 @@ async def _execute_render_pipeline(
         "qa": {
             "pages": primary_qa["pages"],
             "warnings": qa_warnings,
-            "fill": primary_qa["fill"],
+            "fill": primary_qa.get("fill", {}),
+            "page_metrics": primary_qa.get("page_metrics", []),
+            "strict_fill": strict_audit,
+            "styles": {
+                st: {
+                    "ok": st_qa.get("ok", True),
+                    "pages": st_qa.get("pages", total_pages),
+                    "warnings": st_qa.get("warnings", []),
+                    "fill": st_qa.get("fill", {}),
+                    "page_metrics": st_qa.get("page_metrics", []),
+                }
+                for st, st_qa in qa_by_style.items()
+            },
         },
         "reportPlan": plan,
         "unresolvedQuestions": updated_draft["unresolvedQuestions"],
