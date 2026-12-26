@@ -26,6 +26,7 @@ from portal.auth import (
     resolve_actor,
     set_user_cookie,
 )
+from portal.pdf_engine import checkpoints
 from portal.db import ASSETS_DIR, PRIVATE_UPLOADS_DIR, db_session
 from portal.diagram_renderer import sanitize_and_save_photo
 from portal.models import (
@@ -81,7 +82,21 @@ from portal.templates_repo import (
     upsert_course_offering,
 )
 
-router = APIRouter(prefix="/api/tools", tags=["assignments-and-identity"])
+from contextlib import asynccontextmanager
+
+
+@asynccontextmanager
+async def _ai_lifespan(app):
+    from portal.ai_provider import refresh_models
+    discovery = asyncio.create_task(refresh_models())
+    try:
+        yield
+    finally:
+        discovery.cancel()
+        await asyncio.gather(discovery, return_exceptions=True)
+
+
+router = APIRouter(lifespan=_ai_lifespan, prefix="/api/tools", tags=["assignments-and-identity"])
 
 MAX_PHOTO_BYTES = 8 * 1024 * 1024  # 8 MB per photo
 MAX_TOTAL_PHOTO_BYTES = 11 * 1024 * 1024  # 11 MB combined
@@ -935,6 +950,7 @@ def delete_assignment_draft(draft_id: str, request: Request):
     actor = resolve_actor(request, create_guest=False)
     existing = _load_owned_draft(draft_id, actor.owner_id)
     invalidate_draft_renders(actor.owner_id, draft_id)
+    checkpoints.remove_draft(actor.owner_id, draft_id)
     for f in existing.get("files", []):
         try:
             Path(f["storedPath"]).unlink(missing_ok=True)
@@ -1440,7 +1456,7 @@ def _render_binaries_sync(
         verify_claims(plan, d.get("notes", ""))
     with pdf_lock:
         binaries = {
-            st: render_pdf_bytes({**d, "style": st}, plan, template=pinned_tpl)
+            st: checkpoints.render(render_pdf_bytes, {**d, "style": st}, plan, template=pinned_tpl)
             for st in styles_to_render
         }
     photo_pages = math.ceil(len(d.get("photos", [])) / 2) if d["kind"] == "seminar" else 0
@@ -1468,11 +1484,27 @@ def _render_binaries_sync(
     return binaries, primary_qa, qa_by_style, strict
 
 
-async def _execute_render_pipeline(
+async def _execute_render_pipeline(owner_id, draft_id, req, progress_cb=None, job_id=None):
+    existing = _load_owned_draft(draft_id, owner_id)
+    if job_id is None and not req.jobId:
+        return await _render_impl(owner_id, draft_id, req, progress_cb, existing)
+    identity = (owner_id, draft_id, job_id or req.jobId)
+    try:
+        inputs = _prepare_render_input(existing, req.style)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    key = (inputs, existing["pinnedTemplate"], req.action,
+           existing["draft"].get("reportPlan") if req.action == "rerender" else None)
+    with checkpoints.scope(identity, key, req.force):
+        return await _render_impl(owner_id, draft_id, req, progress_cb, existing)
+
+
+async def _render_impl(
     owner_id: str,
     draft_id: str,
     req: RenderPdfRequest,
-    progress_cb: Any = None,
+    progress_cb: Any,
+    existing: dict,
 ) -> dict[str, Any]:
     def _emit(stage: str, pct: int) -> None:
         if callable(progress_cb):
@@ -1481,7 +1513,6 @@ async def _execute_render_pipeline(
             except Exception:
                 pass
 
-    existing = _load_owned_draft(draft_id, owner_id)
     pinned_tpl = existing["pinnedTemplate"]
     draft = existing["draft"]
 
@@ -1524,7 +1555,7 @@ async def _execute_render_pipeline(
                 verify_example_edits(plan, build_offline_example(d))
             used_ai = False
         else:
-            plan = await build_plan_async(d, progress_cb=_emit)
+            plan = await checkpoints.stage("validated_plan", build_plan_async, d, progress_cb=_emit)
             used_ai = d["source"] == "ai"
 
         plan["generatedFor"] = context
@@ -1808,7 +1839,10 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
                 prev_task.cancel()
             prev_job["status"] = "canceled"
             prev_job["updatedAt"] = time.time()
-    job_id = uuid.uuid4().hex[:16]
+    job_id = req.jobId or checkpoints.digest((actor.owner_id, draft_id))[:32]
+    previous = _render_jobs.get(job_id)
+    if previous and (previous["ownerId"], previous["draftId"]) != (actor.owner_id, draft_id):
+        raise HTTPException(status_code=409, detail="Unavailable job ID")
     started_at = time.time()
     job: dict[str, Any] = {
         "jobId": job_id,
@@ -1834,7 +1868,7 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
 
     async def _runner() -> None:
         try:
-            res = await _execute_render_pipeline(actor.owner_id, draft_id, req, progress_cb=_on_progress)
+            res = await _execute_render_pipeline(actor.owner_id, draft_id, req, progress_cb=_on_progress, job_id=job_id)
             job["result"] = res
             job["status"] = "done"
             job["stage"] = "Ready"

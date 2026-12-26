@@ -1,0 +1,186 @@
+"""Private resumable PDF stages. Only JSON data, never pickle or executable code."""
+
+import asyncio, base64, contextvars, hashlib, json, os, tempfile, threading
+from pathlib import Path
+from contextlib import contextmanager
+from portal import db
+
+current = contextvars.ContextVar("pdf_job", default=None)
+
+
+def digest(obj):
+    return hashlib.sha256(
+        json.dumps(obj, sort_keys=True, default=str, ensure_ascii=False).encode()
+    ).hexdigest()
+
+
+def pack(x):
+    if isinstance(x, bytes):
+        return ["bytes", base64.b64encode(x).decode()]
+    if isinstance(x, dict):
+        return ["map", [[k, pack(v)] for k, v in x.items()]]
+    if isinstance(x, (tuple, list)):
+        return ["tuple" if isinstance(x, tuple) else "list", [pack(v) for v in x]]
+    return x
+
+
+def unpack(x):
+    if not isinstance(x, list):
+        return x
+    tag, value = x
+    if tag == "bytes":
+        return base64.b64decode(value, validate=True)
+    if tag == "map":
+        return {k: unpack(v) for k, v in value}
+    return (tuple if tag == "tuple" else list)(unpack(v) for v in value)
+
+
+def draft_folder(owner, draft):
+    return Path(db.get_db_path()).parent / "pdf_jobs" / digest((owner, draft))
+
+
+def remove_draft(owner, draft):
+    folder = draft_folder(owner, draft)
+    for path in folder.glob("*.json"):
+        path.unlink(missing_ok=True)
+
+
+class Job:
+    def __init__(self, job_id, inputs, force=False):
+        folder = Path(db.get_db_path()).parent / "pdf_jobs"
+        if isinstance(job_id, tuple) and len(job_id) == 3:
+            folder = draft_folder(*job_id[:2])
+        folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+        self.path = folder / (digest(job_id) + ".json")
+        self.key = digest(inputs)
+        self.data = {}
+        self.lock = threading.RLock()
+        self.pending = {}
+        self.closed = False
+        if not force:
+            try:
+                state = json.loads(self.path.read_text())
+                if state["input"] == self.key and isinstance(state["outputs"], dict):
+                    self.data = state["outputs"]
+            except (FileNotFoundError, ValueError, KeyError, TypeError):
+                pass
+        else:
+            self.save()
+
+    def save(self):
+        with tempfile.NamedTemporaryFile(
+            mode="w", dir=self.path.parent, suffix=".tmp", delete=False
+        ) as f:
+            json.dump({"input": self.key, "outputs": self.data}, f)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(f.name, self.path)
+
+    def get(self, key):
+        with self.lock:
+            try:
+                checksum, value = self.data[key]
+                if checksum == digest(value):
+                    return unpack(value)
+            except (KeyError, ValueError, TypeError):
+                pass
+
+    def put(self, key, value):
+        packed = pack(value)
+        with self.lock:
+            if self.closed:
+                return value
+            self.data[key] = [digest(packed), packed]
+            self.save()
+        return value
+
+
+@contextmanager
+def scope(job_id, inputs, force=False):
+    token = current.set(Job(job_id, inputs, force))
+    try:
+        yield
+    finally:
+        current.get().closed = True
+        current.reset(token)
+
+
+async def stage(key, fn, *args, **kwargs):
+    job = current.get()
+    if job is None:
+        return await fn(*args, **kwargs)
+    async with job.pending.setdefault(key, asyncio.Lock()):
+        value = job.get(key)
+        if value is not None:
+            return value
+        value = await fn(*args, **kwargs)
+        if value:
+            job.put(key, value)
+        return value
+
+
+def render(fn, d, plan, template):
+    job = current.get()
+    if job is None:
+        return fn(d, plan, template=template)
+    key = "render_pdf:" + d["style"] + digest(plan)
+    value = job.get(key)
+    if isinstance(value, bytes) and value.startswith(b"%PDF"):
+        return value
+    return job.put(key, fn(d, plan, template=template))
+
+
+class Drawing:
+    """Record vector operations without capturing document-specific font subsets."""
+
+    def __init__(self, canvas):
+        self.stringWidth = canvas.stringWidth
+        self.ops = []
+
+    def beginPath(self):
+        path = Drawing(self)
+        return path
+
+    def __getattr__(self, name):
+        def record(*args, **kwargs):
+            if name in ("setStrokeColor", "setFillColor"):
+                args = (args[0].hexval(),)
+            if name in ("drawPath", "clipPath"):
+                args = (args[0].ops,)
+            self.ops.append((name, args, kwargs))
+
+        return record
+
+
+def replay(canvas, ops):
+    for name, args, kwargs in ops:
+        if name in ("drawPath", "clipPath"):
+            path = canvas.beginPath()
+            replay(path, args[0])
+            args = (path,)
+        if name in ("setStrokeColor", "setFillColor"):
+            from reportlab.lib.colors import HexColor
+
+            args = (HexColor(args[0]),)
+        if (
+            name
+            not in "drawPath clipPath setStrokeColor setFillColor setFont setLineWidth moveTo lineTo arc circle line rect restoreState roundRect saveState scale translate drawCentredString drawString drawRightString".split()
+        ):
+            raise ValueError("Invalid drawing command")
+        getattr(canvas, name)(*args, **kwargs)
+
+
+def diagram(fn):
+    def draw(canvas, *args, **kwargs):
+        job = current.get()
+        if job is None:
+            return fn(canvas, *args, **kwargs)
+        key = "diagrams[" + digest((args, kwargs)) + "]"
+        ops = job.get(key)
+        if ops is None:
+            recorder = Drawing(canvas)
+            fn(recorder, *args, **kwargs)
+            ops = job.put(key, recorder.ops)
+        replay(canvas, ops)
+
+    return draw

@@ -178,6 +178,9 @@ def er_displayed_cardinality(edge: dict, coords: list[tuple[float, float]]) -> s
     return card
 
 
+from .checkpoints import diagram
+
+@diagram
 def graphic(c, key, x, y, w, h, items=None, classic=False):
     if classic:
         N_c, T_c, O_c, L_c, S_c, F_c = "#28201F", "#285346", "#922B26", "#D8D0C2", "#524A41", "#FAF8F3"

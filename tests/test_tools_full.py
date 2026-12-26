@@ -388,7 +388,7 @@ def test_gemini_aq_key_dual_gateway_fallback(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "AQ.SyntheticTestKeyForGatewayFallback12345")
     monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
     monkeypatch.delenv("GEMINI_MODEL", raising=False)
-    ai_mod._gemini_route_cache.clear()
+    monkeypatch.setattr(ai_mod, "router", ai_mod.Router())
 
     called = []
 
@@ -407,14 +407,14 @@ def test_gemini_aq_key_dual_gateway_fallback(monkeypatch):
     assert out == {"ok": True}
     assert called == [
         (ai_mod.GEMINI_STUDIO_BASE, ai_mod.DEFAULT_GEMINI_MODEL),
-        (ai_mod.GEMINI_VERTEX_EXPRESS_BASE, ai_mod.DEFAULT_GEMINI_MODEL),
+        (ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-3.8-flash"),
     ]
 
     # Second call uses cached Vertex gateway + model directly without wasting a 403 probe!
     called.clear()
     out2 = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
     assert out2 == {"ok": True}
-    assert called == [(ai_mod.GEMINI_VERTEX_EXPRESS_BASE, ai_mod.DEFAULT_GEMINI_MODEL)]
+    assert called == [(ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-3.8-flash")]
 
 
 def test_gemini_404_model_fallback_and_thought_part_filtering(monkeypatch):
@@ -425,8 +425,7 @@ def test_gemini_404_model_fallback_and_thought_part_filtering(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "AQ.SyntheticModelFallbackKey67890")
     monkeypatch.setenv("GEMINI_MODEL", "gemini-2.5-flash")
     monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
-    ai_mod._gemini_route_cache.clear()
-    ai_mod._dead_model_until.clear()
+    monkeypatch.setattr(ai_mod, "router", ai_mod.Router())
 
     attempts = []
 
@@ -462,9 +461,7 @@ def test_gemini_404_model_fallback_and_thought_part_filtering(monkeypatch):
     out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
     assert out == {"resolvedModel": "gemini-3.8-flash"}
     assert attempts == [
-        (ai_mod.GEMINI_STUDIO_BASE, "gemini-2.5-flash"),
-        (ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-2.5-flash"),
-        (ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-helium"),
+        (ai_mod.GEMINI_STUDIO_BASE, "gemini-helium"),
         (ai_mod.GEMINI_VERTEX_EXPRESS_BASE, "gemini-3.8-flash"),
     ]
 
@@ -488,10 +485,8 @@ def test_gemini_503_model_failover_and_cooldown(monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
     monkeypatch.delenv("GEMINI_MODEL", raising=False)
-    ai_mod._gemini_route_cache.clear()
+    monkeypatch.setattr(ai_mod, "router", ai_mod.Router())
     ai_mod._key_cooldown_until.clear()
-    ai_mod._model_cooldown_until.clear()
-    ai_mod._dead_model_until.clear()
 
     async def no_sleep(_attempt):
         return None
@@ -538,9 +533,8 @@ def test_gemini_multi_key_rotation_on_429_and_key_env_parsing(monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
     monkeypatch.delenv("GEMINI_MODEL", raising=False)
-    ai_mod._gemini_route_cache.clear()
+    monkeypatch.setattr(ai_mod, "router", ai_mod.Router())
     ai_mod._key_cooldown_until.clear()
-    ai_mod._model_cooldown_until.clear()
     ai_mod._key_rr_counter = 0
 
     status = ai_mod.get_ai_provider_status()
@@ -581,10 +575,8 @@ def test_gemini_three_keys_429_falls_back_to_next_model(monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
     monkeypatch.delenv("GEMINI_MODEL", raising=False)
-    ai_mod._gemini_route_cache.clear()
+    monkeypatch.setattr(ai_mod, "router", ai_mod.Router())
     ai_mod._key_cooldown_until.clear()
-    ai_mod._model_cooldown_until.clear()
-    ai_mod._dead_model_until.clear()
     ai_mod._key_rr_counter = 0
 
     async def no_sleep(_attempt):
@@ -605,9 +597,8 @@ def test_gemini_three_keys_429_falls_back_to_next_model(monkeypatch):
     monkeypatch.setattr(ai_mod, "_post_gemini_generate", fake_post)
     out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
     assert out == {"fallbackModel": "gemini-3.8-flash"}
-    # Keys 1, 2, 3 try primary model first, then immediately fall back to gemini-3.8-flash
-    assert [m for _, m in attempts[:3]] == ["gemini-helium", "gemini-helium", "gemini-helium"]
-    assert attempts[3][1] == "gemini-3.8-flash"
+    # 429 opens the model breaker regardless of available sibling keys.
+    assert [m for _,m in attempts] == ["gemini-helium", "gemini-3.8-flash"]
 
 
 def test_cross_provider_failover_gemini_503_to_openai(monkeypatch):
@@ -621,9 +612,8 @@ def test_cross_provider_failover_gemini_503_to_openai(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEYS", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY_2", raising=False)
     monkeypatch.setenv("OPENAI_API_KEY", "sk-SyntheticBackupOpenAIKey1234567890")
-    ai_mod._gemini_route_cache.clear()
+    monkeypatch.setattr(ai_mod, "router", ai_mod.Router())
     ai_mod._key_cooldown_until.clear()
-    ai_mod._model_cooldown_until.clear()
 
     async def no_sleep(_attempt):
         return None
@@ -657,9 +647,8 @@ def test_ai_concurrency_queue_and_grounded_source_cache(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY_2", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.setenv("AI_MAX_CONCURRENT", "2")
-    ai_mod._gemini_route_cache.clear()
+    monkeypatch.setattr(ai_mod, "router", ai_mod.Router())
     ai_mod._key_cooldown_until.clear()
-    ai_mod._model_cooldown_until.clear()
     ai_mod._grounded_source_cache.clear()
 
     in_flight = 0
@@ -739,10 +728,8 @@ def test_gemini_low_thinking_fallback_and_dead_model_cache(monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
     monkeypatch.delenv("GEMINI_MODEL", raising=False)
-    ai_mod._gemini_route_cache.clear()
+    monkeypatch.setattr(ai_mod, "router", ai_mod.Router())
     ai_mod._key_cooldown_until.clear()
-    ai_mod._model_cooldown_until.clear()
-    ai_mod._dead_model_until.clear()
 
     seen_calls = []
 
@@ -767,10 +754,9 @@ def test_gemini_low_thinking_fallback_and_dead_model_cache(monkeypatch):
         ("gemini-3.8-flash", True),
         ("gemini-3.8-flash", False),
     ]
-    assert ai_mod._is_dead_model(ai_mod.GEMINI_STUDIO_BASE, "gemini-helium")
+    assert not ai_mod.router.health["gemini-helium"].healthy
 
     # Even if route cache is cleared, dead 404 model is skipped immediately!
-    ai_mod._gemini_route_cache.clear()
     seen_calls.clear()
     out2 = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
     assert out2 == {"fast": True}

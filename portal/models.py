@@ -183,6 +183,8 @@ class CreateDraftRequest(BaseModel):
 
 
 class RenderPdfRequest(BaseModel):
+    force: bool = False
+    jobId: Optional[str] = Field(default=None, pattern=r"^[a-zA-Z0-9_-]{1,80}$")
     action: Literal["generate", "rerender"] = "generate"
     style: Optional[str] = None
     includeAll: bool = True

@@ -1,0 +1,177 @@
+import asyncio, copy, logging, time
+from dataclasses import dataclass
+from email.utils import parsedate_to_datetime
+import httpx
+
+log = logging.getLogger("srit-portal.ai")
+MODELS = (
+    "gemini-helium",
+    "gemini-3.8-flash",
+    "gemini-3-flash-preview",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+)
+
+
+@dataclass
+class Health:
+    healthy: bool = True
+    cooldown_until: float = 0
+    consecutive_failures: int = 0
+    last_success_at: float = 0
+    probing: bool = False
+
+
+def error(response, key):
+    try:
+        obj = response.json()["error"]
+        status, message = obj.get("status"), obj.get("message")
+    except (ValueError, KeyError, TypeError, AttributeError):
+        status, message = "unknown", "missing JSON error"
+    log.warning(
+        "Gemini HTTP %s status=%s message=%s",
+        response.status_code,
+        str(status).replace(key, "***"),
+        str(message).replace(key, "***"),
+    )
+
+
+def sanitize(model, body):
+    body = copy.deepcopy(body)
+    cfg = body.get("generationConfig", {})
+    for field in ("topK", "top_k", "thinkingConfig"):
+        cfg.pop(field, None)
+    for field, limit in (("temperature", 2), ("topP", 1), ("top_p", 1)):
+        if field in cfg and (
+            type(cfg[field]) not in (int, float) or not 0 <= cfg[field] <= limit
+        ):
+            cfg.pop(field)
+    body.pop("cachedContent", None)
+    if model in MODELS[:2]:
+        while body.get("contents") and body["contents"][-1].get("role") == "model":
+            body["contents"].pop()
+    return body
+
+
+class Router:
+    def __init__(self):
+        self.health = {m: Health() for m in MODELS}
+        self.allowed = set(MODELS)
+        self.expires = 0
+        self.gateway = None
+
+    async def discover(self, base, key):
+        if time.monotonic() < self.expires:
+            return
+        self.expires = time.monotonic() + 21600
+        try:
+            async with httpx.AsyncClient(
+                timeout=httpx.Timeout(25, connect=5)
+            ) as client:
+                r = await asyncio.wait_for(
+                    client.get(
+                        base.rstrip("/") + "/models",
+                        headers={"x-goog-api-key": key},
+                        params={"pageSize": 1000},
+                    ),
+                    60,
+                )
+                if r.status_code != 200:
+                    error(r, key)
+                    return
+                self.allowed = set(MODELS) & {
+                    m["name"].removeprefix("models/")
+                    for m in r.json()["models"]
+                    if "generateContent" in m.get("supportedGenerationMethods", [])
+                }
+        except (
+            httpx.HTTPError,
+            TimeoutError,
+            ValueError,
+            KeyError,
+            TypeError,
+            AttributeError,
+        ):
+            log.warning("Model discovery unavailable, retaining last allowlist")
+
+    async def run(self, keys, gateways, body, post, tune):
+        last = (None, "", "", keys[0])
+        count = 0
+        route = self.gateway if self.gateway in gateways else gateways[0]
+        for model in sorted(
+            self.allowed,
+            key=lambda m: (MODELS.index(m), -self.health[m].last_success_at),
+        ):
+            h = self.health[model]
+            if h.probing or h.cooldown_until > time.monotonic():
+                continue
+            if count >= 3:
+                break
+            key = keys[count % len(keys)]
+            gw, base = route
+            count += 1
+            probe = not h.healthy
+            h.probing = probe
+            payload = tune(model, body)
+            delay = None
+            try:
+                for attempt in range(2):
+                    r = await post(base, model, key, payload)
+                    last = (r, gw, model, key)
+                    code = r.status_code
+                    if code == 200:
+                        self.health[model] = Health(last_success_at=time.monotonic())
+                        self.gateway = (gw, base)
+                        return last
+                    error(r, key)
+                    if len(gateways) > 1 and (
+                        code in (401, 403)
+                        or (code == 400 and "api key not valid" in r.text.lower())
+                    ):
+                        route = gateways[1] if route == gateways[0] else gateways[0]
+                    if code == 400:
+                        fixed = sanitize(model, payload)
+                        if (
+                            not attempt
+                            and fixed != payload
+                            and not probe
+                            and "api key not valid" not in r.text.lower()
+                        ):
+                            payload = fixed
+                            continue
+                        log.warning("Check payload configuration for %s", model)
+                    if code == 403:
+                        log.error("Check API key and billing permissions for %s", model)
+                        delay = 3600
+                    elif code == 429:
+                        delay = 45
+                        value = r.headers.get("Retry-After", "")
+                        try:
+                            delay = (
+                                int(value)
+                                if value.isdigit()
+                                else max(
+                                    0,
+                                    parsedate_to_datetime(value).timestamp()
+                                    - time.time(),
+                                )
+                            )
+                        except (ValueError, TypeError, OverflowError):
+                            pass
+                    elif code == 404:
+                        delay = 3600
+                    break
+            except (httpx.HTTPError, TimeoutError):
+                last = (None, gw, model, key)
+                log.warning("Network failure for %s", model)
+            finally:
+                h.probing = False
+            if self.health[model] is h and (probe or h.healthy):
+                h.healthy = False
+                h.consecutive_failures += 1
+                h.cooldown_until = time.monotonic() + (
+                    delay
+                    if delay is not None
+                    else (60, 120, 300)[min(2, h.consecutive_failures - 1)]
+                )
+        return last
