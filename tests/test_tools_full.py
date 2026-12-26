@@ -665,6 +665,8 @@ def test_ai_concurrency_queue_and_grounded_source_cache(monkeypatch):
     in_flight = 0
     max_seen = 0
 
+    extra_sources = []
+
     async def fake_post(client, base_url, model, api_key, body):
         nonlocal in_flight, max_seen
         in_flight += 1
@@ -680,7 +682,8 @@ def test_ai_concurrency_queue_and_grounded_source_cache(monkeypatch):
                             "content": {"parts": [{"text": "Smart grid telemetry improves voltage stability."}]},
                             "groundingMetadata": {
                                 "groundingChunks": [
-                                    {"web": {"uri": "https://www.nist.gov/smartgrid", "title": "NIST Smart Grid"}}
+                                    {"web": {"uri": "https://www.nist.gov/smartgrid", "title": "NIST Smart Grid"}},
+                                    *extra_sources,
                                 ]
                             },
                         }
@@ -695,7 +698,7 @@ def test_ai_concurrency_queue_and_grounded_source_cache(monkeypatch):
         results = await asyncio.gather(*(ai_mod._call_llm_json("sys", f"u{i}") for i in range(6)))
         assert len(results) == 6 and all(r == {"ok": 1} for r in results)
 
-        # Grounded topic cache: two students with same normalized topic only call upstream once!
+        # Partial results must not block a fresh lookup for the same topic.
         call_count_before = {"n": 0}
         orig_fake = fake_post
 
@@ -708,7 +711,16 @@ def test_ai_concurrency_queue_and_grounded_source_cache(monkeypatch):
         s2, f2 = await ai_mod.call_llm_grounded_sources("  smart   grid iot  ")
         assert s1 == s2 and len(s1) == 1
         assert f1 == f2 and "voltage stability" in f1
-        assert call_count_before["n"] == 1
+        assert call_count_before["n"] == 2
+
+        extra_sources.extend(
+            {"web": {"uri": f"https://example.org/{i}", "title": f"Grid study {i}"}}
+            for i in range(2)
+        )
+        complete = await ai_mod.call_llm_grounded_sources("Smart Grid IoT")
+        assert len(complete[0]) == 3
+        assert await ai_mod.call_llm_grounded_sources(" smart GRID iot ") == complete
+        assert call_count_before["n"] == 3
 
     asyncio.run(run_all())
     assert max_seen <= 2

@@ -806,7 +806,7 @@ async def call_llm_grounded_sources(topic: str, timeout: float = 16.0) -> tuple[
             status_code=503,
         )
 
-    cache_key = re.sub(r"\s+", " ", str(topic or "").strip().lower())[:180]
+    cache_key = re.sub(r"\s+", " ", str(topic or "").strip().lower())
     now = time.monotonic()
     cached = _grounded_source_cache.get(cache_key)
     if cached and cached[0] > now:
@@ -912,7 +912,7 @@ async def call_llm_grounded_sources(topic: str, timeout: float = 16.0) -> tuple[
 
     final_sources = found[:5]
     final_facts = " ".join(facts_parts)[:9500]
-    if final_sources and cache_key:
+    if cache_key and len({url for _, url in final_sources}) >= 3 and len({title.casefold() for title, _ in final_sources}) >= 3:
         if len(_grounded_source_cache) >= GROUNDED_CACHE_MAX_ITEMS:
             oldest_key = min(_grounded_source_cache.items(), key=lambda kv: kv[1][0])[0]
             _grounded_source_cache.pop(oldest_key, None)
