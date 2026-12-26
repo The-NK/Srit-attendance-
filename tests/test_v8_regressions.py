@@ -202,6 +202,60 @@ class V8RegressionTests(unittest.TestCase):
             portal_db.DB_PATH = orig_db
             tmp.cleanup()
 
+    def test_density_repair_allows_normal_form_tags_and_rejects_invented_numbers(self):
+        plan = {
+            "title": "Relational Database Normalization",
+            "body": [("Literature survey", "", [("p", "Decomposing tables into 2NF removes partial dependencies [1].")])],
+        }
+        good_reply = {
+            "pages": [
+                {
+                    "page": 2,
+                    "paragraphs": [
+                        "Decomposing tables into 2NF removes partial dependencies while 3NF eliminates transitive dependencies across non-key columns [1]."
+                    ],
+                }
+            ]
+        }
+        with patch("portal.pdf_engine.planner.provider_call", new=AsyncMock(return_value=good_reply)):
+            ok = asyncio.run(repair_density_async("caseStudy", plan, [2], 9))
+        self.assertTrue(ok)
+        self.assertIn("3NF", plan["body"][0][2][0][1])
+
+        before = copy.deepcopy(plan)
+        bad_reply = {
+            "pages": [
+                {
+                    "page": 2,
+                    "paragraphs": [
+                        "Decomposing tables into 2NF removes partial dependencies while 3NF eliminates transitive dependencies across non-key columns and reduces query latency by 40 percent [1]."
+                    ],
+                }
+            ]
+        }
+        with patch("portal.pdf_engine.planner.provider_call", new=AsyncMock(return_value=bad_reply)):
+            ok_bad = asyncio.run(repair_density_async("caseStudy", plan, [2], 9))
+        self.assertFalse(ok_bad)
+        self.assertEqual(plan, before)
+
+    def test_normalize_operator_subscripts_and_report_type_self_reference(self):
+        from portal.pdf_engine.quality_gate import normalize_math_and_prose
+
+        eq1 = normalize_math_and_prose("V*(s) = maxₐ Σ P(s'|s,a) [R + γV*(s')]", equation=True)
+        eq2 = normalize_math_and_prose("V*(s) = max_a Σ P(s'|s,a) [R + γV*(s')]", equation=True)
+        self.assertIn("max(a)", eq1)
+        self.assertNotIn("maxa", eq1)
+        self.assertIn("max(a)", eq2)
+
+        prose = normalize_math_and_prose(
+            "This seminar report evaluates navigation while this mini project validates safety.",
+            kind="caseStudy",
+        )
+        self.assertIn("This case study evaluates navigation", prose)
+        self.assertIn("this case study validates safety", prose)
+        self.assertNotIn("seminar report", prose.lower())
+        self.assertNotIn("mini project", prose.lower())
+
 
 if __name__ == "__main__":
     unittest.main()

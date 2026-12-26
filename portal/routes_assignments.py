@@ -1491,17 +1491,17 @@ async def _execute_render_pipeline(
         strict_audit = False
         ai_overflow_repairs = 0
         density_repairs = 0
-        repaired_sparse: set[int] = set()
+        sparse_attempts: dict[int, int] = {}
         _sparse_pat = re.compile(r"Page (\d+): sparse(?: or imbalanced)? body")
 
-        for attempt in range(7):
+        for attempt in range(8):
             try:
                 binaries, primary_qa, qa_by_style, strict_audit = await asyncio.to_thread(
                     _render_binaries_sync, d, plan, styles_to_render, pinned_tpl
                 )
                 break
             except _QualityAuditError as qerr:
-                if not used_ai or attempt == 6:
+                if not used_ai or attempt == 7:
                     raise
                 sparse_pages: set[int] = set()
                 all_sparse = True
@@ -1511,17 +1511,29 @@ async def _execute_render_pipeline(
                         sparse_pages.add(int(m_sp.group(1)))
                     else:
                         all_sparse = False
-                pending_sparse = sparse_pages - repaired_sparse
-                if all_sparse and pending_sparse and density_repairs < 2:
+                pending_sparse = {pg for pg in sparse_pages if sparse_attempts.get(pg, 0) < 2}
+                if all_sparse and pending_sparse and density_repairs < 3:
+                    batch_pages = sorted(pending_sparse)[:4]
                     _emit(f"Step 4/4: Deepening sparse page(s) (pass {density_repairs + 1})…", min(94, 88 + attempt))
-                    repaired = await repair_density_async(d["kind"], plan, pending_sparse, d["pages"])
+                    repaired = await repair_density_async(d["kind"], plan, batch_pages, d["pages"])
                     density_repairs += 1
-                    repaired_sparse.update(sorted(pending_sparse)[:4])
+                    for pg in batch_pages:
+                        sparse_attempts[pg] = sparse_attempts.get(pg, 0) + 1
                     if repaired:
                         continue
+                    # If the LLM's first expansion violated a guard (e.g. introduced a number), retry once if budget remains
+                    retry_pages = [pg for pg in batch_pages if sparse_attempts.get(pg, 0) < 2]
+                    if retry_pages and density_repairs < 3:
+                        _emit(f"Step 4/4: Deepening sparse page(s) (pass {density_repairs + 1})…", min(94, 89 + attempt))
+                        repaired = await repair_density_async(d["kind"], plan, retry_pages, d["pages"])
+                        density_repairs += 1
+                        for pg in retry_pages:
+                            sparse_attempts[pg] = sparse_attempts.get(pg, 0) + 1
+                        if repaired:
+                            continue
                 raise
             except ValueError as err:
-                if not used_ai or attempt == 6:
+                if not used_ai or attempt == 7:
                     raise
                 err_msg = str(err)
                 _emit(f"Step 4/4: Tightening page fit (pass {attempt + 1})…", min(94, 88 + attempt))

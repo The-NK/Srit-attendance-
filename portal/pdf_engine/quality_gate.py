@@ -177,6 +177,12 @@ def normalize_math_and_prose(
             lambda m: f"{m.group(1)}({m.group(2)})" if len(m.group(1)) <= 3 and len(m.group(2)) <= 3 else f"{m.group(1)} {m.group(2)}",
             s,
         )
+    s = re.sub(
+        r"\b(arg\s*max|arg\s*min|max|min)([ᵢⱼₖₙₘₓₐₑₒᵣₜᵤᵥ]+)",
+        lambda m: f"{m.group(1)}({m.group(2).translate(GLYPH_MAP)})",
+        s,
+    )
+    s = re.sub(r"\b(arg\s*max|arg\s*min|max|min)_([A-Za-z0-9']+)\b", r"\1(\2)", s)
     s = _SUPERSCRIPT_RUN.sub(_superscripts, s)
     s = s.translate(GLYPH_MAP)
     if "://" not in s:
@@ -203,8 +209,12 @@ def normalize_math_and_prose(
         s = re.sub(r"\b([A-Za-z]{2,})\s+\1\b", r"\1", s, flags=re.I)
         label = {"mini": "mini project", "caseStudy": "case study", "seminar": "seminar report"}.get(kind or "")
         if label:
-            s = re.sub(r"\bThis paper\b", "This " + label, s)
-            s = re.sub(r"\bthis paper\b", "this " + label, s)
+            s = re.sub(
+                r"\b(this)\s+(?:paper|mini project|case study|seminar report)\b",
+                lambda m: f"{m.group(1)} {label}",
+                s,
+                flags=re.I,
+            )
             s = re.sub(r"\bThe paper\b", "The " + label, s)
     return " ".join(s.split())
 
