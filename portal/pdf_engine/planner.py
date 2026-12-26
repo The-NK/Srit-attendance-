@@ -499,6 +499,9 @@ def _parse_diagram_unchecked(
                     "title": clean_soft(diag.get("title"), "Quantitative Comparison") or "Quantitative Comparison",
                     "bars": bars,
                     "highlight": hi,
+                    "unit": clean_soft(diag.get("unit"), ""),
+                    "basis": clean_soft(diag.get("basis"), ""),
+                    "dataExplanation": clean_soft(diag.get("dataExplanation"), ""),
                 }
                 return ("fig", "bar", caption, payload), tuple(b[0] for b in bars)
         if dtype == "compare" and isinstance(diag.get("leftPoints"), list) and isinstance(diag.get("rightPoints"), list):
@@ -573,18 +576,17 @@ def _parse_diagram(
 ) -> tuple[tuple[Any, ...], tuple[Any, ...]]:
     """Build a diagram block and prove its labels fit the vector renderer at readable size.
 
-    Labels are never sliced or shrunk below the readable minimum: an AI diagram whose labels
-    cannot fit is rejected and replaced by a deterministic process diagram built from this
-    page's real section headings (or raises if no fallback was requested)."""
+    Structured figure type, caption and readable fit are mandatory. Invalid
+    figures fail closed rather than inheriting a misleading caption."""
     from portal.pdf_engine.quality_gate import figure_fit_problem
+    from portal.pdf_engine.semantic_v9 import figure_contract
 
     block, sig = _parse_diagram_unchecked(page, expected_type, k, group_z, fallback_labels)
+    figure_contract(expected_type, block)
     problem = figure_fit_problem(block[1], block[3] if len(block) > 3 else None)
-    if problem is None:
-        return block, sig
-    logger.info("Diagram rejected (%s); using heading-derived process diagram.", problem[:120])
-    stripped = {key: val for key, val in page.items() if key not in ("diagram", "nodes")}
-    return _parse_diagram_unchecked(stripped, "flow", k, group_z, fallback_labels)
+    if problem:
+        raise ValueError("Figure cannot be rendered at readable size: " + problem)
+    return block, sig
 
 
 def _diagram_kind_for(k: str, idx: int, group: Any) -> str:
@@ -1120,85 +1122,28 @@ def _table_purpose_for(k: str, group: Any, tasks: list[str], has_worked: bool) -
 
 
 def _ground_bar_chart_to_prose(fig_block: tuple[Any, ...], blocks: list[Any]) -> tuple[Any, ...]:
-    """Ensure EVERY numeric bar value in a Chapter 4 bar chart explicitly appears in that page's prose."""
-    if not (isinstance(fig_block, tuple) and len(fig_block) >= 4 and fig_block[0] == "fig" and fig_block[1] == "bar"):
+    """Compatibility hook; never manufacture supporting prose or delete data."""
+    if fig_block[1] != "bar":
         return fig_block
-    payload = fig_block[3]
-    if not isinstance(payload, dict) or not isinstance(payload.get("bars"), list):
-        return fig_block
-    bars = payload["bars"]
-    prose_text = " ".join(str(b[1]) for b in blocks if isinstance(b, tuple) and len(b) >= 2 and b[0] == "p")
-    prose_nums = [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", prose_text)]
-
-    def _in_prose(val: float) -> bool:
-        for pn in prose_nums:
-            if abs(pn - val) <= 0.05:
-                return True
-        return False
-
-    grounded = [b for b in bars if isinstance(b, (list, tuple)) and len(b) >= 2 and _in_prose(float(b[1]))]
-    if len(grounded) == len(bars):
-        return fig_block
-
-    # If at least 3 bars already match prose values, drop the unmentioned stray outlier bar(s) cleanly!
-    if len(grounded) >= 3:
-        new_payload = dict(payload)
-        new_payload["bars"] = grounded
-        new_payload["highlight"] = max(0, min(len(grounded) - 1, int(payload.get("highlight", len(grounded) - 1))))
-        return (fig_block[0], fig_block[1], fig_block[2], new_payload)
-
-    # Otherwise explicitly ground the plotted illustrative values in the page's final prose paragraph
-    bar_summary_parts = []
-    for item in bars:
-        lbl = str(item[0]).strip()
-        val = float(item[1])
-        val_str = f"{val:g}"
-        bar_summary_parts.append(f"{lbl} ({val_str})")
-    chart_title = str(payload.get("title") or "Comparative metric").strip()
-    grounding_sentence = (
-        f"Across the illustrative comparative evaluation for {chart_title}, the plotted values are "
-        f"{', '.join(bar_summary_parts[:-1])}, and {bar_summary_parts[-1]}."
-        if len(bar_summary_parts) >= 2
-        else f"The plotted illustrative value for {chart_title} is {', '.join(bar_summary_parts)}."
-    )
-    # Append cleanly to the last paragraph block on this page so prose & bar chart stay 100% consistent
-    for b_idx in range(len(blocks) - 1, -1, -1):
-        if isinstance(blocks[b_idx], tuple) and len(blocks[b_idx]) >= 2 and blocks[b_idx][0] == "p":
-            blocks[b_idx] = ("p", blocks[b_idx][1].rstrip() + " " + grounding_sentence)
-            break
+    prose = " ".join(str(b[1]) for b in blocks if b[0] == "p")
+    numbers = [float(v.replace(",", "")) for v in re.findall(r"[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?", prose)]
+    for _,value in fig_block[3].get("bars", []):
+        if not any(math.isclose(float(value), n, rel_tol=1e-9, abs_tol=1e-9) for n in numbers):
+            raise ValueError("Chart value is missing from supporting prose; regenerate the evidence.")
     return fig_block
 
 
 def _diversify_duplicate_diagrams(body: list[tuple[str, str, list[Any]]], k: str) -> None:
-    """Ensure Mini Project and Case Study reports have >=2 distinct diagrams AND zero duplicate diagram types per chapter."""
-    if k == "seminar":
-        return
-    figs: list[tuple[int, int, tuple[Any, ...]]] = []
-    sigs: list[str] = []
-    chapter_diag_types: dict[str, set[str]] = {}
-    for b_idx, (page_name, ch_label, blocks) in enumerate(body):
-        ch_key = (ch_label.split("/")[0].strip() if ch_label else page_name.split("(")[0].strip()).casefold()
-        seen_in_ch = chapter_diag_types.setdefault(ch_key, set())
-        for blk_idx in range(len(blocks) - 1, -1, -1):
-            blk = blocks[blk_idx]
-            if isinstance(blk, tuple) and len(blk) >= 4 and blk[0] == "fig":
-                dtype = str(blk[1])
-                if dtype in seen_in_ch:
-                    # Never allow two diagrams of the exact same type inside one chapter
-                    blocks.pop(blk_idx)
-                    continue
-                seen_in_ch.add(dtype)
-                figs.append((b_idx, blk_idx, blk))
-                sigs.append(json.dumps(blk[3], sort_keys=True, ensure_ascii=False))
-    if len(figs) < 2 or len(set(sigs)) >= 2:
-        return
-    b_idx, blk_idx, fig = figs[1]
-    page_name, _ch, blocks = body[b_idx]
-    sec_heads = [blk[1] for blk in blocks if isinstance(blk, tuple) and len(blk) >= 2 and blk[0] == "h"]
-    labels = _build_fallback_flow_labels([page_name, *sec_heads], "flow", b_idx + 1)
-    if fig[1] == "flow" and list(fig[3]) == labels:
-        labels = ["Stage 1 Input", "Stage 2 Model", "Stage 3 Check", "Stage 4 Output"]
-    body[b_idx][2][blk_idx] = ("fig", "flow", fig[2], labels)
+    """Detect duplicate figure payloads; never substitute another diagram type."""
+    seen: set[str] = set()
+    for _, _, blocks in body:
+        for blk in blocks:
+            if blk[0] != "fig" or len(blk)<4:
+                continue
+            sig = json.dumps([blk[1],blk[3]], sort_keys=True, ensure_ascii=False)
+            if sig in seen:
+                raise ValueError("Duplicate figure payload; regenerate a distinct, relevant diagram.")
+            seen.add(sig)
 
 
 def validate_plan_v4_guards(plan: dict[str, Any], kind: str) -> None:
@@ -1475,6 +1420,7 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
         '  * diagramType="architecture": {"type":"architecture","title":"Short Diagram Title","blocks":[["Module 1","Short role"],["Module 2","Short role"],["Module 3","Short role"],["Module 4","Short role"]],"feedback":"Short feedback path label"}.\n'
         '  * diagramType="compare": {"type":"compare","leftTitle":"Paradigm A","rightTitle":"Paradigm B","leftPoints":["Point 1","Point 2","Point 3","Point 4"],"rightPoints":["Point 1","Point 2","Point 3","Point 4"]}.\n'
         '  * diagramType="bar": {"type":"bar","title":"Metric Name (unit)","unit":"one short unit e.g. iterations or m","basis":"illustrative","dataExplanation":"complete sentence >=25 chars explaining derivation or citing [n]","bars":[["Short Label",number],["Short Label",number],["Short Label",number]],"highlight":1}. Set "basis" to EXACTLY ONE lowercase word ("illustrative", "computed", or "cited"). If basis is "illustrative", include the word "illustrative" in that page\'s prose; if "cited", include [n] in dataExplanation. Keep each bar label <= 12 chars and include EVERY plotted bar number verbatim in that page\'s prose.\n'
+        '- For every numerical performance claim, supply numericEvidence on its page: {value, unit, basis, inputs, derivation, citation, url}. Only use computed/illustrative values with declared inputs and derivation, or cited values with an existing supplied source. Never invent measured data. If unsupported omit the number.\n'
         '- For draw=false, leave diagram empty, nodes=[], caption="".\n'
         '- Cite naturally across ALL supplied sources [1]..[N] (1-2 citations per paragraph where supporting facts/claims appear — merge adjacent citations as [1, 3], NEVER tack [1] onto every sentence or leave broken punctuation like "],." or ",.").\n'
         f'- Refer to the work ONLY as "This {work_label}" — never "This paper" and never another report type. Proofread every sentence carefully for grammatical completeness and zero accidental duplicate words. Distinguish assumed inputs, computed illustrative results, cited findings, and proposed future work; never invent fieldwork, measured lab data, or URLs. No markdown, LaTeX, placeholder text, or manual section numbers. '
@@ -1700,45 +1646,7 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
                     fallback_labels=[name, *page_headings_for_diag, *sp["requirements"]],
                 )
                 if fig_block[1] == "bar":
-                    chart_payload = dict(fig_block[3])
-                    prose_nums = [
-                        float(v.replace(",", ""))
-                        for v in re.findall(r"[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?", _page_prose(page))
-                    ]
-                    grounded_bars = [
-                        b
-                        for b in chart_payload.get("bars", [])
-                        if any(math.isclose(float(b[1]), pn, rel_tol=1e-9, abs_tol=1e-9) for pn in prose_nums)
-                    ]
-                    if 3 <= len(grounded_bars) < len(chart_payload.get("bars", [])):
-                        chart_payload["bars"] = grounded_bars
-                        chart_payload["highlight"] = max(
-                            0, min(len(grounded_bars) - 1, int(chart_payload.get("highlight", len(grounded_bars) // 2)))
-                        )
-                        fig_block = (fig_block[0], fig_block[1], fig_block[2], chart_payload)
-                    try:
-                        validate_chart_basis(page, fig_block[3])
-                    except ValueError as chart_err:
-                        logger.info("Bar chart rejected (%s); using heading-derived process diagram.", chart_err)
-                        stripped_page = {key: val for key, val in page.items() if key not in ("diagram", "nodes")}
-                        fig_block, _sig = _parse_diagram(
-                            stripped_page,
-                            "flow",
-                            k,
-                            group[z] if k != "mini" else z,
-                            fallback_labels=[name, *page_headings_for_diag, *sp["requirements"]],
-                        )
-                if sp["diagramType"] == "bar" and fig_block[1] != "bar":
-                    for b_i, blk in enumerate(blocks):
-                        if isinstance(blk, (list, tuple)) and len(blk) >= 2 and blk[0] == "p":
-                            fixed_txt = re.sub(
-                                r"\b(the\s+)?bar\s+chart\b",
-                                lambda m: f"{m.group(1) or ''}workflow diagram",
-                                str(blk[1]),
-                                flags=re.I,
-                            )
-                            if fixed_txt != blk[1]:
-                                blocks[b_i] = p(fixed_txt)
+                    validate_chart_basis(page, fig_block[3])
                 blocks.append(fig_block)
             if tbl_block and not tbl_inserted and z == 0:
                 blocks.append(tbl_block)
@@ -1774,6 +1682,20 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
             unresolvedQuestions=flags,
         )
 
+    # Structural provenance records; independent source/calculation review remains mandatory.
+    evidence = []
+    for obj in [m, *result]:
+        rows = obj.get("numericEvidence", []) if isinstance(obj, dict) else []
+        if isinstance(rows, list):
+            for record in rows:
+                if not isinstance(record, dict):
+                    continue
+                if record.get("basis") == "cited" and record.get("url") not in {url for _, url in src}:
+                    raise ValueError("Numeric claim cites a source outside the verified source list.")
+                if record.get("basis") == "measured":
+                    raise ValueError("AI-generated measured performance evidence is not authorized; provide real experiment results.")
+                evidence.append(record)
+    plan["numericEvidence"] = evidence
     try:
         plan = validate_and_polish_plan(k, plan)
     except ValueError as v_err:
@@ -1788,6 +1710,8 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
             raise
     check_topic_relevance(title, plan)
     validate_plan_v4_guards(plan, k)
+    from portal.pdf_engine.semantic_v9 import validate_semantics
+    validate_semantics(plan)
     return plan
 
 

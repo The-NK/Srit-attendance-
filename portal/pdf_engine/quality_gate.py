@@ -1444,6 +1444,8 @@ def audit_pdf_bytes(
         _audit_contents(pages, errors, warnings)
     if plan:
         _audit_plan_content(pages, plan, detected_kind, errors)
+        from portal.pdf_engine.semantic_v9 import semantic_issues
+        errors.extend(semantic_issues(plan))
 
     sink = errors if strict_fill else warnings
     page_metrics: list[dict[str, Any]] = []
