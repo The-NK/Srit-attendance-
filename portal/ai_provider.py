@@ -504,7 +504,7 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                         break
                     if resp is None:
                         last_error = AIProviderError(
-                            "AI servers are momentarily busy due to high demand. Your inputs are saved — please retry in 15 seconds.",
+                            router.availability_message(),
                             "AI_HIGH_DEMAND",
                             503,
                         )
@@ -518,21 +518,17 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                         detail or "no detail",
                     )
                     if resp.status_code == 429:
-                        last_error = AIProviderError(
-                            "AI provider rate limit reached during peak student traffic. Your inputs are saved — please retry in 20 seconds.",
-                            "AI_RATE_LIMIT",
-                            429,
-                        )
-                        continue
-                    if resp.status_code in TRANSIENT_STATUS_CODES:
-                        last_error = AIProviderError(
-                            "AI servers are temporarily experiencing high demand. Your inputs are saved — please retry in 15 seconds.",
-                            "AI_HIGH_DEMAND",
-                            503,
-                        )
-                        continue
-                    suffix = f" ({detail})" if detail else ""
-                    raise AIProviderError(f"AI provider returned HTTP {resp.status_code}{suffix}.", "AI_UPSTREAM_ERROR", 502)
+                        last_error = AIProviderError("Gemini rate limit reached. " + router.availability_message(),
+                                                     "AI_RATE_LIMIT", 429)
+                    elif resp.status_code == 403:
+                        last_error = AIProviderError("Gemini denied access. The portal administrator needs to check permissions and billing.",
+                                                     "AI_PERMISSION", 503)
+                    elif resp.status_code == 400:
+                        last_error = AIProviderError("Gemini rejected the request format. The portal administrator needs to check model settings.",
+                                                     "AI_BAD_REQUEST", 502)
+                    else:
+                        last_error = AIProviderError(router.availability_message(), "AI_UNAVAILABLE", 503)
+                    continue
                 else:
                     resp, used_key = await _call_openai_resilient(
                         client, system_prompt, user_prompt, openai_model, retry_rounds=2, total_budget=total_budget

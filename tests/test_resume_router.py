@@ -199,3 +199,23 @@ def test_deadline(monkeypatch):
     with pytest.raises(ai_provider.AIProviderError) as error:
         asyncio.run(ai_provider._call_llm_json("system", "user", timeout=0.01))
     assert error.value.code == "AI_TIMEOUT"
+
+
+def test_retired_lite_excluded_and_replacement_used(monkeypatch):
+    router = Router()
+    assert "gemini-2.5-flash-lite" not in router.allowed
+    router.allowed &= {"gemini-helium", "gemini-3.5-flash-lite"}
+    post = AsyncMock(side_effect=[response(404), response(200)])
+    assert asyncio.run(run(router, post))[2] == "gemini-3.5-flash-lite"
+    assert "gemini-helium" not in router.allowed
+
+
+def test_retry_window_uses_first_eligible_model(monkeypatch):
+    router = Router()
+    monkeypatch.setattr("portal.gemini_router.time.monotonic", lambda: 100)
+    for h in router.health.values():
+        h.cooldown_until = 3700
+    router.health["gemini-helium"].cooldown_until = 143
+    assert "43 seconds" in router.availability_message()
+    router.allowed.clear()
+    assert "administrator" in router.availability_message()

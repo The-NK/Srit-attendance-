@@ -1,4 +1,4 @@
-import asyncio, copy, logging, time
+import asyncio, copy, logging, math, time
 from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
 import httpx
@@ -7,9 +7,10 @@ log = logging.getLogger("srit-portal.ai")
 MODELS = (
     "gemini-helium",
     "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
     "gemini-3-flash-preview",
     "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
+
 )
 
 
@@ -94,6 +95,18 @@ class Router:
         ):
             log.warning("Model discovery unavailable, retaining last allowlist")
 
+    def availability_message(self):
+        now = time.monotonic()
+        if not self.allowed:
+            return "No supported Gemini model is available. The portal administrator needs to check model access."
+        choices = [self.health[m] for m in self.allowed]
+        if any(h.probing for h in choices):
+            return "Gemini is checking model availability. Please retry shortly."
+        wait = math.ceil(min(h.cooldown_until for h in choices) - now)
+        if wait > 0:
+            return f"Gemini models are temporarily unavailable. The next retry window opens in {wait} seconds."
+        return "Gemini did not complete this request. Please retry to resume generation."
+
     async def run(self, keys, gateways, body, post, tune):
         last = (None, "", "", keys[0])
         count = 0
@@ -159,6 +172,8 @@ class Router:
                         except (ValueError, TypeError, OverflowError):
                             pass
                     elif code == 404:
+                        # A listed model may still be unavailable to this account.
+                        self.allowed.discard(model)
                         delay = 3600
                     break
             except (httpx.HTTPError, TimeoutError):
