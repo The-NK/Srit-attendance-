@@ -139,10 +139,10 @@ def er_geometry(items: dict, vh: float = 186.0) -> tuple[list[tuple[float, float
             y_bot = bottom_pad
             y_top = bottom_pad + bh + lane_y
             return [(20.0, y_top), (268.0, y_top), (144.0, y_bot)], bw, bh
-        bw = 128.0
+        bw = 112.0
         bh = min(usable_h - 8.0, 96.0 if has_attrs else 68.0)
         py = bottom_pad + (usable_h - bh) / 2.0
-        return [(16.0, py), (166.0, py), (316.0, py)], bw, bh
+        return [(12.0, py), (174.0, py), (336.0, py)], bw, bh
     if n == 4:
         bw = 174.0
         lane_y = 28.0
@@ -151,12 +151,12 @@ def er_geometry(items: dict, vh: float = 186.0) -> tuple[list[tuple[float, float
         y_top = bottom_pad + bh + lane_y
         return [(18.0, y_top), (268.0, y_top), (18.0, y_bot), (268.0, y_bot)], bw, bh
     # 5 or 6 entities in a clean 2x3 grid
-    bw = 126.0
+    bw = 112.0
     lane_y = 28.0
     bh = min((usable_h - lane_y) / 2.0, 84.0 if has_attrs else 64.0)
     y_bot = bottom_pad
     y_top = bottom_pad + bh + lane_y
-    xs = [16.0, 167.0, 318.0]
+    xs = [12.0, 174.0, 336.0]
     coords = [(xs[0], y_top), (xs[1], y_top), (xs[2], y_top), (xs[0], y_bot), (xs[1], y_bot)]
     if n == 6:
         coords.append((xs[2], y_bot))
@@ -486,6 +486,9 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
                 for z in attr_lines:
                     txt(px + bw / 2, ay, z, 10, S_c, "Sans")
                     ay -= 11
+        # Reserve the center lane for long cross-column connections.
+        crossing = any(abs(coords[e["from"]][0] - coords[e["to"]][0]) > 300
+                       and coords[e["from"]][1] != coords[e["to"]][1] for e in links)
         for edge in links:
             a, b = edge["from"], edge["to"]
             ax, ay = coords[a]
@@ -510,9 +513,9 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
                     crows_foot(u, ly, -1, 0, S_c)
                 if many_right:
                     crows_foot(v, ly, 1, 0, S_c)
-                txt((u + v) / 2.0, ly + 6, card, 10, T_c, "SansB")
+                txt((u + v) / 2.0, ly - 14, card, 10, T_c, "SansB")
                 if rel_label:
-                    txt((u + v) / 2.0, ly - 13, wrap(rel_label, "Sans", 10, max(36, v - u - 4), 1)[0], 10, S_c, "Sans")
+                    txt((u + v) / 2.0, ly + 7, wrap(rel_label, "Sans", 10, v - u - 4, 1)[0], 10, S_c, "Sans")
             elif abs(ax - bx) < 1.0:
                 # Vertical connector
                 if ay < by:
@@ -522,14 +525,19 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
                     u, v = by + bh, ay
                     many_bot, many_top = many_at_b, many_at_a
                 lx = ax + bw / 2.0
-                line(lx, u, lx, v, S_c, 1.3)
+                if crossing:
+                    mid = (u + v) / 2
+                    line(lx, u, lx, mid - 3, S_c, 1.3)
+                    line(lx, mid + 3, lx, v, S_c, 1.3)
+                else:
+                    line(lx, u, lx, v, S_c, 1.3)
                 if many_bot:
                     crows_foot(lx, u, 0, -1, S_c)
                 if many_top:
                     crows_foot(lx, v, 0, 1, S_c)
-                txt(lx + 22, (u + v) / 2.0 - 3.5, card, 10, T_c, "SansB")
+                txt(lx + 22, (u + v) / 2.0 + (4 if crossing else -3.5), card, 10, T_c, "SansB")
                 if rel_label:
-                    txt(lx - 10, (u + v) / 2.0 - 3.5, wrap(rel_label, "Sans", 10, 74, 1)[0], 10, S_c, "Sans", "right")
+                    txt(lx - 10, (u + v) / 2.0 + (4 if crossing else -3.5), wrap(rel_label, "Sans", 10, 74, 1)[0], 10, S_c, "Sans", "right")
             else:
                 # Clean orthogonal elbow connector for 3-entity triangle or diagonal link
                 if ay > by:
@@ -538,18 +546,21 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
                 else:
                     top_x, top_y, bot_x, bot_y = bx, by, ax, ay
                     many_top, many_bot = many_at_b, many_at_a
-                sx = top_x + bw / 2.0
-                sy = top_y
-                ex = bot_x if sx < bot_x else (bot_x + bw if sx > bot_x + bw else bot_x + bw / 2.0)
-                ey = bot_y + bh / 2.0 if ex in (bot_x, bot_x + bw) else bot_y + bh
-                mid_y = ey if ex in (bot_x, bot_x + bw) else (sy + ey) / 2.0
-                path([(sx, sy), (sx, mid_y), (ex, ey)], S_c, 1.3)
+                # Route across the inter-row lane, never through an unrelated card.
+                direction = 1 if bot_x > top_x else -1
+                sx = top_x + bw / 2 + direction * 18
+                ex = bot_x + bw / 2 - direction * 18
+                ey = bot_y + bh
+                mid = (top_y + ey) / 2
+                path([(sx, top_y), (sx, mid), (ex, mid), (ex, ey)], S_c, 1.3)
                 if many_top:
-                    crows_foot(sx, sy, 0, 1, S_c)
+                    crows_foot(sx, top_y, 0, 1, S_c)
                 if many_bot:
-                    crows_foot(ex, ey, 1 if ex == bot_x else -1, 0, S_c)
-                lbl_x = sx + (18 if sx < ex else -18)
-                txt(lbl_x, (sy + mid_y) / 2.0 - 3.5, card, 10, T_c, "SansB")
+                    crows_foot(ex, ey, 0, -1, S_c)
+                center = sx + direction * 60 if abs(ex - sx) > 250 else (sx + ex) / 2
+                txt(center, mid - 11, card, 10, T_c, "SansB")
+                if rel_label:
+                    txt(center, mid + 4, wrap(rel_label, "Sans", 10, abs(ex - sx) - 8, 1)[0], 10, S_c, "Sans")
 
     elif key == "architecture":
         if isinstance(items, dict):

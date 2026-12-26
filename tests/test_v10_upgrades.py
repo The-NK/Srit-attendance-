@@ -192,7 +192,7 @@ class TestV10Upgrades(unittest.TestCase):
                 "p",
                 "Illustrative thermal monitoring records steady-state temperatures of 38.0 deg C at 25% load, "
                 "49.5 deg C at 50% load, 62.0 deg C at 75% load, and 76.5 deg C at 100% load. "
-                "Figure 2 plots this illustrative curve alongside the exact policy values.",
+                "The curve connects assumed operating points. No test rig was used. Compare steady readings only after the enclosure has reached thermal equilibrium.",
             ),
             line_blk,
             ("h", "Benefits"),
@@ -200,10 +200,17 @@ class TestV10Upgrades(unittest.TestCase):
                 "p",
                 "Pairing state-transition rules with a clear thermal-response trend lets engineers verify operating "
                 "margins visually before commissioning hardware. Separating assumed illustrative points from live sensor "
-                "telemetry keeps design calculations transparent and directly reproducible [2, 3].",
+                "telemetry keeps design calculations transparent and directly reproducible [2, 3]. A technician could repeat the sequence in descending load order to check whether heat retained in the enclosure affects the result. Keep the fan setting and ambient temperature constant across both runs. A difference at the same load would justify checking the settling time before fitting a thermal model.",
             ),
         ]
         plan["body"][5] = (plan["body"][5][0], plan["body"][5][1], p7)
+        with self.assertRaisesRegex(ValueError, "Line chart requires evidence"):
+            validate_and_polish_plan("caseStudy", copy.deepcopy(plan))
+        plan["numericEvidence"] = [
+            dict(value=t, unit="deg C", basis="illustrative", inputs=f"Load {load}%",
+                 derivation="Assumed junction temperature for this load point.")
+            for load, t in [(25, 38), (50, 49.5), (75, 62), (100, 76.5)]
+        ]
         plan = validate_and_polish_plan("caseStudy", plan)
 
         for style in ("modern", "classic", "original"):
@@ -433,7 +440,8 @@ class TestV10Upgrades(unittest.TestCase):
                         "Clear state boundaries allow commissioning engineers to audit every switching decision without relying on unverified empirical bench claims.",
                         "Every operating state declares explicit entry triggers, permitted actions, and safe recovery criteria before energization begins [2]. "
                         "Distinguishing temporary voltage dips from sustained grid faults protects community microgrids against cascading outages during storm events.",
-                        "The review follows each logical transition from initial grid sensing through operator reset documentation so protection relays and firmware teams share one consistent control specification.",
+                        "The review follows each logical transition from initial grid sensing through operator reset documentation so protection relays and firmware teams share one consistent control specification. "
+                        "An operator reviewing a restart needs the original alarm and the condition that cleared it. A display showing only the present voltage conceals the sequence that prompted the shutdown.",
                     ]
                 ],
                 1: [
@@ -443,7 +451,9 @@ class TestV10Upgrades(unittest.TestCase):
                         "Separating ride-through from permanent lockout ensures momentary voltage depressions do not trigger needless blackouts across hospital or campus microgrids [2]. "
                         "Once a disturbance clears cleanly, the inverter resumes normal synchronization while retaining a logged disturbance record.",
                         "If a fault persists beyond the allowed ride-through window, the controller latches into trip isolation and requires deliberate manual verification before reclosing. "
-                        "This qualitative architecture establishes logical safety invariants prior to hardware-in-the-loop timing calibration.",
+                        "This qualitative architecture establishes logical safety invariants prior to hardware-in-the-loop timing calibration. Consider a feeder that recovers just as a trip is latched. The event log must retain the trip cause even after the voltage returns to normal. A reviewer can replay both event orders and compare the final mode, the stored cause and the operator acknowledgement required to leave isolation. "
+                        "A loss of telemetry also matters. An absent reading must remain distinguishable from a healthy signal so a communication failure cannot be interpreted as recovery. "
+                        "To make the distinction visible, the display can show the last valid sample alongside a separate validity indicator. The operator then has a reason to request a fresh observation before accepting the reported condition.",
                     ]
                 ],
                 2: [
@@ -453,17 +463,22 @@ class TestV10Upgrades(unittest.TestCase):
                         "Without explicit lockout discipline, automatic reclosing after a persistent phase fault can stress transformers and endanger maintenance personnel inspecting downed conductors. "
                         "Formalizing guard predicates removes hidden race conditions between phase-locked loops and overcurrent relays.",
                         "A qualitative state specification cannot replace laboratory fault-current testing, yet it eliminates ambiguous transition paths early in firmware review [2]. "
-                        "Clear state naming also simplifies incident logs when operators reconstruct feeder trips after severe weather.",
+                        "Clear state naming also simplifies incident logs when operators reconstruct feeder trips after severe weather. "
+                        "Consider a campus feeder where a large pump starts while the protection relay is awaiting confirmation from an upstream breaker. A dip alone can justify temporary support. A separate fault indication changes the decision even when the voltage trace looks identical. Keep both inputs in the event record so reviewers can distinguish these cases. A technician should also be able to identify who cleared a trip and which inspection supported the decision. Recording only the last mode would lose that history. The table therefore describes permitted exits as well as entry conditions. "
+                        "Use the exit column to construct a negative test for each mode. Withhold the required signal and observe whether the mode persists. An unexpected exit indicates a missing guard even if every intended path succeeds during normal operation.",
                     ]
                 ],
                 3: [
                     [
                         "The primary objective is to define a deterministic transition function mapping every sensed feeder condition to exactly one valid operating mode [1]. "
-                        "The secondary objective is to prove that fault isolation strictly overrides ride-through whenever simultaneous flags arrive.",
+                        "The secondary objective is to prove that fault isolation strictly overrides ride-through whenever simultaneous flags arrive. "
+                        "A useful acceptance check begins in normal service and presents a sag and a confirmed fault together. The controller should select trip immediately. Removing the fault on the next scan should leave the recorded state unchanged until clearance is authorized. This second observation tests memory across scans. A rule based solely on current inputs would incorrectly restore service. Repeat the exercise with the controller initially supporting a dip to check whether the same priority applies during recovery.",
                     ],
                     [
                         "The scope covers logical mode transitions, guard precedence, and operator lockout rules for a single grid-following inverter node [2]. "
-                        "Thermal heatsink sizing, pulse-width modulation switching losses, and utility protection coordination studies lie outside this qualitative model and require dedicated hardware validation.",
+                        "Thermal heatsink sizing, pulse-width modulation switching losses, and utility protection coordination studies lie outside this qualitative model and require dedicated hardware validation. "
+                        "The example assumes a separate supervisor checks synchronization and operator clearance. Its reset signal denotes a completed review. The transition routine sees a snapshot of the signals at the start of each scan. Changes during that scan are queued for the following decision. This convention lets a reviewer reproduce the sequence using a paper trace before evaluating the implementation. "
+                        "The reviewer should mark a discrepancy at the first divergent scan. Later transitions depend on the stored state and may simply propagate that earlier mistake. Preserve the input snapshot with the expected output to create a repeatable regression case. A separate review must determine whether the physical sensors provide those inputs quickly enough. These logical checks establish no timing guarantee.",
                     ],
                 ],
                 4: [
@@ -472,7 +487,9 @@ class TestV10Upgrades(unittest.TestCase):
                         "Figure 2 traces the four-stage verification sequence from signal sampling through guard evaluation, state selection, and immutable event logging.",
                         "Each candidate input combination is checked against the state table to confirm total coverage and zero conflicting outgoing transitions [2]. "
                         "Priority ordering ensures confirmed fault flags always dominate momentary sag indicators regardless of polling order.",
-                        "Finally, structured walkthroughs review manual reset preconditions so maintenance crews verify feeder clearance before clearing a latched trip condition.",
+                        "Finally, structured walkthroughs review manual reset preconditions so maintenance crews verify feeder clearance before clearing a latched trip condition. "
+                        "For each walkthrough, write the initial mode and the expected destination before running the controller. Swap the order in which the test harness presents the sag and fault inputs while preserving their sampled values. Compare the resulting log entries with the prediction. If the destinations differ, inspect the sampling boundary for an update that occurred mid-scan. This procedure distinguishes an ordering defect from a change in the input itself. "
+                        "Test reset independently by requesting clearance while a fault is still present. The acceptance record should show why that request was refused. Repeat after clearance to verify that the implementation also permits a valid exit.",
                     ]
                 ],
                 5: [
@@ -481,14 +498,18 @@ class TestV10Upgrades(unittest.TestCase):
                         "Figure 3 contrasts continuous ride-through support against immediate protective isolation across stability and safety dimensions.",
                         "Operational benefits include fewer nuisance feeder dropouts during brief voltage dips, transparent audit logs for utility inspectors, and simpler firmware testing across protection states [2]. "
                         "Engineers can trace every logged state change directly back to a single documented guard rule.",
-                        "Because logical soundness is proven independently of feeder impedance, the same finite-state core transfers cleanly across residential and campus microgrid controllers once site-specific relay thresholds are calibrated in the laboratory.",
+                        "Because logical soundness is proven independently of feeder impedance, the same finite-state core transfers cleanly across residential and campus microgrid controllers once site-specific relay thresholds are calibrated in the laboratory. "
+                        "The comparison highlights a tradeoff for the operator. Support preserves continuity during a brief disturbance but requires reliable detection of recovery. Isolation gives a clear boundary for inspection while delaying restoration. The event record should explain which consideration determined the selected response. "
+                        "For example, a record that lists the fault input alongside a pending recovery request explains why the operator saw a shutdown despite voltage recovery. This makes the priority rule visible during later review.",
                     ]
                 ],
                 6: [
                     [
                         "Field deployment faces noisy voltage sensors, contact bounce, and ambiguous operator handoffs across shifts [1]. "
                         "Table 2 pairs each practical obstacle with an engineering safeguard that preserves deterministic switching behavior.",
-                        "Debounce filters and hysteresis bands stop borderline feeder fluctuations from causing rapid oscillation between normal and ride-through modes [2].",
+                        "Debounce filters and hysteresis bands stop borderline feeder fluctuations from causing rapid oscillation between normal and ride-through modes [2]. "
+                        "A shift change creates a different risk. A relief operator may see an inactive alarm without knowing that a physical inspection remains outstanding. Keep the trip identifier on the handover form until the authorized reviewer signs the clearance. The incoming operator can then trace any pending request to the relevant inspection. "
+                        "As a final check, ask the next shift to reconstruct the sequence from the handover record alone. Missing timestamps or uncertain equipment identifiers should prompt a correction before the record is archived.",
                     ],
                     [
                         "In conclusion, modeling microgrid inverter protection as an explicit three-state protocol eliminates ambiguous fault responses while keeping ride-through and trip isolation cleanly separated [1, 2]. "
@@ -542,8 +563,8 @@ class TestV10Upgrades(unittest.TestCase):
                         sec_obj = {"heading": req_name, "paragraphs": paras, "equation": ""}
                         if pid == 3 and ri == 0:
                             sec_obj["code"] = (
-                                "def next_state(state, sag, fault):\n"
-                                "    if fault:\n"
+                                "def next_state(state, sag, fault, reset):\n"
+                                "    if fault or (state == 'TRIP' and not reset):\n"
                                 "        return 'TRIP'\n"
                                 "    return 'RIDE_THRU' if sag else 'NORMAL'"
                             )
