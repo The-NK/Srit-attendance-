@@ -186,10 +186,15 @@ def normalize_math_and_prose(
     s = re.sub(r"_\{([^}]+)\}", r"\1", s)
     s = re.sub(r"\^\{([^}]+)\}", r"^\1", s)
     if "://" not in s:
-        s = re.sub(r"(?<![A-Za-z0-9])([A-Za-zα-ωΑ-Ω])_([A-Za-z][A-Za-z0-9]{0,6})\b", r"\1(\2)", s)
+        s = re.sub(r"(?<![A-Za-z0-9_])([A-Za-zα-ωΑ-Ω])_([A-Za-z][A-Za-z0-9]{0,16})(?![A-Za-z0-9_])", r"\1(\2)", s)
         s = re.sub(
-            r"\b([A-Za-z]{2,})_([A-Za-z0-9]+)\b",
+            r"\b([A-Za-z]{2,})_([A-Za-z0-9]+)(?![A-Za-z0-9_])",
             lambda m: f"{m.group(1)}({m.group(2)})" if len(m.group(1)) <= 3 and len(m.group(2)) <= 3 else f"{m.group(1)} {m.group(2)}",
+            s,
+        )
+        s = re.sub(
+            r"\b([A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+)\b",
+            lambda m: m.group(1).replace("_", " "),
             s,
         )
     s = re.sub(

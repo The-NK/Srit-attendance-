@@ -247,6 +247,12 @@ class V8RegressionTests(unittest.TestCase):
         self.assertNotIn("maxa", eq1)
         self.assertIn("max(a)", eq2)
 
+        eq3 = normalize_math_and_prose("T = C_access + C_join + I_overhead for order_item_id", equation=True)
+        self.assertIn("C(access)", eq3)
+        self.assertIn("I(overhead)", eq3)
+        self.assertIn("order item id", eq3)
+        self.assertNotIn("_", eq3)
+
         prose = normalize_math_and_prose(
             "This seminar report evaluates navigation while this mini project validates safety.",
             kind="caseStudy",

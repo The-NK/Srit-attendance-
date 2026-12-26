@@ -1494,14 +1494,14 @@ async def _execute_render_pipeline(
         sparse_attempts: dict[int, int] = {}
         _sparse_pat = re.compile(r"Page (\d+): sparse(?: or imbalanced)? body")
 
-        for attempt in range(8):
+        for attempt in range(12):
             try:
                 binaries, primary_qa, qa_by_style, strict_audit = await asyncio.to_thread(
                     _render_binaries_sync, d, plan, styles_to_render, pinned_tpl
                 )
                 break
             except _QualityAuditError as qerr:
-                if not used_ai or attempt == 7:
+                if not used_ai or attempt == 11:
                     raise
                 sparse_pages: set[int] = set()
                 all_sparse = True
@@ -1533,7 +1533,7 @@ async def _execute_render_pipeline(
                             continue
                 raise
             except ValueError as err:
-                if not used_ai or attempt == 7:
+                if not used_ai or attempt == 11:
                     raise
                 err_msg = str(err)
                 if not any(tok in err_msg.lower() for tok in ("too long", "overflow", "shorten the opening summary")):
