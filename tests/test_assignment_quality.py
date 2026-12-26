@@ -50,6 +50,8 @@ def test_database_topic_uses_qualitative_worked_example(monkeypatch):
             return [{"text": "Functional dependencies determine candidate keys.",
                      "annotations": [{"type": "url_citation", "title": "Database normalization",
                                       "url": "https://example.org/database"}]}]
+        if payload.get("needReferences"):
+            return {"references": []}
         if "pages" not in payload:
             outlines.append(instruction)
             if len(outlines) == 1:
