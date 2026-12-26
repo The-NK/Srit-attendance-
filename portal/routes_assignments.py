@@ -1536,6 +1536,8 @@ async def _execute_render_pipeline(
                 if not used_ai or attempt == 7:
                     raise
                 err_msg = str(err)
+                if not any(tok in err_msg.lower() for tok in ("too long", "overflow", "shorten the opening summary")):
+                    raise
                 _emit(f"Step 4/4: Tightening page fit (pass {attempt + 1})…", min(94, 88 + attempt))
                 use_ai_here = ai_overflow_repairs < 2
                 repaired = await repair_length_async(

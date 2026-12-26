@@ -256,6 +256,46 @@ class V8RegressionTests(unittest.TestCase):
         self.assertNotIn("seminar report", prose.lower())
         self.assertNotIn("mini project", prose.lower())
 
+    def test_database_and_logic_glyphs_supported_by_bundled_fonts(self):
+        from portal.pdf_engine.quality_gate import normalize_math_and_prose
+        from portal.pdf_engine.report import require_glyphs
+
+        sample = "∀ X ⊆ R, F ⊢ X → Y; R₁ ⋈ R₂; 𝔼[R] ≅ 10.5; A ↦ B ⟹ C ⟺ D"
+        cleaned = normalize_math_and_prose(sample, equation=True)
+        self.assertNotIn("∀", cleaned)
+        self.assertNotIn("⊆", cleaned)
+        self.assertNotIn("⋈", cleaned)
+        self.assertIn("→", cleaned)
+        self.assertIn("for all", cleaned)
+        self.assertIn("JOIN", cleaned)
+        # Must pass every bundled Liberation font face without raising Unsupported character
+        for face in ("Ser", "SerB", "It", "Sans", "SansB"):
+            require_glyphs(cleaned, face)
+
+    def test_arithmetic_precision_message_and_bounded_repair(self):
+        from portal.pdf_engine.planner import repair_arithmetic_async
+        from portal.pdf_engine.quality_gate import check_inline_arithmetic
+
+        errs = check_inline_arithmetic("Computed rise: 0.500 × 1000 × tan(12°) = 106.284 m [1].")
+        self.assertEqual(len(errs), 1)
+        self.assertIn("106.278", errs[0])
+
+        plan = {
+            "title": "Applied Trigonometry in Surveying",
+            "body": [("Methodology", "", [("p", "Computed rise: 0.500 × 1000 × tan(12°) = 106.284 m [1].")])],
+            "refs": ["Ghilani and Wolf, Elementary Surveying, Pearson, 2015."],
+        }
+        bad_fix = {"fixes": [{"id": "b0:0", "text": "Computed rise: 0.500 × 1000 × tan(12°) = 106.500 m [1]."}]}
+        with patch("portal.pdf_engine.planner.provider_call", new=AsyncMock(return_value=bad_fix)):
+            self.assertFalse(asyncio.run(repair_arithmetic_async("caseStudy", plan)))
+        self.assertIn("106.284", plan["body"][0][2][0][1])
+
+        good_fix = {"fixes": [{"id": "b0:0", "text": "Computed rise: 0.500 × 1000 × tan(12°) = 106.278 m [1]."}]}
+        with patch("portal.pdf_engine.planner.provider_call", new=AsyncMock(return_value=good_fix)):
+            self.assertTrue(asyncio.run(repair_arithmetic_async("caseStudy", plan)))
+        self.assertIn("106.278", plan["body"][0][2][0][1])
+        self.assertEqual(check_inline_arithmetic(plan["body"][0][2][0][1]), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -31,10 +31,20 @@ GLYPH_MAP = str.maketrans(
     {
         "ᵢ": "i", "ⱼ": "j", "ₖ": "k", "ₙ": "n", "ₘ": "m", "ₓ": "x", "ₐ": "a", "ₑ": "e", "ₒ": "o",
         "ᵣ": "r", "ₜ": "t", "ᵤ": "u", "ᵥ": "v",
+        "₊": "+", "₋": "-", "₌": "=", "₍": "(", "₎": ")",
         "⁰": "0", "⁺": "+", "⁻": "-", "⁼": "=", "⁽": "(", "⁾": ")",
-        "∏": "Π", "∙": "·", "⋅": "·", "∗": "*", "⇒": "=>",
-        "≪": "<<", "≫": ">>", "∇": "grad ", "℃": "°C", "ℝ": "R", "∠": "angle ", "⊥": "perp ",
-        "∥": "||", "∴": "so ", "∵": "since ", "∧": " and ", "∨": " or ", "⊕": "(+)", "⊗": "(x)",
+        "∏": "Π", "∙": "·", "⋅": "·", "∗": "*", "⇒": "=>", "⇐": "<=",
+        "↦": "→", "⟹": "=>", "⟺": "<=>", "≅": "≈", "≃": "≈",
+        "∀": "for all ", "∋": " contains ", "∌": " not contains ",
+        "⊂": " subset ", "⊃": " superset ", "⊄": " not subset ", "⊅": " not superset ",
+        "⊆": " subseteq ", "⊇": " superseteq ", "⊈": " not subseteq ", "⊉": " not superseteq ",
+        "⊢": " |- ", "⊨": " |= ", "⊤": "True",
+        "⋈": " JOIN ", "⋉": " LJOIN ", "⋊": " RJOIN ",
+        "⟕": " LEFT JOIN ", "⟖": " RIGHT JOIN ", "⟗": " FULL JOIN ",
+        "≪": "<<", "≫": ">>", "∇": "grad ", "℃": "°C",
+        "ℝ": "R", "ℚ": "Q", "ℂ": "C", "ℙ": "P", "𝔼": "E",
+        "∠": "angle ", "⊥": "perp ", "∥": "||", "∴": "so ", "∵": "since ",
+        "∧": " and ", "∨": " or ", "⊕": "(+)", "⊗": "(x)", "⊙": "(.)", "⊖": "(-)",
         "‐": "-", "‑": "-", "‒": "-", "―": "—", "\u00a0": " ", "\u2009": " ", "\u202f": " ", "\u200b": "",
     }
 )
@@ -50,6 +60,11 @@ _BACKSLASH_TOKENS: tuple[tuple[str, str], ...] = (
     (r"omega", "ω"), (r"Omega", "Ω"), (r"mu", "μ"), (r"pi", "π"),
     (r"times", "×"), (r"cdot", "·"), (r"div", "÷"), (r"pm", "±"), (r"infty", "∞"),
     (r"leq?", "≤"), (r"geq?", "≥"), (r"neq?", "≠"), (r"approx", "≈"),
+    (r"forall", "for all "), (r"exists", "∃"),
+    (r"subseteq", " subseteq "), (r"supseteq", " superseteq "),
+    (r"subset", " subset "), (r"supset", " superset "),
+    (r"bowtie", " JOIN "), (r"vdash", " |- "), (r"models", " |= "),
+    (r"mapsto", "→"), (r"implies", "=>"), (r"iff", "<=>"),
     (r"notin", " not in "), (r"in", " in "),
 )
 
@@ -501,7 +516,8 @@ def check_inline_arithmetic(text: Any) -> list[str]:
             stated = float(rhs_norm)
             decimals = len(rhs_norm.split(".")[1]) if "." in rhs_norm else 0
             if abs(flt_val - stated) > 0.5 * 10 ** (-decimals) * (1 + 1e-9) + 1e-12:
-                errors.append(f'Arithmetic mismatch: "{lhs.strip()} = {rhs_s}" (exact value is {flt_val:.{max(decimals, 3) + 1}g}).')
+                exact_str = f"{flt_val:.{max(decimals, 2)}f}" if abs(flt_val) >= 1e-3 else f"{flt_val:.{max(decimals, 3) + 1}g}"
+                errors.append(f'Arithmetic mismatch: "{lhs.strip()} = {rhs_s}" (exact value is {exact_str}).')
     return errors
 
 
