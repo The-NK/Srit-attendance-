@@ -20,6 +20,29 @@ jobs:
       - name: Render synthetic reports
         if: success() || failure()
         run: python scripts/generate_samples.py
+      - name: Review synthetic proof sheets
+        if: success() || failure()
+        run: |
+          python - <<'PY'
+          import base64, io, math
+          from pathlib import Path
+          from PIL import Image
+          import pypdfium2 as pdfium
+          for pdf in sorted(Path("samples_out/pdf_v2").glob("*.pdf")):
+              doc = pdfium.PdfDocument(pdf)
+              sheet = Image.new("RGB", (4*256, math.ceil(len(doc)/4)*360), "#bbbbbb")
+              for i, pg in enumerate(doc):
+                  bmp = pg.render(scale=0.42)
+                  sheet.paste(bmp.to_pil(), ((i%4)*256+3, (i//4)*360+3))
+                  bmp.close()
+                  pg.close()
+              buf = io.BytesIO()
+              sheet.save(buf, "JPEG", quality=72)
+              encoded = base64.b64encode(buf.getvalue()).decode("ascii")
+              for start in range(0, len(encoded), 6000):
+                  print("PROOF", pdf.stem, encoded[start:start+6000])
+              doc.close()
+          PY
       - uses: actions/upload-artifact@v4
         if: success() || failure()
         with:

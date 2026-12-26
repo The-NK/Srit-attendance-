@@ -1,5 +1,5 @@
 """Native vector artwork in points, with one coordinate system per figure."""
-from math import cos, pi, radians, sin, tan
+from math import isfinite, cos, pi, radians, sin, tan
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import simpleSplit
 
@@ -42,6 +42,18 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
         c.setFont(font, size)
         c.setFillColor(HexColor(col))
         getattr(c, {"center": "drawCentredString", "left": "drawString", "right": "drawRightString"}[align])(tx, ty, s)
+
+    def fitted_lines(value, font, preferred, width, count, minimum=7):
+        value = str(value).strip()
+        size = preferred
+        while size >= minimum:
+            lines = simpleSplit(value, font, size, width)
+            if lines and len(lines) <= count and all(c.stringWidth(row, font, size) <= width for row in lines):
+                return lines, size
+            if size == minimum:
+                break
+            size = max(minimum, size - 0.3)
+        raise ValueError(f"Diagram label does not fit. Please shorten “{value}”.")
 
     def dot(dx, dy, col=t_col, r=3):
         c.setFillColor(HexColor(col))
@@ -177,11 +189,9 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
                 path([(x2 - 6, 121), (x2, 117), (x2 - 6, 113)], t_col, 1.5)
             dot(mid, 117, t_col if i else n_col, 16)
             txt(mid, 113, str(i + 1), 11, "#ffffff", "SansB")
-            words = simpleSplit(str(s), "SansB", 10.5, width - 9)
-            if len(words) > 4 or any(c.stringWidth(z, "SansB", 10.5) > width - 4 for z in words):
-                raise ValueError("Shorten the diagram labels and retry.")
+            words, label_size = fitted_lines(s, "SansB", 10.5, width - 9, 4)
             for j, z in enumerate(words):
-                txt(mid, 79 - 14 * j, z, 10.5, n_col, "SansB")
+                txt(mid, 79 - 14 * j, z, label_size, n_col, "SansB")
     elif key == "architecture":
         if isinstance(items, dict):
             blocks = items.get("blocks", [])
@@ -194,8 +204,8 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
         if not (3 <= len(blocks) <= 4):
             raise ValueError("Architecture diagram requires 3 to 4 stages.")
         h_str = str(header).strip()
-        hs = min(10.2, 10.2 * 415 / max(1, c.stringWidth(h_str, "SansB", 10.2)))
-        txt(20, 156, h_str, max(7.6, hs), n_col, "SansB", "left")
+        _, hs = fitted_lines(h_str, "SansB", 10.2, 415, 1, 7.6)
+        txt(20, 156, h_str, hs, n_col, "SansB", "left")
         line(20, 148, 440, 148, l_col, 0.8)
         n = len(blocks)
         gap = 14
@@ -209,21 +219,13 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
             box(bx, by, bw, bh, card_col, l_col, 0.9, r=5)
             box(bx, by + bh - 18, bw, 18, accent)
             txt(bx + bw / 2, by + bh - 12.5, f"STAGE {i + 1}", 7.8, "#FFFFFF", "SansB")
-            t_sz = 9.4
-            ls = simpleSplit(str(title_s).strip(), "SansB", t_sz, bw - 12)
-            while (len(ls) > 2 or any(c.stringWidth(z, "SansB", t_sz) > bw - 8 for z in ls)) and t_sz > 7.4:
-                t_sz -= 0.5
-                ls = simpleSplit(str(title_s).strip(), "SansB", t_sz, bw - 12)
-            for j, z in enumerate(ls[:2]):
-                txt(bx + bw / 2, by + 45 - j * 11.5, z, t_sz, n_col, "SansB")
+            ls, t_sz = fitted_lines(title_s, "SansB", 9.4, bw - 10, 2)
+            for j, z in enumerate(ls):
+                txt(bx + bw / 2, by + 50 - j * 11, z, t_sz, n_col, "SansB")
             if sub_s:
-                s_sz = 7.8
-                sl = simpleSplit(str(sub_s).strip(), "Sans", s_sz, bw - 12)
-                while (len(sl) > 2 or any(c.stringWidth(z, "Sans", s_sz) > bw - 8 for z in sl)) and s_sz > 6.6:
-                    s_sz -= 0.4
-                    sl = simpleSplit(str(sub_s).strip(), "Sans", s_sz, bw - 12)
-                for j, z in enumerate(sl[:2]):
-                    txt(bx + bw / 2, by + 20 - j * 9.2, z, s_sz, s_col, "Sans")
+                sl, s_sz = fitted_lines(sub_s, "Sans", 7.8, bw - 10, 3)
+                for j, z in enumerate(sl):
+                    txt(bx + bw / 2, by + 26 - j * 9.2, z, s_sz, s_col, "Sans")
             if i < n - 1:
                 ax1 = bx + bw + 2
                 ax2 = bx + bw + gap - 2
@@ -235,7 +237,7 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
         path([(rx2, 52), (rx2, 27), (rx1, 27), (rx1, 49)], s_col, 1.2)
         path([(rx1 - 3.5, 44.5), (rx1, 50), (rx1 + 3.5, 44.5)], s_col, 1.2)
         fb_str = str(fb).strip()
-        fb_sz = min(8.4, 8.4 * 230 / max(1, c.stringWidth(fb_str, "SansB", 8.4)))
+        _, fb_sz = fitted_lines(fb_str, "SansB", 8.4, min(240, rx2 - rx1 - 24), 1)
         fb_w = min(260, c.stringWidth(fb_str, "SansB", max(7.0, fb_sz)) + 16)
         box(230 - fb_w / 2, 20, fb_w, 14, f_col)
         txt(230, 24, fb_str, max(7.0, fb_sz), t_col, "SansB")
@@ -246,40 +248,34 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
         if not (3 <= len(bars) <= 6):
             raise ValueError("Bar chart requires 3 to 6 bars.")
         vals = [float(v) for _, v in bars]
-        vmax = max(vals)
-        vmin = min(vals)
-        lo = 0.0 if (vmin >= 0 and (vmax - vmin) >= vmax * 0.3) else max(0.0, vmin - (vmax - vmin) * 0.25)
-        span = max(1e-6, (vmax - lo) * 1.18)
+        if not all(isfinite(v) and v >= 0 for v in vals):
+            raise ValueError("Bar charts require finite, non-negative values.")
+        lo = 0.0
+        span = (max(vals) or 1.0) * 1.18
         t_str = str(title_s).strip()
-        t_sz = min(10.0, 10.0 * 380 / max(1, c.stringWidth(t_str, "SansB", 10.0)))
-        txt(52, 155, t_str, max(7.8, t_sz), n_col, "SansB", "left")
+        _, t_sz = fitted_lines(t_str, "SansB", 10, 380, 1)
+        txt(52, 155, t_str, t_sz, n_col, "SansB", "left")
         for step_i in range(5):
             gv = lo + span * step_i / 4
             gy = 30 + 106 * step_i / 4
             line(52, gy, 436, gy, l_col, 0.7)
-            lbl = f"{gv:.1f}" if span < 10 else f"{gv:.0f}"
+            lbl = f"{gv:.3g}"
+            fitted_lines(lbl, "Sans", 8.5, 43, 1, 8.5)
             txt(45, gy - 3, lbl, 8.5, s_col, "Sans", "right")
         n = len(bars)
         slot = 376 / n
         bw = min(42, slot * 0.56)
-        any_dec = any(abs(v - round(v)) > 1e-3 for v in vals)
-        two_dec = any(abs(v * 10 - round(v * 10)) > 1e-3 for v in vals)
         for i, (blabel, bval) in enumerate(bars):
             fv = float(bval)
             cx = 58 + slot * (i + 0.5)
-            bh = max(4, (fv - lo) / span * 106)
-            box(cx - bw / 2, 30, bw, bh, o_col if i == hi else t_col)
-            vtxt = f"{fv:.2f}" if two_dec else (f"{fv:.1f}" if any_dec else f"{int(round(fv))}")
-            box(cx - 19, 30 + bh + 3, 38, 11.5, f_col)
-            txt(cx, 30 + bh + 5.5, vtxt, 9.5, n_col, "SansB")
-            # Wrap long x-axis labels cleanly across up to 2 lines (never hard-slice mid-word)
-            b_str = str(blabel).strip()
-            lbl_sz = 8.4
-            lbl_lines = simpleSplit(b_str, "Sans", lbl_sz, slot - 6)
-            while (len(lbl_lines) > 2 or any(c.stringWidth(z, "Sans", lbl_sz) > slot - 4 for z in lbl_lines)) and lbl_sz > 6.8:
-                lbl_sz -= 0.4
-                lbl_lines = simpleSplit(b_str, "Sans", lbl_sz, slot - 6)
-            lbl_lines = lbl_lines[:2]
+            bh = fv / span * 106
+            if bh:
+                box(cx - bw / 2, 30, bw, bh, o_col if i == hi else t_col)
+            vtxt = str(int(fv)) if fv.is_integer() else str(fv)
+            _, value_size = fitted_lines(vtxt, "SansB", 9.5, slot - 8, 1)
+            box(cx - slot / 2 + 2, 30 + bh + 3, slot - 4, 11.5, f_col)
+            txt(cx, 30 + bh + 5.5, vtxt, value_size, n_col, "SansB")
+            lbl_lines, lbl_sz = fitted_lines(blabel, "Sans", 8.4, slot - 6, 2)
             if len(lbl_lines) == 1:
                 txt(cx, 13, lbl_lines[0], lbl_sz, s_col, "Sans")
             else:
@@ -295,17 +291,13 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
             box(px, 16, 200, 144, card_col, l_col, 0.9, r=6)
             box(px, 137, 200, 23, col)
             pt_str = str(pt).strip()
-            pt_sz = min(9.6, 9.6 * 186 / max(1, c.stringWidth(pt_str, "SansB", 9.6)))
+            _, pt_sz = fitted_lines(pt_str, "SansB", 9.6, 186, 1, 7.4)
             txt(px + 100, 144.5, pt_str, max(7.4, pt_sz), "#FFFFFF", "SansB")
             yy = 119
             for pt_s in pts:
                 dot(px + 12, yy + 3, col, 2.6)
-                p_sz = 8.6
-                ls = simpleSplit(str(pt_s).strip(), "Sans", p_sz, 172)
-                while (len(ls) > 2 or any(c.stringWidth(z, "Sans", p_sz) > 174 for z in ls)) and p_sz > 7.2:
-                    p_sz -= 0.4
-                    ls = simpleSplit(str(pt_s).strip(), "Sans", p_sz, 172)
-                for k_l, z in enumerate(ls[:2]):
+                ls, p_sz = fitted_lines(pt_s, "Sans", 8.6, 172, 2)
+                for k_l, z in enumerate(ls):
                     txt(px + 21, yy - k_l * 10.0, z, p_sz, n_col, "Sans", "left")
                 yy -= 27.5
         box(219, 78, 22, 18, f_col)

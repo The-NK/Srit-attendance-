@@ -1,5 +1,7 @@
 """Generate all 9 synthetic SRIT A4 PDF samples (Modern, SRIT Classic, SRIT Original) + PPTX samples and render PNG inspection pages."""
 import io
+import json
+import math
 import sys
 from pathlib import Path
 
@@ -12,6 +14,7 @@ from pypdf import PdfReader
 
 from portal.ai_provider import build_deterministic_ppt_slides
 from portal.pdf_engine.planner import build_offline_example
+from portal.pdf_engine.quality_gate import audit_pdf_bytes
 from portal.pdf_engine.report import STYLES, render as render_pdf_bytes
 from portal.pptx_builder import build_deck_pptx
 
@@ -95,6 +98,7 @@ def main() -> None:
         ("seminar", "Seminar", 9, seminar_photos, [0, 1, 8, 9, 10]),
     ]
 
+    audits = {}
     for kind, prefix, pages, photos, inspect_indices in jobs:
         d_base = {**base, "kind": kind, "pages": pages, "photos": photos}
         plan = build_offline_example(d_base)
@@ -105,7 +109,15 @@ def main() -> None:
             out_pdf.write_bytes(pdf_bytes)
             total = _rasterize_selected_pages(pdf_bytes, PAGES_DIR / f"{prefix.lower()}_{style}", inspect_indices)
             rd = PdfReader(io.BytesIO(pdf_bytes))
+            audit = audit_pdf_bytes(pdf_bytes, expected_pages=pages + math.ceil(len(photos) / 2),
+                                    kind=kind, photo_pages=math.ceil(len(photos) / 2))
+            audits[out_pdf.name] = audit
+            print(out_pdf.name, "minimum body fill", min(audit["fill"].values()), audit["errors"], audit["warnings"])
             print(f"{out_pdf.name:30s} -> {len(rd.pages):2d} pages ({len(pdf_bytes):7d} bytes, rasterized={total})")
+
+    (OUT_DIR / "audit.json").write_text(json.dumps(audits, indent=2), encoding="utf-8")
+    if not all(audit["ok"] for audit in audits.values()):
+        raise ValueError("A generated sample failed the PDF audit.")
 
     # Keep synthetic PPTX sanity check too
     slides_6 = build_deterministic_ppt_slides(
