@@ -266,9 +266,12 @@ class V8RegressionTests(unittest.TestCase):
         from portal.pdf_engine.quality_gate import normalize_math_and_prose
         from portal.pdf_engine.report import require_glyphs
 
-        sample = "∀ X ⊆ R, F ⊢ X → Y; R₁ ⋈ R₂; 𝔼[R] ≅ 10.5; A ↦ B ⟹ C ⟺ D"
+        sample = "∀ X ⊆ R, ∃ Y ≠ ∅, R₁ ∪ R₂ = R, F ⊢ X → Y; R₁ ⋈ R₂; 𝔼[R] ≅ 10.5; x ∈ ℕ ∪ ℤ; A ↦ B ⟹ C ⟺ D; ⟨a,b⟩ ⌊x⌋ ✓ ✗"
         cleaned = normalize_math_and_prose(sample, equation=True)
         self.assertNotIn("∀", cleaned)
+        self.assertNotIn("∪", cleaned)
+        self.assertNotIn("∃", cleaned)
+        self.assertNotIn("∅", cleaned)
         self.assertNotIn("⊆", cleaned)
         self.assertNotIn("⋈", cleaned)
         self.assertIn("→", cleaned)
