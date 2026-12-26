@@ -48,4 +48,4 @@ jobs:
         with:
           name: assignment-pdfs
           path: samples_out/pdf_v2/
-          retention-days: 3
+          retention-days: 14

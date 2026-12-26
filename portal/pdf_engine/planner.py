@@ -1150,15 +1150,31 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
             "(max 32, 68 chars). Use no fillers."
         )
     _emit("Step 2/4: Planning title, abstract, tables & chapter structure…", 22)
-    m = await provider_call(prompt, payload)
-    if not isinstance(m, dict):
-        raise ValueError("Incomplete AI reply. Please regenerate.")
-    abs_paras = _coerce_paragraph_list(m.get("abstract"), max_src, kind=k, strip_abstract_cits=True)
-    con_paras = _coerce_paragraph_list(m.get("conclusion"), max_src, kind=k)
-    if not abs_paras or not con_paras:
-        raise ValueError("Incomplete AI reply. Please regenerate.")
-    m["abstract"] = abs_paras
-    m["conclusion"] = con_paras
+    for attempt in range(2):
+        m = await provider_call(prompt, payload)
+        try:
+            if not isinstance(m, dict):
+                raise ValueError("Incomplete AI reply. Please regenerate.")
+            m["abstract"] = _coerce_paragraph_list(m.get("abstract"), max_src, kind=k, strip_abstract_cits=True)
+            m["conclusion"] = _coerce_paragraph_list(m.get("conclusion"), max_src, kind=k)
+            if not m["abstract"] or not m["conclusion"]:
+                raise ValueError("Incomplete AI reply. Please regenerate.")
+            for paragraph in m["abstract"] + m["conclusion"]:
+                evidence.check(paragraph)
+            if k == "mini":
+                mini_units, mini_abstract_table = project_table(m, report_title=raw)
+                evidence.check_table(mini_abstract_table)
+                for row in mini_units:
+                    evidence.check(" ".join(row))
+            break
+        except ValueError:
+            if attempt:
+                raise
+            prompt += (
+                " Your outline was incomplete or used unsupported claims. Rewrite it qualitatively. "
+                "Use concrete examples without formulas, performance figures or assumed measurements. "
+                "For a mini project include a complete topical glossary and concept comparison table."
+            )
 
     if d["modeInput"] == "title":
         title = d["input"]
@@ -1182,10 +1198,7 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
     seen_table_row_sigs: set[tuple[tuple[str, ...], ...]] = set()
     seen_table_data_rows: set[tuple[str, ...]] = set()
     abstract_table_title = ""
-    mini_units: list[list[str]] = []
-    mini_abstract_table: Optional[tuple[Any, ...]] = None
     if k == "mini":
-        mini_units, mini_abstract_table = project_table(m, report_title=title)
         abstract_table_title = str(mini_abstract_table[3])
         _register_table(mini_abstract_table, seen_table_titles, seen_table_row_sigs, seen_table_data_rows)
 
@@ -1345,13 +1358,25 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
         for sp in batch:
             obj = mapped.get(sp["pageId"])
             secs = obj.get("sections") if isinstance(obj, dict) and isinstance(obj.get("sections"), list) else []
-            if obj is None or len(secs) < len(sp["requirements"]):
+            unsupported = False
+            try:
+                for sec in secs:
+                    if isinstance(sec, dict):
+                        for para in _coerce_paragraph_list(sec.get("paragraphs"), max_src, kind=k):
+                            evidence.check(para)
+                table = _parse_optional_table(obj.get("table")) if obj and sp["includeTable"] else None
+                if table:
+                    evidence.check_table(table)
+            except ValueError:
+                unsupported = True
+            if unsupported or obj is None or len(secs) < len(sp["requirements"]):
                 defective.append(
                     {
                         **sp,
                         "repairNote": (
                             f"CRITICAL: You MUST return pageId={sp['pageId']} with EXACTLY {len(sp['requirements'])} "
-                            f"items in sections matching requirements {sp['requirements']}."
+                            f"items in sections matching requirements {sp['requirements']}. "
+                            "Use a qualitative explanation without unsupported formulas or measurements."
                         ),
                     }
                 )
@@ -1538,7 +1563,6 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
             + [h("References")]
             + [("ref", f"[{i}]", s, url) for i, (s, url) in enumerate(src, 1)]
         )
-        assert mini_abstract_table is not None
         plan: dict[str, Any] = dict(
             title=title,
             titleSuggestion=title_suggestion,
@@ -1561,8 +1585,6 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
     plan = validate_and_polish_plan(k, plan)
     validate_plan_v4_guards(plan, k)
     evidence.check_blocks(plan.get("abstract", []))
-    for row in plan.get("units", []):
-        evidence.check(" ".join(row))
     for _, _, blocks in plan["body"]:
         evidence.check_blocks(blocks)
     return plan

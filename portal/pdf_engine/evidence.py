@@ -46,7 +46,20 @@ class Evidence:
 
     def supports_equation(self, text):
         key = formula_key(text)
-        return bool(key and "=" in key and key in self.formulas)
+        if not key or "=" not in key:
+            return False
+        # Match a complete numeric result, not a prefix of a larger value.
+        return bool(re.search(re.escape(key) + r"(?!\d|\.\d)", self.formulas))
+
+    def supports_bar(self, label, value):
+        # Do not repurpose an unrelated number such as a year or citation.
+        # The first quantity following this label must match the bar.
+        for match in re.finditer(r"(?<!\w)" + re.escape(label) + r"(?!\w)", self.text, re.I):
+            tail = self.text[match.end():match.end() + 48]
+            measurement = _VALUE.search(tail)
+            if measurement and _number(measurement[0]) == value:
+                return True
+        return False
 
     def check(self, text, *, numeric=False):
         text = strip_citations(str(text))
@@ -67,7 +80,7 @@ class Evidence:
         self.check(title)
         for row in rows:
             for header, value in zip(rows[0], row):
-                self.check(value, numeric=bool(_CLAIM.search(header + " " + title)))
+                self.check(value, numeric=bool(_CLAIM.search(header + " " + title)) or bool(_VALUE.fullmatch(value)))
 
     def check_blocks(self, blocks):
         for block in blocks:
@@ -101,6 +114,8 @@ def grounded_chart(figure, blocks, evidence=None):
     highlight = None
     for i, (label, value) in enumerate(data["bars"]):
         if not math.isfinite(value) or value < 0 or Decimal(str(value)) not in supported:
+            continue
+        if evidence is not None and not evidence.supports_bar(label, Decimal(str(value))):
             continue
         if i == data.get("highlight"):
             highlight = len(bars)

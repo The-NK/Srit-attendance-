@@ -21,6 +21,7 @@ def test_unsupported_charts_cannot_generate_their_own_prose():
     assert blocks == [("p", "Normalization limits update anomalies [1, 2, 3].")]
     prose = [("p", "Query times were 1, 2 and 3 ms.")]
     assert grounded_chart(chart, prose, Evidence("No measurements.")) is None
+    assert grounded_chart(chart, prose, Evidence("A 2, B 1, C 3 ms")) is None
     assert grounded_chart(chart, prose, Evidence("A 1, B 2, C 3 ms")) == chart
 
 
@@ -28,6 +29,7 @@ def test_quantities_and_equations_need_evidence():
     evidence = Evidence("Orders and line items. Query time 15 ms.")
     evidence.check("The query took 15 ms.")
     assert not evidence.allow_equations
+    assert not Evidence("x = 15").supports_equation("x = 1")
     assert not evidence.supports_equation("Q = R + γ V")
     for bad in ["Latency was 15%.", "Indexing saved 25ms.", "The score was 8.5.",
                 "The method uses U(s, a) = R(s, a) + γ V."]:
@@ -41,6 +43,7 @@ def test_quantities_and_equations_need_evidence():
 
 def test_database_topic_uses_qualitative_worked_example(monkeypatch):
     requests = []
+    outlines = []
 
     async def provider(instruction, payload, search=False):
         if search:
@@ -48,6 +51,9 @@ def test_database_topic_uses_qualitative_worked_example(monkeypatch):
                      "annotations": [{"type": "url_citation", "title": "Database normalization",
                                       "url": "https://example.org/database"}]}]
         if "pages" not in payload:
+            outlines.append(instruction)
+            if len(outlines) == 1:
+                return {"abstract": ["Latency fell by 93%."], "conclusion": ["Unsupported finding."]}
             return {"title": "Order schema normalization", "abstract": ["Orders contain line items."],
                     "conclusion": ["Separate product details from order quantities."]}
         assert "U(s, a)" not in instruction
@@ -68,6 +74,7 @@ def test_database_topic_uses_qualitative_worked_example(monkeypatch):
     d = dict(kind="caseStudy", pages=9, input="Relational schema normalization for e-commerce",
              source="ai", modeInput="topic")
     plan = asyncio.run(planner.build_plan_async(d))
+    assert len(outlines) == 2 and "93%" not in str(plan)
     assert requests and not any(r["includeEquation"] or r["diagramType"] == "bar" for r in requests)
     assert "U(s, a)" not in str(plan) and "95" not in str(plan)
     assert all(page[0].split(".")[0].isdigit() for page in plan["body"])

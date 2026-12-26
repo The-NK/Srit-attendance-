@@ -33,17 +33,20 @@ def _make_synthetic_photo(label: str, size: tuple[int, int], bg: tuple[int, int,
     return buf.getvalue()
 
 
-def _rasterize_selected_pages(pdf_bytes: bytes, out_subdir: Path, page_indices: list[int]) -> int:
+def _rasterize_pages(pdf_bytes: bytes, out_subdir: Path) -> int:
     out_subdir.mkdir(parents=True, exist_ok=True)
     doc = pdfium.PdfDocument(pdf_bytes)
     total = len(doc)
     try:
-        for idx in page_indices:
-            if 0 <= idx < total:
-                pg = doc[idx]
+        for idx in range(total):
+            pg = doc[idx]
+            try:
                 bmp = pg.render(scale=1.5)
-                bmp.to_pil().save(out_subdir / f"page-{idx + 1:02d}.png", "PNG")
-                bmp.close()
+                try:
+                    bmp.to_pil().save(out_subdir / f"page-{idx + 1:02d}.png", "PNG")
+                finally:
+                    bmp.close()
+            finally:
                 pg.close()
     finally:
         doc.close()
@@ -93,13 +96,13 @@ def main() -> None:
     ]
 
     jobs = [
-        ("mini", "Mini_Project", 17, [], [0, 1, 2, 3, 4, 6, 7, 8, 14]),
-        ("caseStudy", "Case_Study", 9, [], [0, 1, 5, 6, 8]),
-        ("seminar", "Seminar", 9, seminar_photos, [0, 1, 8, 9, 10]),
+        ("mini", "Mini_Project", 17, []),
+        ("caseStudy", "Case_Study", 9, []),
+        ("seminar", "Seminar", 9, seminar_photos),
     ]
 
     audits = {}
-    for kind, prefix, pages, photos, inspect_indices in jobs:
+    for kind, prefix, pages, photos in jobs:
         d_base = {**base, "kind": kind, "pages": pages, "photos": photos}
         plan = build_offline_example(d_base)
         for style in STYLES:
@@ -107,7 +110,7 @@ def main() -> None:
             style_cap = style.capitalize()
             out_pdf = OUT_DIR / f"{prefix}_{style_cap}.pdf"
             out_pdf.write_bytes(pdf_bytes)
-            total = _rasterize_selected_pages(pdf_bytes, PAGES_DIR / f"{prefix.lower()}_{style}", inspect_indices)
+            total = _rasterize_pages(pdf_bytes, PAGES_DIR / f"{prefix.lower()}_{style}")
             rd = PdfReader(io.BytesIO(pdf_bytes))
             audit = audit_pdf_bytes(pdf_bytes, expected_pages=pages + math.ceil(len(photos) / 2),
                                     kind=kind, photo_pages=math.ceil(len(photos) / 2))
