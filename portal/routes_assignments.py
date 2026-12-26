@@ -53,6 +53,7 @@ from portal.pdf_engine.cache import (
     load_verified_render,
     store_rendered_variants,
 )
+from portal.pdf_engine import worked_examples
 from portal.pdf_engine.planner import build_plan_async, repair_density_async, repair_length_async, sanitize_edited_plan
 from portal.pdf_engine.quality_gate import audit_pdf_bytes
 from portal.pdf_engine.report import (
@@ -351,6 +352,7 @@ def get_assignments_config():
     return JSONResponse(
         content={
             "templateRevision": rev,
+            "workedExamples": worked_examples.TOPICS,
             "defaultStyle": DEFAULT_STYLE,
             "styles": STYLES,
             "ai": ai_status,
@@ -1141,8 +1143,15 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
         raise ValueError("Enter a topic or exact title before generating the PDF.")
     if len(topic_or_title) > 135 or re.search(r"[\x00-\x1f]", topic_or_title):
         raise ValueError("Keep the topic or title under 135 characters with no control characters.")
-    if source == "sample" and not re.search(r"trig(?:o)?nometry|trigonometric|tower height", topic_or_title, re.I):
-        raise ValueError("The offline example covers trigonometry only. For another subject, switch Content source to Generate with AI.")
+    worked = source == "sample" and worked_examples.matches(kind, topic_or_title)
+    if (
+        source == "sample"
+        and not worked
+        and not re.search(r"trig(?:o)?nometry|trigonometric|tower height", topic_or_title, re.I)
+    ):
+        raise ValueError(
+            "Choose trigonometry or a listed worked example. For another subject, switch Content source to Generate with AI."
+        )
 
     branch_code = str(draft.get("branchCode") or "").strip().upper()
     custom_branch = str(draft.get("customBranch") or "").strip()
@@ -1204,6 +1213,8 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
         raise ValueError("Check your roll number (3–24 letters, digits, or hyphens).")
 
     lo, hi = _page_limits(kind, source)
+    if worked:
+        lo = hi = worked_examples.TOPICS[kind][1]
     pages = 9 if kind == "seminar" else int(draft.get("totalPages") or _default_pages_for_report(kind))
     if not (lo <= pages <= hi):
         raise ValueError(f"Choose a total of {lo} to {hi} pages.")
@@ -1323,7 +1334,9 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
                 raise ValueError("Invalid evaluation rubric criterion or marks.")
             rubric.append([lbl, mk, None])
 
-    notes = str(draft.get("notes") or "").strip()[:2200]
+    notes = str(draft.get("notes") or "").strip()
+    if len(notes) > 2200:
+        raise ValueError("Keep supporting notes within 2200 characters.")
     for fld_name, fld_val in [
         ("student", student),
         ("guide", guide),
@@ -1414,6 +1427,10 @@ def _render_binaries_sync(
     styles_to_render: list[str],
     pinned_tpl: dict[str, Any],
 ) -> tuple[dict[str, bytes], dict[str, Any], dict[str, dict[str, Any]], bool]:
+    if d["source"] == "ai":
+        from .pdf_engine.provenance import verify_claims
+
+        verify_claims(plan, d.get("notes", ""))
     with pdf_lock:
         binaries = {
             st: render_pdf_bytes({**d, "style": st}, plan, template=pinned_tpl)
@@ -1421,7 +1438,7 @@ def _render_binaries_sync(
         }
     photo_pages = math.ceil(len(d.get("photos", [])) / 2) if d["kind"] == "seminar" else 0
     exp_pages = d["pages"] if d["kind"] != "seminar" else 9 + photo_pages
-    strict = d["source"] == "ai" or (d["source"] == "sample" and d["kind"] == "caseStudy" and d["pages"] == 9)
+    strict = True
     qa_by_style: dict[str, dict[str, Any]] = {}
     failures: list[tuple[str, str]] = []
     for st, pdf_bytes in binaries.items():
@@ -1469,21 +1486,41 @@ async def _execute_render_pipeline(
         raise HTTPException(status_code=422, detail=e.detail)
 
     primary_style = d["style"]
-    styles_to_render = list(STYLES.keys()) if req.includeAll else [primary_style]
+    styles_to_render = list(STYLES)
 
     try:
+        # A style change or student edit may reuse the existing plan. A different
+        # subject or content source must never silently reuse its prose and figures.
+        context = {key: d[key] for key in ("source", "input", "kind", "pages")}
         if req.action == "rerender" and isinstance(draft.get("reportPlan"), dict):
+            origin = draft["reportPlan"].get("generatedFor")
+            if origin and not isinstance(origin, dict):
+                raise ValueError("Invalid report origin. Generate a new report.")
+            if origin and origin != context:
+                corrected = {**origin, "input": draft["reportPlan"].get("titleSuggestion")}
+                if corrected != context:
+                    raise ValueError(
+                        "The topic, source or page count changed. Generate a new report before updating PDFs."
+                    )
             _emit("Preparing edited content for PDF rendering…", 40)
             plan = sanitize_edited_plan(d["kind"], draft["reportPlan"])
             if d["modeInput"] == "title":
                 plan["title"] = d["input"]
             elif str(draft.get("title") or "").strip():
-                plan["title"] = str(draft.get("title")).strip()[:135]
+                plan["title"] = str(draft.get("title")).strip()
+            if len(plan["title"]) > 135:
+                raise ValueError("Shorten the title to 135 characters.")
+            if d["source"] == "sample":
+                from .pdf_engine.planner import build_offline_example
+                from .pdf_engine.provenance import verify_example_edits
+
+                verify_example_edits(plan, build_offline_example(d))
             used_ai = False
         else:
             plan = await build_plan_async(d, progress_cb=_emit)
             used_ai = d["source"] == "ai"
 
+        plan["generatedFor"] = context
         _emit("Step 4/4: Typesetting & auditing Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)
         binaries: dict[str, bytes] = {}
         primary_qa: dict[str, Any] = {"pages": 0, "warnings": [], "fill": {}, "page_metrics": []}
@@ -1544,7 +1581,7 @@ async def _execute_render_pipeline(
                     d["kind"],
                     plan,
                     err_msg,
-                    allow_sentence_fallback=True,
+                    allow_sentence_fallback=False,
                     allow_ai=use_ai_here,
                 )
                 if use_ai_here:
@@ -1627,7 +1664,7 @@ async def _execute_render_pipeline(
         raise HTTPException(status_code=422, detail=f"Expected {expected_total} pages, rendered {total_pages}.")
 
     variants_out: dict[str, Any] = {}
-    for st in styles_to_render:
+    for st in (styles_to_render if req.includeAll else [primary_style]):
         fname = _pdf_filename(plan["title"], st)
         v_obj: dict[str, Any] = {
             "style": st,

@@ -155,6 +155,8 @@ def normalize_math_and_prose(
 ) -> str:
     """Normalize raw LaTeX tokens, missing Liberation glyphs, citation style, and punctuation."""
     s = str(text if text is not None else "")
+    if re.match(r"^\s*(?:CREATE TABLE|SELECT |INSERT INTO|PRAGMA |UPDATE .* SET )", s, re.I):
+        return s.strip()
     # 1. Convert LaTeX constructs & missing Liberation glyphs (∈, ∉, ^*, s_t)
     s = re.sub(r"\\?sum_\{([^}]+)\}", r"Σ(\1)", s)
     s = re.sub(r"\\?prod_\{([^}]+)\}", r"Π(\1)", s)
@@ -275,6 +277,12 @@ def phrase_problem(text: Any, context: str = "entry") -> Optional[str]:
     if not s or s in {"—", "-", "–"}:
         return None
     ctx = context.lower()
+    if (
+        re.match(r"^(?:CREATE TABLE|SELECT |INSERT INTO|PRAGMA |UPDATE .* SET )", s, re.I)
+        and s.endswith(";")
+        and s.count("(") == s.count(")")
+    ):
+        return None
     if "reference" in ctx:
         s = re.sub(r"\s*https?://\S+", "", s).strip()
         if not s:
@@ -405,6 +413,7 @@ def _to_py(expr: str) -> str:
     e = re.sub(r"(?<=\d),(?=\d{3}\b)", "", e)
     e = re.sub(r"(\d+(?:\.\d+)?)\s*°", r"deg(\1)", e)
     e = e.replace("π", "pi")
+    e = re.sub(r"(?<=\d)\s*(?=(?:tan|cos|sin)\s*\()", "*", e)
     e = re.sub(r"\b(sin|cos|tan|arctan|atan|sqrt|ln|log10|exp)\s+(?=[\d(])(deg\([^)]*\)|[\d.]+|\([^)]*\))", r"\1(\2)", e)
     return e
 
@@ -713,6 +722,8 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
 
     new_body: list[Any] = []
     for name, chapter, blocks in plan.get("body", []):
+        if not blocks or blocks[-1][0] == "h" or any(a[0] == b[0] == "h" for a, b in zip(blocks, blocks[1:])):
+            raise ValueError(f"Empty section or orphaned heading in {name}.")
         out_blocks: list[Any] = []
         for blk in blocks:
             blk = tuple(blk)
@@ -785,6 +796,9 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
     errs, warns = check_consistency(plan)
     if errs:
         raise ValueError("Cross-page consistency error: " + errs[0])
+    from .semantic_v9 import validate_semantics
+
+    validate_semantics(plan)
     plan["qaWarnings"] = warns
     return plan
 
@@ -955,6 +969,7 @@ def _density_metrics(
                 visual = doc[pno - 1]
                 bands: list[tuple[float, float]] = []
                 flagged_off = False
+                seen = []
                 for block in visual.get_text("dict").get("blocks", []):
                     for line in block.get("lines", []):
                         x0, y0, x1, y1 = line["bbox"]
@@ -965,6 +980,17 @@ def _density_metrics(
                             flagged_off = True
                         if y0 >= start and y1 <= end:
                             bands.append((float(y0), float(y1)))
+                            for span_item in line["spans"]:
+                                if not span_item["text"].strip():
+                                    continue
+                                rect = pymupdf.Rect(span_item["bbox"])
+                                for other in seen:
+                                    overlap = rect & other
+                                    if overlap.width > 3 and overlap.height > min(rect.height, other.height) * 0.5:
+                                        off_page_errors.append(
+                                            f"Page {pno}: overlapping text near ({rect.x0:.0f}, {rect.y0:.0f})."
+                                        )
+                                seen.append(rect)
                 for drawing in visual.get_drawings():
                     r = drawing["rect"]
                     if r.width >= 35 and 15 <= r.height <= 210 and start <= r.y0 <= r.y1 <= end:
@@ -976,7 +1002,7 @@ def _density_metrics(
                         merged[-1][1] = max(merged[-1][1], b)
                     else:
                         merged.append([a, b])
-                span = max(0.0, min(1.0, (merged[-1][1] - start) / frame_h)) if merged else 0.0
+                span = max(0.0, min(1.0, (merged[-1][1] - merged[0][0]) / frame_h)) if merged else 0.0
                 coverage = max(0.0, min(1.0, sum(b - a for a, b in merged) / frame_h))
                 gap = max([b[0] - a[1] for a, b in zip(merged, merged[1:])] + [0.0])
                 out[pno] = {"fill": span, "coverage": coverage, "gap": gap}
@@ -1018,7 +1044,7 @@ def _density_metrics(
                         merged[-1][1] = max(merged[-1][1], b)
                     else:
                         merged.append([a, b])
-                span = max(0.0, min(1.0, (merged[-1][1] - start) / frame_h)) if merged else 0.0
+                span = max(0.0, min(1.0, (merged[-1][1] - merged[0][0]) / frame_h)) if merged else 0.0
                 coverage = max(0.0, min(1.0, sum(b - a for a, b in merged) / frame_h))
                 gap = max([b[0] - a[1] for a, b in zip(merged, merged[1:])] + [0.0])
                 out[pno] = {"fill": span, "coverage": coverage, "gap": gap}
@@ -1291,8 +1317,8 @@ def _audit_glyphs(pages: list[dict[str, Any]], errors: list[str]) -> None:
 
 
 def _norm_key(value: Any) -> str:
-    """Alphanumeric casefold key (NFKC) used for order-insensitive-to-layout text matching."""
-    return "".join(ch for ch in unicodedata.normalize("NFKC", str(value)).casefold() if ch.isalnum())
+    """Ignore line wraps and typographic ligatures, retain punctuation, operators and decimals."""
+    return "".join(unicodedata.normalize("NFKC", str(value)).casefold().split()).replace("\u00ad", "")
 
 
 def _audit_plan_content(
@@ -1315,8 +1341,11 @@ def _audit_plan_content(
         for i, (_name, _ch, blks) in enumerate(plan.get("body") or []):
             expected[2 + i] = list(blks or [])
 
+    if detected_kind in ("caseStudy", "seminar") and n not in expected:
+        expected[n] = [("p", ref) for ref in plan.get("refs", [])]
     for pno, blocks in sorted(expected.items()):
         if not 1 <= pno <= n:
+            errors.append(f"Missing planned page {pno}.")
             continue
         hay = _norm_key(pages[pno - 1]["text"])
         cursor = 0
@@ -1324,7 +1353,19 @@ def _audit_plan_content(
             if not blk:
                 continue
             btype = blk[0]
-            if btype in ("p", "h", "eq"):
+            if btype == "table":
+                for row in blk[1]:
+                    for cell in row:
+                        needle = _norm_key(cell)
+                        pos = hay.find(needle, cursor)
+                        if pos < 0:
+                            errors.append(f"Page {pno}: missing or out of order table cell {str(cell)[:48]}.")
+                        else:
+                            cursor = pos + len(needle)
+                continue
+            if btype == "ref":
+                what, val = "reference", blk[2]
+            elif btype in ("p", "h", "eq"):
                 what = {"p": "paragraph", "h": "heading", "eq": "equation"}[btype]
                 val = str(blk[1])
             elif btype == "fig" and len(blk) > 2:
@@ -1351,7 +1392,7 @@ def _audit_plan_content(
                 for row in blk[1]:
                     for cell in row:
                         needle = _norm_key(cell)
-                        if len(needle) > 3 and needle not in hay:
+                        if needle and needle not in hay:
                             errors.append(f'Page {pno}: table value missing or incomplete: "{_norm_ws(cell)[:80]}".')
             elif blk[0] == "fig" and len(blk) > 3 and blk[3] is not None:
                 labels: list[Any] = []
@@ -1366,13 +1407,35 @@ def _audit_plan_content(
                         labels.extend(value.get(key, []))
                     for pair in value.get("blocks", []):
                         labels.extend(pair)
-                    for bar in value.get("bars", []):
-                        labels.append(bar[0])
+                    if blk[1] == "bar":
+                        # Require the sequence of printed values and their own labels.
+                        # Finding the same numbers elsewhere in the prose is insufficient.
+                        try:
+                            series = "".join(
+                                str(float(v)).removesuffix(".0") + str(label)
+                                for label, v in value["bars"]
+                            )
+                            if not series or _norm_key(series) not in hay:
+                                errors.append(f"Page {pno}: printed bar values or labels differ from the chart.")
+                        except (KeyError, ValueError, TypeError, OverflowError):
+                            errors.append(f"Page {pno}: invalid chart data.")
+                    if blk[1] == "er":
+                        cards = []
+                        for edge in value.get("relationships", []) or []:
+                            if not isinstance(edge, dict):
+                                continue
+                            card = str(edge.get("cardinality", ""))
+                            a, b = edge.get("from"), edge.get("to")
+                            if isinstance(a, int) and isinstance(b, int) and a > b:
+                                card = ":".join(reversed(card.split(":")))
+                            cards.append(card)
+                        if not cards or _norm_key("".join(cards)) not in hay:
+                            errors.append(f"Page {pno}: printed ER cardinalities differ from the plan.")
                     for entity in value.get("entities", []):
                         labels.extend([entity.get("name", ""), entity.get("keys", "")])
                 for label in labels:
                     needle = _norm_key(label)
-                    if len(needle) > 3 and needle not in hay:
+                    if needle and needle not in hay:
                         errors.append(f'Page {pno}: diagram label missing or incomplete: "{_norm_ws(label)[:80]}".')
 
 
@@ -1428,7 +1491,13 @@ def audit_pdf_bytes(
         txt = re.sub(r"https?://\S+|\S+@\S+", "", _norm_ws(pg["text"]))
         words[idx] = len(txt.split())
         for label, pat in _RAW_PATTERNS:
-            m = pat.search(txt)
+            # SQL identifiers are literal text, not mathematical subscripts.
+            scanned = (
+                re.sub(r"\b(?:CREATE TABLE|INSERT INTO|SELECT|PRAGMA|UPDATE)\b[^;]*;", "", txt, flags=re.I)
+                if label == "snake_case artefact"
+                else txt
+            )
+            m = pat.search(scanned)
             if m:
                 errors.append(f'Page {idx} contains {label}: "{txt[max(0, m.start() - 20): m.end() + 20]}".')
         for msg in check_inline_arithmetic(txt):
@@ -1445,6 +1514,7 @@ def audit_pdf_bytes(
     if plan:
         _audit_plan_content(pages, plan, detected_kind, errors)
         from portal.pdf_engine.semantic_v9 import semantic_issues
+
         errors.extend(semantic_issues(plan))
 
     sink = errors if strict_fill else warnings

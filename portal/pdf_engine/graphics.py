@@ -26,7 +26,7 @@ def graphic(c,key,x,y,w,h,items=None,classic=False):
         else:
             c.rect(x,y,w,h,stroke=1 if stroke else 0,fill=1)
     def txt(x,y,s,size=10,col=N,font='Sans',align='center'):
-        c.setFont(font,size);c.setFillColor(HexColor(col));getattr(c,{'center':'drawCentredString','left':'drawString','right':'drawRightString'}[align])(x,y,s)
+        c.setFont(font,max(10,size));c.setFillColor(HexColor(col));getattr(c,{'center':'drawCentredString','left':'drawString','right':'drawRightString'}[align])(x,y,s)
     def dot(x,y,col=T,r=3):
         c.setFillColor(HexColor(col));c.circle(x,y,r,stroke=0,fill=1)
     def arc(x,y,r,a,b,col=O):
@@ -156,7 +156,7 @@ def graphic(c,key,x,y,w,h,items=None,classic=False):
                 x2=mid+width-20
                 line(mid+19,117,x2,117,L,1.6);path([(x2-6,121),(x2,117),(x2-6,113)],T,1.5)
             dot(mid,117,T if i else N,16);txt(mid,113,str(i+1),11,'#ffffff','SansB')
-            words=simpleSplit(s,'SansB',10.5,width-9)
+            words=wrap(s,'SansB',10.5,width-9,4)
             if len(words)>4 or any(c.stringWidth(z,'SansB',10.5)>width-4 for z in words):raise ValueError('Shorten the diagram labels and retry.')
             for j,z in enumerate(words):txt(mid,79-14*j,z,10.5,N,'SansB')
     elif key=='er':
@@ -173,13 +173,16 @@ def graphic(c,key,x,y,w,h,items=None,classic=False):
             for j,z in enumerate(wrap(entity['keys'],'Sans',10,bw-12,3)):txt(px+bw/2,py+29-11*j,z,10,N,'Sans')
         for edge in links:
             a,b=edge['from'],edge['to'];ax,ay=coords[a];bx,by=coords[b]
+            card=edge['cardinality']
+            if ax>bx or ay<by:
+                card=':'.join(reversed(card.split(':')))
             if ay==by:
                 u=ax+bw if ax<bx else ax;v=bx if ax<bx else bx+bw;y=ay+bh/2
-                line(u,y,v,y,S,1.3);txt((u+v)/2,y+5,edge['cardinality'],10,T,'SansB')
+                line(u,y,v,y,S,1.3);txt((u+v)/2,y+5,card,10,T,'SansB')
             else:
                 if ax!=bx:raise ValueError('ER relationship requires adjacent aligned entities.')
                 u=ay+bh if ay<by else ay;v=by if ay<by else by+bh;x=ax+bw/2
-                line(x,u,x,v,S,1.3);txt(x+23,(u+v)/2-3,edge['cardinality'],10,T,'SansB')
+                line(x,u,x,v,S,1.3);txt(x+23,(u+v)/2-3,card,10,T,'SansB')
     elif key=='architecture':
         if isinstance(items,dict):
             blocks=items.get('blocks',[])
@@ -221,19 +224,27 @@ def graphic(c,key,x,y,w,h,items=None,classic=False):
         vals=[float(v) for _,v in bars]
         if any(not isfinite(v) for v in vals):raise ValueError('Invalid non-finite chart value.')
         lo=min(0,min(vals));upper=max(0,max(vals))
-        span=max(1,upper-lo)*1.25; upper=lo+span
+        extent=upper-lo
+        if not isfinite(extent) or extent<=0:raise ValueError('Chart needs a finite, nonzero range.')
+        # Leave room outside both ends for the exact printed measurements.
+        lo-=extent*.22 if lo<0 else 0
+        span=(upper-lo)*1.25
+        if not isfinite(span):raise ValueError('Rescale the chart using a common unit.')
         for j,z in enumerate(wrap(title_s,'SansB',10,420,2)):txt(20,165-j*11,z,10,N,'SansB','left')
         n=len(bars);slot=374/n;bw=min(42,slot*.52);bottom=45;top=138
         def yval(v):return bottom+(v-lo)/span*(top-bottom)
         zero=yval(0)
         for step_i in range(5):
             gv=lo+span*step_i/4;gy=yval(gv)
-            line(55,gy,438,gy,L,.7); txt(49,gy-3,f'{gv:.4g}',10,S,'Sans','right')
+            tick=f'{gv:.4g}'
+            if c.stringWidth(tick,'Sans',10)>47:raise ValueError('Choose a shorter common scale for the chart axis.')
+            line(55,gy,438,gy,L,.7); txt(49,gy-3,tick,10,S,'Sans','right')
         line(55,zero,438,zero,S,1.1)
         for i,(blabel,bval) in enumerate(bars):
             fv=float(bval);cx=61+slot*(i+.5);yy=yval(fv)
             box(cx-bw/2,min(yy,zero),bw,max(.3,abs(yy-zero)),O if i==hi else T)
-            label=f'{fv:g}'
+            label=str(fv).removesuffix('.0')
+            if c.stringWidth(label,'SansB',10)>slot-4:raise ValueError('Use a common scale that fits the complete chart values.')
             ly=yy+5 if fv>=0 else yy-12
             txt(cx,max(bottom+1,min(top+3,ly)),label,10,N,'SansB')
             for j,z in enumerate(wrap(blabel,'Sans',10,slot-4,3)):txt(cx,31-j*11,z,10,S,'Sans')

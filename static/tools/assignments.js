@@ -105,7 +105,7 @@
       reasonText || 'Enter your own topic, branch/department, and student details on the left — then generate to inspect every page exactly as it downloads.';
     $('generatePdfBtn').disabled = false;
     $('cancelGenerateBtn').classList.add('hidden');
-    $('tryExampleBtn').disabled = false;
+    $('workedExampleBtn').disabled = $('tryExampleBtn').disabled = false;
   }
 
   function updateStyleUI() {
@@ -302,6 +302,9 @@
     const isSem = rt === 'seminar';
 
     $('totalPagesWrap').classList.toggle('hidden', isSem);
+    const example = cfg.workedExamples[rt];
+    const fixed = isSample && d.topicInput === example[0];
+    $('workedExampleBtn').textContent = 'Try ' + ({mini:'database normalization',caseStudy:'a maintenance agent',seminar:'oral history'})[rt];
     const input = $('fTotalPages');
     const badge = $('pageRangeBadge');
     const help = $('totalPagesHelp');
@@ -309,11 +312,11 @@
     if (isSem) {
       help.textContent = 'Seminar pagination is 9 pages plus 1 page per two uploaded photos.';
     } else {
-      const lo = isMini ? 12 : 6;
-      const hi = isMini ? (isSample ? 17 : 24) : (isSample ? 11 : 18);
+      const lo = fixed ? example[1] : isMini ? 12 : 6;
+      const hi = fixed ? example[1] : isMini ? (isSample ? 17 : 24) : (isSample ? 11 : 18);
       input.min = String(lo);
       input.max = String(hi);
-      badge.textContent = `${lo}–${hi} pages`;
+      badge.textContent = fixed ? String(lo) + ' pages' : `${lo}–${hi} pages`;
       let val = Number(d.totalPages || (isMini ? 17 : 9));
       if (val < lo) val = lo;
       if (val > hi) val = hi;
@@ -324,11 +327,9 @@
 
     const info = $('sourceInfoBox');
     if (isSample) {
-      info.textContent = cfg && cfg.aiConfigured
-        ? 'Offline sample mode uses built-in trigonometry content and native vector diagrams (no AI call). Switch to Generate with AI for any topic.'
-        : 'Offline Trigonometry example works without an AI key. Configure GEMINI_API_KEY or OPENAI_API_KEY on the server for any custom topic.';
+      info.textContent = 'Choose Trigonometry or “' + example[0] + '” below to load a worked example. Custom topics require AI.';
     } else {
-      info.textContent = 'AI generates full-page chapters, worked examples, tables, and 4 vector diagram types. Student name, roll number, staff names, attendance, and photos stay private.';
+      info.textContent = 'AI generates full-page chapters, worked examples, tables, and subject-specific diagrams. Student name, roll number, staff names, attendance, and photos stay private.';
     }
     $('aiNotesWrap').classList.toggle('hidden', isSample);
     updatePageBreakdown();
@@ -779,7 +780,7 @@
     const signal = activeAbort.signal;
 
     $('generatePdfBtn').disabled = true;
-    $('tryExampleBtn').disabled = true;
+    $('workedExampleBtn').disabled = $('tryExampleBtn').disabled = true;
     $('cancelGenerateBtn').classList.remove('hidden');
     const isAI = action === 'generate' && currentBundle.draft.contentSource === 'ai';
     const stageMsg = action === 'rerender'
@@ -901,7 +902,7 @@
       const qaWarns = (data.qa && Array.isArray(data.qa.warnings) && data.qa.warnings.length)
         ? ` Note: ${data.qa.warnings.join(' ')}`
         : '';
-      setFormStatus(`PDF verified & ready across all 3 styles.${qaWarns} Review every page, details, and citations before submitting.`, false);
+      setFormStatus(`All three styles passed automated PDF checks.${qaWarns} Review every page, details, and citations before submitting.`, false);
     } catch (err) {
       if (err && err.name === 'AbortError') return;
       if (myVersion !== renderVersion) return;
@@ -914,7 +915,7 @@
     } finally {
       if (myVersion === renderVersion) {
         $('generatePdfBtn').disabled = false;
-        $('tryExampleBtn').disabled = false;
+        $('workedExampleBtn').disabled = $('tryExampleBtn').disabled = false;
         $('cancelGenerateBtn').classList.add('hidden');
         setGenProgress(false, 0, '');
         activeAbort = null;
@@ -1325,17 +1326,18 @@
       setFormStatus('Generation canceled.', false);
     },
 
-    async loadTrigonometryExample() {
+    async loadExample(worked = false) {
       if (!currentBundle) return;
       if ((currentBundle.draft.studentName || currentBundle.draft.topicInput) &&
-          !confirm('Load the worked Trigonometry example with synthetic student details?')) {
+          !confirm('Replace this draft’s report and form fields with a worked example and synthetic details?')) {
         return;
       }
       const rt = currentBundle.reportType;
       const d = currentBundle.draft;
       d.contentSource = 'sample';
       d.inputMode = 'topic';
-      d.topicInput = 'Trigonometry';
+      const example = cfg.workedExamples[rt];
+      d.topicInput = worked ? example[0] : 'Trigonometry';
       d.branchCode = 'CAD';
       d.customBranch = '';
       d.customSpecialization = '';
@@ -1344,7 +1346,7 @@
       d.customMission = '';
       d.department = currentBundle.pinnedTemplate.branches.CAD.department;
       d.academicYear = '2026-2027';
-      d.totalPages = rt === 'mini' ? 17 : 9;
+      d.totalPages = worked ? example[1] : rt === 'mini' ? 17 : 9;
       d.studentName = 'Example Student';
       d.rollNumber = 'TEST01';
       d.place = 'Ananthapuramu';
@@ -1354,8 +1356,10 @@
       // Only set Example Coordinator on Case Study/Seminar so Mini Project never leaks stale demo coordinator
       d.coordinatorName = rt !== 'mini' ? 'Example Coordinator' : '';
       d.assessmentLabel = 'CAA';
-      d.courseTitle = 'Engineering Mathematics';
-      d.courseCode = 'MATH101';
+      [d.courseTitle, d.courseCode] = worked ? {
+        mini: ['Database Systems','DB101'], caseStudy: ['Artificial Intelligence','AI101'],
+        seminar: ['Oral History','HIST101']
+      }[rt] : ['Engineering Mathematics', 'MATH101'];
       d.courseType = 'Theory';
       d.classLine = 'II B.Tech, Semester I';
       d.regulation = 'SRIT R23';
@@ -1363,7 +1367,7 @@
       d.durationValue = '20';
       d.duration = '20 minutes';
       d.mode = 'Offline';
-      d.sdgs = ['9'];
+      d.sdgs = worked && rt === 'seminar' ? ['11'] : ['9'];
       d.reportPlan = null;
       hydrateFormFromBundle();
       await executeRender('generate');

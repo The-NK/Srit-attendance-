@@ -51,13 +51,17 @@ class ClassicReport(Report):
         self.c.rect(-2, -2, 4, 4, stroke=0, fill=1)
         self.c.restoreState()
 
-    def start(self, s, chapter="", outline=True):
-        self._new_page(s, outline)
+    def footer(self):
         if self.p == 1:
             return
         self.mid(808, str(self.p), "Ser", 11, INK)
         self.rule(C - 48, 804, C - 15, SOFT, 0.6)
         self.rule(C + 15, 804, C + 48, SOFT, 0.6)
+
+    def start(self, s, chapter="", outline=True):
+        self._new_page(s, outline)
+        if self.p == 1:
+            return
         heading = s.upper()
         if chapter:
             prefix = chapter.split("/")[0].strip().upper()
@@ -214,7 +218,7 @@ class ClassicReport(Report):
         self.outline(X, top, B, y - top, MUTED, 0.65)
 
     def table(self, y, rows, draw=True, widths=None, fields=False):
-        parts = widths or [1 / len(rows[0])] * len(rows[0])
+        parts = self.table_widths(rows, widths)
         top = y
         edges = []
         for i, row in enumerate(rows):

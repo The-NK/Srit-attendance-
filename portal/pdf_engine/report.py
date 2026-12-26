@@ -222,8 +222,15 @@ class Report:
     def logo(self, y, w):
         self.c.drawImage(str(self.logo_path), C - w / 2, H - y - w * 320 / 338, width=w, height=w * 320 / 338, mask="auto")
 
+    def footer(self):
+        if self.p > 1:
+            self.rule(X, 790, R)
+            self.txt(X, 808, self.inst["name"], "Sans", 8.5, S)
+            self.txt(R, 808, f"{self.p:02d} / {self.total:02d}", "SansB", 9, N, "r")
+
     def _new_page(self, s, outline):
         if self.p:
+            self.footer()
             self.c.showPage()
         self.p += 1
         key = "p" + str(self.p)
@@ -240,9 +247,6 @@ class Report:
         self.txt(R, 42, self.branch_code + " / " + self.year, "SansB", 8.5, S, "r")
         self.rule(X, 54, R)
         self.rule(X, 54, X + 20, O, 1.8)
-        self.rule(X, 790, R)
-        self.txt(X, 808, self.inst["name"], "Sans", 8.5, S)
-        self.txt(R, 808, f"{self.p:02d} / {self.total:02d}", "SansB", 9, N, "r")
         if chapter:
             self.txt(X, 85, chapter.upper(), "SansB", 9, T)
         z = 22 if len(s) < 45 else 19
@@ -521,8 +525,19 @@ class Report:
             y += step
             self.rule(X, y, R, L, 0.4)
 
-    def table(self, y, rows, draw=True, widths=None, fields=False):
+    @staticmethod
+    def table_widths(rows, widths):
+        if not rows or not rows[0] or any(len(row) != len(rows[0]) for row in rows):
+            raise ValueError("Every table row must match its header.")
         parts = widths or [1 / len(rows[0])] * len(rows[0])
+        if (len(parts) != len(rows[0]) or
+                any(not isinstance(w, (int, float)) or not 0.05 <= w <= 1 for w in parts) or
+                not math.isclose(sum(parts), 1, abs_tol=0.001)):
+            raise ValueError("Table column widths must fit the printable area.")
+        return parts
+
+    def table(self, y, rows, draw=True, widths=None, fields=False):
+        parts = self.table_widths(rows, widths)
         for i, row in enumerate(rows):
             heads = i == 0 and not fields
             content = []
@@ -564,6 +579,7 @@ class Report:
 
         def layout(draw, lead, gap):
             y = y0
+            table_number, figure_number = self.table_no, self.fig
             for k, block in enumerate(blocks):
                 typ, *params = block
                 s = params[0]
@@ -576,10 +592,10 @@ class Report:
                             self.txt(X, y + 15, s, "SerB", 14, T, limit=B)
                         y += 19
                     else:
-                        for hi, hln in enumerate(h_lines[:2]):
+                        for hi, hln in enumerate(h_lines):
                             if draw:
                                 self.txt(X, y + 15 + hi * 17, hln, "SerB", 14, T, limit=B)
-                        y += 19 + (min(len(h_lines), 2) - 1) * 17
+                        y += 19 + (len(h_lines) - 1) * 17
                 elif typ == "p":
                     y = self.text(y, s, 12, lead, draw=draw)
                 elif typ == "eq":
@@ -608,21 +624,19 @@ class Report:
                                         else:
                                             require_glyphs(str(it), "SansB")
                         self.figure(s, y, gh, params[2] if len(params) > 2 else None)
-                        self.fig += 1
+                    figure_number += 1
+                    if draw:
+                        self.fig = figure_number
                     y += gh + 7
-                    y = self.text(y, "Figure " + str(self.fig if draw else 99) + ". " + params[1], 10.5, 13.2, font="It", col=S, draw=draw)
+                    y = self.text(y, "Figure " + str(figure_number) + ". " + params[1], 10.5, 13.2, font="It", col=S, draw=draw)
                 elif typ == "table":
                     if self.kind == "mini":
                         title = params[2] if len(params) > 2 else " / ".join(s[0])
-                        t_cap = f"Table {self.table_no + 1 if draw else 99}. " + title
-                        t_lines = simpleSplit(t_cap, "It", 11, B)
+                        table_number += 1
                         if draw:
-                            self.table_no += 1
-                            t_cap = f"Table {self.table_no}. " + title
-                            t_lines = simpleSplit(t_cap, "It", 11, B)
-                            for ti, tln in enumerate(t_lines[:2]):
-                                self.txt(X, y + 11 + ti * 13.5, tln, "It", 11, S, limit=B)
-                        y += 19 + (min(len(t_lines), 2) - 1) * 13.5
+                            self.table_no = table_number
+                        caption_text = f"Table {table_number}. {title}"
+                        y = self.text(y, caption_text, 11, 13.5, font="It", col=S, draw=draw) + 5.5
                     y = self.table(y, s, draw, params[1] if len(params) > 1 else None)
                 elif typ == "photo_slot":
                     if draw:
@@ -715,13 +729,17 @@ class Report:
 
     def photos(self, photos):
         self.start(self.tpl["seminar"]["photoLabel"])
+        # Use the whole printable region for an unpaired final photograph.
+        slot = 625 if len(photos) == 1 else 298
         for i, data in enumerate(photos):
             pic = ImageReader(io.BytesIO(data))
-            self.c.drawImage(pic, X, H - 132 - i * 327 - 298, width=B, height=298, preserveAspectRatio=True, anchor="c", mask="auto")
+            self.c.drawImage(pic, X, H - 132 - i * 327 - slot, width=B, height=slot,
+                             preserveAspectRatio=True, anchor="c", mask="auto")
 
     def finish(self):
         if self.p != self.total:
             raise ValueError(f"Page count mismatch, got {self.p} of {self.total}")
+        self.footer()
         self.c.save()
         return self.file.getvalue()
 

@@ -102,7 +102,7 @@
             <label for="fContentSource">Content source</label>
             <select id="fContentSource" class="select" onchange="AssignmentsApp.onSourceChange(this.value)">
               <option value="ai">Generate with AI (any engineering topic)</option>
-              <option value="sample">Offline Sample · Trigonometry</option>
+              <option value="sample">Offline worked examples</option>
             </select>
           </div>
           <div id="sourceInfoBox" class="alert alert-info" style="font-size:0.78rem;"></div>
@@ -364,7 +364,8 @@
           <!-- Supporting Facts & Optional Real References (AI Mode) -->
           <div id="aiNotesWrap" style="display:flex;flex-direction:column;gap:10px;">
             <div class="field">
-              <label for="fNotes">Supporting facts or focus points (optional — non-personal notes for AI)</label>
+              <label for="fNotes">Supporting facts and equations (optional)</label>
+              <small>Include inputs, units and sources for quantitative claims. For a chart, give at least three comparable label and value pairs in the same unit, one per line. Leave out personal details.</small>
               <textarea id="fNotes" class="textarea" rows="3" maxlength="2200" placeholder="Optional technical parameters, equations, or subtopics to emphasize (never enter roll numbers, personal details, or attendance)." oninput="AssignmentsApp.onFieldChange('notes', this.value)"></textarea>
             </div>
             <details class="review-details">
@@ -452,7 +453,7 @@
             <button type="button" id="pdfFitBtn" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.zoomTo(100)">Fit width</button>
             <button type="button" id="pdfZoomInBtn" class="btn btn-secondary btn-sm" aria-label="Zoom in" onclick="AssignmentsApp.zoomTo(AssignmentsApp.zoom + 20)">+</button>
             <button type="button" id="pdfFullBtn" class="btn btn-secondary btn-sm hidden" onclick="AssignmentsApp.toggleFullscreen()">Fullscreen</button>
-            <a id="openPdfBtn" class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="#">Open PDF ↗</a>
+            <a id="openPdfBtn" class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="#">Open PDF</a>
           </div>
         </div>
 
@@ -470,7 +471,8 @@
             <div id="stageProgressWrap" class="hidden gen-progress-wrap" style="width:min(100%, 340px);margin:4px auto;">
               <div class="gen-progress-track"><div id="stageProgressFill" class="gen-progress-fill"></div></div>
             </div>
-            <button type="button" id="tryExampleBtn" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.loadTrigonometryExample()">Try the trigonometry example</button>
+            <button type="button" id="workedExampleBtn" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.loadExample(true)">Try a worked example</button>
+            <button type="button" id="tryExampleBtn" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.loadExample()">Try the trigonometry example</button>
           </div>
           <div id="pdfPagesWrap" class="pdf-pages-wrap hidden"></div>
         </div>

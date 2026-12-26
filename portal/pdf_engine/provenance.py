@@ -1,0 +1,241 @@
+"""Keep user evidence separate from model output. Never evaluate supplied code."""
+
+import re
+from collections import defaultdict
+from decimal import Decimal
+from .quality_gate import (
+    evaluate_numeric_expression,
+    normalize_math_and_prose,
+    strip_citations,
+)
+
+NUMBER = r"(?<![\w.])[-+−]?\d+(?:,\d{3})*(?:\.\d+)?(?!\d|\.\d)"
+UNIT = r"%|°|percent|milliseconds?|ms|seconds?|s|minutes?|min|hours?|hz|khz|[km]?wh?|[gmk]?bytes?|[tgmk]?b(?:ps)?|[cmk]?m|kg|volts?|[km]?v|db|fps|tps|qps|requests?/s|transactions?/s|ops/s|rows/s|/s|iterations?|cycles?|points?|utils?|units?|tasks?"
+QUANTITY = re.compile(rf"({NUMBER})\s*({UNIT})(?!\w)", re.I)
+
+
+def number(v):
+    return Decimal(str(v).replace(",", "").replace("−", "-"))
+
+
+def unit(s):
+    word = s.strip().casefold()
+    return {
+        "milliseconds": "ms",
+        "millisecond": "ms",
+        "seconds": "s",
+        "second": "s",
+        "percent": "%",
+        "byte": "bytes",
+        "minutes": "min",
+        "minute": "min",
+    }.get(word, word)
+
+
+def quantities(s):
+    return {(number(m[1]), unit(m[2])) for m in QUANTITY.finditer(strip_citations(s))}
+
+
+def chart_available(notes):
+    groups = defaultdict(set)
+    # A list of unrelated quantities does not establish a chart series.
+    for field in re.split(r"[,;\n]|(?<=\.)\s+", notes):
+        match = re.fullmatch(
+            r"\s*((?:[0-9]+% )?[A-Za-z][\w -]{0,35}?)\s*[:= ]\s*("
+            + NUMBER
+            + r")\s*("
+            + UNIT
+            + r")\.?\s*",
+            field,
+            re.I,
+        )
+        if match:
+            groups[unit(match[3])].add(match[1].casefold())
+    return any(len(v) >= 3 for v in groups.values())
+
+
+def check_chart(data, prose, notes):
+    """Bind labels to the first following measurement, never to dates or citations."""
+    u = unit(data.get("unit", ""))
+    if not u or u not in data["title"].casefold():
+        raise ValueError("Include the common unit in the chart title.")
+    if (
+        data.get("basis") not in ("illustrative", "computed", "cited")
+        or len(data.get("dataExplanation", "")) < 20
+    ):
+        raise ValueError("Chart needs an explicit basis and derivation.")
+    if data["basis"] == "illustrative" and "illustrative" not in prose.casefold():
+        raise ValueError("Identify the chart assumptions as illustrative.")
+    for label, value in data["bars"]:
+        for text in (notes, prose):
+            matches = re.finditer(
+                r"(?<!\w)" + re.escape(label) + r"(?!\w)", strip_citations(text), re.I
+            )
+            if not any(
+                (m := QUANTITY.search(text_after))
+                and (number(m[1]), unit(m[2])) == (number(value), u)
+                for text_after in (
+                    match.string[match.end() : match.end() + 45] for match in matches
+                )
+            ):
+                raise ValueError(
+                    f"Chart needs {label} and its exact value and unit in source notes and prose."
+                )
+    labels = " ".join(label for label, _ in data["bars"])
+    if (
+        len(
+            set(
+                re.findall(
+                    r"latency|throughput|accuracy|efficiency|storage|overhead|cache hit",
+                    labels,
+                    re.I,
+                )
+            )
+        )
+        > 1
+    ):
+        raise ValueError("Only compare one metric in a chart.")
+
+
+def verify_claims(plan, notes):
+    """Rebuild records from the draft at generation and rerender. No client proof is trusted."""
+    supplied = quantities(notes)
+    used = set()
+    groups = [plan.get("abstract", [])] + [
+        blocks for _, _, blocks in plan.get("body", [])
+    ]
+    sources = [b[3] for group in groups for b in group if b[0] == "ref" and len(b) > 3]
+    if not sources:
+        sources = [
+            (re.findall(r"https://\S+", ref) or [""])[-1]
+            for ref in plan.get("refs", [])
+        ]
+    for record in plan.get("numericEvidence", []):
+        if not isinstance(record, dict):
+            raise ValueError("Invalid evidence record.")
+        basis = record.get("basis")
+        if basis == "measured":
+            raise ValueError("Model-generated measurement evidence is not authorized.")
+        if basis == "cited":
+            match = re.fullmatch(r"\[([1-9]\d*)\]", str(record.get("citation", "")))
+            if (
+                not match
+                or int(match[1]) > len(sources)
+                or not record.get("url")
+                or sources[int(match[1]) - 1] != record.get("url")
+            ):
+                raise ValueError("Numeric evidence does not match the cited source.")
+        if basis == "computed":
+            expr = str(record.get("derivation", "")).split("=")[0].strip()
+            if len(expr) > 160 or not re.search(r"[+*/×÷−-]|tan|cos|sin", expr):
+                raise ValueError(
+                    "Provide a reproducible numeric expression for each computed value."
+                )
+            result = evaluate_numeric_expression(expr)
+            shown = number(record.get("value"))
+            if (
+                result is None
+                or not shown.is_finite()
+                or abs(number(result) - shown)
+                > Decimal("0.5").scaleb(shown.as_tuple().exponent)
+            ):
+                raise ValueError(
+                    "The evidence calculation does not reproduce its result."
+                )
+            inputs = {number(m[0]) for m in re.finditer(NUMBER, expr)}
+            if not inputs or inputs - {
+                number(m[0]) for m in re.finditer(NUMBER, notes)
+            }:
+                raise ValueError("Calculation inputs must be supplied in the notes.")
+            supplied.add((shown, unit(record["unit"])))
+    for group in groups:
+        prose = " ".join(b[1] for b in group if b[0] == "p")
+        for block in group:
+            if block[0] == "ref":
+                continue
+            if block[0] == "fig" and block[1] == "bar":
+                check_chart(block[3], prose, notes)
+            if block[0] == "eq":
+                key = lambda s: re.sub(
+                    r"\s+", "", normalize_math_and_prose(s, equation=True)
+                )
+                if key(block[1]) not in key(notes):
+                    raise ValueError("Display equation is not documented in the notes.")
+            text = " ".join(str(x) for x in block[1:])
+            if block[0] == "table":
+                rows = block[1]
+                text = " | ".join(str(cell) for row in rows for cell in row)
+                for idx, header in enumerate(rows[0]):
+                    tag = re.search(rf"\(({UNIT})\)", header, re.I)
+                    if tag:
+                        for row in rows[1:]:
+                            used.update(
+                                (number(n), unit(tag[1]))
+                                for n in re.findall(NUMBER, row[idx])
+                            )
+            used.update(quantities(text))
+            if (
+                re.search(
+                    r"\b(?:measured|observed|recorded|benchmark(?:ed)?)\b", text, re.I
+                )
+                and quantities(text)
+                and not all(
+                    re.search(x, notes, re.I) for x in ("method", "dataset", "result")
+                )
+            ):
+                raise ValueError(
+                    "Measured claims require a documented method, dataset and results."
+                )
+    missing = used - supplied
+    if missing:
+        v, u = sorted(missing)[0]
+        raise ValueError(
+            f"Unsupported quantity {v} {u}. Supply its inputs and unit in the notes or use qualitative analysis."
+        )
+    plan["quantitySources"] = [
+        {
+            "value": str(v),
+            "unit": u,
+            "source": (
+                "draft notes" if (v, u) in quantities(notes) else "checked calculation"
+            ),
+        }
+        for v, u in sorted(used)
+    ]
+
+
+def verify_example_edits(plan, original):
+    """The sample editor changes prose and headings. Only trust server-built evidence."""
+
+    def pages(p):
+        return [p.get("abstract", [])] + [blocks for _, _, blocks in p["body"]]
+
+    def fixed_blocks(page):
+        return [b for b in page if b[0] not in ("p", "h")]
+
+    def measurements(page):
+        return quantities(" ".join(b[1] for b in page if b[0] in ("p", "h")))
+
+    import json
+
+    if len(pages(plan)) != len(pages(original)):
+        raise ValueError("The example pages changed. Regenerate the example.")
+    for edited, source in zip(pages(plan), pages(original)):
+        if measurements(edited) - measurements(source):
+            raise ValueError(
+                "Unsupported quantity in the example. Keep the original values and units."
+            )
+        if json.dumps(fixed_blocks(edited), sort_keys=True) != json.dumps(
+            fixed_blocks(source), sort_keys=True
+        ):
+            raise ValueError(
+                "The worked example's figures, references, equations and tables must match its source."
+            )
+    if plan.get("refs") != original.get("refs") or plan.get("units") != original.get(
+        "units"
+    ):
+        raise ValueError("Restore the example's references and units.")
+    for field in ("quantitySources", "numericEvidence", "calculationResults"):
+        plan.pop(field, None)
+        if field in original:
+            plan[field] = original[field]

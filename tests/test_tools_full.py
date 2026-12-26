@@ -37,26 +37,9 @@ def test_ai_key_missing_mocked_privacy_and_edit_rerender(client, monkeypatch):
     captured_payloads = []
 
     def _microgrid_para(pid: int, sec_i: int, p_i: int, req: str, words_needed: int) -> str:
-        themes = [
-            f"Feeder section {pid + 1}.{sec_i + 1}.{p_i + 1} examines {req.lower()} using directional overcurrent relays coordinated across distributed inverter zones [1].",
-            f"During staged fault event {pid + 1}-{sec_i + 1}-{p_i + 1}, bus voltage transients subside within {10 + pid + sec_i} ms as solid-state breakers isolate the affected branch.",
-            f"Sensitivity checks for module {pid + 1}.{sec_i + 1} confirm bounded impedance tracking across radial and meshed microgrid topologies under illustrative load shifts.",
-            f"Protection margins recorded for case {pid + 1}-{sec_i + 1}-{p_i + 1} preserve critical hospital and laboratory loads while preventing nuisance sympathetic tripping [1].",
-            f"Deterministic relay pickup settings at zone {pid + 1}.{sec_i + 1}.{p_i + 1} maintain selectivity between primary breakers and backup reclosers across islanded operating states.",
-            f"Hardware-in-the-loop diagnostics for sub-stage {pid + 1}-{sec_i + 1}-{p_i + 1} verify clean harmonic attenuation and rapid resynchronization after fault clearance.",
-        ]
-        words: list[str] = []
-        idx = 0
-        while len(words) < words_needed:
-            s = themes[idx % len(themes)]
-            if idx >= len(themes):
-                s = f"Step {pid + 1}.{sec_i + 1}.{p_i + 1}.{idx}: " + s
-            words.extend(s.split())
-            idx += 1
-        out = " ".join(words[:words_needed]).rstrip(" ,;:-")
-        if not out.endswith("."):
-            out += "."
-        return out
+        from tests.test_pdf_contracts import _gen_unique_para
+
+        return _gen_unique_para("microgrid protection", pid, sec_i, p_i, req, words_needed)
 
     async def fake_provider(instruction, payload, search=False):
         captured_payloads.append(str(payload))
@@ -101,8 +84,10 @@ def test_ai_key_missing_mocked_privacy_and_edit_rerender(client, monkeypatch):
                 elif req == "Results & Benefits":
                     w_each = max(24, int((tw * 0.84) / (n_req * 2)))
                     paras = [
-                        "Measured isolation delay dropped to 12 ms across feeder zones [1]. " + _microgrid_para(pid, i, 0, req, max(18, w_each - 10)),
-                        "Protection reliability improved across feeders during islanding transitions. " + _microgrid_para(pid, i, 1, req, max(18, w_each - 8)),
+                        "A proposed test compares isolation delay across feeder zones [1]. "
+                        + _microgrid_para(pid, i, 0, req, max(18, w_each - 10)),
+                        "Check whether the protection remains selective during islanding transitions. "
+                        + _microgrid_para(pid, i, 1, req, max(18, w_each - 8)),
                     ]
                 elif n_req >= 3:
                     w_one = max(28, int((tw * 0.86) / n_req))
@@ -122,6 +107,12 @@ def test_ai_key_missing_mocked_privacy_and_edit_rerender(client, monkeypatch):
                     "caption": f"Methodology flow for microgrid fault isolation stage {pid + 1}." if sp["draw"] else "",
                 }
             )
+        from tests.test_pdf_contracts import _diagram
+
+        for spec, page in zip(payload["pages"], pages_out):
+            if spec["draw"]:
+                page["diagram"] = _diagram(spec, page["nodes"])
+                page["caption"] = "Protecting a microgrid during a feeder fault."
         return {"pages": pages_out}
 
     monkeypatch.setattr(planner_mod, "provider_call", fake_provider)
@@ -886,3 +877,12 @@ def test_notes_inline_preview_and_download_count_isolation(client):
     assert item_after_dl["downloads"] == 1
 
 
+def test_optional_profile_consent_and_owner_isolation(client, second_client):
+    record = {"name": "Example Learner", "rollNumber": "000123", "branchCode": "CAD", "consentToReuse": False}
+    assert client.post("/api/tools/profile", json=record).status_code == 400
+    record["consentToReuse"] = True
+    assert client.post("/api/tools/profile", json=record).status_code == 200
+    assert client.get("/api/tools/me").json()["profile"]["rollNumber"] == "000123"
+    assert second_client.get("/api/tools/me").json()["profile"] is None
+    assert client.delete("/api/tools/profile").status_code == 200
+    assert client.get("/api/tools/me").json()["profile"] is None

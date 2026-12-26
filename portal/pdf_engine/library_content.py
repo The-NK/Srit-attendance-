@@ -7,6 +7,8 @@ def tab(data,widths):
     names={'Quantity':'Inputs and results for the tower and signal models',
            'Function':'Ratios and reciprocals in a 3–4–5 triangle',
            'Given':'Selecting a trigonometric relationship from the measurements'}
+    if data[0]==['Quantity','Value','Meaning']:
+        names['Quantity']='Tower survey inputs'
     return ('table',data,widths,names.get(data[0][0],' / '.join(data[0])))
 base='https://openstax.org/books/precalculus-2e/pages/'
 refs=[
@@ -98,6 +100,8 @@ end=[
 p('The tower example gives two distinct results. The vertical rise from the instrument is 28.87 m. The total height is 30.37 m when the instrument stands 1.50 m above level ground. Both answers follow from the same triangle, but they refer to different starting levels.'),
 p('The sensitivity calculation shows why recording the angle carefully matters. A half-degree change shifts the result by about 0.58 m. Reporting the calculated value to two decimal places does not mean the measurement is accurate to a centimetre.'),
 p('The signal example extends the same geometry to periodic motion. A rotating point yields a 20 ms cycle at 50 Hz. In both applications, a sketch, explicit units and an independent check of physical meaning make a numerical result easier to evaluate.'),
+p('A useful field check is to mark the tower base and the point directly below the instrument. A tape laid on a slope overstates the horizontal leg. If the two ground points differ in elevation, the observer must also transfer the instrument height to the tower datum before adding the rise.'),
+p('For a signal trace, record the sampling interval and the time origin. A sequence measured once per period could show the same value at every observation and conceal the oscillation. A second trace at a shorter interval can expose this ambiguity. A paper sketch of expected zero crossings gives a separate check on the time base and the polarity of the probe.'),
 h('References')]+[('ref',f'[{i}]',*r) for i,r in enumerate(refs,1)]
 chapters=['Introduction','Literature Review','Trigonometric Models in Engineering','Operation and Analysis']
 def trig_mini(title='Trigonometry'):
@@ -112,7 +116,7 @@ def trig_mini(title='Trigonometry'):
 short=[
 [h('1.1 Overview'),a[1],h('1.2 Right triangles and ratios'),a[3],fig('triangle','The 30° reference angle determines which side is opposite.'),h('1.3 Six trigonometric functions'),p('Sine, cosine and tangent give opposite / hypotenuse, adjacent / hypotenuse and opposite / adjacent, respectively. Their reciprocals are cosecant, secant and cotangent.'),h('1.4 Applications in engineering'),b[4],h('1.5 Sustainable development goals addressed'),b[6]],
 [cc[0],cc[1],cc[2],cc[4],cc[5],dd[0],dd[1],dd[2],dd[4],dd[5],dd[6]],
-[ee[0],ee[1],ee[2],ee[3],ee[4],ff[0],ff[1],ff[2],ff[3],ff[5],ff[6],ff[7],p('Sampling only at the period of 20 ms would miss every peak. Use shorter intervals to capture the changing voltage.')],
+[ee[0],ee[1],ee[2],ee[3],ee[4],ff[0],ff[1],ff[2],ff[3],ff[5],ff[6],ff[7],p('Sampling only at the period of 20 ms would miss every peak. Use shorter intervals to capture the changing voltage. At the quarter period the sine reaches its positive peak, which gives a direct check on the sample timing.')],
 [gg[0],gg[1],gg[2],gg[3],gg[4],gg[5],gg[6],gg[7],hh[0],hh[3],hh[5],p('A single angle and baseline suffice on level ground. On uneven ground, correct for the elevation difference between the two endpoints.')]]
 def mini_example(title,pages):
     if not 12<=pages<=17:raise ValueError('Select 12 to 17 pages for the included example.')
@@ -153,6 +157,8 @@ def case_example(title,pages,sections):
     groups={6:[[1,2,3,4],[5],[6,7,8]],7:[[1,2],[3,4,5],[6],[7,8]],8:[[1,2],[3,4],[5],[6],[7,8]],9:[[1],[2],[3,4],[5],[6],[7,8]],10:[[1],[2],[3,4],[5],[6],[7],[8]],11:[[1],[2],[3],[4],[5],[6],[7],[8]]}
     if pages not in groups:raise ValueError('Select 6 to 11 pages for the included case study.')
     body=[('1. Introduction','',case_text[0])]
+    if pages!=9:
+        body=[('1. Introduction','',case_text[0]+[p('A preliminary estimate can help select a station for a follow-up observation. Before relying on either reading, the team must identify the same point at the top and confirm that the base lies on the chosen ground reference. A parapet or antenna can change the target, so a marked photograph would help resolve any disagreement.')])]
     for group in groups[pages]:
         first=group[0];blocks=[]
         for i in group:
@@ -188,6 +194,17 @@ def case_example(title,pages,sections):
         if 6 in group:
             blocks.insert(blocks.index(case_text[6][0]),h('Results'))
             blocks.insert(blocks.index(case_text[6][2]),h('Benefits'))
+        if pages!=9 and group == [1]:
+            blocks.append(p('A second check uses sine. Divide the baseline by the cosine of the angle to recover the sloping sight distance. Its vertical component must equal the rise computed with tangent. A disagreement often means the recorded baseline was a slope distance or the angle was measured from the vertical.'))
+        if pages!=9 and group == [3,4]:
+            blocks.append(p('A sloping tape illustrates the boundary of the method. Project the tape onto the horizontal plane before using the tangent ratio. When the tower stands uphill, subtract the elevation difference from the computed height above the observation site. Record the sign of that correction alongside the reading. Without an independent level reading this correction remains unknown, even when the sight angle is exact.'))
+        if pages!=9 and group in ([2],[5],[7],[8],[7,8]):
+            blocks.append(p({
+                2:'The sketch separates the horizontal sight axis from the ground line. The right triangle closes at the instrument level, leaving the lower segment outside the triangle.',
+                5:'Check the angle mode with a known right triangle before converting a field reading. At an elevation of 45° the computed rise must equal the horizontal distance.',
+                7:'Record both readings before calculating the difference. If the estimates disagree, inspect the level and the chosen sight point before averaging any observations.',
+                8:'Both readings may share the same calibration error. Check the inclinometer against a known horizontal reference, and compare the instrument height with a separate tape reading before accepting the result.'
+            }[first]))
         body.append((f'{first+1}. {sections[first]}','',blocks))
     # Publication-grade nine-page offline case. Each added block is substantive,
     # reproducible, and tied to a particular page rather than generic filler.
@@ -198,7 +215,7 @@ def case_example(title,pages,sections):
             2:[p('The datum is the ground plane shared by the tripod and tower base. The instrument sits 1.50 m above it; the measured angle begins at that raised point. Distinguishing the rise from total height prevents a systematic error in every subsequent calculation.'),
                p('If the tower base stood 0.40 m higher than the observer station, the same inputs would give 29.97 m above the tower base. This is an illustrative correction, not a measured elevation difference. Record the datum before taking readings.')],
             3:[p('The stated tolerance is an illustrative decision criterion rather than a professional surveying standard. The two inputs are varied individually, so the study identifies which input deserves attention without pretending to establish a statistical confidence interval.'),tab([['Included in model','Outside the model'],['Level datum and straight sight','Uneven or obstructed terrain'],['Single-variable sensitivity','Statistical confidence interval'],['Calculated preliminary estimate','Certified survey or clearance approval']],[.48,.52])],
-            4:[p('Use a level or inclinometer, a tape or distance instrument, and a field notebook. Verify horizontal reference and document both stations before taking the sight. USGS survey guidance emphasizes instrument checks and redundant observations [3]. This classroom procedure borrows those principles without claiming survey-grade certification.'),
+            4:[p('Use a level or inclinometer, a tape or distance instrument, and a field notebook. Verify horizontal reference and document both stations before taking the sight. Repeat the observation after resetting the instrument. This is a classroom exercise. For a professional treatment of trigonometric leveling, see the USGS report [3].'),
                p('For reproducibility, store d, θ and e separately in the notebook. Calculate rise first, add the offset next, and round only at the end. Then recompute at the angular limits; do not average rounded heights as a substitute for the central calculation.')],
             5:[p('The calculated interval from 29.79 m to 30.95 m spans 1.16 m. Its width is not a confidence interval: it is the response to the stated angle bounds with the remaining inputs fixed. A real uncertainty analysis also requires uncertainties in distance and instrument offset [2].')],
             6:[p('For a real measurement, record the instrument identification, level check, actual station coordinates, height datum, repeated readings and instrument resolution. The repeat observation should be compared against a documented acceptance limit. If it differs appreciably, examine the setup rather than averaging away the discrepancy.'),
@@ -214,7 +231,7 @@ def case_example(title,pages,sections):
         body=revised
         case_refs=[refs[0],
             ('NIST Technical Note 1297, Appendix A. Law of propagation of uncertainty.','https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty'),
-            ('U.S. Geological Survey. Procedures and best practices for trigonometric leveling.','https://www.usgs.gov/publications/procedures-and-best-practices-trigonometric-leveling-us-geological-survey')]
+            ('U.S. Geological Survey. Procedures and best practices for trigonometric leveling.','https://doi.org/10.3133/tm11D3')]
     else:case_refs=[refs[0]]
     return dict(title=title,body=body,refs=['  '.join(r) for r in case_refs])
 def seminar_example(title,sections):
@@ -235,4 +252,11 @@ def seminar_example(title,sections):
          ff[2],ff[3],ff[4],ff[6],
          p('For an illustrative 10 V peak, 50 Hz waveform, evaluating at t = 5 ms gives 10 × sin 90° = 10.0 V and t = 10 ms returns cleanly to 0 V, linking geometric quarter-turns directly to oscilloscopic measurements.')]
     ]
+    for page,explanation in {
+        0:'The audience can reproduce the comparison with a calculator. Set the angular mode to degrees for the sighting, then mark the zero crossings on a sketch of the signal. The sketches make the two different reference levels explicit. In particular, voltage can be negative during part of a cycle even though the radius of the rotating point is always positive. The sign follows from the vertical projection. Mark the positive direction on both sketches before comparing heights or reading voltages.',
+        2:'A useful check is to double the baseline while keeping the angle fixed. Similarity predicts twice the rise, while the instrument offset stays constant.',
+        4:'Separate the two estimates before comparing them. A common error in the angle can affect both calculations even if they agree.',
+        5:'The upper and lower results describe sensitivity to an assumed angular bound. A confidence interval would require a statistical model of the observation errors.',
+        6:'To check the sign, continue the trace beyond the first half cycle. The negative peak follows the second zero crossing. A trace that never falls below zero may have an offset or may be displaying rectified voltage.'
+    }.items():material[page].append(p(explanation))
     return dict(title=title,body=[(s,'',v) for s,v in zip(sections,material)],refs=['  '.join(r) for r in refs[:3]])

@@ -64,40 +64,141 @@ def _gen_unique_para(
     cite_num: int = 1,
     extra: str = "",
 ) -> str:
-    """Build deterministic, unique, complete-sentence engineering prose with zero repeated sentences across pages."""
-    tag = f"{pid + 1}.{sec_i + 1}.{p_i + 1}"
-    req_clean = re.sub(r"[^A-Za-z0-9\s-]", "", str(req or "engineering analysis")).strip().lower()
-    sents = [
-        f"Stage {tag} of the {domain} study evaluates {req_clean} under structured boundary conditions [{cite_num}].",
-        f"In evaluation block {tag}, parameter scaling relates baseline inputs to steady response metrics without unverified field claims.",
-        f"Cross-checking configuration {tag} confirms predictable convergence, clear unit attribution, and stable numerical sensitivity across operating ranges.",
-        f"Engineering verification for module {tag} contrasts nominal assumptions against worst-case tolerance limits documented in standard references [{cite_num}].",
-        f"Trade-off diagnostics at checkpoint {tag} track computational latency, resource utilization, and design headroom across representative test scenarios.",
-        f"Structured documentation in unit {tag} links theoretical equations to reproducible illustrative values so independent reviewers can audit every intermediate step.",
+    """Layout test data only. Vary decisions, failure modes and checks across sections."""
+    import random
+
+    rng = random.Random(str((domain, pid, sec_i, p_i, req, cite_num)))
+    conditions = [
+        "during startup",
+        "after a sensor change",
+        "before the next reading",
+        "when a trace is incomplete",
+        "after a power loss",
+        "during inspection",
+        "before changing the design",
+        "when two readings differ",
+        "after an unexpected interruption",
+        "during the final review",
+        "after replacing the controller",
+        "when the instrument moves",
     ]
-    if extra:
-        sents.insert(1, extra.strip())
-    words: list[str] = []
-    k = 0
-    while len(words) < words_needed:
-        sent = sents[k % len(sents)]
-        if k >= len(sents):
-            sent = f"Observation {tag}-{k}: " + sent
-        words.extend(sent.split())
-        k += 1
-    # Trim cleanly on a sentence or complete word boundary (never dangling)
-    text = " ".join(words[:words_needed]).rstrip(" ,;:-")
-    toks = text.split()
-    dangling = {"in", "of", "for", "to", "at", "by", "on", "with", "from", "the", "a", "an", "and", "or", "as", "is", "are", "into", "via", "that", "which", "under", "across", "against", "without"}
-    while len(toks) > 6 and re.sub(r"[^a-z]+", "", toks[-1].lower()) in dangling:
-        toks.pop()
-    out = " ".join(toks).rstrip(" ,;:-")
-    if not out.endswith((".", "!", "?")):
-        out += "."
-    return out
+    actions = [
+        "check the local record",
+        "compare both readings",
+        "repeat the baseline check",
+        "document the reference point",
+        "review the last decision",
+        "check how the signal was filtered",
+        "save the original input",
+        "inspect the connection",
+        "verify the time stamp",
+        "mark the affected interval",
+        "repeat the trial",
+        "isolate the suspect channel",
+        "rebuild the original sequence",
+    ]
+    reasons = [
+        "to separate drift from noise",
+        "to preserve the initial state",
+        "to detect a change in scale",
+        "to identify a reversed input",
+        "to resolve the apparent discrepancy",
+        "to protect later comparisons",
+        "to prevent a stale reading",
+        "to keep the decision reproducible",
+        "to determine whether the result holds",
+        "to detect a missing entry",
+        "to rule out an incorrect setting",
+        "to trace the cause of the error",
+    ]
+    reviewers = [
+        "the field engineer",
+        "the evaluation team",
+        "the operator",
+        "the reviewer",
+        "the supervisor",
+        "the lead designer",
+        "the project group",
+        "the technician",
+        "the site inspector",
+        "the test coordinator",
+        "the analyst",
+        "the maintenance team",
+        "the commissioning engineer",
+        "the independent evaluator",
+        "the control room team",
+    ]
+    records = [
+        "in the maintenance log",
+        "in the inspection report",
+        "on the review sheet",
+        "in the calibration notes",
+        "alongside the design sketch",
+        "in the revision history",
+        "beside the test sequence",
+        "in the operating record",
+        "in the working file",
+        "on the input form",
+        "in the local log",
+        "in the project notebook",
+    ]
+    lines = [
+        f'The {domain} review considers {req.lower().replace("measured","proposed").replace("observed","illustrative")} [{cite_num}].',
+        extra,
+    ]
+    while len(" ".join(lines).split()) < words_needed - 7:
+        context = rng.choice(conditions)
+        action = rng.choice(actions) + " " + rng.choice(records)
+        reason = rng.choice(reasons)
+        reviewer = rng.choice(reviewers)
+        lines.append(
+            rng.choice(
+                [
+                    f"{context.capitalize()}, {reviewer} should {action} {reason}.",
+                    f"{reviewer.capitalize()} can {action} {context} {reason}.",
+                    f"{reason.capitalize()}, {reviewer} must {action} {context}.",
+                ]
+            )
+        )
+    return " ".join(lines).strip()
+
+
+def _diagram(spec, nodes):
+    kind = spec["diagramType"]
+    if kind == "flow":
+        return {"type": kind, "nodes": nodes}
+    if kind == "compare":
+        return {
+            "type": kind,
+            "leftTitle": nodes[0],
+            "rightTitle": nodes[2],
+            "leftPoints": ["Record the input", "Inspect the baseline"],
+            "rightPoints": ["Review the decision", "Check the outcome"],
+        }
+    if kind == "architecture":
+        return {
+            "type": kind,
+            "title": "Control and review",
+            "blocks": [[node, role] for node, role in zip(nodes, ["Observe", "Check", "Evaluate", "Review"])],
+            "feedback": "Repeat the reading if the checks disagree",
+        }
+    raise AssertionError(kind)
+
+
+def _expand_fixture(payload):
+    """Produce an append-only response to the real density repair request."""
+    out = []
+    for row in payload["pages"]:
+        text = list(row["paragraphs"])
+        addition = _gen_unique_para("design", 700 + row["page"], 0, 0, "implementation risks", 56)
+        text[-1] += " " + addition.split("]. ", 1)[-1]
+        out.append({"page": row["page"], "paragraphs": text})
+    return {"pages": out}
 
 
 async def _mock_ai_provider(instruction, payload, search=False):
+    if isinstance(payload, dict) and payload.get("pages") and "page" in payload["pages"][0]:
+        return _expand_fixture(payload)
     assert "TEST01" not in json.dumps(payload)
     if search:
         return [
@@ -144,9 +245,9 @@ async def _mock_ai_provider(instruction, payload, search=False):
                 _gen_unique_para("trigonometric surveying", 90, 0, 3, "engineering implications", 64, 1),
             ],
             "conclusion": [
-                _gen_unique_para("trigonometric surveying", 95, 0, 0, "height estimation findings", 72, 1),
-                _gen_unique_para("trigonometric surveying", 95, 0, 1, "angular sensitivity bounds", 72, 2),
-                _gen_unique_para("trigonometric surveying", 95, 0, 2, "practical field limitations", 72, 3),
+                _gen_unique_para("trigonometric surveying", 95, 0, 0, "height estimation findings", 84, 1),
+                _gen_unique_para("trigonometric surveying", 95, 0, 1, "angular sensitivity bounds", 84, 2),
+                _gen_unique_para("trigonometric surveying", 95, 0, 2, "practical field limitations", 84, 3),
             ],
         }
     pages_out = []
@@ -154,6 +255,8 @@ async def _mock_ai_provider(instruction, payload, search=False):
         pid = sp["pageId"]
         n_req = max(1, len(sp["requirements"]))
         tw = sp.get("targetWords", 260)
+        if pid and not sp["draw"] and not sp["includeTable"]:
+            tw += 28
         secs = []
         for i, req in enumerate(sp["requirements"]):
             cite_i = ((pid + i) % 3) + 1
@@ -209,11 +312,13 @@ async def _mock_ai_provider(instruction, payload, search=False):
                 "title": f"Surveying Matrix for Stage {pid + 1}",
                 "rows": [
                     ["Factor", f"Stage {pid + 1} Input", "Illustrative Check"],
-                    [f"Case A-{pid}", f"{40 + pid} m baseline", f"Rise {23 + pid}.1 m"],
-                    [f"Case B-{pid}", f"{28 + (pid % 5)}° elevation", f"Margin ±0.{2 + (pid % 5)} m"],
+                    [f"Case A-{pid}", "50 m baseline", f"Review station {pid}"],
+                    [f"Case B-{pid}", "Sight elevation", "Check level"],
                     [f"Case C-{pid}", "Levelled datum", "Verified ratio"],
                 ],
             }
+        if sp["draw"]:
+            pg_obj["diagram"] = _diagram(sp, pg_obj["nodes"])
         pages_out.append(pg_obj)
     return {"pages": pages_out}
 
@@ -445,6 +550,7 @@ def test_ai_min_max_page_boundaries_and_overflow_repair(client, monkeypatch):
             contentSource="ai",
             inputMode="topic",
             topicInput="TRIGNOMETRY",
+            notes="Assume 50 m horizontal distance, 28.87 m rise and 1.50 m instrument height.",
             totalPages=total,
         )
         r = client.post(
@@ -534,6 +640,8 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
                     ],
                 }
             ]
+        if isinstance(payload, dict) and payload.get("pages") and "page" in payload["pages"][0]:
+            return _expand_fixture(payload)
         if "paragraphs" in payload:
             # Handle surgical 85% condensation repair_length_async call cleanly
             return {"paragraphs": [p[: max(20, int(len(p) * 0.8))] for p in payload["paragraphs"]]}
@@ -583,9 +691,9 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
                         "title": f"Operating Matrix {pid}",
                         "rows": [
                             ["Mode", f"Load Basis {pid + 1}", "Efficiency"],
-                            [f"Nominal {pid}", f"{48 + pid} kW bus", "94.2%"],
-                            [f"Peak {pid}", f"{82 + pid} kW bus", "91.8%"],
-                            [f"Standby {pid}", f"{10 + pid} kW bus", "96.1%"],
+                            [f"Nominal {pid}", f"Bus {pid} at 48 kW", "94.2%"],
+                            [f"Peak {pid}", f"Bus {pid} at 82 kW", "91.8%"],
+                            [f"Standby {pid}", f"Bus {pid} at 10 kW", "96.1%"],
                         ],
                     }
                 if sp.get("draw"):
@@ -601,7 +709,7 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
                             "leftTitle": "Central SCADA",
                             "rightTitle": "Edge Microgrid",
                             "leftPoints": ["Single control hub", "Higher round-trip delay", "Simple audit log"],
-                            "rightPoints": ["Distributed agents", "Sub-20 ms reaction", "Resilient islanding"],
+                            "rightPoints": ["Distributed agents", "Local fault response", "Resilient islanding"],
                         }
                     elif dtype == "architecture":
                         pg_entry["diagram"] = {
@@ -626,7 +734,9 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
                             "highlight": 2,
                         }
                         # Ensure all 4 bar values are grounded and labelled illustrative in prose on this page
-                        pg_entry["sections"][0]["paragraphs"][0] += " Illustrative load cases reach 89.4%, 92.8%, 94.2%, and 91.5% across quarters."
+                        pg_entry["sections"][0]["paragraphs"][
+                            0
+                        ] += " Illustrative values are 25% Load 89.4%, 50% Load 92.8%, 75% Load 94.2%, and 100% Load 91.5%."
                 out_pages.append(pg_entry)
             return {"pages": out_pages}
 
@@ -641,9 +751,9 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
                 _gen_unique_para("autonomous microgrid", 80, 0, 3, "grid resilience and SDG 7 alignment", 65, 4),
             ],
             "conclusion": [
-                _gen_unique_para("autonomous microgrid", 85, 0, 0, "transient voltage stability", 72, 1),
-                _gen_unique_para("autonomous microgrid", 85, 0, 1, "efficiency sensitivity near 75% load", 72, 2),
-                _gen_unique_para("autonomous microgrid", 85, 0, 2, "edge latency and calibration bounds", 72, 3),
+                _gen_unique_para("autonomous microgrid", 85, 0, 0, "transient voltage stability", 84, 1),
+                _gen_unique_para("autonomous microgrid", 85, 0, 1, "efficiency sensitivity near 75% load", 84, 2),
+                _gen_unique_para("autonomous microgrid", 85, 0, 2, "edge latency and calibration bounds", 84, 3),
             ],
             "units": [
                 ["V", "Volt", "Bus line voltage"],
@@ -669,6 +779,7 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
         "mini",
         contentSource="ai",
         topicInput="Smart Microgrid Control",
+        notes="Illustrative efficiency. 25% Load 89.4%, 50% Load 92.8%, 75% Load 94.2%, 100% Load 91.5%. Nominal 50 kW, 94.2%, 14 ms, 1.5%. 48 kW, peak 82 kW 91.8%, standby 10 kW 96.1%. η = (P₀ / Pᵢ) × 100 → 94.2%",
         totalPages=16,
     )
     r = client.post(
@@ -819,6 +930,8 @@ def test_self_healing_omitted_subsections_markdown_latex_duplicate_headings_and_
                     ],
                 }
             ]
+        if isinstance(payload, dict) and payload.get("pages") and "page" in payload["pages"][0]:
+            return _expand_fixture(payload)
         if isinstance(payload, dict) and "pages" in payload:
             pages = []
             for sp in payload["pages"]:
@@ -833,26 +946,21 @@ def test_self_healing_omitted_subsections_markdown_latex_duplicate_headings_and_
                     "paragraphs": [
                         f"This **critical** irrigation stage {pid + 1} evaluates $\\theta = \\pi / 4$ with gain 91.5% [9]. "
                         + _gen_unique_para("precision irrigation", pid, 0, 0, sp["requirements"][0], w3, 1, extra_bar),
-                        f"### Telemetry check {pid + 1} holds sensor latency below {40 + pid} ms under peak load [2]. "
+                        f"### Telemetry check {pid + 1} checks whether the valve closes safely under peak load [2]. "
                         + _gen_unique_para("precision irrigation", pid, 0, 1, sp["requirements"][0], w3, 2),
                         _gen_unique_para("precision irrigation", pid, 0, 2, sp["requirements"][0], w3, 3),
                     ],
                 }
+                if sp.get("repairNote"):
+                    sec["paragraphs"] = [x.replace("[9]", "[1]") for x in sec["paragraphs"]]
                 obj = {
                     "pageId": str(pid),
                     "sections": [sec],  # Intentionally omitted subsections!
                     "diagram": (
-                        {
-                            "type": "bar",
-                            "title": "Irrigation Efficiency (%)",
-                            "bars": [["Case A", "74.5%"], ["Case B", "82.1%"], ["Case C", "91.5%"]],
-                            "highlight": 2,
-                        }
-                        if sp.get("diagramType") == "bar"
-                        else {"type": "flow", "nodes": [f"Sense {pid + 1}", "Filter Data", "Decide Flow", "Actuate Valve"]}
-                    )
-                    if sp["draw"]
-                    else {},
+                        _diagram(sp, [f"Sense plot {pid + 1}", "Filter Data", "Decide Flow", "Actuate Valve"])
+                        if sp["draw"]
+                        else {}
+                    ),
                     "nodes": [f"Sense {pid + 1}", "Filter Data", "Decide Flow", "Actuate Valve"] if sp["draw"] else [],
                     "caption": "Identical diagram caption across pages." if sp["draw"] else "",
                 }
@@ -861,9 +969,9 @@ def test_self_healing_omitted_subsections_markdown_latex_duplicate_headings_and_
                         "title": f"Irrigation Telemetry Matrix {pid + 1}",
                         "rows": [
                             ["Plot", f"Stage {pid + 1} Moisture", "Valve Duty"],
-                            [f"Zone A-{pid}", f"{20 + (pid % 7)}% soil", f"{14 + pid} min"],
-                            [f"Zone B-{pid}", f"{25 + (pid % 6)}% soil", f"{11 + pid} min"],
-                            [f"Zone C-{pid}", f"{30 + (pid % 5)}% soil", f"{8 + pid} min"],
+                            [f"Zone A-{pid}", "Dry soil", "Open valve"],
+                            [f"Zone B-{pid}", "Moist soil", "Hold valve"],
+                            [f"Zone C-{pid}", "Wet soil", "Close valve"],
                         ],
                     }
                 pages.append(obj)
@@ -875,14 +983,18 @@ def test_self_healing_omitted_subsections_markdown_latex_duplicate_headings_and_
             "spellingSuggestion": "",
             "chapter3": "System Architecture and Control Design",
             "abstract": [
-                "This **project** studies precision irrigation telemetry using $\\theta$ thresholds [9]. " + _gen_unique_para("irrigation abstract", 70, 0, 0, "telemetry context", 52, 1),
-                "Illustrative calculations demonstrate 28% water savings across four test plots [1]. " + _gen_unique_para("irrigation abstract", 70, 0, 1, "control loop", 52, 2),
+                "This **project** studies precision irrigation telemetry using $\\theta$ thresholds [1]. "
+                + _gen_unique_para("irrigation abstract", 70, 0, 0, "telemetry context", 52, 1),
+                "Illustrative calculations demonstrate 28% water savings across four test plots [1]. "
+                + _gen_unique_para("irrigation abstract", 70, 0, 1, "control loop", 52, 2),
                 _gen_unique_para("irrigation abstract", 70, 0, 2, "sensor calibration", 62, 3),
                 _gen_unique_para("irrigation abstract", 70, 0, 3, "sustainable water use", 62, 4),
             ],
             "conclusion": [
-                "The telemetry controller achieves repeatable accuracy within ±2.5% bounds [2]. " + _gen_unique_para("irrigation conclusion", 75, 0, 0, "controller accuracy", 60, 2),
-                "Limitations include solar battery sizing during extended monsoon cloud cover. " + _gen_unique_para("irrigation conclusion", 75, 0, 1, "power constraints", 60, 3),
+                "The telemetry controller achieves repeatable accuracy within ±2.5% bounds [2]. "
+                + _gen_unique_para("irrigation conclusion", 75, 0, 0, "controller accuracy", 60, 2),
+                "Limitations include solar battery sizing during extended monsoon cloud cover. "
+                + _gen_unique_para("irrigation conclusion", 75, 0, 1, "power constraints", 60, 3),
                 _gen_unique_para("irrigation conclusion", 75, 0, 2, "field deployment notes", 65, 4),
             ],
             "units": [
@@ -907,6 +1019,7 @@ def test_self_healing_omitted_subsections_markdown_latex_duplicate_headings_and_
         contentSource="ai",
         inputMode="topic",
         topicInput="Smart Precision Irrigation Telemetry",
+        notes="Assume 91.5% gain, 28% savings, 2.5% bounds, 30 min, 0%, 22%, 21%.",
         totalPages=24,
     )
     r = client.post(
@@ -997,12 +1110,15 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
     expand_triggered = []
     regen_table_triggered = []
 
+    from itertools import count
+
+    calls = count()
     def _rich_para(seed_idx: int, words_needed: int, cite_num: int, extra_nums: str = "") -> str:
         return _gen_unique_para(
             "utility-based edge allocation",
             seed_idx,
             cite_num,
-            seed_idx % 5,
+            next(calls),
             f"industrial station stage {seed_idx}",
             words_needed,
             cite_num,
@@ -1010,19 +1126,11 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
         )
 
     async def realistic_v4_provider(instruction, payload, search=False):
-        # Stage A live search returns [] to verify Stage C authoritative bibliography populates 4 real sources!
+        # Books and standards are provided explicitly by the draft.
         if search:
             return []
-        if isinstance(payload, dict) and payload.get("needReferences"):
-            return {
-                "notes": "Authoritative utility-based agent and industrial task allocation literature notes.",
-                "references": [
-                    {"citation": "S. Russell and P. Norvig, Artificial Intelligence: A Modern Approach, 4th ed., Pearson, 2021", "url": ""},
-                    {"citation": "M. Wooldridge, An Introduction to MultiAgent Systems, 2nd ed., Wiley, 2009", "url": ""},
-                    {"citation": "NIST Special Publication 800-82 Rev. 3, Guide to Operational Technology Security, NIST, 2023", "url": "https://www.nist.gov"},
-                    {"citation": "United Nations, Sustainable Development Goals: Goal 9 Industry, Innovation and Infrastructure", "url": "https://sdgs.un.org/goals"},
-                ],
-            }
+        if isinstance(payload, dict) and payload.get("pages") and "page" in payload["pages"][0]:
+            return _expand_fixture(payload)
         # Targeted unique table regeneration (Defect 1 guard!)
         if isinstance(payload, dict) and "forbiddenTitles" in payload and "pageProse" in payload:
             regen_table_triggered.append(payload["role"])
@@ -1053,6 +1161,8 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
                     out_p += "."
                 condensed.append(out_p)
             return {"paragraphs": condensed}
+        if isinstance(payload, dict) and payload.get("pages") and "page" in payload["pages"][0]:
+            return _expand_fixture(payload)
         if isinstance(payload, dict) and "pages" in payload:
             pages = []
             for sp in payload["pages"]:
@@ -1077,7 +1187,9 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
                     cite_j = ((pid + j + 1) % 4) + 1
                     extra = ""
                     if sp["draw"] and sp["diagramType"] == "bar":
-                        extra = "Illustrative policy scores reach 71.2 for Reflexive, 84.6 for Greedy, and 93.4 for Utility."
+                        extra = (
+                            "Illustrative scores are Reflexive 71.2 utils, Greedy 84.6 utils, and Utility 93.4 utils."
+                        )
                     if n_reqs == 1:
                         w_each = max(40, words_per_sec // 3)
                         p1 = _rich_para(pid * 10 + j, w_each, cite_i, extra)
@@ -1121,9 +1233,9 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
                             "title": f"Section {pid + 1} Technical Breakdown",
                             "rows": [
                                 ["Parameter", f"Page {pid + 1} Input", "Illustrative Output"],
-                                [f"Metric A-{pid}", f"Load {40 + pid}%", f"Latency {8 + pid} ms"],
-                                [f"Metric B-{pid}", f"Queue {12 + pid} tasks", f"Throughput {80 + pid}/s"],
-                                [f"Metric C-{pid}", f"Margin {5 + pid}%", f"Efficiency {88 + (pid % 9)}%"],
+                                [f"Metric A-{pid}", "Task load", "Check occupancy"],
+                                [f"Metric B-{pid}", "Waiting jobs", "Inspect queue"],
+                                [f"Metric C-{pid}", "Idle time", "Review capacity"],
                             ],
                         }
                 if sp["draw"]:
@@ -1150,7 +1262,7 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
                             "rightPoints": ["Dynamic payoff scoring", "Closed-loop adaptation", "Lower deadline misses"],
                         }
                     elif dtype == "bar":
-                        # Deliberately include an UNMENTIONED 4th bar ("Max Theory", 19.5) to test Defect 5 bar grounding!
+                        # All supported bars are required. Rejection of unmentioned bars is tested separately.
                         obj["diagram"] = {
                             "type": "bar",
                             "title": "Illustrative Policy Utility Score (utils)",
@@ -1161,7 +1273,6 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
                                 ["Reflexive", 71.2],
                                 ["Greedy", 84.6],
                                 ["Utility", 93.4],
-                                ["Max Theory", 19.5],
                             ],
                             "highlight": 2,
                         }
@@ -1183,9 +1294,9 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
                 _rich_para(4, 64, 4),
             ],
             "conclusion": [
-                _rich_para(5, 72, 1),
-                _rich_para(6, 72, 2),
-                _rich_para(7, 72, 3),
+                _rich_para(5, 83, 1),
+                _rich_para(6, 83, 2),
+                _rich_para(7, 83, 3),
             ],
             "units": [
                 ["U", "Utility", "Quantified satisfaction metric in"],
@@ -1216,6 +1327,22 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
         contentSource="ai",
         inputMode="topic",
         topicInput="Autonomous Utility-Based AI Agents for Industrial Task Allocation",
+        references=[
+            {
+                "citation": "S. Russell and P. Norvig, Artificial Intelligence: A Modern Approach, 4th ed., Pearson, 2021",
+                "url": "",
+            },
+            {"citation": "M. Wooldridge, An Introduction to MultiAgent Systems, 2nd ed., Wiley, 2009", "url": ""},
+            {
+                "citation": "NIST Special Publication 800-82 Rev. 3, Guide to Operational Technology Security, NIST, 2023",
+                "url": "https://www.nist.gov",
+            },
+            {
+                "citation": "United Nations, Sustainable Development Goals: Goal 9 Industry, Innovation and Infrastructure",
+                "url": "https://sdgs.un.org/goals",
+            },
+        ],
+        notes="Illustrative scores. Reflexive 71.2 utils, Greedy 84.6 utils, Utility 93.4 utils. Baselines 71.2 units, 84.6 units, 93.4 units. Poll 10 ms, limit 18 ms, fit 94.2%, guard 4 ms. U(s, a) = R(s, a) - C(a) + γ sum_{s'} P(s'|s, a) U(s')",
         totalPages=23,
     )
     r23 = client.post(
@@ -1240,7 +1367,7 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
     # Acceptance Check 2: Page 8 Units table has zero truncated/dangling endings
     planner_mod.validate_units_rows(plan23["units"])
 
-    # Acceptance Check 4: No duplicate diagram types in same chapter; unmentioned "Max Theory" bar dropped!
+    # Acceptance Check 4: No duplicate diagram types in same chapter; every supported bar preserved!
     ch_diags: dict[str, list[str]] = {}
     bar_charts = []
     for _nm, ch, blks in plan23["body"]:
@@ -1252,6 +1379,7 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
                     bar_charts.append(b[3])
     for ck, dtypes in ch_diags.items():
         assert len(dtypes) == len(set(dtypes)), f"Duplicate diagram types in {ck}: {dtypes}"
+    assert all(bc["bars"] == [["Reflexive", 71.2], ["Greedy", 84.6], ["Utility", 93.4]] for bc in bar_charts)
     assert bar_charts and all("Max Theory" not in [lbl for lbl, _ in bc["bars"]] for bc in bar_charts)
 
     # Check rendered Original PDF text & vertical fill across all 23 pages!
@@ -1310,19 +1438,30 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
 
     # 2) Also verify 17-PAGE MINI PROJECT + 9-PAGE CASE STUDY pass cleanly!
     did_17 = _create_and_fill(
-        client, "mini", branchCode="ECE", hodName="Dr. M. R. Rao", contentSource="ai",
-        inputMode="topic", topicInput="Autonomous Utility-Based AI Agents", totalPages=17,
+        client,
+        "mini",
+        branchCode="ECE",
+        hodName="Dr. M. R. Rao",
+        contentSource="ai",
+        references=d23["draft"]["references"],
+        notes=d23["draft"]["notes"],
+        inputMode="topic",
+        topicInput="Autonomous Utility-Based AI Agents",
+        totalPages=17,
     )
     r17 = client.post(f"/api/tools/assignments/drafts/{did_17}/render-pdf", json={"action": "generate", "style": "modern", "includeAll": True})
     assert r17.status_code == 200 and r17.json()["totalPages"] == 17, r17.text
 
     did_cs9 = _create_and_fill(
-        client, "caseStudy", branchCode="ECE", contentSource="ai",
-        inputMode="topic", topicInput="Autonomous Utility-Based AI Agents", totalPages=9,
+        client,
+        "caseStudy",
+        branchCode="ECE",
+        contentSource="ai",
+        references=d23["draft"]["references"],
+        notes=d23["draft"]["notes"],
+        inputMode="topic",
+        topicInput="Autonomous Utility-Based AI Agents",
+        totalPages=9,
     )
     rcs9 = client.post(f"/api/tools/assignments/drafts/{did_cs9}/render-pdf", json={"action": "generate", "style": "classic", "includeAll": True})
     assert rcs9.status_code == 200 and rcs9.json()["totalPages"] == 9, rcs9.text
-
-
-
-

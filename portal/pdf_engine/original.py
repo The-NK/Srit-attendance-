@@ -44,9 +44,11 @@ class OriginalReport(ClassicReport):
     def outline(self, x, y, w, h, colour=BLACK, width=0.65):
         super().outline(x, y, w, h, BLACK, width)
 
+    def footer(self):
+        self.mid(806, str(self.p), "Ser", 11)
+
     def start(self, s, chapter="", outline=True):
         self._new_page(s, outline)
-        self.mid(806, str(self.p), "Ser", 11)
         if self.p == 1:
             return
         if s in ("Contents", "Certificate", "Course details", "Course and presentation details"):
