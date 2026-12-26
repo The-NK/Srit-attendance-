@@ -669,7 +669,8 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
         contentSource="ai",
         topicInput="Smart Microgrid Control",
         notes="Efficiency across load cases: 25% Load 89.4%, 50% Load 92.8%, 75% Load 94.2%, 100% Load 91.5%. "
-              "Latency 14 ms, 20 ms. Sag 1.5%. Peak 91.8%, standby 96.1%. η = (P0 / Pi) × 100 -> 94.2%.",
+              "Latency 14 ms, 20 ms. Sag 1.5%. Peak 91.8%, standby 96.1%. η = (P0 / Pi) × 100 -> 94.2%. "
+              + " ".join(f"{48+i} kW {82+i} kW {10+i} kW" for i in range(7)),
         totalPages=16,
     )
     r = client.post(
@@ -1210,7 +1211,7 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
     agent_notes = (
         "U(s, a) = R(s, a) - C(a) + γ Σ(s') P(s'|s, a) U(s'). "
         "Reflexive 71.2 baseline units, Greedy 84.6 utility units, Utility 93.4 utility units. "
-        "10 ms, 18 ms, 4 ms, 94.2% task fit. "
+        "Horizons of 1, 3 and 5 steps. 10 ms, 18 ms, 4 ms, 94.2% task fit. "
         + " ".join(f"{40+i}% {8+i} ms {12+i} tasks {80+i}/s {5+i}% {88+i%9}%" for i in range(15))
     )
     # 1) 23-PAGE ECE MINI PROJECT — FULL 7 ACCEPTANCE CHECKS!

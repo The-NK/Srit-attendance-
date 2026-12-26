@@ -834,7 +834,10 @@ def _normalize_req_heading(req_name: str, chapter_name: str, idx: int) -> str:
 
 
 def _unique_mini_heading(raw_heading: Any, req_name: str, chapter_name: str, seen: set[str], idx: int) -> str:
-    cand = heading(raw_heading, "")
+    try:
+        cand = heading(raw_heading, "")
+    except ValueError:
+        cand = ""
     if (
         not cand
         or re.search(r"topic[- ]specific\s+(?:review|comparison)\s*\d*", cand, re.I)
@@ -1484,8 +1487,9 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
                         paras_clean = split_rb
                     else:
                         raise ValueError("Separate the case study findings from their benefits.")
-                blocks.extend([h("Results"), p(paras_clean[0]), h("Benefits")])
-                blocks.extend(p(value) for value in paras_clean[1:])
+                blocks.append(h("Results"))
+                blocks.extend(p(value) for value in paras_clean[:-1])
+                blocks.extend([h("Benefits"), p(paras_clean[-1])])
             else:
                 blocks.extend(p(value) for value in paras_clean)
             if part.get("equation") and sp.get("includeEquation"):

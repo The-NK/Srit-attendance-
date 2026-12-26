@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from portal.pdf_engine.quality_gate import normalize_math_and_prose, strip_citations
 
-_NUMBER = r"(?<![\w.])[-+−]?\d+(?:,\d{3})*(?:\.\d+)?(?!\w|\.\d)"
+_NUMBER = r"(?<![\w.])[-+−]?\d+(?:,\d{3})*(?:\.\d+)?(?!\d|\.\d)"
 _UNIT = r"%|percent(?:age points?)?\b|(?:[kmµnu]?s|sec(?:onds?)?|minutes?|hours?|milliseconds?|[kmg]?hz|[km]?w[h]?|[mgk]?b(?:ps)?|[kmc]?m|kg|volts?|[km]?v|db|fps|x|times|tps|qps|requests?/s|transactions?/s|ops/s|rows/s|epochs?|iterations?|cycles?|points?|units?|tasks?)\b|/s\b"
 _METRIC = re.compile(rf"({_NUMBER})\s*({_UNIT})", re.I)
 _SCORE = re.compile(
@@ -14,7 +14,7 @@ _SCORE = re.compile(
     rf"improved|reduced|dropped)\s*(?:of|by|to|from|is|was|=|:)?\s*({_NUMBER})", re.I
 )
 _VALUE = re.compile(_NUMBER)
-_FORMULA = re.compile(r"(?:[A-Za-zα-ωΑ-Ω]\w*(?:\([^()]*\))?|[A-Z]{2,})\s*=\s*[^.!?;\n]+")
+_FORMULA = re.compile(r"\b[A-Za-zα-ωΑ-Ω]\w*(?:\([^()]*\))?\s*=\s*(?:\d+\.\d+|[^\s.!?;])+(?:\s+(?!(?:with|and|for|where|when|in|to|as|is)\b)(?:\d+\.\d+|[^\s.!?;])+)*")
 _CLAIM = re.compile(r"\b(?:performance|throughput|efficiency|accuracy|latency|benchmark|score|speedup|gain|reduction|metric|delay|savings)\b", re.I)
 
 
@@ -55,10 +55,11 @@ class Evidence:
         if numeric:
             values |= numbers(text)
         if missing or values - self.values:
-            raise ValueError("Unsupported result or measurement. Supply the value and unit in the notes or use qualitative analysis.")
+            item = f"{min(missing)[0]} {min(missing)[1]}" if missing else str(min(values - self.values))
+            raise ValueError(f"Unsupported result or measurement ({item}). Supply the value and unit in the notes or use qualitative analysis.")
         for formula in _FORMULA.findall(text):
             if not self.supports_equation(formula):
-                raise ValueError("Unverified formula. Use a relationship documented in the supplied material.")
+                raise ValueError(f"Unverified formula ({formula[:48]}). Use a relationship documented in the supplied material.")
 
     def check_table(self, table):
         rows = table[1]
