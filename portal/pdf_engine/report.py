@@ -22,7 +22,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
-from portal.pdf_engine.graphics import F, L, N, O, S, T, graphic
+from portal.pdf_engine.graphics import F, L, N, O, S, T, figure_height, graphic
 
 rl_config.useA85 = 0
 
@@ -46,9 +46,81 @@ for _font_key, _font_suffix in [
     ("It", "Serif-Italic"),
     ("Sans", "Sans-Regular"),
     ("SansB", "Sans-Bold"),
+    ("Mono", "Mono-Regular"),
+    ("MonoB", "Mono-Bold"),
 ]:
     _fn = ENGINE_DIR / "fonts" / ("Liberation" + _font_suffix + ".ttf")
     fm.registerFont(TTFont(_font_key, os.getenv("FONT_" + _font_key.upper(), str(_fn))))
+
+_SUB_MAP = str.maketrans("₀₁₂₃₄₅₆₇₈₉₊₋", "0123456789+-")
+_SUP_MAP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "0123456789+-")
+# Liberation TTFs natively include ₀–₉ and ¹–⁹; only wrap runs containing missing glyphs (⁰, ₊, ₋, ⁺, ⁻).
+_SUB_RE = re.compile(r"[₀₁₂₃₄₅₆₇₈₉₊₋]*[₊₋][₀₁₂₃₄₅₆₇₈₉₊₋]*")
+_SUP_RE = re.compile(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]*[⁰⁺⁻][⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]*")
+_SQL_START_RE = re.compile(
+    r"^\s*(?:CREATE\s+TABLE|SELECT\s+|INSERT\s+INTO|UPDATE\s+|DELETE\s+FROM|ALTER\s+TABLE|PRAGMA\s+|WITH\s+)",
+    re.I,
+)
+_SQL_CLAUSE_RE = re.compile(
+    r"\s+(?=(?:FROM|LEFT\s+JOIN|INNER\s+JOIN|RIGHT\s+JOIN|JOIN|WHERE|GROUP\s+BY|ORDER\s+BY|HAVING|VALUES|SET|REFERENCES|PRIMARY\s+KEY|FOREIGN\s+KEY|CHECK\s*\())",
+    re.I,
+)
+
+
+def _strip_sub_sup_for_glyphs(s: str) -> str:
+    t = _SUB_RE.sub(lambda m: m.group(0).translate(_SUB_MAP), str(s))
+    return _SUP_RE.sub(lambda m: m.group(0).translate(_SUP_MAP), t)
+
+
+def _rich_math_html(s: str) -> str:
+    esc = escape(str(s))
+    esc = _SUB_RE.sub(lambda m: f"<sub>{m.group(0).translate(_SUB_MAP)}</sub>", esc)
+    esc = _SUP_RE.sub(lambda m: f"<sup>{m.group(0).translate(_SUP_MAP)}</sup>", esc)
+    return esc
+
+
+def _is_sql_snippet(s: str) -> bool:
+    return bool(_SQL_START_RE.match(str(s)))
+
+
+def _wrap_code_lines(code_str: str, font: str, size: float, avail: float) -> list[str]:
+    """Wrap SQL or code lines at logical clause/whitespace boundaries without altering tokens."""
+    out: list[str] = []
+    for raw_line in str(code_str).splitlines() or [""]:
+        if not raw_line.strip():
+            out.append("")
+            continue
+        if fm.stringWidth(raw_line, font, size) <= avail:
+            out.append(raw_line)
+            continue
+        # For single-line SQL statements, split at logical clause boundaries first when helpful.
+        lead_ws = raw_line[: len(raw_line) - len(raw_line.lstrip(" "))]
+        cont_indent = lead_ws + ("  " if len(lead_ws) < 4 else "")
+        segments = _SQL_CLAUSE_RE.split(raw_line) if _is_sql_snippet(raw_line) else [raw_line]
+        for seg_idx, seg in enumerate(segments):
+            prefix = "" if seg_idx == 0 else cont_indent
+            candidate = (prefix + seg) if seg_idx > 0 else seg
+            if fm.stringWidth(candidate, font, size) <= avail:
+                out.append(candidate)
+                continue
+            wrapped = simpleSplit(seg.lstrip(" "), font, size, max(40.0, avail - fm.stringWidth(prefix, font, size)))
+            for w_idx, wln in enumerate(wrapped):
+                pref = lead_ws if (seg_idx == 0 and w_idx == 0) else cont_indent
+                if fm.stringWidth(pref + wln, font, size) <= avail:
+                    out.append(pref + wln)
+                else:
+                    # Hard character break only for an unbreakable overlong token
+                    cur = pref
+                    for ch in wln:
+                        if fm.stringWidth(cur + ch, font, size) > avail and cur.strip():
+                            out.append(cur)
+                            cur = cont_indent + ch
+                        else:
+                            cur += ch
+                    if cur:
+                        out.append(cur)
+    return out or [""]
+
 
 W, H = A4
 X = 63
@@ -201,9 +273,9 @@ class Report:
         self.c.rect(x, H - y - h, w, h, fill=1, stroke=0)
 
     def text(self, y, s, size=12, lead=18, x=X, w=B, font="Ser", col="#1C3041", draw=True, align=0):
-        require_glyphs(s, font)
+        require_glyphs(_strip_sub_sup_for_glyphs(s), font)
         q = Paragraph(
-            escape(s),
+            _rich_math_html(s),
             ParagraphStyle(
                 "body",
                 fontName=font,
@@ -373,7 +445,7 @@ class Report:
                 fontName="Ser",
                 fontSize=13,
                 leading=23,
-                alignment=4,
+                alignment=0,
                 firstLineIndent=0,
                 spaceShrinkage=0.2,
                 textColor=color(self.prose),
@@ -542,33 +614,85 @@ class Report:
             heads = i == 0 and not fields
             content = []
             for j, (frac, value) in enumerate(zip(parts, row)):
-                font = "SansB" if heads or (fields and j == 0) else "Ser"
-                size = 9.3 if font == "SansB" else 11.2
                 value = str(value)
-                avail = B * frac - 16
-                ls = simpleSplit(value, font, size, avail)
-                while any(fm.stringWidth(v, font, size) > B * frac - 12 for v in ls) and size > 8.0:
-                    size -= 0.4
+                is_code = (not heads) and _is_sql_snippet(value)
+                if is_code:
+                    font = "Mono"
+                    size = 8.4
+                    avail = B * frac - 16
+                    ls = _wrap_code_lines(value, font, size, avail)
+                    while any(fm.stringWidth(v, font, size) > B * frac - 12 for v in ls) and size > 7.4:
+                        size -= 0.3
+                        ls = _wrap_code_lines(value, font, size, avail)
+                else:
+                    font = "SansB" if heads or (fields and j == 0) else "Ser"
+                    size = 9.3 if font == "SansB" else 11.2
+                    avail = B * frac - 16
                     ls = simpleSplit(value, font, size, avail)
-                if any(fm.stringWidth(v, font, size) > B * frac - 12 for v in ls):
-                    raise ValueError("Please shorten the table value " + value[:20])
-                content.append((ls, font, size))
-            h = 12 + max(1, max(len(k[0]) for k in content)) * 13
+                    while any(fm.stringWidth(v, font, size) > B * frac - 12 for v in ls) and size > 8.0:
+                        size -= 0.4
+                        ls = simpleSplit(value, font, size, avail)
+                    if any(fm.stringWidth(v, font, size) > B * frac - 12 for v in ls):
+                        raise ValueError("Please shorten the table value " + value[:20])
+                line_step = 11.8 if is_code else 13.0
+                content.append((ls, font, size, line_step))
+            h = 12 + max(1, max(len(k[0]) * k[3] for k in content))
             if draw:
                 self.rect(X, y, B, h, N if heads else (F if i % 2 == 1 else "#FCFDFD"))
                 x = X
-                for (ls, font, size), frac in zip(content, parts):
+                for (ls, font, size, line_step), frac in zip(content, parts):
                     for k, text in enumerate(ls):
-                        self.txt(x + 8, y + 16 + k * 13, text, font, size, "#FFFFFF" if heads else N)
+                        self.txt(x + 8, y + 15 + k * line_step, text, font, size, "#FFFFFF" if heads else N)
                     x += frac * B
                 self.rule(X, y + h, R, L, 0.45)
             y += h
         return y
 
-    def equation(self, y, s):
-        self.rect(X, y, B, 40, "#E9F3F3")
-        self.rect(X, y, 2.8, 40, T)
-        self.mid(y + 25, s, "SerB", 13.3, N, B - 24)
+    def equation(self, y, s, draw=True):
+        require_glyphs(_strip_sub_sup_for_glyphs(s), "SerB")
+        q = Paragraph(
+            _rich_math_html(s),
+            ParagraphStyle(
+                "eq",
+                fontName="SerB",
+                fontSize=13.0,
+                leading=17.5,
+                textColor=color(N),
+                alignment=1,
+            ),
+        )
+        _, th = q.wrap(B - 28, 300)
+        box_h = max(40.0, th + 18.0)
+        if draw:
+            self.rect(X, y, B, box_h, "#E9F3F3")
+            self.rect(X, y, 2.8, box_h, T)
+            q.drawOn(self.c, X + 14, H - y - (box_h + th) / 2.0)
+        return y + box_h
+
+    def code_block(self, y, code_str, label="", draw=True):
+        """Render SQL or source code in a crisp monospaced block with logical line breaks."""
+        require_glyphs(code_str, "Mono")
+        size = 8.7
+        line_h = 12.2
+        avail = B - 22
+        lines = _wrap_code_lines(code_str, "Mono", size, avail)
+        while any(fm.stringWidth(ln, "Mono", size) > avail + 0.5 for ln in lines) and size > 7.6:
+            size -= 0.3
+            lines = _wrap_code_lines(code_str, "Mono", size, avail)
+        hdr_h = 16.0 if label else 0.0
+        box_h = 14.0 + hdr_h + max(1, len(lines)) * line_h
+        if draw:
+            self.rect(X, y, B, box_h, "#F3F6F8")
+            self.rect(X, y, 2.8, box_h, T)
+            cy = y + 13.0
+            if label:
+                self.txt(X + 11, cy, str(label).upper(), "SansB", 8.2, T, limit=B - 22)
+                self.rule(X + 11, cy + 4.5, R - 10, L, 0.45)
+                cy += hdr_h
+            for k, ln in enumerate(lines):
+                if ln:
+                    self.txt(X + 11, cy + k * line_h, ln, "Mono", size, N)
+        return y + box_h
 
     def figure(self, key, y, height, labels):
         graphic(self.c, key, X, H - y - height, B, height, labels)
@@ -599,17 +723,19 @@ class Report:
                 elif typ == "p":
                     y = self.text(y, s, 12, lead, draw=draw)
                 elif typ == "eq":
-                    if draw:
-                        self.equation(y, s)
-                    y += 40
+                    y = self.equation(y, s, draw=draw)
+                elif typ == "code":
+                    lbl = str(params[1]) if len(params) > 1 and params[1] else ""
+                    y = self.code_block(y, s, label=lbl, draw=draw)
                 elif typ == "fig":
-                    gh = 174
+                    payload = params[2] if len(params) > 2 else None
+                    gh = figure_height(s, payload, width=B)
                     if draw:
-                        if s == "flow" and len(params) > 2 and isinstance(params[2], list):
-                            for label in params[2]:
+                        if s == "flow" and isinstance(payload, list):
+                            for label in payload:
                                 require_glyphs(str(label), "SansB")
-                        elif s in ("architecture", "bar", "compare", "er") and len(params) > 2 and isinstance(params[2], dict):
-                            for val in params[2].values():
+                        elif s in ("architecture", "bar", "compare", "er", "line", "state") and isinstance(payload, dict):
+                            for val in payload.values():
                                 if isinstance(val, str):
                                     require_glyphs(val, "SansB")
                                 elif isinstance(val, list):
@@ -618,20 +744,24 @@ class Report:
                                             for sub in it.values():
                                                 if isinstance(sub, str):
                                                     require_glyphs(sub, "SansB")
+                                                elif isinstance(sub, list):
+                                                    for item_s in sub:
+                                                        require_glyphs(str(item_s), "SansB")
                                         elif isinstance(it, (list, tuple)):
                                             for sub in it:
                                                 require_glyphs(str(sub), "SansB")
                                         else:
                                             require_glyphs(str(it), "SansB")
-                        self.figure(s, y, gh, params[2] if len(params) > 2 else None)
+                        self.figure(s, y, gh, payload)
                     figure_number += 1
                     if draw:
                         self.fig = figure_number
                     y += gh + 7
                     y = self.text(y, "Figure " + str(figure_number) + ". " + params[1], 10.5, 13.2, font="It", col=S, draw=draw)
                 elif typ == "table":
-                    if self.kind == "mini":
-                        title = params[2] if len(params) > 2 else " / ".join(s[0])
+                    raw_title = str(params[2]).strip() if len(params) > 2 and params[2] else ""
+                    if self.kind == "mini" or raw_title:
+                        title = raw_title or " / ".join(s[0])
                         table_number += 1
                         if draw:
                             self.table_no = table_number
@@ -661,29 +791,26 @@ class Report:
                     raise ValueError("Invalid content type")
             return y
 
-        # v8 measured layout: choose a comfortable scholarly rhythm (15pt-21.5pt leading) closest
-        # to the usable-page target (y=744) rather than greedily taking the widest spacing that fits.
-        if self.kind == "mini":
-            base_h = layout(False, 19.3, 18)
-            candidates = [(21.5, 22), (20.8, 20), (20, 19)] if base_h < 620 else ([(20.2, 19)] if base_h < 700 else [])
-        else:
-            candidates = [(21.5, 22), (20.6, 20)]
-        options = candidates + [
-            (19.3, 18),
-            (19, 16),
-            (18.5, 15),
-            (18, 14),
-            (17.6, 12),
-            (17, 10),
-            (16.5, 8),
-            (16, 7),
-            (15, 6),
+        # V10 measured scholarly rhythm: stay within natural academic leading (14.8-20.0pt)
+        # targeting 88-95% frame fill (y~754) without artificial stretching.
+        options = [
+            (20.0, 17),
+            (19.4, 16),
+            (19.0, 15),
+            (18.5, 14.5),
+            (18.0, 14),
+            (17.5, 12.5),
+            (17.0, 11),
+            (16.5, 9.5),
+            (16.0, 8),
+            (15.4, 7),
+            (14.8, 6),
         ]
         fitted = [(layout(False, l, g), l, g) for l, g in options]
         fitted = [item for item in fitted if item[0] <= 774]
         if not fitted:
             raise ValueError(f"Content on page {self.p} is too long. Shorten it and regenerate.")
-        _, lead, gap = min(fitted, key=lambda item: (abs(item[0] - 744), abs(item[1] - 18), abs(item[2] - 14)))
+        _, lead, gap = min(fitted, key=lambda item: (abs(item[0] - 754), abs(item[1] - 18), abs(item[2] - 14)))
         y = layout(True, lead, gap)
         if y > 777:
             raise ValueError("Page overflow.")

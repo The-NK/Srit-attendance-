@@ -1,6 +1,26 @@
 """The traditional SRIT print layout. All three formats reuse the Modern content plan."""
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import Paragraph
+
 from portal.pdf_engine.graphics import F, L, N, O, S, T, graphic
-from portal.pdf_engine.report import B, C, H, R, W, X, Report, _sorted_missions, color, fm, simpleSplit
+from portal.pdf_engine.report import (
+    B,
+    C,
+    H,
+    R,
+    W,
+    X,
+    Report,
+    _is_sql_snippet,
+    _rich_math_html,
+    _sorted_missions,
+    _strip_sub_sup_for_glyphs,
+    _wrap_code_lines,
+    color,
+    fm,
+    require_glyphs,
+    simpleSplit,
+)
 
 INK = "#201D1B"
 WINE = "#722521"
@@ -225,27 +245,38 @@ class ClassicReport(Report):
             head = i == 0 and not fields
             cells = []
             for j, (part, value) in enumerate(zip(parts, row)):
-                highlighted = head or (fields and j == 0)
-                font = "SerB" if highlighted else "Ser"
-                size = 10.9 if highlighted else 11.2
+                val_str = str(value)
+                is_code = (not head) and _is_sql_snippet(val_str)
                 avail = B * part - 16
-                lines = simpleSplit(str(value), font, size, avail)
-                while any(fm.stringWidth(line, font, size) > B * part - 12 for line in lines) and size > 8.0:
-                    size -= 0.4
-                    lines = simpleSplit(str(value), font, size, avail)
-                if any(fm.stringWidth(line, font, size) > B * part - 12 for line in lines):
-                    raise ValueError("Please shorten the table value " + str(value)[:20])
-                cells.append((lines, font, size, part * B))
-            height = 12 + max(1, max(len(cell[0]) for cell in cells)) * 13
+                if is_code:
+                    font = "Mono"
+                    size = 8.3
+                    lines = _wrap_code_lines(val_str, font, size, avail)
+                    while any(fm.stringWidth(line, font, size) > B * part - 12 for line in lines) and size > 7.4:
+                        size -= 0.3
+                        lines = _wrap_code_lines(val_str, font, size, avail)
+                else:
+                    highlighted = head or (fields and j == 0)
+                    font = "SerB" if highlighted else "Ser"
+                    size = 10.9 if highlighted else 11.2
+                    lines = simpleSplit(val_str, font, size, avail)
+                    while any(fm.stringWidth(line, font, size) > B * part - 12 for line in lines) and size > 8.0:
+                        size -= 0.4
+                        lines = simpleSplit(val_str, font, size, avail)
+                    if any(fm.stringWidth(line, font, size) > B * part - 12 for line in lines):
+                        raise ValueError("Please shorten the table value " + val_str[:20])
+                line_step = 11.8 if is_code else 13.0
+                cells.append((lines, font, size, part * B, line_step))
+            height = 12 + max(1, max(len(cell[0]) * cell[4] for cell in cells))
             if draw:
                 if head:
                     self.rect(X, y, B, height, "#F3EEE5")
                 if fields:
                     self.rect(X, y, B * parts[0], height, "#FCFAF6")
                 x = X
-                for j, (lines, font, size, width) in enumerate(cells):
+                for j, (lines, font, size, width, line_step) in enumerate(cells):
                     for k, line in enumerate(lines):
-                        self.txt(x + 8, y + 16 + k * 13, line, font, size, WINE if head else INK)
+                        self.txt(x + 8, y + 15 + k * line_step, line, font, size, WINE if head else INK)
                     if j:
                         self.rect(x, y, 0.5, height, MUTED)
                     x += width
@@ -256,10 +287,52 @@ class ClassicReport(Report):
             self.outline(X, top, B, y - top, MUTED, 0.7)
         return y
 
-    def equation(self, y, s):
-        self.rule(X + 10, y + 1, R - 10, SOFT, 0.55)
-        self.mid(y + 25, s, "SerB", 13.3, INK, B - 24)
-        self.rule(X + 10, y + 39, R - 10, SOFT, 0.55)
+    def equation(self, y, s, draw=True):
+        require_glyphs(_strip_sub_sup_for_glyphs(s), "SerB")
+        q = Paragraph(
+            _rich_math_html(s),
+            ParagraphStyle(
+                "eq_classic",
+                fontName="SerB",
+                fontSize=13.0,
+                leading=17.5,
+                textColor=color(self.prose),
+                alignment=1,
+            ),
+        )
+        _, th = q.wrap(B - 28, 300)
+        box_h = max(40.0, th + 18.0)
+        if draw:
+            self.rule(X + 10, y + 1, R - 10, SOFT, 0.55)
+            q.drawOn(self.c, X + 14, H - y - (box_h + th) / 2.0)
+            self.rule(X + 10, y + box_h - 1, R - 10, SOFT, 0.55)
+        return y + box_h
+
+    def code_block(self, y, code_str, label="", draw=True):
+        """Render SQL or source code in a monospaced ruled academic block (parchment in Classic, crisp white in Original)."""
+        require_glyphs(code_str, "Mono")
+        size = 8.6
+        line_h = 12.2
+        avail = B - 22
+        lines = _wrap_code_lines(code_str, "Mono", size, avail)
+        while any(fm.stringWidth(ln, "Mono", size) > avail + 0.5 for ln in lines) and size > 7.5:
+            size -= 0.3
+            lines = _wrap_code_lines(code_str, "Mono", size, avail)
+        hdr_h = 16.0 if label else 0.0
+        box_h = 14.0 + hdr_h + max(1, len(lines)) * line_h
+        if draw:
+            self.rect(X, y, B, box_h, PAPER)
+            self.rect(X, y, 2.2, box_h, WINE)
+            self.outline(X, y, B, box_h, MUTED, 0.55)
+            cy = y + 13.0
+            if label:
+                self.txt(X + 11, cy, str(label).upper(), "MonoB", 8.2, WINE, limit=B - 22)
+                self.rule(X + 11, cy + 4.5, R - 10, SOFT, 0.45)
+                cy += hdr_h
+            for k, ln in enumerate(lines):
+                if ln:
+                    self.txt(X + 11, cy + k * line_h, ln, "Mono", size, INK)
+        return y + box_h
 
     def figure(self, key, y, height, labels):
         graphic(self.c, key, X, H - y - height, B, height, labels, classic=True)

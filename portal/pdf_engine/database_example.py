@@ -16,6 +16,9 @@ def build():
     def fig(key, caption, payload):
         return ("fig", key, caption, payload)
 
+    def code(src, label=""):
+        return ("code", src, label) if label else ("code", src)
+
     def page(ch, part, blocks):
         name = [
             "Introduction",
@@ -94,7 +97,7 @@ def build():
                     """The study asks whether a small normalized schema can represent the same sales without repeating master data, while still reconstructing the order-line view. Its objectives are to identify a candidate key for the flat relation, derive a set of dependencies from explicit assumptions, decompose the relation, write SQL constraints, and execute a reproducible set of acceptance checks. A fixed-width sizing example provides a separate, transparent engineering comparison."""
                 ),
                 p(
-                    """The scope is deliberately limited to order management. Suppliers, shipments, tax rules, multiple currencies, stock reservations and refunds are outside the model. These exclusions prevent claims that a simplified classroom schema captures all production needs. The project demonstrates correctness for a known workload, not universal speed or safety. MIT schema-design material provides the conceptual starting point [1]."""
+                    """The scope is deliberately limited to order management. Suppliers, shipments, tax rules, multiple currencies, stock reservations and refunds are outside the model. These exclusions prevent claims that a simplified classroom schema captures all production needs. The project demonstrates correctness for a known workload, not universal speed or safety. MIT schema-design material provides the conceptual starting point, and Figure 1 outlines the four-stage workflow [1]."""
                 ),
                 fig(
                     "flow",
@@ -119,7 +122,7 @@ def build():
                     """A functional dependency X → Y states that any two permissible rows agreeing on X also agree on Y. It is a business rule, not a pattern inferred just because a few sample rows happen to match. Here an order identifier denotes a single order header, a customer identifier denotes a profile, and a product identifier denotes the current catalogue entry. A line number is unique only within its own order."""
                 ),
                 p(
-                    """The flat atomic relation therefore has a composite candidate key (OrderID, LineNo). OrderID determines the customer and order date; CustomerID determines the customer name; ProductID determines the catalogue name and current price; the full line key determines ProductID, quantity and the paid unit price. The paid price is not functionally determined by ProductID: promotions or price changes can yield different sale prices for the same item."""
+                    """The flat atomic relation therefore has a composite candidate key (OrderID, LineNo). Table 2 lists the four declared rules: OrderID determines the customer and order date; CustomerID determines the customer name; ProductID determines the catalogue name and current price; the full line key determines ProductID, quantity and the paid unit price. PaidPrice is not functionally determined by ProductID because promotions or price revisions can yield different sale prices for the same item."""
                 ),
                 tab(
                     "Declared dependencies in the atomic sales relation",
@@ -133,7 +136,10 @@ def build():
                     [0.39, 0.61],
                 ),
                 p(
-                    """The attribute closure of the full line key includes the direct line facts, follows OrderID to customer and date, and then follows CustomerID and ProductID to their descriptions. It therefore includes the entire relation. Removing either component loses uniqueness under the assumed rules. This establishes minimality for the chosen candidate key rather than merely labeling every foreign key a candidate key. Foreign keys connect relations; they are not automatically unique identifiers. [1]"""
+                    """Computing the attribute closure (OrderID, LineNo)⁺ starts with the composite key, adds ProductID, Qty and PaidPrice via the line rule, adds CustomerID and OrderDate via OrderID, and finally adds CustomerName, ProductName and CataloguePrice via the master rules. Because removing either OrderID or LineNo breaks uniqueness across orders or multi-item invoices, (OrderID, LineNo) is minimal and is the sole candidate key of the flat relation [1]."""
+                ),
+                p(
+                    """In the synthetic ledger used for verification, customer Asha appears across four separate line rows spanning orders 101 and 103, while product Notebook appears on both order 101 and order 102. Foreign keys connect relations after decomposition; they are not automatically unique identifiers unless they also constitute a superkey of the referencing table."""
                 ),
             ],
         )
@@ -220,6 +226,9 @@ def build():
                         ],
                     ),
                 ),
+                p(
+                    """Figure 2 summarizes this boundary. Logical schema rules establish anomaly freedom and lossless join reconstruction from declared dependencies alone, whereas physical storage choice, B-tree indexing and execution plans depend on the database engine and workload statistics [1, 2, 4]. Treating those layers separately keeps every claim in this report traceable to its actual source of evidence."""
+                ),
             ],
         )
     )
@@ -282,29 +291,42 @@ def build():
                     """The four-relation model assigns master data to Customers and Products, order-level facts to Orders, and line-level facts to OrderLines. The model is designed around stable identifiers rather than relying on names, which can change or be shared by different people or products. The order header carries the customer reference, and each line carries references to its order and product."""
                 ),
                 p(
-                    """The entity-relationship diagram uses one-to-many cardinalities: a customer can place many orders, an order contains many lines, and a product can appear in many order lines. OrderLines resolves the conceptual many-to-many association between orders and products. The composite line key permits a product to occur more than once in an order if different line numbers are assigned."""
+                    """Figure 3 presents the complete entity-relationship schema with primary keys, foreign keys, non-key attributes and one-to-many cardinalities: a customer places many orders, an order contains many lines, and a product appears in many order lines. OrderLines resolves the conceptual many-to-many association between orders and products, while its composite key permits a product to appear more than once under distinct line numbers."""
                 ),
                 p(
-                    """No direct customer-product foreign key is required; their association is reached through Orders and OrderLines. The design does not imply that every customer must place an order or that every catalogue product must have been sold. Likewise, the existence of at least one line in a finalized order is a separate workflow rule, not a condition enforced by the listed foreign keys. [2, 3]"""
+                    """No direct customer-product foreign key is required; their association is reached through Orders and OrderLines. The design does not imply that every customer must place an order or that every catalogue product must have been sold. Likewise, the existence of at least one line in a finalized order is a separate workflow rule, not a condition enforced by the listed foreign keys [2, 3]. Restricting parent deletion while child rows exist preserves historical invoices so past revenue records never lose their customer or product references."""
                 ),
                 fig(
                     "er",
-                    "Entity-relationship diagram with primary and foreign keys and cardinalities.",
+                    "Entity-relationship diagram with primary keys, foreign keys, attributes and cardinalities.",
                     dict(
                         title="Normalized e-commerce order schema",
                         entities=[
-                            {"name": "Customers", "keys": "PK: CustomerID"},
-                            {"name": "Orders", "keys": "PK: OrderID; FK: CustomerID"},
-                            {"name": "Products", "keys": "PK: ProductID"},
+                            {
+                                "name": "Customers",
+                                "keys": "PK: CustomerID",
+                                "attributes": ["CustomerName"],
+                            },
+                            {
+                                "name": "Orders",
+                                "keys": "PK: OrderID; FK: CustomerID",
+                                "attributes": ["OrderDate"],
+                            },
+                            {
+                                "name": "Products",
+                                "keys": "PK: ProductID",
+                                "attributes": ["ProductName", "CataloguePrice"],
+                            },
                             {
                                 "name": "OrderLines",
                                 "keys": "PK: OrderID, LineNo; FK: OrderID, ProductID",
+                                "attributes": ["Qty", "PaidPrice"],
                             },
                         ],
                         relationships=[
-                            {"from": 0, "to": 1, "cardinality": "1:N"},
-                            {"from": 1, "to": 3, "cardinality": "1:N"},
-                            {"from": 2, "to": 3, "cardinality": "1:N"},
+                            {"from": 0, "to": 1, "cardinality": "1:N", "label": "places"},
+                            {"from": 1, "to": 3, "cardinality": "1:N", "label": "contains"},
+                            {"from": 2, "to": 3, "cardinality": "1:N", "label": "supplies"},
                         ],
                     ),
                 ),
@@ -321,7 +343,7 @@ def build():
                     """The unnormalized record could store a group of product identifiers, quantities and prices as a list within a single order. First Normal Form replaces that repeating group with separate atomic rows. Each row receives a line number local to its order, making the pair of identifiers sufficient to distinguish records. At this stage, the flat table still includes duplicated header and catalogue attributes."""
                 ),
                 p(
-                    """Second Normal Form removes attributes depending on a proper subset of the composite key. OrderID determines order date and customer identifier even when the line number is unknown; isolating Orders therefore removes the partial dependency. The remaining line records can still contain customer or catalogue descriptions determined by nonkey identifiers, which requires a further split."""
+                    """Second Normal Form removes attributes depending on a proper subset of the composite key. OrderID determines order date and customer identifier even when the line number is unknown; isolating Orders therefore removes the partial dependency. The remaining line records still contain customer or catalogue descriptions determined by nonkey identifiers, which requires a further split summarized in Table 3."""
                 ),
                 tab(
                     "Decomposition reasoning and preserved keys",
@@ -340,7 +362,10 @@ def build():
                     [0.23, 0.41, 0.36],
                 ),
                 p(
-                    """Third Normal Form isolates the customer and product descriptions. The final Orders relation has OrderID as a key; Customers and Products have their identifier keys; OrderLines has its composite key. Under the declared dependency set, each nontrivial determinant within these four relations is a superkey. Each therefore meets BCNF as well as 3NF. This conclusion is conditional on the stated assumptions, not a universal property of every possible commerce database. [1]"""
+                    """Third Normal Form isolates the customer and product descriptions, yielding the four final relational schemas: Customers(CustomerID, CustomerName), Products(ProductID, ProductName, CataloguePrice), Orders(OrderID, CustomerID, OrderDate) and OrderLines(OrderID, LineNo, ProductID, Qty, PaidPrice). Under the declared dependency set, every nontrivial determinant within these four relations is a superkey, so each relation satisfies BCNF as well as 3NF [1]."""
+                ),
+                p(
+                    """This normal-form guarantee is conditional on the stated dependency assumptions rather than a universal property of every commerce database. If a future business rule made CataloguePrice depend on regional currency or store branch, a separate pricing relation keyed by product and region would be required to preserve BCNF."""
                 ),
             ],
         )
@@ -376,7 +401,7 @@ def build():
             [
                 h("3.4 Executable SQL implementation"),
                 p(
-                    """The following SQLite-compatible statements define the four relations. Integer prices are stored in cents rather than floating-point money values. Every order references a customer; each item references an order and a product. The positive quantity constraint and nonnegative price constraint prohibit two common invalid inputs. Enable foreign-key enforcement on the connection before executing the definitions [3]."""
+                    """Table 4 lists the SQLite-compatible DDL statements defining all four relations. Integer prices are stored in cents rather than floating-point money values. Every order references a customer, each line references an order and product, and CHECK constraints forbid nonpositive quantities or negative prices. Foreign-key enforcement is enabled via PRAGMA before executing the definitions [3]."""
                 ),
                 tab(
                     "Executable schema definitions (SQLite)",
@@ -387,14 +412,18 @@ def build():
                         ["Orders", DDL[2] + ";"],
                         ["OrderLines", DDL[3] + ";"],
                     ],
-                    [0.22, 0.78],
+                    [0.20, 0.80],
                 ),
                 h("3.5 Integrity checks and test criteria"),
                 p(
-                    """The demonstration deliberately submits an order referring to nonexistent customer 99, a line with quantity zero, and a duplicate composite line key. Each operation must raise an integrity error. An accepted insert would indicate that a key or check constraint was missing, the connection configuration was incorrect, or the test was not exercising the intended schema."""
+                    """The demonstration executes three deliberately invalid DML statements shown below against an in-memory SQLite database with foreign keys enabled: an order referencing nonexistent customer 99, a zero-quantity line, and a duplicate composite key. Each must raise an IntegrityError, followed by a clean PRAGMA foreign key check; verified outcomes appear in Chapter 4."""
                 ),
-                p(
-                    """The project’s SQLite demonstration script executes the exact DDL and test operations against an in-memory SQLite database. It also runs the SQLite foreign key check after the tests. Because the data are generated locally, no private customer details or external services are involved. The verified results appear in Chapter 4; no latency value is asserted."""
+                code(
+                    "PRAGMA foreign_keys = ON;\n"
+                    "INSERT INTO Orders VALUES (104, 99, '2026-12-23');\n"
+                    "INSERT INTO OrderLines VALUES (101, 3, 10, 0, 2000);\n"
+                    "INSERT INTO OrderLines VALUES (101, 1, 11, 1, 500);",
+                    "SQL · Negative Integrity Test Statements",
                 ),
             ],
         )
@@ -406,7 +435,7 @@ def build():
             [
                 h("4.1 Operation of the normalized schema"),
                 p(
-                    """The sample contains three customers, four products, three order headers and six line items. Order 101 contains two notebooks at 2,000 cents each and three pens at 500 cents each. Order 102 contains one bottle at 3,500 cents and one notebook at 2,000 cents. Order 103 contains four pens at 500 cents and one desk lamp at 9,000 cents. These are entirely synthetic transactions."""
+                    """The synthetic dataset contains three customers (Asha, Bala, Charan), four products, three order headers and six line items. Order 101 holds two notebooks at 2,000 cents and three pens at 500 cents; order 102 holds one bottle at 3,500 cents and one notebook at 2,000 cents; order 103 holds four pens at 500 cents and one desk lamp at 9,000 cents. Table 5 reports the totals computed by SQLite."""
                 ),
                 tab(
                     "Sample invoices computed by SQLite",
@@ -419,17 +448,20 @@ def build():
                     [0.20, 0.48, 0.32],
                 ),
                 p(
-                    """The executed aggregate query computes the sum of quantity times paid price for each order. Its result matches each independently calculated total. The order total is calculated when requested; the example does not store a separate mutable total that might disagree with the sum of lines. In a production application, an intentionally materialized total would need a defined update strategy."""
+                    """A subsequent catalogue update changes the Notebook price from 2,000 to 2,500 cents while order 101 retains its recorded paid price of 2,000 cents. The aggregate SQL query below returns one row per order totaling 22,000 cents across the three invoices, and the three-table inner join reconstructs all six original order lines losslessly."""
+                ),
+                code(QUERY, "SQL · Invoice Aggregate Query"),
+                code(
+                    "SELECT o.order_id, l.line_no, c.name, p.name, l.qty, l.paid_cents\n"
+                    "FROM OrderLines l\n"
+                    "JOIN Orders o USING(order_id)\n"
+                    "JOIN Customers c ON o.customer_id = c.customer_id\n"
+                    "JOIN Products p ON l.product_id = p.product_id\n"
+                    "ORDER BY o.order_id, l.line_no;",
+                    "SQL · Lossless Three-Table Join Reconstruction",
                 ),
                 p(
-                    """A later catalogue update changes the notebook reference price from 2,000 to 2,500 cents. The order 101 line retains its paid price of 2,000 cents because the history is stored separately. This verified behavior is the practical purpose of distinguishing catalogue price from paid price. It is not an example of gratuitous duplication: the two prices represent different facts."""
-                ),
-                p(
-                    """The query below returns one row per order. Together the three invoices total 22,000 cents. Keeping order identifiers in the grouping prevents the two purchases by the same customer from merging. The verification script includes all the synthetic records."""
-                ),
-                p(QUERY),
-                p(
-                    """Only orders with at least one line appear in this result. To find empty orders, begin with Orders and use a left join to OrderLines. Check for an absent line number before treating a missing total as zero."""
+                    """Only orders with at least one line appear in the grouped aggregate. To inspect empty draft orders, start from Orders with a LEFT JOIN to OrderLines and check for NULL line numbers before treating missing totals as zero."""
                 ),
             ],
         )
@@ -441,7 +473,7 @@ def build():
             [
                 h("4.2 Worked numerical storage estimate"),
                 p(
-                    """This analysis uses an independent illustrative workload of 50,000 order lines, 10,000 customers, 2,000 products and 10,000 orders. For simple arithmetic, assume a flat combined row averages 240 bytes. In the normalized estimate, assign a fixed illustrative width of 100 bytes to Customers, 90 to Products, 40 to Orders and 24 to OrderLines. These are declared modeling assumptions, not measured database record sizes."""
+                    """This analysis uses an independent illustrative workload of 50,000 order lines, 10,000 customers, 2,000 products and 10,000 orders. For simple arithmetic, assume a flat combined row averages 240 bytes. In the normalized estimate shown in Table 6, assign a fixed illustrative width of 100 bytes to Customers, 90 to Products, 40 to Orders and 24 to OrderLines. These are declared modeling assumptions, not measured database record sizes."""
                 ),
                 tab(
                     "Declared relation counts and raw tuple widths",
@@ -459,6 +491,9 @@ def build():
                     """The flat estimate is 50,000 × 240 = 12,000,000 bytes. Summing the normalized relation volumes gives 2,780,000 bytes. Subtracting these totals gives 12,000,000 − 2,780,000 = 9,220,000 bytes removed from the illustrative raw tuple budget. The reduction is the saving divided by the original estimate, expressed as a percentage."""
                 ),
                 ("eq", "(12,000,000 − 2,780,000) / 12,000,000 × 100 = 76.83%"),
+                p(
+                    """The wide flat row duplicates customer text, product descriptions and order-header metadata across every line item, whereas OrderLines stores only compact integer keys, quantity and paid price in 24 bytes per row. Because order lines outnumber products by twenty-five to one and orders by five to one, isolating the narrowest relation drives most of the raw tuple savings."""
+                ),
                 p(
                     """This estimate does not include physical page overhead, row headers, variable-length encoding, indexes, free space, compression or transaction logs. A real comparison must measure equivalent data stored by the selected database engine. The model quantifies only the consequence of the declared row widths and cardinalities."""
                 ),

@@ -6,7 +6,11 @@ def fig(kind,cap):return ('fig',kind,cap)
 def tab(data,widths):
     names={'Quantity':'Inputs and results for the tower and signal models',
            'Function':'Ratios and reciprocals in a 3–4–5 triangle',
-           'Given':'Selecting a trigonometric relationship from the measurements'}
+           'Given':'Selecting a trigonometric relationship from the measurements',
+           'Included in model':'Scope boundaries of the illustrative survey model',
+           'Angle':'Tower rise and total height across elevation angles',
+           'Challenge':'Field survey challenges and practical remedies',
+           'Output':'Summary of illustrative height estimates'}
     if data[0]==['Quantity','Value','Meaning']:
         names['Quantity']='Tower survey inputs'
     return ('table',data,widths,names.get(data[0][0],' / '.join(data[0])))
@@ -116,7 +120,7 @@ def trig_mini(title='Trigonometry'):
 short=[
 [h('1.1 Overview'),a[1],h('1.2 Right triangles and ratios'),a[3],fig('triangle','The 30° reference angle determines which side is opposite.'),h('1.3 Six trigonometric functions'),p('Sine, cosine and tangent give opposite / hypotenuse, adjacent / hypotenuse and opposite / adjacent, respectively. Their reciprocals are cosecant, secant and cotangent.'),h('1.4 Applications in engineering'),b[4],h('1.5 Sustainable development goals addressed'),b[6]],
 [cc[0],cc[1],cc[2],cc[4],cc[5],dd[0],dd[1],dd[2],dd[4],dd[5],dd[6]],
-[ee[0],ee[1],ee[2],ee[3],ee[4],ff[0],ff[1],ff[2],ff[3],ff[5],ff[6],ff[7],p('Sampling only at the period of 20 ms would miss every peak. Use shorter intervals to capture the changing voltage. At the quarter period the sine reaches its positive peak, which gives a direct check on the sample timing.')],
+[ee[0],ee[1],ee[2],ee[3],ee[4],ff[0],ff[1],ff[2],ff[3],ff[5],ff[6],ff[7],p('Sampling only at the period of 20 ms would miss every peak because each observation repeats the zero crossing. Use shorter intervals to capture the changing voltage: at 5 ms the quarter-period sine reaches its +10 V peak, and at 15 ms it reaches −10 V, giving a direct check on sample timing and probe polarity.')],
 [gg[0],gg[1],gg[2],gg[3],gg[4],gg[5],gg[6],gg[7],hh[0],hh[3],hh[5],p('A single angle and baseline suffice on level ground. On uneven ground, correct for the elevation difference between the two endpoints.')]]
 def mini_example(title,pages):
     if not 12<=pages<=17:raise ValueError('Select 12 to 17 pages for the included example.')
@@ -166,7 +170,7 @@ def case_example(title,pages,sections):
             if len(group)==1:
                 blocks+=case_text[i]
                 if i==3:blocks+= [('fig','flow','From a measured baseline to an estimate.',['Locate base','Measure angle','Compute rise','Add offset']),p('Each step records its own input value and unit so an independent reviewer can trace how 50.00 m, 30° and 1.50 m combine into the 30.37 m estimate.')]
-                if i==4:blocks+=[fig('triangle','The model assumes a right angle at the tower.'),p('Restricting the model to a single vertical plane keeps the calculation transparent while making every geometric boundary condition explicit before field verification begins.')]
+                if i==4:blocks+=[fig('triangle','The model assumes a right angle at the tower.'),p('Restricting the model to a single vertical plane keeps the calculation transparent while making every geometric boundary condition explicit before field verification begins.'),p('Any field condition that breaks this geometry—such as sloping terrain between stations, an obstructed tower base, or an out-of-plumb mast—requires leveling or two-station triangulation rather than substituting raw tape distances into the right-triangle tangent equation.')]
                 if i==7:blocks+=[('fig','flow','Checks before accepting the estimate.',['Level the instrument','Check units','Repeat reading','Compare heights'])]
                 if i==8:blocks+=[tab([['Output','Estimate'],['Vertical rise','28.87 m'],['Instrument offset','1.50 m'],['Total height','30.37 m']],[.64,.36]),p('An independent reading should use a newly measured baseline and a separately recorded angle. Comparing the two estimates can reveal an inconsistent observation before the result is used.'),p('For a two-station verification at a second baseline of 40.00 m on the same level datum, the expected elevation angle to the 28.87 m rise is approximately 35.82°. Agreement between both stations builds confidence in the horizontal reference and tower verticality.'),p('Summary engineering recommendations are therefore to verify level calibration first, log angles with explicit degree units, report sensitivity intervals alongside central values, and treat preliminary calculations separately from certified survey measurements.')]
                 
@@ -211,7 +215,8 @@ def case_example(title,pages,sections):
     if pages==9:
         additions={
             0:[p('The study defines a consistent measurement record: horizontal baseline, elevation angle, instrument height, and ground reference. In a real survey the corresponding instrument checks and repeated observations would also be recorded. Here the stated values remain illustrative, so the analysis is reproducible without suggesting that a field visit occurred.')],
-            1:[p('The angle between the vertical tower and the sloping sight line is 60°. At the 50 m station the sight line is 57.74 m. An independent check multiplies the unrounded sloping distance by sin 30°, yielding the same 28.87 m rise. This check verifies the triangle but cannot detect an incorrect field input.')],
+            1:[p('Figure 1 fixes the orientation of the right triangle: the horizontal baseline lies adjacent to the 30° sight line, while the vertical rise sits opposite it. Checking the exact trigonometric identity sin² 30° + cos² 30° = 0.25 + 0.75 = 1.00 and tan 30° = 1 / √3 ≈ 0.5774 confirms the angle mode before evaluating field distances [1].'),
+               p('The angle between the vertical tower and the sloping sight line is 60°. At the 50 m station the sight line is 57.74 m. An independent check multiplies the unrounded sloping distance by sin 30°, yielding the same 28.87 m rise. This check verifies the triangle but cannot detect an incorrect field input.')],
             2:[p('The datum is the ground plane shared by the tripod and tower base. The instrument sits 1.50 m above it; the measured angle begins at that raised point. Distinguishing the rise from total height prevents a systematic error in every subsequent calculation.'),
                p('If the tower base stood 0.40 m higher than the observer station, the same inputs would give 29.97 m above the tower base. This is an illustrative correction, not a measured elevation difference. Record the datum before taking readings.')],
             3:[p('The stated tolerance is an illustrative decision criterion rather than a professional surveying standard. The two inputs are varied individually, so the study identifies which input deserves attention without pretending to establish a statistical confidence interval.'),tab([['Included in model','Outside the model'],['Level datum and straight sight','Uneven or obstructed terrain'],['Single-variable sensitivity','Statistical confidence interval'],['Calculated preliminary estimate','Certified survey or clearance approval']],[.48,.52])],

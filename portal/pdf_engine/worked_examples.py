@@ -37,7 +37,15 @@ def policy_values():
 
 
 def maintenance(title, sections):
-    ready, worn, slow, wait = [f"{float(v):.2f}" for v in policy_values()]
+    ready_f, worn_f, slow_f, wait_f = policy_values()
+    ready, worn, slow, wait = [f"{float(v):.2f}" for v in (ready_f, worn_f, slow_f, wait_f)]
+    adv_run = ready_f - slow_f
+    throttle_cutoff = 4 + adv_run
+    # Worst-case wear sensitivity (p = 1.00): x = 6 + 0.80 y, y = 2 + 0.80 x -> x = 190/9, y = 170/9
+    wc_discount = Fraction(4, 5)
+    wc_ready_f = (6 + wc_discount * 2) / (1 - wc_discount**2)
+    wc_slow_f = 4 + wc_discount * wc_ready_f
+    wc_ready, wc_slow = f"{float(wc_ready_f):.2f}", f"{float(wc_slow_f):.2f}"
     pages = [
         [
             p(
@@ -55,144 +63,168 @@ def maintenance(title, sections):
         ],
         [
             p(
-                "A Markov decision process describes a sequence of choices in terms of states, available actions, rewards and transition probabilities [1]. The state must retain the information needed to predict what happens after the next action. Here a condition check reveals either ready or worn before the operator acts."
+                "A Markov decision process describes sequential choices through states, available actions, immediate rewards and transition probabilities [1]. The Markov property requires that the current state retain all information needed to predict the distribution of the next state. Here a condition check reveals either ready (s₀) or worn (s₁) before the operator acts."
             ),
-            flow(
-                "Events within a single maintenance decision.",
-                "Observe condition",
-                "Choose setting",
-                "Earn points",
-                "Update condition",
+            (
+                "fig",
+                "state",
+                "Two-state maintenance MDP showing actions, transition probabilities and rewards.",
+                {
+                    "title": "Maintenance MDP state-transition model (γ = 0.80)",
+                    "states": [
+                        {"name": "s₀ (Ready)", "detail": "run: +6 | throttle: +4"},
+                        {"name": "s₁ (Worn)", "detail": "repair: +2 | wait: +1"},
+                    ],
+                    "transitions": [
+                        {"from": 0, "to": 0, "label": "run 0.50, throttle 1.00"},
+                        {"from": 0, "to": 1, "label": "run (p = 0.50)"},
+                        {"from": 1, "to": 0, "label": "repair (p = 1.00)"},
+                        {"from": 1, "to": 1, "label": "wait (p = 1.00)"},
+                    ],
+                },
             ),
             p(
-                "Assume the machine returns to the same decision point every shift. Running it may cause wear. Repair restores readiness at the end of the shift. Waiting earns a small reward and leaves the condition unchanged. These rules make each outcome depend on the current condition and choice alone."
+                "Figure 1 illustrates the closed two-state dynamics across shifts. Running from s₀ earns the highest immediate output but introduces a fifty percent chance of wear. Repairing from s₁ deterministically restores readiness at the end of the shift, whereas waiting yields one utility point and leaves the machine worn."
             ),
             p(
-                "A real service log might reveal that repeated repairs shorten the time to the next fault. If that history changes the risk for two otherwise identical machines, the present state description would be incomplete. An operator could add a repair count and estimate new transition probabilities for each group. Observation is another possible failure point. If a machine can appear ready while hiding damage, a controller may need to track a probability of wear using inspection history. The calculations here assume a reliable inspection."
+                "Under discounted infinite-horizon evaluation, a stationary policy π assigns a single action to every state and induces a fixed linear system of Bellman expectation equations [1, 2]. Because the discount factor γ = 0.80 lies strictly below one, the Bellman expectation operator is a contraction mapping with a unique finite fixed point regardless of how many shifts follow."
+            ),
+            p(
+                "A real service log might reveal that repeated repairs shorten the time to the next fault. If that history changes the wear risk for two otherwise identical machines, a two-state model would be incomplete and the operator would augment the state with a repair counter. Similarly, if hidden damage makes a machine appear ready, a partially observable belief state would be needed; the calculations here assume reliable inspection."
             ),
         ],
         [
             p(
-                "Use s0 for a ready machine and s1 for a worn one. The local action a0 means run in s0 and repair in s1. Action a1 means throttle in s0 and wait in s1. Each row gives a complete distribution over the next condition. The immediate reward is fixed before the random outcome."
+                "Use s₀ for a ready machine and s₁ for a worn one. The baseline policy a₀ chooses run in s₀ and repair in s₁, while the alternative action a₁ chooses throttle in s₀ and wait in s₁. Table 1 defines the complete transition probability distribution and immediate utility reward for each state-action pair."
             ),
             table(
-                "Assumed transitions",
-                """State and action|Next s0|Next s1|Points
-s0, run|0.50|0.50|6
-s0, throttle|1.00|0.00|4
-s1, repair|1.00|0.00|2
-s1, wait|0.00|1.00|1""",
+                "Assumed transition probabilities and immediate rewards",
+                """State and action|Next s₀|Next s₁|Points
+s₀, run|0.50|0.50|6
+s₀, throttle|1.00|0.00|4
+s₁, repair|1.00|0.00|2
+s₁, wait|0.00|1.00|1""",
                 (0.4, 0.2, 0.2, 0.2),
             ),
             p(
-                "Read the first row as a coin flip after production. The machine earns six points even when it becomes worn. In contrast, throttling yields four points with certain readiness. Both options use the same reward scale and occupy an entire shift."
+                "Read the first row of Table 1 as a fair coin flip after production: the machine earns six points immediately even when it transitions to s₁. In contrast, throttling yields four points while guaranteeing readiness on the next shift. Both options occupy one full shift on a common utility scale."
             ),
             p(
-                "Every pair of probabilities sums to one. A zero excludes that outcome by assumption. In particular, waiting never repairs damage spontaneously. There is no terminal state or separate repair charge. The two points assigned to repair already account for the effort required by that action."
+                "Every transition row sums to one, and a zero entry excludes that outcome by assumption. In particular, waiting never repairs damage spontaneously, and there is no terminal absorbing state or separate maintenance surcharge because the two-point repair reward already reflects repair effort."
             ),
             p(
-                "A constant discount of 0.80 applies once between shifts. It keeps the total finite even if the machine operates indefinitely. As a boundary check, imagine a machine that earns the largest reward every shift. Its value cannot exceed thirty points, the sum of six times the geometric series with ratio four fifths. A calculated value above that ceiling would indicate a timing or scaling error. A second check is that a policy earning positive rewards cannot have negative value in this model. As a timing check, trace two successive shifts by hand. A run followed by repair earns six points immediately and two next shift. The present value of that particular reward pair is 7.60 points before any further continuation."
+                "A constant discount factor γ = 0.80 applies once per shift, keeping the infinite-horizon return strictly finite. As an upper bound, earning the maximum reward of six points on every shift yields 6 / (1 − 0.80) = 30.00 points, so any computed state value above 30 points would expose a scaling error. Likewise, positive rewards forbid negative values. As a two-shift timing check, running then repairing gives 6 + 0.80 × 2 = 7.60 points before subsequent shifts."
+            ),
+            p(
+                "The same geometric series provides an exact baseline for the safest deterministic strategy of throttling forever from s₀: earning 4 points on every shift produces 4 / (1 − 0.80) = 20.00 points. Meanwhile, waiting forever from s₁ yields 1 / (1 − 0.80) = 5.00 points. These two closed-form limits anchor the expected values before solving any simultaneous equations and verify that candidate policy values must lie strictly inside the interval from 5.00 to 30.00 points."
             ),
         ],
         [
             p(
-                "Evaluate the policy that always takes a0. Its value at each state is the expected discounted sum of future points starting there. A second objective is to find whether either available deviation improves that return. Policy evaluation fixes the rule before comparing actions [2]."
+                "The primary objective is to evaluate the fixed policy that always selects a₀ by solving for its expected discounted return from both states. The secondary objective is to perform one-step policy improvement to check whether deviating to a₁ in either state increases expected return [2]."
             ),
             h("5. Scope"),
             p(
-                "The comparison uses the same timing, reward scale and starting condition for each choice. After a single alternative action the agent returns to the prescribed policy. This isolates the immediate decision and its effect on the distribution of the next state."
+                "Table 2 records the five modeling boundaries governing the comparison. Each single-step deviation executes a₁ for one shift and then resumes a₀, isolating the exact trade-off between immediate reward and discounted next-state value."
             ),
             table(
-                "Decision boundaries",
+                "Modeling assumptions and decision boundaries",
                 """Assumption|Implication for the comparison
-Full observation|The operator can distinguish both states before acting.
-Stationary transitions|Probabilities remain constant across shifts.
-Single machine|A repair never competes with another service job.
-Additive rewards|The operator evaluates expected discounted points.
-No shutdown|A next decision follows each completed action.""",
+Full observation|The operator distinguishes s₀ and s₁ accurately before acting.
+Stationary transitions|Probabilities in Table 1 remain constant across shifts.
+Single machine|A repair never competes for crew capacity with another unit.
+Additive rewards|The operator maximizes expected discounted utility points.
+Infinite horizon|A subsequent shift follows every completed action without shutdown.""",
             ),
             p(
-                "The objective excludes safety constraints and the cost of spare parts outside the stated reward model. A decision that maximizes these points could still violate a maintenance rule in practice. Such a rule should remove the unsafe choice from the available actions before the comparison begins. The choice of horizon also matters. If a factory closes after the current shift, the next condition has no continuation value. For a known closing date the operator would start at the final shift and work backward, recording how many decisions remain. For example, on the final shift a worn machine still earns more from repair than from waiting under the assumed payoffs. Different disposal costs could reverse that local choice."
+                "The scope intentionally excludes safety interlocks, regulatory limits and spare-part lead times outside the assumed reward table. An action that maximizes abstract utility points could still breach plant safety rules, which must filter unsafe actions before optimization begins. The horizon also affects optimality: if the plant closes after the final shift, continuation value vanishes and finite-horizon backward induction replaces the stationary linear system."
+            ),
+            p(
+                "Even on a single final shift with zero continuation value, running (6 points) still beats throttling (4 points) and repair (2 points) still beats waiting (1 point) under Table 1, whereas adding an end-of-life salvage penalty for repairing a retiring machine could reverse the worn-state preference. Restricting the evaluation to stationary policies over these four explicit actions keeps every proof self-contained and directly auditable."
             ),
         ],
         [
             p(
-                "Write x for the value when ready and y for the value when worn. Following a0 from a ready machine earns six points. Split the discounted continuation equally between the two possible next states. Repair instead earns two points and leads to readiness with certainty."
+                "Write x for the policy value in s₀ and y for the policy value in s₁ under policy a₀. Running in s₀ yields six immediate points plus the discounted average of x and y, whereas repairing in s₁ yields two points plus the discounted value of returning to s₀."
             ),
             eq("x = 6 + 0.40x + 0.40y"),
             eq("y = 2 + 0.80x"),
             p(
-                "Substitute the second equation into the first. The constant contribution is six plus four tenths of two. The coefficient of x combines the direct return to readiness with the path through repair. Moving both terms to the left gives the reduced equation below."
+                "Substitute the second Bellman expectation equation into the first. The constant term equals 6 + 0.40 × 2 = 6.80, and the combined coefficient of x becomes 1 − 0.40 − 0.40 × 0.80 = 0.28, giving the reduced linear equation below."
             ),
             eq("0.28x = 6.80"),
             p(
-                f"Division gives an exact ready value of 170/7 points. Substitution gives 150/7 points when worn. The displayed pair is {ready} and {worn} points after rounding. Keep the fractions through the comparison so that a small advantage cannot arise from rounding alone."
+                f"Solving exactly yields x = 170/7 points when ready and y = 150/7 points when worn, rounding to {ready} and {worn} points. Retaining exact rational fractions through policy improvement prevents rounding errors from distorting close comparisons. Table 3 independently verifies both equations by substitution."
             ),
             p(
-                "For a separate check, the mean of the two fractions is 160/7. Discount that mean by four fifths and add six. The numerator becomes 128 plus 42 over the common denominator seven, recovering the ready value without solving the system again."
+                "As a cross-check, the mean of 170/7 and 150/7 is 160/7; discounting by 4/5 gives 128/7, and adding 6 = 42/7 recovers 170/7 exactly without re-solving the linear system."
             ),
         ],
         [
             h("Results"),
             p(
-                "For each state, compare a0 with choosing a1 for one shift. Throttling gives four points plus the discounted ready value. Waiting gives one point plus the discounted worn value. The table rounds each result to hundredths of a utility point."
+                "For each state, Table 4 compares following a₀ against a one-step deviation to a₁ followed by a₀. Throttling in s₀ yields 4 + 0.80 × (170/7) = 164/7 points, while waiting in s₁ yields 1 + 0.80 × (150/7) = 127/7 points, rounded to hundredths."
             ),
             table(
-                "Policy improvement",
-                f"""Condition|Follow a0|Try a1 once|Preferred action
-Ready|{ready}|{slow}|Run
-Worn|{worn}|{wait}|Repair""",
-                (0.26, 0.23, 0.23, 0.28),
+                "One-step policy improvement comparison",
+                f"""Condition|Follow a₀|Try a₁ once|Preferred action
+Ready (s₀)|{ready}|{slow}|Run
+Worn (s₁)|{worn}|{wait}|Repair""",
+                (0.28, 0.22, 0.22, 0.28),
             ),
             p(
-                "The advantage of running is six sevenths of a point. Repair gains twenty-three sevenths over waiting. Both comparisons favor the original rule. Every available action has now been checked against the value of the policy, so the policy satisfies the optimality equation for this finite discounted model [3]."
+                "Running beats throttling by exactly 6/7 of a point, and repairing beats waiting by 23/7 points. Because no single-step deviation improves value in any state, policy a₀ satisfies the Bellman optimality equation for this discounted model [3]."
             ),
             h("Benefits"),
             p(
-                "The comparison identifies where a decision is sensitive to assumptions. The smaller margin in the ready state suggests checking the wear probability before refining the reward for waiting. The result also gives a useful audit trail. An analyst can recompute each alternative from the transition row and the same pair of exact continuation values."
+                "Exact rational evaluation exposes parameter sensitivity directly. Because the ready-state margin is only 6/7 ≈ 0.86 points, raising the throttling reward above 4 + 6/7 = 34/7 ≈ "
+                + f"{float(throttle_cutoff):.2f} points would make throttling preferable even with unchanged wear probabilities. In contrast, the worn-state margin of 23/7 ≈ 3.29 points is nearly four times wider, showing that wear and throttle rewards in s₀ deserve priority over refining waiting rewards."
             ),
             p(
-                "Improving an action would require a fresh evaluation of the changed rule. Here no action changes, and the comparison ends. The exact action values clarify the comparison. Throttling gives 164/7 points and waiting gives 127/7 points. Subtracting each fraction from the corresponding policy value avoids comparing the immediate reward for one choice with the entire discounted return for another. Such a mismatch would make even an attractive alternative look poor. The margin also has an operational interpretation. A small increase in the reward for throttling could eliminate the advantage of running even if the transition model stayed exactly the same. In that event, compare the actions again."
+                f"A worst-case boundary check strengthens this conclusion. Even if full-speed running caused wear with certainty (p = 1.00), solving x = 6 + 0.80y with y = 2 + 0.80x gives x = 190/9 ≈ {wc_ready} points, whereas one-step throttling yields 4 + 0.80 × (190/9) = 188/9 ≈ {wc_slow} points—still 2/9 points lower. Therefore, overturning run-and-repair requires changing the reward spread or repair duration rather than wear frequency alone."
+            ),
+            p(
+                "Keeping exact continuation fractions also creates an auditable trail: an engineer can recompute any candidate action directly from its transition row and the shared (170/7, 150/7) value pair without risking apples-to-oranges comparisons between immediate rewards and full discounted returns."
             ),
         ],
         [
             p(
-                "The hardest input to defend is the probability of wear. A maintenance log may contain many repairs but omit shifts without an incident. Using failures alone would suppress the denominator needed to estimate a transition rate. A useful record should capture every decision and its outcome."
+                "The hardest input to defend in practice is the wear transition probability. Maintenance logs frequently record repairs while omitting trouble-free shifts, which inflates apparent failure rates by shrinking the observation denominator. Reliable estimation requires logging every shift decision and resulting state."
             ),
             table(
-                "Review before deployment",
+                "Operational risks and pre-deployment review actions",
                 """Possible defect|Review action
-Skipped observations|Reconcile shift logs with the operating calendar.
-Ambiguous condition|Write inspection criteria before labeling a shift.
-Missing action|Withhold an optimality claim until its outcomes are specified.
-Changing equipment|Separate records before and after a major rebuild.
-Unpriced hazards|Enforce mandatory stops outside the reward comparison.""",
+Skipped observations|Reconcile shift logs against the full operating calendar.
+Ambiguous condition|Define measurable inspection thresholds for s₀ and s₁.
+Missing action|Withhold optimality claims until every option is modeled.
+Changing equipment|Reset transition counts after major overhauls or rebuilds.
+Unpriced hazards|Enforce mandatory safety stops outside utility rewards.""",
             ),
             h("9. Conclusion"),
             p(
-                "Running when ready and repairing when worn maximizes the assumed discounted return. That conclusion depends on the complete action set in this case. Knowing the values under a fixed policy alone cannot establish whether a different action would perform better."
+                f"Under the declared transitions in Table 1 and discount factor γ = 0.80, running in s₀ (value {ready} points) and repairing in s₁ (value {worn} points) uniquely maximizes expected discounted return across the modeled action set. Both exact rational substitution (Table 3) and one-step Bellman improvement (Table 4) confirm optimality within these assumptions [2, 3]."
             ),
             p(
-                "A practical follow-up would record the starting condition, selected action and next condition together. Compare observed frequencies with the assumed rows and ask operators whether a single shift is a credible repair duration. Rebuild the decision model if a repair can span multiple shifts."
+                "A practical next step is to collect paired shift records capturing starting condition, chosen setting, next condition and actual repair duration. Comparing empirical transition frequencies against Table 1—and extending the state space if repairs ever span multiple shifts—ensures the model remains valid before guiding live scheduling."
             ),
         ],
     ]
     pages[4].append(
         table(
-            "Independent checks",
+            "Independent rational substitution checks",
             """Check|Value in utility points
-Ready reward|6
-Ready continuation|128/7
-Worn reward|2
-Worn continuation|136/7
-Policy values|170/7 when ready and 150/7 when worn""",
+Ready immediate reward|6
+Ready discounted continuation|128/7
+Worn immediate reward|2
+Worn discounted continuation|136/7
+Verified policy values|170/7 in s₀ and 150/7 in s₁""",
             (0.45, 0.55),
         )
     )
     pages[6].insert(
         1,
         p(
-            "A further risk is that operators already select the gentlest setting when they suspect damage. A direct comparison of wear rates could then attribute the effect of hidden damage to throttling. Document the information used by the operator and compare like starting conditions before interpreting a difference as an effect of the action."
+            "Selection bias creates a second pitfall: experienced operators often throttle preemptively when they sense vibration or heat, which can make throttling appear correlated with failures caused by pre-existing wear. Recording sensor diagnostics alongside chosen actions prevents confounding hidden damage with action effects."
         ),
     )
     return dict(
@@ -240,18 +272,21 @@ def oral_history(title, sections):
                 "Authorize display",
             ),
             p(
-                "The interviewer offers to deposit the recording with the local archive. The narrator agrees to preservation and asks to review every public excerpt. A curator later requests a short clip for a public listening station. The deposit record answers where the file belongs. It leaves the curator’s proposed use open."
+                "Figure 1 summarizes the four-step review chain. The interviewer offers to deposit the recording with the local archive, and the narrator agrees to preservation while requesting review of every public excerpt. When a curator later requests an audio clip for a listening station, the deposit agreement establishes custody but leaves public playback unauthorized."
             ),
             p(
-                "The Oral History Association describes participation as an ongoing relationship [1]. Applied here, that principle means returning to the narrator with the precise excerpt and exhibition context. A broad invitation to discuss the market would give the speaker little basis for weighing the risks of a public listening station. In a role play, give the narrator a copy of the proposed caption and ask the curator to explain where the clip would play. The narrator may accept the caption and decline the audio. The archive should be able to honor both choices independently."
+                "The Oral History Association describes participation as an ongoing relationship rather than a one-time signature [1]. Applied here, that principle requires returning to the narrator with the exact excerpt, venue and audience context. A broad initial invitation gives the speaker no reliable basis for weighing the risks of a public listening station."
+            ),
+            p(
+                "During the seminar role play, participants provide the narrator with the proposed gallery caption and explain precisely where an audio kiosk would play. Because text display and voice playback carry different privacy risks, the narrator may approve the edited caption while declining the audio, and the archival workflow must record and enforce both choices independently. Treating consent as a continuing dialogue also builds trust across the wider neighborhood, making future narrators more willing to share nuanced accounts without fearing surprise publication."
             ),
         ],
         [
             p(
-                "Participants should be able to describe the proposed audience, identify whose interests are involved and explain the evidence needed for each use. The first task is to compare a visitor reading a museum panel with a visitor downloading a recording for use elsewhere."
+                "Participants should be able to describe the proposed audience, identify whose interests are involved and explain the evidence needed for each use summarized in Table 1. The first task is to compare a visitor reading a museum panel with a visitor downloading a recording for use elsewhere."
             ),
             table(
-                "Questions for the review",
+                "Consent evidence required by archival access stage",
                 """Decision|Evidence to request
 Recording|Agreement to participate and the option to pause.
 Preservation|Deposit terms and a named custodian for the master file.
@@ -260,10 +295,13 @@ Exhibit panel|The exact wording and attribution approved for display.
 Online release|Explicit permission for copying and wider circulation.""",
             ),
             p(
-                "A second task is to locate ambiguity. A phrase such as educational use might refer to a class meeting or to a public learning resource. The archive can present those possibilities separately and invite a choice in everyday language."
+                "A second task is to locate ambiguity in deposit forms. A phrase such as educational use might refer to a closed classroom exercise or to an open public learning portal. Clear intake records separate these scopes explicitly and invite choices in everyday language."
             ),
             p(
-                "Success in the exercise means another curator can follow the decision from the request to the approval. Ask a peer to locate the approved passage and explain whether the voice may be played. If the peer needs the original interviewer to answer, the record needs more detail. For a final exercise, change just one condition. Imagine a visitor asks to record a video of the gallery panel. Ask the group to identify exactly where the proposed reuse leaves the original agreement. The curator can then draft a reply that explains what is permitted, who may consider a new request and why the student should wait before sharing a recording. A good reply names the specific passage and offers a way to ask for separate permission. It avoids guessing what the narrator would accept. Save the reply with the request so that future staff can understand the decision."
+                "A third objective is to distinguish legal title from ethical stewardship. Even when a standard deed of gift transfers physical custody or copyright to an archive, the Oral History Association ethics framework still expects curators to honor documented access restrictions, protect third parties named in passing, and seek narrator confirmation whenever a new display format alters exposure [1, 2]."
+            ),
+            p(
+                "Success in the exercise means another curator can audit the decision from request to approval without consulting the original interviewer. Ask a peer to locate the approved passage and verify whether the voice may be played. For a closing drill, change one condition—such as a visitor asking to film the gallery panel—and identify where that reuse departs from the signed agreement. Draft a reply naming the exact passage, explaining what is permitted, and storing the decision with the file so future staff never guess the narrator’s intent."
             ),
         ],
         [
@@ -281,6 +319,9 @@ Stall location|Generalize the location with the speaker’s agreement.
 Neighbor’s name|Omit the passage containing the dispute.
 Voice recording|Keep the audio in restricted custody.
 Market description|Return the proposed quotation for approval.""",
+            ),
+            p(
+                "This combination of seemingly benign clues illustrates mosaic identification: details that appear harmless in isolation can uniquely identify an unnamed bystander when read by local residents. Table 2 therefore pairs textual omission with location generalization and audio restriction so privacy holds against community knowledge, not just outside visitors."
             ),
             p(
                 "Prepare a clean display copy and preserve the restricted original under the deposit terms. Explain each omission to the narrator. If an edit changes the meaning of a sentence, invite a different excerpt or leave the passage out. A short display can still acknowledge that the memory represents one person’s perspective. The narrator might approve a short description of the market opening at dawn while asking that a quarrel remain private. Read the new passage aloud, including the sentence on each side. Check that the edit leaves the original speaker’s account intact and does not shift responsibility for a remark to another vendor. Agree on the exact spelling of the public name and check it again on the final proof. Keep private contact details off the copy sent to the printer. These steps prevent a careful edit from being undone during production."
@@ -312,6 +353,9 @@ Market description|Return the proposed quotation for approval.""",
                 },
             ),
             p(
+                "Figure 2 separates the restricted preservation dossier from the cleared public display package. Assigning distinct file identifiers and access-status tags prevents an unedited master recording or private review memo from being copied accidentally into a public exhibition folder."
+            ),
+            p(
                 "For example, a visitor might question the date of the street closure. A curator can consult a municipal notice and add a contextual note. Keeping the original recording allows future researchers with permission to study how the narrator remembered the event."
             ),
             p(
@@ -330,6 +374,9 @@ Language barrier|Offer a translated summary and discuss the exact words.
 Indirect identification|Review place names, occupations and family details together.
 Copied material|Explain the limits of recall once a copy has circulated.
 Changing custodians|Transfer the permission record with the restricted item.""",
+            ),
+            p(
+                "Table 3 maps each operational difficulty to an actionable institutional safeguard. Notice that every safeguard errs on the side of caution when communication breaks down: an unanswered letter pauses release rather than implying approval, and translated summaries ensure narrators understand exactly what visitors will read [1, 2]."
             ),
             p(
                 "There are limits even after careful review. A visitor can photograph a panel. A family member may interpret the story differently. An archive can correct its own copy and ask partners to update theirs, but it cannot promise complete withdrawal from public memory."

@@ -55,7 +55,7 @@ from portal.pdf_engine.cache import (
 )
 from portal.pdf_engine import worked_examples
 from portal.pdf_engine.planner import build_plan_async, repair_density_async, repair_length_async, sanitize_edited_plan
-from portal.pdf_engine.quality_gate import audit_pdf_bytes
+from portal.pdf_engine.quality_gate import audit_pdf_bytes, score_pdf_v10
 from portal.pdf_engine.report import (
     DEFAULT_STYLE,
     KIND_FILES,
@@ -1206,8 +1206,8 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
         raise ValueError("Select a consecutive academic year (e.g. 2026-2027).")
 
     student = str(draft.get("studentName") or "").strip()
-    if not student:
-        raise ValueError("Complete the student name field.")
+    if not student or len(re.findall(r"[A-Za-z]", student)) < 2:
+        raise ValueError("Complete the student name field with a valid name.")
     roll = str(draft.get("rollNumber") or "").strip().upper()
     if not roll or not re.fullmatch(r"[0-9A-Za-z-]{3,24}", roll):
         raise ValueError("Check your roll number (3–24 letters, digits, or hyphens).")
@@ -1297,6 +1297,9 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
         if not raw_pdate:
             raise ValueError("Complete the presentation date field.")
         pres_date = format_date_ddmmyyyy(raw_pdate)
+        m_pyr = re.search(r"(\d{4})$", pres_date)
+        if m_pyr and not (2000 <= int(m_pyr.group(1)) <= 2100):
+            raise ValueError("Enter a valid presentation date year (2000–2100).")
 
         dur_raw = str(draft.get("durationValue") or draft.get("duration") or "").strip()
         dur_match = re.search(r"\d+", dur_raw)
@@ -1319,6 +1322,10 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
 
     raw_date = str(draft.get("date") or "").strip()
     date_str = format_date_ddmmyyyy(raw_date) if raw_date else ""
+    if date_str:
+        m_dyr = re.search(r"(\d{4})$", date_str)
+        if m_dyr and not (2000 <= int(m_dyr.group(1)) <= 2100):
+            raise ValueError("Enter a valid submission date year (2000–2100).")
     place = str(draft.get("place") or tpl["institution"].get("location", "Ananthapuramu")).strip()
 
     rubric = None
@@ -1588,6 +1595,35 @@ async def _execute_render_pipeline(
                     ai_overflow_repairs += 1
                 if not repaired:
                     raise
+        # V10 bounded density polish: if AI output already passed >=76% across all styles
+        # but has ordinary non-final body pages below 85%, run one safe upgrade pass with rollback.
+        if used_ai and density_repairs < 3 and binaries:
+            under_85: set[int] = set()
+            for st_qa in qa_by_style.values():
+                for pg_num in st_qa.get("underutilizedPages") or []:
+                    if sparse_attempts.get(int(pg_num), 0) < 1:
+                        under_85.add(int(pg_num))
+            if under_85:
+                plan_snapshot = copy.deepcopy(plan)
+                batch_u85 = sorted(under_85)[:4]
+                _emit("Step 4/4: Polishing body pages toward 88–95% utilization…", 94)
+                repaired_u85 = await repair_density_async(d["kind"], plan, batch_u85, d["pages"])
+                density_repairs += 1
+                if repaired_u85:
+                    try:
+                        new_bins, new_pqa, new_qa_by_style, new_strict = await asyncio.to_thread(
+                            _render_binaries_sync, d, plan, styles_to_render, pinned_tpl
+                        )
+                        old_count = sum(len(q.get("underutilizedPages") or []) for q in qa_by_style.values())
+                        new_count = sum(len(q.get("underutilizedPages") or []) for q in new_qa_by_style.values())
+                        if new_count <= old_count:
+                            binaries, primary_qa, qa_by_style, strict_audit = new_bins, new_pqa, new_qa_by_style, new_strict
+                        else:
+                            plan = plan_snapshot
+                    except (ValueError, _QualityAuditError):
+                        plan = plan_snapshot
+                else:
+                    plan = plan_snapshot
     except HTTPException:
         raise
     except ValueError as e:
@@ -1608,13 +1644,17 @@ async def _execute_render_pipeline(
             tagged = f"{st}: {w}" if len(qa_by_style) > 1 else w
             if tagged and tagged not in qa_warnings:
                 qa_warnings.append(tagged)
-    if d.get("date") and d.get("year"):
-        m_dy = re.search(r"(\d{4})$", str(d["date"]).strip())
-        if m_dy and re.fullmatch(r"\d{4}-\d{4}", str(d["year"]).strip()):
-            dy = int(m_dy.group(1))
-            y1, y2 = (int(x) for x in str(d["year"]).split("-"))
-            if dy < y1 or dy > y2:
-                qa_warnings.append(f"Submission date ({d['date']}) is outside academic year {d['year']}.")
+    if d.get("year") and re.fullmatch(r"\d{4}-\d{4}", str(d["year"]).strip()):
+        y1, y2 = (int(x) for x in str(d["year"]).split("-"))
+        for dt_key, dt_label in (("date", "Submission date"), ("presentationDate", "Presentation date")):
+            dt_val = str(d.get(dt_key) or "").strip()
+            if not dt_val:
+                continue
+            m_dy = re.search(r"(\d{4})$", dt_val)
+            if m_dy:
+                dy = int(m_dy.group(1))
+                if dy < y1 or dy > y2:
+                    qa_warnings.append(f"{dt_label} ({dt_val}) is outside academic year {d['year']}.")
 
     # Persist generated/sanitized plan & title back into the student's draft
     updated_draft = copy.deepcopy(draft)
@@ -1683,6 +1723,13 @@ async def _execute_render_pipeline(
             v_obj["pdf"] = base64.b64encode(binaries[st]).decode()
         variants_out[st] = v_obj
 
+    scorecard_by_style = {
+        st: score_pdf_v10(binaries[st], kind=d["kind"], style=st, plan=plan, audit=st_qa)
+        for st, st_qa in qa_by_style.items()
+        if st in binaries
+    }
+    primary_scorecard = scorecard_by_style.get(primary_style) or (next(iter(scorecard_by_style.values())) if scorecard_by_style else None)
+
     _emit("Ready", 100)
     return {
         "ok": True,
@@ -1698,15 +1745,19 @@ async def _execute_render_pipeline(
             "pages": primary_qa["pages"],
             "warnings": qa_warnings,
             "fill": primary_qa.get("fill", {}),
+            "underutilizedPages": primary_qa.get("underutilizedPages", []),
             "page_metrics": primary_qa.get("page_metrics", []),
             "strict_fill": strict_audit,
+            "scorecard": primary_scorecard,
             "styles": {
                 st: {
                     "ok": st_qa.get("ok", True),
                     "pages": st_qa.get("pages", total_pages),
                     "warnings": st_qa.get("warnings", []),
                     "fill": st_qa.get("fill", {}),
+                    "underutilizedPages": st_qa.get("underutilizedPages", []),
                     "page_metrics": st_qa.get("page_metrics", []),
+                    "scorecard": scorecard_by_style.get(st),
                 }
                 for st, st_qa in qa_by_style.items()
             },

@@ -187,7 +187,7 @@ def verify_claims(plan, notes):
     for group in groups:
         prose = " ".join(b[1] for b in group if b[0] == "p")
         for block in group:
-            if block[0] == "ref":
+            if block[0] in ("ref", "code"):
                 continue
             if block[0] == "fig" and block[1] == "bar":
                 check_chart(block[3], prose, notes)

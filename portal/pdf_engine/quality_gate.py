@@ -293,7 +293,7 @@ def phrase_problem(text: Any, context: str = "entry") -> Optional[str]:
         return f'{context} ends with a dangling mark: "{s}"'
     if s.count("(") > s.count(")") or s.count("[") > s.count("]"):
         return f'{context} has an unclosed bracket: "{s}"'
-    last_raw = re.sub(r"[^A-Za-z0-9-]+", "", _last_token(s))
+    last_raw = re.sub(r"[^A-Za-z0-9-]+", "", unicodedata.normalize("NFKC", _last_token(s)))
     last = last_raw.lower()
     word_count = len(s.split())
     if last in ALWAYS_DANGLING_ENDS and not (last_raw.isupper() and len(last_raw) > 1) and last_raw != "A":
@@ -331,7 +331,7 @@ def trim_complete(text: Any, limit: int, *, min_keep: int = 4) -> str:
         t = cut
     words = t.split()
     while len(words) > 1:
-        last_raw = re.sub(r"[^A-Za-z0-9-]+", "", words[-1])
+        last_raw = re.sub(r"[^A-Za-z0-9-]+", "", unicodedata.normalize("NFKC", words[-1]))
         last = last_raw.lower()
         bad = last in DANGLING_ENDS and not (last_raw.isupper() and len(last_raw) > 1) and last_raw != "A"
         if bad or words[-1].endswith(("(", "-", "–", "—", "/", ",", "&", ":", ";")):
@@ -577,10 +577,10 @@ def figure_fit_problem(key: str, payload: Any) -> Optional[str]:
     from reportlab.pdfgen.canvas import Canvas
 
     import portal.pdf_engine.report  # noqa: F401  (registers the Sans/Serif font faces)
-    from portal.pdf_engine.graphics import graphic
+    from portal.pdf_engine.graphics import figure_height, graphic
 
     try:
-        graphic(Canvas(io.BytesIO()), key, 0, 0, 460, 176, payload)
+        graphic(Canvas(io.BytesIO()), key, 0, 0, 460, figure_height(key, payload, width=460), payload)
     except ValueError as exc:
         return str(exc)
     return None
@@ -663,14 +663,55 @@ def _polish_fig(blk: tuple[Any, ...], kind: Optional[str]) -> tuple[Any, ...]:
                 new[k] = _lab(v)
             elif k == "bars":
                 new[k] = [[_lab(b[0], "bar label"), b[1]] for b in v]
+            elif k == "points":
+                new[k] = [[_lab(pt[0], "point label"), pt[1]] for pt in v]
             elif k == "blocks":
                 new[k] = [[_lab(b[0])] + [_lab(b[1]) if len(b) > 1 and str(b[1]).strip() else ""] for b in v]
             elif k == "entities":
-                new[k] = [
-                    {"name": _lab(ent.get("name", ""), "ER entity"), "keys": _lab(ent.get("keys", ""), "ER keys")}
-                    for ent in v
-                    if isinstance(ent, dict)
-                ]
+                cleaned_ents = []
+                for ent in v:
+                    if not isinstance(ent, dict):
+                        continue
+                    ce: dict[str, Any] = {
+                        "name": _lab(ent.get("name", ""), "ER entity"),
+                        "keys": _lab(ent.get("keys", ""), "ER keys"),
+                    }
+                    raw_attrs = ent.get("attributes")
+                    if raw_attrs:
+                        if isinstance(raw_attrs, str):
+                            ce["attributes"] = _lab(raw_attrs, "ER attributes")
+                        elif isinstance(raw_attrs, (list, tuple)):
+                            ce["attributes"] = [_lab(a, "ER attribute") for a in raw_attrs if str(a).strip()]
+                    cleaned_ents.append(ce)
+                new[k] = cleaned_ents
+            elif k == "relationships":
+                cleaned_rels = []
+                for rel in v:
+                    if not isinstance(rel, dict):
+                        continue
+                    cr = dict(rel)
+                    if cr.get("label"):
+                        cr["label"] = _lab(cr["label"], "ER relationship")
+                    cleaned_rels.append(cr)
+                new[k] = cleaned_rels
+            elif k == "states":
+                cleaned_states = []
+                for st in v:
+                    if isinstance(st, dict):
+                        cs = {"name": _lab(st.get("name", ""), "state name")}
+                        if st.get("detail"):
+                            cs["detail"] = _lab(st["detail"], "state detail")
+                        cleaned_states.append(cs)
+                new[k] = cleaned_states
+            elif k == "transitions":
+                cleaned_trs = []
+                for tr in v:
+                    if isinstance(tr, dict):
+                        ct = dict(tr)
+                        if ct.get("label"):
+                            ct["label"] = _lab(ct["label"], "transition label")
+                        cleaned_trs.append(ct)
+                new[k] = cleaned_trs
             elif isinstance(v, list):
                 new[k] = [_lab(x) if isinstance(x, str) else x for x in v]
             else:
@@ -738,6 +779,12 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
                 eq = check_clean(blk[1], kind=kind, equation=True)
                 arith.extend(check_inline_arithmetic(eq))
                 out_blocks.append(("eq", eq))
+            elif btype == "code":
+                code_txt = str(blk[1]).strip()
+                if not code_txt:
+                    raise ValueError(f"Empty code block in {name}.")
+                lbl = check_clean(blk[2], kind=kind) if len(blk) > 2 and str(blk[2]).strip() else ""
+                out_blocks.append(("code", code_txt, lbl) if lbl else ("code", code_txt))
             elif btype == "h":
                 head = check_clean(blk[1], kind=kind)
                 check_complete_phrase(head, "section heading")
@@ -991,10 +1038,24 @@ def _density_metrics(
                                             f"Page {pno}: overlapping text near ({rect.x0:.0f}, {rect.y0:.0f})."
                                         )
                                 seen.append(rect)
+                fig_frames = []
                 for drawing in visual.get_drawings():
                     r = drawing["rect"]
-                    if r.width >= 35 and 15 <= r.height <= 210 and start <= r.y0 <= r.y1 <= end:
+                    if r.width >= 35 and 15 <= r.height <= 265 and start <= r.y0 <= r.y1 <= end:
                         bands.append((float(r.y0), float(r.y1)))
+                    if r.width >= 440 and 120 <= r.height <= 265 and drawing.get("fill") is not None and start <= r.y0 <= r.y1 <= end:
+                        fig_frames.append(r)
+                for fr in fig_frames:
+                    for rect in seen:
+                        # Text centered inside a figure canvas must keep >=2pt vertical air from its top/bottom border.
+                        cx = (rect.x0 + rect.x1) / 2.0
+                        cy = (rect.y0 + rect.y1) / 2.0
+                        if fr.x0 + 2 <= cx <= fr.x1 - 2 and fr.y0 <= cy <= fr.y1:
+                            if rect.y0 < fr.y0 + 2.0 or rect.y1 > fr.y1 - 2.0:
+                                off_page_errors.append(
+                                    f"Page {pno}: figure text collides with diagram frame border near y={rect.y0:.0f}."
+                                )
+                                break
                 bands.sort()
                 merged: list[list[float]] = []
                 for a, b in bands:
@@ -1035,7 +1096,7 @@ def _density_metrics(
                     l, b, rr, t = obj.get_bounds()
                     rw, rh = rr - l, t - b
                     y0, y1 = h - t, h - b
-                    if rw >= 35.0 and 15.0 <= rh <= 210.0 and start <= y0 <= y1 <= end:
+                    if rw >= 35.0 and 15.0 <= rh <= 265.0 and start <= y0 <= y1 <= end:
                         bands.append((y0, y1))
                 bands.sort()
                 merged = []
@@ -1228,7 +1289,7 @@ def _audit_references(pages: list[dict[str, Any]], kind: Optional[str], errors: 
     if over:
         errors.append(f"Citation(s) {over} have no matching reference (list ends at [{len(refs)}]).")
     uncited = sorted(set(nums) - cited)
-    if uncited and kind == "mini":
+    if uncited:
         warnings.append(f"Reference(s) {uncited} are never cited in the text.")
 
 
@@ -1365,8 +1426,8 @@ def _audit_plan_content(
                 continue
             if btype == "ref":
                 what, val = "reference", blk[2]
-            elif btype in ("p", "h", "eq"):
-                what = {"p": "paragraph", "h": "heading", "eq": "equation"}[btype]
+            elif btype in ("p", "h", "eq", "code"):
+                what = {"p": "paragraph", "h": "heading", "eq": "equation", "code": "code block"}[btype]
                 val = str(blk[1])
             elif btype == "fig" and len(blk) > 2:
                 what = "figure caption"
@@ -1395,12 +1456,19 @@ def _audit_plan_content(
                         if needle and needle not in hay:
                             errors.append(f'Page {pno}: table value missing or incomplete: "{_norm_ws(cell)[:80]}".')
             elif blk[0] == "fig" and len(blk) > 3 and blk[3] is not None:
+                from portal.pdf_engine.graphics import (
+                    er_displayed_cardinality,
+                    er_geometry,
+                    figure_height,
+                    format_bar_values,
+                )
+
                 labels: list[Any] = []
                 value = blk[3]
                 if isinstance(value, (list, tuple)):
                     labels.extend(value)
                 elif isinstance(value, dict):
-                    for key in ("title", "leftTitle", "rightTitle", "feedback"):
+                    for key in ("title", "subtitle", "xLabel", "leftTitle", "rightTitle", "feedback"):
                         if value.get(key):
                             labels.append(value[key])
                     for key in ("leftPoints", "rightPoints"):
@@ -1409,30 +1477,66 @@ def _audit_plan_content(
                         labels.extend(pair)
                     if blk[1] == "bar":
                         # Require the sequence of printed values and their own labels.
-                        # Finding the same numbers elsewhere in the prose is insufficient.
                         try:
+                            formatted = format_bar_values([v for _, v in value["bars"]])
                             series = "".join(
-                                str(float(v)).removesuffix(".0") + str(label)
-                                for label, v in value["bars"]
+                                fv + str(label)
+                                for (label, _), fv in zip(value["bars"], formatted)
                             )
                             if not series or _norm_key(series) not in hay:
                                 errors.append(f"Page {pno}: printed bar values or labels differ from the chart.")
                         except (KeyError, ValueError, TypeError, OverflowError):
                             errors.append(f"Page {pno}: invalid chart data.")
+                    if blk[1] == "line":
+                        try:
+                            formatted = format_bar_values([v for _, v in value["points"]])
+                            for (xl, _), fv in zip(value["points"], formatted):
+                                labels.extend([fv, xl])
+                        except (KeyError, ValueError, TypeError, OverflowError):
+                            errors.append(f"Page {pno}: invalid line chart data.")
+                    if blk[1] == "state":
+                        for st in value.get("states", []) or []:
+                            if isinstance(st, dict):
+                                labels.append(st.get("name", ""))
+                                if st.get("detail"):
+                                    labels.append(st["detail"])
+                        for tr in value.get("transitions", []) or []:
+                            if isinstance(tr, dict) and tr.get("label"):
+                                labels.append(tr["label"])
                     if blk[1] == "er":
-                        cards = []
+                        vh = figure_height("er", value, width=460)
+                        coords, _, _ = er_geometry(value, vh)
+                        er_cur = 0
+                        er_ok = bool(value.get("relationships"))
                         for edge in value.get("relationships", []) or []:
                             if not isinstance(edge, dict):
                                 continue
-                            card = str(edge.get("cardinality", ""))
-                            a, b = edge.get("from"), edge.get("to")
-                            if isinstance(a, int) and isinstance(b, int) and a > b:
-                                card = ":".join(reversed(card.split(":")))
-                            cards.append(card)
-                        if not cards or _norm_key("".join(cards)) not in hay:
+                            card = er_displayed_cardinality(edge, coords)
+                            elbl = str(edge.get("label") or "").strip()
+                            if elbl:
+                                labels.append(elbl)
+                                cands = [_norm_key(card + elbl), _norm_key(elbl + card)]
+                            else:
+                                cands = [_norm_key(card)]
+                            found_positions = [
+                                (hay.find(cand, er_cur), len(cand))
+                                for cand in cands
+                                if cand and hay.find(cand, er_cur) >= 0
+                            ]
+                            if not found_positions:
+                                er_ok = False
+                                break
+                            pos, nlen = min(found_positions, key=lambda item: item[0])
+                            er_cur = pos + nlen
+                        if not er_ok:
                             errors.append(f"Page {pno}: printed ER cardinalities differ from the plan.")
                     for entity in value.get("entities", []):
                         labels.extend([entity.get("name", ""), entity.get("keys", "")])
+                        attrs = entity.get("attributes")
+                        if isinstance(attrs, str) and attrs.strip():
+                            labels.append(attrs)
+                        elif isinstance(attrs, (list, tuple)):
+                            labels.extend(attrs)
                 for label in labels:
                     needle = _norm_key(label)
                     if needle and needle not in hay:
@@ -1441,6 +1545,7 @@ def _audit_plan_content(
 
 MIN_BAND_COVERAGE = 0.45
 MAX_INTERNAL_GAP_PT = 100.0
+V10_FLAG_FILL = 0.85
 
 
 def audit_pdf_bytes(
@@ -1457,16 +1562,12 @@ def audit_pdf_bytes(
 ) -> dict[str, Any]:
     """Post-render programmatic audit of final PDF bytes.
 
-    Returns `{ok, pages, style, errors, warnings, fill, words, bodyPages, page_metrics}`.
+    Returns `{ok, pages, style, errors, warnings, fill, words, bodyPages, page_metrics, underutilizedPages}`.
     ``fill`` maps each applicable 1-based body page to its vertical content span (0..100).
     ``page_metrics`` reports, for every page, ``vertical_fill_pct`` (declared-frame vertical span),
     ``band_coverage_pct`` (union of occupied vertical bands) and ``largest_internal_gap_pt``.
-    These are geometry metrics, not true ink or page-area coverage; pair them with visual review.
-    Applicable body pages must reach >=76% span (always a hard error) plus >=45% band coverage
-    and <=100pt internal gap; with ``strict_fill=True`` (production) the latter two are hard
-    errors, otherwise warnings that are surfaced to the user.
-    When ``plan`` is supplied every planned paragraph/heading/equation/caption must appear on its
-    page in order and every table cell and diagram label must be present.
+    Ordinary non-final body pages below 85% vertical span are flagged in ``underutilizedPages``
+    for V10 review/repair; applicable body pages below ``min_fill`` (76%) are always hard errors.
     """
     from portal.pdf_engine.report import pdf_lock
 
@@ -1486,20 +1587,45 @@ def audit_pdf_bytes(
     if expected_pages is not None and n != expected_pages:
         errors.append(f"Page count mismatch: expected {expected_pages}, got {n}.")
 
+    # Collect planned code snippets per page so literal SQL/programming identifiers in code blocks
+    # are not misflagged as prose snake_case artifacts.
+    planned_code_by_page: dict[int, list[str]] = {}
+    if plan and plan.get("body"):
+        start_p = int(plan.get("bodyStart", 8 if n == 12 else 9)) if detected_kind == "mini" else 2
+        for i_b, (_nm, _ch, blks) in enumerate(plan.get("body") or []):
+            codes = [str(b[1]) for b in (blks or []) if b and b[0] == "code"]
+            if codes:
+                planned_code_by_page[start_p + i_b] = codes
+
+    _CODE_BAD_RE = re.compile(r"sum_|prod_|_\{|\^\{|\\(?:frac|sqrt|sum|times|theta|gamma)\b|\$\$|\{\{|\}\}")
     words: dict[int, int] = {}
     for idx, pg in enumerate(pages, 1):
         txt = re.sub(r"https?://\S+|\S+@\S+", "", _norm_ws(pg["text"]))
         words[idx] = len(txt.split())
+        code_snips = planned_code_by_page.get(idx, [])
+        for code_snip in code_snips:
+            m_cb = _CODE_BAD_RE.search(code_snip)
+            if m_cb:
+                errors.append(f'Page {idx} code block contains raw LaTeX / markup: "{code_snip[max(0, m_cb.start() - 15): m_cb.end() + 15]}".')
         for label, pat in _RAW_PATTERNS:
-            # SQL identifiers are literal text, not mathematical subscripts.
-            scanned = (
-                re.sub(r"\b(?:CREATE TABLE|INSERT INTO|SELECT|PRAGMA|UPDATE)\b[^;]*;", "", txt, flags=re.I)
-                if label == "snake_case artefact"
-                else txt
-            )
+            if label == "snake_case artefact":
+                scanned = re.sub(
+                    r"\b(?:CREATE TABLE|INSERT INTO|SELECT|PRAGMA|UPDATE|DELETE FROM|ALTER TABLE)\b[^;]*;",
+                    "",
+                    txt,
+                    flags=re.I,
+                )
+                for code_snip in code_snips:
+                    scanned = scanned.replace(_norm_ws(code_snip), "")
+            elif label in ("raw LaTeX / markup", "broken punctuation") and code_snips:
+                scanned = txt
+                for code_snip in code_snips:
+                    scanned = scanned.replace(_norm_ws(code_snip), "")
+            else:
+                scanned = txt
             m = pat.search(scanned)
             if m:
-                errors.append(f'Page {idx} contains {label}: "{txt[max(0, m.start() - 20): m.end() + 20]}".')
+                errors.append(f'Page {idx} contains {label}: "{scanned[max(0, m.start() - 20): m.end() + 20]}".')
         for msg in check_inline_arithmetic(txt):
             errors.append(f"Page {idx}: {msg}")
 
@@ -1520,6 +1646,8 @@ def audit_pdf_bytes(
     sink = errors if strict_fill else warnings
     page_metrics: list[dict[str, Any]] = []
     body_set = set(body_pages or [])
+    final_body_page = max(body_pages) if body_pages else -1
+    underutilized_pages: list[int] = []
     for pno in range(1, n + 1):
         m = metrics_raw.get(pno)
         if not m:
@@ -1545,6 +1673,9 @@ def audit_pdf_bytes(
                 f"Page {pno}: sparse or imbalanced body (span {ratio * 100:.1f}%, bands {m['coverage'] * 100:.1f}%, "
                 f"internal gap {m['gap']:.0f} pt)."
             )
+        # Flag ordinary non-final body pages below V10 85% threshold for review/deepening.
+        if ratio < V10_FLAG_FILL and pno != final_body_page:
+            underutilized_pages.append(pno)
         if words.get(pno, 0) < 110 and (detected_kind != "mini" or pno > 8):
             warnings.append(f"Page {pno} looks sparse ({words[pno]} words).")
 
@@ -1557,5 +1688,120 @@ def audit_pdf_bytes(
         "fill": {p: round(v * 100, 1) for p, v in fill.items()},
         "words": words,
         "bodyPages": list(body_pages or []),
+        "underutilizedPages": underutilized_pages,
         "page_metrics": page_metrics,
+    }
+
+
+def score_pdf_v10(
+    pdf_bytes: bytes,
+    *,
+    kind: Optional[str] = None,
+    style: Optional[str] = None,
+    plan: Optional[dict[str, Any]] = None,
+    audit: Optional[dict[str, Any]] = None,
+) -> dict[str, Any]:
+    """Compute an objective, uninflated 7-category V10 scorecard from measured PDF metrics.
+
+    Categories:
+      1. academic_presentation
+      2. typography_and_alignment
+      3. page_utilization
+      4. diagrams_and_charts
+      5. numerical_accuracy
+      6. technical_depth
+      7. research_and_references
+    """
+    res = audit if audit is not None else audit_pdf_bytes(pdf_bytes, kind=kind, style=style, plan=plan, strict_fill=True)
+    errs = list(res.get("errors") or [])
+    warns = list(res.get("warnings") or [])
+    body_metrics = [m for m in res.get("page_metrics") or [] if m.get("body")]
+    final_body = max((m["page"] for m in body_metrics), default=-1)
+    ordinary_body = [m for m in body_metrics if m["page"] != final_body] or body_metrics
+
+    def _has_err(*needles: str) -> bool:
+        return any(any(nd.lower() in e.lower() for nd in needles) for e in errs)
+
+    def _has_warn(*needles: str) -> bool:
+        return any(any(nd.lower() in w.lower() for nd in needles) for w in warns)
+
+    # 1. Academic Presentation
+    pres = 10.0
+    if _has_err("contents", "footer", "page count", "list of figures", "list of tables"):
+        pres -= 3.0
+    if _has_err("caption"):
+        pres -= 1.5
+
+    # 2. Typography & Alignment
+    typo = 10.0
+    if _has_err("missing or unsupported glyph", "raw latex", "broken punctuation", "snake_case"):
+        typo -= 3.0
+    if _has_err("overlapping text", "outside the printable", "extends outside page", "collides with diagram frame"):
+        typo -= 3.0
+
+    # 3. Page Utilization (88-95% target on ordinary body pages; flag <85%)
+    util = 10.0
+    if ordinary_body:
+        min_span = min(m["vertical_fill_pct"] for m in ordinary_body)
+        avg_span = sum(m["vertical_fill_pct"] for m in ordinary_body) / len(ordinary_body)
+        below_85 = [m["page"] for m in ordinary_body if m["vertical_fill_pct"] < 85.0]
+        below_88 = [m["page"] for m in ordinary_body if m["vertical_fill_pct"] < 88.0]
+        max_gap = max(m["largest_internal_gap_pt"] for m in ordinary_body)
+        if _has_err("sparse body", "sparse or imbalanced"):
+            util -= 3.0
+        if below_85:
+            util -= min(2.5, 0.7 * len(below_85))
+        elif below_88 and avg_span < 88.0:
+            util -= 0.5
+        if max_gap > 65.0:
+            util -= 0.5
+    else:
+        min_span, avg_span, below_85, max_gap = 0.0, 0.0, [], 0.0
+
+    # 4. Diagrams & Charts
+    diag = 10.0
+    if _has_err("figure", "chart", "diagram", "er ", "bar ", "collides with diagram frame"):
+        diag -= 3.0
+
+    # 5. Numerical Accuracy
+    num = 10.0
+    if _has_err("arithmetic", "calculation", "disagrees", "incorrect tower", "invoice total", "storage", "transition"):
+        num -= 3.5
+
+    # 6. Technical Depth
+    depth = 10.0
+    if _has_err("duplicated sentence", "duplicate table", "near-duplicate", "placeholder", "unrelated"):
+        depth -= 3.0
+    if _has_warn("looks sparse"):
+        depth -= 1.0
+
+    # 7. Research & References
+    refs_sc = 10.0
+    if _has_err("reference", "citation"):
+        refs_sc -= 3.0
+    if _has_warn("never cited"):
+        refs_sc -= 1.0
+
+    scores = {
+        "academic_presentation": round(max(0.0, pres), 1),
+        "typography_and_alignment": round(max(0.0, typo), 1),
+        "page_utilization": round(max(0.0, util), 1),
+        "diagrams_and_charts": round(max(0.0, diag), 1),
+        "numerical_accuracy": round(max(0.0, num), 1),
+        "technical_depth": round(max(0.0, depth), 1),
+        "research_and_references": round(max(0.0, refs_sc), 1),
+    }
+    return {
+        "ok": res["ok"],
+        "scores": scores,
+        "average": round(sum(scores.values()) / len(scores), 2),
+        "metrics": {
+            "pages": res["pages"],
+            "ordinary_body_min_span_pct": round(min_span, 2),
+            "ordinary_body_avg_span_pct": round(avg_span, 2),
+            "ordinary_body_below_85": below_85,
+            "ordinary_body_max_gap_pt": round(max_gap, 1),
+            "errors": len(errs),
+            "warnings": len(warns),
+        },
     }

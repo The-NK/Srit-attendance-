@@ -134,7 +134,7 @@ def figure_contract(expected_type, block):
         raise ValueError(
             f"Figure caption promises {c}, but the rendered graphic is {actual}."
         )
-    if actual in ("er", "bar") and (len(block) < 4 or not isinstance(block[3], dict)):
+    if actual in ("er", "bar", "line", "state") and (len(block) < 4 or not isinstance(block[3], dict)):
         raise ValueError("Structured figure payload is missing.")
     data = block[3] if len(block) > 3 else None
     if actual == "flow":
@@ -182,39 +182,75 @@ def figure_contract(expected_type, block):
             or not 0 <= data.get("highlight", 0) < len(bars)
         ):
             raise ValueError("Bar chart requires complete finite values.")
+    if actual == "line":
+        pts = block[3].get("points", [])
+        if (
+            not 3 <= len(pts) <= 8
+            or any(len(pt) != 2 or not str(pt[0]).strip() or not math.isfinite(float(pt[1])) for pt in pts)
+            or len({str(pt[0]).strip().casefold() for pt in pts}) != len(pts)
+        ):
+            raise ValueError("Line chart requires three to eight distinct finite points.")
+    if actual == "state":
+        states = block[3].get("states", [])
+        trs = block[3].get("transitions", [])
+        if (
+            not isinstance(states, list)
+            or not 2 <= len(states) <= 4
+            or not isinstance(trs, list)
+            or not trs
+            or any(not isinstance(st, dict) or not str(st.get("name", "")).strip() for st in states)
+        ):
+            raise ValueError("State diagram requires two to four named states and explicit transitions.")
+        if len({str(st["name"]).strip().casefold() for st in states}) != len(states):
+            raise ValueError("Duplicate state names in state diagram.")
+        for tr in trs:
+            if not isinstance(tr, dict):
+                raise ValueError("Invalid state transition.")
+            a, b = tr.get("from"), tr.get("to")
+            if (
+                type(a) is not int
+                or type(b) is not int
+                or not (0 <= a < len(states) and 0 <= b < len(states))
+                or not str(tr.get("label", "")).strip()
+            ):
+                raise ValueError("State transitions require valid endpoints and non-empty labels.")
     if actual == "er":
         ents = block[3].get("entities", [])
         rels = block[3].get("relationships", [])
         if (
             not isinstance(rels, list)
-            or len(ents) != 4
+            or not isinstance(ents, list)
+            or not 2 <= len(ents) <= 6
             or not rels
             or any(
-                not e.get("name")
+                not isinstance(e, dict)
+                or not e.get("name")
                 or not re.search(r"\b(?:PK|primary key)\b", e.get("keys", ""), re.I)
                 for e in ents
             )
         ):
             raise ValueError(
-                "ER diagram requires entities, keys and explicit relationships."
+                "ER diagram requires two to six entities with primary keys and explicit relationships."
             )
+        n_ent = len(ents)
         seen = set()
         for edge in rels:
             if not isinstance(edge, dict):
                 raise ValueError("Invalid relationship.")
             a, b = edge.get("from"), edge.get("to")
             if (
-                type(a) != int
-                or type(b) != int
-                or {a, b} not in ({0, 1}, {0, 2}, {1, 3}, {2, 3})
+                type(a) is not int
+                or type(b) is not int
+                or a == b
+                or not (0 <= a < n_ent and 0 <= b < n_ent)
                 or edge.get("cardinality") not in ("1:N", "N:1", "1:1", "N:M")
                 or frozenset((a, b)) in seen
             ):
                 raise ValueError(
-                    "ER relationships must be distinct, adjacent and have explicit cardinalities."
+                    "ER relationships must connect distinct valid entities with explicit cardinalities."
                 )
             seen.add(frozenset((a, b)))
-        if len({e["name"].casefold() for e in ents}) != 4:
+        if len({e["name"].casefold() for e in ents}) != n_ent:
             raise ValueError("Duplicate ER entities.")
     return block
 
@@ -366,6 +402,39 @@ def semantic_issues(plan):
                             errors.append(
                                 "Bar chart requires evidence for every plotted quantity."
                             )
+                    if b[1] == "line":
+                        from .provenance import unit as canonical_unit
+
+                        chart = b[3]
+                        if (
+                            chart.get("basis") not in ("illustrative", "computed", "cited")
+                            or len(str(chart.get("dataExplanation", ""))) < 20
+                        ):
+                            errors.append("Line chart needs an explicit basis and derivation.")
+                        else:
+                            chart_u = canonical_unit(str(chart.get("unit", "")))
+                            evidence_pool = list(plan.get("numericEvidence") or []) + list(
+                                plan.get("quantitySources") or []
+                            )
+
+                            def _matches_pt(rec, target_val):
+                                if not isinstance(rec, dict):
+                                    return False
+                                try:
+                                    return (
+                                        (not chart_u or canonical_unit(str(rec.get("unit", ""))) == chart_u)
+                                        and math.isclose(float(rec["value"]), float(target_val), rel_tol=1e-9, abs_tol=1e-9)
+                                    )
+                                except (TypeError, ValueError, KeyError):
+                                    return False
+
+                            if not all(
+                                any(_matches_pt(r, v) for r in evidence_pool)
+                                for _, v in chart["points"]
+                            ):
+                                errors.append(
+                                    "Line chart requires evidence for every plotted quantity."
+                                )
 
                 except (ValueError, TypeError, KeyError, AttributeError) as e:
                     errors.append(str(e))
