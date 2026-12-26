@@ -14,6 +14,7 @@ def test_ai_key_missing_mocked_privacy_and_edit_rerender(client, monkeypatch):
             "contentSource": "ai",
             "inputMode": "topic",
             "topicInput": "Microgrid Fault Isolation",
+            "notes": "Relay timing samples: 10 ms, 11 ms, 12 ms, 13 ms, 14 ms, 15 ms, 16 ms, 17 ms.",
             "totalPages": 6,
             "branchCode": "EEE",
             "academicYear": "2026-2027",

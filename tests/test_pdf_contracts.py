@@ -445,6 +445,8 @@ def test_ai_min_max_page_boundaries_and_overflow_repair(client, monkeypatch):
             contentSource="ai",
             inputMode="topic",
             topicInput="TRIGNOMETRY",
+            notes="50.0 m, 28.87 m, 1.50 m. h = d × tan θ • H = h + e. "
+                  + " ".join(f"{40+i} m, {23+i}.1 m, 0.{2+i%5} m." for i in range(16)),
             totalPages=total,
         )
         r = client.post(
@@ -666,6 +668,8 @@ def test_v3_four_diagram_engines_glyph_normalization_and_underfill_expansion(cli
         "mini",
         contentSource="ai",
         topicInput="Smart Microgrid Control",
+        notes="Efficiency across load cases: 25% Load 89.4%, 50% Load 92.8%, 75% Load 94.2%, 100% Load 91.5%. "
+              "Latency 14 ms, 20 ms. Sag 1.5%. Peak 91.8%, standby 96.1%. η = (P0 / Pi) × 100 -> 94.2%.",
         totalPages=16,
     )
     r = client.post(
@@ -904,6 +908,8 @@ def test_self_healing_omitted_subsections_markdown_latex_duplicate_headings_and_
         contentSource="ai",
         inputMode="topic",
         topicInput="Smart Precision Irrigation Telemetry",
+        notes="θ = π / 4. Gain 91.5%, 28%, 2.5%, 0%, 21%, 22%, 74.5%, 82.1%, 30 min. "
+              + " ".join(f"{40+i} ms {20+i}% {11+i} min" for i in range(20)),
         totalPages=24,
     )
     r = client.post(
@@ -1200,6 +1206,13 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
 
     monkeypatch.setattr(planner_mod, "provider_call", realistic_v4_provider)
 
+    # Independent synthetic inputs for the example scores and measured units.
+    agent_notes = (
+        "U(s, a) = R(s, a) - C(a) + γ Σ(s') P(s'|s, a) U(s'). "
+        "Reflexive 71.2 baseline units, Greedy 84.6 utility units, Utility 93.4 utility units. "
+        "10 ms, 18 ms, 4 ms, 94.2% task fit. "
+        + " ".join(f"{40+i}% {8+i} ms {12+i} tasks {80+i}/s {5+i}% {88+i%9}%" for i in range(15))
+    )
     # 1) 23-PAGE ECE MINI PROJECT — FULL 7 ACCEPTANCE CHECKS!
     did_23 = _create_and_fill(
         client,
@@ -1210,7 +1223,7 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
         contentSource="ai",
         inputMode="topic",
         topicInput="Autonomous Utility-Based AI Agents for Industrial Task Allocation",
-        totalPages=23,
+        totalPages=23, notes=agent_notes,
     )
     r23 = client.post(
         f"/api/tools/assignments/drafts/{did_23}/render-pdf",
@@ -1305,14 +1318,14 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
     # 2) Also verify 17-PAGE MINI PROJECT + 9-PAGE CASE STUDY pass cleanly!
     did_17 = _create_and_fill(
         client, "mini", branchCode="ECE", hodName="Dr. M. R. Rao", contentSource="ai",
-        inputMode="topic", topicInput="Autonomous Utility-Based AI Agents", totalPages=17,
+        inputMode="topic", topicInput="Autonomous Utility-Based AI Agents", notes=agent_notes, totalPages=17,
     )
     r17 = client.post(f"/api/tools/assignments/drafts/{did_17}/render-pdf", json={"action": "generate", "style": "modern", "includeAll": True})
     assert r17.status_code == 200 and r17.json()["totalPages"] == 17, r17.text
 
     did_cs9 = _create_and_fill(
         client, "caseStudy", branchCode="ECE", contentSource="ai",
-        inputMode="topic", topicInput="Autonomous Utility-Based AI Agents", totalPages=9,
+        inputMode="topic", topicInput="Autonomous Utility-Based AI Agents", notes=agent_notes, totalPages=9,
     )
     rcs9 = client.post(f"/api/tools/assignments/drafts/{did_cs9}/render-pdf", json={"action": "generate", "style": "classic", "includeAll": True})
     assert rcs9.status_code == 200 and rcs9.json()["totalPages"] == 9, rcs9.text
