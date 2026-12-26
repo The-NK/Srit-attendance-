@@ -357,13 +357,13 @@ def _parse_optional_table(tbl: Any) -> Optional[tuple[Any, ...]]:
 
 
 def _parse_float(val: Any) -> Optional[float]:
-    if isinstance(val, (int, float)):
-        return float(val)
-    m = re.search(r"-?\d+(?:\.\d+)?", str(val or ""))
+    if isinstance(val, bool):
+        return None
+    m = re.fullmatch(r"\s*(-?\d+(?:\.\d+)?)\s*%?\s*", str(val))
     if not m:
         return None
     try:
-        return float(m.group(0))
+        return float(m.group(1))
     except ValueError:
         return None
 
@@ -399,6 +399,10 @@ def _parse_diagram(
     """Build one of four rich vector diagram blocks (flow, architecture, compare, bar) with clean fallback."""
     raw_cap = clean_soft(page.get("caption"), "Process and architecture overview.") or "Process and architecture overview."
     caption = raw_cap.rstrip(".")
+    # A provider may cut off the optional "(part X of Y)" suffix. Recover
+    # the complete page name instead of printing a fragment like "(pa".
+    if caption.count("(") > caption.count(")") and fallback_labels:
+        caption = "Overview of " + fallback_labels[0]
     if k == "caseStudy" and group_z == 5 and not caption.lower().startswith("methodology flow"):
         caption = "Methodology flow. " + caption
     caption = ensure_sentence(caption)
@@ -723,7 +727,7 @@ async def _expand_short_pages_async(
             pid = _extract_page_id(pg)
             if pid is not None:
                 by_id[pid] = pg
-            elif len(expanded["pages"]) == len(retry_batch):
+            elif pid is None and len(expanded["pages"]) == len(retry_batch):
                 by_id[specs[indices[pos]]["pageId"]] = pg
         for i in indices:
             cand = by_id.get(specs[i]["pageId"])
@@ -895,6 +899,11 @@ def _reconcile_page_sections(
             )
 
     if len(cleaned_secs) == expected:
+        # Providers occasionally return complete sections in reverse order.
+        # Match explicit requirement headings only when the mapping is unique.
+        by_heading = {s["heading"].casefold(): s for s in cleaned_secs}
+        if len(by_heading) == expected and all(req.casefold() in by_heading for req in reqs):
+            return [by_heading[req.casefold()] for req in reqs]
         return cleaned_secs
 
     if len(cleaned_secs) > expected:
@@ -1308,7 +1317,7 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
             pid = _extract_page_id(obj)
             if pid is not None and any(sp["pageId"] == pid for sp in batch):
                 mapped[pid] = obj
-            elif len(raw_pages) == len(batch):
+            elif pid is None and len(raw_pages) == len(batch):
                 mapped[batch[pos]["pageId"]] = obj
         return mapped
 
@@ -1639,23 +1648,19 @@ def _trim_overflow_blocks_sentence_safe(blocks: list[Any]) -> bool:
 
     # Rank candidate paragraphs by length (longest first)
     ranked = sorted(p_indices, key=lambda idx: len(str(blocks[idx][1])), reverse=True)
-    for allow_cit_drop in (False, True):
-        for idx in ranked:
-            sents = _split_complete_sentences(str(blocks[idx][1]))
-            if len(sents) < 2:
-                continue
-            last_sent = sents[-1]
-            # Never drop a worked arithmetic sentence containing '='
-            if "=" in last_sent:
-                continue
-            if not allow_cit_drop:
-                cits_in_last = re.findall(r"\[\d+(?:\s*,\s*\d+)*\]", last_sent)
-                if any(all_cits_count.get(c, 0) <= 1 for c in cits_in_last):
-                    continue
-            new_para = " ".join(sents[:-1]).strip()
-            if len(new_para) >= 45:
-                blocks[idx] = p(new_para)
-                return True
+    for idx in ranked:
+        sents = _split_complete_sentences(str(blocks[idx][1]))
+        if len(sents) < 2 or "=" in sents[-1]:
+            continue
+        citations = re.findall(r"\[\d+(?:\s*,\s*\d+)*\]", sents[-1])
+        if any(all_cits_count.get(c, 0) <= 1 for c in citations):
+            continue
+        if any(b[0] == "fig" and b[1] == "bar" for b in blocks) and re.search(r"\d", sents[-1]):
+            continue
+        new_para = " ".join(sents[:-1]).strip()
+        if len(new_para) >= 45:
+            blocks[idx] = p(new_para)
+            return True
     return False
 
 
@@ -1864,4 +1869,11 @@ def sanitize_edited_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
         refs = out.get("refs") or []
         out["refs"] = [clean(r, kind=kind) for r in refs if str(r).strip()]
 
-    return validate_and_polish_plan(kind, out)
+    out = validate_and_polish_plan(kind, out)
+    for _, _, blocks in out["body"]:
+        for block in blocks:
+            if block[:2] == ("fig", "bar"):
+                result = grounded_chart(block, blocks)
+                if not result or result[3]["bars"] != block[3]["bars"]:
+                    raise ValueError("Chart values must still appear in the edited page text.")
+    return out

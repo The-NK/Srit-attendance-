@@ -1455,7 +1455,17 @@ async def _execute_render_pipeline(
     styles_to_render = list(STYLES.keys()) if req.includeAll else [primary_style]
 
     try:
+        # A style change or student edit may reuse the existing plan. A different
+        # subject or content source must never silently reuse its prose and figures.
+        context = {key: d[key] for key in ("source", "input", "kind", "pages")}
         if req.action == "rerender" and isinstance(draft.get("reportPlan"), dict):
+            origin = draft["reportPlan"].get("generatedFor")
+            if origin and not isinstance(origin, dict):
+                raise ValueError("Invalid report origin. Generate a new report.")
+            if origin and origin != context:
+                corrected = {**origin, "input": draft["reportPlan"].get("titleSuggestion")}
+                if corrected != context:
+                    raise ValueError("The topic, source or page count changed. Generate a new report before updating PDFs.")
             _emit("Preparing edited content for PDF rendering…", 40)
             plan = sanitize_edited_plan(d["kind"], draft["reportPlan"])
             if d["modeInput"] == "title":
@@ -1467,6 +1477,7 @@ async def _execute_render_pipeline(
             plan = await build_plan_async(d, progress_cb=_emit)
             used_ai = d["source"] == "ai"
 
+        plan["generatedFor"] = context
         _emit("Step 4/4: Typesetting & auditing Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)
         binaries: dict[str, bytes] = {}
         primary_qa: dict[str, Any] = {"pages": 0, "warnings": [], "fill": {}}

@@ -108,3 +108,16 @@ def test_unprintable_labels_and_inconsistent_cells_are_rejected():
         }))
     with pytest.raises(ValueError, match="width"):
         Report.table_widths([["Key", "Value"]], [1.0])
+
+
+def test_changing_subject_cannot_relabel_old_content(client):
+    from tests.test_pdf_contracts import _create_and_fill
+
+    did = _create_and_fill(client, "caseStudy", totalPages=9)
+    url = f"/api/tools/assignments/drafts/{did}"
+    assert client.post(url + "/render-pdf", json={"action": "generate"}).status_code == 200
+    update = {"topicInput": "Relational databases", "contentSource": "ai"}
+    assert client.put(url, json=update).status_code == 200
+    response = client.post(url + "/render-pdf", json={"action": "rerender"})
+    assert response.status_code == 422
+    assert "Generate a new report" in response.json()["detail"]

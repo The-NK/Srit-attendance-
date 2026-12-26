@@ -709,9 +709,12 @@ class Report:
 
     def photos(self, photos):
         self.start(self.tpl["seminar"]["photoLabel"])
+        # Use the whole printable region for an unpaired final photograph.
+        slot = 625 if len(photos) == 1 else 298
         for i, data in enumerate(photos):
             pic = ImageReader(io.BytesIO(data))
-            self.c.drawImage(pic, X, H - 132 - i * 327 - 298, width=B, height=298, preserveAspectRatio=True, anchor="c", mask="auto")
+            self.c.drawImage(pic, X, H - 132 - i * 327 - slot, width=B, height=slot,
+                             preserveAspectRatio=True, anchor="c", mask="auto")
 
     def finish(self):
         if self.p != self.total:
@@ -789,12 +792,20 @@ def render(d: dict[str, Any], plan: dict[str, Any], template: Optional[dict[str,
             first = "1. " + first
         r.txt(X, y + 14, first, "SerB", 15, T)
         y += 30
-        for b in parts:
-            if b[0] != "p":
-                raise ValueError("Start the report with text.")
-            y = r.text(y, b[1], 12, 17.3) + 11
-        if y > 785:
+        if not parts or any(block[0] != "p" for block in parts):
+            raise ValueError("Start the report with text.")
+
+        def summary_end(leading, gap, draw=False):
+            pos = y
+            for i, block in enumerate(parts):
+                pos = r.text(pos + (gap if i else 0), block[1], 12, leading, draw=draw)
+            return pos
+
+        minimum = summary_end(15, 6)
+        if minimum > 774:
             raise ValueError("Shorten the opening summary to fit below the course table.")
+        fraction = max(0, min(1, (755 - minimum) / max(1, summary_end(21, 18) - minimum)))
+        summary_end(15 + 6 * fraction, 6 + 12 * fraction, draw=True)
         for index, pg in enumerate(body[1:], 1):
             if kind == "seminar" and not photos and index == len(body) - 1:
                 pg = (pg[0], pg[1], list(pg[2]) + [("photo_slot", merged_tpl["seminar"]["photoLabel"])])
