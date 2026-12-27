@@ -207,6 +207,7 @@
         for (const value of [category.label, score, (category.findings || []).join(' ')]) {
           const td = document.createElement('td');
           td.style.cssText = 'padding:6px;vertical-align:top;border-bottom:1px solid var(--border);';
+          if (typeof category.score === 'number' && value === score) td.style.whiteSpace = 'nowrap';
           td.textContent = String(value || '');
           tr.append(td);
         }
