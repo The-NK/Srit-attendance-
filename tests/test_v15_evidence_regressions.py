@@ -107,5 +107,74 @@ class ArchiveRelevanceTests(unittest.TestCase):
         self.assertEqual(len(requested), 1)
 
 
+class CalculationDisplayTests(unittest.TestCase):
+    def test_correct_rounding_of_calculated_values(self):
+        from tests.test_v15_academic import TIDAL
+
+        spec = copy.deepcopy(TIDAL)
+        spec["steps"][0]["unit"] = "W"
+        token = evidence.active.set({"analysisSpec": spec})
+        try:
+            def verify(text):
+                provenance.verify_claims(
+                    {"abstract": [], "body": [("Analysis", "", [("p", text)])]}, "", ""
+                )
+            verify("The illustrative turbine converts 64.1 kW.")
+            verify("The illustrative turbine converts 64063 W.")
+            with self.assertRaises(ValueError):
+                verify("The illustrative turbine converts 64.2 kW.")
+        finally:
+            evidence.active.reset(token)
+
+    def test_displayed_substitution_preserves_intermediate_precision(self):
+        from portal.pdf_engine import analysis_chain
+
+        spec = {
+            "type": "chain",
+            "assumptions": "Independent uniform hash functions.",
+            "inputs": {
+                "m": {"value": 1000000, "unit": "1", "meaning": "bit count"},
+                "n": {"value": 100000, "unit": "1", "meaning": "inserted items"},
+                "k": {"value": 7, "unit": "1", "meaning": "hash functions"},
+            },
+            "steps": [
+                {"symbol": "f", "label": "fill ratio", "expression": "1 - exp(-k * n / m)", "unit": "1"},
+                {"symbol": "p", "label": "false positive probability", "expression": "f ** k", "unit": "1"},
+            ],
+        }
+        result = analysis_chain.solve(spec)
+        text = " ".join(result["paragraphs"])
+        self.assertEqual(quality_gate.check_inline_arithmetic(text), [])
+        self.assertIn("1000000", text)
+        self.assertEqual(result["table"]["rows"][2][2], "0.0081937")
+
+    def test_latex_functions_and_greek_symbols_are_preserved(self):
+        equation = r"v(t) = V_{mean} + \sum A_i \cos(\omega_i t - \phi_i)"
+        cleaned = planner.clean(equation, is_equation=True, kind="mini")
+        self.assertIn("cos(", cleaned)
+        self.assertIn("φ", cleaned)
+
+    def test_verified_analysis_equations_and_unsupported_extras(self):
+        from tests.test_v15_academic import TIDAL
+        from portal.pdf_engine.equation_check import verified_display
+
+        contract = {"analysisSpec": copy.deepcopy(TIDAL)}
+        self.assertTrue(verified_display("E = P * t", contract))
+        self.assertFalse(verified_display("E = P / t", contract))
+        plan = {"abstract": [], "body": [("Analysis", "", [
+            ("p", "The illustrative analysis uses the stated assumptions."),
+            ("eq", "E = P * t"),
+            ("eq", "E = P / t"),
+        ])]}
+        token = evidence.active.set(contract)
+        try:
+            planner._remove_unsupported_extra_equations(plan, "", "")
+        finally:
+            evidence.active.reset(token)
+        self.assertEqual(
+            [b[1] for b in plan["body"][0][2] if b[0] == "eq"], ["E = P * t"]
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

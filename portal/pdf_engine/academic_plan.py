@@ -389,6 +389,16 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
 
 def writer_context(plan, research):
     return dict(
+        writingRules=(
+            "Write direct, specific academic prose. Each section must explain its own assigned knowledge. "
+            "Do not restate an example, mechanism or result already assigned to another section. "
+            "Avoid narrating what the report will do and avoid claims that a method is transformative or revolutionary. "
+            "If the work is proposed, use conditional or future wording for its procedures and outcomes, "
+            "and state that no data have been collected. Controls reduce confounding; they do not guarantee "
+            "that all confounding is eliminated. Justify sampling and preparation, and describe a pilot comparison "
+            "when the retrieved evidence does not establish a preparation method. "
+            "For historical topics, analyze the supplied evidence and distinguish contemporary documents from later scholarship."
+        ),
         researchQuestion=plan["researchQuestion"],
         objectives=plan["objectives"],
         method=plan["method"],

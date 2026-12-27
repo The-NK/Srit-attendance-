@@ -1,6 +1,7 @@
 """Keep user evidence separate from model output. Never evaluate supplied code."""
 
 import contextvars
+import math
 import re
 from collections import defaultdict
 from decimal import Decimal
@@ -191,6 +192,54 @@ class UnsupportedQuantity(ValueError):
         super().__init__(f"Unsupported quantity {v} {u}. No verified evidence supports this figure.")
 
 
+def _rounded_analysis_quantities(plan, result):
+    """Accept prose values that correctly round a verified calculation to the stated precision."""
+    if not result or result.get("type") != "chain":
+        return ""
+    from .subject_review import registry
+
+    reg = registry()
+    accepted = []
+    groups = [plan.get("abstract", [])] + [blocks for _, _, blocks in plan.get("body", [])]
+    for group in groups:
+        for block in group:
+            if block[0] == "p":
+                text = str(block[1])
+            elif block[0] == "table":
+                text = " | ".join(str(c) for row in block[1] for c in row)
+            else:
+                continue
+            text = strip_citations(text)
+            matches = list(_EXTENDED_QUANTITY.finditer(text)) + list(QUANTITY.finditer(text))
+            for match in matches:
+                raw = match[1].replace(",", "").replace("−", "-")
+                significant = len(raw.lstrip("+-").replace(".", "").lstrip("0"))
+                if significant < 3:
+                    continue
+                shown = Decimal(raw)
+                shown_unit = unit(match[3])
+                for step in result["steps"]:
+                    if step["unit"] == "1":
+                        continue
+                    target = "%" if shown_unit == "%" else match[3]
+                    try:
+                        source_unit = "percent" if step["unit"] == "percent" else step["unit"]
+                        target_unit = "percent" if target == "%" else target
+                        converted = float(
+                            (step["value"] * reg(source_unit)).to(target_unit).magnitude
+                        )
+                    except Exception:
+                        continue
+                    if not math.isfinite(converted):
+                        continue
+                    half = Decimal("0.5").scaleb(shown.as_tuple().exponent)
+                    difference = abs(Decimal(str(converted)) - shown)
+                    if difference <= half:
+                        accepted.append(f"{raw} {match[3]}")
+                        break
+    return "\n".join(dict.fromkeys(accepted))
+
+
 def verify_claims(plan, notes, teaching=""):
     """Rebuild records from the draft at generation and rerender. No client proof is trusted."""
     from .evidence import active, trusted
@@ -202,7 +251,8 @@ def verify_claims(plan, notes, teaching=""):
         # Recompute the signed specification instead of trusting stored numerical results.
         checked_result = solve(contract["analysisSpec"])
         checked = evidence_text(checked_result) + "\n" + table_quantities(checked_result)
-        teaching = (teaching + "\n" + checked).strip()
+        rounded = _rounded_analysis_quantities(plan, checked_result)
+        teaching = (teaching + "\n" + checked + ("\n" + rounded if rounded else "")).strip()
     user_values = quantities(notes)
     teaching_values = quantities(teaching)
     notes = notes + "\n" + teaching

@@ -13,7 +13,12 @@ _FUNCTIONS = {"exp", "ln", "log10", "sqrt", "sin", "cos", "tan", "abs"}
 def fmt(value):
     if abs(value) < 1e-10:
         return "0"
-    return f"{value:.5g}"
+    shown = f"{value:.5g}"
+    if "e" in shown and 1e-4 <= abs(value) < 1e9:
+        from decimal import Decimal
+
+        return format(Decimal(shown), "f")
+    return shown
 
 
 def _unit(label):
@@ -133,9 +138,9 @@ def evaluate(expression, values):
 
 
 def _display_expression(expression):
-    return (
-        expression.replace("**", "^").replace("*", " × ").replace("/", " / ")
-    ).strip()
+    return " ".join(
+        expression.replace("**", "^").replace("*", " × ").replace("/", " / ").split()
+    )
 
 
 def _normalize_symbols(spec):
@@ -288,14 +293,48 @@ def solve_chain(spec):
     )
     lines = []
     rows = [["Quantity", "Calculation", "Result"]]
+    from .quality_gate import check_inline_arithmetic
+
+    exact = {r["symbol"]: r["value"] for r in input_rows + results}
+    approximate = False
     for r in results:
         shown = quantity_text(r["value"], r["unit"])
         expression = _display_expression(r["expression"])
         substitution = _display_expression(r["substitution"])
+        relation = "="
+
+        def mismatch(sub):
+            return bool(check_inline_arithmetic(f"{sub} = {fmt(r['value'])}"))
+
+        if mismatch(substitution):
+            # Show enough intermediate precision for the printed calculation to reproduce the result.
+            for precision in (6, 7, 8, 9, 10, 12):
+                def precise(match):
+                    name = match[0]
+                    if name not in exact:
+                        return name
+                    value = f"{exact[name]:.{precision}g}"
+                    if "e" in value and 1e-4 <= abs(exact[name]) < 1e9:
+                        from decimal import Decimal
+                        value = format(Decimal(value), "f")
+                    return f"({value})" if value.startswith("-") else value
+
+                candidate = re.sub(r"\b[A-Za-z][A-Za-z0-9]*\b", precise, r["expression"])
+                candidate_display = _display_expression(candidate)
+                if not mismatch(candidate_display):
+                    r["substitution"] = candidate
+                    substitution = candidate_display
+                    break
+            else:
+                relation = "≈"
+                approximate = True
+        label = r["label"][:1].upper() + r["label"][1:]
         lines.append(
-            f"{r['label']}: {r['symbol']} = {expression} = {substitution} = {shown}."
+            f"{label}: {r['symbol']} = {expression} = {substitution} {relation} {shown}."
         )
         rows.append([r["label"], f"{r['symbol']} = {expression}", shown])
+    if approximate:
+        lines.append("Subsequent calculations use unrounded intermediate values; displayed results are rounded.")
     intro = f"Illustrative assumptions only. {assumptions.rstrip('.')}. Inputs: {input_text}."
     ending = ""
     if checks:

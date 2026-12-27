@@ -53,6 +53,10 @@ Use critical for fabricated evidence or dangerous unsupported conclusions; major
 missing or substantially repeated content; minor only for wording that does not affect correctness.
 Compare sections across the whole document. Flag sections that restate assumptions, numerical results or
 examples already explained elsewhere, and flag generic passages that could describe almost any topic.
+If the student requested a proposed study, check that methods and results remain proposed throughout the report.
+Flag assertions that controls or cleaning completely eliminate confounding, and preparation steps that lack
+justification. For historical reports, flag repeated use of the same example across sections and conclusions
+that do not answer the stated objectives.
 Use verdict fail if there is any critical or major finding. Keep assessments and messages under 35 words.
 """
 
@@ -418,8 +422,22 @@ def deterministic(plan, d, sources, analysis):
         )
         if (missing or table_missing) and inventory:
             section = next(iter(inventory.values()))
+            target_key = next(iter(section["blocks"]))
+            for candidate_section in inventory.values():
+                found = False
+                for candidate_key in candidate_section["blocks"]:
+                    group, index = _locate(plan, candidate_key)
+                    block = group[index]
+                    if (
+                        (block[0] == "table" and len(block) > 3 and block[3] == analysis["table"]["title"])
+                        or (block[0] == "p" and str(block[1]).startswith("Illustrative assumptions only."))
+                    ):
+                        section, target_key, found = candidate_section, candidate_key, True
+                        break
+                if found:
+                    break
             findings.append(_finding(
-                section, next(iter(section["blocks"])), "missing analysis", "major",
+                section, target_key, "missing analysis", "major",
                 "The verified multi-step analysis or its results table is missing or altered.",
                 analysis["table"]["title"],
             ))

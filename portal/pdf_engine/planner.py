@@ -123,7 +123,16 @@ def _normalize_math(s: str, is_equation: bool = False) -> str:
             t = re.sub(pat, rep, t)
     if "\\" in t:
         t = re.sub(r"\\(?:left|right|quad|qquad|,|;|:|!)\b", " ", t)
-        t = re.sub(r"\\[A-Za-z]+\b", " ", t)
+        greek = {
+            "phi": "φ", "varphi": "φ", "Phi": "Φ", "rho": "ρ", "tau": "τ",
+            "eta": "η", "nu": "ν", "kappa": "κ", "xi": "ξ", "zeta": "ζ",
+            "chi": "χ", "psi": "ψ", "Psi": "Ψ", "Gamma": "Γ", "Theta": "Θ",
+            "Lambda": "Λ", "Pi": "Π", "partial": "∂", "nabla": "∇",
+            "in": "∈", "notin": "∉", "forall": "∀", "exists": "∃",
+            "int": "∫", "ldots": "…", "dots": "…", "cdots": "…",
+        }
+        # Preserve mathematical meaning: deleting an unrecognized command changes the equation.
+        t = re.sub(r"\\([A-Za-z]+)\b", lambda m: greek.get(m[1], m[1]), t)
         t = t.replace("\\", " ")
     if "$" in t:
         t = re.sub(r"\$\$([^$]+)\$\$", r" \1 ", t)
@@ -446,7 +455,10 @@ def _parse_diagram_unchecked(page, expected_type, k, group_z, fallback_labels=No
                     raise ValueError(f"Flow label '{value}' repeats a word. Write a concise grammatical step.")
         data = [phrase(x) for x in labels]
         if k == "caseStudy" and group_z == 5 and not caption.lower().startswith("methodology flow"):
-            caption = "Methodology flow. " + caption
+            from . import academic_plan
+
+            if not academic_plan.enabled():
+                caption = "Methodology flow. " + caption
     elif expected_type == "compare":
         data = {}
         for side in ("left", "right"):
@@ -2994,6 +3006,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         validate_example(plan)
     plan["numericEvidence"] = evidence
     restore_generated_signs(plan)
+    if prewriting is not None and analysis:
+        _remove_unsupported_extra_equations(plan, supplied_notes, teaching)
     await verify_generated(plan, supplied_notes, teaching, src, facts, _cached_call)
     from .display_consistency import normalize_generated_display
 
@@ -3042,6 +3056,44 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             "Review the report for these subject requirements: " + ", ".join(missing_evidence) + "."
         )
     return plan
+
+
+def _remove_unsupported_extra_equations(plan: dict[str, Any], notes: str, teaching: str) -> None:
+    """Omit unsupported optional display equations when a verified analysis remains in the report."""
+    from . import evidence
+    from .equation_check import verified_display
+    from .quality_gate import normalize_math_and_prose
+
+    contract = evidence.active.get() or evidence.trusted(plan.get("evidenceContract"))
+
+    def key(value):
+        return re.sub(r"\s+", "", normalize_math_and_prose(value, equation=True))
+
+    documented = key(notes or "")
+    allowed = evidence.allowed_equations(contract)
+    for _, _, blocks in evidence.blocks(plan):
+        for block in list(blocks):
+            if block[0] != "eq":
+                continue
+            equation = str(block[1])
+            if (
+                key(equation) in documented
+                or evidence.equation_key(equation) in allowed
+                or verified_display(equation, contract, plan, notes=notes, teaching=teaching)
+            ):
+                continue
+            logger.info("Omitting unsupported additional display equation: %s", equation[:135])
+            blocks.remove(block)
+            for i, other in enumerate(blocks):
+                if other[0] == "p" and re.search(
+                    r"\b(?:the following equation|the equation below|the equation above)\b",
+                    str(other[1]), re.I,
+                ):
+                    revised = re.sub(
+                        r"\b(?:the following equation|the equation below|the equation above)\b",
+                        "the verified illustrative analysis", str(other[1]), flags=re.I,
+                    )
+                    blocks[i] = (other[0], revised, *other[2:])
 
 
 def build_offline_example(d: dict[str, Any]) -> dict[str, Any]:
@@ -3471,6 +3523,23 @@ async def repair_arithmetic_async(kind: str, plan: dict[str, Any]) -> bool:
     for pi, pg in enumerate(draft.get("body") or []):
         if isinstance(pg, (list, tuple)) and len(pg) >= 3:
             _collect(pg[2], f"b{pi}", is_abstract=False)
+
+    from . import evidence as arithmetic_evidence
+    from .analysis_chain import solve as solve_analysis
+    from .independent_review import protected_blocks
+
+    contract = arithmetic_evidence.active.get() or arithmetic_evidence.trusted(plan.get("evidenceContract"))
+    if contract and contract.get("analysisSpec"):
+        protected = protected_blocks(plan, solve_analysis(contract["analysisSpec"]))
+        for item in items:
+            parts = item["id"].split(":")
+            if parts[0] == "abs":
+                key = f"0.{parts[1]}"
+            else:
+                key = f"{int(parts[0][1:]) + 1}.{parts[1]}"
+            if key in protected:
+                # Never rewrite a server-verified calculation to match rounded intermediate values.
+                return False
 
     if not items or len(items) > 12:
         return False

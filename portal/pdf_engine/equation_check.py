@@ -279,9 +279,18 @@ def verified_display(equation, contract=None, plan=None, notes="", teaching=""):
         plan = plan or {}
         formula = plan.get("workedFormula")
         documented = []
+        symbols = set()
         if contract:
             documented.extend(row["equation"] for row in evidence.allowed_equations(contract).values())
-        symbols = set()
+            if contract.get("analysisSpec"):
+                from .analysis_chain import solve
+
+                checked = solve(contract["analysisSpec"])
+                if checked.get("type") == "chain":
+                    for step in checked["steps"]:
+                        documented.append(f'{step["symbol"]} = {step["expression"]}')
+                        symbols.add(step["symbol"])
+                    symbols.update(row["symbol"] for row in checked["inputs"])
         if formula:
             documented.append(f"{formula['output']} = {formula['expression']}")
             symbols.update(formula["variables"])
