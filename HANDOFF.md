@@ -2,6 +2,15 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 14
+
+Commit `5e4fea2` requires planned Python examples to call their functions and assert a result, repairs saved code examples that fail this check, retains permitted repairs when a response also proposes changes to protected or unrelated blocks, and flags duplicate calculation tables.
+
+- Run 14 (`078b7ed`, `C:\tmp\srit-v15\run14`): Dijkstra failed after 149.63 s. Its code defined a function that was never called and contained an unsupported lambda. The reviewer questioned the complexity analysis, and a repair was discarded because it also changed protected or unrelated content.
+- `python -m pytest -q tests/test_v15_code_demonstration.py tests/test_v15_academic.py tests/test_v15_protected_layout.py tests/test_v15_integration.py tests/test_v15_review_consistency.py --disable-warnings --tb=short -p no:cacheprovider`: 60 passed, 1 failed, 5 subtests passed. The new test used an identical copy of the protected table.
+- After changing that test to a table with different labels, `python -m pytest -q tests/test_v15_code_demonstration.py --disable-warnings --tb=short -p no:cacheprovider`: 6 passed.
+- Next: finish run 14 and retry failed cases from checkpoints. Earlier reports still contain repetitive prose. Live presentation and assistant checks remain.
+
 ## Milestone 13
 
 Commit `98fc2b4` gives verified calculations their own heading when they follow an introductory, objective, scope or background section. Independent review now flags paragraphs that repeat several verified calculations and Benefits sections that do not explain a benefit.
