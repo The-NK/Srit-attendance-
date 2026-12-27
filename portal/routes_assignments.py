@@ -59,6 +59,7 @@ from portal.pdf_engine.planner import build_plan_async, repair_density_async, re
 from portal.pdf_engine.quality_gate import audit_pdf_bytes, ensure_sentence, score_pdf_v10
 from portal.pdf_engine.report import (
     DEFAULT_STYLE,
+    FieldOverflow,
     KIND_FILES,
     STYLES,
     pdf_lock,
@@ -1621,6 +1622,9 @@ async def _render_impl(
                             sparse_attempts[pg] = sparse_attempts.get(pg, 0) + 1
                         if repaired:
                             continue
+                raise
+            except FieldOverflow:
+                # Field layout already retried locally. Prose edits cannot fix it.
                 raise
             except ValueError as err:
                 if not used_ai or attempt == 11:

@@ -3,7 +3,7 @@ import re
 
 from portal.pdf_engine.classic import BLUE, INK, JADE, MUTED, PAPER, SERIFS, SOFT, WINE, ClassicReport
 from portal.pdf_engine.graphics import L, N, O, S, T
-from portal.pdf_engine.report import B, C, H, R, X, Report, fm, simpleSplit
+from portal.pdf_engine.report import B, C, H, R, X, Report, fm
 
 BLACK = "#121212"
 RED = "#B83220"
@@ -64,9 +64,7 @@ class OriginalReport(ClassicReport):
         size = 16
         if chapter and "continued" in chapter:
             size = max(13.4, min(16, B * 16 / fm.stringWidth(heading, "SerB", 16)))
-        lines = simpleSplit(heading, "SerB", size, B)
-        if len(lines) > 2:
-            raise ValueError("Shorten the section title.")
+        lines = self.lines(heading, "SerB", size, B)
         y = 67
         for line in lines:
             if self.kind == "mini" or s == self.tpl["seminar"]["photoLabel"]:
@@ -83,16 +81,7 @@ class OriginalReport(ClassicReport):
         s = self.title
         if quote and not s.startswith(("“", '"')):
             s = "“" + s + "”"
-        rows = [s]
-        size = 14
-        for size in range(21, 13, -1):
-            rows = simpleSplit(s, "SerB", size, B)
-            if len(rows) <= 2 and all(fm.stringWidth(l, "SerB", size) <= B for l in rows):
-                break
-        if len(rows) > 2:
-            raise ValueError("Please shorten this title to two lines.")
-        for j, row in enumerate(rows):
-            self.mid(y + (j - (len(rows) - 1) / 2) * (size + 5), row, "SerB", size, col)
+        self.cover_title(s, y, 21, col)
 
     def college(self, y, mini=True):
         self.mid(y, self.inst["name"].upper(), "SerB", 15.4, BROWN, 492)
@@ -223,25 +212,34 @@ class OriginalReport(ClassicReport):
     def contents(self, rows, compact=False):
         y = self.start("Contents") + 8
         top = y
-        step = ((552 if compact else 769) - top - 29) / len(rows)
-        if step < 13:
-            raise ValueError("Too many contents entries.")
         self.mid(y + 20, "Contents", "SerB", 15)
         self.txt(R - 27, y + 20, "Pg no.", "SerB", 12, N, "c")
         y += 29
         self.rule(X, y, R, BLACK, 0.8)
+        rows = [
+            (re.sub(r"^(Chapter \d+)\s+", r"\1: ", t).upper() if t.startswith("Chapter ") else t, n, major)
+            for t, n, major in rows
+        ]
+        grid = self.measured_rows(
+            [(t, "SerB" if major else "Ser") for t, _, major in rows],
+            B - 97,
+            (self.contents_limit if compact else 769) - y,
+            12,
+            27,
+            "contents",
+        )
         for title, num, major in rows:
+            lines, z, step, baseline, lead = next(grid)
             font = "SerB" if major else "Ser"
-            if title.startswith("Chapter "):
-                title = re.sub(r"^(Chapter \d+)\s+", r"\1: ", title).upper()
-            z = min(12, step * 0.71)
-            self.txt(X + (8 if major else 32), y + step * 0.68, title, font, z, limit=B - 97)
-            self.txt(R - 27, y + step * 0.68, str(num), font, z, N, "c")
+            for j, line in enumerate(lines):
+                self.txt(X + (8 if major else 32), y + baseline + j * lead, line, font, z, N)
+            self.txt(R - 27, y + baseline, str(num), font, z, N, "c")
             self.c.linkRect("", f"p{num}", (X, H - y - step, R, H - y), relative=0, thickness=0)
             y += step
             self.rule(X, y, R, BLACK, 0.44)
         self.rect(R - 54, top, 0.6, y - top, BLACK)
         self.outline(X, top, B, y - top, BLACK, 0.85)
+        self.contents_bottom = y
 
     def course(self):
         fields = self.tpl[self.kind]["fields"]

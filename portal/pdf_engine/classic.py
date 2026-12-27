@@ -91,11 +91,9 @@ class ClassicReport(Report):
         lines = [heading]
         size = 14
         for size in (17, 16, 15, 14):
-            lines = simpleSplit(heading, "SerB", size, B)
+            lines = self.lines(heading, "SerB", size, B)
             if len(lines) == 1:
                 break
-        if len(lines) > 2:
-            raise ValueError("Shorten the section title.")
         y = 74 if len(lines) == 1 else 62
         for line in lines:
             self.mid(y, line, "SerB", size, INK)
@@ -106,16 +104,7 @@ class ClassicReport(Report):
     def title_block(self, title, y, quoted=False):
         if quoted and not title.startswith(("“", '"')):
             title = "“" + title + "”"
-        lines = [title]
-        size = 15
-        for size in range(27, 14, -1):
-            lines = simpleSplit(title, "SerB", size, B)
-            if len(lines) <= 2 and all(fm.stringWidth(t, "SerB", size) <= B for t in lines):
-                break
-        if len(lines) > 2:
-            raise ValueError("Please use a shorter title.")
-        for i, t in enumerate(lines):
-            self.mid(y + (i - (len(lines) - 1) / 2) * (size + 4), t, "SerB", size, BRICK)
+        self.cover_title(title, y, 27, BRICK)
 
     def letterhead(self):
         left = 47
@@ -215,27 +204,34 @@ class ClassicReport(Report):
 
     def contents(self, rows, compact=False):
         y = self.start("Contents") + 7
-        step = min(27, ((554 if compact else 773) - y - 27) / len(rows))
-        if step < 13:
-            raise ValueError("Too many contents entries.")
         top = y
         self.rect(X, y, B, 27, "#F3EEE5")
         self.txt(X + 11, y + 18, "Section", "SerB", 12, WINE)
         self.txt(R - 26, y + 18, "Page", "SerB", 12, WINE, "c")
         y += 27
         self.rule(X, y, R, MUTED, 0.65)
+        grid = self.measured_rows(
+            [(t, "SerB" if major else "Ser") for t, _, major in rows],
+            B - 86,
+            (self.contents_limit if compact else 773) - y,
+            12,
+            27,
+            "contents",
+        )
         for title, num, major in rows:
+            lines, z, step, baseline, lead = next(grid)
+            font = "SerB" if major else "Ser"
             if major:
                 self.rect(X, y, B, step, "#FCFAF6")
-            font = "SerB" if major else "Ser"
-            z = min(step * 0.75, 12)
-            self.txt(X + (11 if major else 24), y + step * 0.67, title, font, z, WINE if major else INK, limit=B - 86)
-            self.txt(R - 26, y + step * 0.67, str(num), font, z, INK, "c")
+            for j, line in enumerate(lines):
+                self.txt(X + (11 if major else 24), y + baseline + j * lead, line, font, z, WINE if major else INK)
+            self.txt(R - 26, y + baseline, str(num), font, z, INK, "c")
             self.c.linkRect("", f"p{num}", (X, H - y - step, R, H - y), relative=0, thickness=0)
             y += step
             self.rule(X, y, R, SOFT, 0.4)
         self.rect(R - 52, top, 0.5, y - top, MUTED)
         self.outline(X, top, B, y - top, MUTED, 0.65)
+        self.contents_bottom = y
 
     def table(self, y, rows, draw=True, widths=None, fields=False):
         parts = self.table_widths(rows, widths)
@@ -318,7 +314,8 @@ class ClassicReport(Report):
         while any(fm.stringWidth(ln, "Mono", size) > avail + 0.5 for ln in lines) and size > 7.5:
             size -= 0.3
             lines = _wrap_code_lines(code_str, "Mono", size, avail)
-        hdr_h = 16.0 if label else 0.0
+        headings = self.lines(str(label).upper(), "MonoB", 9, avail) if label else []
+        hdr_h = 16.0 + 11 * (len(headings) - 1) if label else 0.0
         box_h = 14.0 + hdr_h + max(1, len(lines)) * line_h
         if draw:
             self.rect(X, y, B, box_h, PAPER)
@@ -326,8 +323,9 @@ class ClassicReport(Report):
             self.outline(X, y, B, box_h, MUTED, 0.55)
             cy = y + 13.0
             if label:
-                self.txt(X + 11, cy, str(label).upper(), "MonoB", 8.2, WINE, limit=B - 22)
-                self.rule(X + 11, cy + 4.5, R - 10, SOFT, 0.45)
+                for j, line in enumerate(headings):
+                    self.txt(X + 11, cy + j * 11, line, "MonoB", 9, WINE)
+                self.rule(X + 11, cy + hdr_h - 11.5, R - 10, SOFT, 0.45)
                 cy += hdr_h
             for k, ln in enumerate(lines):
                 if ln:

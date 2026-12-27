@@ -171,12 +171,27 @@ def _resolve_brand_asset(asset_id: Optional[str], default_path: Path) -> Path:
     return default_path
 
 
-def fit(s, f, z, w, lower=8):
+class FieldOverflow(ValueError):
+    """A constrained layout field, never a request to rewrite page prose."""
+
+    def __init__(self, field, page, style, width):
+        self.field, self.page, self.style, self.available_width = (
+            field,
+            page,
+            style,
+            width,
+        )
+        super().__init__(
+            f"Cannot place {field} on page {page} ({style}, {width:.1f} pt available)."
+        )
+
+
+def fit(s, f, z, w, lower=8, *, field="single-line field", page=0, style="unknown"):
     if not s:
         return z
     m = min(z, z * w / max(0.01, fm.stringWidth(s, f, z)))
     if m < lower:
-        raise ValueError("Field too long to print. Shorten “" + s[:32] + "…”")
+        raise FieldOverflow(field, page, style, w)
     return m
 
 
@@ -261,6 +276,7 @@ class Report:
         self.total = total
         self.p = 0
         self.kind = d["kind"]
+        self.style = d.get("style", DEFAULT_STYLE)
         self.tpl = _deep_merge_defaults(seed, template)
         self.inst = self.tpl["institution"]
         self.branch, self.dept, self.branch_code = resolve_branch(d, self.tpl)
@@ -280,7 +296,7 @@ class Report:
     def txt(self, x, y, s, font="Ser", size=12, col=N, align="l", limit=None):
         require_glyphs(s, font)
         if limit:
-            size = fit(s, font, size, limit, 7)
+            size = fit(s, font, size, limit, 7, page=self.p, style=self.style)
         self.c.setFillColor(color(col))
         self.c.setFont(font, size)
         {"l": self.c.drawString, "c": self.c.drawCentredString, "r": self.c.drawRightString}[align](x, H - y, s)
@@ -344,13 +360,13 @@ class Report:
         self.txt(R, 42, self.branch_code + " / " + self.year, "SansB", 8.5, S, "r")
         self.rule(X, 54, R)
         self.rule(X, 54, X + 20, O, 1.8)
+        y = 100
         if chapter:
-            self.txt(X, 85, chapter.upper(), "SansB", 9, T)
+            for j, line in enumerate(self.lines(chapter.upper(), "SansB", 9, B)):
+                self.txt(X, 85 + j * 12, line, "SansB", 9, T)
+            y = 114 + j * 12
         z = 22 if len(s) < 45 else 19
-        lines = simpleSplit(s, "SerB", z, B)
-        if len(lines) > 2:
-            raise ValueError("Shorten the section title.")
-        y = 114 if chapter else 100
+        lines = self.lines(s, "SerB", z, B)
         for row in lines:
             self.txt(X, y, row, "SerB", z, N, limit=B)
             y += z + 3
@@ -366,17 +382,7 @@ class Report:
         if self.kind != "mini":
             self.mid(211, self.inst["addressLine"], "Sans", 9, S)
         self.mid(241, self.tpl[self.kind]["coverLine"], "It", 15, S)
-        title = self.title
-        ls = [title]
-        sz = 15
-        for sz in range(31, 14, -1):
-            ls = simpleSplit(title, "SerB", sz, B)
-            if len(ls) <= 2 and all(fm.stringWidth(l, "SerB", sz) < B for l in ls):
-                break
-        if len(ls) > 2:
-            raise ValueError("Please use a shorter title.")
-        for j, l in enumerate(ls):
-            self.mid(302 + (j - (len(ls) - 1) / 2) * (sz + 3), l, "SerB", sz, N)
+        self.cover_title(self.title, 302, 31, N)
         self.rule(C - 23, 339, C + 23, O, 1.7)
         if self.kind == "mini":
             self.mid(378, "Submitted in partial fulfilment of the requirements", "It", 12.5, S)
@@ -566,30 +572,110 @@ class Report:
         self.txt(R, y + 4, self.tpl["mini"]["signOff"], "SansB", 10.5, T, "r")
         self.txt(R, y + 27, self.name + " (" + self.roll + ")", "SerB", 12, N, "r", B * 0.6)
 
+    def lines(self, value, font, size, width):
+        """Measure with the drawing font, splitting an overwide token without elision."""
+        result = []
+        for line in simpleSplit(str(value), font, size, width):
+            while fm.stringWidth(line, font, size) > width + 1e-6:
+                lo, hi = 0, len(line)
+                while hi - lo > 1:
+                    mid = (lo + hi) // 2
+                    if fm.stringWidth(line[:mid], font, size) <= width:
+                        lo = mid
+                    else:
+                        hi = mid
+                if not lo:
+                    raise FieldOverflow("unbreakable glyph", self.p, self.style, width)
+                result.append(line[:lo])
+                line = line[lo:]
+            result.append(line)
+        return result or [""]
+
+    def cover_title(self, title, center, maximum, col):
+        # Keep the original two-line preference. Use additional lines in the
+        # reserved title band before failing, without moving adjacent metadata.
+        for count in (2, 3, 4):
+            for size in range(maximum, 13, -1):
+                rows = self.lines(title, "SerB", size, B)
+                lead = size + 2
+                if len(rows) <= count and (len(rows) - 1) * lead + size <= 66:
+                    for j, row in enumerate(rows):
+                        self.mid(
+                            center + (j - (len(rows) - 1) / 2) * lead,
+                            row,
+                            "SerB",
+                            size,
+                            col,
+                        )
+                    return
+        raise FieldOverflow("cover title", self.p, self.style, B)
+
+    def measured_rows(self, entries, width, available, maximum, cap, field):
+        # Each extra line is charged to its own row. Only retry this grid.
+        size = maximum
+        while size >= 9.5:
+            lead = size * 1.15
+            wrapped = [self.lines(title, font, size, width) for title, font in entries]
+            spare = available - sum(len(lines) * lead for lines in wrapped)
+            if spare + 1e-6 >= len(entries) * 0.8:
+                pad = min(cap - lead, spare / len(entries))
+                for lines in wrapped:
+                    height = len(lines) * lead + pad
+                    yield lines, size, height, pad / 2 + size, lead
+                return
+            size = max(9.5, size - 0.5) if size > 9.5 else 0
+        raise FieldOverflow(field, self.p, self.style, width)
+
     def indexes(self, figures, tables, units, compact=False):
         """Build clickable lists from the actual caption, table and page sequence."""
         if not figures or not tables or not units:
-            raise ValueError("The project needs illustrations, tabulated information and units or notation.")
-        if compact:
-            y = 563
-        else:
-            y = self.start("List of Figures")
-        n = len(figures) + len(tables)
-        step = min(17 if compact else 28, ((742 - y - 68) if compact else (770 - y - 124 - len(units) * 25)) / n)
-        if step < 12:
-            raise ValueError("Too many figure and table entries to index.")
-        for idx, (label, entries) in enumerate([("Figure", figures), ("Table", tables)]):
+            raise ValueError(
+                "The project needs illustrations, tabulated information and units or notation."
+            )
+        y = self.contents_bottom + 6 if compact else self.start("List of Figures")
+        unit_text = "  •  ".join(
+            symbol + " (" + unit + ")" for symbol, unit, _ in units
+        )
+        unit_rows = [["Symbol", "Unit or notation", "Use in this project"]] + units
+        widths = [0.16, 0.31, 0.53]
+        unit_h = (
+            self.text(0, unit_text, 10, 12, draw=False)
+            if compact
+            else self.table(0, unit_rows, False, widths)
+        )
+        available = 778 - y - unit_h - (60 if compact else 90)
+        grid = self.measured_rows(
+            [(title, "Ser") for _, title in [*figures, *tables]],
+            B - 90,
+            available,
+            10 if compact else 11.8,
+            17 if compact else 28,
+            "figure/table list",
+        )
+        for idx, (label, entries) in enumerate(
+            [("Figure", figures), ("Table", tables)]
+        ):
             if idx or compact:
                 if not compact:
                     y += 17
-                self.txt(X, y + 13, "List of " + label + "s", "SerB", 12 if compact else 15, T)
+                self.txt(
+                    X,
+                    y + 13,
+                    "List of " + label + "s",
+                    "SerB",
+                    12 if compact else 15,
+                    T,
+                )
                 y += 20 if compact else 28
             for index, (num, title) in enumerate(entries, 1):
-                z = 10 if compact else 11.8
-                self.txt(X, y + step * 0.68, label + " " + str(index), "SerB", z, T)
-                self.txt(X + 55, y + step * 0.68, title, "Ser", z, N, limit=B - 90)
-                self.txt(R - 5, y + step * 0.68, str(num), "SerB", z, T, "r")
-                self.c.linkRect("", f"p{num}", (X, H - y - step, R, H - y), relative=0, thickness=0)
+                lines, z, step, baseline, lead = next(grid)
+                self.txt(X, y + baseline, f"{label} {index}", "SerB", z, T)
+                for j, line in enumerate(lines):
+                    self.txt(X + 55, y + baseline + j * lead, line, "Ser", z, N)
+                self.txt(R - 5, y + baseline, str(num), "SerB", z, T, "r")
+                self.c.linkRect(
+                    "", f"p{num}", (X, H - y - step, R, H - y), relative=0, thickness=0
+                )
                 y += step
                 self.rule(X, y, R, L, 0.4)
         if not compact:
@@ -597,30 +683,42 @@ class Report:
         self.txt(X, y + 13, "Units", "SerB", 12 if compact else 15, T)
         y += 20 if compact else 28
         if compact:
-            y = self.text(y, "  •  ".join(symbol + " (" + unit + ")" for symbol, unit, _ in units), 10, 12)
+            y = self.text(y, unit_text, 10, 12)
         else:
-            y = self.table(y, [["Symbol", "Unit or notation", "Use in this project"]] + units, True, [0.16, 0.31, 0.53])
+            y = self.table(y, unit_rows, True, widths)
         if y > 780:
-            raise ValueError("Please shorten the names or explanations of units.")
+            raise FieldOverflow("units", self.p, self.style, B)
 
     def contents(self, rows, compact=False):
         y = self.start("Contents") + 4
-        n = len(rows)
-        step = min(27, ((554 if compact else 770) - y - 30) / n)
-        if step < 13:
-            raise ValueError("Too many contents entries.")
         self.rect(X, y, B, 26, N)
         self.txt(X + 12, y + 17, "SECTION", "SansB", 9, "#ffffff")
         self.txt(R - 12, y + 17, "PAGE", "SansB", 9, "#ffffff", "r")
         y += 26
+        grid = self.measured_rows(
+            [(t, "SerB" if major else "Ser") for t, _, major in rows],
+            B - 74,
+            (self.contents_limit if compact else 770) - y,
+            12,
+            27,
+            "contents",
+        )
         for title, num, major in rows:
+            lines, z, step, baseline, lead = next(grid)
+            font = "SerB" if major else "Ser"
             if major:
                 self.rect(X, y, B, step, "#E9F2F3")
-            self.txt(X + (12 if major else 26), y + step * 0.68, title, "SerB" if major else "Ser", min(12, step * 0.72), N, limit=B - 74)
-            self.txt(R - 14, y + step * 0.68, str(num), "SansB", 9.6, T, "r")
-            self.c.linkRect("", f"p{num}", (X, H - y - step, R, H - y), relative=0, thickness=0)
+            for j, line in enumerate(lines):
+                self.txt(
+                    X + (12 if major else 26), y + baseline + j * lead, line, font, z, N
+                )
+            self.txt(R - 14, y + baseline, str(num), "SansB", 9.6, T, "r")
+            self.c.linkRect(
+                "", f"p{num}", (X, H - y - step, R, H - y), relative=0, thickness=0
+            )
             y += step
             self.rule(X, y, R, L, 0.4)
+        self.contents_bottom = y
 
     @staticmethod
     def table_widths(rows, widths):
@@ -704,15 +802,17 @@ class Report:
         while any(fm.stringWidth(ln, "Mono", size) > avail + 0.5 for ln in lines) and size > 7.6:
             size -= 0.3
             lines = _wrap_code_lines(code_str, "Mono", size, avail)
-        hdr_h = 16.0 if label else 0.0
+        headings = self.lines(str(label).upper(), "SansB", 9, avail) if label else []
+        hdr_h = 16.0 + 11*(len(headings)-1) if label else 0.0
         box_h = 14.0 + hdr_h + max(1, len(lines)) * line_h
         if draw:
             self.rect(X, y, B, box_h, "#F3F6F8")
             self.rect(X, y, 2.8, box_h, T)
             cy = y + 13.0
             if label:
-                self.txt(X + 11, cy, str(label).upper(), "SansB", 8.2, T, limit=B - 22)
-                self.rule(X + 11, cy + 4.5, R - 10, L, 0.45)
+                for j, line in enumerate(headings):
+                    self.txt(X + 11, cy + j*11, line, "SansB", 9, T)
+                self.rule(X + 11, cy + hdr_h - 11.5, R - 10, L, 0.45)
                 cy += hdr_h
             for k, ln in enumerate(lines):
                 if ln:
@@ -726,9 +826,13 @@ class Report:
         caption, chapter, blocks = page
         y0 = self.start(caption, chapter)
 
+        tight = False
+
         def layout(draw, lead, gap, size):
             prose = 0
             y = y0
+            if tight:
+                lead = max(lead, size * 1.25)
             table_number, figure_number = self.table_no, self.fig
             for k, block in enumerate(blocks):
                 typ, *params = block
@@ -736,7 +840,7 @@ class Report:
                 if k:
                     y += gap * (0.64 if blocks[k - 1][0] == "h" else 1.15 if typ == "h" else 1)
                 if typ == "h":
-                    h_lines = simpleSplit(str(s), "SerB", 14, B)
+                    h_lines = self.lines(str(s), "SerB", 14, B)
                     if len(h_lines) == 1:
                         if draw:
                             self.txt(X, y + 15, s, "SerB", 14, T, limit=B)
@@ -784,8 +888,16 @@ class Report:
                     figure_number += 1
                     if draw:
                         self.fig = figure_number
-                    y += gh + 7
-                    y = self.text(y, "Figure " + str(figure_number) + ". " + params[1], 10.5, 13.2, font="It", col=S, draw=draw)
+                    y += gh + (4 if tight else 7)
+                    y = self.text(
+                        y,
+                        "Figure " + str(figure_number) + ". " + params[1],
+                        10.5,
+                        12 if tight else 13.2,
+                        font="It",
+                        col=S,
+                        draw=draw,
+                    )
                 elif typ == "table":
                     raw_title = str(params[2]).strip() if len(params) > 2 and params[2] else ""
                     if self.kind == "mini" or raw_title:
@@ -794,7 +906,9 @@ class Report:
                         if draw:
                             self.table_no = table_number
                         caption_text = f"Table {table_number}. {title}"
-                        y = self.text(y, caption_text, 11, 13.5, font="It", col=S, draw=draw) + 5.5
+                        y = self.text(y, caption_text, 11, 12.5 if tight else 13.5, font="It", col=S, draw=draw) + (
+                            4 if tight else 5.5
+                        )
                     y = self.table(y, s, draw, params[1] if len(params) > 1 else None)
                 elif typ == "photo_slot":
                     if draw:
@@ -834,7 +948,15 @@ class Report:
             (15.4, 7),
             (14.8, 6),
         ]
-        y = _fit_prose(layout, options, 774, f"Content on page {self.p} is too long. Shorten it and regenerate.")
+        message = f"Content on page {self.p} is too long. Shorten it and regenerate."
+        try:
+            y = _fit_prose(layout, options, 774, message)
+        except PageOverflow:
+            # Dry runs draw nothing. Reflow the affected page before any prose repair.
+            if not any(block[0] in ("fig", "table") for block in blocks):
+                raise
+            tight = True
+            y = _fit_prose(layout, [(14.8, 4), (14, 3.5), (13.8, 3)], 774, message)
         if y > 777:
             raise ValueError("Page overflow.")
 
@@ -946,6 +1068,16 @@ def render(d: dict[str, Any], plan: dict[str, Any], template: Optional[dict[str,
                 if b[0] == "h":
                     rows.append((b[1], i, b[1] == "References"))
             collect(i, blocks)
+        if compact:
+            unit_text = "  •  ".join(
+                symbol + " (" + unit + ")" for symbol, unit, _ in plan["units"]
+            )
+            reserve = 66 + r.text(0, unit_text, 10, 12, draw=False)
+            reserve += sum(
+                0.8 + 9.5 * 1.15 * len(r.lines(t, "Ser", 9.5, B - 90))
+                for _, t in [*figures, *tables]
+            )
+            r.contents_limit = min(554, 778 - reserve)
         r.contents(rows, compact)
         r.indexes(figures, tables, plan["units"], compact)
         for pg in body:
@@ -960,8 +1092,10 @@ def render(d: dict[str, Any], plan: dict[str, Any], template: Optional[dict[str,
         y += 26
         if kind == "seminar":
             first = "1. " + first
-        r.txt(X, y + 14, first, "SerB", 15, T)
-        y += 30
+        for line in r.lines(first, "SerB", 15, B):
+            r.txt(X, y + 14, line, "SerB", 15, T)
+            y += 18
+        y += 12
         if any(b[0] != "p" for b in parts):
             raise ValueError("Start the report with text.")
         opening = y

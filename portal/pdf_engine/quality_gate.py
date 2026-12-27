@@ -1186,6 +1186,10 @@ def _audit_contents(pages: list[dict[str, Any]], errors: list[str], warnings: li
                 entries.append((label, pg_num))
                 if label.casefold() == "references":
                     seen_refs = True
+        elif entries and not seen_refs and line:
+            # A wrapped label has a page number only on its first line.
+            previous, target = entries[-1]
+            entries[-1] = (previous + " " + line, target)
     if len(entries) < 8:
         errors.append(f"Contents lists only {len(entries)} entries.")
     labels = [e[0].casefold() for e in entries]
