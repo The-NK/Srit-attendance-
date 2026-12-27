@@ -24,6 +24,7 @@ from portal.pdf_engine.quality_gate import (
     normalize_math_and_prose,
     strip_citations,
     trim_complete,
+    restore_generated_signs,
     validate_and_polish_plan,
 )
 from portal.pdf_engine.report import seed
@@ -2184,6 +2185,7 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
         plan["workedFormula"] = proposal
         validate_example(plan)
     plan["numericEvidence"] = evidence
+    restore_generated_signs(plan)
     await verify_generated(plan, supplied_notes, teaching, src, facts, _cached_call)
     rebalance_adjacent_pages(plan, k)
     try:

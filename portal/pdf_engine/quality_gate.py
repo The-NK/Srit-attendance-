@@ -361,8 +361,8 @@ class _Skip(Exception):
     pass
 
 
-_RHS_RE = re.compile(r"(?:=|≈|~)\s*(?P<rhs>[+\-−]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?P<tail>\s*[%°]?)")
-_OPS = "+-−×*/÷^"
+_RHS_RE = re.compile(r"(?:=|≈|~)\s*(?P<rhs>(?:[+\-−–]\s*)?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?P<tail>\s*[%°]?)")
+_OPS = "+-−–×*/÷^"
 _SAFE_FUNCS = {"sin", "cos", "tan", "arctan", "atan", "sqrt", "ln", "log10", "exp", "deg"}
 
 
@@ -478,7 +478,7 @@ def evaluate_numeric_expression(expr: str, *, deg_out: bool = False) -> Optional
     return float(val) if math.isfinite(val) else None
 
 
-_LHS_START = re.compile(r"(?:\d|\(|π|sin\b|cos\b|tan\b|arctan\b|atan\b|sqrt\b|ln\b|log10\b|exp\b)")
+_LHS_START = re.compile(r"(?:[+\-−–]|\d|\(|π|sin\b|cos\b|tan\b|arctan\b|atan\b|sqrt\b|ln\b|log10\b|exp\b)")
 _LHS_CHARS = re.compile(r"[0-9.,+\-−–×*/÷^()°π\sA-Za-z]+$")
 
 
@@ -496,8 +496,10 @@ def _candidate_lhs(before: str, *, deg_out: bool = False) -> Optional[tuple[str,
         prev = seg[:start].rstrip()
         if prev and prev[-1] in _OPS + "(":
             continue
+        if seg[start] in "+-−–" and re.search(r"(?:[0-9)π]|\b[A-Za-z])$", prev):
+            continue
         cand = seg[start:].strip()
-        if not re.search(r"[+\-−×*/÷^]|sin|cos|tan|arctan|atan|sqrt|ln|log10|exp", cand):
+        if not re.search(r"[+\-−–×*/÷^]|sin|cos|tan|arctan|atan|sqrt|ln|log10|exp", cand.lstrip("+-−– ")):
             continue
         dec = _safe_eval_decimal(cand)
         if dec is not None:
@@ -506,6 +508,57 @@ def _candidate_lhs(before: str, *, deg_out: bool = False) -> Optional[tuple[str,
         if val is not None:
             return cand, None, val
     return None
+
+
+def _numeric_rhs(value: str) -> str:
+    return "".join(value.split()).replace(",", "").replace("−", "-").replace("–", "-")
+
+
+def _restore_result_sign(text: str) -> str:
+    """Fix only an exactly reversed sign in a self-contained decimal calculation."""
+
+    def replace(match):
+        after = text[match.end() :].lstrip()
+        if after.startswith(tuple(_OPS + "=≈~")) or re.match(r"[eE][+-]?\d", after):
+            return match[0]
+        before = text[: match.start()]
+        found = _candidate_lhs(before)
+        if not found:
+            return match[0]
+        lhs, value, _ = found
+        if value is None or not value or len(lhs) >= 110:
+            return match[0]
+        prefix = before.rstrip()[: -len(lhs)].rstrip()
+        if prefix and prefix[-1] not in ":=≈~" and (not prefix[-1].isalpha() or lhs[0] in "+-−–"):
+            return match[0]
+        rhs = match["rhs"]
+        if value.copy_negate() != Decimal(_numeric_rhs(rhs)):
+            return match[0]
+        digits = rhs.lstrip("+-−– \t\n\r")
+        start, end = match.span("rhs")
+        return text[match.start() : start] + ("-" if value < 0 else "") + digits + text[end : match.end()]
+
+    return _RHS_RE.sub(replace, text) if any(op in text for op in "=≈~") else text
+
+
+def restore_generated_signs(plan: dict[str, Any]) -> None:
+    """Only for machine-generated plans. Preserve operands, precision and citations."""
+    groups = [plan.get("abstract", []), *(page[2] for page in plan.get("body", []))]
+    for blocks in groups:
+        for i, block in enumerate(blocks):
+            kind = block[0]
+            if kind not in ("p", "eq", "table", "fig"):
+                continue
+            fields = list(block)
+            if kind == "table":
+                fields[1] = [
+                    [_restore_result_sign(cell) if isinstance(cell, str) else cell for cell in row] for row in block[1]
+                ]
+            index = {"fig": 2, "table": 3}.get(kind, 1)
+            if index < len(fields) and isinstance(fields[index], str):
+                fields[index] = _restore_result_sign(fields[index])
+            if fields != list(block):
+                blocks[i] = tuple(fields)
 
 
 def check_inline_arithmetic(text: Any) -> list[str]:
@@ -526,7 +579,7 @@ def check_inline_arithmetic(text: Any) -> list[str]:
             continue
         lhs, dec_val, flt_val = found
         rhs_s = m.group("rhs")
-        rhs_norm = rhs_s.replace(",", "").replace("−", "-")
+        rhs_norm = _numeric_rhs(rhs_s)
         if dec_val is not None:
             shown = Decimal(rhs_norm)
             exp = shown.as_tuple().exponent
@@ -767,8 +820,10 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
                 rows = [[check_clean(c, kind=kind) for c in row] for row in blk[1]]
                 for ridx, row in enumerate(rows):
                     for cell in row:
+                        arith.extend(check_inline_arithmetic(cell))
                         check_complete_phrase(cell, "table header" if ridx == 0 else "table cell")
                 title = check_clean(blk[3] if len(blk) > 3 else " / ".join(rows[0]), kind=kind)
+                arith.extend(check_inline_arithmetic(title))
                 check_complete_phrase(title, "table title")
                 new_abs.append(("table", rows, blk[2] if len(blk) > 2 else None, title))
             else:
@@ -821,8 +876,10 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
                 rows = [[check_clean(c, kind=kind) for c in row] for row in blk[1]]
                 for ridx, row in enumerate(rows):
                     for cell in row:
+                        arith.extend(check_inline_arithmetic(cell))
                         check_complete_phrase(cell, "table header" if ridx == 0 else "table cell")
                 title = check_clean(blk[3] if len(blk) > 3 else " / ".join(rows[0]), kind=kind)
+                arith.extend(check_inline_arithmetic(title))
                 check_complete_phrase(title, "table title")
                 key = title.strip().casefold()
                 full_sig = tuple(tuple(str(c).strip().casefold() for c in r) for r in rows)
@@ -837,7 +894,9 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
                     seen_row_sigs.add(data_sig)
                 out_blocks.append(("table", rows, blk[2] if len(blk) > 2 else None, title))
             elif btype == "fig":
-                out_blocks.append(_polish_fig(blk, kind))
+                figure = _polish_fig(blk, kind)
+                arith.extend(check_inline_arithmetic(figure[2]))
+                out_blocks.append(figure)
             elif btype == "ref":
                 cit = check_complete_phrase(check_clean(blk[2], kind=kind), "reference")
                 if len(cit) > 240:

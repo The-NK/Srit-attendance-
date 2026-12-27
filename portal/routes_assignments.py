@@ -1573,6 +1573,11 @@ async def _render_impl(
         else:
             plan = await checkpoints.stage("validated_plan", build_plan_async, d, progress_cb=_emit)
             used_ai = d["source"] == "ai"
+            if used_ai:
+                # A resumed job can contain a plan validated before the sign check.
+                from .pdf_engine.quality_gate import restore_generated_signs
+
+                restore_generated_signs(plan)
 
         plan["generatedFor"] = context
         _emit("Step 4/4: Typesetting & auditing Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)
