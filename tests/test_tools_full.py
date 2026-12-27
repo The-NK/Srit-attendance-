@@ -192,9 +192,15 @@ def test_notes_sharing_upload_validation_filters_rating_report_delete(client, se
     assert bad.status_code == 400
 
     # 2. Valid PDF & TXT uploads succeed
+    from pypdf import PdfWriter
+
+    pdf_buffer = io.BytesIO()
+    pdf_writer = PdfWriter()
+    pdf_writer.add_blank_page(width=612, height=792)
+    pdf_writer.write(pdf_buffer)
     up1 = client.post(
         "/api/tools/notes",
-        files={"file": ("os_unit3.pdf", b"%PDF-1.4\n%Valid synthetic PDF content\n", "application/pdf")},
+        files={"file": ("os_unit3.pdf", pdf_buffer.getvalue(), "application/pdf")},
         data={"title": "OS Unit 3 Deadlocks", "subject": "Operating Systems", "branchCode": "CSE", "semester": "3-1", "description": "Banker algorithm"},
     )
     assert up1.status_code == 201

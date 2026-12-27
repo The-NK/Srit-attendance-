@@ -243,7 +243,7 @@ class CourseOfferingPayload(BaseModel):
 
 
 class NoteRateRequest(BaseModel):
-    rating: int = Field(ge=1, le=5)
+    rating: int = Field(ge=1, le=5, strict=True)
 
 
 class NoteReportRequest(BaseModel):
@@ -251,8 +251,13 @@ class NoteReportRequest(BaseModel):
 
 
 class AssistantChatRequest(BaseModel):
-    conversationId: str = "default"
+    conversationId: str = Field(default="default", max_length=64)
     message: str = Field(min_length=1, max_length=3000)
+    topic: str = Field(default="", max_length=120)
+    difficulty: Literal["beginner", "intermediate", "advanced"] = "intermediate"
+    language: str = Field(default="English", min_length=2, max_length=40, pattern=r"^[^\W\d_][\w ()-]*$")
+    examMarks: Optional[int] = Field(default=None, ge=1, le=100, strict=True)
+    answerLength: Literal["concise", "standard", "detailed"] = "standard"
 
 
 class NoticePayload(BaseModel):
