@@ -1,3 +1,40 @@
+# SRIT Student Tools reliability — work in progress
+
+Integration branch: `cursor/student-tools-reliability-895f`, based on `e6d789cc2dff21549272eb50a18868d4aa5d23bd`.
+Integrated through `95b0c54858fdd48674024577f2507de673e23e61`. Nothing has been deployed.
+
+## Completed milestones
+
+- `da6a7b8` — shared failure classification, safe errors, durable checkpoints, provider limits, metrics, privacy filtering and session revocation.
+- `0793c90` — account recovery, login throttling, explicit guest-work transfer, transactional templates and shared accessibility improvements.
+- `1cf9edb` — verified backup and restore, Windows memory measurement.
+- `95b0c54` — integrated Notes Sharing Hub and Academic AI Assistant improvements.
+
+## Parallel work
+
+- `cursor/notes-assistant-895f` — integrated.
+- `cursor/academic-reports-895f` — report evidence, editable DOCX, independent scorecards and generation reliability; integrate remaining commits.
+- `cursor/presentations-895f` — presentation reliability and rendering; integrate remaining commits.
+
+## Verification so far
+
+- Existing pytest suite after the shared foundation: 212 passed, 49 subtests passed.
+- New foundation tests: 21 passed.
+- Account, foundation, template and attendance tests: 42 passed.
+- Integrated notes, assistant, account and foundation tests: 82 passed.
+- `tests/test_formula_recovery.py`: 8 passed.
+- Backup and restore test: 1 passed.
+
+## Live verification and next steps
+
+The user added `GEMINI_API_KEY` as a Cloud Agents Runtime Secret. The current process cannot access it; its value was not printed. After resuming in an environment with the secret, check availability without printing it, verify Gemini connectivity, and run the live PDF matrix, including the 17-page Mini Project **Design and Analysis of a Steel Truss Bridge**.
+
+Then finish integration, run all regression suites and offline verification, inspect browser flows and rendered artifacts, update this handoff, and open a pull request. Do not deploy without approval.
+
+---
+
+# Previous handoff (historical)
+
 # SRIT V11 — Stable Named-ID Graphs & Bounded Local Recovery
 
 Branch `fix/v11-graph-and-recovery` is based on `origin/main` (`068775d27e9b000bde591fffc04c4f9733c3f8b6`). `main` and the production deployment remain untouched pending review.
