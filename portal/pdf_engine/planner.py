@@ -867,6 +867,35 @@ def _page_prose(page: dict[str, Any]) -> str:
     return " ".join(parts)
 
 
+def _drop_code_echo(page: Any) -> Any:
+    """Remove paragraphs that repeat a section's multi-line code listing as prose."""
+    if not isinstance(page, dict) or not isinstance(page.get("sections"), list):
+        return page
+    sections = []
+    for sec in page["sections"]:
+        code = str(sec.get("code") or "") if isinstance(sec, dict) else ""
+        listing = " ".join(code.split())
+        if "\n" in code.strip() and isinstance(sec.get("paragraphs"), list):
+            sec = dict(sec, paragraphs=[
+                para for para in sec["paragraphs"] if listing not in " ".join(str(para).split())
+            ])
+        sections.append(sec)
+    return dict(page, sections=sections)
+
+
+def _out_of_range_citation(sections: list[Any], max_src: int) -> bool:
+    # Subscripts such as bits[0] in code listings are not citations.
+    cited = [
+        {k: v for k, v in sec.items() if k != "code"} if isinstance(sec, dict) else sec
+        for sec in sections
+    ]
+    return any(
+        int(n) > max_src or int(n) < 1
+        for group in re.findall(r"\[(\d+(?:,\s*\d+)*)\]", str(cited))
+        for n in re.findall(r"\d+", group)
+    )
+
+
 def validate_chart_basis(page: dict[str, Any], chart: dict[str, Any]) -> dict[str, Any]:
     """Reject ungrounded numerical chart plans; claims still require human/source review.
 
@@ -2579,7 +2608,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                     obj = dict(obj)
                     obj["table"] = copy.deepcopy(analysis["table"])
                     mapped[sp["pageId"]] = obj
-        return mapped
+        return {pid: _drop_code_echo(obj) for pid, obj in mapped.items()}
 
     async def _run_batch(batch: list[dict[str, Any]]) -> list[dict[str, Any]]:
         nonlocal completed_batches, completed_pages
@@ -2596,12 +2625,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             secs = obj.get("sections") if isinstance(obj.get("sections"), list) else []
             if len(secs) < len(sp["requirements"]):
                 return f"returned {len(secs)} of {len(sp['requirements'])} required sections"
-            bad_cit = any(
-                int(n) > max_src or int(n) < 1
-                for group in re.findall(r"\[(\d+(?:,\s*\d+)*)\]", str(secs))
-                for n in re.findall(r"\d+", group)
-            )
-            if bad_cit:
+            if _out_of_range_citation(secs, max_src):
                 return f"citation index outside 1..{max_src}"
             summary_sentences = {
                 " ".join(re.findall(r"\w+", sentence.casefold()))
