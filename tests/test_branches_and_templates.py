@@ -33,9 +33,9 @@ def test_academic_year_starts_null_and_rejects_invalid(client):
             r_bad = client.put(f"/api/tools/assignments/drafts/{did}", json={"academicYear": bad_year})
             assert r_bad.status_code == 400, f"Expected 400 for {bad_year}"
 
-        # Legacy Word exporter MUST remain disabled (HTTP 410 Gone)
+        # Word export requires a previously verified report.
         r_docx = client.post(f"/api/tools/assignments/drafts/{did}/export/docx")
-        assert r_docx.status_code == 410
+        assert r_docx.status_code == 409
 
         # Reject PDF render when academicYear is still empty
         r_pdf = client.post(f"/api/tools/assignments/drafts/{did}/render-pdf", json={"action": "generate"})

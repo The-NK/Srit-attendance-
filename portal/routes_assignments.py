@@ -1786,6 +1786,7 @@ async def _render_impl(
             template_revision=reloaded["templateRevision"],
             report_title=plan["title"],
             binaries=binaries,
+            snapshot={"input": d, "plan": plan, "template": pinned_tpl},
         )
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
@@ -1805,6 +1806,8 @@ async def _render_impl(
             "pageCount": total_pages,
             "filename": fname,
             "openUrl": f"/api/tools/assignments/drafts/{draft_id}/pdf/{render_id}/{st}",
+            "docxUrl": f"/api/tools/assignments/drafts/{draft_id}/docx/{render_id}/{st}",
+            "docxFilename": fname[:-4] + ".docx",
             "downloadUrl": f"/api/tools/assignments/drafts/{draft_id}/pdf/{render_id}/{st}?download=1",
             "pageUrls": [
                 f"/api/tools/assignments/drafts/{draft_id}/pdf/{render_id}/{st}/pages/{pg_num}"
@@ -2081,13 +2084,122 @@ def serve_rendered_pdf_page_png(
     )
 
 
-# ==================== DISABLED LEGACY WORD EXPORTER ====================
+# ==================== VERIFIED EDITABLE WORD EXPORT ====================
+
+
+def _latest_render_id(owner_id: str, draft_id: str) -> str:
+    from .pdf_engine import cache
+
+    candidates = []
+    if cache.PDF_CACHE_DIR.exists():
+        for entry in cache.PDF_CACHE_DIR.iterdir():
+            try:
+                meta = json.loads((entry / "meta.json").read_text(encoding="utf-8"))
+                if meta.get("ownerId") == owner_id and meta.get("draftId") == draft_id:
+                    candidates.append((int(meta.get("createdAt", 0)), str(meta["renderId"])))
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+    if not candidates:
+        raise HTTPException(status_code=409, detail="Generate or update the PDF before downloading the Word document.")
+    return max(candidates)[1]
+
+
+async def _export_docx(draft_id: str, request: Request, render_id: Optional[str], style: Optional[str]):
+    import hashlib
+    from . import report_docx
+    from .pdf_engine import cache
+    from .reliability import contained_path
+    from .report_runtime import run_render
+
+    actor = resolve_actor(request, create_guest=False)
+    if actor.owner_id == "guest:anonymous":
+        raise HTTPException(status_code=404, detail="Draft not found.")
+    existing = _load_owned_draft(draft_id, actor.owner_id)
+    chosen = validate_pdf_style(style if style is not None else existing["draft"].get("pdfStyle"), default=DEFAULT_STYLE)
+    render_id = render_id or _latest_render_id(actor.owner_id, draft_id)
+    if not re.fullmatch(r"[a-f0-9]{18}", render_id):
+        raise HTTPException(status_code=404, detail="Rendered report not found or expired.")
+
+    def load():
+        try:
+            pdf_path, meta = load_verified_render(
+                render_id=render_id, owner_id=actor.owner_id, draft_id=draft_id,
+                style=chosen, expected_revision_hash=existing["revisionHash"],
+            )
+            contained_path(pdf_path, cache.PDF_CACHE_DIR)
+            content_path = contained_path(pdf_path.parent / "content.json", cache.PDF_CACHE_DIR)
+            if not meta.get("contentSha256"):
+                raise HTTPException(status_code=409, detail="Update the PDF to prepare an editable Word document.")
+            encoded = content_path.read_bytes()
+            if hashlib.sha256(encoded).hexdigest() != meta["contentSha256"]:
+                raise HTTPException(status_code=409, detail="The saved report could not be verified. Update the PDF and retry.")
+            if hashlib.sha256(pdf_path.read_bytes()).hexdigest() != meta.get("pdfSha256", {}).get(chosen):
+                raise HTTPException(status_code=409, detail="The saved report could not be verified. Update the PDF and retry.")
+            snapshot = checkpoints.unpack(json.loads(encoded))
+            return snapshot, meta
+        except PermissionError:
+            raise HTTPException(status_code=403, detail="Access denied.")
+        except FileNotFoundError:
+            raise HTTPException(status_code=404, detail="Rendered report not found or expired. Update the PDF and retry.")
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc))
+
+    snapshot, meta = load()
+    try:
+        binary = await run_render(
+            report_docx.build, snapshot["input"], snapshot["plan"], snapshot["template"], chosen
+        )
+    except HTTPException:
+        raise
+    except Exception:
+        import logging
+        from .reliability import new_reference
+
+        reference = new_reference()
+        logging.getLogger(__name__).error("Word export failed reference=%s", reference)
+        raise HTTPException(status_code=500, detail=f"Could not create the Word document. Reference: {reference}.")
+
+    # The draft may have changed or been deleted while the document was being built.
+    current = _load_owned_draft(draft_id, actor.owner_id)
+    if current["revisionHash"] != meta["revisionHash"]:
+        raise HTTPException(status_code=409, detail="Draft changed during export. Update the PDF and retry.")
+    load()
+    filename = _pdf_filename(meta.get("title") or "Report", chosen)[:-4] + ".docx"
+    return Response(
+        content=binary,
+        media_type=report_docx.MEDIA_TYPE,
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+            "X-SRIT-Style": chosen,
+            "Content-Security-Policy": "default-src 'none'; sandbox",
+        },
+    )
+
+
+@router.get("/assignments/drafts/{draft_id}/docx/{render_id}/{style}")
+async def serve_rendered_docx(draft_id: str, render_id: str, style: str, request: Request):
+    return await _export_docx(draft_id, request, render_id, style)
 
 
 @router.post("/assignments/drafts/{draft_id}/export/docx")
-async def export_assignment_docx_disabled(draft_id: str, request: Request):
-    """Word (.docx) export is intentionally disabled in favor of real A4 PDF export."""
-    raise HTTPException(
-        status_code=410,
-        detail="Word (.docx) export has been replaced by A4 PDF export (Modern, SRIT Classic, SRIT Original). Use Download PDF instead.",
-    )
+async def export_assignment_docx(draft_id: str, request: Request):
+    """Export the current verified report as an editable Word document."""
+    actor = resolve_actor(request, create_guest=False)
+    _load_owned_draft(draft_id, actor.owner_id)
+    raw = await request.body()
+    data = {}
+    if raw:
+        if len(raw) > 4096:
+            raise HTTPException(status_code=413, detail="Export request is too large.")
+        try:
+            data = json.loads(raw)
+        except (ValueError, UnicodeError):
+            raise HTTPException(status_code=400, detail="Invalid export request.")
+    if not isinstance(data, dict) or set(data) - {"renderId", "style"}:
+        raise HTTPException(status_code=400, detail="Export accepts only a render reference and a style.")
+    render_id, style = data.get("renderId"), data.get("style")
+    if (render_id is not None and not isinstance(render_id, str)) or (style is not None and not isinstance(style, str)):
+        raise HTTPException(status_code=400, detail="Invalid export request.")
+    return await _export_docx(draft_id, request, render_id, style)
