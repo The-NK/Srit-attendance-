@@ -2125,6 +2125,15 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 mapped[pid] = obj
             elif len(raw_pages) == len(batch):
                 mapped[batch[pos]["pageId"]] = obj
+        # Some completions put a second requested page beside the pages array.
+        if isinstance(ans, dict) and isinstance(ans.get("sections"), list):
+            pid = _extract_page_id(ans)
+            if pid is not None and pid not in mapped and any(sp["pageId"] == pid for sp in batch):
+                mapped[pid] = {
+                    key: ans[key]
+                    for key in ("pageId", "sections", "diagram", "table", "nodes", "caption", "numericEvidence")
+                    if key in ans
+                }
         return mapped
 
     async def _run_batch(batch: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -2239,6 +2248,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                         # Missing sections can be reconciled below. Preserve citation repairs.
                         issue = _page_defect_reason(cand, sp)
                         if not issue or issue.startswith("returned "):
+                            mapped[sp["pageId"]] = cand
+                        elif not isinstance(mapped.get(sp["pageId"]), dict) and not issue.startswith("citation index"):
+                            # Preserve usable content for a previously missing page.
+                            # Final assembly and evidence checks still apply.
                             mapped[sp["pageId"]] = cand
             except Exception:
                 pass

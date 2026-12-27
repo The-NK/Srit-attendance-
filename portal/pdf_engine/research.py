@@ -171,6 +171,14 @@ async def broader_scholarly_sources(topic):
     keywords = {_stem(w) for w in terms(canonical_topic(topic))}
     queries = [" ".join(p) for p in phrases[:3]]
     full = " ".join(terms(canonical_topic(topic)))
+    primary = {_stem(w) for w in phrases[0]}
+    head = _stem(phrases[0][-1])
+    context_words = [
+        w for w in terms(canonical_topic(topic))
+        if _stem(w) not in primary and w not in _FRAMING
+    ]
+    if context_words and len(head) >= 5:
+        queries.insert(1, " ".join([phrases[0][-1], *context_words]))
     async with httpx.AsyncClient(timeout=9) as client:
         async def crossref(query):
             response = await client.get("https://api.crossref.org/works", params={
@@ -208,6 +216,12 @@ async def broader_scholarly_sources(topic):
                 p for p in phrases
                 if {_stem(w) for w in p} <= heading
             ]
+            # A shared period or application does not make a paper about the main subject.
+            matched = [p for p in matched if {_stem(w) for w in p} & primary]
+            if not matched and len(head) >= 5 and head in heading and (
+                (heading | body) & {_stem(w) for w in context_words}
+            ):
+                matched = [(phrases[0][-1],)]
             if not matched:
                 continue
             title_key = re.sub(r"\W+", "", title.casefold())
@@ -228,6 +242,7 @@ async def broader_scholarly_sources(topic):
             # Prefer papers that also address the context or period named in the request.
             context = keywords - {_stem(w) for w in phrases[0]} - {_stem(w) for w in _FRAMING}
             score += 2 * len((heading | body) & context)
+            score += 3 * len(heading & context)
             if phrases[0] in matched:
                 score += 4
             if re.search(r"10\.(?:21203|48550|1101|2139|31219|59350)/", doi, re.I):
