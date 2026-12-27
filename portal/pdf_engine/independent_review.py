@@ -256,9 +256,25 @@ def source_evidence(plan, d):
 
 _STUDENT_DATA_MESSAGE = "The claim is attributed to student data, but no student notes were supplied."
 _UNSUPPORTED_RESULT_MESSAGE = "No cited source, verified analysis or student notes support this claim."
+_CALCULATED_RESULT_MESSAGE = "No checked calculation or supplied data supports this result."
+_SUMMARY_SECTION = re.compile(r"abstract|summary|conclusion|synthesis", re.I)
+_YEAR = re.compile(r"\b(?:1[0-9]|20)\d{2}s?\b")
 
 
-def _reconcile_student_basis(record, analysis):
+def _restates_interpretation(record, section, interpretive):
+    """Whether a qualitative summary in an interpretive report restates the report's own argument.
+
+    Such reports have no calculations, so a reviewer label of computed or user-supplied cannot
+    mean a numerical result. Body sections and claims with quantities still need evidence.
+    """
+    if not interpretive or not isinstance(section, dict):
+        return False
+    if re.search(r"\d", _YEAR.sub("", record["claim"])) or _STUDENT_ATTRIBUTION.search(record["claim"]):
+        return False
+    return bool(_SUMMARY_SECTION.search(f'{section.get("section", "")} {section.get("chapter", "")}'))
+
+
+def _reconcile_student_basis(record, analysis, section=None, interpretive=False):
     """Classify a user-supplied claim made without notes; return a blocking message if unsupported.
 
     The topic title is not student data. A reviewer label is corrected only when the
@@ -269,37 +285,55 @@ def _reconcile_student_basis(record, analysis):
         record["supported"] = False
         return _STUDENT_DATA_MESSAGE
     record["reviewerBasis"] = record["basis"]
-    if _SELF_DESCRIPTION.search(text) and not re.search(r"\d", text):
+    if (_SELF_DESCRIPTION.search(text) and not re.search(r"\d", text)) or _restates_interpretation(
+        record, section, interpretive
+    ):
         record.update(basis="scope", supported=True)
         return ""
     record.update(basis="computed", supported=bool(analysis))
     return "" if analysis else _UNSUPPORTED_RESULT_MESSAGE
 
 
-def refresh_saved_review(review, d, analysis):
+def _reconcile_computed_basis(record, section, interpretive):
+    """Classify a computed claim made without analysis or notes; return a blocking message if unsupported."""
+    if _restates_interpretation(record, section, interpretive):
+        record.update(reviewerBasis=record["basis"], basis="scope", supported=True)
+        return ""
+    record["supported"] = False
+    return _CALCULATED_RESULT_MESSAGE
+
+
+def refresh_saved_review(review, d, analysis, section=None, interpretive=False):
     """Apply current claim-basis rules to a section review saved by an earlier version."""
     if str(d.get("notes") or "").strip() or not isinstance(review, dict):
         return review
     claims = [dict(c) for c in review.get("claims") or [] if isinstance(c, dict)]
-    stale = [
-        c for c in claims
-        if c.get("basis") == "user-supplied" and "reviewerBasis" not in c and isinstance(c.get("claim"), str)
-    ]
-    if not stale:
-        return review
     findings = list(review.get("findings") or [])
-    for claim in stale:
+    changed = False
+    for claim in claims:
+        if not isinstance(claim.get("claim"), str):
+            continue
         old = next((
             f for f in findings
-            if f.get("message") == _STUDENT_DATA_MESSAGE and f.get("evidence") == claim["claim"][:700]
+            if f.get("evidence") == claim["claim"][:700]
+            and f.get("message") in (_STUDENT_DATA_MESSAGE, _UNSUPPORTED_RESULT_MESSAGE, _CALCULATED_RESULT_MESSAGE)
         ), None)
         if old is None:
             continue
-        message = _reconcile_student_basis(claim, analysis)
+        if claim.get("basis") == "user-supplied" and "reviewerBasis" not in claim:
+            message = _reconcile_student_basis(claim, analysis, section, interpretive)
+        elif claim.get("basis") == "computed" and _restates_interpretation(claim, section, interpretive):
+            claim.update(reviewerBasis=claim.get("reviewerBasis", "computed"), basis="scope", supported=True)
+            message = ""
+        else:
+            continue
+        changed = True
         if message:
             findings[findings.index(old)] = dict(old, message=message)
         else:
             findings.remove(old)
+    if not changed:
+        return review
     blocking = any(f.get("severity") in BLOCKING for f in findings)
     return dict(review, claims=claims, findings=findings, verdict="fail" if blocking else "pass")
 
@@ -858,7 +892,7 @@ def _statement_index(section):
     return index
 
 
-def _validate_reviews(answer, requested, sources, d, analysis):
+def _validate_reviews(answer, requested, sources, d, analysis, interpretive=False):
     reviews = answer.get("reviews") if isinstance(answer, dict) else None
     if not isinstance(reviews, dict):
         raise ValueError("The independent reviewer returned no section reviews.")
@@ -1052,13 +1086,13 @@ def _validate_reviews(answer, requested, sources, d, analysis):
                     record["supported"] = bool(analysis) or bool(d.get("notes")) or bool(
                         re.search(r"=", content_text)
                     )
-                    if not record["supported"]:
+                    message = "" if record["supported"] else _reconcile_computed_basis(record, section, interpretive)
+                    if message:
                         findings.append(_finding(
-                            section, block, "unsupported calculation", "major",
-                            "No checked calculation or supplied data supports this result.", text,
+                            section, block, "unsupported calculation", "major", message, text,
                         ))
                 elif basis == "user-supplied" and not str(d.get("notes") or "").strip():
-                    message = _reconcile_student_basis(record, analysis)
+                    message = _reconcile_student_basis(record, analysis, section, interpretive)
                     if message:
                         findings.append(_finding(section, block, "unsupported claim", "major", message, text))
                 checked_claims.append(record)
@@ -1104,6 +1138,7 @@ async def review_sections(plan, d, call, selected=None):
     inventory = sections(plan, d["kind"])
     if not inventory:
         raise RecoverableAcademicError("There is no academic content to review.")
+    interpretive = list(contract.get("disciplines") or [])[:1] == ["interpretive"] and not analysis
     selected_ids = list(inventory) if selected is None else [s for s in inventory if s in set(selected)]
     code_results = {}
     from .code_evidence import check_code
@@ -1205,7 +1240,7 @@ async def review_sections(plan, d, call, selected=None):
                     )
                 try:
                     answer = await call(prompt, payload)
-                    valid, errors = _validate_reviews(answer, remaining, sources, d, analysis)
+                    valid, errors = _validate_reviews(answer, remaining, sources, d, analysis, interpretive)
                 except (ValueError, asyncio.TimeoutError) as exc:
                     valid, errors = {}, [str(exc) or type(exc).__name__]
                 accepted.update(valid)
@@ -1228,7 +1263,10 @@ async def review_sections(plan, d, call, selected=None):
             requested=requested, inventory=inventory, sources=sources,
         ))
         completed.update(await checkpoints.stage(key, run))
-    return {sid: refresh_saved_review(review, d, analysis) for sid, review in completed.items()}
+    return {
+        sid: refresh_saved_review(review, d, analysis, inventory.get(sid), interpretive)
+        for sid, review in completed.items()
+    }
 
 
 def _summary_ids(inventory):
