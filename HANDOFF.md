@@ -2,6 +2,12 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 3
+
+Commit `b44761b` saves each completed section review when another section's review is incomplete, detects paragraphs that repeat earlier content, and rejects additional unsupported assurances of safety.
+
+- `python -m pytest -q tests/test_v15_academic.py tests/test_v15_integration.py tests/test_ppt_reliability.py --tb=short --disable-warnings -p no:cacheprovider`: 62 passed, 5 subtests passed in 23.12 s.
+
 ## Milestone 2
 
 Commit `5ec2558` preserves verified analysis tables, records table quantities with their units, keeps replacement tables consistent with column widths, and compares calculated content independently of whitespace. Plans with malformed or altered analysis tables are rejected before checkpointing, and invalid saved plans are rebuilt from earlier stages. PDFs use an embedded font as the initial font. `scripts/audit_academic_exports.py` audits exported files.
@@ -25,13 +31,14 @@ All attempts below are for the 17-page steel truss bridge:
 | `C:\tmp\srit-v15\run1` | 69.26 s | Failed: the planning model omitted the required truss analysis. Planning now retains valid objectives and repairs only the missing analysis. |
 | `C:\tmp\srit-v15\run2` | 83.39 s | Failed: a chart based on calculated member forces lacked supporting prose on its page. Charts can now be rebuilt from verified analysis. |
 | `C:\tmp\srit-v15\run3` | 65.36 s | Failed: recovery replaced the verified truss table and left incompatible column widths. Fixed in `5ec2558`. |
-| `C:\tmp\srit-v15\run4` | — | Started on `5ec2558`. |
+| `C:\tmp\srit-v15\run4` | 105.7 s | Failed with recoverable HTTP 503: independent review was incomplete. The verified truss table was preserved and all three styles rendered. Some Gemini requests timed out or returned 503. |
+| `C:\tmp\srit-v15\run5` | — | Started on `b44761b`. |
 
 Google Search grounding returned quota errors, and some Gemini models timed out or returned 503.
 
 ## Next step
 
-Check `C:\tmp\srit-v15\run4\run.log`. The resumable runner is `python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- <new-output-directory> <cases>`; it stores per-case checkpoints in `C:\tmp\srit-v15\checkpoints`. Copy selected entries from `C:\tmp\srit-v15\custom.json` into `custom.json` in the output directory for other cases. After the bridge passes, run the four existing live cases and unseen topics, then presentations and the assistant.
+Check `C:\tmp\srit-v15\run5\run.log`. The resumable runner is `python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- <new-output-directory> <cases>`; it stores per-case checkpoints in `C:\tmp\srit-v15\checkpoints`. Copy selected entries from `C:\tmp\srit-v15\custom.json` into `custom.json` in the output directory for other cases. After the bridge passes, run the four existing live cases and unseen topics, then presentations and the assistant.
 
 ## Remaining limitations
 
