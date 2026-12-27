@@ -159,6 +159,11 @@ def _proofread_prose(t: str) -> str:
         t,
     )
     t = re.sub(r"\b([A-Za-z]{2,})\s+\1\b", r"\1", t, flags=re.I)
+    t = re.sub(
+        r"(?<=[A-Za-z0-9)])\^([23])(?![\w.])",
+        lambda match: {"2": "²", "3": "³"}[match[1]],
+        t,
+    )
     t = re.sub(r"\]\s*,\s*\.", "].", t)
     t = re.sub(r",\s*\.", ".", t)
     t = re.sub(r",\s*,+", ",", t)
@@ -1664,6 +1669,35 @@ def validate_plan_v4_guards(plan: dict[str, Any], kind: str) -> None:
     _walk_strings(plan.get("body", []))
 
 
+def _regroup_summary(paragraphs: list[str], count: int) -> list[str]:
+    """Redistribute complete sentences into the expected number of summary paragraphs."""
+    sentences = [
+        sentence.strip()
+        for paragraph in paragraphs
+        for sentence in re.split(r"(?<=[.!?])\s+", paragraph.strip())
+        if sentence.strip()
+    ]
+    if count < 1 or len(sentences) < count:
+        return paragraphs
+    groups = []
+    start = 0
+    total = sum(len(s.split()) for s in sentences)
+    consumed = 0
+    for group in range(count - 1):
+        target = total * (group + 1) / count
+        end = start
+        while end < len(sentences) - (count - group - 1):
+            size = len(sentences[end].split())
+            if end > start and abs(consumed + size - target) > abs(consumed - target):
+                break
+            consumed += size
+            end += 1
+        groups.append(" ".join(sentences[start:end]))
+        start = end
+    groups.append(" ".join(sentences[start:]))
+    return groups
+
+
 async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[str, Any]:
     from . import evidence as evidence_contract
 
@@ -1920,12 +1954,18 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         "kind": k,
         "evidenceContract": evidence_contract.prompt_contract(subject_contract),
         "finalTitle": title,
-        "outlineSummary": {
-            "title": title,
-            "chapter3": titles[2] if k == "mini" else "",
-            "abstract": m["abstract"],
-            "conclusion": m["conclusion"],
-        },
+        # Mini-project summaries are rewritten after the body. Do not let a
+        # preliminary outline narrow the scope of the body itself.
+        "outlineSummary": (
+            {"title": title, "chapter3": titles[2]}
+            if k == "mini"
+            else {
+                "title": title,
+                "chapter3": "",
+                "abstract": m["abstract"],
+                "conclusion": m["conclusion"],
+            }
+        ),
         "forbiddenTableTitles": [abstract_table_title] if abstract_table_title else [],
     }
 
@@ -2110,6 +2150,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         "Use each citation only for claims supported by that source's supplied passage. "
         "Place each citation immediately after the specific sentence it supports. "
         "Base the main analysis and diagrams on the fundamental methods of the requested subject. "
+        "For a physical device or system, explain its actual components and operating principles; "
+        "do not replace the physical system with a specialized computational model taken from one source. "
+        "Use conventional symbols for physical quantities. "
         "Discuss specialized research applications mainly as attributed literature comparisons unless the student requests them. "
         "Do not copy sentences from outlineSummary; introduce the subject with a precise definition and its scope. "
         "Each subsection must add a distinct mechanism, procedure, derivation, comparison or interpretation. "
@@ -2431,7 +2474,12 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                     group.index(5) if k == "caseStudy" and 5 in group else 0,
                 )
                 if z == worked_section:
-                    blocks.append(("eq", proposal["output"] + " = " + proposal["expression"]))
+                    displayed = re.sub(
+                        r"\^([23])(?!\d)",
+                        lambda match: {"2": "²", "3": "³"}[match[1]],
+                        proposal["expression"],
+                    )
+                    blocks.append(("eq", proposal["output"] + " = " + displayed))
             elif part.get("equation") and sp.get("includeEquation"):
                 eq_txt = clean_soft(part["equation"], "", is_equation=True)
                 if not eq_txt or len(eq_txt) > 135:
@@ -2546,10 +2594,16 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 raise ValueError("Invalid summary")
             new_abstract = _coerce_paragraph_list(summary.get("abstract"), max_src, kind=k, strip_abstract_cits=True)
             new_conclusion = _coerce_paragraph_list(summary.get("conclusion"), max_src, kind=k)
+            # A different paragraph split should not discard an otherwise consistent summary.
+            if new_abstract and len(new_abstract) != len(original_abstract):
+                new_abstract = _regroup_summary(new_abstract, len(original_abstract))
+            if new_conclusion and len(new_conclusion) != len(original_conclusion):
+                new_conclusion = _regroup_summary(new_conclusion, len(original_conclusion))
             for old, new in ((original_abstract, new_abstract), (original_conclusion, new_conclusion)):
                 before = sum(len(x.split()) for x in old)
                 after = sum(len(x.split()) for x in new)
-                if len(new) != len(old) or not before or not 0.85 * before <= after <= 1.12 * before:
+                # Rendering performs its own overflow and sparse-page repairs.
+                if len(new) != len(old) or not before or not 0.70 * before <= after <= 1.20 * before:
                     raise ValueError("Summary length differs from the available space")
             try:
                 new_table = _parse_optional_table(summary.get("table"))

@@ -137,12 +137,19 @@ def illustration(spec):
     def display_unit(value):
         return value.replace("^2", "²").replace("^3", "³")
 
-    bindings = ", ".join(
-        f"{k} = {v['value']} {display_unit(v['unit'])}" for k, v in spec["variables"].items()
+    def display_input(k, v):
+        if v["unit"] == "1":
+            return f"{k} = {v['value']} (dimensionless)"
+        return f"{k} = {v['value']} {display_unit(v['unit'])}"
+
+    bindings = ", ".join(display_input(k, v) for k, v in spec["variables"].items())
+    expression = re.sub(
+        r"\^([23])(?!\d)", lambda m: {"2": "²", "3": "³"}[m[1]], spec["expression"]
     )
+    output_unit = "" if spec["unit"] == "1" else " " + display_unit(spec["unit"])
     return (
         f"Illustrative assumptions only. Inputs {bindings}. "
-        f"{symbol} = {spec['expression']} = {calculation['value']:.6g} {display_unit(calculation['unit'])}."
+        f"{symbol} = {expression} = {calculation['value']:.6g}{output_unit}."
     )
 
 
@@ -422,8 +429,17 @@ def validate_example(plan):
     blocks, _ = inventory(plan)
     text = "; ".join(str(b[1]) for b in blocks.values() if b[0] in ("p", "eq"))
     result = compute(spec)
-    required = [f"{row['value']} {row['unit']}" for row in spec["variables"].values()]
-    required.append(f"{result['value']:.6g} {result['unit']}")
+    required = [
+        f"{row['value']} (dimensionless)" if row["unit"] == "1" and (
+            f"{row['value']} (dimensionless)" in text
+        ) else f"{row['value']} {row['unit']}"
+        for row in spec["variables"].values()
+    ]
+    required.append(
+        f"{result['value']:.6g}"
+        if spec["unit"] == "1"
+        else f"{result['value']:.6g} {result['unit']}"
+    )
     def unit_notation(value):
         return value.replace("²", "^2").replace("³", "^3")
 
