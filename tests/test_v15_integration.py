@@ -115,6 +115,38 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
         routes_assignments, "get_ai_provider_status",
         lambda: {"configured": True, "provider": "gemini"},
     )
+    if kind == "caseStudy":
+        from portal.pdf_engine import evidence
+
+        # Interrupt the first attempt after the plan has been saved.
+        from portal.pdf_engine import independent_review
+        from portal.pdf_engine.academic_plan import RecoverableAcademicError
+
+        original_enforce = independent_review.enforce
+
+        async def interrupted(*args, **kwargs):
+            raise RecoverableAcademicError("Synthetic interruption.")
+
+        monkeypatch.setattr(independent_review, "enforce", interrupted)
+        first = client.post(
+            f"/api/tools/assignments/drafts/{did}/render-pdf",
+            json={"action": "generate", "style": "modern", "includeAll": True},
+        )
+        assert first.status_code == 503, first.text
+        assert first.json()["error"]["retryable"] is True
+        monkeypatch.setattr(independent_review, "enforce", original_enforce)
+
+        # Simulate a restart that invalidates the saved evidence signature.
+        original_trusted = evidence.trusted
+        invalidated = []
+
+        def trusted(data):
+            if not invalidated and isinstance(data, dict):
+                invalidated.append(True)
+                return None
+            return original_trusted(data)
+
+        monkeypatch.setattr(evidence, "trusted", trusted)
     response = client.post(
         f"/api/tools/assignments/drafts/{did}/render-pdf",
         json={"action": "generate", "style": "modern", "includeAll": True},

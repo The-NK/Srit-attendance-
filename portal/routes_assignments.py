@@ -1781,6 +1781,10 @@ async def _render_impl(
                     from .pdf_engine.analysis_chain import validate_plan_tables
 
                     try:
+                        from .pdf_engine import evidence as saved_evidence
+
+                        if not saved_evidence.trusted(saved_plan.get("evidenceContract")):
+                            raise ValueError("The saved evidence signature is no longer valid.")
                         validate_plan_tables(saved_plan, saved_plan["academicPlan"].get("analysis"))
                     except ValueError:
                         # Discard only the invalid assembled plan; retain earlier verified stages.
