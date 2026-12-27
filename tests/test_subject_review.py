@@ -88,6 +88,27 @@ class ReviewerTests(IsolatedAsyncioTestCase):
         self.assertEqual(verdict["rubricScore"], 5)
         self.assertEqual(verdict["flagged"], 1)
 
+    async def test_extra_context_findings_do_not_discard_complete_review(self):
+        plan = dict(
+            title="Oral history",
+            body=[("", "", [
+                ("p", "Proposed interviews could compare conflicting accounts."),
+                ("p", "Archival records could establish the chronology of events."),
+            ])],
+        )
+        row = dict(level=2, finding="This is proposed evidence collection.")
+        call = AsyncMock(side_effect=[
+            dict(checks={"1.0": row}),
+            dict(checks={"1.0": row, "1.1": row}),
+        ])
+        verdict = await review(plan, call)
+        self.assertEqual(verdict["status"], "automated")
+        self.assertEqual(set(verdict["ledger"]), {"1.0", "1.1"})
+
+        missing = AsyncMock(return_value=dict(checks={"1.0": row, "9.9": row}))
+        with self.assertRaisesRegex(ValueError, "did not cover every block"):
+            await review(plan, missing)
+
     async def test_planner_checks_example_with_no_draft_notes(self):
         from portal.pdf_engine import planner
         from tests.test_pdf_contracts import _mock_ai_provider

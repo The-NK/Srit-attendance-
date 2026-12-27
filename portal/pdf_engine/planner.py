@@ -2667,6 +2667,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
     plan["numericEvidence"] = evidence
     restore_generated_signs(plan)
     await verify_generated(plan, supplied_notes, teaching, src, facts, _cached_call)
+    from .display_consistency import normalize_generated_display
+
+    normalize_generated_display(plan, " ".join([supplied_notes, teaching]))
     rebalance_adjacent_pages(plan, k)
     try:
         plan = validate_and_polish_plan(k, plan)

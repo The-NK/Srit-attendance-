@@ -350,6 +350,18 @@ async def review(plan, call, ledger=None):
     size = 30
     starts = list(range(0, len(keys), size))
 
+    def requested_checks(answer, requested):
+        # The reviewer also receives context blocks and may assess those as well.
+        # Keep only requested findings; every requested block is still mandatory.
+        if isinstance(answer, dict) and isinstance(answer.get("checks"), dict):
+            checks = answer["checks"]
+            if set(checks) <= set(blocks):
+                return {
+                    **answer,
+                    "checks": {k: v for k, v in checks.items() if k in requested},
+                }
+        return answer
+
     async def batch(start):
         chunk = {k: blocks[k] for k in keys[start : start + size]}
         payload = dict(
@@ -358,7 +370,7 @@ async def review(plan, call, ledger=None):
             sources=sources,
             context={k: v for k, v in blocks.items() if k not in chunk},
         )
-        answer = await call(RUBRIC, payload)
+        answer = requested_checks(await call(RUBRIC, payload), chunk)
         try:
             return assess(chunk, sources, answer)
         except ValueError as exc:
@@ -372,6 +384,7 @@ async def review(plan, call, ledger=None):
             answer = await call(
                 RUBRIC + " Correct this review error: " + str(exc), retry_payload
             )
+            answer = requested_checks(answer, remaining)
             try:
                 return {**salvaged, **assess(remaining, sources, answer)}
             except ValueError:
