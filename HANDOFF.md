@@ -2,6 +2,15 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 17
+
+Commit `709d613` requires archival excerpts to discuss the main subject and, for later accounts, the requested historical period. It also discloses when only a later archival account was retrieved.
+
+- `python -m pytest -q tests/test_v15_evidence_regressions.py tests/test_v15_academic.py --disable-warnings --tb=short -p no:cacheprovider`: 49 passed, 12 subtests passed.
+- `python C:\tmp\srit-v15\archive_check.py`: the previous printing and Salt March archival results were rejected; a French Revolution archival text was returned, with poor optical character recognition.
+- An experimental Wikisource fallback returned unsuitable or incomplete metadata and was removed before this commit.
+- Next: finish run 14 and retry failed cases from checkpoints. Gemini is returning per-minute rate limits and temporary unavailability. Live presentation and assistant checks remain.
+
 ## Milestone 16
 
 Commit `5f794ce` flags interpretive sections that retell a named example from an earlier section and proposed studies that claim their controls ensure the isolation of confounding variables.
