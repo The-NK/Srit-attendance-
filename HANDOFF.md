@@ -21,6 +21,8 @@ Integration branch: `cursor/student-tools-reliability-895f`, based on `e6d789cc2
 | Additional subject fixtures with `--cases` | 30 PDFs, 342 pages, and 30 DOCX files passed; 96.72 s including rendering and verification |
 | `python scripts/verify_assignment_pdfs.py --live C:\tmp\srit-final\live` | Blocked: no configured AI provider |
 
+A subsequent fix renders shared PDF notes as images with page navigation on narrow screens. After integrating it, 36 notes regression tests and 11 frontend tests passed. Browser checks confirmed PDF previews and navigation at 375, 900, and 1280 pixels.
+
 Browser verification with fictional data covered report preview, download, reconnection after reload, account registration, password changes and recovery, guest-work transfer, assistant notices and draft persistence, notes, presentations, and the attendance homepage. Desktop and mobile layouts were checked.
 
 ## Live verification still required
