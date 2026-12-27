@@ -698,6 +698,24 @@ def _lost_report_sections(text, parsed):
 
 
 def _parse_llm_json_lenient(text: str) -> Any:
+    # A reviewer may write {"claim":"statement":"1.0#2"}.
+    # Normalize only this complete review structure; retain all claims and findings.
+    if text and '"reviews"' in text and '"claim"' in text:
+        corrected, count = re.subn(
+            r'([\{,]\s*)"claim"\s*:\s*"statement"\s*:\s*"(\d+\.\d+#\d+)"(?=\s*[,}])',
+            lambda m: m[1] + '"statement":"' + m[2] + '"',
+            text,
+        )
+        if count:
+            corrected = corrected.strip()
+            if corrected.startswith("{") and corrected.endswith("}"):
+                try:
+                    parsed = json.loads(corrected)
+                except json.JSONDecodeError:
+                    pass
+                else:
+                    if isinstance(parsed, dict) and isinstance(parsed.get("reviews"), dict):
+                        return parsed
     try:
         parsed = _parse_llm_json_basic(text)
         if not _lost_report_sections(text or "", parsed):

@@ -29,3 +29,16 @@ def test_unknown_prefixed_statement_identifier_is_rejected():
     accepted, errors = review("statement:2.1#9")
     assert not accepted
     assert errors
+
+
+def test_malformed_review_statement_field_is_recovered():
+    import pytest
+    from portal.ai_provider import _parse_llm_json_lenient
+
+    text = '{"reviews":{"s1.0":{"verdict":"fail","claims":[{"block":"1.0","claim":"statement":"1.0#2","basis":"published"}],"findings":[]}}}'
+    parsed = _parse_llm_json_lenient(text)
+    review = parsed["reviews"]["s1.0"]
+    assert review["verdict"] == "fail"
+    assert review["claims"][0] == {"block": "1.0", "statement": "1.0#2", "basis": "published"}
+    with pytest.raises(ValueError):
+        _parse_llm_json_lenient(text[:-8])
