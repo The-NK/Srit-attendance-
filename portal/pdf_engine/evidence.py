@@ -104,13 +104,15 @@ PATTERNS = {
         r"web applications?|websites?|mobile apps?|cloud computing|distributed systems?|python|java|"
         r"javascript|machine learning|artificial intelligence|deep learning|neural networks?|"
         r"computer vision|natural language processing|automata|automaton|information systems?|"
-        r"internet of things|iot|hashing|queues?|linked lists?|concurrency|microservices?)\b"
+        r"internet of things|iot|hashing|hash tables?|hash functions?|bloom filters?|web crawl\w*|"
+        r"deduplication|de-duplication|caches?|caching|trees? traversal|binary search|"
+        r"queues?|linked lists?|concurrency|microservices?)\b"
     ),
     "experimental": (
         r"\b(?:experiment\w*|laborator\w*|lab|assays?|titration\w*|spectroscop\w*|chromatograph\w*|"
         r"clinical trials?|microbiolog\w*|bacteri\w*|enzymes?|photosynthesis|fermentation|"
         r"plant growth|soil samples?|water quality|cooling rates?|reaction rates?|catalysts?|"
-        r"biolog\w*|biochem\w*|genetic\w*|ecology|ecological|cells?|cultures? of cells)\b"
+        r"biolog\w*|biochem\w*|genetic\w*|ecology|ecological|bioindicators?|lichens?|cells?|cultures? of cells)\b"
     ),
     "interpretive": (
         r"\b(?:histor\w*|literature|literary|societ\w*|social|sociolog\w*|business\w*|management|"

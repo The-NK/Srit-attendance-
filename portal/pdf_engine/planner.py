@@ -430,6 +430,15 @@ def _parse_diagram_unchecked(page, expected_type, k, group_z, fallback_labels=No
         for i, value in enumerate(labels, 1):
             if not value:
                 raise ValueError(f"Missing flow label at step {i}. Supply four nonempty node strings.")
+        for value in labels:
+            words = re.findall(r"[A-Za-z]+", value.casefold())
+            for left, right in zip(words, words[1:]):
+                if len(left) >= 4 and (
+                    right == left
+                    or right in (left + "s", left + "ing", left + "ed")
+                    or left in (right + "s", right + "ing", right + "ed") and len(right) >= 4
+                ):
+                    raise ValueError(f"Flow label '{value}' repeats a word. Write a concise grammatical step.")
         data = [phrase(x) for x in labels]
         if k == "caseStudy" and group_z == 5 and not caption.lower().startswith("methodology flow"):
             caption = "Methodology flow. " + caption
@@ -1378,6 +1387,12 @@ def _clean_code_snippet(raw: Any, raw_label: Any = "") -> Optional[tuple[Any, ..
     if not lines or len(lines) > 14 or len("\n".join(lines)) > 950:
         raise ValueError("Code snippet must be concise (1 to 14 lines, under 950 characters).")
     cleaned_src = "\n".join(lines).translate(_GLYPH_MAP)
+    import sys
+
+    for imported in re.findall(r"(?m)^\s*(?:import\s+([A-Za-z_]\w*)|from\s+([A-Za-z_]\w*)[\w.]*\s+import\b)", src):
+        module = imported[0] or imported[1]
+        if module not in sys.stdlib_module_names:
+            raise ValueError(f"Code snippet requires third-party module {module}. Use the Python standard library.")
     lbl = clean_soft(raw_label, "") if str(raw_label or "").strip() else ""
     if lbl:
         # Derive the displayed language from the snippet itself when it is unambiguous.
@@ -2087,6 +2102,11 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         "Never mention internal input field names such as serverExample, workedExample or evidenceContract in the report. "
         "Use feedback edges only when the subject actually has feedback; do not invent control components for physical or historical subjects. "
         "For includeCode=true, include a short self-contained Python or SQLite example with tests in one section. "
+        "Use only the Python standard library or SQLite; do not require third-party packages. Keep code lines under 65 characters. "
+        "Every section must address its own heading: a challenges section must pair limitations with solutions, and a conclusion must synthesize the report. "
+        "Diagram labels must be distinct, grammatical phrases without repeated word forms. "
+        "Comparisons must state technically accurate differences and avoid exaggerated claims about alternatives. "
+        "Explain concrete procedures, invariants and limiting conditions instead of repeating general advantages. "
         "Never insert faculty names, signatures or approval statements."
     )
     total_batches = len(batches)

@@ -1164,15 +1164,12 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
             draw_edge_poly(route["points"], route["type"])
 
         # Crisp bottom legend strip with colored + dashed line swatches (>= 6pt above bottom border)
-        legend_items = [("power", "POWER"), ("data", "DATA"), ("feedback", "FEEDBACK")]
         used_types = {e["type"] for e in edges}
-        spacing = 134.0
-        if used_types & {"load", "flow", "relation"}:
-            legend_items = [
-                (t, t.upper()) for t in ("power", "data", "load", "flow", "relation", "feedback")
-                if t in used_types
-            ]
-            spacing = min(134.0, 400.0 / len(legend_items))
+        legend_items = [
+            (t, t.upper()) for t in ("power", "data", "load", "flow", "relation", "feedback")
+            if t in used_types
+        ]
+        spacing = min(134.0, 400.0 / max(1, len(legend_items)))
         for i_l, (et_k, et_lbl) in enumerate(legend_items):
             lx = 62.0 + i_l * spacing
             if len(legend_items) > 3:
