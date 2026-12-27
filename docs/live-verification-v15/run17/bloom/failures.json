@@ -1,0 +1,3 @@
+{
+  "bloom": "HTTP 503: {\"detail\": \"The generated report did not pass verification. Your completed research is saved. 2. Background: citation [0] has no corresponding reference. Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"The generated report did not pass verification. Your completed research is saved. 2. Background: citation [0] has no corresponding reference.\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"5c788e08f72b\"}}"
+}

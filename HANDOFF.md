@@ -2,6 +2,74 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 25 — V15.1 live verification paused at a safe checkpoint
+
+Paused on the user's request after run 27. No live process is running and no new live test was started after the pause. Application code: `c233aad`. All code changes are committed and pushed; this milestone adds only evidence and documentation.
+
+### Live results (runs 16–27, `GEMINI_API_KEY` from the environment only)
+
+51 live attempts through the real HTTP routes; 30 produced exports (status 200, all three styles, preview matches download). Every non-200 attempt was a recoverable 503 with work saved. Per-attempt records with commit, status, seconds and error: `docs/live-verification-v15/attempts.json`.
+
+Final exports kept in the evidence folder (reports, `metrics.json`, `summary.json`):
+
+| Case | Run | Commit | Result | Time |
+| --- | --- | --- | --- | --- |
+| Tidal turbines (mini, title only) | run26 | `c233aad` | 200, 12 pages × 3 styles | 74.02 s |
+| Heat transfer (mini, title only) | run26 | `c233aad` | 200, 14 pages × 3 styles | 262.7 s (provider 503s and timeouts during the run) |
+| Bloom filters (case study, title only) | run26 | `c233aad` | 200, 6 pages × 3 styles | 224.44 s |
+| Catalase enzyme (case study, title only) | run26 | `c233aad` | 200, 9 pages × 3 styles | 44.92 s |
+| Salt March (seminar, topic only) | run26 | `c233aad` | 200, 10 pages × 3 styles | 64.59 s |
+| Dijkstra (case study, title only) | run25 | `c69429a` | 200, 8 pages × 3 styles | 88.93 s |
+
+On the final commit `c233aad`, after every plan was reassembled with current code: run 26 passed 5/6 on the first attempt; Dijkstra failed in run 26 (164.3 s) and in its retry, run 27 (141.79 s), each time with the recoverable finding "Page 5, 5. Scope: The cited source passage does not establish this published claim." Dijkstra's last passing export is run 25 on `c69429a`; `c233aad` changes only positional references, multiplication signs and stale-plan handling, none of which affected its previous export. Earlier passes: run 20 on `10fec0f` passed 6/6.
+
+Provider-side failures separated from defects: `gemini-3-flash` free-tier quota was exhausted (429, about 20 requests a day); 503 "high demand" and read timeouts on `gemini-3.8-flash`, `3.5-flash`, `3.5-flash-lite` and `3.1-flash-lite` (heat in run 26); 404 for retired `gemini-2.5-flash`. Reviews therefore ran mostly on flash-lite models.
+
+### Defects found live and fixed generally (each with a non-sample regression test)
+
+- `721b5ec`, `0906f8b`, `7302811`, `368e8f7`: compound engineering units after a solidus, restricted demonstrations with realistic arrays, template-slot placeholders in code, computed-claim labels in interpretive summaries (runs 16–17).
+- `090543d`, `d3b0520`: one shared code-markup detector for planner and page audit; paragraphs that repeat a section's code listing are dropped.
+- `55f858c`, `10fec0f`: review retries explain empty claim lists; section-prefixed statement IDs and omitted empty findings are accepted (runs 16–18).
+- `6fb1621`: heading numbers such as "2.4" are no longer read as quantities ("Unsupported quantity 2.4 s", heat runs 17–18).
+- `1d1461e`: Dijkstra lost its "7. Results & Benefits" chapter heading; a chapter heading followed by its own N.1 subsection is now valid.
+- `93e3b6d`: one intermediate value was printed as 78.53975 and 78.5397 in the same worked analysis; reused values keep one precision.
+- `b93ec04`: saved reviews are keyed by the review prompt, so changed criteria re-review; the prompt now asks for regime-correct performance claims, correct error-type consequences and conclusions limited to what was computed.
+- `cc90d1c`: resumed jobs failed with an unrepairable "analysis missing or altered" after analysis notation changed; such saved plans are reassembled.
+- `40ecec0`: tidal had two chapters titled "Operation and Analysis"; a model chapter title that repeats another chapter falls back, and saved plans with repeated titles are reassembled.
+- `c69429a`: prose printed "C = E * ln(V) / ln(2)"; binary-operator asterisks become ×.
+- `c233aad`: Bloom said "implementation provided below" with the code above; unnumbered "below/above" references to code, figures and tables point to the actual side.
+
+### Tests
+
+- `python -m pytest -q -p no:cacheprovider` on `c233aad`: 695 passed, 61 subtests passed (233.16 s).
+- Not run on `c233aad` (pending): the full offline regression `python -u C:\tmp\srit-v15\regression.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\regression5` (last full pass: `a911cd0`, milestone 24) and the live student-tools check `python scripts/verify_student_tools.py <out> --live`.
+
+### Page review of the final exports
+
+Every page of the final exports was rendered to images (`pagecheck.py`, contact sheets) and the text extracted for all three styles. No clipping or font flags; cross-style word similarity 0.94–0.98. Numbers agree between code, analysis, tables, diagrams and prose (tidal 78.53975 m², 628932 W, 251573 W, 201258 N; heat q1 6.9204 W/m², q2 4.8309 W/m², ratio 0.69807; Bloom P1 0.0081937, P2 0.00019587 with code m = 10000, k = 7; Dijkstra C1 1000000, C2 49829, ratio 20.069). All six inputs are title or topic only; no report credits student data (the only pattern matches are disclaimers: enzyme "does not report collected experimental measurements", heat "distinct from supplied data").
+
+### Remaining defects (not fixed)
+
+- Factual errors the flash-lite reviewer passed even with the stricter prompt. Dijkstra: "For dense graphs where E approaches V², the efficiency advantage of the heap remains robust" and "optimal performance bounds in sparse and dense graphs alike" (a binary heap is O(V² log V) on dense graphs). Bloom: "no false negatives, meaning the crawler never misses an unvisited resource", and a conclusion claiming the analysis demonstrated memory compression (it computed false-positive rates). Tidal conclusion: promotional wording ("thermodynamically sound"). A deterministic fix would need topic-specific rules, which are not allowed; this needs a stronger reviewer model when `gemini-3-flash` quota is available.
+- Dijkstra needs more than one request after reassembly: its Scope paragraph citing source [2] takes three repair rounds, and `enforce` allows two per request (`max_repairs=2`). Retrying continues from the saved repair state (passed in runs 23 and 25, failed in 26 and 27).
+- Heat: Chapter 2 literature review has four one-sentence subsections with generic headings ("First Source Comparison"), leaving page 10 about 40% empty.
+- A sentence quoting a published measurement without its own citation fails the measured-claims gate (tidal run 22: "± 2.5% during 90 second test durations"); a retry redrafts it.
+
+### Evidence (`docs/live-verification-v15/`, no keys, no signing secret, synthetic inputs only)
+
+- `run16/` … `run27/`: `run.log`, `revision.json`, gzipped HTTP responses and model responses, per-case `summary.json`, `failures.json`, `error.txt`, `metrics.json`, `unsupported-*.txt` diagnostics; final PDF/DOCX reports in `run26/{tidal,heat,bloom,enzyme,salt}/reports` and `run25/dijkstra/reports`.
+- `checkpoints/*.json.gz`: resumable checkpoints after run 27 for all six cases. Dijkstra's holds the unresolved review state for the next retry.
+- `runner/`: `run.py` and the audit helpers used here (`pagecheck.py`, `student_scan.py`, `collect_evidence.py`, `pack_checkpoints.py`, `drop_assembled.py`, `review_trace.py` and others). `secret_scan` found no key or secret in 454 files.
+
+### Resume
+
+1. Copy `docs/live-verification-v15/runner/*.py` and `custom.json` to `C:\tmp\srit-v15\`; decompress `checkpoints/*.json.gz` into `C:\tmp\srit-v15\checkpoints\<case>.json`. Signed checkpoints need the same signing secret (`C:\tmp\srit-v15\verification-session-secret`, never committed); on another machine, reports are reassembled from earlier stages.
+2. Retry Dijkstra: `mkdir C:\tmp\srit-v15\run28; copy custom.json C:\tmp\srit-v15\run28\`, then `python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\run28 dijkstra`.
+3. Review pages: `python C:\tmp\srit-v15\pagecheck.py C:\tmp\srit-v15\run28 dijkstra` and `python C:\tmp\srit-v15\student_scan.py run28 dijkstra`.
+4. Live student tools: `python scripts/verify_student_tools.py C:\tmp\srit-v15\tools --live`.
+5. Offline regression: `python -u C:\tmp\srit-v15\regression.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\regression5`.
+6. Collect evidence: `python C:\tmp\srit-v15\collect_evidence.py C:\agent\repos\Srit-attendance- 28 28 dijkstra=run28` and `python C:\tmp\srit-v15\pack_checkpoints.py C:\agent\repos\Srit-attendance- dijkstra`.
+
 ## Milestone 24 — custom cases in the HTTP-route verifier (V15.1 phase 8, offline part)
 
 Commit `a911cd0` lets `scripts/verify_assignment_pdfs.py` run arbitrary titles or topics, notes, report types, page counts and branches through the real HTTP routes.

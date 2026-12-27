@@ -1,0 +1,2092 @@
+{
+  "heat-modern": {
+    "ok": true,
+    "pages": 14,
+    "warnings": [],
+    "fill": {
+      "9": 93.2,
+      "10": 88.2,
+      "11": 93.5,
+      "12": 93.5,
+      "13": 95.1,
+      "14": 93.7
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 32.55,
+        "largest_internal_gap_pt": 131.6
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 74.43,
+        "band_coverage_pct": 46.91,
+        "largest_internal_gap_pt": 20.4
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 91.3,
+        "band_coverage_pct": 25.71,
+        "largest_internal_gap_pt": 153.2
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 23.14,
+        "largest_internal_gap_pt": 166.7
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 39.68,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 93.41,
+        "band_coverage_pct": 62.4,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.64,
+        "band_coverage_pct": 67.31,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 68.44,
+        "band_coverage_pct": 42.97,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 93.21,
+        "band_coverage_pct": 54.8,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 88.18,
+        "band_coverage_pct": 54.55,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 93.48,
+        "band_coverage_pct": 68.36,
+        "largest_internal_gap_pt": 22.8
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 93.47,
+        "band_coverage_pct": 70.89,
+        "largest_internal_gap_pt": 22.8
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 95.1,
+        "band_coverage_pct": 70.86,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 93.74,
+        "band_coverage_pct": 53.6,
+        "largest_internal_gap_pt": 25.8
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "10 calculations or worked formulas were recomputed; 16 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "6 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.36,
+      "metrics": {
+        "pages": 14,
+        "ordinary_body_min_span_pct": 88.18,
+        "ordinary_body_avg_span_pct": 92.69,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 29.1,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s6.0",
+              "page": 14,
+              "section": "Conclusion",
+              "block": "6.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Literature indicates that the selection of insulation material and thickness for cavity wall configurations can be analyzed using economic models to minimize total costs based on yearly transmission loads [3]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "3.1 Model Architecture",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Analytical methods facilitate the examination of one-dimensional heat transfer through both homogeneous and composite building wall structures [1]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract provides a clear, accurate summary of the report's objectives, methods, and results.",
+          "claims": [
+            {
+              "block": "0.1",
+              "claim": "The methodological framework relies on establishing an analogous thermal resistance network in series, incorporating convective surface coefficients alongside conductive layers of structural masonry and insulation materials.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "increasing the insulation thickness from zero point zero five meters to zero point one zero meters increases total thermal resistance from two point eight nine to four point fourteen square meters kelvin per watt, resulting in a corresponding reduction of heat flux from six point nine two zero four to four point eight three zero nine watts per square meter.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Literature survey cites source [1] correctly for analyzing heat transfer and insulation thickness.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Recent studies focus on the analysis of heat transfer through building walls and the calculation of optimal insulation thickness for diverse climates [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The paper describes the analytical method used to analyse the one-dimensional, steady-state heat transfer through homogeneous walls and composite walls of buildings"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Source [2] is correctly cited regarding Phase Change Materials reducing thermal load transfer rates.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Phase Change Materials are capable of reducing the thermal load transfer rate between outdoors and indoors and maintaining thermal stability [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Phase Change Materials (PCMs) are capable of reducing the thermal load transfer rate between outdoors and indoors and maintain stability in the indoor temperature when used in building applications."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Comparison of analytical networks with advanced wall models and CAD simulations is supported by source [2].",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "While analytical resistance networks provide rapid baseline estimates, advanced wall models have been created and analyzed through CAD and transient simulations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The wall models have been created and analyzed through Computer Aided Design (CAD) modeling and simulation techniques using Transient Thermal module in ANSYS software."
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Cooling and heating transmission loads calculation via finite-volume procedure is supported by source [3].",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Yearly cooling and heating transmission loads are calculated by an implicit finite-volume procedure and economic present worth analysis [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The yearly cooling and heating transmission loads are calculated by an implicit finite-volume procedure that has been previously validated. These loads are used in an economic model based on the present worth analysis in order to minimize the total cost."
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Overview section introduces building wall heat transfer clearly and accurately.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Controlling heat transfer and managing heat flows in a building has become very important in recent years to maintain optimal indoor environments, ensuring that temperature differentials between the conditioned interior and the external climate are effectively regulated.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "Flow of thermal analysis from indoor air through wall layers to outdoor air.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Underlying concepts correctly state 1D steady-state thermal analysis principles.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "This mini project examines the analytical method used to analyse the one-dimensional, steady-state heat transfer through homogeneous and composite walls, applying fundamental laws of thermodynamics and Fourier's law of thermal conduction.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Types and components section accurately describes series thermal resistances.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "The building envelope wall structure may contain different construction materials, air spaces, and insulation layers arranged in series, each contributing specific thermal resistance values that collectively impede conductive heat fluxes.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Applications section properly links thermal design to comfort and energy efficiency.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Proper thermal insulation design is essential to ensure the thermal comfort of occupants, increase energy efficiency, and support sustainable development across residential and commercial architectural sectors.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Sustainable development goals are correctly connected to energy reduction.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "These engineering measures reduce energy consumption in buildings, save resources, and reduce pollution and carbon dioxide emissions into the atmosphere, thereby aligning modern structural design with global environmental protection goals.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the findings and acknowledges the limitations of the steady-state approach.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "By formulating the total thermal resistance as a series combination of convective film coefficients and conductive solid layers, the analytical model quantifies how material properties dictate building envelope performance.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.1",
+              "claim": "Research indicates that the selection of insulation material and thickness for cavity wall configurations can be analyzed using economic models to minimize total costs based on yearly transmission loads [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The yearly cooling and heating transmission loads are calculated by an implicit finite-volume procedure that has been previously validated. These loads are used in an economic model based on the present worth analysis in order to minimize the total cost."
+            },
+            {
+              "block": "6.1",
+              "claim": "steady-state calculations provide valuable baseline assessments but inherently neglect transient energy storage capabilities that occur during fluctuating diurnal temperature cycles or when phase change materials are integrated into structural walls [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Phase Change Materials (PCMs) are capable of reducing the thermal load transfer rate between outdoors and indoors and maintain stability in the indoor temperature when used in building applications."
+            },
+            {
+              "block": "6.2",
+              "claim": "Future validation efforts would require empirical measurements or advanced transient numerical simulations to capture multidimensional thermal bridging and moisture migration effects [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The wall models have been created and analyzed through Computer Aided Design (CAD) modeling and simulation techniques using Transient Thermal module in ANSYS software."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The model architecture correctly maps the series resistance network for 1D steady-state heat flow.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "This mini project formulates a one-dimensional steady-state heat conduction framework across composite building envelope assemblies using an electrical resistance analogy.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "R(tot) = (1 / h1) + (L(ins) / k(ins)) + R(wall) + (1 / h2)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Section correctly relates total thermal resistance to materials in series, supported by the cited literature.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The total thermal resistance of the composite wall system is determined by evaluating the contributions of different construction materials and insulation layers arranged in series [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The paper describes the analytical method used to analyse the one-dimensional, steady-state heat transfer through homogeneous walls and composite walls of buildings (wall structure may contain different construction materials, air spaces, insulation, etc.)."
+            }
+          ],
+          "findings": []
+        },
+        "s5.6": {
+          "verdict": "pass",
+          "assessment": "Section accurately reports sensitivity findings regarding insulation thickness changes, properly citing source 3.",
+          "claims": [
+            {
+              "block": "5.7",
+              "claim": "Such analytical evaluations of thermal characteristics and transmission loads are used to investigate the impact of thickness on energy performance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Thermal characteristics in the form of yearly transmission loads, and yearly averaged-dynamic R-value, time lag and decrement factor are presented versus insulation thickness."
+            }
+          ],
+          "findings": []
+        },
+        "s5.8": {
+          "verdict": "pass",
+          "assessment": "Section correctly identifies model assumptions, limitations, and the need for advanced transient tools and empirical validation, citing valid sources.",
+          "claims": [
+            {
+              "block": "5.9",
+              "claim": "However, limitations include neglected thermal contact resistance and the inability to capture transient thermal storage effects, which require advanced dynamic simulation modules like ANSYS [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The wall models have been created and analyzed through Computer Aided Design (CAD) modeling and simulation techniques using Transient Thermal module in ANSYS software."
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "Section 3.4 accurately details the structural layers and thermal parameters for the model.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The structural assembly comprises five key operational zones arranged sequentially in the heat flow path.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "The interior ambient boundary exhibits a convective heat transfer coefficient h1 of 10 W/(m\u00b2\u00b7K) under an indoor air temperature Tinf1 of 293.15 K.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "The inner wall core consists of standard structural brick and concrete layers providing a static conductive resistance Rwall of 1.5 m\u00b2\u00b7K/W.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "A variable insulation layer with thermal conductivity kIns of 0.04 W/(m\u00b7K) is applied at initial thickness LIns1 of 0.05 m and increased thickness LIns2 of 0.10 m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "Finally, the external environment operates at an outdoor temperature Tinf2 of 273.15 K with a convective coefficient h2 of 25 W/(m\u00b2\u00b7K).",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Section 4.2 correctly calculates resistance and heat flux values with exact arithmetic.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "The steady-state heat flux q is evaluated by dividing the overall temperature differential between indoor and outdoor ambient spaces by the calculated total thermal resistance.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Illustrative assumptions only.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "1D steady-state heat conduction, constant material properties, uniform surface temperatures.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Inputs: Indoor air temperature Tinf1 = 293.15 K; Outdoor air temperature Tinf2 = 273.15 K; Indoor convective heat transfer coefficient h1 = 10 W/(m\u00b2\u00b7K); Outdoor convective heat transfer coefficient h2 = 25 W/(m\u00b2\u00b7K); Thermal conductivity of insulation kIns = 0.04 W/(m\u00b7K); Initial insulation thickness LIns1 = 0.05 m; Increased insulation thickness LIns2 = 0.1 m; Thermal resistance of structural brick/concrete layers Rwall = 1.5 m\u00b2\u00b7K/W.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Total thermal resistance case 1: Rtot1 = 1 / h1 + LIns1 / kIns + Rwall + 1 / h2 = 1 / 10 + 0.05 / 0.04 + 1.5 + 1 / 25 = 2.89 m\u00b2\u00b7K/W.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Section 4.8 correctly states energy conservation and monotonic resistance behavior under 1D steady-state conditions.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Under steady-state 1D conditions, energy conservation dictates that heat flux remains constant across every interface layer, ensuring that physical resistance increases monotonically with added insulation thickness.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Section 5.0 correctly states model assumptions and the governing steady-state equation.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Educational assumptions are illustrative and distinct from supplied data.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "The model operates under steady-state conditions with uniform surface temperatures and constant material properties.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "When indoor temperature Tinf1 = 293.15 K and outdoor temperature Tinf2 = 273.15 K, the temperature difference drives heat through the wall.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "q = (Tinf1 - Tinf2) / Rtot",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.4": {
+          "verdict": "pass",
+          "assessment": "Section 5.4 correctly interprets baseline thermal resistance and heat flux values.",
+          "claims": [
+            {
+              "block": "5.5",
+              "claim": "The calculated total resistance Rtot1 of 2.89 m2 K/W quantifies the combined thermal impedance of the interior air film, a 50 mm insulation layer, the structural core, and the exterior boundary.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "Under the specified 20 K temperature gradient, the baseline heat flux q1 demonstrates the magnitude of steady-state energy loss through a standard cavity wall assembly before further enhancement.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "A web application for analysis of heat transfer through building walls and calculation of optimal insulation thickness",
+          "authors": [
+            "Paraschiv",
+            "Acomi",
+            "Serban",
+            "Paraschiv"
+          ],
+          "year": 2020,
+          "doi": "10.1016/j.egyr.2020.08.055",
+          "url": "https://doi.org/10.1016/j.egyr.2020.08.055",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": Controlling heat transfer and managing heat flows in a building has become very important in recent years and is essential to ensure the thermal comfort of occupants, increase energy efficiency, and sustainable development. These measures reduce energy consumption in buildings, save resources and money and at the same time reduce pollution and CO2 emissions into the atmosphere, as the severity of the climate increases. The paper describes the analytical method used to analyse the one-dimensional, steady-state heat transfer through homogeneous walls and composite walls of buildings (wall structure may contain different construction materials, air spaces, insulation, etc.).",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Heat Transfer Enhancement in Composite Building Wall using Phase Change Material",
+          "authors": [
+            "Dhanusiya",
+            "Gulati",
+            "Rajasekaran",
+            "Elavarasan",
+            "Balamurugan"
+          ],
+          "year": 2022,
+          "doi": "10.1088/1757-899x/1236/1/012001",
+          "url": "https://doi.org/10.1088/1757-899x/1236/1/012001",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Phase Change Materials (PCMs) are capable of reducing the thermal load transfer rate between outdoors and indoors and maintain stability in the indoor temperature when used in building applications. In this study, a variation of layers of two Bio-PCMs integrated with layers of general construction material and insulation have been analyses discretely as well as in combination. The observations from various models have been compared to draw the result and perceive the best model of a Bio-PCM wall for constructing thermally efficient buildings. The wall models have been created and analyzed through Computer Aided Design (CAD) modeling and simulation techniques using Transient Thermal module in ANSYS software. Coconut fat and Palm fat being highly efficient and easily available Bio-PCMs, are used in this study and attractive results have been obtained from them.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Heat Transfer Characteristics and Optimum Insulation Thickness for Cavity Walls",
+          "authors": [
+            "Al-Sanea",
+            "Zedan",
+            "Al-Ajlan",
+            "Abdul Hadi"
+          ],
+          "year": 2003,
+          "doi": "10.1177/109719603027973",
+          "url": "https://doi.org/10.1177/109719603027973",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The optimum thickness of insulation layers in cavity walls in buildings is determined under steady periodic conditions using the climatic data of Riyadh, Saudi Arabia. Different insulation materials are investigated at different locations in the cavity for a west-facing wall. The yearly cooling and heating transmission loads are calculated by an implicit finite-volume procedure that has been previously validated. These loads are used in an economic model based on the present worth analysis in order to minimize the total cost. Air spaces and insulation layers with different surface conditions and thickness are investigated and compared with the limiting cases with no air space or with no insulation. The results show that the most economical cavity configuration depends on the insulation material used. Under the conditions of the present study, polyurethane board and rock wool are found to be more cost effective when used alongside air spaces, while polystyrene is most cost effective when used with no air space. Among all configurations and insulation materials considered, a 9-cm-thick molded polystyrene layer with no air space is found to be the most economical. Thermal characteristics in the form of yearly transmission loads, and yearly averaged-dynamic R-value, time lag and decrement factor are presented versus insulation thickness.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "40a941452b673949f1c36428321faff423e569921f824514407edf529cb49e91",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "heat-modern.docx",
+    "sha256": "cc4e0b1d467b7ba585f09c72967d04a8827602d7d341ee5f46f4247d1b2dca11",
+    "bookmarks": 14,
+    "links": 37
+  },
+  "heat-classic": {
+    "ok": true,
+    "pages": 14,
+    "warnings": [],
+    "fill": {
+      "9": 95.0,
+      "10": 84.9,
+      "11": 95.3,
+      "12": 95.1,
+      "13": 94.2,
+      "14": 95.0
+    },
+    "underutilizedPages": [
+      10
+    ],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 96.11,
+        "band_coverage_pct": 38.38,
+        "largest_internal_gap_pt": 166.2
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 82.02,
+        "band_coverage_pct": 49.38,
+        "largest_internal_gap_pt": 33.3
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 92.84,
+        "band_coverage_pct": 24.93,
+        "largest_internal_gap_pt": 152.4
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 92.29,
+        "band_coverage_pct": 22.41,
+        "largest_internal_gap_pt": 166.7
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.4,
+        "band_coverage_pct": 38.51,
+        "largest_internal_gap_pt": 121.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 94.51,
+        "band_coverage_pct": 62.47,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 97.52,
+        "band_coverage_pct": 66.39,
+        "largest_internal_gap_pt": 38.9
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 68.16,
+        "band_coverage_pct": 41.58,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 94.98,
+        "band_coverage_pct": 51.99,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 84.93,
+        "band_coverage_pct": 51.74,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 95.3,
+        "band_coverage_pct": 63.53,
+        "largest_internal_gap_pt": 34.0
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 95.07,
+        "band_coverage_pct": 69.73,
+        "largest_internal_gap_pt": 34.0
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 94.15,
+        "band_coverage_pct": 64.08,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 95.01,
+        "band_coverage_pct": 52.23,
+        "largest_internal_gap_pt": 34.7
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Pages with limited content: 10."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "10 calculations or worked formulas were recomputed; 16 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "6 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.36,
+      "metrics": {
+        "pages": 14,
+        "ordinary_body_min_span_pct": 84.93,
+        "ordinary_body_avg_span_pct": 92.89,
+        "ordinary_body_below_85": [
+          10
+        ],
+        "ordinary_body_max_gap_pt": 36.3,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 9.3,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s6.0",
+              "page": 14,
+              "section": "Conclusion",
+              "block": "6.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Literature indicates that the selection of insulation material and thickness for cavity wall configurations can be analyzed using economic models to minimize total costs based on yearly transmission loads [3]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "3.1 Model Architecture",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Analytical methods facilitate the examination of one-dimensional heat transfer through both homogeneous and composite building wall structures [1]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract provides a clear, accurate summary of the report's objectives, methods, and results.",
+          "claims": [
+            {
+              "block": "0.1",
+              "claim": "The methodological framework relies on establishing an analogous thermal resistance network in series, incorporating convective surface coefficients alongside conductive layers of structural masonry and insulation materials.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "increasing the insulation thickness from zero point zero five meters to zero point one zero meters increases total thermal resistance from two point eight nine to four point fourteen square meters kelvin per watt, resulting in a corresponding reduction of heat flux from six point nine two zero four to four point eight three zero nine watts per square meter.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Literature survey cites source [1] correctly for analyzing heat transfer and insulation thickness.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Recent studies focus on the analysis of heat transfer through building walls and the calculation of optimal insulation thickness for diverse climates [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The paper describes the analytical method used to analyse the one-dimensional, steady-state heat transfer through homogeneous walls and composite walls of buildings"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Source [2] is correctly cited regarding Phase Change Materials reducing thermal load transfer rates.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Phase Change Materials are capable of reducing the thermal load transfer rate between outdoors and indoors and maintaining thermal stability [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Phase Change Materials (PCMs) are capable of reducing the thermal load transfer rate between outdoors and indoors and maintain stability in the indoor temperature when used in building applications."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Comparison of analytical networks with advanced wall models and CAD simulations is supported by source [2].",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "While analytical resistance networks provide rapid baseline estimates, advanced wall models have been created and analyzed through CAD and transient simulations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The wall models have been created and analyzed through Computer Aided Design (CAD) modeling and simulation techniques using Transient Thermal module in ANSYS software."
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Cooling and heating transmission loads calculation via finite-volume procedure is supported by source [3].",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Yearly cooling and heating transmission loads are calculated by an implicit finite-volume procedure and economic present worth analysis [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The yearly cooling and heating transmission loads are calculated by an implicit finite-volume procedure that has been previously validated. These loads are used in an economic model based on the present worth analysis in order to minimize the total cost."
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Overview section introduces building wall heat transfer clearly and accurately.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Controlling heat transfer and managing heat flows in a building has become very important in recent years to maintain optimal indoor environments, ensuring that temperature differentials between the conditioned interior and the external climate are effectively regulated.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "Flow of thermal analysis from indoor air through wall layers to outdoor air.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Underlying concepts correctly state 1D steady-state thermal analysis principles.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "This mini project examines the analytical method used to analyse the one-dimensional, steady-state heat transfer through homogeneous and composite walls, applying fundamental laws of thermodynamics and Fourier's law of thermal conduction.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Types and components section accurately describes series thermal resistances.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "The building envelope wall structure may contain different construction materials, air spaces, and insulation layers arranged in series, each contributing specific thermal resistance values that collectively impede conductive heat fluxes.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Applications section properly links thermal design to comfort and energy efficiency.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Proper thermal insulation design is essential to ensure the thermal comfort of occupants, increase energy efficiency, and support sustainable development across residential and commercial architectural sectors.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Sustainable development goals are correctly connected to energy reduction.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "These engineering measures reduce energy consumption in buildings, save resources, and reduce pollution and carbon dioxide emissions into the atmosphere, thereby aligning modern structural design with global environmental protection goals.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the findings and acknowledges the limitations of the steady-state approach.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "By formulating the total thermal resistance as a series combination of convective film coefficients and conductive solid layers, the analytical model quantifies how material properties dictate building envelope performance.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.1",
+              "claim": "Research indicates that the selection of insulation material and thickness for cavity wall configurations can be analyzed using economic models to minimize total costs based on yearly transmission loads [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The yearly cooling and heating transmission loads are calculated by an implicit finite-volume procedure that has been previously validated. These loads are used in an economic model based on the present worth analysis in order to minimize the total cost."
+            },
+            {
+              "block": "6.1",
+              "claim": "steady-state calculations provide valuable baseline assessments but inherently neglect transient energy storage capabilities that occur during fluctuating diurnal temperature cycles or when phase change materials are integrated into structural walls [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Phase Change Materials (PCMs) are capable of reducing the thermal load transfer rate between outdoors and indoors and maintain stability in the indoor temperature when used in building applications."
+            },
+            {
+              "block": "6.2",
+              "claim": "Future validation efforts would require empirical measurements or advanced transient numerical simulations to capture multidimensional thermal bridging and moisture migration effects [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The wall models have been created and analyzed through Computer Aided Design (CAD) modeling and simulation techniques using Transient Thermal module in ANSYS software."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The model architecture correctly maps the series resistance network for 1D steady-state heat flow.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "This mini project formulates a one-dimensional steady-state heat conduction framework across composite building envelope assemblies using an electrical resistance analogy.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "R(tot) = (1 / h1) + (L(ins) / k(ins)) + R(wall) + (1 / h2)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Section correctly relates total thermal resistance to materials in series, supported by the cited literature.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The total thermal resistance of the composite wall system is determined by evaluating the contributions of different construction materials and insulation layers arranged in series [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The paper describes the analytical method used to analyse the one-dimensional, steady-state heat transfer through homogeneous walls and composite walls of buildings (wall structure may contain different construction materials, air spaces, insulation, etc.)."
+            }
+          ],
+          "findings": []
+        },
+        "s5.6": {
+          "verdict": "pass",
+          "assessment": "Section accurately reports sensitivity findings regarding insulation thickness changes, properly citing source 3.",
+          "claims": [
+            {
+              "block": "5.7",
+              "claim": "Such analytical evaluations of thermal characteristics and transmission loads are used to investigate the impact of thickness on energy performance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Thermal characteristics in the form of yearly transmission loads, and yearly averaged-dynamic R-value, time lag and decrement factor are presented versus insulation thickness."
+            }
+          ],
+          "findings": []
+        },
+        "s5.8": {
+          "verdict": "pass",
+          "assessment": "Section correctly identifies model assumptions, limitations, and the need for advanced transient tools and empirical validation, citing valid sources.",
+          "claims": [
+            {
+              "block": "5.9",
+              "claim": "However, limitations include neglected thermal contact resistance and the inability to capture transient thermal storage effects, which require advanced dynamic simulation modules like ANSYS [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The wall models have been created and analyzed through Computer Aided Design (CAD) modeling and simulation techniques using Transient Thermal module in ANSYS software."
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "Section 3.4 accurately details the structural layers and thermal parameters for the model.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The structural assembly comprises five key operational zones arranged sequentially in the heat flow path.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "The interior ambient boundary exhibits a convective heat transfer coefficient h1 of 10 W/(m\u00b2\u00b7K) under an indoor air temperature Tinf1 of 293.15 K.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "The inner wall core consists of standard structural brick and concrete layers providing a static conductive resistance Rwall of 1.5 m\u00b2\u00b7K/W.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "A variable insulation layer with thermal conductivity kIns of 0.04 W/(m\u00b7K) is applied at initial thickness LIns1 of 0.05 m and increased thickness LIns2 of 0.10 m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "Finally, the external environment operates at an outdoor temperature Tinf2 of 273.15 K with a convective coefficient h2 of 25 W/(m\u00b2\u00b7K).",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Section 4.2 correctly calculates resistance and heat flux values with exact arithmetic.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "The steady-state heat flux q is evaluated by dividing the overall temperature differential between indoor and outdoor ambient spaces by the calculated total thermal resistance.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Illustrative assumptions only.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "1D steady-state heat conduction, constant material properties, uniform surface temperatures.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Inputs: Indoor air temperature Tinf1 = 293.15 K; Outdoor air temperature Tinf2 = 273.15 K; Indoor convective heat transfer coefficient h1 = 10 W/(m\u00b2\u00b7K); Outdoor convective heat transfer coefficient h2 = 25 W/(m\u00b2\u00b7K); Thermal conductivity of insulation kIns = 0.04 W/(m\u00b7K); Initial insulation thickness LIns1 = 0.05 m; Increased insulation thickness LIns2 = 0.1 m; Thermal resistance of structural brick/concrete layers Rwall = 1.5 m\u00b2\u00b7K/W.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Total thermal resistance case 1: Rtot1 = 1 / h1 + LIns1 / kIns + Rwall + 1 / h2 = 1 / 10 + 0.05 / 0.04 + 1.5 + 1 / 25 = 2.89 m\u00b2\u00b7K/W.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Section 4.8 correctly states energy conservation and monotonic resistance behavior under 1D steady-state conditions.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Under steady-state 1D conditions, energy conservation dictates that heat flux remains constant across every interface layer, ensuring that physical resistance increases monotonically with added insulation thickness.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Section 5.0 correctly states model assumptions and the governing steady-state equation.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Educational assumptions are illustrative and distinct from supplied data.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "The model operates under steady-state conditions with uniform surface temperatures and constant material properties.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "When indoor temperature Tinf1 = 293.15 K and outdoor temperature Tinf2 = 273.15 K, the temperature difference drives heat through the wall.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "q = (Tinf1 - Tinf2) / Rtot",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.4": {
+          "verdict": "pass",
+          "assessment": "Section 5.4 correctly interprets baseline thermal resistance and heat flux values.",
+          "claims": [
+            {
+              "block": "5.5",
+              "claim": "The calculated total resistance Rtot1 of 2.89 m2 K/W quantifies the combined thermal impedance of the interior air film, a 50 mm insulation layer, the structural core, and the exterior boundary.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "Under the specified 20 K temperature gradient, the baseline heat flux q1 demonstrates the magnitude of steady-state energy loss through a standard cavity wall assembly before further enhancement.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "A web application for analysis of heat transfer through building walls and calculation of optimal insulation thickness",
+          "authors": [
+            "Paraschiv",
+            "Acomi",
+            "Serban",
+            "Paraschiv"
+          ],
+          "year": 2020,
+          "doi": "10.1016/j.egyr.2020.08.055",
+          "url": "https://doi.org/10.1016/j.egyr.2020.08.055",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": Controlling heat transfer and managing heat flows in a building has become very important in recent years and is essential to ensure the thermal comfort of occupants, increase energy efficiency, and sustainable development. These measures reduce energy consumption in buildings, save resources and money and at the same time reduce pollution and CO2 emissions into the atmosphere, as the severity of the climate increases. The paper describes the analytical method used to analyse the one-dimensional, steady-state heat transfer through homogeneous walls and composite walls of buildings (wall structure may contain different construction materials, air spaces, insulation, etc.).",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Heat Transfer Enhancement in Composite Building Wall using Phase Change Material",
+          "authors": [
+            "Dhanusiya",
+            "Gulati",
+            "Rajasekaran",
+            "Elavarasan",
+            "Balamurugan"
+          ],
+          "year": 2022,
+          "doi": "10.1088/1757-899x/1236/1/012001",
+          "url": "https://doi.org/10.1088/1757-899x/1236/1/012001",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Phase Change Materials (PCMs) are capable of reducing the thermal load transfer rate between outdoors and indoors and maintain stability in the indoor temperature when used in building applications. In this study, a variation of layers of two Bio-PCMs integrated with layers of general construction material and insulation have been analyses discretely as well as in combination. The observations from various models have been compared to draw the result and perceive the best model of a Bio-PCM wall for constructing thermally efficient buildings. The wall models have been created and analyzed through Computer Aided Design (CAD) modeling and simulation techniques using Transient Thermal module in ANSYS software. Coconut fat and Palm fat being highly efficient and easily available Bio-PCMs, are used in this study and attractive results have been obtained from them.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Heat Transfer Characteristics and Optimum Insulation Thickness for Cavity Walls",
+          "authors": [
+            "Al-Sanea",
+            "Zedan",
+            "Al-Ajlan",
+            "Abdul Hadi"
+          ],
+          "year": 2003,
+          "doi": "10.1177/109719603027973",
+          "url": "https://doi.org/10.1177/109719603027973",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The optimum thickness of insulation layers in cavity walls in buildings is determined under steady periodic conditions using the climatic data of Riyadh, Saudi Arabia. Different insulation materials are investigated at different locations in the cavity for a west-facing wall. The yearly cooling and heating transmission loads are calculated by an implicit finite-volume procedure that has been previously validated. These loads are used in an economic model based on the present worth analysis in order to minimize the total cost. Air spaces and insulation layers with different surface conditions and thickness are investigated and compared with the limiting cases with no air space or with no insulation. The results show that the most economical cavity configuration depends on the insulation material used. Under the conditions of the present study, polyurethane board and rock wool are found to be more cost effective when used alongside air spaces, while polystyrene is most cost effective when used with no air space. Among all configurations and insulation materials considered, a 9-cm-thick molded polystyrene layer with no air space is found to be the most economical. Thermal characteristics in the form of yearly transmission loads, and yearly averaged-dynamic R-value, time lag and decrement factor are presented versus insulation thickness.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "40a941452b673949f1c36428321faff423e569921f824514407edf529cb49e91",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "heat-classic.docx",
+    "sha256": "53f03b1b0a128628fafdf726fa24bb781cb4776d91248604d67ca1fede9efbbd",
+    "bookmarks": 14,
+    "links": 37
+  },
+  "heat-original": {
+    "ok": true,
+    "pages": 14,
+    "warnings": [],
+    "fill": {
+      "9": 96.0,
+      "10": 83.6,
+      "11": 95.4,
+      "12": 94.2,
+      "13": 95.6,
+      "14": 96.2
+    },
+    "underutilizedPages": [
+      10
+    ],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 41.05,
+        "largest_internal_gap_pt": 144.4
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 80.68,
+        "band_coverage_pct": 49.24,
+        "largest_internal_gap_pt": 24.5
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 27.13,
+        "largest_internal_gap_pt": 191.6
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 54.67,
+        "band_coverage_pct": 16.08,
+        "largest_internal_gap_pt": 103.5
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.99,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 132.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 95.02,
+        "band_coverage_pct": 62.33,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.54,
+        "band_coverage_pct": 49.73,
+        "largest_internal_gap_pt": 13.3
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 66.83,
+        "band_coverage_pct": 41.44,
+        "largest_internal_gap_pt": 33.1
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 96.0,
+        "band_coverage_pct": 51.85,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 83.6,
+        "band_coverage_pct": 51.6,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 95.37,
+        "band_coverage_pct": 64.08,
+        "largest_internal_gap_pt": 32.5
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 94.16,
+        "band_coverage_pct": 69.56,
+        "largest_internal_gap_pt": 25.5
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 95.56,
+        "band_coverage_pct": 63.95,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 96.19,
+        "band_coverage_pct": 52.11,
+        "largest_internal_gap_pt": 29.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Pages with limited content: 10."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "10 calculations or worked formulas were recomputed; 16 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "6 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.36,
+      "metrics": {
+        "pages": 14,
+        "ordinary_body_min_span_pct": 83.6,
+        "ordinary_body_avg_span_pct": 92.94,
+        "ordinary_body_below_85": [
+          10
+        ],
+        "ordinary_body_max_gap_pt": 32.5,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 9.3,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s6.0",
+              "page": 14,
+              "section": "Conclusion",
+              "block": "6.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Literature indicates that the selection of insulation material and thickness for cavity wall configurations can be analyzed using economic models to minimize total costs based on yearly transmission loads [3]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "3.1 Model Architecture",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Analytical methods facilitate the examination of one-dimensional heat transfer through both homogeneous and composite building wall structures [1]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract provides a clear, accurate summary of the report's objectives, methods, and results.",
+          "claims": [
+            {
+              "block": "0.1",
+              "claim": "The methodological framework relies on establishing an analogous thermal resistance network in series, incorporating convective surface coefficients alongside conductive layers of structural masonry and insulation materials.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "increasing the insulation thickness from zero point zero five meters to zero point one zero meters increases total thermal resistance from two point eight nine to four point fourteen square meters kelvin per watt, resulting in a corresponding reduction of heat flux from six point nine two zero four to four point eight three zero nine watts per square meter.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Literature survey cites source [1] correctly for analyzing heat transfer and insulation thickness.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Recent studies focus on the analysis of heat transfer through building walls and the calculation of optimal insulation thickness for diverse climates [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The paper describes the analytical method used to analyse the one-dimensional, steady-state heat transfer through homogeneous walls and composite walls of buildings"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Source [2] is correctly cited regarding Phase Change Materials reducing thermal load transfer rates.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Phase Change Materials are capable of reducing the thermal load transfer rate between outdoors and indoors and maintaining thermal stability [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Phase Change Materials (PCMs) are capable of reducing the thermal load transfer rate between outdoors and indoors and maintain stability in the indoor temperature when used in building applications."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Comparison of analytical networks with advanced wall models and CAD simulations is supported by source [2].",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "While analytical resistance networks provide rapid baseline estimates, advanced wall models have been created and analyzed through CAD and transient simulations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The wall models have been created and analyzed through Computer Aided Design (CAD) modeling and simulation techniques using Transient Thermal module in ANSYS software."
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Cooling and heating transmission loads calculation via finite-volume procedure is supported by source [3].",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Yearly cooling and heating transmission loads are calculated by an implicit finite-volume procedure and economic present worth analysis [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The yearly cooling and heating transmission loads are calculated by an implicit finite-volume procedure that has been previously validated. These loads are used in an economic model based on the present worth analysis in order to minimize the total cost."
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Overview section introduces building wall heat transfer clearly and accurately.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Controlling heat transfer and managing heat flows in a building has become very important in recent years to maintain optimal indoor environments, ensuring that temperature differentials between the conditioned interior and the external climate are effectively regulated.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "Flow of thermal analysis from indoor air through wall layers to outdoor air.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Underlying concepts correctly state 1D steady-state thermal analysis principles.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "This mini project examines the analytical method used to analyse the one-dimensional, steady-state heat transfer through homogeneous and composite walls, applying fundamental laws of thermodynamics and Fourier's law of thermal conduction.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Types and components section accurately describes series thermal resistances.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "The building envelope wall structure may contain different construction materials, air spaces, and insulation layers arranged in series, each contributing specific thermal resistance values that collectively impede conductive heat fluxes.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Applications section properly links thermal design to comfort and energy efficiency.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Proper thermal insulation design is essential to ensure the thermal comfort of occupants, increase energy efficiency, and support sustainable development across residential and commercial architectural sectors.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Sustainable development goals are correctly connected to energy reduction.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "These engineering measures reduce energy consumption in buildings, save resources, and reduce pollution and carbon dioxide emissions into the atmosphere, thereby aligning modern structural design with global environmental protection goals.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the findings and acknowledges the limitations of the steady-state approach.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "By formulating the total thermal resistance as a series combination of convective film coefficients and conductive solid layers, the analytical model quantifies how material properties dictate building envelope performance.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.1",
+              "claim": "Research indicates that the selection of insulation material and thickness for cavity wall configurations can be analyzed using economic models to minimize total costs based on yearly transmission loads [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The yearly cooling and heating transmission loads are calculated by an implicit finite-volume procedure that has been previously validated. These loads are used in an economic model based on the present worth analysis in order to minimize the total cost."
+            },
+            {
+              "block": "6.1",
+              "claim": "steady-state calculations provide valuable baseline assessments but inherently neglect transient energy storage capabilities that occur during fluctuating diurnal temperature cycles or when phase change materials are integrated into structural walls [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Phase Change Materials (PCMs) are capable of reducing the thermal load transfer rate between outdoors and indoors and maintain stability in the indoor temperature when used in building applications."
+            },
+            {
+              "block": "6.2",
+              "claim": "Future validation efforts would require empirical measurements or advanced transient numerical simulations to capture multidimensional thermal bridging and moisture migration effects [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The wall models have been created and analyzed through Computer Aided Design (CAD) modeling and simulation techniques using Transient Thermal module in ANSYS software."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The model architecture correctly maps the series resistance network for 1D steady-state heat flow.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "This mini project formulates a one-dimensional steady-state heat conduction framework across composite building envelope assemblies using an electrical resistance analogy.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "R(tot) = (1 / h1) + (L(ins) / k(ins)) + R(wall) + (1 / h2)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Section correctly relates total thermal resistance to materials in series, supported by the cited literature.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The total thermal resistance of the composite wall system is determined by evaluating the contributions of different construction materials and insulation layers arranged in series [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The paper describes the analytical method used to analyse the one-dimensional, steady-state heat transfer through homogeneous walls and composite walls of buildings (wall structure may contain different construction materials, air spaces, insulation, etc.)."
+            }
+          ],
+          "findings": []
+        },
+        "s5.6": {
+          "verdict": "pass",
+          "assessment": "Section accurately reports sensitivity findings regarding insulation thickness changes, properly citing source 3.",
+          "claims": [
+            {
+              "block": "5.7",
+              "claim": "Such analytical evaluations of thermal characteristics and transmission loads are used to investigate the impact of thickness on energy performance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Thermal characteristics in the form of yearly transmission loads, and yearly averaged-dynamic R-value, time lag and decrement factor are presented versus insulation thickness."
+            }
+          ],
+          "findings": []
+        },
+        "s5.8": {
+          "verdict": "pass",
+          "assessment": "Section correctly identifies model assumptions, limitations, and the need for advanced transient tools and empirical validation, citing valid sources.",
+          "claims": [
+            {
+              "block": "5.9",
+              "claim": "However, limitations include neglected thermal contact resistance and the inability to capture transient thermal storage effects, which require advanced dynamic simulation modules like ANSYS [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The wall models have been created and analyzed through Computer Aided Design (CAD) modeling and simulation techniques using Transient Thermal module in ANSYS software."
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "Section 3.4 accurately details the structural layers and thermal parameters for the model.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The structural assembly comprises five key operational zones arranged sequentially in the heat flow path.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "The interior ambient boundary exhibits a convective heat transfer coefficient h1 of 10 W/(m\u00b2\u00b7K) under an indoor air temperature Tinf1 of 293.15 K.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "The inner wall core consists of standard structural brick and concrete layers providing a static conductive resistance Rwall of 1.5 m\u00b2\u00b7K/W.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "A variable insulation layer with thermal conductivity kIns of 0.04 W/(m\u00b7K) is applied at initial thickness LIns1 of 0.05 m and increased thickness LIns2 of 0.10 m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "Finally, the external environment operates at an outdoor temperature Tinf2 of 273.15 K with a convective coefficient h2 of 25 W/(m\u00b2\u00b7K).",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Section 4.2 correctly calculates resistance and heat flux values with exact arithmetic.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "The steady-state heat flux q is evaluated by dividing the overall temperature differential between indoor and outdoor ambient spaces by the calculated total thermal resistance.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Illustrative assumptions only.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "1D steady-state heat conduction, constant material properties, uniform surface temperatures.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Inputs: Indoor air temperature Tinf1 = 293.15 K; Outdoor air temperature Tinf2 = 273.15 K; Indoor convective heat transfer coefficient h1 = 10 W/(m\u00b2\u00b7K); Outdoor convective heat transfer coefficient h2 = 25 W/(m\u00b2\u00b7K); Thermal conductivity of insulation kIns = 0.04 W/(m\u00b7K); Initial insulation thickness LIns1 = 0.05 m; Increased insulation thickness LIns2 = 0.1 m; Thermal resistance of structural brick/concrete layers Rwall = 1.5 m\u00b2\u00b7K/W.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Total thermal resistance case 1: Rtot1 = 1 / h1 + LIns1 / kIns + Rwall + 1 / h2 = 1 / 10 + 0.05 / 0.04 + 1.5 + 1 / 25 = 2.89 m\u00b2\u00b7K/W.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Section 4.8 correctly states energy conservation and monotonic resistance behavior under 1D steady-state conditions.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Under steady-state 1D conditions, energy conservation dictates that heat flux remains constant across every interface layer, ensuring that physical resistance increases monotonically with added insulation thickness.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Section 5.0 correctly states model assumptions and the governing steady-state equation.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Educational assumptions are illustrative and distinct from supplied data.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "The model operates under steady-state conditions with uniform surface temperatures and constant material properties.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "When indoor temperature Tinf1 = 293.15 K and outdoor temperature Tinf2 = 273.15 K, the temperature difference drives heat through the wall.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "q = (Tinf1 - Tinf2) / Rtot",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.4": {
+          "verdict": "pass",
+          "assessment": "Section 5.4 correctly interprets baseline thermal resistance and heat flux values.",
+          "claims": [
+            {
+              "block": "5.5",
+              "claim": "The calculated total resistance Rtot1 of 2.89 m2 K/W quantifies the combined thermal impedance of the interior air film, a 50 mm insulation layer, the structural core, and the exterior boundary.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "Under the specified 20 K temperature gradient, the baseline heat flux q1 demonstrates the magnitude of steady-state energy loss through a standard cavity wall assembly before further enhancement.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "A web application for analysis of heat transfer through building walls and calculation of optimal insulation thickness",
+          "authors": [
+            "Paraschiv",
+            "Acomi",
+            "Serban",
+            "Paraschiv"
+          ],
+          "year": 2020,
+          "doi": "10.1016/j.egyr.2020.08.055",
+          "url": "https://doi.org/10.1016/j.egyr.2020.08.055",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": Controlling heat transfer and managing heat flows in a building has become very important in recent years and is essential to ensure the thermal comfort of occupants, increase energy efficiency, and sustainable development. These measures reduce energy consumption in buildings, save resources and money and at the same time reduce pollution and CO2 emissions into the atmosphere, as the severity of the climate increases. The paper describes the analytical method used to analyse the one-dimensional, steady-state heat transfer through homogeneous walls and composite walls of buildings (wall structure may contain different construction materials, air spaces, insulation, etc.).",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Heat Transfer Enhancement in Composite Building Wall using Phase Change Material",
+          "authors": [
+            "Dhanusiya",
+            "Gulati",
+            "Rajasekaran",
+            "Elavarasan",
+            "Balamurugan"
+          ],
+          "year": 2022,
+          "doi": "10.1088/1757-899x/1236/1/012001",
+          "url": "https://doi.org/10.1088/1757-899x/1236/1/012001",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Phase Change Materials (PCMs) are capable of reducing the thermal load transfer rate between outdoors and indoors and maintain stability in the indoor temperature when used in building applications. In this study, a variation of layers of two Bio-PCMs integrated with layers of general construction material and insulation have been analyses discretely as well as in combination. The observations from various models have been compared to draw the result and perceive the best model of a Bio-PCM wall for constructing thermally efficient buildings. The wall models have been created and analyzed through Computer Aided Design (CAD) modeling and simulation techniques using Transient Thermal module in ANSYS software. Coconut fat and Palm fat being highly efficient and easily available Bio-PCMs, are used in this study and attractive results have been obtained from them.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Heat Transfer Characteristics and Optimum Insulation Thickness for Cavity Walls",
+          "authors": [
+            "Al-Sanea",
+            "Zedan",
+            "Al-Ajlan",
+            "Abdul Hadi"
+          ],
+          "year": 2003,
+          "doi": "10.1177/109719603027973",
+          "url": "https://doi.org/10.1177/109719603027973",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The optimum thickness of insulation layers in cavity walls in buildings is determined under steady periodic conditions using the climatic data of Riyadh, Saudi Arabia. Different insulation materials are investigated at different locations in the cavity for a west-facing wall. The yearly cooling and heating transmission loads are calculated by an implicit finite-volume procedure that has been previously validated. These loads are used in an economic model based on the present worth analysis in order to minimize the total cost. Air spaces and insulation layers with different surface conditions and thickness are investigated and compared with the limiting cases with no air space or with no insulation. The results show that the most economical cavity configuration depends on the insulation material used. Under the conditions of the present study, polyurethane board and rock wool are found to be more cost effective when used alongside air spaces, while polystyrene is most cost effective when used with no air space. Among all configurations and insulation materials considered, a 9-cm-thick molded polystyrene layer with no air space is found to be the most economical. Thermal characteristics in the form of yearly transmission loads, and yearly averaged-dynamic R-value, time lag and decrement factor are presented versus insulation thickness.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "40a941452b673949f1c36428321faff423e569921f824514407edf529cb49e91",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "heat-original.docx",
+    "sha256": "a4313eb355f6189b0f7eb6b751a1f862f93b95e60a404a40e3da2537a972e476",
+    "bookmarks": 14,
+    "links": 37
+  }
+}

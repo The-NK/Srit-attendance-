@@ -69,7 +69,32 @@ async def traced_gemini(client, base_url, model, api_key, body):
 ai_provider._post_gemini_generate = traced_gemini
 
 import subprocess, hashlib, shutil
-from portal.pdf_engine import checkpoints
+from portal.pdf_engine import checkpoints, provenance
+
+# Diagnostics only: record which plan text carries each unsupported quantity.
+original_uq_init = provenance.UnsupportedQuantity.__init__
+def traced_uq_init(self, missing):
+    original_uq_init(self, missing)
+    try:
+        import inspect as _inspect
+        frame = _inspect.currentframe().f_back
+        while frame and "plan" not in frame.f_locals:
+            frame = frame.f_back
+        plan = frame.f_locals["plan"] if frame else {}
+        values = sorted(missing)
+        lines = [f"MISSING {values}"]
+        groups = [("abstract", plan.get("abstract", []))] + [(n, b) for n, _, b in plan.get("body", [])]
+        for name, group in groups:
+            for block in group:
+                text = json.dumps(block, ensure_ascii=False, default=str)
+                found = [pair for pair in values if pair in provenance.quantities(text.replace('", "', ' | '))]
+                if found:
+                    lines.append(f"[{name}] {found} :: {text[:3000]}")
+        with (root / f"unsupported-{active_case[0]}.txt").open("a", encoding="utf8") as f:
+            f.write("\n".join(lines) + "\n\n")
+    except Exception as exc:
+        print("unsupported trace error", type(exc).__name__, exc, flush=True)
+provenance.UnsupportedQuantity.__init__ = traced_uq_init
 
 shared = Path(r"C:\tmp\srit-v15\checkpoints")
 shared.mkdir(exist_ok=True)

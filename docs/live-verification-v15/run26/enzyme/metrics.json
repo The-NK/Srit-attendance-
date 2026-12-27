@@ -1,0 +1,2210 @@
+{
+  "enzyme-modern": {
+    "ok": true,
+    "pages": 9,
+    "warnings": [],
+    "fill": {
+      "2": 93.0,
+      "3": 93.2,
+      "4": 93.5,
+      "5": 93.3,
+      "6": 93.0,
+      "7": 94.3,
+      "8": 93.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 30.18,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.04,
+        "band_coverage_pct": 71.73,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 93.17,
+        "band_coverage_pct": 69.75,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 93.55,
+        "band_coverage_pct": 67.55,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.26,
+        "band_coverage_pct": 56.82,
+        "largest_internal_gap_pt": 23.6
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 92.99,
+        "band_coverage_pct": 63.86,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 94.3,
+        "band_coverage_pct": 67.99,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 93.26,
+        "band_coverage_pct": 64.35,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 38.37,
+        "largest_internal_gap_pt": 198.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "unassessed",
+          "findings": [
+            "No numerical calculations or equations were available to verify."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "20 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.17,
+      "metrics": {
+        "pages": 9,
+        "ordinary_body_min_span_pct": 92.99,
+        "ordinary_body_avg_span_pct": 93.38,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.3",
+              "category": "unsupported absolute claim",
+              "severity": "major",
+              "message": "Remove or qualify this absolute claim unless supplied evidence establishes it.",
+              "evidence": "Substrate Concentration | Constant H2O2 | Ensures zero-order kinetics during initial velocity"
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.2",
+              "category": "unsupported control claim",
+              "severity": "major",
+              "message": "The proposed controls may reduce confounding, but they do not guarantee that every observation is attributable to the studied factor. Qualify this claim.",
+              "evidence": "The proposed protocol addresses this need by combining controlled kinetic measurements with structured analytical frameworks, ensuring that observed variations in performance reflect true protein stability limits rather than sampling inconsistencies."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.1",
+              "category": "unsupported control claim",
+              "severity": "major",
+              "message": "The proposed controls may reduce confounding, but they do not guarantee that every observation is attributable to the studied factor. Qualify this claim.",
+              "evidence": "Controlled variables include tissue mass, homogenization duration, substrate concentration, and reaction pH, ensuring that observed variations stem strictly from thermal exposure rather than extraneous environmental noise [1]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "4. Objective",
+              "block": "4.1",
+              "category": "unsupported control claim",
+              "severity": "major",
+              "message": "The proposed controls may reduce confounding, but they do not guarantee that every observation is attributable to the studied factor. Qualify this claim.",
+              "evidence": "The objective centers on generating reproducible kinetic curves that accurately represent thermal sensitivity, thereby eliminating ambiguity in educational practicums or exploratory biochemical assays [1]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.3",
+              "category": "unsupported control claim",
+              "severity": "major",
+              "message": "The proposed controls may reduce confounding, but they do not guarantee that every observation is attributable to the studied factor. Qualify this claim.",
+              "evidence": "This methodological constraint ensures that the resulting kinetic profiles reflect purely thermal impacts on enzyme conformation and catalytic turnover."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This case study examines the influence of thermal shifts on the kinetic properties of catalase, a primary antioxidant enzyme responsible for mitigating oxidative stress in biological systems [2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Biological practicums serve a vital pedagogical function by linking empirical laboratory procedures with fundamental biochemical concepts, allowing observers to connect theoretical kinetics directly with physical observations [1]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Published literature indicates that cooling stress induces a measurable reduction in positive catalase activity, ranging between ten to sixty percent depending on the temperature severity, illustrating the vulnerability of cellular antioxidant defenses to environmental perturbations [2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Procedural standardization ensures that identified performance shifts are reproducible across different experimental replicates [1, 2]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Practicum activities are recognized as essential learning experiences that develop cognitive and psychomotor abilities, bridging the gap between abstract biochemical theory and tangible laboratory practice [1]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Controlled variables include tissue mass, homogenization duration, substrate concentration, and reaction pH, ensuring that observed variations stem strictly from thermal exposure rather than extraneous environmental noise [1]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "By addressing these constraints proactively, the methodology provides a reliable foundation for evaluating stress-induced metabolic shifts in plant and animal tissues as supported by foundational antioxidant studies [2]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "4. Objective",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This relationship reflects the broader physiological role of antioxidant systems in mitigating oxidative stress under fluctuating environmental conditions [2]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "4. Objective",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The objective centers on generating reproducible kinetic curves that accurately represent thermal sensitivity, thereby eliminating ambiguity in educational practicums or exploratory biochemical assays [1]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "4. Objective",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The explicit focus on controlled thermal stress aligns with established literature examining how primary antioxidant enzymes indicate cellular resistance to environmental shifts [2]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "It focuses exclusively on establishing a repeatable protocol for educational and preliminary research settings, without extending to in vivo whole-plant physiological monitoring or longitudinal field studies [1]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "While the protocol establishes a comprehensive roadmap for future empirical testing, it does not generate new primary data; all evaluations of enzyme performance rely on theoretical expectations derived from established biochemical principles [2]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "By defining these strict boundaries, the study ensures that subsequent implementations remain manageable, focused, and directly aligned with the foundational concepts of enzyme kinetics and cellular stress responses [1]."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "7.2 Benefits",
+              "block": "6.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The primary benefit of this structured methodology lies in its pedagogical and analytical clarity, reinforcing the link between practical execution and biochemical theory [1]."
+            },
+            {
+              "sectionId": "s7.2",
+              "page": 8,
+              "section": "9. Conclusion",
+              "block": "7.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The integration of pedagogical rigor with biochemical assessment supports more robust knowledge claims regarding enzyme functionality, bridging practical actions with core biological theory [1]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "7.2 Benefits",
+              "block": "6.3",
+              "category": "incorrect citation",
+              "severity": "major",
+              "message": "The abstract of source 1 does not state that the primary benefit of the methodology is pedagogical clarity. It discusses practicum activities generally.",
+              "evidence": "The primary benefit of this structured methodology lies in its pedagogical and analytical clarity, reinforcing the link between practical execution and biochemical theory [1]."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "7.2 Benefits",
+              "block": "6.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The primary benefit of this structured methodology lies in its pedagogical and analytical clarity, reinforcing the link between practical execution and biochemical theory [1]."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "7.2 Benefits",
+              "block": "6.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This methodological rigor helps prevent misinterpretation of stress responses, which is particularly critical when evaluating antioxidant systems subjected to environmental fluctuations [2]."
+            },
+            {
+              "sectionId": "s7.2",
+              "page": 8,
+              "section": "9. Conclusion",
+              "block": "7.3",
+              "category": "incorrect citation",
+              "severity": "major",
+              "message": "The abstract of source 2 does not discuss the utility of standardized assays for distinguishing metabolic responses from artifacts; it focuses on tomato plant variety stress resilience.",
+              "evidence": "Findings from foundational literature indicate that standardized assays are useful for distinguishing metabolic responses from experimental artifacts [2]."
+            },
+            {
+              "sectionId": "s7.2",
+              "page": 8,
+              "section": "9. Conclusion",
+              "block": "7.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Findings from foundational literature indicate that standardized assays are useful for distinguishing metabolic responses from experimental artifacts [2]."
+            },
+            {
+              "sectionId": "s7.2",
+              "page": 8,
+              "section": "9. Conclusion",
+              "block": "7.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The integration of pedagogical rigor with biochemical assessment supports knowledge claims regarding enzyme functionality, bridging practical actions with core biological theory [1]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately frames the proposed thermal protocol and aligns with source [1].",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Educational practicum activities frequently employ enzyme assays to bridge theoretical biochemical concepts with hands-on cognitive and psychomotor skill development, aligning specific procedural execution with core scientific principles [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities. Practicum activities are very important, especially in biology learning. One of the concepts in biology that can be explored through practicum is the activity of the enzyme catalase."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background section adequately covers catalase kinetics, biological practicums, and procedural standardization.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Biological practicums serve a vital pedagogical function by linking empirical laboratory procedures with fundamental biochemical concepts, allowing observers to connect theoretical kinetics directly with physical observations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities. Practicum activities are very important, especially in biology learning. One of the concepts in biology that can be explored through practicum is the activity of the enzyme catalase."
+            },
+            {
+              "block": "2.1",
+              "claim": "Literature indicates that cooling stress induces a measurable reduction in catalase activity, ranging between ten to sixty percent depending on the temperature severity, illustrating the vulnerability of cellular antioxidant defenses to environmental perturbations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Found that under the action of low temperatures, the decrease in positive catalase activity: 10-30% at 10 C and 40-60% at a temperature of 3 C as compared with non-refrigerated plants."
+            },
+            {
+              "block": "2.2",
+              "claim": "Procedural standardization helps ensure that identified performance shifts are reproducible across different experimental replicates [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied. This allows students to link the practicum procedures with the underlying concepts, enabling them to analyze and build their understanding of the effect of temperature on catalase enzyme activity."
+            },
+            {
+              "block": "2.2",
+              "claim": "Procedural standardization helps ensure that identified performance shifts are reproducible across different experimental replicates [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Found that under the action of low temperatures, the decrease in positive catalase activity: 10-30% at 10 C and 40-60% at a temperature of 3 C as compared with non-refrigerated plants."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Case study overview details procedural parameters consistently with the scope.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "Practicum activities are recognized as essential learning experiences that develop cognitive and psychomotor abilities, bridging the gap between abstract biochemical theory and tangible laboratory practice [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities. Practicum activities are very important, especially in biology learning."
+            },
+            {
+              "block": "3.1",
+              "claim": "Controlled variables include tissue mass, homogenization duration, substrate concentration, and reaction pH, helping to manage extraneous environmental noise during thermal exposure [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied."
+            },
+            {
+              "block": "3.2",
+              "claim": "By addressing these constraints proactively, the methodology provides a structured approach for evaluating stress-induced metabolic shifts in plant and animal tissues as discussed in foundational antioxidant studies [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors. Catalase - a primary antioxidant enzymes."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Objectives and hypotheses are clearly stated and properly bounded.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "This relationship reflects aspects of the physiological role of antioxidant systems under fluctuating environmental conditions [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors."
+            },
+            {
+              "block": "4.1",
+              "claim": "The objective centers on generating reproducible kinetic curves that represent thermal sensitivity, thereby addressing ambiguity in educational practicums or exploratory biochemical assays [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study aims to analyze the practicum worksheet on catalase enzyme activity, specifically focusing on the effect of temperature on catalase activity."
+            },
+            {
+              "block": "4.1",
+              "claim": "The explicit focus on controlled thermal stress aligns with literature examining how primary antioxidant enzymes indicate cellular resistance to environmental shifts [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Her change may serve as an indicator of plant resistance to stress."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Scope and limitations correctly confine the protocol to proposal status without claiming empirical results.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "It focuses on establishing a repeatable protocol for educational and preliminary research settings, without extending to in vivo whole-plant physiological monitoring or longitudinal field studies [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied."
+            },
+            {
+              "block": "4.4",
+              "claim": "While the protocol establishes a roadmap for future empirical testing, it does not generate new primary data; evaluations of enzyme performance rely on theoretical expectations derived from established biochemical principles [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors."
+            },
+            {
+              "block": "4.4",
+              "claim": "By defining these boundaries, the study helps ensure that subsequent implementations remain manageable, focused, and aligned with foundational concepts of enzyme kinetics and cellular stress responses [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly identifies that it proposes a protocol rather than reporting empirical results and aligns with the sources provided.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "As catalase acts as a primary antioxidant enzyme protecting cells against oxidative stress [2],",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Catalase - a primary antioxidant enzymes. Her change may serve as an indicator of plant resistance to stress."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Technical mitigations are logically grounded and consistent with the proposed experimental limitations.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Biological tissues extracted from plant varieties such as Podarochnyi or Patrice exhibit inherent physiological differences that can confound kinetic measurements if sampling frames are inconsistent [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The object of investigation used 24- and 27-day-old tomato plant varieties Podarochnyi, Patrice, Volgogradskyi."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Section accurately outlines a methodological framework for a proposed experiment, referencing cited educational and biochemical contexts appropriately.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This case study proposes a systematic experimental protocol to evaluate how varying temperatures influence catalase activity, drawing upon theoretical frameworks established in biochemical education [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study aims to analyze the practicum worksheet on catalase enzyme activity, specifically focusing on the effect of temperature on catalase activity. ... The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied."
+            },
+            {
+              "block": "5.0",
+              "claim": "The methodology requires standardized tissue sampling frames to ensure consistency, matching the precautions necessary for assessing plant antioxidant responses under stress [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors. Catalase - a primary antioxidant enzymes. Her change may serve as an indicator of plant resistance to stress."
+            },
+            {
+              "block": "5.3",
+              "claim": "This structured progression prevents procedural drift between successive trials and aligns with educational practicum reconstructions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied."
+            }
+          ],
+          "findings": []
+        },
+        "s6.2": {
+          "verdict": "pass",
+          "assessment": "The section effectively summarizes the benefits of standardized methodology as described in the sources and scope.",
+          "claims": [
+            {
+              "block": "6.3",
+              "claim": "The primary benefit of this structured methodology lies in its attempt to reinforce the link between practical execution and biochemical theory [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied. This allows students to link the practicum procedures with the underlying concepts"
+            }
+          ],
+          "findings": []
+        },
+        "s7.2": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately synthesizes the objectives and constraints of the proposed protocol without overstating the results.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "The pedagogical approach supports student efforts to bridge practical actions with core biological theory [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This allows students to link the practicum procedures with the underlying concepts, enabling them to analyze and build their understanding of the effect of temperature on catalase enzyme activity."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "ANALYSIS AND RECONSTRUCTION OF THE PRACTICUM WORKSHEET 'THE EFFECT OF TEMPERATURE ON CATALASE ENZYME ACTIVITY",
+          "authors": [
+            "Damayanti",
+            "Suhara",
+            "Supriatno",
+            "Amprasto"
+          ],
+          "year": 2024,
+          "doi": "10.32699/spektra.v10i2.7787",
+          "url": "https://doi.org/10.32699/spektra.v10i2.7787",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities. Practicum activities are very important, especially in biology learning. One of the concepts in biology that can be explored through practicum is the activity of the enzyme catalase. This study aims to analyze the practicum worksheet on catalase enzyme activity, specifically focusing on the effect of temperature on catalase activity. The analysis is conducted using Novak & Gowin's vee diagram, which includes focus question, object/event, theory/concept, record/transformation, and knowledge claim. The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied. This allows students to link the practicum procedures with the underlying concepts, enabling them to analyze and build their understanding of the effect of temperature on catalase enzyme activity.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "EFFECT ON 6-BAP CATALASE ACTIVITY IN TOMATO PLANTS UNDER CONDITIONS OF TEMPERATURE STRESS",
+          "authors": [
+            "Kolmykova",
+            "Klokova",
+            "Sharkaeva"
+          ],
+          "year": 2015,
+          "doi": "10.17816/snv20152129",
+          "url": "https://doi.org/10.17816/snv20152129",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors. Catalase - a primary antioxidant enzymes. Her change may serve as an indicator of plant resistance to stress. Studied catalase activity in tomato plants of different varieties under the action of low temperatures and cytokinin 6-BAP preparation. The object of investigation used 24- and 27-day-old tomato plant varieties Podarochnyi, Patrice, Volgogradskyi. Found that under the action of low temperatures, the decrease in positive catalase activity: 10-30% at 10 C and 40-60% at a temperature of 3 C as compared with non-refrigerated plants. Less resistant to hyperthermia were plant varieties Patrice. With increasing length of vegetation at a temperature of 25 C in 27-day-old tomato plants resulted in a minor increase in the activity of the enzyme. After the end of the cooling observed recovery of enzyme activity only at grades Podarochnyi and Patrice. This indicates that the indicated tomato varieties possess a high ability to restore metabolic processes. Using 6-regulator cytokinin BAP increased catalase activity in tomato plants as prolonged or momentary cooling. Especially responsive to the drug were plant varieties Patrice and Volgogradskyi. And 6-BAP helped repair catalase activity in 27-day-old plants in the aftereffect of cold stress. Were more sensitive plant varieties Podarochnyi.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "d29e4081cf3cd5b2bb344e9c513528154d85f3ae42191949318e525e5dd7b2bf",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "enzyme-modern.docx",
+    "sha256": "39af2a50999f1ce29b2b154990f2a8c471a105078c804b6a63037b6a202116dd",
+    "bookmarks": 9,
+    "links": 2
+  },
+  "enzyme-classic": {
+    "ok": true,
+    "pages": 9,
+    "warnings": [],
+    "fill": {
+      "2": 93.9,
+      "3": 94.5,
+      "4": 95.2,
+      "5": 94.9,
+      "6": 95.0,
+      "7": 95.9,
+      "8": 94.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.94,
+        "band_coverage_pct": 69.86,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 94.55,
+        "band_coverage_pct": 67.92,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 95.19,
+        "band_coverage_pct": 65.75,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 94.89,
+        "band_coverage_pct": 55.21,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 94.98,
+        "band_coverage_pct": 62.12,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 95.88,
+        "band_coverage_pct": 66.19,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 94.27,
+        "band_coverage_pct": 62.6,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 37.22,
+        "largest_internal_gap_pt": 214.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "unassessed",
+          "findings": [
+            "No numerical calculations or equations were available to verify."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "20 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.17,
+      "metrics": {
+        "pages": 9,
+        "ordinary_body_min_span_pct": 93.94,
+        "ordinary_body_avg_span_pct": 94.9,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.3",
+              "category": "unsupported absolute claim",
+              "severity": "major",
+              "message": "Remove or qualify this absolute claim unless supplied evidence establishes it.",
+              "evidence": "Substrate Concentration | Constant H2O2 | Ensures zero-order kinetics during initial velocity"
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.2",
+              "category": "unsupported control claim",
+              "severity": "major",
+              "message": "The proposed controls may reduce confounding, but they do not guarantee that every observation is attributable to the studied factor. Qualify this claim.",
+              "evidence": "The proposed protocol addresses this need by combining controlled kinetic measurements with structured analytical frameworks, ensuring that observed variations in performance reflect true protein stability limits rather than sampling inconsistencies."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.1",
+              "category": "unsupported control claim",
+              "severity": "major",
+              "message": "The proposed controls may reduce confounding, but they do not guarantee that every observation is attributable to the studied factor. Qualify this claim.",
+              "evidence": "Controlled variables include tissue mass, homogenization duration, substrate concentration, and reaction pH, ensuring that observed variations stem strictly from thermal exposure rather than extraneous environmental noise [1]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "4. Objective",
+              "block": "4.1",
+              "category": "unsupported control claim",
+              "severity": "major",
+              "message": "The proposed controls may reduce confounding, but they do not guarantee that every observation is attributable to the studied factor. Qualify this claim.",
+              "evidence": "The objective centers on generating reproducible kinetic curves that accurately represent thermal sensitivity, thereby eliminating ambiguity in educational practicums or exploratory biochemical assays [1]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.3",
+              "category": "unsupported control claim",
+              "severity": "major",
+              "message": "The proposed controls may reduce confounding, but they do not guarantee that every observation is attributable to the studied factor. Qualify this claim.",
+              "evidence": "This methodological constraint ensures that the resulting kinetic profiles reflect purely thermal impacts on enzyme conformation and catalytic turnover."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This case study examines the influence of thermal shifts on the kinetic properties of catalase, a primary antioxidant enzyme responsible for mitigating oxidative stress in biological systems [2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Biological practicums serve a vital pedagogical function by linking empirical laboratory procedures with fundamental biochemical concepts, allowing observers to connect theoretical kinetics directly with physical observations [1]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Published literature indicates that cooling stress induces a measurable reduction in positive catalase activity, ranging between ten to sixty percent depending on the temperature severity, illustrating the vulnerability of cellular antioxidant defenses to environmental perturbations [2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Procedural standardization ensures that identified performance shifts are reproducible across different experimental replicates [1, 2]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Practicum activities are recognized as essential learning experiences that develop cognitive and psychomotor abilities, bridging the gap between abstract biochemical theory and tangible laboratory practice [1]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Controlled variables include tissue mass, homogenization duration, substrate concentration, and reaction pH, ensuring that observed variations stem strictly from thermal exposure rather than extraneous environmental noise [1]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "By addressing these constraints proactively, the methodology provides a reliable foundation for evaluating stress-induced metabolic shifts in plant and animal tissues as supported by foundational antioxidant studies [2]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "4. Objective",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This relationship reflects the broader physiological role of antioxidant systems in mitigating oxidative stress under fluctuating environmental conditions [2]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "4. Objective",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The objective centers on generating reproducible kinetic curves that accurately represent thermal sensitivity, thereby eliminating ambiguity in educational practicums or exploratory biochemical assays [1]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "4. Objective",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The explicit focus on controlled thermal stress aligns with established literature examining how primary antioxidant enzymes indicate cellular resistance to environmental shifts [2]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "It focuses exclusively on establishing a repeatable protocol for educational and preliminary research settings, without extending to in vivo whole-plant physiological monitoring or longitudinal field studies [1]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "While the protocol establishes a comprehensive roadmap for future empirical testing, it does not generate new primary data; all evaluations of enzyme performance rely on theoretical expectations derived from established biochemical principles [2]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "By defining these strict boundaries, the study ensures that subsequent implementations remain manageable, focused, and directly aligned with the foundational concepts of enzyme kinetics and cellular stress responses [1]."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "7.2 Benefits",
+              "block": "6.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The primary benefit of this structured methodology lies in its pedagogical and analytical clarity, reinforcing the link between practical execution and biochemical theory [1]."
+            },
+            {
+              "sectionId": "s7.2",
+              "page": 8,
+              "section": "9. Conclusion",
+              "block": "7.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The integration of pedagogical rigor with biochemical assessment supports more robust knowledge claims regarding enzyme functionality, bridging practical actions with core biological theory [1]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "7.2 Benefits",
+              "block": "6.3",
+              "category": "incorrect citation",
+              "severity": "major",
+              "message": "The abstract of source 1 does not state that the primary benefit of the methodology is pedagogical clarity. It discusses practicum activities generally.",
+              "evidence": "The primary benefit of this structured methodology lies in its pedagogical and analytical clarity, reinforcing the link between practical execution and biochemical theory [1]."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "7.2 Benefits",
+              "block": "6.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The primary benefit of this structured methodology lies in its pedagogical and analytical clarity, reinforcing the link between practical execution and biochemical theory [1]."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "7.2 Benefits",
+              "block": "6.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This methodological rigor helps prevent misinterpretation of stress responses, which is particularly critical when evaluating antioxidant systems subjected to environmental fluctuations [2]."
+            },
+            {
+              "sectionId": "s7.2",
+              "page": 8,
+              "section": "9. Conclusion",
+              "block": "7.3",
+              "category": "incorrect citation",
+              "severity": "major",
+              "message": "The abstract of source 2 does not discuss the utility of standardized assays for distinguishing metabolic responses from artifacts; it focuses on tomato plant variety stress resilience.",
+              "evidence": "Findings from foundational literature indicate that standardized assays are useful for distinguishing metabolic responses from experimental artifacts [2]."
+            },
+            {
+              "sectionId": "s7.2",
+              "page": 8,
+              "section": "9. Conclusion",
+              "block": "7.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Findings from foundational literature indicate that standardized assays are useful for distinguishing metabolic responses from experimental artifacts [2]."
+            },
+            {
+              "sectionId": "s7.2",
+              "page": 8,
+              "section": "9. Conclusion",
+              "block": "7.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The integration of pedagogical rigor with biochemical assessment supports knowledge claims regarding enzyme functionality, bridging practical actions with core biological theory [1]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately frames the proposed thermal protocol and aligns with source [1].",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Educational practicum activities frequently employ enzyme assays to bridge theoretical biochemical concepts with hands-on cognitive and psychomotor skill development, aligning specific procedural execution with core scientific principles [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities. Practicum activities are very important, especially in biology learning. One of the concepts in biology that can be explored through practicum is the activity of the enzyme catalase."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background section adequately covers catalase kinetics, biological practicums, and procedural standardization.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Biological practicums serve a vital pedagogical function by linking empirical laboratory procedures with fundamental biochemical concepts, allowing observers to connect theoretical kinetics directly with physical observations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities. Practicum activities are very important, especially in biology learning. One of the concepts in biology that can be explored through practicum is the activity of the enzyme catalase."
+            },
+            {
+              "block": "2.1",
+              "claim": "Literature indicates that cooling stress induces a measurable reduction in catalase activity, ranging between ten to sixty percent depending on the temperature severity, illustrating the vulnerability of cellular antioxidant defenses to environmental perturbations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Found that under the action of low temperatures, the decrease in positive catalase activity: 10-30% at 10 C and 40-60% at a temperature of 3 C as compared with non-refrigerated plants."
+            },
+            {
+              "block": "2.2",
+              "claim": "Procedural standardization helps ensure that identified performance shifts are reproducible across different experimental replicates [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied. This allows students to link the practicum procedures with the underlying concepts, enabling them to analyze and build their understanding of the effect of temperature on catalase enzyme activity."
+            },
+            {
+              "block": "2.2",
+              "claim": "Procedural standardization helps ensure that identified performance shifts are reproducible across different experimental replicates [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Found that under the action of low temperatures, the decrease in positive catalase activity: 10-30% at 10 C and 40-60% at a temperature of 3 C as compared with non-refrigerated plants."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Case study overview details procedural parameters consistently with the scope.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "Practicum activities are recognized as essential learning experiences that develop cognitive and psychomotor abilities, bridging the gap between abstract biochemical theory and tangible laboratory practice [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities. Practicum activities are very important, especially in biology learning."
+            },
+            {
+              "block": "3.1",
+              "claim": "Controlled variables include tissue mass, homogenization duration, substrate concentration, and reaction pH, helping to manage extraneous environmental noise during thermal exposure [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied."
+            },
+            {
+              "block": "3.2",
+              "claim": "By addressing these constraints proactively, the methodology provides a structured approach for evaluating stress-induced metabolic shifts in plant and animal tissues as discussed in foundational antioxidant studies [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors. Catalase - a primary antioxidant enzymes."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Objectives and hypotheses are clearly stated and properly bounded.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "This relationship reflects aspects of the physiological role of antioxidant systems under fluctuating environmental conditions [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors."
+            },
+            {
+              "block": "4.1",
+              "claim": "The objective centers on generating reproducible kinetic curves that represent thermal sensitivity, thereby addressing ambiguity in educational practicums or exploratory biochemical assays [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study aims to analyze the practicum worksheet on catalase enzyme activity, specifically focusing on the effect of temperature on catalase activity."
+            },
+            {
+              "block": "4.1",
+              "claim": "The explicit focus on controlled thermal stress aligns with literature examining how primary antioxidant enzymes indicate cellular resistance to environmental shifts [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Her change may serve as an indicator of plant resistance to stress."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Scope and limitations correctly confine the protocol to proposal status without claiming empirical results.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "It focuses on establishing a repeatable protocol for educational and preliminary research settings, without extending to in vivo whole-plant physiological monitoring or longitudinal field studies [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied."
+            },
+            {
+              "block": "4.4",
+              "claim": "While the protocol establishes a roadmap for future empirical testing, it does not generate new primary data; evaluations of enzyme performance rely on theoretical expectations derived from established biochemical principles [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors."
+            },
+            {
+              "block": "4.4",
+              "claim": "By defining these boundaries, the study helps ensure that subsequent implementations remain manageable, focused, and aligned with foundational concepts of enzyme kinetics and cellular stress responses [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly identifies that it proposes a protocol rather than reporting empirical results and aligns with the sources provided.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "As catalase acts as a primary antioxidant enzyme protecting cells against oxidative stress [2],",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Catalase - a primary antioxidant enzymes. Her change may serve as an indicator of plant resistance to stress."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Technical mitigations are logically grounded and consistent with the proposed experimental limitations.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Biological tissues extracted from plant varieties such as Podarochnyi or Patrice exhibit inherent physiological differences that can confound kinetic measurements if sampling frames are inconsistent [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The object of investigation used 24- and 27-day-old tomato plant varieties Podarochnyi, Patrice, Volgogradskyi."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Section accurately outlines a methodological framework for a proposed experiment, referencing cited educational and biochemical contexts appropriately.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This case study proposes a systematic experimental protocol to evaluate how varying temperatures influence catalase activity, drawing upon theoretical frameworks established in biochemical education [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study aims to analyze the practicum worksheet on catalase enzyme activity, specifically focusing on the effect of temperature on catalase activity. ... The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied."
+            },
+            {
+              "block": "5.0",
+              "claim": "The methodology requires standardized tissue sampling frames to ensure consistency, matching the precautions necessary for assessing plant antioxidant responses under stress [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors. Catalase - a primary antioxidant enzymes. Her change may serve as an indicator of plant resistance to stress."
+            },
+            {
+              "block": "5.3",
+              "claim": "This structured progression prevents procedural drift between successive trials and aligns with educational practicum reconstructions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied."
+            }
+          ],
+          "findings": []
+        },
+        "s6.2": {
+          "verdict": "pass",
+          "assessment": "The section effectively summarizes the benefits of standardized methodology as described in the sources and scope.",
+          "claims": [
+            {
+              "block": "6.3",
+              "claim": "The primary benefit of this structured methodology lies in its attempt to reinforce the link between practical execution and biochemical theory [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied. This allows students to link the practicum procedures with the underlying concepts"
+            }
+          ],
+          "findings": []
+        },
+        "s7.2": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately synthesizes the objectives and constraints of the proposed protocol without overstating the results.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "The pedagogical approach supports student efforts to bridge practical actions with core biological theory [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This allows students to link the practicum procedures with the underlying concepts, enabling them to analyze and build their understanding of the effect of temperature on catalase enzyme activity."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "ANALYSIS AND RECONSTRUCTION OF THE PRACTICUM WORKSHEET 'THE EFFECT OF TEMPERATURE ON CATALASE ENZYME ACTIVITY",
+          "authors": [
+            "Damayanti",
+            "Suhara",
+            "Supriatno",
+            "Amprasto"
+          ],
+          "year": 2024,
+          "doi": "10.32699/spektra.v10i2.7787",
+          "url": "https://doi.org/10.32699/spektra.v10i2.7787",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities. Practicum activities are very important, especially in biology learning. One of the concepts in biology that can be explored through practicum is the activity of the enzyme catalase. This study aims to analyze the practicum worksheet on catalase enzyme activity, specifically focusing on the effect of temperature on catalase activity. The analysis is conducted using Novak & Gowin's vee diagram, which includes focus question, object/event, theory/concept, record/transformation, and knowledge claim. The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied. This allows students to link the practicum procedures with the underlying concepts, enabling them to analyze and build their understanding of the effect of temperature on catalase enzyme activity.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "EFFECT ON 6-BAP CATALASE ACTIVITY IN TOMATO PLANTS UNDER CONDITIONS OF TEMPERATURE STRESS",
+          "authors": [
+            "Kolmykova",
+            "Klokova",
+            "Sharkaeva"
+          ],
+          "year": 2015,
+          "doi": "10.17816/snv20152129",
+          "url": "https://doi.org/10.17816/snv20152129",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors. Catalase - a primary antioxidant enzymes. Her change may serve as an indicator of plant resistance to stress. Studied catalase activity in tomato plants of different varieties under the action of low temperatures and cytokinin 6-BAP preparation. The object of investigation used 24- and 27-day-old tomato plant varieties Podarochnyi, Patrice, Volgogradskyi. Found that under the action of low temperatures, the decrease in positive catalase activity: 10-30% at 10 C and 40-60% at a temperature of 3 C as compared with non-refrigerated plants. Less resistant to hyperthermia were plant varieties Patrice. With increasing length of vegetation at a temperature of 25 C in 27-day-old tomato plants resulted in a minor increase in the activity of the enzyme. After the end of the cooling observed recovery of enzyme activity only at grades Podarochnyi and Patrice. This indicates that the indicated tomato varieties possess a high ability to restore metabolic processes. Using 6-regulator cytokinin BAP increased catalase activity in tomato plants as prolonged or momentary cooling. Especially responsive to the drug were plant varieties Patrice and Volgogradskyi. And 6-BAP helped repair catalase activity in 27-day-old plants in the aftereffect of cold stress. Were more sensitive plant varieties Podarochnyi.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "d29e4081cf3cd5b2bb344e9c513528154d85f3ae42191949318e525e5dd7b2bf",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "enzyme-classic.docx",
+    "sha256": "a0bc526e1f34d3dce333ea7736482c87ff59845f950b2e2d8444207496742fee",
+    "bookmarks": 9,
+    "links": 2
+  },
+  "enzyme-original": {
+    "ok": true,
+    "pages": 9,
+    "warnings": [],
+    "fill": {
+      "2": 92.2,
+      "3": 95.3,
+      "4": 96.2,
+      "5": 95.9,
+      "6": 96.3,
+      "7": 96.8,
+      "8": 94.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.17,
+        "band_coverage_pct": 67.53,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 95.26,
+        "band_coverage_pct": 67.78,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 96.18,
+        "band_coverage_pct": 65.62,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 95.87,
+        "band_coverage_pct": 55.07,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 96.32,
+        "band_coverage_pct": 61.99,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 96.83,
+        "band_coverage_pct": 66.05,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 94.63,
+        "band_coverage_pct": 62.47,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 37.11,
+        "largest_internal_gap_pt": 230.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "unassessed",
+          "findings": [
+            "No numerical calculations or equations were available to verify."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "20 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.17,
+      "metrics": {
+        "pages": 9,
+        "ordinary_body_min_span_pct": 92.17,
+        "ordinary_body_avg_span_pct": 95.44,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.3",
+              "category": "unsupported absolute claim",
+              "severity": "major",
+              "message": "Remove or qualify this absolute claim unless supplied evidence establishes it.",
+              "evidence": "Substrate Concentration | Constant H2O2 | Ensures zero-order kinetics during initial velocity"
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.2",
+              "category": "unsupported control claim",
+              "severity": "major",
+              "message": "The proposed controls may reduce confounding, but they do not guarantee that every observation is attributable to the studied factor. Qualify this claim.",
+              "evidence": "The proposed protocol addresses this need by combining controlled kinetic measurements with structured analytical frameworks, ensuring that observed variations in performance reflect true protein stability limits rather than sampling inconsistencies."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.1",
+              "category": "unsupported control claim",
+              "severity": "major",
+              "message": "The proposed controls may reduce confounding, but they do not guarantee that every observation is attributable to the studied factor. Qualify this claim.",
+              "evidence": "Controlled variables include tissue mass, homogenization duration, substrate concentration, and reaction pH, ensuring that observed variations stem strictly from thermal exposure rather than extraneous environmental noise [1]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "4. Objective",
+              "block": "4.1",
+              "category": "unsupported control claim",
+              "severity": "major",
+              "message": "The proposed controls may reduce confounding, but they do not guarantee that every observation is attributable to the studied factor. Qualify this claim.",
+              "evidence": "The objective centers on generating reproducible kinetic curves that accurately represent thermal sensitivity, thereby eliminating ambiguity in educational practicums or exploratory biochemical assays [1]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.3",
+              "category": "unsupported control claim",
+              "severity": "major",
+              "message": "The proposed controls may reduce confounding, but they do not guarantee that every observation is attributable to the studied factor. Qualify this claim.",
+              "evidence": "This methodological constraint ensures that the resulting kinetic profiles reflect purely thermal impacts on enzyme conformation and catalytic turnover."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This case study examines the influence of thermal shifts on the kinetic properties of catalase, a primary antioxidant enzyme responsible for mitigating oxidative stress in biological systems [2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Biological practicums serve a vital pedagogical function by linking empirical laboratory procedures with fundamental biochemical concepts, allowing observers to connect theoretical kinetics directly with physical observations [1]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Published literature indicates that cooling stress induces a measurable reduction in positive catalase activity, ranging between ten to sixty percent depending on the temperature severity, illustrating the vulnerability of cellular antioxidant defenses to environmental perturbations [2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Procedural standardization ensures that identified performance shifts are reproducible across different experimental replicates [1, 2]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Practicum activities are recognized as essential learning experiences that develop cognitive and psychomotor abilities, bridging the gap between abstract biochemical theory and tangible laboratory practice [1]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Controlled variables include tissue mass, homogenization duration, substrate concentration, and reaction pH, ensuring that observed variations stem strictly from thermal exposure rather than extraneous environmental noise [1]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "By addressing these constraints proactively, the methodology provides a reliable foundation for evaluating stress-induced metabolic shifts in plant and animal tissues as supported by foundational antioxidant studies [2]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "4. Objective",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This relationship reflects the broader physiological role of antioxidant systems in mitigating oxidative stress under fluctuating environmental conditions [2]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "4. Objective",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The objective centers on generating reproducible kinetic curves that accurately represent thermal sensitivity, thereby eliminating ambiguity in educational practicums or exploratory biochemical assays [1]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "4. Objective",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The explicit focus on controlled thermal stress aligns with established literature examining how primary antioxidant enzymes indicate cellular resistance to environmental shifts [2]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "It focuses exclusively on establishing a repeatable protocol for educational and preliminary research settings, without extending to in vivo whole-plant physiological monitoring or longitudinal field studies [1]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "While the protocol establishes a comprehensive roadmap for future empirical testing, it does not generate new primary data; all evaluations of enzyme performance rely on theoretical expectations derived from established biochemical principles [2]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "By defining these strict boundaries, the study ensures that subsequent implementations remain manageable, focused, and directly aligned with the foundational concepts of enzyme kinetics and cellular stress responses [1]."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "7.2 Benefits",
+              "block": "6.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The primary benefit of this structured methodology lies in its pedagogical and analytical clarity, reinforcing the link between practical execution and biochemical theory [1]."
+            },
+            {
+              "sectionId": "s7.2",
+              "page": 8,
+              "section": "9. Conclusion",
+              "block": "7.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The integration of pedagogical rigor with biochemical assessment supports more robust knowledge claims regarding enzyme functionality, bridging practical actions with core biological theory [1]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "7.2 Benefits",
+              "block": "6.3",
+              "category": "incorrect citation",
+              "severity": "major",
+              "message": "The abstract of source 1 does not state that the primary benefit of the methodology is pedagogical clarity. It discusses practicum activities generally.",
+              "evidence": "The primary benefit of this structured methodology lies in its pedagogical and analytical clarity, reinforcing the link between practical execution and biochemical theory [1]."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "7.2 Benefits",
+              "block": "6.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The primary benefit of this structured methodology lies in its pedagogical and analytical clarity, reinforcing the link between practical execution and biochemical theory [1]."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "7.2 Benefits",
+              "block": "6.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This methodological rigor helps prevent misinterpretation of stress responses, which is particularly critical when evaluating antioxidant systems subjected to environmental fluctuations [2]."
+            },
+            {
+              "sectionId": "s7.2",
+              "page": 8,
+              "section": "9. Conclusion",
+              "block": "7.3",
+              "category": "incorrect citation",
+              "severity": "major",
+              "message": "The abstract of source 2 does not discuss the utility of standardized assays for distinguishing metabolic responses from artifacts; it focuses on tomato plant variety stress resilience.",
+              "evidence": "Findings from foundational literature indicate that standardized assays are useful for distinguishing metabolic responses from experimental artifacts [2]."
+            },
+            {
+              "sectionId": "s7.2",
+              "page": 8,
+              "section": "9. Conclusion",
+              "block": "7.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Findings from foundational literature indicate that standardized assays are useful for distinguishing metabolic responses from experimental artifacts [2]."
+            },
+            {
+              "sectionId": "s7.2",
+              "page": 8,
+              "section": "9. Conclusion",
+              "block": "7.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The integration of pedagogical rigor with biochemical assessment supports knowledge claims regarding enzyme functionality, bridging practical actions with core biological theory [1]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately frames the proposed thermal protocol and aligns with source [1].",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Educational practicum activities frequently employ enzyme assays to bridge theoretical biochemical concepts with hands-on cognitive and psychomotor skill development, aligning specific procedural execution with core scientific principles [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities. Practicum activities are very important, especially in biology learning. One of the concepts in biology that can be explored through practicum is the activity of the enzyme catalase."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background section adequately covers catalase kinetics, biological practicums, and procedural standardization.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Biological practicums serve a vital pedagogical function by linking empirical laboratory procedures with fundamental biochemical concepts, allowing observers to connect theoretical kinetics directly with physical observations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities. Practicum activities are very important, especially in biology learning. One of the concepts in biology that can be explored through practicum is the activity of the enzyme catalase."
+            },
+            {
+              "block": "2.1",
+              "claim": "Literature indicates that cooling stress induces a measurable reduction in catalase activity, ranging between ten to sixty percent depending on the temperature severity, illustrating the vulnerability of cellular antioxidant defenses to environmental perturbations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Found that under the action of low temperatures, the decrease in positive catalase activity: 10-30% at 10 C and 40-60% at a temperature of 3 C as compared with non-refrigerated plants."
+            },
+            {
+              "block": "2.2",
+              "claim": "Procedural standardization helps ensure that identified performance shifts are reproducible across different experimental replicates [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied. This allows students to link the practicum procedures with the underlying concepts, enabling them to analyze and build their understanding of the effect of temperature on catalase enzyme activity."
+            },
+            {
+              "block": "2.2",
+              "claim": "Procedural standardization helps ensure that identified performance shifts are reproducible across different experimental replicates [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Found that under the action of low temperatures, the decrease in positive catalase activity: 10-30% at 10 C and 40-60% at a temperature of 3 C as compared with non-refrigerated plants."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Case study overview details procedural parameters consistently with the scope.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "Practicum activities are recognized as essential learning experiences that develop cognitive and psychomotor abilities, bridging the gap between abstract biochemical theory and tangible laboratory practice [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities. Practicum activities are very important, especially in biology learning."
+            },
+            {
+              "block": "3.1",
+              "claim": "Controlled variables include tissue mass, homogenization duration, substrate concentration, and reaction pH, helping to manage extraneous environmental noise during thermal exposure [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied."
+            },
+            {
+              "block": "3.2",
+              "claim": "By addressing these constraints proactively, the methodology provides a structured approach for evaluating stress-induced metabolic shifts in plant and animal tissues as discussed in foundational antioxidant studies [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors. Catalase - a primary antioxidant enzymes."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Objectives and hypotheses are clearly stated and properly bounded.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "This relationship reflects aspects of the physiological role of antioxidant systems under fluctuating environmental conditions [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors."
+            },
+            {
+              "block": "4.1",
+              "claim": "The objective centers on generating reproducible kinetic curves that represent thermal sensitivity, thereby addressing ambiguity in educational practicums or exploratory biochemical assays [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study aims to analyze the practicum worksheet on catalase enzyme activity, specifically focusing on the effect of temperature on catalase activity."
+            },
+            {
+              "block": "4.1",
+              "claim": "The explicit focus on controlled thermal stress aligns with literature examining how primary antioxidant enzymes indicate cellular resistance to environmental shifts [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Her change may serve as an indicator of plant resistance to stress."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Scope and limitations correctly confine the protocol to proposal status without claiming empirical results.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "It focuses on establishing a repeatable protocol for educational and preliminary research settings, without extending to in vivo whole-plant physiological monitoring or longitudinal field studies [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied."
+            },
+            {
+              "block": "4.4",
+              "claim": "While the protocol establishes a roadmap for future empirical testing, it does not generate new primary data; evaluations of enzyme performance rely on theoretical expectations derived from established biochemical principles [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors."
+            },
+            {
+              "block": "4.4",
+              "claim": "By defining these boundaries, the study helps ensure that subsequent implementations remain manageable, focused, and aligned with foundational concepts of enzyme kinetics and cellular stress responses [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly identifies that it proposes a protocol rather than reporting empirical results and aligns with the sources provided.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "As catalase acts as a primary antioxidant enzyme protecting cells against oxidative stress [2],",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Catalase - a primary antioxidant enzymes. Her change may serve as an indicator of plant resistance to stress."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Technical mitigations are logically grounded and consistent with the proposed experimental limitations.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Biological tissues extracted from plant varieties such as Podarochnyi or Patrice exhibit inherent physiological differences that can confound kinetic measurements if sampling frames are inconsistent [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The object of investigation used 24- and 27-day-old tomato plant varieties Podarochnyi, Patrice, Volgogradskyi."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Section accurately outlines a methodological framework for a proposed experiment, referencing cited educational and biochemical contexts appropriately.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This case study proposes a systematic experimental protocol to evaluate how varying temperatures influence catalase activity, drawing upon theoretical frameworks established in biochemical education [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study aims to analyze the practicum worksheet on catalase enzyme activity, specifically focusing on the effect of temperature on catalase activity. ... The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied."
+            },
+            {
+              "block": "5.0",
+              "claim": "The methodology requires standardized tissue sampling frames to ensure consistency, matching the precautions necessary for assessing plant antioxidant responses under stress [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors. Catalase - a primary antioxidant enzymes. Her change may serve as an indicator of plant resistance to stress."
+            },
+            {
+              "block": "5.3",
+              "claim": "This structured progression prevents procedural drift between successive trials and aligns with educational practicum reconstructions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied."
+            }
+          ],
+          "findings": []
+        },
+        "s6.2": {
+          "verdict": "pass",
+          "assessment": "The section effectively summarizes the benefits of standardized methodology as described in the sources and scope.",
+          "claims": [
+            {
+              "block": "6.3",
+              "claim": "The primary benefit of this structured methodology lies in its attempt to reinforce the link between practical execution and biochemical theory [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied. This allows students to link the practicum procedures with the underlying concepts"
+            }
+          ],
+          "findings": []
+        },
+        "s7.2": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately synthesizes the objectives and constraints of the proposed protocol without overstating the results.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "The pedagogical approach supports student efforts to bridge practical actions with core biological theory [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This allows students to link the practicum procedures with the underlying concepts, enabling them to analyze and build their understanding of the effect of temperature on catalase enzyme activity."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "ANALYSIS AND RECONSTRUCTION OF THE PRACTICUM WORKSHEET 'THE EFFECT OF TEMPERATURE ON CATALASE ENZYME ACTIVITY",
+          "authors": [
+            "Damayanti",
+            "Suhara",
+            "Supriatno",
+            "Amprasto"
+          ],
+          "year": 2024,
+          "doi": "10.32699/spektra.v10i2.7787",
+          "url": "https://doi.org/10.32699/spektra.v10i2.7787",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Practicum is a learning activity that can develop students' cognitive, affective, and psychomotor abilities. Practicum activities are very important, especially in biology learning. One of the concepts in biology that can be explored through practicum is the activity of the enzyme catalase. This study aims to analyze the practicum worksheet on catalase enzyme activity, specifically focusing on the effect of temperature on catalase activity. The analysis is conducted using Novak & Gowin's vee diagram, which includes focus question, object/event, theory/concept, record/transformation, and knowledge claim. The reconstruction of the practicum procedure is carried out to ensure that the activities align with the fundamental concepts being studied. This allows students to link the practicum procedures with the underlying concepts, enabling them to analyze and build their understanding of the effect of temperature on catalase enzyme activity.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "EFFECT ON 6-BAP CATALASE ACTIVITY IN TOMATO PLANTS UNDER CONDITIONS OF TEMPERATURE STRESS",
+          "authors": [
+            "Kolmykova",
+            "Klokova",
+            "Sharkaeva"
+          ],
+          "year": 2015,
+          "doi": "10.17816/snv20152129",
+          "url": "https://doi.org/10.17816/snv20152129",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Activity of the antioxidant system is one of the mechanisms for the protection of plants against adverse environmental factors. Catalase - a primary antioxidant enzymes. Her change may serve as an indicator of plant resistance to stress. Studied catalase activity in tomato plants of different varieties under the action of low temperatures and cytokinin 6-BAP preparation. The object of investigation used 24- and 27-day-old tomato plant varieties Podarochnyi, Patrice, Volgogradskyi. Found that under the action of low temperatures, the decrease in positive catalase activity: 10-30% at 10 C and 40-60% at a temperature of 3 C as compared with non-refrigerated plants. Less resistant to hyperthermia were plant varieties Patrice. With increasing length of vegetation at a temperature of 25 C in 27-day-old tomato plants resulted in a minor increase in the activity of the enzyme. After the end of the cooling observed recovery of enzyme activity only at grades Podarochnyi and Patrice. This indicates that the indicated tomato varieties possess a high ability to restore metabolic processes. Using 6-regulator cytokinin BAP increased catalase activity in tomato plants as prolonged or momentary cooling. Especially responsive to the drug were plant varieties Patrice and Volgogradskyi. And 6-BAP helped repair catalase activity in 27-day-old plants in the aftereffect of cold stress. Were more sensitive plant varieties Podarochnyi.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "d29e4081cf3cd5b2bb344e9c513528154d85f3ae42191949318e525e5dd7b2bf",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "enzyme-original.docx",
+    "sha256": "d0fddf5f769164e08cf60b225a065f59fcae9f40ed2759ccfb4faf315c298211",
+    "bookmarks": 9,
+    "links": 2
+  }
+}

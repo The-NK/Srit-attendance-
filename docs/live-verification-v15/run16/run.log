@@ -1,0 +1,173 @@
+﻿python : C:\Users\Docker\AppData\Roaming\Python\Python312\site-packages\fastapi\testclient.py:1: 
+StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+At line:1 char:175
++ ... NG='utf-8'; python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-atte ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Docker...ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient as TestClient  # noqa
+START tidal 09:10:30
+2026-12-27 09:10:32,054 INFO srit-portal.db Imported SRIT_Template_Seed.json as published revision 5
+2026-12-27 09:10:32,101 INFO srit-attendance Mounted SRIT Student Portal routes (/tools/*, /api/tools/*).
+2026-12-27 09:10:32,321 INFO srit-attendance Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=125.1MB)
+RESUMED tidal 17 checkpoints
+API 09:10:58 gemini-helium text ReadTimeout 25.0s
+2026-12-27 09:10:58,161 WARNING srit-portal.ai Network failure for gemini-helium
+API 09:11:01 gemini-3.8-flash text 503 3.6s
+2026-12-27 09:11:01,809 WARNING srit-portal.ai Gemini HTTP 503 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 09:11:05 gemini-3.5-flash-lite text 200 3.9s
+API 09:11:11 gemini-3.5-flash-lite text 200 5.6s
+API 09:11:12 gemini-3.5-flash-lite text 200 6.8s
+2026-12-27 09:11:12,867 WARNING srit-portal.ai Incomplete structured response from gemini-3.5-flash-lite
+API 09:11:20 gemini-3-flash-preview text 200 8.0s
+API 09:11:22 gemini-3.5-flash-lite text 200 1.7s
+API 09:11:24 gemini-3.5-flash-lite text 200 1.8s
+API 09:11:27 gemini-3.5-flash-lite text 200 2.1s
+API 09:11:29 gemini-3.5-flash-lite text 200 1.3s
+API 09:11:30 gemini-3.5-flash-lite text 200 1.2s
+API 09:11:32 gemini-3.5-flash-lite text 200 1.2s
+API 09:11:39 gemini-3.5-flash-lite text 200 5.1s
+API 09:11:43 gemini-3.5-flash-lite text 200 1.3s
+API 09:11:48 gemini-3.5-flash-lite text 200 3.3s
+2026-12-27 09:11:48,898 INFO portal.pdf_engine.independent_review Independent review retry: s0.0: no claim was reviewed; s1.0: no claim was reviewed; s1.3: no claim was reviewed; s1.9: no claim was reviewed; s2.0: no claim was reviewed
+API 09:11:50 gemini-3.5-flash-lite text 200 1.9s
+2026-12-27 09:11:50,906 INFO portal.pdf_engine.independent_review Independent review retry: s0.0: no claim was reviewed; s1.0: no claim was reviewed; s1.3: no claim was reviewed; s1.9: no claim was reviewed; s2.0: no claim was reviewed
+RENDER tidal 503 78.32
+tidal FAILED HTTP 503: {"detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s0.0: no claim was reviewed; s1.0: no claim was reviewed; s1.3: no claim was reviewed; s1.9: no claim was reviewed; s2.0: no claim was reviewed Retry to continue from your saved work.", "error": {"category": "recoverable", "code": "ACADEMIC_VERIFICATION_INCOMPLETE", "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s0.0: no claim was reviewed; s1.0: no claim was reviewed; s1.3: no claim was reviewed; s1.9: no claim was reviewed; s2.0: no claim was reviewed", "nextAction": "Retry to continue from your saved work.", "retryable": true, "reference": "b60fbf9091ee"}}
+2026-12-27 09:11:50,906 INFO srit-attendance Shutdown complete: all ECAP HTTP sessions closed.
+Cases passed: 0/1
+Traceback (most recent call last):
+  File "C:\tmp\srit-v15\run.py", line 158, in <module>
+    original_verify(out, True, [case])
+  File "C:\agent\repos\Srit-attendance-\scripts\verify_assignment_pdfs.py", line 517, in verify
+    raise SystemExit("Verification failed for: " + ", ".join(failures))
+SystemExit: Verification failed for: tidal
+
+END tidal 09:11:50
+START heat 09:11:50
+2026-12-27 09:11:50,921 INFO srit-attendance Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=154.7MB)
+RESUMED heat 95 checkpoints
+2026-12-27 09:11:51,094 INFO portal.pdf_engine.planner Rebuilding saved academic plan: The topic asks how a parameter affects the result. Add a step that recalculates the result for a changed value of that parameter, and a step that compares the two cases as a ratio or difference.
+API 09:11:53 gemini-3.5-flash-lite text 503 1.8s
+2026-12-27 09:11:53,102 WARNING srit-portal.ai Gemini HTTP 503 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 09:12:03 gemini-3-flash-preview text 200 10.2s
+API 09:12:06 gemini-3-flash-preview text 200 3.0s
+API 09:12:09 gemini-3-flash-preview text 200 3.1s
+RENDER heat 503 18.83
+heat FAILED HTTP 503: {"detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Incompatible units for R1 Retry to continue from your saved work.", "error": {"category": "recoverable", "code": "ACADEMIC_VERIFICATION_INCOMPLETE", "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Incompatible units for R1", "nextAction": "Retry to continue from your saved work.", "retryable": true, "reference": "f9f4cd524fde"}}
+2026-12-27 09:12:09,783 INFO srit-attendance Shutdown complete: all ECAP HTTP sessions closed.
+Cases passed: 0/1
+Traceback (most recent call last):
+  File "C:\tmp\srit-v15\run.py", line 158, in <module>
+    original_verify(out, True, [case])
+  File "C:\agent\repos\Srit-attendance-\scripts\verify_assignment_pdfs.py", line 517, in verify
+    raise SystemExit("Verification failed for: " + ", ".join(failures))
+SystemExit: Verification failed for: heat
+
+END heat 09:12:09
+START dijkstra 09:12:09
+2026-12-27 09:12:09,798 INFO srit-attendance Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=153.8MB)
+RESUMED dijkstra 51 checkpoints
+API 09:12:11 gemini-3-flash-preview text 200 1.6s
+API 09:12:16 gemini-3-flash-preview text 200 5.0s
+API 09:12:23 gemini-3-flash-preview text 200 6.7s
+API 09:12:26 gemini-3-flash-preview text 200 9.4s
+2026-12-27 09:12:26,915 WARNING srit-portal.ai Incomplete structured response from gemini-3-flash-preview
+API 09:12:34 gemini-3-flash-preview text 200 17.1s
+API 09:12:39 gemini-3-flash-preview text 200 4.9s
+API 09:12:51 gemini-3.5-flash text ReadTimeout 25.0s
+2026-12-27 09:12:51,938 WARNING srit-portal.ai Network failure for gemini-3.5-flash
+API 09:12:56 gemini-3.1-flash-lite text 200 4.1s
+API 09:13:00 gemini-3-flash-preview text 200 4.4s
+RENDER dijkstra 503 51.08
+dijkstra FAILED HTTP 503: {"detail": "The generated report did not pass verification. Your completed research is saved. Placeholder text detected inside code snippet. Retry to continue from your saved work.", "error": {"category": "recoverable", "code": "ACADEMIC_VERIFICATION_INCOMPLETE", "message": "The generated report did not pass verification. Your completed research is saved. Placeholder text detected inside code snippet.", "nextAction": "Retry to continue from your saved work.", "retryable": true, "reference": "49b686cbefe7"}}
+2026-12-27 09:13:00,930 INFO srit-attendance Shutdown complete: all ECAP HTTP sessions closed.
+Cases passed: 0/1
+Traceback (most recent call last):
+  File "C:\tmp\srit-v15\run.py", line 158, in <module>
+    original_verify(out, True, [case])
+  File "C:\agent\repos\Srit-attendance-\scripts\verify_assignment_pdfs.py", line 517, in verify
+    raise SystemExit("Verification failed for: " + ", ".join(failures))
+SystemExit: Verification failed for: dijkstra
+
+END dijkstra 09:13:00
+START bloom 09:13:00
+2026-12-27 09:13:00,945 INFO srit-attendance Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=156.1MB)
+RESUMED bloom 69 checkpoints
+API 09:13:02 gemini-3-flash-preview text 200 1.6s
+API 09:13:03 gemini-3-flash-preview text 429 0.1s
+2026-12-27 09:13:03,142 WARNING srit-portal.ai Gemini HTTP 429 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 56.593446361s.
+API 09:13:04 gemini-3.1-flash-lite text 200 0.9s
+RENDER bloom 503 3.09
+bloom FAILED HTTP 503: {"detail": "The executable example could not be verified. Your completed research is saved; retry to continue. The code example could not be executed: Code value exceeded the verification limit. Retry to continue from your saved work.", "error": {"category": "recoverable", "code": "ACADEMIC_VERIFICATION_INCOMPLETE", "message": "The executable example could not be verified. Your completed research is saved; retry to continue. The code example could not be executed: Code value exceeded the verification limit.", "nextAction": "Retry to continue from your saved work.", "retryable": true, "reference": "486fc1487e0e"}}
+2026-12-27 09:13:04,067 INFO srit-attendance Shutdown complete: all ECAP HTTP sessions closed.
+Cases passed: 0/1
+Traceback (most recent call last):
+  File "C:\tmp\srit-v15\run.py", line 158, in <module>
+    original_verify(out, True, [case])
+  File "C:\agent\repos\Srit-attendance-\scripts\verify_assignment_pdfs.py", line 517, in verify
+    raise SystemExit("Verification failed for: " + ", ".join(failures))
+SystemExit: Verification failed for: bloom
+
+END bloom 09:13:04
+START enzyme 09:13:04
+2026-12-27 09:13:04,067 INFO srit-attendance Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=154.4MB)
+RESUMED enzyme 61 checkpoints
+API 09:13:06 gemini-3.1-flash-lite text 200 2.1s
+API 09:13:06 gemini-3.1-flash-lite text 200 2.4s
+API 09:13:11 gemini-3.1-flash-lite text 200 2.5s
+2026-12-27 09:13:12,078 INFO portal.pdf_engine.independent_review Independent review retry: s2.0: citation review missing for block 2.1: 1; s3.0: citation review missing for block 3.1: 1; s4.0: citation review missing for block 4.0: 2; s4.2: citation review missing for block 4.3: 1
+API 09:13:14 gemini-3.1-flash-lite text 200 2.1s
+API 09:13:17 gemini-3.1-flash-lite text 200 2.4s
+2026-12-27 09:13:17,936 INFO portal.pdf_engine.independent_review Independent review retry: s5.0: citation review missing for block 5.3: 1
+API 09:13:19 gemini-3.1-flash-lite text 200 0.9s
+API 09:13:21 gemini-3.1-flash-lite text 200 1.7s
+API 09:13:25 gemini-3.1-flash-lite text 200 2.6s
+2026-12-27 09:13:26,146 INFO portal.pdf_engine.independent_review Independent review retry: s3.0: citation review missing for block 3.1: 1; s4.2: citation review missing for block 4.4: 1
+API 09:13:28 gemini-3.1-flash-lite text 200 2.2s
+API 09:13:31 gemini-3.1-flash-lite text 200 2.0s
+API 09:13:34 gemini-3.1-flash-lite text 200 3.1s
+API 09:13:41 gemini-3.1-flash-lite text 200 4.7s
+RENDER enzyme 200 38.74
+enzyme-modern 9 pages passed, matching preview and download
+enzyme-classic 9 pages passed, matching preview and download
+enzyme-original 9 pages passed, matching preview and download
+2026-12-27 09:13:47,526 INFO srit-attendance Shutdown complete: all ECAP HTTP sessions closed.
+Cases passed: 1/1
+END enzyme 09:13:47
+START salt 09:13:47
+2026-12-27 09:13:47,526 INFO srit-attendance Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=225.8MB)
+RESUMED salt 67 checkpoints
+API 09:13:54 gemini-3.1-flash-lite text 200 2.8s
+API 09:13:59 gemini-3.1-flash-lite text 200 3.1s
+API 09:14:07 gemini-3.1-flash-lite text 200 6.4s
+API 09:14:09 gemini-3.1-flash-lite text 200 1.2s
+API 09:14:13 gemini-3.1-flash-lite text 200 2.1s
+2026-12-27 09:14:13,742 WARNING srit-portal.ai Incomplete structured response from gemini-3.1-flash-lite
+API 09:14:13 gemini-2.5-flash text 404 0.1s
+2026-12-27 09:14:13,805 WARNING srit-portal.ai Gemini HTTP 404 status=NOT_FOUND message=This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+API 09:14:38 gemini-helium text ReadTimeout 25.0s
+2026-12-27 09:14:38,810 WARNING srit-portal.ai Network failure for gemini-helium
+API 09:15:03 gemini-3.8-flash text ReadTimeout 25.0s
+2026-12-27 09:15:03,844 WARNING srit-portal.ai Network failure for gemini-3.8-flash
+API 09:15:04 gemini-3.5-flash-lite text 503 0.9s
+2026-12-27 09:15:04,746 WARNING srit-portal.ai Gemini HTTP 503 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 09:15:08 gemini-3-flash-preview text 200 4.1s
+2026-12-27 09:15:09,255 INFO portal.pdf_engine.independent_review Independent review retry: s1.0: claim excerpt is not present in the reviewed block 1.0; copy a contiguous exact excerpt without paraphrasing; s5.0: claim excerpt is not present in the reviewed block 5.0; copy a contiguous exact excerpt without paraphrasing; s7.0: claim excerpt is not present in the reviewed block 7.0; copy a contiguous exact excerpt without paraphrasing
+API 09:15:12 gemini-3-flash-preview text 200 3.5s
+RENDER salt 503 86.81
+salt FAILED HTTP 503: {"detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 8, Synthesis and Conclusion: No checked calculation or supplied data supports this result. Retry to continue from your saved work.", "error": {"category": "recoverable", "code": "ACADEMIC_VERIFICATION_INCOMPLETE", "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 8, Synthesis and Conclusion: No checked calculation or supplied data supports this result.", "nextAction": "Retry to continue from your saved work.", "retryable": true, "reference": "1342a9a621ef"}}
+2026-12-27 09:15:14,497 INFO srit-attendance Shutdown complete: all ECAP HTTP sessions closed.
+Cases passed: 0/1
+Traceback (most recent call last):
+  File "C:\tmp\srit-v15\run.py", line 158, in <module>
+    original_verify(out, True, [case])
+  File "C:\agent\repos\Srit-attendance-\scripts\verify_assignment_pdfs.py", line 517, in verify
+    raise SystemExit("Verification failed for: " + ", ".join(failures))
+SystemExit: Verification failed for: salt
+
+END salt 09:15:14
+FAILED CASES: ['tidal', 'heat', 'dijkstra', 'bloom', 'salt']

@@ -1,0 +1,3 @@
+{
+  "bloom": "HTTP 503: {\"detail\": \"The executable example could not be verified. Your completed research is saved; retry to continue. The code example could not be executed: Code value exceeded the verification limit. Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"The executable example could not be verified. Your completed research is saved; retry to continue. The code example could not be executed: Code value exceeded the verification limit.\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"486fc1487e0e\"}}"
+}

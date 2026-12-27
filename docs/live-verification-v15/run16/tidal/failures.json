@@ -1,0 +1,3 @@
+{
+  "tidal": "HTTP 503: {\"detail\": \"Independent academic review is incomplete. Your work is saved; retry to continue. s0.0: no claim was reviewed; s1.0: no claim was reviewed; s1.3: no claim was reviewed; s1.9: no claim was reviewed; s2.0: no claim was reviewed Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"Independent academic review is incomplete. Your work is saved; retry to continue. s0.0: no claim was reviewed; s1.0: no claim was reviewed; s1.3: no claim was reviewed; s1.9: no claim was reviewed; s2.0: no claim was reviewed\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"b60fbf9091ee\"}}"
+}

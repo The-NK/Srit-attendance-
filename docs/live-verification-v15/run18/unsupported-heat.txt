@@ -1,0 +1,11 @@
+MISSING [(Decimal('30'), '%')]
+[abstract] [(Decimal('30'), '%')] :: ["p", "A worked analysis considers a structural wall with an initial 0.05 m insulation layer (k = 0.04 W/(m·K)) and a fixed structural resistance of 1.5 m²·K/W. With indoor and outdoor temperatures of 293.15 K and 273.15 K, the total resistance is calculated as 2.89 m²·K/W, resulting in a heat flux of 6.9204 W/m². Increasing the insulation thickness to 0.1 m raises the total resistance to 4.14 m²·K/W, which subsequently reduces the heat flux to 4.8309 W/m². This demonstrates that doubling the insulation thickness in this specific configuration results in approximately a 30% reduction in thermal energy loss through the wall."]
+
+MISSING [(Decimal('0.04'), 'm^2'), (Decimal('0.10'), 'm^2'), (Decimal('2.4'), 's'), (Decimal('30'), '%')]
+[Literature Review] [(Decimal('2.4'), 's')] :: ["h", "2.4 Second Source Review of Methods"]
+[Thermal Resistance Network Modeling] [(Decimal('0.04'), 'm^2'), (Decimal('0.10'), 'm^2')] :: ["p", "The thermal network consists of four sequential physical resistance elements arranged perpendicular to the direction of heat flow. Heat transfers from the interior air at Tinf1 = 293.15 K through an indoor convective film coefficient h1 = 10 W/(m²·K), yielding an indoor surface resistance of 1/h1 = 0.10 m²·K/W. Heat then conducts through structural masonry layers with a combined thermal resistance Rwall = 1.5 m²·K/W, and through a synthetic insulation layer of conductivity kIns = 0.04 W/(m·K) and thickness LIns. Finally, heat dissipates into outdoor air at Tinf2 = 273.15 K via an outdoor convective boundary h2 = 25 W/(m²·K) with resistance 1/h2 = 0.04 m²·K/W."]
+[Operation and Analysis] [(Decimal('30'), '%')] :: ["p", "Consider a wall with an increased insulation thickness LIns2 = 0.1 m. The illustrative calculation yields Rtot2 = 1/10 + 0.1/0.04 + 1.5 + 1/25 = 4.14 m²·K/W. With Tinf1 = 293.15 K and Tinf2 = 273.15 K, the heat flux is q2 = 20 / 4.14 = 4.8309 W/m². Compared to the 0.05 m case where q1 = 6.9204 W/m², this demonstrates a significant reduction in energy loss. The heat flux ratio of 0.69807 indicates that doubling the insulation thickness in this specific composite wall reduces heat loss by approximately 30%."]
+
+MISSING [(Decimal('2.4'), 's')]
+[Literature Review] [(Decimal('2.4'), 's')] :: ["h", "2.4 Second Source Review of Methods"]
+
