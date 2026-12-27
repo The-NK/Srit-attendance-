@@ -138,48 +138,262 @@ def audit(topic, plan):
             raise ValueError(f"Review motor assumptions and scope. Missing {missing}")
 
 
+_EDGE_TYPES = ("power", "data", "feedback")
+_INT_STR_RE = re.compile(r"^[+-]?\d+$")
+
+
+def _slugify_node_id(label: str, used: set[str], idx: int) -> str:
+    base = re.sub(r"[^a-z0-9]+", "_", label.strip().lower()).strip("_")[:24]
+    if not base or _INT_STR_RE.fullmatch(base):
+        base = f"node_{idx}"
+    cand = base
+    n = 2
+    while cand in used:
+        cand = f"{base[:20]}_{n}"
+        n += 1
+    used.add(cand)
+    return cand
+
+
 def graph(data):
-    """Adjacency on a two-row grid prevents crossing labels and hidden endpoints."""
-    nodes, edges = data.get("nodes"), data.get("edges")
+    """Validate and normalize a directed architecture graph independently of render coordinates.
+
+    Preferred schema uses stable named node IDs and explicit edge endpoints:
+      {"title": "...", "nodes": [{"id": "supply", "label": "3-Phase Supply"}, ...],
+       "edges": [{"from": "supply", "to": "inverter", "type": "power"}, ...]}
+    Legacy zero-based string-node graphs (nodes=["Supply", ...], edges=[[0, 1, "power"], ...])
+    are normalized deterministically to the same canonical named-ID structure without ever
+    clamping out-of-range indices, blindly subtracting 1, deleting edges, or inventing nodes.
+    """
+    if not isinstance(data, dict):
+        raise ValueError("Architecture figure must be an object with nodes and edges.")
+    raw_nodes, raw_edges = data.get("nodes"), data.get("edges")
     if (
-        not isinstance(nodes, list)
-        or not 3 <= len(nodes) <= 8
-        or not isinstance(edges, list)
+        not isinstance(raw_nodes, list)
+        or not 3 <= len(raw_nodes) <= 8
+        or not isinstance(raw_edges, list)
+        or not raw_edges
     ):
-        raise ValueError("Supply 3–8 nodes and typed edges")
-    if any(not isinstance(n, str) or not n.strip() or len(n) > 16 for n in nodes):
-        raise ValueError("Use short node labels")
-    if len(set(n.strip().lower() for n in nodes)) != len(nodes):
-        raise ValueError("Duplicate component")
-    columns = (len(nodes) + 1) // 2
-    links = set()
-    for edge in edges:
-        if not isinstance(edge, list) or len(edge) != 3:
-            raise ValueError("Expected [from,to,type]")
-        a, b, t = edge
-        if any(type(i) is not int or not 0 <= i < len(nodes) for i in (a, b)):
-            raise ValueError("Invalid node index")
-        if (
-            t not in ("power", "data", "feedback")
-            or abs(a // columns - b // columns) + abs(a % columns - b % columns) != 1
-        ):
-            raise ValueError("Only adjacent horizontal or vertical typed edges")
-        key = tuple(sorted((a, b)))
-        if key in links:
-            raise ValueError("Overlapping paths")
-        links.add(key)
-    seen = {0}
-    for _ in nodes:
-        for pair in links:
-            if seen.intersection(pair):
-                seen.update(pair)
-    if len(seen) != len(nodes):
-        raise ValueError("Disconnected architecture")
-    for a, b, t in edges:
-        if t == "feedback":
-            reachable = {b}
-            for _ in nodes:
-                reachable.update(v for u, v, _ in edges if u in reachable)
-            if a not in reachable:
-                raise ValueError("Feedback must close a directed loop")
-    return dict(nodes=nodes, edges=edges)
+        raise ValueError("Supply 3–8 nodes and non-empty typed edges.")
+    if len(raw_edges) > 14:
+        raise ValueError("Use at most 14 directed edges so the architecture diagram stays readable.")
+
+    all_dicts = all(isinstance(n, dict) for n in raw_nodes)
+    all_strs = all(isinstance(n, str) for n in raw_nodes)
+    if not (all_dicts or all_strs):
+        raise ValueError("Architecture nodes must consistently be {id, label} objects or plain labels.")
+
+    canonical_nodes = []
+    id_by_key = {}       # casefolded id -> canonical id
+    id_by_label = {}     # casefolded label -> canonical id
+    seen_labels = set()
+    used_slugs = set()
+
+    if all_dicts:
+        for i, node in enumerate(raw_nodes):
+            raw_id = node.get("id")
+            if not isinstance(raw_id, str) or not raw_id.strip():
+                raise ValueError(f"Architecture node {i} is missing a non-empty string 'id'.")
+            nid = raw_id.strip()
+            if len(nid) > 32 or _INT_STR_RE.fullmatch(nid):
+                raise ValueError(
+                    f"Architecture node {i} id '{nid}' must be a concise non-numeric identifier (e.g. 'supply')."
+                )
+            raw_lbl = node.get("label") if node.get("label") is not None else node.get("name")
+            if not isinstance(raw_lbl, str) or not raw_lbl.strip():
+                raise ValueError(f"Architecture node '{nid}' is missing a non-empty string 'label'.")
+            lbl = " ".join(raw_lbl.split()).strip()
+            if len(lbl) > 24:
+                raise ValueError(f"Use concise node labels (<= 24 chars): '{lbl}'.")
+            id_k = nid.casefold()
+            lbl_k = lbl.casefold()
+            if id_k in id_by_key:
+                raise ValueError(f"Duplicate component ID '{nid}'.")
+            if lbl_k in seen_labels:
+                raise ValueError(f"Duplicate component '{lbl}'.")
+            id_by_key[id_k] = nid
+            id_by_label[lbl_k] = nid
+            seen_labels.add(lbl_k)
+            canonical_nodes.append({"id": nid, "label": lbl})
+    else:
+        for i, raw_lbl in enumerate(raw_nodes):
+            lbl = " ".join(raw_lbl.split()).strip()
+            if not lbl or len(lbl) > 24:
+                raise ValueError(f"Use concise node labels (1–24 chars): '{lbl}'.")
+            lbl_k = lbl.casefold()
+            if lbl_k in seen_labels:
+                raise ValueError(f"Duplicate component '{lbl}'.")
+            nid = _slugify_node_id(lbl, used_slugs, i)
+            id_by_key[nid.casefold()] = nid
+            id_by_label[lbl_k] = nid
+            seen_labels.add(lbl_k)
+            canonical_nodes.append({"id": nid, "label": lbl})
+
+    valid_ids = [n["id"] for n in canonical_nodes]
+    valid_ids_csv = ", ".join(valid_ids)
+    n_count = len(canonical_nodes)
+
+    endpoint_mode = None  # "id" or "int" — never silently mix styles
+
+    def _resolve_endpoint(raw_ep, role: str, edge_idx: int) -> str:
+        nonlocal endpoint_mode
+        if raw_ep is None or isinstance(raw_ep, bool):
+            raise ValueError(
+                f"Edge {edge_idx} ({role}): missing endpoint reference. Valid node IDs: {valid_ids_csv}."
+            )
+        if isinstance(raw_ep, float):
+            raise ValueError(
+                f"Invalid node index {raw_ep!r} on edge {edge_idx} ({role}): use explicit node IDs ({valid_ids_csv})."
+            )
+        if type(raw_ep) is int:
+            if all_dicts:
+                raise ValueError(
+                    f"Invalid node index {raw_ep} on edge {edge_idx} ({role}): named nodes require string IDs ({valid_ids_csv}), not positional integers."
+                )
+            if endpoint_mode is None:
+                endpoint_mode = "int"
+            elif endpoint_mode != "int":
+                raise ValueError(
+                    f"Edge {edge_idx} ({role}): cannot mix integer indices and string node IDs in one architecture."
+                )
+            if not 0 <= raw_ep < n_count:
+                hint = " (possible 1-based numbering detected)" if raw_ep == n_count else ""
+                raise ValueError(
+                    f"Invalid node index {raw_ep} on edge {edge_idx} ({role}): expected 0..{n_count - 1}{hint}. "
+                    f"Prefer named node IDs: {valid_ids_csv}."
+                )
+            return canonical_nodes[raw_ep]["id"]
+        if isinstance(raw_ep, str):
+            tok = " ".join(raw_ep.split()).strip()
+            if not tok:
+                raise ValueError(
+                    f"Edge {edge_idx} ({role}): empty endpoint reference. Valid node IDs: {valid_ids_csv}."
+                )
+            if _INT_STR_RE.fullmatch(tok):
+                raise ValueError(
+                    f"Invalid node index '{tok}' on edge {edge_idx} ({role}): stringified numeric index is ambiguous. "
+                    f"Use explicit node IDs: {valid_ids_csv}."
+                )
+            if endpoint_mode is None:
+                endpoint_mode = "id"
+            elif endpoint_mode != "id":
+                raise ValueError(
+                    f"Edge {edge_idx} ({role}): cannot mix integer indices and string node IDs in one architecture."
+                )
+            tk = tok.casefold()
+            id_hit = id_by_key.get(tk)
+            lbl_hit = id_by_label.get(tk)
+            if id_hit and lbl_hit and id_hit != lbl_hit:
+                raise ValueError(
+                    f"Ambiguous endpoint '{tok}' on edge {edge_idx} ({role}): matches both ID '{id_hit}' and label of '{lbl_hit}'."
+                )
+            if id_hit:
+                return id_hit
+            if lbl_hit:
+                return lbl_hit
+            raise ValueError(
+                f"Invalid node reference '{tok}' on edge {edge_idx} ({role}): unknown endpoint. "
+                f"Valid node IDs: {valid_ids_csv}."
+            )
+        raise ValueError(
+            f"Invalid node reference {raw_ep!r} on edge {edge_idx} ({role}): expected node ID string."
+        )
+
+    canonical_edges = []
+    directed_seen = {}   # (src, dst) -> edge_type
+    undirected_adj = {nid: set() for nid in valid_ids}
+
+    for idx, edge in enumerate(raw_edges):
+        edge_label = ""
+        if isinstance(edge, dict):
+            if "from" in edge and "source" in edge and edge["from"] != edge["source"]:
+                raise ValueError(f"Edge {idx}: conflicting 'from' and 'source' endpoints.")
+            if "to" in edge and "target" in edge and edge["to"] != edge["target"]:
+                raise ValueError(f"Edge {idx}: conflicting 'to' and 'target' endpoints.")
+            raw_a = edge.get("from") if "from" in edge else edge.get("source")
+            raw_b = edge.get("to") if "to" in edge else edge.get("target")
+            raw_t = edge.get("type")
+            if isinstance(edge.get("label"), str) and edge["label"].strip():
+                edge_label = " ".join(edge["label"].split()).strip()
+                if len(edge_label) > 18:
+                    raise ValueError(f"Edge {idx}: keep edge label concise (<= 18 chars): '{edge_label}'.")
+        elif isinstance(edge, (list, tuple)) and len(edge) == 3:
+            raw_a, raw_b, raw_t = edge
+        else:
+            raise ValueError(
+                f"Edge {idx}: expected {{from, to, type}} object or [from, to, type] list."
+            )
+        if not isinstance(raw_t, str) or raw_t.strip().lower() not in _EDGE_TYPES:
+            raise ValueError(
+                f"Edge {idx}: invalid edge type {raw_t!r}; use 'power', 'data', or 'feedback'."
+            )
+        etype = raw_t.strip().lower()
+        src = _resolve_endpoint(raw_a, "from", idx)
+        dst = _resolve_endpoint(raw_b, "to", idx)
+        if src == dst:
+            raise ValueError(f"Edge {idx}: self-loop on '{src}' is not allowed.")
+        if (src, dst) in directed_seen:
+            raise ValueError(f"Edge {idx}: duplicate edge '{src}' -> '{dst}'.")
+        rev_type = directed_seen.get((dst, src))
+        if rev_type is not None:
+            # Antiparallel links are valid only when a feedback path returns against a forward power/data edge.
+            if not ({etype, rev_type} & {"feedback"} and {etype, rev_type} & {"power", "data"}):
+                raise ValueError(
+                    f"Edge {idx}: overlapping reverse '{etype}' edge between '{src}' and '{dst}' "
+                    f"(conflicts with '{dst}' -> '{src}' '{rev_type}')."
+                )
+        directed_seen[(src, dst)] = etype
+        undirected_adj[src].add(dst)
+        undirected_adj[dst].add(src)
+        e_obj = {"from": src, "to": dst, "type": etype}
+        if edge_label:
+            e_obj["label"] = edge_label
+        canonical_edges.append(e_obj)
+
+    # Topology check 1: every node must belong to a single connected component
+    visited = {valid_ids[0]}
+    queue = [valid_ids[0]]
+    while queue:
+        cur = queue.pop()
+        for nxt in undirected_adj[cur]:
+            if nxt not in visited:
+                visited.add(nxt)
+                queue.append(nxt)
+    if len(visited) != n_count:
+        missing = [nid for nid in valid_ids if nid not in visited]
+        raise ValueError(f"Disconnected architecture: unreachable node(s) {', '.join(missing)}.")
+
+    # Topology check 2: every feedback edge (u -> v) must close an actual directed forward loop (v ~> u)
+    # containing at least one forward ('power' or 'data') edge.
+    out_edges = {nid: [] for nid in valid_ids}
+    for e_obj in canonical_edges:
+        out_edges[e_obj["from"]].append((e_obj["to"], e_obj["type"]))
+    for e_obj in canonical_edges:
+        if e_obj["type"] != "feedback":
+            continue
+        u, v = e_obj["from"], e_obj["to"]
+        # BFS over (node, used_forward_edge) starting at (v, False)
+        seen_states = {(v, False)}
+        q_fb = [(v, False)]
+        closed = False
+        while q_fb and not closed:
+            cur, has_fwd = q_fb.pop()
+            for nxt, et in out_edges[cur]:
+                next_fwd = has_fwd or (et in ("power", "data"))
+                if nxt == u and next_fwd:
+                    closed = True
+                    break
+                st = (nxt, next_fwd)
+                if st not in seen_states:
+                    seen_states.add(st)
+                    q_fb.append(st)
+        if not closed:
+            raise ValueError(
+                f"Feedback edge '{u}' -> '{v}' must close a directed forward loop back to '{u}'."
+            )
+
+    result = {"nodes": canonical_nodes, "edges": canonical_edges}
+    raw_title = data.get("title")
+    if isinstance(raw_title, str) and raw_title.strip():
+        result["title"] = " ".join(raw_title.split()).strip()
+    return result

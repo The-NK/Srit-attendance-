@@ -79,7 +79,10 @@ class EvidenceTests(TestCase):
             ],
         )
         self.assertIsNone(figure_fit_problem("architecture", data))
-        for e in [[0, 2, "power"], [1, 0, "power"], [5, 6, "data"]]:
+        # Legitimate nonadjacent edges are semantically valid and routed independently of grid coordinates.
+        nonadj = graph(dict(data, edges=data["edges"] + [[0, 2, "power"]]))
+        self.assertIsNone(figure_fit_problem("architecture", nonadj))
+        for e in [[1, 0, "power"], [5, 6, "data"]]:
             with self.assertRaises(ValueError):
                 graph(dict(data, edges=data["edges"] + [e]))
         with self.assertRaises(ValueError):

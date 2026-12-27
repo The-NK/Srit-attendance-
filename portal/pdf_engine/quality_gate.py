@@ -712,6 +712,32 @@ def _polish_fig(blk: tuple[Any, ...], kind: Optional[str]) -> tuple[Any, ...]:
                             ct["label"] = _lab(ct["label"], "transition label")
                         cleaned_trs.append(ct)
                 new[k] = cleaned_trs
+            elif k == "nodes" and key == "architecture":
+                cleaned_nodes = []
+                for nd in v:
+                    if isinstance(nd, dict):
+                        cnd = dict(nd)
+                        if cnd.get("label"):
+                            cnd["label"] = _lab(cnd["label"], "architecture component")
+                        elif cnd.get("name"):
+                            cnd["name"] = _lab(cnd["name"], "architecture component")
+                        cleaned_nodes.append(cnd)
+                    elif isinstance(nd, str):
+                        cleaned_nodes.append(_lab(nd, "architecture component"))
+                    else:
+                        cleaned_nodes.append(nd)
+                new[k] = cleaned_nodes
+            elif k == "edges" and key == "architecture":
+                cleaned_edges = []
+                for ed in v:
+                    if isinstance(ed, dict):
+                        ced = dict(ed)
+                        if ced.get("label"):
+                            ced["label"] = _lab(ced["label"], "architecture edge label")
+                        cleaned_edges.append(ced)
+                    else:
+                        cleaned_edges.append(ed)
+                new[k] = cleaned_edges
             elif isinstance(v, list):
                 new[k] = [_lab(x) if isinstance(x, str) else x for x in v]
             else:
@@ -1482,6 +1508,14 @@ def _audit_plan_content(
                         labels.extend(value.get(key, []))
                     for pair in value.get("blocks", []):
                         labels.extend(pair)
+                    if blk[1] == "architecture" and isinstance(value.get("nodes"), list):
+                        for nd in value["nodes"]:
+                            if isinstance(nd, dict):
+                                lbl = nd.get("label") or nd.get("name") or ""
+                                if lbl:
+                                    labels.append(lbl)
+                            elif isinstance(nd, str) and nd.strip():
+                                labels.append(nd)
                     if blk[1] == "bar":
                         # Require the sequence of printed values and their own labels.
                         try:
