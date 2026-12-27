@@ -414,9 +414,42 @@ async def archival_sources(client, topic):
                 or primary_matches(excerpt) < primary_required
             ):
                 return None
+            # The excerpt itself must discuss the main subject, not merely share a word with its title.
+            excerpt_words = {
+                _stem(w) for w in re.findall(r"[^\W_]+", excerpt.casefold())
+            }
+            subject_phrases = [
+                [_stem(w) for w in phrase if w in subject]
+                for phrase in phrases[:3]
+                if phrase and all(w in subject for w in phrase)
+            ] or [primary]
+            if not any(
+                phrase and sum(w in excerpt_words for w in phrase) >= min(2, len(phrase))
+                and (
+                    len(phrase) <= 2
+                    or sum(w in excerpt_words for w in phrase) >= len(phrase) - 1
+                )
+                for phrase in subject_phrases
+            ):
+                return None
+            requested_periods = set(centuries)
+            if not requested_periods and specific_years:
+                requested_periods = {(y - 1) // 100 + 1 for y in specific_years}
+            if (
+                requested_periods
+                and year_of(doc) > end
+                and not requested_periods.intersection(
+                    _centuries(str(doc.get("title") or "") + " " + excerpt)
+                )
+            ):
+                return None
             # Reject excerpts written predominantly in a language different from the report.
             english = len(re.findall(r"\b(?:the|and|of|to|in|was|were|which|by)\b", excerpt, re.I))
-            if english < max(5, len(excerpt.split()) * 0.08):
+            foreign = len(re.findall(
+                r"\b(?:le|la|les|des|du|une|est|dans|qui|et|der|die|das|und|ist|nicht|"
+                r"el|los|las|del|una|por|che|della|gli)\b", excerpt, re.I,
+            ))
+            if english < max(5, len(excerpt.split()) * 0.08) or foreign > english:
                 return None
             creator = doc.get("creator") or ""
             if isinstance(creator, list):
@@ -647,9 +680,18 @@ async def build(d, sources, reading, disciplines):
         limitations.append(
             "Few retrieved sources provide readable evidence for this topic. State this limitation and avoid unsupported detailed findings."
         )
-    if is_history and not any(e.get("type") == "archival text" for e in retained):
+    archives_retained = [e for e in retained if e.get("type") == "archival text"]
+    if is_history and not archives_retained:
         limitations.append(
             "No primary archival text was retrieved. Distinguish secondary scholarship from primary evidence and do not invent primary quotations."
+        )
+    elif is_history and all(
+        str(e.get("limitation") or "").startswith("This archival text is a later account")
+        for e in archives_retained
+    ):
+        limitations.append(
+            "The retrieved archival text is a later account or has an unverified relation to the requested period. "
+            "No contemporary primary text was confirmed; do not invent primary quotations."
         )
     return dict(
         sources=final_sources,

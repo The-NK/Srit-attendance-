@@ -106,6 +106,54 @@ class ArchiveRelevanceTests(unittest.TestCase):
         self.assertEqual(asyncio.run(run()), [])
         self.assertEqual(len(requested), 1)
 
+    def test_archive_excerpt_must_address_subject_and_period(self):
+        cases = [
+            (
+                "The Salt March and civil disobedience in India in 1930",
+                "India on the march", 1930,
+                "We invited you to visit the villages of India and meet the people who live there. "
+                "The visitors travelled through the country and wrote about the landscape and the customs of the villages.",
+                False,
+            ),
+            (
+                "The Salt March and civil disobedience in India in 1930",
+                "The Salt March in India", 1930,
+                "The Salt March brought together participants who opposed the tax on salt. "
+                "The participants described their journey and explained why they joined the campaign of civil disobedience.",
+                True,
+            ),
+            (
+                "The spread of movable type printing in fifteenth-century Europe",
+                "Specimens of printing type", 1891,
+                "Movable type printing allows a workshop to reproduce the same text in many copies. "
+                "The workshop arranges the letters and prepares each page before operating the press.",
+                False,
+            ),
+            (
+                "The spread of movable type printing in fifteenth-century Europe",
+                "History of printing type", 1891,
+                "Movable type printing spread through Europe during the fifteenth century. "
+                "Printers established workshops in several cities and sold books to readers, merchants and religious institutions.",
+                True,
+            ),
+        ]
+        for topic, title, year, passage, accepted in cases:
+            with self.subTest(title=title):
+                def handler(request):
+                    if request.url.path.endswith("advancedsearch.php"):
+                        return httpx.Response(200, json={"response": {"docs": [{
+                            "identifier": "sample", "title": title, "year": year,
+                        }]}})
+                    if request.url.path.startswith("/metadata/"):
+                        return httpx.Response(200, json={"files": [{"name": "sample_djvu.txt"}]})
+                    return httpx.Response(200, text=passage)
+
+                async def run():
+                    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+                        return await research_ledger.archival_sources(client, topic)
+
+                self.assertEqual(bool(asyncio.run(run())), accepted)
+
 
 class CalculationDisplayTests(unittest.TestCase):
     def test_correct_rounding_of_calculated_values(self):
