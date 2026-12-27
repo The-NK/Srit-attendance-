@@ -2,34 +2,40 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 2
+
+Commit `5ec2558` preserves verified analysis tables, records table quantities with their units, keeps replacement tables consistent with column widths, and compares calculated content independently of whitespace. Plans with malformed or altered analysis tables are rejected before checkpointing, and invalid saved plans are rebuilt from earlier stages. PDFs use an embedded font as the initial font. `scripts/audit_academic_exports.py` audits exported files.
+
+- `python -m pytest -q tests/test_v15_academic.py tests/test_v15_integration.py --tb=short --disable-warnings -p no:cacheprovider`: 35 passed, 5 subtests passed in 8.89 s. Both offline integration cases now render successfully through independent review.
+
 ## Milestone 1
 
 Commit `38b16db` adds prewriting objectives, a verified research ledger, multi-step calculations, truss analysis and diagrams, independent report review with targeted repairs, presentation and assistant claim checks, and an explicit seminar exhibit-page policy.
 
-Commands and results:
-
 - `python -m pytest -q tests/test_v15_academic.py tests/test_ppt_reliability.py tests/test_pdf_contracts.py::test_ai_min_max_page_boundaries_and_overflow_repair --tb=short --disable-warnings -p no:cacheprovider`: 56 passed, 5 subtests passed.
-- `python -m pytest -q tests/test_v15_academic.py --tb=short --disable-warnings -p no:cacheprovider`: 31 passed, 5 subtests passed after adding chart recovery.
 - `node --check static/tools/assignments.js`: passed.
-- Existing tests retain coverage of the previous pipeline through `tests/legacy_pipeline.py`; `tests/test_v15_academic.py` enables V15.
+- Existing tests retain coverage of the previous pipeline through `tests/legacy_pipeline.py`; `tests/test_v15_academic.py` and `tests/test_v15_integration.py` enable V15.
 
-Live attempts, all for the 17-page steel truss bridge:
+## Live attempts
+
+All attempts below are for the 17-page steel truss bridge:
 
 | Attempt | Time | Result |
 | --- | --- | --- |
 | `C:\tmp\srit-v15\run1` | 69.26 s | Failed: the planning model omitted the required truss analysis. Planning now retains valid objectives and repairs only the missing analysis. |
-| `C:\tmp\srit-v15\run2` | 83.39 s | Failed: a chart based on calculated member forces lacked supporting prose on its page. Charts can now be rebuilt from verified analysis. The outline also initially rejected a verified 45 kN force; outline verification now receives the calculated analysis. |
-| `C:\tmp\srit-v15\run3` | — | Started from 21 saved checkpoints. |
+| `C:\tmp\srit-v15\run2` | 83.39 s | Failed: a chart based on calculated member forces lacked supporting prose on its page. Charts can now be rebuilt from verified analysis. |
+| `C:\tmp\srit-v15\run3` | 65.36 s | Failed: recovery replaced the verified truss table and left incompatible column widths. Fixed in `5ec2558`. |
+| `C:\tmp\srit-v15\run4` | — | Started on `5ec2558`. |
 
 Google Search grounding returned quota errors, and some Gemini models timed out or returned 503.
 
 ## Next step
 
-Check `C:\tmp\srit-v15\run3\run.log`. The resumable runner is `python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- <new-output-directory> <cases>`; it stores per-case checkpoints in `C:\tmp\srit-v15\checkpoints`. After the bridge passes, run the four existing live cases and unseen topics, then presentations and the assistant.
+Check `C:\tmp\srit-v15\run4\run.log`. The resumable runner is `python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- <new-output-directory> <cases>`; it stores per-case checkpoints in `C:\tmp\srit-v15\checkpoints`. Copy selected entries from `C:\tmp\srit-v15\custom.json` into `custom.json` in the output directory for other cases. After the bridge passes, run the four existing live cases and unseen topics, then presentations and the assistant.
 
 ## Remaining limitations
 
-Full live acceptance, visual auditing, full regression testing and CI for V15 have not been completed. No V15 report has yet passed the complete live pipeline.
+Full live acceptance, visual auditing, full regression testing and CI for V15 have not been completed.
 
 ---
 
