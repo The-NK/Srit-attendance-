@@ -536,6 +536,71 @@ def deterministic(plan, d, sources, analysis):
                         ))
                         break
 
+    # Repeating several complete calculations adds no new analysis.
+    if analysis and analysis.get("type") == "chain":
+        protected = protected_blocks(plan, analysis)
+        steps = analysis.get("steps") or []
+        for section in inventory.values():
+            if re.search(
+                r"abstract|summary|conclusion|synthesis",
+                section["section"] + " " + section["chapter"], re.I,
+            ):
+                continue
+            for key, value in section["blocks"].items():
+                if key in protected or not isinstance(value, str):
+                    continue
+                group, index = _locate(plan, key)
+                if group[index][0] != "p":
+                    continue
+                repeated = []
+                for step in steps:
+                    symbol = re.escape(str(step["symbol"]))
+                    shown = analysis_chain.fmt(step["value"])
+                    found = False
+                    for sentence in sentences(value):
+                        match = re.search(r"(?<!\w)" + symbol + r"\s*=", sentence)
+                        if not match:
+                            continue
+                        parts = sentence[match.end():].split("=")
+                        if len(parts) >= 2 and any(
+                            re.match(r"\s*" + re.escape(shown) + r"(?!\w|\.\d)", part)
+                            for part in parts[1:]
+                        ):
+                            found = True
+                            break
+                    if found:
+                        repeated.append(step["symbol"])
+                if len(repeated) >= 2:
+                    findings.append(_finding(
+                        section, key, "repeated calculation", "major",
+                        "This paragraph repeats calculations already presented in the verified analysis ("
+                        + ", ".join(repeated)
+                        + "). Replace them with interpretation that answers this section's heading.",
+                        value,
+                    ))
+
+        for section in inventory.values():
+            if not re.search(r"\bbenefits\b", section["section"], re.I):
+                continue
+            prose = " ".join(
+                value for key, value in section["blocks"].items()
+                if isinstance(value, str) and _locate(plan, key)[0][_locate(plan, key)[1]][0] == "p"
+            )
+            if prose and not re.search(
+                r"\b(?:benefit\w*|advantag\w*|help\w*|improv\w*|enabl\w*|allow\w*|"
+                r"reduc\w*|sav\w*|support\w*|useful|use\w*|inform\w*|provid\w*|"
+                r"avoid\w*|prevent\w*|facilitat\w*|efficien\w*|limit\w*)\b",
+                prose, re.I,
+            ):
+                key = next(iter(section["blocks"]))
+                if key not in protected:
+                    findings.append(_finding(
+                        section, key, "missing analysis", "major",
+                        "This section is headed Benefits but does not explain any benefit. "
+                        "Explain the practical implications of the analysis.",
+                        prose,
+                    ))
+
     # Specialized methods named in a heading must appear in the section they introduce.
     specialized = {
         "trigonometry": r"trigonometr\w*|sine|cosine|tangent|sin|cos|tan",

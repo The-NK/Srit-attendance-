@@ -104,3 +104,26 @@ def test_grouped_review_citations_check_each_source():
     accepted, errors = independent_review._validate_reviews(answer, {"s1.0": section}, sources, {}, None)
     assert not errors
     assert accepted["s1.0"]["verdict"] == "fail"
+
+
+def test_repeated_calculations_and_unanswered_benefits_are_flagged():
+    plan, analysis = analysis_plan()
+    plan["body"][0][2].append(("table", analysis["table"]["rows"], "", analysis["table"]["title"]))
+    plan["body"].append(("Discussion", "", [
+        ("h", "7.1 Results"),
+        ("p", "The outward distance is d = v × t = 3 × 4 = 12 m. The return distance is D = 2 × d = 2 × 12 = 24 m."),
+        ("h", "7.2 Benefits"),
+        ("p", "The calculated return distance is 24 m under the stated assumptions."),
+    ]))
+    plan["body"].append(("Conclusion", "", [("p", "Uniform motion gives a proportional distance over time.")]))
+    d = dict(input="Uniform motion", kind="caseStudy", notes="")
+    found = independent_review.deterministic(plan, d, {}, analysis)
+    assert any(f["category"] == "repeated calculation" and f["section"] == "7.1 Results" for f in found)
+    assert any(f["category"] == "missing analysis" and f["section"] == "7.2 Benefits" for f in found)
+    assert not any(f["section"] == "Analysis" and f["category"] == "repeated calculation" for f in found)
+
+    plan["body"][1][2][1] = ("p", "The return journey covers twice the outward distance because both journeys share the same duration.")
+    plan["body"][1][2][3] = ("p", "Separating the journeys helps identify which assumption controls the total distance.")
+    found = independent_review.deterministic(plan, d, {}, analysis)
+    assert not any(f["category"] == "repeated calculation" for f in found)
+    assert not any(f["section"] == "7.2 Benefits" for f in found)

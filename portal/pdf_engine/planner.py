@@ -2853,6 +2853,13 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                     check_topic_relevance(title, eq_txt)
                     blocks.append(("eq", eq_txt))
             if analysis and sp.get("analysisSection") == z:
+                current_task = str(sp["requirements"][z]) if z < len(sp["requirements"]) else ""
+                if re.search(
+                    r"\b(?:scope|objectives?|introduction|overview|background|summary)\b",
+                    current_task, re.I,
+                ):
+                    # Give the calculation its own heading when it shares a page with framing sections.
+                    blocks.append(h("Illustrative Worked Analysis"))
                 for paragraph in analysis["paragraphs"]:
                     blocks.append(p(clean(paragraph, kind=k)))
                 if tbl_block and not tbl_inserted:
