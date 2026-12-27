@@ -44,6 +44,10 @@ Include the important claims of every section, including each cited claim, up to
 For published claims, citation must identify the supplied source and quote must be an exact supporting passage.
 Every claim must be copied verbatim as one contiguous excerpt from its block, including for tables and figures.
 Review every citation in every paragraph, using a separate claim record for each citation number.
+Each section's requiredCitations lists every citation that must be reviewed in each block.
+If a source does not support the cited statement, record a major finding for that block.
+A source that merely mentions the same subject does not support additional benefits, safety claims,
+methods or generalizations. Sources marked established relations only support their listed equations.
 Use basis published for any cited statement, including standard principles attributed to a cited source.
 Use critical for fabricated evidence or dangerous unsupported conclusions; major for incorrect, unsupported,
 missing or substantially repeated content; minor only for wording that does not affect correctness.
@@ -613,20 +617,38 @@ async def review_sections(plan, d, call, selected=None):
                         remaining.pop(sid)
                 if not remaining:
                     return accepted
-            for attempt in range(2):
+            for attempt in range(3):
+                review_input = {}
+                for sid, section in remaining.items():
+                    required = {}
+                    for block, content in section["blocks"].items():
+                        if isinstance(content, str):
+                            cited = list(dict.fromkeys(
+                                n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", content)
+                                for n in re.findall(r"\d+", group)
+                            ))
+                            if cited:
+                                required[block] = cited
+                    review_input[sid] = dict(section, requiredCitations=required)
                 payload = dict(
                     title=plan["title"],
                     topic=d.get("input", ""),
                     reportType=d["kind"],
                     disciplines=contract.get("disciplines", []),
-                    sections=remaining,
+                    sections=review_input,
                     context=[
                         dict(id=s["id"], page=s["page"], section=s["section"], blocks=s["blocks"])
                         for s in inventory.values() if s["id"] not in remaining
                     ],
                     sources=sources,
                     studentNotes=str(d.get("notes") or ""),
-                    calculatedAnalysis=analysis,
+                    calculatedAnalysis=(
+                        dict(
+                            type=analysis["type"],
+                            paragraphs=analysis["paragraphs"],
+                            table=analysis["table"],
+                        ) if analysis else None
+                    ),
                     codeExecution=code_results,
                 )
                 prompt = REVIEW_PROMPT
@@ -646,6 +668,8 @@ async def review_sections(plan, d, call, selected=None):
                     return accepted
                 error = "; ".join(errors)
                 logger.info("Independent review retry: %s", error[:1200])
+                if attempt >= 1 and not valid:
+                    break
             raise RecoverableAcademicError(
                 "Independent academic review is incomplete. Your work is saved; retry to continue. "
                 + error[:700]
