@@ -141,6 +141,31 @@ class Router:
         return "Gemini did not complete this request. Please retry to resume generation."
 
     async def run(self, keys, gateways, body, post, tune, *, validate=None):
+        result = await self._run(keys, gateways, body, post, tune, validate=validate)
+        response = result[0]
+        if response is not None and response.status_code == 200:
+            return result
+        if response is not None and response.status_code in (400, 401, 403):
+            return result
+        if not any(self.health[m].probing for m in self.allowed):
+            return result
+        # Another concurrent request is checking whether a model has recovered.
+        # Wait for that check instead of consuming this request's retry attempts.
+        deadline = time.monotonic() + 26
+        while time.monotonic() < deadline:
+            now = time.monotonic()
+            available = any(
+                not self.health[m].probing and self.health[m].cooldown_until <= now
+                for m in self.allowed
+            )
+            if available:
+                return await self._run(keys, gateways, body, post, tune, validate=validate)
+            if not any(self.health[m].probing for m in self.allowed):
+                return result
+            await asyncio.sleep(0.1)
+        return result
+
+    async def _run(self, keys, gateways, body, post, tune, *, validate=None):
         last = (None, "", "", keys[0])
         count = 0
         attempts = 0
