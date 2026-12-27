@@ -591,11 +591,13 @@ def build(key, d):
         if rows:
             blocks.append(("table", [["Review item", "Analytical approach", "Verification criterion"], *rows],
                            [.23, .39, .38], "Review criteria: " + heading.lower()))
-        blocks.append(("p", f"The discussion of {heading[0].lower() + heading[1:]} is informed by the selected literature [{i % len(refs) + 1}]."))
+        blocks.append(("p", f"The discussion in this section is informed by the selected literature [{i % len(refs) + 1}]."))
 
         if kind == "mini":
             chapter = group[0]
             name = chapters[chapter]
+            if chapter == 2:
+                name = "Design and Technical Analysis"
             label = f"Chapter {chapter + 1}" + (" / continued" if group[1] else "")
         else:
             heads = seed[kind]["sections"]

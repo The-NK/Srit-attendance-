@@ -121,7 +121,7 @@
   function invalidatePreview(reasonText = '', options = {}) {
     const interrupted = renderOp;
     renderVersion++;
-    stopRender(!options.detach);
+    if (!options.keepOperation) stopRender(!options.detach);
     renderBundle = null;
     if (typeof setGenProgress === 'function') setGenProgress(false, 0, '');
     if (interrupted && !options.keepOperation) {
