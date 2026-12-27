@@ -384,3 +384,28 @@ def test_rating_and_reporting_abuse_controls(client, second_client):
         conn.execute("UPDATE shared_notes SET is_removed=1 WHERE id=?", (nid,))
     assert second_client.post(f"{URL}/{nid}/rate", json={"rating": 3}).status_code == 404
     assert client.post(f"{URL}/{nid}/report", json={"reason": "Another report"}).status_code == 404
+
+
+def test_rendered_pdf_pages_preserve_access_and_download_counts(client, second_client):
+    writer = PdfWriter()
+    writer.add_blank_page(width=300, height=400)
+    writer.add_blank_page(width=400, height=300)
+    out = io.BytesIO()
+    writer.write(out)
+    nid = upload(client, out.getvalue(), "pages.pdf", "application/pdf").json()["id"]
+
+    for page in (1, 2):
+        response = second_client.get(f"{URL}/{nid}/preview/pages/{page}")
+        assert response.status_code == 200, response.text
+        assert response.headers["content-type"] == "image/png"
+        assert response.headers["x-pdf-page-count"] == "2"
+        with Image.open(io.BytesIO(response.content)) as rendered:
+            assert rendered.format == "PNG"
+            assert max(rendered.size) <= 1600
+    assert second_client.get(f"{URL}/{nid}/preview/pages/3").status_code == 404
+    assert row(nid)["downloads"] == 0
+
+    text_id = upload(client).json()["id"]
+    assert client.get(f"{URL}/{text_id}/preview/pages/1").status_code == 415
+    assert client.delete(f"{URL}/{nid}").status_code == 200
+    assert second_client.get(f"{URL}/{nid}/preview/pages/1").status_code == 404

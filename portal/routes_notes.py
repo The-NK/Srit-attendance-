@@ -584,6 +584,71 @@ def preview_note(note_id: str):
     return FileResponse(path=path, media_type=mime, headers=headers)
 
 
+_pdf_render_lock = threading.Lock()
+
+
+@router.get("/{note_id}/preview/pages/{page_number}")
+def preview_pdf_page(note_id: str, page_number: int):
+    """Render one PDF page for narrow screens and browsers without an embedded PDF viewer."""
+    import io
+    import math
+    from starlette.responses import Response
+
+    # Reuse the normal preview checks, including removal, integrity, and active-content checks.
+    preview_note(note_id)
+    row, path = _available_note(note_id)
+    ext = PurePosixPath(str(row["original_name"] or "").replace("\\", "/")).suffix.lower()
+    if ext != ".pdf":
+        raise HTTPException(status_code=415, detail="Page rendering is supported only for PDF notes.")
+    try:
+        import pypdfium2 as pdfium
+
+        with _pdf_render_lock:
+            document = pdfium.PdfDocument(str(path))
+            try:
+                count = len(document)
+                if page_number < 1 or page_number > count:
+                    raise HTTPException(status_code=404, detail="This PDF page does not exist.")
+                page = document[page_number - 1]
+                try:
+                    width, height = page.get_size()
+                    if not (math.isfinite(width) and math.isfinite(height) and width > 0 and height > 0):
+                        raise ValueError("Invalid page size")
+                    scale = min(2.0, 1600 / max(width, height))
+                    bitmap = page.render(scale=scale)
+                    try:
+                        output = io.BytesIO()
+                        image = bitmap.to_pil()
+                        try:
+                            image.save(output, format="PNG")
+                        finally:
+                            image.close()
+                    finally:
+                        bitmap.close()
+                finally:
+                    page.close()
+            finally:
+                document.close()
+    except HTTPException:
+        raise
+    except Exception:
+        raise ReliabilityError(
+            FailureKind.RECOVERABLE, "PDF_PREVIEW_FAILED",
+            "This PDF page could not be displayed.",
+            "Retry the preview or download the file.", 415,
+        ) from None
+    return Response(
+        content=output.getvalue(),
+        media_type="image/png",
+        headers={
+            "X-PDF-Page-Count": str(count),
+            "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "private, no-store",
+            "Content-Security-Policy": "default-src 'none'; sandbox; frame-ancestors 'none'",
+        },
+    )
+
+
 class _DownloadResponse(FileResponse):
     """Count a download only after the response has been sent successfully."""
 
