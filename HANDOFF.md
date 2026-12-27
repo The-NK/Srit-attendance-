@@ -2,6 +2,12 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 5
+
+Commit `d4473d5` gives the independent reviewer an explicit list of citations required for each block and allows one additional review attempt when the preceding attempt completed some sections.
+
+- `python -m pytest -q tests/test_v15_academic.py tests/test_v15_integration.py --tb=short --disable-warnings -p no:cacheprovider`: 37 passed, 5 subtests passed in 10.75 s.
+
 ## Milestone 4
 
 Commit `26fd11a` rebuilds a resumed report from earlier checkpoints when its saved evidence signature is no longer valid after a process restart. The live runner now keeps a stable local signing secret across verification processes.
@@ -39,13 +45,14 @@ All attempts below are for the 17-page steel truss bridge:
 | `C:\tmp\srit-v15\run3` | 65.36 s | Failed: recovery replaced the verified truss table and left incompatible column widths. Fixed in `5ec2558`. |
 | `C:\tmp\srit-v15\run4` | 105.7 s | Failed with recoverable HTTP 503: independent review was incomplete. The verified truss table was preserved and all three styles rendered. Some Gemini requests timed out or returned 503. |
 | `C:\tmp\srit-v15\run5` | 0.05 s | Failed because the new verification process could not verify the previous process's evidence signature. The runner now preserves its signing secret. |
-| `C:\tmp\srit-v15\run6` | — | Started on `26fd11a`. |
+| `C:\tmp\srit-v15\run6` | 70.58 s | Failed with recoverable HTTP 503: the reviewer omitted one citation in the conclusion. Completed section reviews were saved. |
+| `C:\tmp\srit-v15\run7` | — | Started on `d4473d5`. |
 
 Google Search grounding returned quota errors, and some Gemini models timed out or returned 503.
 
 ## Next step
 
-Check `C:\tmp\srit-v15\run6\run.log`. The resumable runner is `python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- <new-output-directory> <cases>`; it stores per-case checkpoints in `C:\tmp\srit-v15\checkpoints`. Copy selected entries from `C:\tmp\srit-v15\custom.json` into `custom.json` in the output directory for other cases. After the bridge passes, run the four existing live cases and unseen topics, then presentations and the assistant.
+Check `C:\tmp\srit-v15\run7\run.log`. The resumable runner is `python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- <new-output-directory> <cases>`; it stores per-case checkpoints in `C:\tmp\srit-v15\checkpoints`. Copy selected entries from `C:\tmp\srit-v15\custom.json` into `custom.json` in the output directory for other cases. After the bridge passes, run the four existing live cases and unseen topics, then presentations and the assistant.
 
 ## Remaining limitations
 
