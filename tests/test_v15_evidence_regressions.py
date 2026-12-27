@@ -1,0 +1,111 @@
+import asyncio
+import copy
+import unittest
+from unittest.mock import patch
+
+import httpx
+
+from portal.pdf_engine import evidence, independent_review, planner, provenance, quality_gate, research_ledger
+
+
+class PublishedQuantityTests(unittest.TestCase):
+    def setUp(self):
+        self.url = "https://doi.org/10.1234/turbine"
+        self.contract = {
+            "researchLedger": [{
+                "citation": 1, "url": self.url, "metadataStatus": "verified",
+                "passage": "The recorded angular velocity typically varies by 2.5% during testing.",
+            }],
+        }
+
+    def verify(self, blocks):
+        plan = {
+            "abstract": [],
+            "body": [("Analysis", "", blocks)],
+            "refs": ["Published turbine study. " + self.url],
+        }
+        token = evidence.active.set(self.contract)
+        try:
+            provenance.verify_claims(plan, "", "")
+        finally:
+            evidence.active.reset(token)
+        return plan
+
+    def test_cited_published_measurement_is_accepted(self):
+        plan = self.verify([("p", "The published study recorded a variation of 2.5% [1].")])
+        self.assertEqual(plan["quantitySources"][0]["source"], self.url)
+
+    def test_uncited_changed_and_first_person_measurements_fail(self):
+        for text in (
+            "The recorded variation was 2.5%.",
+            "The published study recorded a variation of 3.5% [1].",
+            "We recorded a variation of 2.5% [1].",
+        ):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                self.verify([("p", text)])
+        with self.assertRaises(ValueError):
+            self.verify([
+                ("p", "The published study reported a variation of 2.5% [1]."),
+                ("p", "Every turbine varies by 2.5%."),
+            ])
+
+
+class ProgramListCitationTests(unittest.TestCase):
+    def test_code_lists_are_distinct_from_citations(self):
+        code = "b, ss = [0]*100, [3, 7]\nassert len(ss) == 2"
+        pages = [
+            {"text": "Cover"},
+            {"text": "The algorithm stores values [1]. " + code.replace("\n", " ")},
+            {"text": "References\n[1] A published source."},
+        ]
+
+        def split(page, kind):
+            if page["text"].startswith("References"):
+                return "", [(1, "A published source.")]
+            return page["text"], []
+
+        with patch.object(quality_gate, "_split_references", side_effect=split):
+            errors, warnings = [], []
+            quality_gate._audit_references(pages, "caseStudy", errors, warnings, {2: [code]})
+            self.assertEqual(errors, [])
+            pages[1]["text"] += " Another statement cites a missing source [7]."
+            quality_gate._audit_references(pages, "caseStudy", errors, warnings, {2: [code]})
+            self.assertTrue(any("[7]" in e for e in errors), errors)
+
+    def test_inline_program_lists_survive_citation_cleaning(self):
+        text = "Testing confirms that add('a', [3, 7]) inserts two values [1]."
+        self.assertEqual(planner._sanitize_citations(text, 3), text)
+        with self.assertRaises(ValueError):
+            planner._sanitize_citations("This statement cites an absent source [7].", 3)
+        plan = {
+            "abstract": [],
+            "body": [("Code", "", [("code", "values = [3, 7]\nassert values[0] == 3")])],
+        }
+        section = next(iter(independent_review.sections(plan, "caseStudy").values()))
+        self.assertEqual(section["codeBlocks"], ["1.0"])
+
+
+class ArchiveRelevanceTests(unittest.TestCase):
+    def test_archive_matching_only_location_is_rejected(self):
+        requested = []
+
+        def handler(request):
+            requested.append(str(request.url))
+            return httpx.Response(200, json={"response": {"docs": [{
+                "identifier": "museum",
+                "title": "Museums of Europe",
+                "year": 1500,
+            }]}})
+
+        async def run():
+            async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+                return await research_ledger.archival_sources(
+                    client, "The spread of movable type printing in fifteenth-century Europe"
+                )
+
+        self.assertEqual(asyncio.run(run()), [])
+        self.assertEqual(len(requested), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

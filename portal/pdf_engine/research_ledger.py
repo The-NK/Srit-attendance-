@@ -305,52 +305,98 @@ async def archival_sources(client, topic):
     }]
     if not words:
         return []
-    # Prefer documents from the requested period when the topic names one.
     centuries = sorted(_centuries(topic))
     subject = [w for w in words if not re.fullmatch(r"\d+(?:st|nd|rd|th)?|centur\w*", w)
                and w not in {"fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth",
                              "twentieth", "fourteenth", "thirteenth", "twelfth"}]
     if not subject:
         return []
-    query_terms = " OR ".join(f"title:({w})" for w in subject[:4])
-    query = f"({query_terms}) AND mediatype:texts"
-    if centuries:
-        end = max(centuries) * 100
-        start = (min(centuries) - 1) * 100 + 1
-        query += f" AND year:[{start} TO {min(1928, max(end, start))}]"
+    subject = subject[:8]
+    required = min(2, len(subject))
+    if len(subject) == 1:
+        query_terms = f"title:({subject[0]})"
     else:
-        query += " AND year:[1000 TO 1928]"
+        pairs = [
+            f"(title:({subject[i]}) AND title:({subject[j]}))"
+            for i in range(len(subject)) for j in range(i + 1, len(subject))
+        ]
+        query_terms = " OR ".join(pairs)
+    query = f"({query_terms}) AND mediatype:texts"
+    specific_years = [int(y) for y in re.findall(r"\b(1[0-9]{3}|20[0-9]{2})\b", topic)]
+    if specific_years:
+        start = min(specific_years) - 5
+        end = max(specific_years) + 10
+    elif centuries:
+        start = (min(centuries) - 1) * 100 + 1
+        end = max(centuries) * 100
+    else:
+        start, end = 1000, 1928
+    # Later historical accounts are eligible only when no contemporary text is usable.
+    latest = max(end, 1928)
+    query += f" AND year:[{start} TO {latest}]"
     r = await client.get(
         "https://archive.org/advancedsearch.php",
         params=[
             ("q", query), ("fl[]", "identifier"), ("fl[]", "title"),
             ("fl[]", "creator"), ("fl[]", "year"), ("fl[]", "description"),
-            ("rows", "10"), ("output", "json"),
+            ("rows", "25"), ("output", "json"),
         ],
     )
     r.raise_for_status()
     docs = r.json().get("response", {}).get("docs", [])
+
+    def matches(text):
+        return len(content_terms(" ".join(subject)) & {
+            _stem(w) for w in re.findall(r"[^\W_]+", clean_text(text).casefold())
+        })
+
+    from .research import fallback_phrases
+
+    phrases = fallback_phrases(topic)
+    primary = [
+        _stem(w) for w in (phrases[0] if phrases else subject)
+        if w in subject
+    ] or [_stem(w) for w in subject]
+    # The main subject phrase must be represented; matching only a place or a generic word is insufficient.
+    primary_required = max(1, (len(primary) + 1) // 2)
+
+    def primary_matches(text):
+        available = {_stem(w) for w in re.findall(r"[^\W_]+", clean_text(text).casefold())}
+        return sum(w in available for w in primary)
+
+    def year_of(doc):
+        try:
+            return int(doc.get("year"))
+        except (TypeError, ValueError):
+            return None
+
     docs = [
         d for d in docs
-        if re.fullmatch(r"[A-Za-z0-9_.-]+", str(d.get("identifier") or ""))
-        and _overlap(" ".join(subject), str(d.get("title") or "")) > 0
+        if re.fullmatch(r"[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*", str(d.get("identifier") or ""))
+        and matches(str(d.get("title") or "")) >= required
+        and primary_matches(str(d.get("title") or "")) >= primary_required
+        and year_of(d) is not None
+        and start <= year_of(d) <= latest
     ]
-    docs.sort(key=lambda d: -_overlap(" ".join(subject), str(d.get("title") or "")))
-    out = []
-    for doc in docs[:3]:
+    docs.sort(key=lambda d: (
+        not (start <= year_of(d) <= end),
+        -matches(str(d.get("title") or "")),
+    ))
+
+    async def retrieve(doc):
         identifier = doc["identifier"]
         try:
             meta = await client.get(f"https://archive.org/metadata/{identifier}")
             meta.raise_for_status()
             data = meta.json()
             if str((data.get("metadata") or {}).get("access-restricted-item", "")).lower() == "true":
-                continue
+                return None
             names = [
                 f.get("name", "") for f in data.get("files", [])
                 if str(f.get("name", "")).endswith("_djvu.txt")
             ]
             if not names:
-                continue
+                return None
             url = f"https://archive.org/download/{identifier}/" + quote(names[0], safe="/")
             chunks = []
             size = 0
@@ -363,20 +409,40 @@ async def archival_sources(client, topic):
                         break
             text = b"".join(chunks).decode("utf-8", errors="replace")
             excerpt = relevant_excerpts(text, " ".join(subject), limit=1800)
-            if len(excerpt) < 150:
-                continue
+            if (
+                len(excerpt) < 150 or matches(excerpt) < required
+                or primary_matches(excerpt) < primary_required
+            ):
+                return None
+            # Reject excerpts written predominantly in a language different from the report.
+            english = len(re.findall(r"\b(?:the|and|of|to|in|was|were|which|by)\b", excerpt, re.I))
+            if english < max(5, len(excerpt.split()) * 0.08):
+                return None
             creator = doc.get("creator") or ""
             if isinstance(creator, list):
                 creator = ", ".join(map(str, creator))
+            if clean_text(creator).casefold() in {"not available", "unknown", "n/a", "none"}:
+                creator = ""
             title = clean_text(doc.get("title"))
             year = doc.get("year")
-            citation = (
-                (clean_text(creator) + ". " if creator else "")
-                + title + (f" ({year})" if year else "") + ". Internet Archive."
-            )
+            prefix = clean_text(creator) + ". " if creator else ""
+            suffix = (f" ({year})" if year else "") + ". Internet Archive."
+            if len(prefix + title + suffix) > 240:
+                # Use the complete main title when a long archival record appends a subtitle.
+                main = re.split(r"\s*[:;]\s+|(?<=[a-z])\.\s+", title, maxsplit=1)[0].strip()
+                if len(main) >= 12 and matches(main) >= required:
+                    title = main
+            citation = prefix + title + suffix
             if len(citation) > 240:
-                continue
-            out.append(dict(
+                return None
+            contemporary = bool(centuries) and start <= year_of(doc) <= end
+            limitation = (
+                "This archival text dates from the requested period. Interpret it in its own context."
+                if contemporary else
+                "This archival text is a later account or its relation to the requested period is unverified. "
+                "Do not present it as a contemporary primary source."
+            )
+            return dict(
                 citationText=citation,
                 url=f"https://archive.org/details/{identifier}",
                 title=title,
@@ -390,12 +456,38 @@ async def archival_sources(client, topic):
                 passage=excerpt,
                 issues=[],
                 relevance=round(_overlap(topic, title + " " + excerpt), 3),
-                limitation="Interpret this archival document in its own date and context; it is not necessarily contemporary with every event discussed.",
-            ))
-            break
+                limitation=limitation,
+            )
         except (httpx.HTTPError, ValueError, KeyError, TypeError):
-            continue
-    return out
+            return None
+
+    tasks = [asyncio.create_task(retrieve(doc)) for doc in docs[:5]]
+    try:
+        if tasks:
+            pending = set(tasks)
+            deadline = asyncio.get_running_loop().time() + 10
+            while pending:
+                done, pending = await asyncio.wait(
+                    pending, timeout=max(0, deadline - asyncio.get_running_loop().time()),
+                    return_when=asyncio.FIRST_COMPLETED,
+                )
+                if not done:
+                    break
+                for task in tasks:
+                    if not task.done():
+                        break
+                    if task.result():
+                        return [task.result()]
+            for task in tasks:
+                if task.done() and not task.cancelled() and task.result():
+                    return [task.result()]
+        return []
+    finally:
+        for task in tasks:
+            if not task.done():
+                task.cancel()
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
 
 
 async def build(d, sources, reading, disciplines):
@@ -566,3 +658,72 @@ async def build(d, sources, reading, disciplines):
         excluded=excluded,
         limitations=limitations,
     )
+
+
+def remove_rejected(research, plan, kind, user_refs=None):
+    """Remove sources rejected during planning and renumber citations before writing."""
+    import copy
+
+    rejected = set(plan.get("rejectedSources") or [])
+    if not rejected:
+        return research, plan
+    user_text = str(user_refs or "")
+    entries = research["entries"]
+    removed = {
+        i for i, entry in enumerate(entries, 1)
+        if i in rejected and not (
+            user_text and (
+                (entry.get("url") and entry["url"] in user_text)
+                or (entry.get("title") and entry["title"] in user_text)
+            )
+        )
+    }
+    if not removed:
+        return research, plan
+    kept = [i for i in range(1, len(entries) + 1) if i not in removed]
+    minimum = 3 if kind == "mini" else 1
+    if len(kept) < minimum:
+        from .academic_plan import RecoverableAcademicError
+
+        raise RecoverableAcademicError(
+            "Too few retrieved sources are relevant to this topic. Retry to search for additional evidence."
+        )
+    mapping = {old: new for new, old in enumerate(kept, 1)}
+    research, plan = copy.deepcopy(research), copy.deepcopy(plan)
+    excluded = list(research.get("excluded") or [])
+    for i in sorted(removed):
+        excluded.append(dict(
+            title=entries[i - 1]["title"], url=entries[i - 1]["url"],
+            issues=["Rejected during academic planning as unrelated to the topic or period."],
+        ))
+    research["entries"] = [research["entries"][i - 1] for i in kept]
+    research["sources"] = [research["sources"][i - 1] for i in kept]
+    compatible = []
+    for i, entry in enumerate(research["entries"], 1):
+        entry["citation"] = i
+        if entry["url"].startswith("https://doi.org/") and entry["passage"]:
+            compatible.append(f"Source [{i}] abstract excerpt: {entry['passage']}")
+        elif entry["passage"]:
+            compatible.append(f"Source [{i}] ({entry['evidenceScope']}): {entry['passage']}")
+        else:
+            compatible.append(
+                f"Source [{i}]: no verified passage is available; do not infer findings from this reference."
+            )
+    research["reading"] = " ".join(compatible)
+    research["excluded"] = excluded
+    for section in plan["sections"]:
+        section["sources"] = [mapping[n] for n in section["sources"] if n in mapping]
+    plan["sourceUse"] = [
+        dict(use, citation=mapping[use["citation"]])
+        for use in plan["sourceUse"] if use["citation"] in mapping
+    ]
+    plan["rejectedSources"] = sorted(
+        mapping[n] for n in rejected if n in mapping
+    )
+    if any(entries[i - 1].get("type") == "archival text" for i in removed) and not any(
+        e.get("type") == "archival text" for e in research["entries"]
+    ):
+        research.setdefault("limitations", []).append(
+            "No relevant primary archival text was retrieved. Distinguish secondary scholarship from primary evidence."
+        )
+    return research, plan

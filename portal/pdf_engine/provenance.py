@@ -210,6 +210,7 @@ def verify_claims(plan, notes, teaching=""):
     citations = {}
     passages = set()
     used = set()
+    uncited_published = set()
     groups = [plan.get("abstract", [])] + [
         blocks for _, _, blocks in plan.get("body", [])
     ]
@@ -314,7 +315,64 @@ def verify_claims(plan, notes, teaching=""):
                                 (number(n), unit(tag[1]))
                                 for n in re.findall(NUMBER, row[idx])
                             )
-            used.update(quantities(text))
+            block_quantities = quantities(text)
+            used.update(block_quantities)
+            published = set()
+            if contract and contract.get("researchLedger") and block[0] in ("p", "table"):
+                if block[0] == "table":
+                    segments = [
+                        " | ".join(str(cell) for cell in row) for row in block[1][1:]
+                    ]
+                else:
+                    segments = re.split(r"(?<=[.!?])\s+(?=[A-Z])", str(block[1]))
+                for segment in segments:
+                    if re.search(
+                        r"\b(?:we|our|i|the students?)\b.{0,60}"
+                        r"\b(?:measured|observed|recorded|benchmark(?:ed)?|conducted|performed)\b",
+                        segment, re.I,
+                    ):
+                        continue
+                    segment_quantities = quantities(segment)
+                    if block[0] == "table":
+                        row = next(
+                            (r for r in block[1][1:]
+                             if " | ".join(str(cell) for cell in r) == segment),
+                            [],
+                        )
+                        for idx, header in enumerate(block[1][0]):
+                            tag = re.search(rf"\(({table_units()})\)", header, re.I)
+                            if tag and idx < len(row):
+                                segment_quantities.update(
+                                    (number(n), unit(tag[1]))
+                                    for n in re.findall(NUMBER, str(row[idx]))
+                                )
+                    for group_cites in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", segment):
+                        for n in map(int, re.findall(r"\d+", group_cites)):
+                            if not 1 <= n <= len(sources):
+                                continue
+                            for entry in contract["researchLedger"]:
+                                if (
+                                    entry.get("citation") != n
+                                    or not entry.get("url")
+                                    or entry.get("url") != sources[n - 1]
+                                    or entry.get("metadataStatus") != "verified"
+                                    or entry.get("periodMismatch")
+                                ):
+                                    continue
+                                available = quantities(str(entry.get("passage") or ""))
+                                for pair in segment_quantities:
+                                    if pair in available or equivalent_quantity(pair, available):
+                                        published.add(pair)
+                                        citations.setdefault(pair, entry["url"])
+            supplied.update(published)
+            if contract and contract.get("researchLedger") and block[0] in ("p", "table", "fig", "eq"):
+                ledger_values = set()
+                for entry in contract["researchLedger"]:
+                    if entry.get("metadataStatus") == "verified":
+                        ledger_values.update(quantities(str(entry.get("passage") or "")))
+                for pair in block_quantities - published - user_values - teaching_values:
+                    if pair in ledger_values or equivalent_quantity(pair, ledger_values):
+                        uncited_published.add(pair)
             if (
                 re.search(
                     r"\b(?:measured|observed|recorded|benchmark(?:ed)?)\b", text, re.I
@@ -324,14 +382,31 @@ def verify_claims(plan, notes, teaching=""):
                     re.search(x, notes, re.I) for x in ("method", "dataset", "result")
                 )
             ):
-                raise ValueError(
-                    "Measured claims require a documented method, dataset and results."
+                first_person = re.search(
+                    r"\b(?:we|our|i|the students?)\b.{0,60}"
+                    r"\b(?:measured|observed|recorded|benchmark(?:ed)?|conducted|performed)\b",
+                    text, re.I,
                 )
+                # Published measurements may be reported only with the citation that records them.
+                if first_person or not published or not block_quantities <= (published | user_values | teaching_values):
+                    raise ValueError(
+                        "Measured claims require a documented method, dataset and results."
+                    )
     missing = used - supplied
+    explicit = {
+        (number(r["value"]), unit(r["unit"]))
+        for r in plan.get("numericEvidence", [])
+        if isinstance(r, dict) and "value" in r and "unit" in r
+    }
+    missing |= uncited_published - explicit
     converted = {}
     if extended_checks.get():
         for pair in sorted(missing):
-            source = equivalent_quantity(pair, supplied)
+            candidates = (
+                user_values | teaching_values | explicit
+                if pair in uncited_published else supplied
+            )
+            source = equivalent_quantity(pair, candidates)
             if source is not None:
                 converted[pair] = source
         missing -= set(converted)
@@ -344,7 +419,8 @@ def verify_claims(plan, notes, teaching=""):
             "source": (
                 "draft notes" if (v, u) in user_values else
                 "illustrative example" if (v, u) in teaching_values else
-                citations.get((v,u), f"unit conversion from {converted[(v,u)][0]} {converted[(v,u)][1]}" if (v,u) in converted else "checked calculation")
+                citations[(v,u)] if (v,u) in citations else
+                f"unit conversion from {converted[(v,u)][0]} {converted[(v,u)][1]}" if (v,u) in converted else "checked calculation"
             ),
         }
         for v, u in sorted(used)

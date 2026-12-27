@@ -976,7 +976,9 @@ async def provider_call(instruction: str, payload: Any, search: bool = False, ti
                 await asyncio.sleep(delay)
                 waited += delay
     except AIProviderError as exc:
-        raise ValueError(exc.message) from None
+        error = ValueError(exc.message)
+        error.provider_failure = True
+        raise error from None
 
 
 def _is_bad_reference(citation: str) -> bool:
@@ -1221,9 +1223,16 @@ def _sanitize_citations(text: str, max_src: int) -> str:
     seen_in_para: set[int] = set()
     kept_total = 0
 
+    from .quality_gate import mask_program_lists
+
     def _group_pass(match: re.Match[str]) -> str:
         nonlocal kept_total
         leading_ws = match.group(1)
+        literal = "[" + match.group(2) + "]"
+        prefix = merged[:match.start(2) - 1]
+        masked = mask_program_lists(prefix + literal)
+        if masked[len(prefix):] != literal:
+            return match.group(0)
         if max_src <= 0:
             return ""
         nums = [int(n) for n in re.findall(r"\d+", match.group(2))]
@@ -1976,6 +1985,15 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             academic_plan.create, d, layout, subject_contract, research_record, provider_call,
             MINI_TOPICS, seed[k].get("sections", []), list(chapters),
         )
+        if prewriting.get("rejectedSources"):
+            research_record, prewriting = research_ledger.remove_rejected(
+                research_record, prewriting, k, d.get("userRefs")
+            )
+            src = [tuple(s) for s in research_record["sources"]]
+            facts = research_record["reading"]
+            max_src = len(src)
+            flags = list(dict.fromkeys(list(flags) + list(research_record.get("limitations") or [])))
+            subject_contract = evidence_contract.build_contract(d, src, facts, inferred=inferred)
         analysis = prewriting.get("analysis")
         if analysis:
             from .analysis_chain import evidence_text

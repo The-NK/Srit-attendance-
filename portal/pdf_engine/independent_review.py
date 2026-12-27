@@ -151,6 +151,8 @@ def sections(plan, kind):
                 )
                 result[sid] = current
             current["blocks"][key] = _content(block)
+            if block[0] == "code":
+                current.setdefault("codeBlocks", []).append(key)
     return {k: v for k, v in result.items() if v["blocks"]}
 
 
@@ -300,7 +302,9 @@ def deterministic(plan, d, sources, analysis):
                         ))
             if block[0] != "p":
                 continue
-            for citation in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", text):
+            from .quality_gate import mask_program_lists
+
+            for citation in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", mask_program_lists(text)):
                 for n in re.findall(r"\d+", citation):
                     source = sources.get(n)
                     if source is None:
@@ -598,10 +602,12 @@ def _validate_reviews(answer, requested, sources, d, analysis):
 
             # Every cited paragraph must have a corresponding reviewed citation.
             for block, content in section["blocks"].items():
-                if not isinstance(content, str):
+                if not isinstance(content, str) or block in section.get("codeBlocks", []):
                     continue
+                from .quality_gate import mask_program_lists
+
                 cited = {
-                    n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", content)
+                    n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", mask_program_lists(content))
                     for n in re.findall(r"\d+", group)
                 }
                 reviewed = {
@@ -687,9 +693,11 @@ async def review_sections(plan, d, call, selected=None):
                 for sid, section in remaining.items():
                     required = {}
                     for block, content in section["blocks"].items():
-                        if isinstance(content, str):
+                        if isinstance(content, str) and block not in section.get("codeBlocks", []):
+                            from .quality_gate import mask_program_lists
+
                             cited = list(dict.fromkeys(
-                                n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", content)
+                                n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", mask_program_lists(content))
                                 for n in re.findall(r"\d+", group)
                             ))
                             if cited:

@@ -1370,11 +1370,48 @@ def _split_references(pg: dict[str, Any], kind: Optional[str]) -> tuple[str, lis
     return before, refs
 
 
-def _audit_references(pages: list[dict[str, Any]], kind: Optional[str], errors: list[str], warnings: list[str]) -> None:
+def mask_program_lists(text: str) -> str:
+    """Exclude numeric lists in assignments and function arguments from citation checks."""
+    def replace(match):
+        prefix = text[:match.start()]
+        if re.search(r"(?<![<>=!])=\s*$", prefix):
+            return " "
+        depth = 0
+        for i in range(len(prefix) - 1, max(-1, len(prefix) - 160), -1):
+            char = prefix[i]
+            if char == ")":
+                depth += 1
+            elif char == "(":
+                if depth:
+                    depth -= 1
+                else:
+                    if re.search(r"\b[A-Za-z_]\w*$", prefix[:i]) and re.search(r"[(,]\s*$", prefix):
+                        return " "
+                    break
+        return match.group(0)
+
+    return re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", replace, text)
+
+
+def _audit_references(
+    pages: list[dict[str, Any]], kind: Optional[str], errors: list[str], warnings: list[str],
+    code_by_page: Optional[dict[int, list[str]]] = None,
+) -> None:
     refs: list[tuple[int, str]] = []
     cited_text: list[str] = []
     for i, pg in enumerate(pages):
         before, page_refs = _split_references(pg, kind)
+        for code in (code_by_page or {}).get(i + 1, []):
+            normalized_code = _norm_ws(code)
+            if normalized_code and normalized_code in before:
+                before = before.replace(normalized_code, " ", 1)
+            else:
+                # Wrapped code may be extracted line by line.
+                for line in code.splitlines():
+                    line = _norm_ws(line)
+                    if len(line) >= 8 and re.search(r"=|\(|\)|\b(?:return|assert|print)\b", line):
+                        before = before.replace(line, " ", 1)
+        before = mask_program_lists(before)
         if page_refs:
             refs = page_refs
             cited_text.append(before)
@@ -1769,7 +1806,7 @@ def audit_pdf_bytes(
     _audit_geometry(pages, errors)
     _audit_captions(pages, errors)
     _audit_footers(pages, detected_kind, errors)
-    _audit_references(pages, detected_kind, errors, warnings)
+    _audit_references(pages, detected_kind, errors, warnings, planned_code_by_page)
     _audit_duplicates(pages, detected_kind, errors)
     if detected_kind == "mini":
         _audit_contents(pages, errors, warnings)

@@ -1915,6 +1915,38 @@ async def _render_impl(
                 FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
                 str(e), "Retry to continue from your saved work.", 503,
             ) from e
+        from .pdf_engine import academic_plan
+
+        if d["source"] == "ai" and req.action != "rerender" and academic_plan.enabled():
+            from .reliability import FailureKind, ReliabilityError
+
+            failed_job = checkpoints.current.get()
+            provider_failure = False
+            seen = set()
+            current_error = e
+            while current_error is not None and id(current_error) not in seen:
+                seen.add(id(current_error))
+                if getattr(current_error, "provider_failure", False):
+                    provider_failure = True
+                current_error = current_error.__cause__ or current_error.__context__
+            if failed_job is not None and not provider_failure:
+                with failed_job.lock:
+                    # Preserve research and objectives, but regenerate assembled content that failed validation.
+                    for key in list(failed_job.data):
+                        if (
+                            key == "validated_plan"
+                            or key.startswith((
+                                "call:", "sections[", "checked-outline:",
+                                "render_pdf:", "independent-review-",
+                            ))
+                        ):
+                            failed_job.data.pop(key, None)
+                    failed_job.save()
+            raise ReliabilityError(
+                FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
+                "The generated report did not pass verification. Your completed research is saved. " + str(e),
+                "Retry to continue from your saved work.", 503,
+            ) from e
         raise HTTPException(status_code=422, detail=str(e))
     except asyncio.CancelledError:
         raise
