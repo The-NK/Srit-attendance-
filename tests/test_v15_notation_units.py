@@ -55,7 +55,9 @@ def test_indexed_variables_are_distinct_from_physical_units():
     assert spec == original
     assert result["steps"][0]["value"] == 2
     assert result["steps"][0]["expression"] == "mIndex2 / m1"
-    assert "mIndex2" in result["assumptions"]
+    assert "m₂" in result["assumptions"]
+    shown = " ".join(result["paragraphs"] + result["checks"] + [c for r in result["table"]["rows"] for c in r])
+    assert "Index" not in shown and "m₂ = 200" in shown and "ratio = m₂ / m₁" in shown
     plan = {"abstract": [], "body": [("Analysis", "", [("p", p) for p in result["paragraphs"]])], "refs": []}
     token = evidence.active.set({"analysisSpec": spec})
     try:

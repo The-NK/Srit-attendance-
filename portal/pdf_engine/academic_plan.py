@@ -21,6 +21,78 @@ def code_size_issue(source):
     return ""
 
 
+def _stems(text):
+    words = re.findall(r"[a-z]+", re.sub(r"([a-z])([A-Z])", r"\1 \2", str(text)).casefold())
+    return {re.sub(r"(?:es|s)$", "", w) if len(w) > 4 else w for w in words if len(w) >= 4}
+
+
+def code_parameter_issue(source, analysis):
+    """Planned code must not use a different count for a parameter of the verified analysis."""
+    import ast
+
+    if not isinstance(analysis, dict) or analysis.get("type") != "chain":
+        return ""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return ""
+    identifiers = []
+    assigned = {}
+    loops = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name):
+            identifiers.append(node.id)
+        elif isinstance(node, (ast.FunctionDef, ast.Lambda)):
+            identifiers.append(getattr(node, "name", ""))
+            identifiers.extend(a.arg for a in node.args.args)
+        if (
+            isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+            and isinstance(node.value, ast.Constant) and type(node.value.value) in (int, float)
+        ):
+            assigned[node.targets[0].id] = node.value.value
+        if (
+            isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "range"
+            and len(node.args) == 1 and isinstance(node.args[0], ast.Constant)
+            and type(node.args[0].value) is int
+        ):
+            loops.append(node.args[0].value)
+    code_stems = _stems(" ".join(identifiers).replace("_", " "))
+    inputs = [r for r in analysis.get("inputs") or [] if isinstance(r, dict)]
+    values = {r.get("value") for r in inputs}
+    for row in inputs:
+        symbol, value = row.get("symbol"), row.get("value")
+        meaning = str(row.get("meaning") or symbol)
+        shown = f"{meaning} {symbol} = {analysis_chain.input_fmt(value)}"
+        named = [
+            name for name in assigned
+            if name == symbol or (_stems(name.replace("_", " ")) & _stems(meaning))
+        ]
+        for name in named:
+            if assigned[name] != value:
+                return (
+                    f"The code sets {name} = {assigned[name]} but the verified analysis uses {shown}. "
+                    "Use the analysis value so the program and the calculation describe the same configuration."
+                )
+        if (
+            isinstance(value, (int, float)) and float(value).is_integer() and 1 < value <= 64
+            and _stems(meaning) & code_stems
+        ):
+            for count in loops:
+                if count > 1 and count not in values:
+                    return (
+                        f"The code repeats a loop {count} times while the verified analysis uses {shown}. "
+                        f"Assign {symbol} = {analysis_chain.input_fmt(value)} to a named variable and use it, "
+                        "so the program and the calculation describe the same configuration."
+                    )
+    return ""
+
+
+def code_issue(source, analysis):
+    from .code_evidence import demonstration_issue
+
+    return demonstration_issue(source) or code_parameter_issue(source, analysis)
+
+
 class RecoverableAcademicError(ValueError):
     """Generation or review stopped without accepting an unverified report."""
 
@@ -323,9 +395,7 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
                 "The code example could not be executed by the restricted interpreter: "
                 + detail + " " + SANDBOX_RULES
             )
-        from .code_evidence import demonstration_issue
-
-        issue = demonstration_issue(source)
+        issue = code_issue(source, result)
         if issue:
             raise ValueError(issue)
         checked_code = dict(
@@ -488,8 +558,6 @@ def saved_plan_issue(plan, topic, disciplines):
 
 async def repair_saved_code(plan, d, call, issue):
     """Replace only a saved code example that does not demonstrate its behavior."""
-    from .code_evidence import demonstration_issue
-
     previous = plan.get("code")
     for _ in range(2):
         answer = await call(
@@ -513,7 +581,7 @@ async def repair_saved_code(plan, d, call, issue):
         if code_size_issue(source):
             issue = code_size_issue(source)
             continue
-        issue = demonstration_issue(source)
+        issue = code_issue(source, plan.get("analysis"))
         if not issue:
             execution = check_code(source)
             result = copy.deepcopy(plan)

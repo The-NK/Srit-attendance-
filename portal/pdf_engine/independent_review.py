@@ -455,6 +455,25 @@ def deterministic(plan, d, sources, analysis):
 
     # Detect paragraphs that restate an earlier paragraph across several sentences.
     protected = protected_blocks(plan, analysis)
+    if analysis:
+        published = "\n".join(
+            [str(d.get("notes") or "")] + [str(s.get("passage") or "") for s in sources.values()]
+        )
+        for section in inventory.values():
+            for key, value in section["blocks"].items():
+                group, index = _locate(plan, key)
+                if group[index][0] != "p" or key in protected:
+                    continue
+                for issue in analysis_chain.misrounded_values(value, analysis):
+                    if re.search(r"(?<![\d.])" + re.escape(issue["shown"]) + r"(?![\d])", published):
+                        continue
+                    findings.append(_finding(
+                        section, key, "rounding", "major",
+                        f"The text gives {issue['shown']} for {issue['label']} ({issue['symbol']}), but the "
+                        f"verified value {issue['value']} rounds to {issue['rounded']}. Quote the correctly "
+                        "rounded value.",
+                        value,
+                    ))
     earlier = []
     for section in inventory.values():
         if re.search(

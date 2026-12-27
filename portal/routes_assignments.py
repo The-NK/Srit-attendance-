@@ -1796,9 +1796,11 @@ async def _render_impl(
                             raise ValueError(stale_issue)
                         saved_code = saved_plan["academicPlan"].get("code")
                         if saved_code:
-                            from .pdf_engine.code_evidence import demonstration_issue
+                            from .pdf_engine.academic_plan import code_issue as saved_code_issue
 
-                            code_issue = demonstration_issue(saved_code["source"])
+                            code_issue = saved_code_issue(
+                                saved_code["source"], saved_plan["academicPlan"].get("analysis"),
+                            )
                             if code_issue:
                                 raise ValueError(code_issue)
                     except ValueError:

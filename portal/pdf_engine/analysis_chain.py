@@ -437,11 +437,33 @@ def solve_chain(spec):
     ending = ""
     if checks:
         ending = "Consistency checks satisfied: " + "; ".join(checks) + "."
+    paragraphs = [intro, " ".join(lines)] + ([ending] if ending else [])
+    shown = _subscript_map([r["symbol"] for r in input_rows + results])
+
+    def display(text):
+        return re.sub(r"\b[A-Za-z][A-Za-z0-9]*\b", lambda m: shown.get(m[0], m[0]), str(text))
+
     return dict(
-        type="chain", assumptions=assumptions, inputs=input_rows, steps=results,
-        checks=checks, paragraphs=[intro, " ".join(lines)] + ([ending] if ending else []),
-        table=dict(title="Illustrative Calculated Results", rows=rows),
+        type="chain", assumptions=display(assumptions), inputs=input_rows, steps=results,
+        checks=[display(c) for c in checks],
+        paragraphs=[display(p) for p in paragraphs],
+        table=dict(
+            title="Illustrative Calculated Results",
+            rows=[[display(cell) for cell in row] for row in rows],
+        ),
     )
+
+
+def _subscript_map(symbols):
+    """Show indexed variables renamed away from unit notation (mIndex2) and their siblings
+    (m1) with subscripts (m₂, m₁)."""
+    renamed = {m[1] for s in symbols if (m := re.fullmatch(r"(mm|cm|km|m|s)Index([234])", s))}
+    out = {}
+    for symbol in symbols:
+        m = re.fullmatch(r"(mm|cm|km|m|s)(?:Index)?(\d)", symbol)
+        if m and m[1] in renamed:
+            out[symbol] = m[1] + "₀₁₂₃₄₅₆₇₈₉"[int(m[2])]
+    return out
 
 
 def _solve_linear(matrix, vector):
@@ -786,6 +808,48 @@ def has_comparison(result):
         shapes.setdefault(key, []).append(names)
         earlier.add(step.get("symbol"))
     return any(re.search(r"[<>≤≥]", str(check)) for check in result.get("checks") or [])
+
+
+_DECIMAL = re.compile(r"(?<![\w.,])(\d+\.\d+)(?![\w]|\.\d)(\s*%)?")
+
+
+def misrounded_values(text, result):
+    """Decimals in prose that quote a verified chain value but are not correctly rounded."""
+    if not isinstance(result, dict) or result.get("type") != "chain":
+        return []
+    known = [
+        (row.get("label") or row.get("meaning") or row["symbol"], row["symbol"], row["value"], row.get("unit"))
+        for row in list(result.get("inputs") or []) + list(result.get("steps") or [])
+        if isinstance(row, dict) and isinstance(row.get("value"), (int, float)) and row.get("value")
+    ]
+    out = []
+    for match in _DECIMAL.finditer(str(text or "")):
+        shown = match[1]
+        quoted = float(shown)
+        decimals = len(shown.split(".")[1])
+        digits = len(shown.replace(".", "").lstrip("0")) or 1
+        close = []
+        for label, symbol, value, unit in known:
+            target = abs(value) * (100 if match[2] and unit == "1" else 1)
+            if abs(quoted - target) <= 0.1 * target:
+                close.append((abs(quoted - target), label, symbol, target))
+        if not close:
+            continue
+
+        def rounds(target):
+            return any(
+                math.isclose(quoted, candidate, rel_tol=1e-9, abs_tol=1e-15)
+                for candidate in (round(target, decimals), float(f"{target:.{digits}g}"))
+            )
+
+        if any(rounds(target) for _, _, _, target in close):
+            continue
+        _, label, symbol, target = min(close)
+        out.append(dict(
+            shown=shown, label=label, symbol=symbol,
+            value=fmt(target), rounded=f"{target:.{decimals}f}",
+        ))
+    return out
 
 
 def evidence_text(result):

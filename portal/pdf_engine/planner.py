@@ -720,6 +720,14 @@ def _recover_analysis_chart(page, spec, kind, group, notes, used, analysis, prew
     return None, ""
 
 
+_FEEDBACK_EXPLANATION = re.compile(
+    r"\b(?:feedback|loops?|looped|closed[- ]loop|returns?|returned|re-?queue\w*|recircul\w*|"
+    r"iterat\w*|cycles?|cyclic|control(?:s|led|ler|lers)?|monitor\w*|sensors?|adaptive|"
+    r"regulat\w*|corrective|fed back|feeds? back)\b",
+    re.I,
+)
+
+
 async def _checked_figure(page, spec, kind, group, subject, notes, used, analysis=None, prewriting=None):
     """Bounded local figure validation and up to 2 targeted repairs, preserving prose and evidence."""
     expected = spec["diagramType"]
@@ -741,10 +749,14 @@ async def _checked_figure(page, spec, kind, group, subject, notes, used, analysi
                     r"\b(?:control\w*|monitor\w*|sensor\w*|smart|feedback|active|adaptive)\b",
                     context + " " + " ".join(labels), re.I,
                 )
-                if passive and not controlled and any(
+                explained = _FEEDBACK_EXPLANATION.search(
+                    " ".join([_page_prose(page), str(page.get("caption") or ""), *labels])
+                )
+                if ((passive and not controlled) or not explained) and any(
                     isinstance(e, dict) and e.get("type") == "feedback" for e in data.get("edges", [])
                 ):
                     # Passive structures transfer loads; they do not implement control feedback.
+                    # Elsewhere a loop the report never describes would be unexplained to the reader.
                     from .academic import graph
 
                     corrected = copy.deepcopy(data)
@@ -2025,9 +2037,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 MINI_TOPICS, seed[k].get("sections", []), planning_chapters,
             )
         if prewriting.get("code"):
-            from .code_evidence import demonstration_issue
-
-            code_issue = demonstration_issue(prewriting["code"]["source"])
+            code_issue = academic_plan.code_issue(prewriting["code"]["source"], prewriting.get("analysis"))
             if code_issue:
                 prewriting = await academic_plan.repair_saved_code(prewriting, d, provider_call, code_issue)
                 from . import checkpoints
