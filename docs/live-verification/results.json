@@ -1,0 +1,1281 @@
+{
+  "files": [
+    {
+      "file": "truss/truss-classic.pdf",
+      "sha256": "2c26dce6b7176a1210bf186097e1a39c0a37dadf8f1fff75031eea6454afbcd3",
+      "bytes": 270785
+    },
+    {
+      "file": "truss/truss-modern.pdf",
+      "sha256": "d0ac6bbe1bdf3c1ced5a7293c0d9b383c1df282b95f35ac8b036fd08fef2cf8f",
+      "bytes": 253071
+    },
+    {
+      "file": "truss/truss-original.pdf",
+      "sha256": "b0364a9e20c936a057b6cc31fa076a5e517d133db2bb4c82545657a8108ceff0",
+      "bytes": 267859
+    },
+    {
+      "file": "truss/truss-modern.docx",
+      "sha256": "ee70f6a86b1cda07b7b1274a5f819fffbea84af1982677a36d9afaf7768e0c7b",
+      "bytes": 301968
+    },
+    {
+      "file": "tidal/tidal-classic.pdf",
+      "sha256": "70838955140da970fd340950fd979aca4bed228d1ce8b85ad810153557a0f2e6",
+      "bytes": 224784
+    },
+    {
+      "file": "tidal/tidal-modern.pdf",
+      "sha256": "624b7146a9dd6b141bfb93d2d4b3d682474a7518014a2aaee23ce9f721272f37",
+      "bytes": 224629
+    },
+    {
+      "file": "tidal/tidal-original.pdf",
+      "sha256": "9677b820ad77fab6f6646682eaad61141fa83015c04b614decfc6239b117aa98",
+      "bytes": 222788
+    },
+    {
+      "file": "tidal/tidal-modern.docx",
+      "sha256": "8a75a3262575523ddb66e8174daf9ea5081c39d71f28c5d815c682b7c42bd94f",
+      "bytes": 275928
+    },
+    {
+      "file": "bloom/bloom-classic.pdf",
+      "sha256": "345b7f883b4ec5db15699f60bccce81a19490fdb0187b59f90f17c3855ddd523",
+      "bytes": 240895
+    },
+    {
+      "file": "bloom/bloom-modern.pdf",
+      "sha256": "7adf6c07a70466aa956acd9d37ac7c16883453c95d228df2543fad3418cc5223",
+      "bytes": 222816
+    },
+    {
+      "file": "bloom/bloom-original.pdf",
+      "sha256": "6cf3dd7046ac27f0f0c94f589a2be7b9982ec2605afda00e780ac08731ba6dc4",
+      "bytes": 569201
+    },
+    {
+      "file": "bloom/bloom-modern.docx",
+      "sha256": "e5386a87cc718d31c381f8929356fa985c667d4a021f8e396cd0220f68c4542a",
+      "bytes": 206065
+    },
+    {
+      "file": "lichen/lichen-classic.pdf",
+      "sha256": "f1c16072bf20c4b680674f32b2d1ec520dd8fe95eac7380f97829d323c2d6471",
+      "bytes": 206244
+    },
+    {
+      "file": "lichen/lichen-modern.pdf",
+      "sha256": "588663461a852bde8a671af55973b5e13a228e68ca728ad686ba8e4b96ed8858",
+      "bytes": 205425
+    },
+    {
+      "file": "lichen/lichen-original.pdf",
+      "sha256": "8a62af16ffd01d5bb4f0d5be880a27de7c0d27a7e497e86cd5626c7f0fae71de",
+      "bytes": 534638
+    },
+    {
+      "file": "lichen/lichen-modern.docx",
+      "sha256": "991d5211540ac8b1cb2ea733c9379f4825aecb49a7a80409b148f6f28c363520",
+      "bytes": 217496
+    },
+    {
+      "file": "printing/printing-classic.pdf",
+      "sha256": "ff6b0ff51c9381978a89613c3d0c860f62ce2007ccd06c4b17e5a74536bbfa52",
+      "bytes": 403594
+    },
+    {
+      "file": "printing/printing-modern.pdf",
+      "sha256": "021d74aabf158e0842c288e3513b8abb8d4f226e3c2899cc8265bde2fb34dc22",
+      "bytes": 422132
+    },
+    {
+      "file": "printing/printing-original.pdf",
+      "sha256": "4e974775d0ea743cd0929f07c03e78fd64facc39993797981369c142eb746486",
+      "bytes": 731312
+    },
+    {
+      "file": "printing/printing-modern.docx",
+      "sha256": "39f91eb823c3dbebb4b55ecbc71dc0e21b11472d8337ee0df22b25318db95040",
+      "bytes": 313967
+    },
+    {
+      "file": "presentations/presentation-1.pptx",
+      "sha256": "f35101118f417379b7d15de369614abd6b20b19d8bbf6d7c4e0134d960cefbf9",
+      "bytes": 51477
+    },
+    {
+      "file": "presentations/presentation-2.pptx",
+      "sha256": "56ff0f45f3f0ec6cd280f51356aaa29aa10527f87f17c3b0b3792284f17f283c",
+      "bytes": 47789
+    }
+  ],
+  "attempts": [
+    {
+      "run": "initial",
+      "commit": null,
+      "case": "truss",
+      "httpStatus": 422,
+      "seconds": 36.62,
+      "error": "Display equation is not documented in the notes or verified sources."
+    },
+    {
+      "run": "second",
+      "commit": null,
+      "case": "truss",
+      "httpStatus": 422,
+      "seconds": 56.9,
+      "error": "The AI returned an incomplete section. Click Generate again to resume."
+    },
+    {
+      "run": "third",
+      "commit": "4a539de",
+      "case": "truss",
+      "httpStatus": 200,
+      "seconds": 121.33,
+      "error": null
+    },
+    {
+      "run": "live",
+      "commit": "2987d6d",
+      "case": "bloom",
+      "httpStatus": 422,
+      "seconds": 11.15,
+      "error": "Automatic research could not verify enough relevant sources after retries. Please try again later. No manual references are required."
+    },
+    {
+      "run": "live",
+      "commit": "2987d6d",
+      "case": "lichen",
+      "httpStatus": 422,
+      "seconds": 126.18,
+      "error": "The AI returned an incomplete section. Click Generate again to resume."
+    },
+    {
+      "run": "live",
+      "commit": "2987d6d",
+      "case": "printing",
+      "httpStatus": 422,
+      "seconds": 9.22,
+      "error": "Automatic research could not verify enough relevant sources after retries. Please try again later. No manual references are required."
+    },
+    {
+      "run": "live",
+      "commit": "2987d6d",
+      "case": "tidal",
+      "httpStatus": 200,
+      "seconds": 79.22,
+      "error": null
+    },
+    {
+      "run": "live",
+      "commit": "2987d6d",
+      "case": "truss",
+      "httpStatus": 200,
+      "seconds": 105.96,
+      "error": null
+    },
+    {
+      "run": "final",
+      "commit": "73d583d",
+      "case": "bloom",
+      "httpStatus": 200,
+      "seconds": 128.31,
+      "error": null
+    },
+    {
+      "run": "final",
+      "commit": "73d583d",
+      "case": "lichen",
+      "httpStatus": 200,
+      "seconds": 68.2,
+      "error": null
+    },
+    {
+      "run": "final",
+      "commit": "73d583d",
+      "case": "printing",
+      "httpStatus": 422,
+      "seconds": 64.76,
+      "error": "Missing paragraphs for Introduction. Regenerate this section."
+    },
+    {
+      "run": "final",
+      "commit": "73d583d",
+      "case": "tidal",
+      "httpStatus": 422,
+      "seconds": 31.99,
+      "error": "Content on page 10 is too long. Shorten it and regenerate."
+    },
+    {
+      "run": "latest",
+      "commit": "8fb53b8",
+      "case": "printing",
+      "httpStatus": 200,
+      "seconds": 131.8,
+      "error": null
+    },
+    {
+      "run": "latest",
+      "commit": "8fb53b8",
+      "case": "tidal",
+      "httpStatus": 200,
+      "seconds": 74.0,
+      "error": null
+    },
+    {
+      "run": "latest",
+      "commit": "8fb53b8",
+      "case": "truss",
+      "httpStatus": 200,
+      "seconds": 176.48,
+      "error": null
+    },
+    {
+      "run": "postfix",
+      "commit": "32848f0",
+      "case": "truss",
+      "httpStatus": 200,
+      "seconds": 178.93,
+      "error": null
+    }
+  ],
+  "scorecards": [
+    {
+      "run": "third",
+      "report": "truss-modern",
+      "pages": 17,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.3
+      },
+      "fill": {
+        "9": 96.3,
+        "10": 93.9,
+        "11": 95.4,
+        "12": 95.4,
+        "13": 96.6,
+        "14": 93.6,
+        "15": 95.5,
+        "16": 96.1,
+        "17": 92.8
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "incomplete"
+      }
+    },
+    {
+      "run": "third",
+      "report": "truss-classic",
+      "pages": 17,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.3
+      },
+      "fill": {
+        "9": 95.6,
+        "10": 95.6,
+        "11": 95.4,
+        "12": 93.7,
+        "13": 95.4,
+        "14": 95.2,
+        "15": 93.3,
+        "16": 96.6,
+        "17": 94.0
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "incomplete"
+      }
+    },
+    {
+      "run": "third",
+      "report": "truss-original",
+      "pages": 17,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.3
+      },
+      "fill": {
+        "9": 96.9,
+        "10": 94.2,
+        "11": 98.4,
+        "12": 94.8,
+        "13": 96.5,
+        "14": 94.3,
+        "15": 95.6,
+        "16": 97.5,
+        "17": 94.8
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "incomplete"
+      }
+    },
+    {
+      "run": "live",
+      "report": "tidal-modern",
+      "pages": 12,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.8,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "8": 96.8,
+        "9": 93.7,
+        "10": 94.9,
+        "11": 93.9,
+        "12": 92.4
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 7.7,
+        "flagged": 14,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "live",
+      "report": "tidal-classic",
+      "pages": 12,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.8,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "8": 96.1,
+        "9": 94.7,
+        "10": 95.7,
+        "11": 93.9,
+        "12": 91.8
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 7.7,
+        "flagged": 14,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "live",
+      "report": "tidal-original",
+      "pages": 12,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.8,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "8": 94.7,
+        "9": 95.4,
+        "10": 95.7,
+        "11": 94.8,
+        "12": 90.4
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 7.7,
+        "flagged": 14,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "live",
+      "report": "truss-modern",
+      "pages": 17,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.1,
+        "research_and_references": 8.2
+      },
+      "fill": {
+        "9": 96.4,
+        "10": 86.6,
+        "11": 95.5,
+        "12": 95.7,
+        "13": 93.4,
+        "14": 92.8,
+        "15": 96.5,
+        "16": 95.3,
+        "17": 93.0
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 6.1,
+        "flagged": 40,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "live",
+      "report": "truss-classic",
+      "pages": 17,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.1,
+        "research_and_references": 8.2
+      },
+      "fill": {
+        "9": 93.0,
+        "10": 83.4,
+        "11": 94.6,
+        "12": 92.3,
+        "13": 95.5,
+        "14": 93.3,
+        "15": 94.6,
+        "16": 97.2,
+        "17": 95.6
+      },
+      "warnings": [],
+      "underutilizedPages": [
+        10
+      ],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 6.1,
+        "flagged": 40,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "live",
+      "report": "truss-original",
+      "pages": 17,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.1,
+        "research_and_references": 8.2
+      },
+      "fill": {
+        "9": 97.8,
+        "10": 82.0,
+        "11": 97.5,
+        "12": 98.2,
+        "13": 95.4,
+        "14": 92.5,
+        "15": 93.2,
+        "16": 97.9,
+        "17": 94.3
+      },
+      "warnings": [],
+      "underutilizedPages": [
+        10
+      ],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 6.1,
+        "flagged": 40,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "final",
+      "report": "bloom-modern",
+      "pages": 6,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.5,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "2": 92.2,
+        "3": 92.5,
+        "4": 95.7,
+        "5": 94.2
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 7.4,
+        "flagged": 10,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "final",
+      "report": "bloom-classic",
+      "pages": 6,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.5,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "2": 93.6,
+        "3": 93.8,
+        "4": 95.0,
+        "5": 93.5
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 7.4,
+        "flagged": 10,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "final",
+      "report": "bloom-original",
+      "pages": 6,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.5,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "2": 87.4,
+        "3": 96.1,
+        "4": 96.7,
+        "5": 95.0
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 7.4,
+        "flagged": 10,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "final",
+      "report": "lichen-modern",
+      "pages": 6,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.6,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "2": 92.1,
+        "3": 95.5,
+        "4": 93.3,
+        "5": 92.9
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 7.2,
+        "flagged": 10,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "final",
+      "report": "lichen-classic",
+      "pages": 6,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.6,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "2": 93.0,
+        "3": 97.0,
+        "4": 94.2,
+        "5": 96.0
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 7.2,
+        "flagged": 10,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "final",
+      "report": "lichen-original",
+      "pages": 6,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.6,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "2": 87.9,
+        "3": 98.1,
+        "4": 94.8,
+        "5": 96.5
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 7.2,
+        "flagged": 10,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "latest",
+      "report": "printing-modern",
+      "pages": 10,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 7.3,
+        "research_and_references": 8.2
+      },
+      "fill": {
+        "2": 93.2,
+        "3": 93.0,
+        "4": 93.7,
+        "5": 93.9,
+        "6": 90.7,
+        "7": 88.0,
+        "8": 91.9
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 4.6,
+        "flagged": 23,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "latest",
+      "report": "printing-classic",
+      "pages": 10,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 7.3,
+        "research_and_references": 8.2
+      },
+      "fill": {
+        "2": 94.3,
+        "3": 94.5,
+        "4": 95.0,
+        "5": 93.3,
+        "6": 90.1,
+        "7": 87.4,
+        "8": 93.5
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 4.6,
+        "flagged": 23,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "latest",
+      "report": "printing-original",
+      "pages": 10,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 7.3,
+        "research_and_references": 8.2
+      },
+      "fill": {
+        "2": 91.3,
+        "3": 95.3,
+        "4": 93.7,
+        "5": 94.2,
+        "6": 88.8,
+        "7": 86.0,
+        "8": 94.2
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 4.6,
+        "flagged": 23,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "latest",
+      "report": "tidal-modern",
+      "pages": 12,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.6,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "8": 93.3,
+        "9": 93.7,
+        "10": 95.2,
+        "11": 93.9,
+        "12": 92.6
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 7.1,
+        "flagged": 19,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "latest",
+      "report": "tidal-classic",
+      "pages": 12,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.6,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "8": 95.5,
+        "9": 95.3,
+        "10": 97.6,
+        "11": 95.9,
+        "12": 94.5
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 7.1,
+        "flagged": 19,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "latest",
+      "report": "tidal-original",
+      "pages": 12,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.6,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "8": 94.2,
+        "9": 95.4,
+        "10": 97.6,
+        "11": 94.6,
+        "12": 93.2
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 7.1,
+        "flagged": 19,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "latest",
+      "report": "truss-modern",
+      "pages": 17,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.1,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "9": 96.3,
+        "10": 93.6,
+        "11": 94.3,
+        "12": 96.0,
+        "13": 96.8,
+        "14": 92.7,
+        "15": 94.1,
+        "16": 91.9,
+        "17": 94.1
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 6.1,
+        "flagged": 37,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "latest",
+      "report": "truss-classic",
+      "pages": 17,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.1,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "9": 95.6,
+        "10": 93.5,
+        "11": 94.8,
+        "12": 96.2,
+        "13": 95.7,
+        "14": 96.3,
+        "15": 91.2,
+        "16": 88.6,
+        "17": 95.4
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 6.1,
+        "flagged": 37,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "latest",
+      "report": "truss-original",
+      "pages": 17,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.1,
+        "research_and_references": 8.0
+      },
+      "fill": {
+        "9": 96.9,
+        "10": 95.3,
+        "11": 96.2,
+        "12": 94.9,
+        "13": 98.0,
+        "14": 95.4,
+        "15": 89.8,
+        "16": 87.3,
+        "17": 96.3
+      },
+      "warnings": [],
+      "underutilizedPages": [],
+      "academicReview": {
+        "status": "automated",
+        "rubricScore": 6.1,
+        "flagged": 37,
+        "scope": "Second AI reading with exact abstract checks. Human review required."
+      }
+    },
+    {
+      "run": "postfix",
+      "report": "truss-modern",
+      "pages": 17,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.2
+      },
+      "fill": {
+        "9": 92.9,
+        "10": 95.2,
+        "11": 92.9,
+        "12": 94.1,
+        "13": 96.2,
+        "14": 95.0,
+        "15": 95.3,
+        "16": 84.7,
+        "17": 94.1
+      },
+      "warnings": [],
+      "underutilizedPages": [
+        16
+      ],
+      "academicReview": {
+        "status": "incomplete",
+        "reason": "Reviewer did not cover every block",
+        "reviewedBlocks": 55,
+        "totalBlocks": 55,
+        "flagged": 39
+      }
+    },
+    {
+      "run": "postfix",
+      "report": "truss-classic",
+      "pages": 17,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.2
+      },
+      "fill": {
+        "9": 94.2,
+        "10": 94.9,
+        "11": 94.3,
+        "12": 95.5,
+        "13": 97.4,
+        "14": 95.6,
+        "15": 96.0,
+        "16": 81.5,
+        "17": 95.4
+      },
+      "warnings": [],
+      "underutilizedPages": [
+        16
+      ],
+      "academicReview": {
+        "status": "incomplete",
+        "reason": "Reviewer did not cover every block",
+        "reviewedBlocks": 55,
+        "totalBlocks": 55,
+        "flagged": 39
+      }
+    },
+    {
+      "run": "postfix",
+      "report": "truss-original",
+      "pages": 17,
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.2
+      },
+      "fill": {
+        "9": 95.9,
+        "10": 96.6,
+        "11": 95.3,
+        "12": 94.1,
+        "13": 96.1,
+        "14": 97.8,
+        "15": 94.7,
+        "16": 80.1,
+        "17": 96.3
+      },
+      "warnings": [],
+      "underutilizedPages": [
+        16
+      ],
+      "academicReview": {
+        "status": "incomplete",
+        "reason": "Reviewer did not cover every block",
+        "reviewedBlocks": 55,
+        "totalBlocks": 55,
+        "flagged": 39
+      }
+    }
+  ],
+  "doiVerification": [
+    {
+      "url": "https://doi.org/10.4028/www.scientific.net/amr.779-780.226",
+      "title": "The Reinforcement Research on Assemble Steel Truss Bridge",
+      "status": 200,
+      "registered": [
+        "The Reinforcement Research on Assemble Steel Truss Bridge"
+      ],
+      "verifiedVia": "OpenAlex"
+    },
+    {
+      "url": "https://doi.org/10.1038/s41598-026-52536-1",
+      "title": "Study on the mechanical behavior of ballastless track continuous welded rail on multi-span simply supported steel truss bridge for mixed passenger and freight railway.",
+      "status": 200,
+      "registered": [
+        "Study on the mechanical behavior of ballastless track continuous welded rail on multi-span simply supported steel truss bridge for mixed passenger and freight railway"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.3390/s20051271",
+      "title": "Structural Damage Localization and Quantification Based on a CEEMDAN Hilbert Transform Neural Network Approach: A Model Steel Truss Bridge Case Study.",
+      "status": 200,
+      "registered": [
+        "Structural Damage Localization and Quantification Based on a CEEMDAN Hilbert Transform Neural Network Approach: A Model Steel Truss Bridge Case Study"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.1088/2515-7620/ae44ec",
+      "title": "Harnessing tidal energy with breakwater-integrated marine turbines for coastal protection",
+      "status": 200,
+      "registered": [
+        "Harnessing tidal energy with breakwater-integrated marine turbines for coastal protection"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.3390/jmse10121974",
+      "title": "Numerical Assessments of Tidal Stream and Wave Energy in Coastal Shelf Seas",
+      "status": 200,
+      "registered": [
+        "Numerical Assessments of Tidal Stream and Wave Energy in Coastal Shelf Seas"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.36001/phme.2014.v2i1.1549",
+      "title": "Performance and Condition Monitoring of Tidal Stream Turbines",
+      "status": 200,
+      "registered": [
+        "Performance and Condition Monitoring of Tidal Stream Turbines"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.5958/2278-4853.2023.00035.6",
+      "title": "Optimization of steel truss bridge",
+      "status": 200,
+      "registered": [
+        "Optimization of steel truss bridge"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.4028/www.scientific.net/amm.423-426.1548",
+      "title": "Dynamic Performance Analysis of Steel Truss Bridge",
+      "status": 200,
+      "registered": [
+        "Dynamic Performance Analysis of Steel Truss Bridge"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.1109/cic.2016.042",
+      "title": "Application of Bloom Filter for Duplicate URL Detection in a Web Crawler",
+      "status": 200,
+      "registered": [
+        "Application of Bloom Filter for Duplicate URL Detection in a Web Crawler"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.1109/iccubea.2017.8463648",
+      "title": "Web Crawler for Searching Deep Web Sites",
+      "status": 200,
+      "registered": [
+        "Web Crawler for Searching Deep Web Sites"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.17559/tv-20240212001325",
+      "title": "Integration of Python Crawler and URL De-duplication Algorithm for Metrological Data Analysis",
+      "status": 200,
+      "registered": [
+        "Integration of Python Crawler and URL De-duplication Algorithm for Metrological Data Analysis"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.37193/sbsd.2025.2.07",
+      "title": "LICHENS AS BIOINDICATORS FOR ASSESING THE LEVEL OF AIR POLLUTION IN BAIA MARE",
+      "status": 200,
+      "registered": [
+        "LICHENS AS BIOINDICATORS FOR ASSESING THE LEVEL OF AIR POLLUTION IN BAIA MARE"
+      ],
+      "verifiedVia": "OpenAlex"
+    },
+    {
+      "url": "https://doi.org/10.23880/oajwx-16000138",
+      "title": "Moss, Lichens and Phytobenthos Bioindicators of Pollution",
+      "status": 200,
+      "registered": [
+        "Moss, Lichens and Phytobenthos Bioindicators of Pollution"
+      ],
+      "verifiedVia": "OpenAlex"
+    },
+    {
+      "url": "https://doi.org/10.1007/s00128-026-04301-3",
+      "title": "Assessment of Air Pollution in Hai Phong City (Vietnam) Using Lichens as Biomonitors.",
+      "status": 200,
+      "registered": [
+        "Assessment of Air Pollution in Hai Phong City (Vietnam) Using Lichens as Biomonitors"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.1163/22106286-12341338",
+      "title": "Printing Chinese Characters, Engraving Chinese Types: Wooden Chinese Movable Type at the Imprimerie Nationale (1715-1819)",
+      "status": 200,
+      "registered": [
+        "Printing Chinese Characters, Engraving Chinese Types: Wooden Chinese Movable Type at the Imprimerie Nationale (1715-1819)"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.1093/oso/9780197669617.003.0004",
+      "title": "Sixtus IV and the Beginning of Music Printing in Fifteenth-Century Rome",
+      "status": 200,
+      "registered": [
+        "Sixtus IV and the Beginning of Music Printing in Fifteenth-Century Rome"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.1002/9781405198073.wbierp1212",
+      "title": "Printing Press and Protest",
+      "status": 200,
+      "registered": [
+        "Printing Press and Protest"
+      ],
+      "verifiedVia": "OpenAlex"
+    },
+    {
+      "url": "https://doi.org/10.1063/1.4936361",
+      "title": "On tidal stream turbines placed off headlands",
+      "status": 200,
+      "registered": [
+        "On tidal stream turbines placed off headlands"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.1115/omae2019-95767",
+      "title": "Implementation of Tidal Stream Turbines and Tidal Barrage Structures in DG-SWEM",
+      "status": 200,
+      "registered": [
+        "Implementation of Tidal Stream Turbines and Tidal Barrage Structures in DG-SWEM"
+      ]
+    }
+  ],
+  "studentTools": {
+    "authentication": {
+      "status": "passed",
+      "detail": "Registration, duplicate isolation, logout, revoked-session rejection, wrong-password rejection and login.",
+      "seconds": 0.31
+    },
+    "notes": {
+      "status": "passed",
+      "detail": "PDF upload, search, shared download, preview, page rendering, rating, invalid upload rejection and owner-only deletion.",
+      "seconds": 0.2
+    },
+    "attendance": {
+      "status": "passed",
+      "detail": "Homepage, tool pages, origin protection, synthetic attendance response and restricted diagnostics.",
+      "seconds": 0.06
+    },
+    "assistant": {
+      "status": "passed",
+      "detail": "Live calculation, contextual follow-up, college-information question, private history and clearing.",
+      "seconds": 27.73
+    },
+    "presentations": {
+      "status": "passed",
+      "detail": [
+        {
+          "topic": "Tidal stream turbines",
+          "slides": 6,
+          "theme": "cobalt",
+          "file": "presentation-1.pptx",
+          "aiUsed": true
+        },
+        {
+          "topic": "The spread of the printing press in early modern Europe",
+          "slides": 5,
+          "theme": "emerald",
+          "file": "presentation-2.pptx",
+          "aiUsed": true
+        }
+      ],
+      "seconds": 33.64
+    }
+  }
+}

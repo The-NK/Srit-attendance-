@@ -1,3 +1,138 @@
+# SRIT V14 Elite — live verification
+
+Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Nothing has been merged or deployed. `GEMINI_API_KEY` was available in the process environment and was used for live generation; its value was not printed. Live generation now works across all three report types and all three PDF styles. The reports still require academic editing before submission, so this verification does not establish an ELITE or 10/10 rating.
+
+## Final regression checks
+
+Run on Windows after the fixes in `7534c11`.
+
+| Check | Result |
+| --- | --- |
+| `python -m unittest discover -v` | 90 tests passed in 27.071 s |
+| `python -m pytest -q --tb=short --disable-warnings tests/` | 387 passed, 1 warning, 49 subtests passed in 206.69s |
+| `node --test tests/assignment_preview.test.js tests/draft_recovery.test.js tests/notes_assistant_ui.test.js` | 11 passed |
+| `python scripts/verify_assignment_pdfs.py --cases all <output-directory>` | 42 PDFs, 498 pages, 42 DOCX files; 129.71 s |
+| `python scripts/verify_student_tools.py <output-directory>` | authentication: passed, notes: passed, attendance: passed, assistant: skipped, presentations: skipped |
+
+`.github/workflows/ci.yml` runs Python and frontend regression tests on Ubuntu and Windows, plus offline report verification in all PDF styles and offline student-tool checks on Ubuntu. It runs for pull requests, pushes to `main`, and manual dispatch. It does not deploy.
+
+## Live artifacts
+
+The latest successful live report for each topic is saved in the repository with synthetic student details. Each live generation was rendered in Modern, SRIT Classic and SRIT Original.
+
+- Steel Truss Bridge — Mini Project: [Modern](docs/live-verification/truss/truss-modern.pdf), [Classic](docs/live-verification/truss/truss-classic.pdf), [Original](docs/live-verification/truss/truss-original.pdf), [Word](docs/live-verification/truss/truss-modern.docx)
+- Tidal Stream Turbines — Mini Project: [Modern](docs/live-verification/tidal/tidal-modern.pdf), [Classic](docs/live-verification/tidal/tidal-classic.pdf), [Original](docs/live-verification/tidal/tidal-original.pdf), [Word](docs/live-verification/tidal/tidal-modern.docx)
+- Bloom Filters — Case Study: [Modern](docs/live-verification/bloom/bloom-modern.pdf), [Classic](docs/live-verification/bloom/bloom-classic.pdf), [Original](docs/live-verification/bloom/bloom-original.pdf), [Word](docs/live-verification/bloom/bloom-modern.docx)
+- Lichens — Case Study: [Modern](docs/live-verification/lichen/lichen-modern.pdf), [Classic](docs/live-verification/lichen/lichen-classic.pdf), [Original](docs/live-verification/lichen/lichen-original.pdf), [Word](docs/live-verification/lichen/lichen-modern.docx)
+- Movable Type Printing — Seminar: [Modern](docs/live-verification/printing/printing-modern.pdf), [Classic](docs/live-verification/printing/printing-classic.pdf), [Original](docs/live-verification/printing/printing-original.pdf), [Word](docs/live-verification/printing/printing-modern.docx)
+- Presentations: [Tidal stream turbines](docs/live-verification/presentations/presentation-1.pptx), [Printing press](docs/live-verification/presentations/presentation-2.pptx)
+- [All attempts, scorecards, page-fill measurements, DOI checks and file hashes](docs/live-verification/results.json)
+
+## Live report attempts
+
+The first attempt was the 17-page **Design and Analysis of a Steel Truss Bridge** Mini Project. Failed attempts led to general fixes before the next run. The interrupted `matrix` run produced no report and is not counted.
+
+| Run | Commit | Case | Generation time (s) | Result |
+| --- | --- | --- | ---: | --- |
+| initial | before live fixes | truss | 36.62 | HTTP 422: Display equation is not documented in the notes or verified sources. |
+| second | before live fixes | truss | 56.90 | HTTP 422: The AI returned an incomplete section. Click Generate again to resume. |
+| third | 4a539de | truss | 121.33 | Passed |
+| live | 2987d6d | bloom | 11.15 | HTTP 422: Automatic research could not verify enough relevant sources after retries. Please try again later. No manual references are required. |
+| live | 2987d6d | lichen | 126.18 | HTTP 422: The AI returned an incomplete section. Click Generate again to resume. |
+| live | 2987d6d | printing | 9.22 | HTTP 422: Automatic research could not verify enough relevant sources after retries. Please try again later. No manual references are required. |
+| live | 2987d6d | tidal | 79.22 | Passed |
+| live | 2987d6d | truss | 105.96 | Passed |
+| final | 73d583d | bloom | 128.31 | Passed |
+| final | 73d583d | lichen | 68.20 | Passed |
+| final | 73d583d | printing | 64.76 | HTTP 422: Missing paragraphs for Introduction. Regenerate this section. |
+| final | 73d583d | tidal | 31.99 | HTTP 422: Content on page 10 is too long. Shorten it and regenerate. |
+| latest | 8fb53b8 | printing | 131.80 | Passed |
+| latest | 8fb53b8 | tidal | 74.00 | Passed |
+| latest | 8fb53b8 | truss | 176.48 | Passed |
+| postfix | 32848f0 | truss | 178.93 | Passed |
+
+## Root causes fixed
+
+- Equivalent equations and verified quantities were rejected or replaced incorrectly. Equation matching now accepts equivalent notation, and table rows containing unsupported values are removed as complete rows.
+- Google Search grounding quota errors disabled models for ordinary generation. Grounding failures are now separated from text-generation availability, and model failover handles timeouts and service outages.
+- Research returned too few or poorly focused sources for unfamiliar topics. Source discovery was broadened, and ranking now favors the requested subject, context and historical period.
+- Malformed JSON delimiters and misplaced pages caused otherwise usable reports to fail. Bounded recovery now repairs these structures while rejecting incomplete content.
+- Overflow recovery discarded useful shortened paragraphs or failed entirely. It now retains valid shortened paragraphs and removes unrequested supplementary code when necessary.
+- Subject classification, code-language labels and diagram legends were inconsistent. These now follow the requested subject, and passive structures no longer receive unrelated process diagrams.
+- Summaries could disagree with the body. Mini-project summaries are rewritten from the completed body, and rewritten summaries are retained across a wider range of paragraph lengths.
+- Academic review was marked incomplete when the reviewer also returned findings for context blocks. Extra findings for known context blocks are ignored; every requested block is still required.
+- Generated units and exponents now use consistent superscripts. Claims that an illustrative result satisfies an undocumented acceptance limit are replaced with a statement that the limit must still be checked.
+- Offline report verification called the live AI provider when credentials were present. Offline verification now stays offline.
+
+## Independent content and visual audit
+
+The text of every successful live report was read, and rendered pages were inspected in all three styles. The three styles share the generated content.
+
+- **Steel truss bridge, final live run:** 17 pages. The calculation 120,000 N / 1,500 mm² = 80 MPa is correct. The report explains global equilibrium, the method of joints and the method of sections, and notes that member counting alone does not establish stability. It does not calculate forces in individual members of a complete truss. The abstract and worked example claimed that the stress met an allowable limit without giving that limit; the subsequent general fix addresses this claim. Some unit notation was inconsistent and was also addressed afterward. Page 16 has more open space than the other body pages: measured fill was 84.7% Modern, 81.5% Classic and 80.1% Original. Other body pages were between 92.9% and 97.8%. The load-transfer diagram on page 13 does not show a clear single path from the deck to the bearings.
+- **Tidal stream turbines:** 12 pages. The later report uses sources about tidal stream turbines; the earlier one focused too narrowly on breakwaters, used an unsuitable diagram and mislabeled Python as SQL. The later calculation, 0.5 × 1,025 × 20 × 2.5³ × 0.4 = 64,062.5 W, is correct. The later report still emphasizes specialized shallow-water modeling, and its body paragraphs are short. One diagram label was abbreviated to "Power Gen".
+- **Bloom filters:** 6-page Case Study. The Python insertion and membership code is logically consistent and correctly labeled. The report omits the false-positive probability formula, overstates cache efficiency, and describes hash tables as slow. The conclusion discusses deletion and saturation instead of summarizing the study, and one diagram says "Hash Hashing".
+- **Lichens:** 6-page Case Study with detailed notes. It proposes control sites and discusses weather, bark chemistry and sampling. It correctly states that no field measurements were collected. Some statements overstate how consistently the protocol removes confounding effects, and the proposed acid wash needs justification because washing can alter the measured metals.
+- **Movable type printing:** Seminar requested as 9 pages; the PDF has 10 because of the exhibit page. It distinguishes primary evidence from later interpretations and compares printers, religious institutions and readers. It repeats the same Roman missal example, makes some broad generalizations, and has no dedicated conclusion. Its first source concerns Chinese movable type in 1715–1819; historical source ranking was changed afterward.
+- **Citations:** All 19 distinct DOI references from the successful live reports resolve through Crossref or OpenAlex to matching titles. Existence of a publication does not establish that every cited sentence is supported by it. Some citations support only general statements, and the retrieved evidence is mainly abstracts.
+- **Layout:** No overlapping or cut-off text was observed in the inspected PDFs. Institutional front matter, declarations and evaluation pages retain their template spacing. The final evaluation pages of Case Studies and Seminars have open space below the signature lines.
+
+## Live scorecards
+
+Automated scores are capped at 9.5. They measure layout and detectable content properties and are often higher than the separate academic review score. No report is rated 10/10.
+
+| Run / report | Pages | Presentation | Typography | Utilization | Diagrams | Numerical | Depth | Research | Academic review |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| third / truss-modern | 17 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.5 | 8.3 | incomplete |
+| third / truss-classic | 17 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.5 | 8.3 | incomplete |
+| third / truss-original | 17 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.5 | 8.3 | incomplete |
+| live / tidal-modern | 12 | 9.5 | 9.5 | 9.5 | 9.0 | unassessed | 8.8 | 8.0 | 7.7 |
+| live / tidal-classic | 12 | 9.5 | 9.5 | 9.5 | 9.0 | unassessed | 8.8 | 8.0 | 7.7 |
+| live / tidal-original | 12 | 9.5 | 9.5 | 9.5 | 9.0 | unassessed | 8.8 | 8.0 | 7.7 |
+| live / truss-modern | 17 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 8.1 | 8.2 | 6.1 |
+| live / truss-classic | 17 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 8.1 | 8.2 | 6.1 |
+| live / truss-original | 17 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 8.1 | 8.2 | 6.1 |
+| final / bloom-modern | 6 | 9.5 | 9.5 | 9.5 | 9.0 | unassessed | 8.5 | 8.0 | 7.4 |
+| final / bloom-classic | 6 | 9.5 | 9.5 | 9.5 | 9.0 | unassessed | 8.5 | 8.0 | 7.4 |
+| final / bloom-original | 6 | 9.5 | 9.5 | 9.5 | 9.0 | unassessed | 8.5 | 8.0 | 7.4 |
+| final / lichen-modern | 6 | 9.5 | 9.5 | 9.5 | 9.0 | unassessed | 8.6 | 8.0 | 7.2 |
+| final / lichen-classic | 6 | 9.5 | 9.5 | 9.5 | 9.0 | unassessed | 8.6 | 8.0 | 7.2 |
+| final / lichen-original | 6 | 9.5 | 9.5 | 9.5 | 9.0 | unassessed | 8.6 | 8.0 | 7.2 |
+| latest / printing-modern | 10 | 9.5 | 9.5 | 9.5 | 9.0 | unassessed | 7.3 | 8.2 | 4.6 |
+| latest / printing-classic | 10 | 9.5 | 9.5 | 9.5 | 9.0 | unassessed | 7.3 | 8.2 | 4.6 |
+| latest / printing-original | 10 | 9.5 | 9.5 | 9.5 | 9.0 | unassessed | 7.3 | 8.2 | 4.6 |
+| latest / tidal-modern | 12 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 8.6 | 8.0 | 7.1 |
+| latest / tidal-classic | 12 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 8.6 | 8.0 | 7.1 |
+| latest / tidal-original | 12 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 8.6 | 8.0 | 7.1 |
+| latest / truss-modern | 17 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 8.1 | 8.0 | 6.1 |
+| latest / truss-classic | 17 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 8.1 | 8.0 | 6.1 |
+| latest / truss-original | 17 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 8.1 | 8.0 | 6.1 |
+| postfix / truss-modern | 17 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.5 | 8.2 | incomplete |
+| postfix / truss-classic | 17 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.5 | 8.2 | incomplete |
+| postfix / truss-original | 17 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.5 | 8.2 | incomplete |
+
+## Live student tools
+
+All five checks in `python scripts/verify_student_tools.py --live <output-directory>` passed at `edf4190`.
+
+- **Authentication:** Registration, isolation between accounts, logout, rejection of revoked sessions, rejection of a wrong password, and login passed.
+- **Notes:** PDF upload, search, shared download, preview, page rendering, rating, rejection of invalid uploads, and owner-only deletion passed.
+- **Attendance:** Homepage, tool pages, origin protection, a synthetic college attendance response, and restricted diagnostics passed.
+- **Academic assistant:** Calculated 18 J for a 4 kg object at 3 m/s and 72 J in the follow-up at doubled speed. It declined to invent an SRIT examination date. Private history and clearing passed.
+- **PowerPoint:** Generated a six-slide Cobalt deck and a five-slide Emerald deck with live AI. Editing, slide regeneration, cross-account access denial, previews and editable exports passed. Both decks contain speaker notes, and all shapes are within the slide boundaries. The tidal deck overstates predictability as "100% predictability" and gives some numerical design ranges without sources.
+
+## Remaining limitations
+
+- The Gemini free tier returned quota errors for Google Search grounding. Several models timed out or returned 503 errors, so most successful generation used Flash-Lite models. Generation times varied from about 68 to 179 seconds for successful reports.
+- Live coverage includes Mini Project, Case Study and Seminar reports on five topics. It does not include every topic in the default live verification matrix.
+- The final live bridge report was generated at `32848f0`. The subsequent review, notation and acceptance-claim fixes were verified with automated tests, without another live generation.
+- Generated prose can still be repetitive, and model-written sections can drift from their headings. Human academic review remains necessary.
+- Attendance was tested with a synthetic college response. DOCX and PowerPoint files were checked programmatically; PowerPoint and LibreOffice were unavailable for visual rendering.
+- Do not merge to `main` or deploy until the user has reviewed these results.
+
+---
+
+# Previous handoff: integrated offline verification
+
 # SRIT Student Tools reliability — integrated verification
 
 Integration branch: `cursor/student-tools-reliability-895f`, based on `e6d789cc2dff21549272eb50a18868d4aa5d23bd`. Nothing has been deployed. The portal has not been classified as ELITE because live AI generation and academic review remain outstanding.
