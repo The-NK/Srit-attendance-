@@ -1786,6 +1786,9 @@ def _set_words(sp, words):
     sp["sectionWords"] = [words // count + int(j < words % count) for j in range(count)]
 
 
+ANALYSIS_SECTION_WORDS = 40
+
+
 def _assign_academic_analysis(specs, prewriting, kind, worked_index):
     if not specs:
         return
@@ -1833,7 +1836,14 @@ def _assign_academic_analysis(specs, prewriting, kind, worked_index):
         inserted = sum(len(t.split()) for t in analysis["paragraphs"])
         table_words = 35 + 18 * (len(analysis["table"]["rows"]) - 1)
         capacity = 390 - (150 if sp["draw"] else 0)
-        _set_words(sp, max(65, min(sp["targetWords"], capacity - inserted - table_words)))
+        budget = min(sp["targetWords"], capacity - inserted - table_words)
+        if sp["draw"] and budget < ANALYSIS_SECTION_WORDS * len(tasks):
+            # A diagram beside the verified calculation would leave too little room for the
+            # page's other sections, so the calculation and the sections keep the page.
+            sp["draw"] = False
+            sp["diagramSubject"] = ""
+            budget = 390 - inserted - table_words
+        _set_words(sp, max(65, budget))
         sp["analysisInstruction"] = (
             "The server will insert the verified illustrative analysis and its table into this page. "
             "Write only a concise introduction and interpretation of that analysis. "
@@ -3300,9 +3310,28 @@ def _protected_analysis_indices(plan: dict[str, Any], blocks: list[Any]) -> set[
     }
 
 
-def _trim_overflow_blocks_sentence_safe(blocks: list[Any], protected: Optional[set[int]] = None) -> bool:
-    """Zero-latency whole-sentence fallback for minor page overflows: removes ONE non-equation trailing complete sentence
-    from the longest multi-sentence paragraph without ever slicing mid-sentence or dropping worked equations."""
+def _trim_overflow_blocks_sentence_safe(
+    blocks: list[Any], protected: Optional[set[int]] = None, words: int = 0
+) -> bool:
+    """Zero-latency whole-sentence fallback for page overflows: removes non-equation trailing complete sentences,
+    longest paragraph first, until about `words` words are gone (at least one sentence), without ever slicing
+    mid-sentence or dropping worked equations."""
+    def prose_words():
+        return sum(
+            len(str(b[1]).split()) for b in blocks
+            if isinstance(b, (list, tuple)) and len(b) >= 2 and b[0] == "p"
+        )
+
+    goal = prose_words() - words
+    trimmed = False
+    while _trim_one_sentence(blocks, protected):
+        trimmed = True
+        if prose_words() <= goal:
+            break
+    return trimmed
+
+
+def _trim_one_sentence(blocks: list[Any], protected: Optional[set[int]] = None) -> bool:
     p_indices = [
         i for i, b in enumerate(blocks)
         if isinstance(b, (list, tuple)) and len(b) >= 2 and b[0] == "p"
@@ -3464,7 +3493,8 @@ async def repair_length_async(
                 return True
 
     if allow_sentence_fallback:
-        if _trim_overflow_blocks_sentence_safe(blocks, protected_indices):
+        reduction = sum(len(x.split()) for x in old) - target_words
+        if _trim_overflow_blocks_sentence_safe(blocks, protected_indices, reduction):
             return True
         # Supplementary code can be removed from a crowded page when the report
         # retains another implementation elsewhere. Keep the only code example.
