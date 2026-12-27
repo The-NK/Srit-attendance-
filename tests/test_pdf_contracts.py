@@ -1071,7 +1071,10 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
     async def empty_index(topic, **kwargs):
         return []
 
+    from portal.pdf_engine import research
+
     monkeypatch.setattr(planner_mod, "scholarly_sources", empty_index)
+    monkeypatch.setattr(research, "broader_scholarly_sources", empty_index)
     monkeypatch.setattr(planner_mod, "provider_call", empty_search)
     try:
         asyncio.run(planner_mod.discover_sources("Autonomous Agents", kind="mini"))

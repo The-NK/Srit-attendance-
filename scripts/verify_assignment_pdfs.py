@@ -263,6 +263,15 @@ def verify(root, live, selected=None):
                 topic, n = challenges.get(key, TOPICS[kind])
             if key == "survey":
                 topic = "Trigonometry"
+            if live:
+                branches = {
+                    "Structural Engineering": "CIVIL", "Structures": "CIVIL",
+                    "Electrical Machines": "EEE", "Machines": "EEE",
+                    "Renewable Energy": "MEC",
+                    "Computer Science": "CSE", "Database Systems": "CSE", "Algorithms": "CSE",
+                }
+                if course in branches:
+                    extra["branchCode"] = branches[course]
             did = _create_and_fill(
                 client,
                 kind,

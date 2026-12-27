@@ -9,6 +9,11 @@ def isolate_indexes(monkeypatch):
         raise asyncio.TimeoutError
     monkeypatch.setattr(research, "_query", unavailable)
 
+    async def no_broader_sources(topic):
+        return []
+
+    monkeypatch.setattr(research, "broader_scholarly_sources", no_broader_sources)
+
 
 
 def test_environmental_sources_without_manual_references(monkeypatch):
@@ -61,7 +66,8 @@ def test_index_recovery(monkeypatch, kind):
     monkeypatch.setattr(planner, "provider_call", empty)
     monkeypatch.setattr(research, "_query", query)
     refs, notes, _ = asyncio.run(planner.discover_sources("Wind turbine maintenance", kind=kind))
-    assert len(set(refs)) == (3 if kind == "mini" else 1)
+    # All report types collect additional relevant sources without making them mandatory.
+    assert len(set(refs)) == 3
     assert all(url.startswith("https://doi.org/10.1234/test") for _, url in refs)
     assert "blade erosion" in notes
 

@@ -652,6 +652,39 @@ async def _checked_figure(page, spec, kind, group, subject, notes, used):
     for attempt in range(max_repairs + 1):
         try:
             fig, sig = _parse_diagram(page, expected, kind, group)
+            if expected == "architecture" and isinstance(fig[3], dict):
+                data = fig[3]
+                nodes = data.get("nodes", [])
+                labels = [str(n.get("label", "")) for n in nodes if isinstance(n, dict)]
+                if any(re.search(r"<(?:component|subject-specific title)>", label, re.I) for label in labels):
+                    raise ValueError("Replace diagram placeholders with actual components of the subject.")
+                context = f"{subject} {notes}"
+                passive = re.search(r"\b(?:truss(?:es)?|bridges?|beams?|foundations?|retaining walls?)\b", subject, re.I)
+                controlled = re.search(
+                    r"\b(?:control\w*|monitor\w*|sensor\w*|smart|feedback|active|adaptive)\b",
+                    context + " " + " ".join(labels), re.I,
+                )
+                if passive and not controlled and any(
+                    isinstance(e, dict) and e.get("type") == "feedback" for e in data.get("edges", [])
+                ):
+                    # Passive structures transfer loads; they do not implement control feedback.
+                    from .academic import graph
+
+                    corrected = copy.deepcopy(data)
+                    corrected["edges"] = [e for e in corrected["edges"] if e.get("type") != "feedback"]
+                    try:
+                        corrected = graph(corrected)
+                    except ValueError:
+                        corrected = copy.deepcopy(data)
+                        for edge in corrected["edges"]:
+                            if edge.get("type") == "feedback":
+                                edge["type"] = "relation"
+                        try:
+                            corrected = graph(corrected)
+                        except ValueError as exc:
+                            raise ValueError("Remove feedback from this passive structure and show its load path.") from exc
+                    fig = (*fig[:3], corrected, *fig[4:])
+                    sig = (fig[1], json.dumps(corrected, sort_keys=True))
             if sig in used:
                 raise ValueError("Duplicate figure. Use a distinct subject-specific illustration.")
             if expected in ("bar", "line"):
