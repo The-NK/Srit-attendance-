@@ -105,7 +105,17 @@ _UNSUPPORTED_REVIEW = re.compile(
     r"(?:explicitly\s+|fully\s+|directly\s+)?"
     r"(?:support|confirm|establish|mention|state|justify|substantiate|provide evidence)\b"
     r"|\b(?:claim|statement|assertion|conclusion|finding)\s+(?:is|remains)\s+"
-    r"(?:unsupported|unsubstantiated|incorrect|fabricated)\b",
+    r"(?:unsupported|unsubstantiated|incorrect|fabricated)\b"
+    r"|\bwithout\s+(?:presenting|providing|showing|reporting|any)\s+(?:the\s+|any\s+|supporting\s+)?"
+    r"(?:data|evidence|analysis|calculations?|results|support)\b"
+    r"|\bno\s+(?:supporting\s+)?(?:data|evidence|calculation|analysis)\s+(?:is|are)\s+"
+    r"(?:presented|provided|shown|given)\b",
+    re.I,
+)
+_COMPARATIVE_CLAIM = re.compile(
+    r"\b(?:sensitivity|parametric)\s+(?:analysis|study|studies|calculations?|results?)\s+"
+    r"(?:indicates?|shows?|demonstrates?|reveals?|confirms?|establish(?:es)?|suggests?)\b"
+    r"|\b(?:the\s+)?(?:calculated|computed|worked)\s+comparison\s+(?:indicates?|shows?|demonstrates?|reveals?)\b",
     re.I,
 )
 
@@ -434,6 +444,13 @@ def deterministic(plan, d, sources, analysis):
                     findings.append(_finding(
                         section, key, "filler", "minor",
                         "Use a specific explanation instead of a general phrase.", sentence,
+                    ))
+                if _COMPARATIVE_CLAIM.search(sentence) and not analysis_chain.has_comparison(analysis):
+                    findings.append(_finding(
+                        section, key, "unsupported calculation", "major",
+                        "The report claims a sensitivity or comparative result that its verified analysis "
+                        "does not calculate. Add the comparison to the analysis or remove the claim.",
+                        sentence,
                     ))
 
     # Detect paragraphs that restate an earlier paragraph across several sentences.

@@ -1995,11 +1995,25 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         planning_chapters = academic_plan.planning_chapters(
             k, raw, list(chapters), subject_contract.get("disciplines", []),
         )
+        plan_key = "academic-plan-v15:" + digest((raw, supplied_notes, k, total, research_record))
         prewriting = await stage(
-            "academic-plan-v15:" + digest((raw, supplied_notes, k, total, research_record)),
-            academic_plan.create, d, layout, subject_contract, research_record, provider_call,
+            plan_key, academic_plan.create, d, layout, subject_contract, research_record, provider_call,
             MINI_TOPICS, seed[k].get("sections", []), planning_chapters,
         )
+        stale_issue = academic_plan.saved_plan_issue(prewriting, raw, subject_contract.get("disciplines", []))
+        if stale_issue:
+            from . import checkpoints
+
+            logger.info("Rebuilding saved academic plan: %s", stale_issue[:200])
+            job = checkpoints.current.get()
+            if job is not None:
+                with job.lock:
+                    job.data.pop(plan_key, None)
+                    job.save()
+            prewriting = await stage(
+                plan_key, academic_plan.create, d, layout, subject_contract, research_record, provider_call,
+                MINI_TOPICS, seed[k].get("sections", []), planning_chapters,
+            )
         if prewriting.get("code"):
             from .code_evidence import demonstration_issue
 

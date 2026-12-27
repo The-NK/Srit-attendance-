@@ -752,6 +752,42 @@ def validate_plan_tables(plan, result):
         raise ValueError("The verified analysis table is missing.")
 
 
+_COMPARISON_LABEL = re.compile(
+    r"\b(?:sensitivity|compar\w*|ratio|relative|reduction|saving|improvement|alternative|baseline|"
+    r"revised|doubled|halved|thicker|thinner|versus|vs)\b",
+    re.I,
+)
+
+
+def _skeleton(expression):
+    return re.sub(r"\b[A-Za-z][A-Za-z0-9]*\b(?!\s*\()", "x", re.sub(r"\s+", "", expression))
+
+
+def has_comparison(result):
+    """Whether a verified chain calculates a comparison, sensitivity case or relative change."""
+    if not isinstance(result, dict) or result.get("type") != "chain":
+        return False
+    steps = result.get("steps") or []
+    earlier = set()
+    shapes: dict = {}
+    for step in steps:
+        expression = str(step.get("expression") or "")
+        used = set(re.findall(r"\b[A-Za-z][A-Za-z0-9]*\b", expression)) & earlier
+        if len(used) >= 2 and re.search(r"[/-]", expression):
+            return True
+        if _COMPARISON_LABEL.search(str(step.get("label") or "")):
+            return True
+        # The same formula evaluated with one changed parameter is a parallel case.
+        names = set(re.findall(r"\b[A-Za-z][A-Za-z0-9]*\b(?!\s*\()", expression))
+        key = (_skeleton(expression), step.get("unit"))
+        for other in shapes.get(key, []):
+            if other != names and other & names:
+                return True
+        shapes.setdefault(key, []).append(names)
+        earlier.add(step.get("symbol"))
+    return any(re.search(r"[<>≤≥]", str(check)) for check in result.get("checks") or [])
+
+
 def evidence_text(result):
     if not result:
         return ""

@@ -151,6 +151,21 @@ def needs_truss(topic, disciplines):
     )
 
 
+_VARIED_PARAMETER = re.compile(
+    r"\b(?:effect|effects|influence|impact|dependence|sensitivity|variation)\s+of\b"
+    r"|\b(?:versus|vs\.?|compared\s+with|comparison\s+of|trade-?offs?)\b",
+    re.I,
+)
+COMPARISON_REQUIREMENT = (
+    "The topic asks how a parameter affects the result. Add a step that recalculates the result for a "
+    "changed value of that parameter, and a step that compares the two cases as a ratio or difference."
+)
+
+
+def needs_comparison(topic, disciplines):
+    return bool(disciplines[:1] == ["quantitative"] and _VARIED_PARAMETER.search(topic or ""))
+
+
 def needs_probability_analysis(topic, disciplines):
     return bool(
         disciplines
@@ -282,7 +297,13 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
             raise ValueError("Provide at least two connected calculation steps.")
         if result["type"] == "chain" and len(result["steps"]) > 5:
             spec, result = analysis_chain.compact_chain(spec, limit=5)
-    elif not outline_only and primary == "quantitative" and not proof and not notes.strip():
+        if (
+            result["type"] == "chain" and not proof and needs_comparison(topic, disciplines)
+            and not analysis_chain.has_comparison(result)
+        ):
+            raise ValueError(COMPARISON_REQUIREMENT)
+    elif not outline_only and primary == "quantitative" and not proof:
+        # Supplied notes change the inputs, not whether a quantitative topic needs analysis.
         raise ValueError("Provide a reproducible multi-step analysis for this quantitative topic.")
 
     code = None if outline_only else answer.get("code")
@@ -360,8 +381,13 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
     primary = disciplines[0] if disciplines else "interpretive"
     if needs_truss(d["input"], disciplines):
         payload["requiredAnalysis"] = "truss"
-    elif primary == "quantitative" and not str(d.get("notes") or "").strip():
-        payload["requiredAnalysis"] = "chain, unless this is a proof-oriented mathematical topic"
+    elif primary == "quantitative":
+        payload["requiredAnalysis"] = (
+            "chain using any numerical values in the student's notes, unless this is a proof-oriented "
+            "mathematical topic"
+        )
+        if needs_comparison(d["input"], disciplines):
+            payload["requiredAnalysis"] += ". " + COMPARISON_REQUIREMENT
     elif primary == "interpretive":
         payload["requiredAnalysis"] = "none"
     if primary == "software":
@@ -441,6 +467,23 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
         "Academic planning could not be verified. Your completed research is saved; retry to continue. "
         + error[:500]
     )
+
+
+def saved_plan_issue(plan, topic, disciplines):
+    """Describe a saved plan that no longer satisfies current analysis requirements."""
+    if not isinstance(plan, dict):
+        return "The saved academic plan is invalid."
+    primary = disciplines[0] if disciplines else "interpretive"
+    proof = bool(re.search(r"\b(?:proof|prove|theorem|topology|graph theory)\b", topic or "", re.I))
+    result = plan.get("analysis")
+    if primary == "quantitative" and not proof and not result:
+        return "The saved plan has no quantitative analysis."
+    if (
+        isinstance(result, dict) and result.get("type") == "chain" and not proof
+        and needs_comparison(topic, disciplines) and not analysis_chain.has_comparison(result)
+    ):
+        return COMPARISON_REQUIREMENT
+    return ""
 
 
 async def repair_saved_code(plan, d, call, issue):
