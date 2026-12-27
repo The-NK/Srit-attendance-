@@ -447,6 +447,8 @@ def clear_guest_data(request: Request):
             )
             conn.execute("DELETE FROM ppt_decks WHERE owner_id = ?", (actor.owner_id,))
             conn.execute("DELETE FROM tool_checkpoints WHERE owner_id = ?", (actor.owner_id,))
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ppt_operation_leases'").fetchone():
+                conn.execute("DELETE FROM ppt_operation_leases WHERE owner_id = ?", (actor.owner_id,))
     resp = JSONResponse(content={"ok": True, "cleared": True}, headers={"Cache-Control": "no-store"})
     clear_guest_cookie(resp, request)
     return resp

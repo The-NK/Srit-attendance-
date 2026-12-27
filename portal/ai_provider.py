@@ -1365,303 +1365,23 @@ def build_deterministic_ppt_slides(
     seminar_sections: Optional[dict[str, Any]] = None,
     notes: str = "",
 ) -> list[dict[str, Any]]:
-    """Build a structured, editable, exact-count slide outline where slideCount, simplicity, and tone
-    independently shape density, wording, layout variety, and speaker notes (works with or without AI)."""
-    clean_topic = topic.strip() or "Engineering Topic Presentation"
-    tone_prefix = {
-        "Formal": ("Academic Analysis", "Structured examination of"),
-        "Technical": ("Technical Specification", "Architectural breakdown of"),
-        "Simple": ("Clear Walkthrough", "Easy-to-follow guide to"),
-    }.get(tone, ("Academic Overview", "Structured overview of"))
+    """Build an explicitly offline draft from supplied material or curated subject content."""
+    from portal.ppt_offline import offline_slides
 
-    bullet_cap = 3 if simplicity == "Simple" else (4 if simplicity == "Balanced" else 6)
-    detail_suffix = {
-        "Simple": "",
-        "Balanced": " — key principle and practical impact.",
-        "Detailed": " — including mechanism, engineering trade-offs, and implementation context.",
-    }[simplicity]
-
-    slides: list[dict[str, Any]] = []
-
-    # Slide 1: Title slide
-    slides.append(
-        {
-            "title": clean_topic,
-            "subtitle": f"{tone_prefix[0]}{' · ' + course_title if course_title else ''}",
-            "layout": "title",
-            "bullets": [],
-            "speakerNotes": f"Welcome everyone. Today's {tone.lower()} presentation covers {clean_topic}.",
-        }
+    return offline_slides(
+        topic=topic, course_title=course_title, slide_count=slide_count,
+        simplicity=simplicity, tone=tone, seminar_sections=seminar_sections, notes=notes,
     )
 
-    body_needed = max(0, slide_count - 2)
-    candidate_body: list[dict[str, Any]] = []
 
-    if seminar_sections:
-        ordered_keys = [
-            ("summary_of_the_seminar", "Seminar Summary", "content"),
-            ("overview", "Concept Overview", "diagram"),
-            ("objectives", "Core Objectives", "content"),
-            ("introduction", "Technical Foundations", "content"),
-            ("advantages", "Advantages & Strengths", "two_column"),
-            ("disadvantages", "Limitations & Trade-Offs", "content"),
-            ("applications", "Real-World Applications", "table"),
-        ]
-        for key, heading, lay in ordered_keys:
-            sec = seminar_sections.get(key) or {}
-            pts: list[str] = []
-            for b in (sec.get("bullets") or []):
-                if str(b).strip():
-                    pts.append(str(b).strip()[:130])
-            for p in (sec.get("paragraphs") or []):
-                for sent in re.split(r"(?<=[.!?])\s+", str(p).strip()):
-                    if len(sent) > 18:
-                        pts.append(sent[:130])
-            if not pts:
-                pts = [f"{tone_prefix[1]} {clean_topic}: {heading.lower()}{detail_suffix}"]
-            trimmed = pts[:bullet_cap]
-            slide_obj: dict[str, Any] = {
-                "title": heading,
-                "subtitle": clean_topic,
-                "layout": lay,
-                "bullets": trimmed,
-                "speakerNotes": " ".join(pts[:8]),
-            }
-            if lay == "diagram":
-                slide_obj["diagram"] = {
-                    "type": "flow",
-                    "title": f"{clean_topic} — Concept Flow",
-                    "nodes": [
-                        {"id": "n1", "label": "Input / Problem", "sublabel": "Context & goals"},
-                        {"id": "n2", "label": "Core Mechanism", "sublabel": clean_topic[:36]},
-                        {"id": "n3", "label": "Evaluation", "sublabel": "Strengths & limits"},
-                        {"id": "n4", "label": "Applications", "sublabel": "Engineering use"},
-                    ],
-                }
-            elif lay == "two_column":
-                adv = [str(x).strip() for x in ((seminar_sections.get("advantages") or {}).get("bullets") or trimmed)][:bullet_cap]
-                dis = [str(x).strip() for x in ((seminar_sections.get("disadvantages") or {}).get("bullets") or [f"Constraints to consider in {clean_topic}"])][:bullet_cap]
-                slide_obj["title"] = "Advantages vs Limitations"
-                slide_obj["leftHeading"] = "Advantages"
-                slide_obj["rightHeading"] = "Limitations"
-                slide_obj["leftBullets"] = adv
-                slide_obj["rightBullets"] = dis
-            elif lay == "table":
-                slide_obj["table"] = {
-                    "headers": ["Domain", "How It Applies", "Expected Value"],
-                    "rows": [
-                        [f"Area {i+1}", b[:75], "Improved efficiency" if tone == "Technical" else "Practical benefit"]
-                        for i, b in enumerate(trimmed[:4])
-                    ],
-                }
-            candidate_body.append(slide_obj)
-    else:
-        templates = [
-            (
-                "Agenda & Objectives",
-                "agenda",
-                [
-                    f"Define the core scope of {clean_topic}{detail_suffix}",
-                    f"Examine architecture, working principles, and design choices{detail_suffix}",
-                    f"Evaluate trade-offs, practical applications, and future outlook{detail_suffix}",
-                    f"Connect concepts to real undergraduate engineering workflows{detail_suffix}",
-                    f"Identify open constraints and verification criteria{detail_suffix}",
-                    f"Summarize actionable takeaways{detail_suffix}",
-                ],
-            ),
-            (
-                f"Understanding {clean_topic}" if tone == "Simple" else f"Foundations of {clean_topic}",
-                "content",
-                [
-                    f"Core problem addressed by {clean_topic}{detail_suffix}",
-                    f"Key terminology and building blocks in {course_title or 'engineering'}{detail_suffix}",
-                    f"Why conventional approaches motivate this method{detail_suffix}",
-                    f"Inputs, outputs, and operating assumptions{detail_suffix}",
-                    f"Role in modern systems and academic study{detail_suffix}",
-                    f"Representative baseline example{detail_suffix}",
-                ],
-            ),
-            (
-                "Architecture & Workflow" if tone == "Technical" else "How It Works",
-                "diagram",
-                [
-                    f"Stage 1 — Problem input & structured representation{detail_suffix}",
-                    f"Stage 2 — Core processing logic in {clean_topic}{detail_suffix}",
-                    f"Stage 3 — Validation, control, and refinement{detail_suffix}",
-                    f"Stage 4 — Measurable engineering output{detail_suffix}",
-                ],
-            ),
-            (
-                "Strengths vs Challenges",
-                "two_column",
-                [
-                    f"High reliability and structured modularity{detail_suffix}",
-                    f"Clear scalability across real workloads{detail_suffix}",
-                    f"Resource or complexity overhead at scale{detail_suffix}",
-                    f"Requires careful tuning and verification{detail_suffix}",
-                ],
-            ),
-            (
-                "Comparative Analysis",
-                "table",
-                [
-                    f"Performance and efficiency profile{detail_suffix}",
-                    f"Complexity and maintainability comparison{detail_suffix}",
-                    f"Suitability for academic and industry deployment{detail_suffix}",
-                ],
-            ),
-            (
-                "Practical Applications",
-                "content",
-                [
-                    f"Industry adoption of {clean_topic} in production pipelines{detail_suffix}",
-                    f"Laboratory and mini-project implementations{detail_suffix}",
-                    f"Cross-disciplinary engineering relevance{detail_suffix}",
-                    f"Design checklist for reliable deployment{detail_suffix}",
-                    f"Quality metrics and testing practices{detail_suffix}",
-                    f"Emerging directions and open research questions{detail_suffix}",
-                ],
-            ),
-        ]
-
-        # Expand cleanly if user requested more than 8 slides
-        extra_idx = 1
-        while len(candidate_body) < body_needed:
-            if len(candidate_body) < len(templates):
-                t_title, lay, pts = templates[len(candidate_body)]
-            else:
-                t_title = f"Deep Dive {extra_idx}: {clean_topic}"
-                lay = "content" if extra_idx % 2 == 1 else "two_column"
-                pts = [
-                    f"Focused engineering dimension #{extra_idx} of {clean_topic}{detail_suffix}",
-                    f"Concrete worked scenario demonstrating key behavior{detail_suffix}",
-                    f"Verification considerations and edge cases{detail_suffix}",
-                    f"Summary takeaway for exam & project application{detail_suffix}",
-                ]
-                extra_idx += 1
-
-            slide_obj = {
-                "title": t_title,
-                "subtitle": f"{tone} · {simplicity}",
-                "layout": lay,
-                "bullets": pts[:bullet_cap],
-                "speakerNotes": (
-                    f"Speaker notes ({tone}, {simplicity}): Elaborate on {t_title} for {clean_topic}. "
-                    + (f"Student notes context: {notes[:200]}" if notes else "")
-                ).strip(),
-            }
-            if lay == "diagram":
-                slide_obj["diagram"] = {
-                    "type": "flow",
-                    "title": f"{clean_topic} — Process Flow",
-                    "nodes": [
-                        {"id": "n1", "label": "Input", "sublabel": "Data / Requirements"},
-                        {"id": "n2", "label": "Processing", "sublabel": "Core Mechanism & Logic"},
-                        {"id": "n3", "label": "Verification", "sublabel": "Checks & Metrics"},
-                        {"id": "n4", "label": "Output", "sublabel": "Actionable Result"},
-                    ],
-                }
-            elif lay == "two_column":
-                half = max(1, len(slide_obj["bullets"]) // 2)
-                slide_obj["leftHeading"] = "Strengths"
-                slide_obj["rightHeading"] = "Challenges"
-                slide_obj["leftBullets"] = slide_obj["bullets"][:half]
-                slide_obj["rightBullets"] = slide_obj["bullets"][half:]
-            elif lay == "table":
-                slide_obj["table"] = {
-                    "headers": ["Dimension", "Baseline Approach", "Proposed System"],
-                    "rows": [
-                        ["Clarity / Structure", "Manual ad-hoc steps", "Systematic workflow"],
-                        ["Scalability", "Limited under load", "Modular & repeatable"],
-                        ["Verification", "Hard to audit", "Explicit measurable checks"],
-                    ],
-                }
-            candidate_body.append(slide_obj)
-
-    slides.extend(candidate_body[:body_needed])
-
-    # Final Slide: Closing slide (exact total = slide_count)
-    if slide_count >= 2:
-        slides.append(
-            {
-                "title": "Summary & Questions",
-                "subtitle": clean_topic,
-                "layout": "closing",
-                "bullets": [
-                    f"Reviewed core concepts and working principles of {clean_topic}",
-                    "Examined practical applications, strengths, and limitations",
-                    "Thank you — open for questions and discussion",
-                ][:bullet_cap],
-                "speakerNotes": f"Conclude the presentation on {clean_topic} and invite audience questions.",
-            }
-        )
-
-    return slides[:slide_count]
-
-
-_VALID_PPT_LAYOUTS = {"title", "agenda", "content", "two_column", "diagram", "table", "closing"}
+_VALID_PPT_LAYOUTS = {"title", "agenda", "content", "two_column", "diagram", "table", "chart", "image", "closing"}
 
 
 def _normalize_ppt_slide(raw: Any, fallback_title: str, simplicity: str, default_layout: str = "content") -> dict[str, Any]:
-    """Normalize an AI or user slide dict so PPTX builder and live preview always render cleanly."""
-    bullet_cap = 3 if simplicity == "Simple" else (5 if simplicity == "Balanced" else 6)
-    if not isinstance(raw, dict):
-        raw = {}
-    lay = str(raw.get("layout") or default_layout).strip().lower()
-    if lay not in _VALID_PPT_LAYOUTS:
-        lay = default_layout
-    bullets = [str(b).strip()[:160] for b in (raw.get("bullets") or []) if str(b).strip()][:bullet_cap]
-    slide: dict[str, Any] = {
-        "title": str(raw.get("title") or fallback_title).strip()[:110] or fallback_title,
-        "subtitle": str(raw.get("subtitle") or "").strip()[:140],
-        "layout": lay,
-        "bullets": bullets,
-        "speakerNotes": str(raw.get("speakerNotes") or "").strip()[:900],
-    }
-    if lay == "two_column":
-        lb = [str(b).strip()[:140] for b in (raw.get("leftBullets") or []) if str(b).strip()][:bullet_cap]
-        rb = [str(b).strip()[:140] for b in (raw.get("rightBullets") or []) if str(b).strip()][:bullet_cap]
-        if not lb and bullets:
-            half = max(1, len(bullets) // 2)
-            lb, rb = bullets[:half], bullets[half:] or bullets[:1]
-        slide["leftHeading"] = str(raw.get("leftHeading") or "Key Strengths").strip()[:48]
-        slide["rightHeading"] = str(raw.get("rightHeading") or "Trade-Offs & Practice").strip()[:48]
-        slide["leftBullets"] = lb or [f"Core aspect of {slide['title']}"]
-        slide["rightBullets"] = rb or [f"Practical considerations for {slide['title']}"]
-    elif lay == "table":
-        tbl = raw.get("table") if isinstance(raw.get("table"), dict) else {}
-        headers = [str(h).strip()[:36] for h in (tbl.get("headers") or []) if str(h).strip()][:4]
-        rows = []
-        for r in (tbl.get("rows") or [])[:5]:
-            if isinstance(r, list) and r:
-                rows.append([str(c).strip()[:85] for c in r[: max(2, len(headers) or 3)]])
-        if len(headers) >= 2 and len(rows) >= 2:
-            slide["table"] = {"headers": headers, "rows": rows}
-        else:
-            slide["layout"] = "content"
-    elif lay == "diagram":
-        diag = raw.get("diagram") if isinstance(raw.get("diagram"), dict) else {}
-        nodes_in = diag.get("nodes") if isinstance(diag.get("nodes"), list) else []
-        norm_nodes = []
-        for idx, n in enumerate(nodes_in[:5], 1):
-            if isinstance(n, dict):
-                lbl = str(n.get("label") or f"Stage {idx}").strip()[:32]
-                sub = str(n.get("sublabel") or "").strip()[:48]
-            else:
-                lbl = str(n).strip()[:32] or f"Stage {idx}"
-                sub = ""
-            norm_nodes.append({"id": f"n{idx}", "label": lbl, "sublabel": sub})
-        if len(norm_nodes) >= 3:
-            slide["diagram"] = {
-                "type": "flow",
-                "title": str(diag.get("title") or slide["title"]).strip()[:72],
-                "nodes": norm_nodes,
-            }
-        else:
-            slide["layout"] = "content"
-    if slide["layout"] not in ("title",) and not slide["bullets"] and slide["layout"] in ("agenda", "content", "closing"):
-        slide["bullets"] = [f"Key engineering insight on {slide['title']}"]
-    return slide
+    """Validate a generated slide without truncating content or inserting filler."""
+    from portal.ppt_content import normalize_slide
+
+    return normalize_slide(raw, simplicity, default_layout, generated=True)
 
 
 async def generate_ppt_outline_with_optional_ai(
@@ -1673,100 +1393,20 @@ async def generate_ppt_outline_with_optional_ai(
     tone: str,
     seminar_sections: Optional[dict[str, Any]] = None,
     notes: str = "",
+    checkpoint=None,
+    sources=None,
+    images=None,
+    theme: str = "cobalt",
+    research: bool = False,
 ) -> tuple[list[dict[str, Any]], bool, str]:
-    """Generate exact-count PPT slide outline. Uses configured AI provider when available,
-    reconciling minor slide-count drift without discarding AI prose, and falls back transparently
-    when API key is missing."""
-    status = get_ai_provider_status()
-    if not status["configured"]:
-        slides = build_deterministic_ppt_slides(
-            topic=topic,
-            course_title=course_title,
-            slide_count=slide_count,
-            simplicity=simplicity,
-            tone=tone,
-            seminar_sections=seminar_sections,
-            notes=notes,
-        )
-        return (
-            slides,
-            False,
-            "Generated structured editable outline without AI (set GEMINI_API_KEY or OPENAI_API_KEY for AI prose enhancement).",
-        )
+    """Generate an exact-count presentation, repairing individual slides and preserving progress."""
+    from portal.ppt_generation import generate
 
-    system_prompt = (
-        "Create a crisp, seminar-ready undergraduate engineering presentation outline.\n"
-        f"CRITICAL: Return EXACTLY {slide_count} slides in the 'slides' array (Slide 1 = layout 'title', final slide = layout 'closing'). "
-        "Do not add or remove slides.\n"
-        f"Simplicity setting: {simplicity} (Simple=max 3 punchy bullets/slide; Balanced=3-4 concise concrete bullets; Detailed=4-6 rich technical points + thorough speaker notes).\n"
-        f"Tone setting: {tone} (Formal=academic third-person; Technical=architecture/metrics/formulas/specs; Simple=clear intuitive walkthrough with analogies).\n"
-        "Vary layouts intentionally across body slides (agenda, content, diagram, two_column, table) so the deck looks professionally designed. "
-        "Include real engineering numbers, architectures, trade-offs, and concise presenter speaker notes on every slide. "
-        "Never include attendance, faculty feedback, awarded marks, or signatures.\n"
-        'Return JSON ONLY: {"slides": [{"title": "...", "subtitle": "...", "layout": "title|agenda|content|two_column|diagram|table|closing", '
-        '"bullets": ["..."], "leftHeading": "...", "rightHeading": "...", "leftBullets": [...], "rightBullets": [...], '
-        '"table": {"headers":[...], "rows":[[...]]}, "diagram": {"type":"flow","title":"...","nodes":[{"id":"n1","label":"...","sublabel":"..."}]}, '
-        '"speakerNotes": "..."}]}'
+    return await generate(
+        topic=topic, course_title=course_title, slide_count=slide_count,
+        simplicity=simplicity, tone=tone, seminar_sections=seminar_sections, notes=notes,
+        checkpoint=checkpoint, sources=sources, images=images, theme=theme, research=research,
     )
-    user_payload = {
-        "topic": topic,
-        "courseTitle": course_title,
-        "exactSlideCount": slide_count,
-        "simplicity": simplicity,
-        "tone": tone,
-        "notesAsEvidenceOnly": notes[:3000],
-        "seminarContentSummary": {
-            k: (v.get("paragraphs", [])[:2] + v.get("bullets", [])[:4])
-            for k, v in (seminar_sections or {}).items()
-            if isinstance(v, dict)
-        },
-    }
-    try:
-        raw = await _call_llm_json(system_prompt, json.dumps(user_payload, ensure_ascii=False))
-        raw_slides = raw.get("slides")
-        if isinstance(raw_slides, list) and len(raw_slides) >= 2:
-            norm = [
-                _normalize_ppt_slide(
-                    s,
-                    fallback_title=topic if idx == 0 else ("Summary & Questions" if idx == len(raw_slides) - 1 else f"{topic} — Part {idx}"),
-                    simplicity=simplicity,
-                    default_layout="title" if idx == 0 else ("closing" if idx == len(raw_slides) - 1 else "content"),
-                )
-                for idx, s in enumerate(raw_slides)
-            ]
-            # Guarantee Slide 1 is title and final slide is closing
-            norm[0]["layout"] = "title"
-            norm[-1]["layout"] = "closing"
-            # Reconcile slight drift (±1..3 slides) while keeping all generated AI content!
-            if len(norm) > slide_count:
-                norm = [norm[0], *norm[1 : slide_count - 1], norm[-1]]
-            elif len(norm) < slide_count:
-                pad_pool = build_deterministic_ppt_slides(
-                    topic=topic,
-                    course_title=course_title,
-                    slide_count=slide_count,
-                    simplicity=simplicity,
-                    tone=tone,
-                    seminar_sections=seminar_sections,
-                    notes=notes,
-                )
-                needed = slide_count - len(norm)
-                extras = pad_pool[1 : 1 + needed]
-                norm = [*norm[:-1], *extras, norm[-1]]
-            return norm[:slide_count], True, f"Generated with {status['provider']} ({status['model']})."
-    except AIProviderError:
-        raise
-
-    fallback = build_deterministic_ppt_slides(
-        topic=topic,
-        course_title=course_title,
-        slide_count=slide_count,
-        simplicity=simplicity,
-        tone=tone,
-        seminar_sections=seminar_sections,
-        notes=notes,
-    )
-    return fallback, False, "Enforced exact slide count via structured outline builder."
 
 
 async def regenerate_single_ppt_slide_with_optional_ai(
@@ -1774,59 +1414,9 @@ async def regenerate_single_ppt_slide_with_optional_ai(
     deck: dict[str, Any],
     slide_index: int,
     guidance: str = "",
+    checkpoint=None,
 ) -> tuple[dict[str, Any], bool]:
-    """Regenerate ONE slide in an existing PPT deck using AI when configured, preserving deck coherence."""
-    slides = deck.get("slides") or []
-    current_slide = slides[slide_index]
-    simplicity = deck.get("simplicity", "Balanced")
-    tone = deck.get("tone", "Formal")
-    topic = deck.get("title", "Engineering Presentation")
-    default_layout = current_slide.get("layout") or ("title" if slide_index == 0 else ("closing" if slide_index == len(slides) - 1 else "content"))
+    """Regenerate one slide; failures leave the existing slide unchanged."""
+    from portal.ppt_generation import regenerate
 
-    status = get_ai_provider_status()
-    if status["configured"]:
-        system_prompt = (
-            "Rewrite ONE slide of an undergraduate engineering PowerPoint presentation so it is sharper, more concrete, and tailored to the student's guidance.\n"
-            f"Keep layout '{default_layout}' (or choose the best matching layout among agenda/content/two_column/diagram/table for body slides).\n"
-            f"Simplicity: {simplicity}. Tone: {tone}. Include substantive speakerNotes.\n"
-            'Return JSON ONLY as {"slide": {"title":"...","subtitle":"...","layout":"...","bullets":[...],'
-            '"leftHeading":"...","rightHeading":"...","leftBullets":[...],"rightBullets":[...],'
-            '"table":{"headers":[...],"rows":[[...]]},"diagram":{"type":"flow","title":"...","nodes":[{"id":"n1","label":"...","sublabel":"..."}]},"speakerNotes":"..."}}'
-        )
-        user_payload = {
-            "deckTitle": topic,
-            "courseTitle": deck.get("courseTitle", ""),
-            "slideNumber": slide_index + 1,
-            "totalSlides": len(slides),
-            "otherSlideTitles": [str(s.get("title", "")) for i, s in enumerate(slides) if i != slide_index],
-            "currentSlide": current_slide,
-            "studentGuidance": guidance.strip()[:500],
-        }
-        try:
-            raw = await _call_llm_json(system_prompt, json.dumps(user_payload, ensure_ascii=False), timeout=35.0)
-            cand = raw.get("slide") if isinstance(raw.get("slide"), dict) else raw
-            if isinstance(cand, dict) and (cand.get("title") or cand.get("bullets")):
-                norm = _normalize_ppt_slide(
-                    cand,
-                    fallback_title=current_slide.get("title") or topic,
-                    simplicity=simplicity,
-                    default_layout=default_layout,
-                )
-                return norm, True
-        except AIProviderError:
-            pass
-
-    # Deterministic fallback when no API key is configured or AI transiently fails
-    fresh_pool = build_deterministic_ppt_slides(
-        topic=f"{topic} — {current_slide.get('title', '')}",
-        course_title=deck.get("courseTitle", ""),
-        slide_count=max(4, len(slides)),
-        simplicity=simplicity,
-        tone=tone,
-        notes=guidance,
-    )
-    replacement = copy.deepcopy(fresh_pool[min(slide_index, len(fresh_pool) - 1)])
-    replacement["title"] = current_slide.get("title") or replacement["title"]
-    if guidance.strip():
-        replacement.setdefault("bullets", []).append(f"Focus note: {guidance.strip()[:120]}")
-    return replacement, False
+    return await regenerate(deck=deck, slide_index=slide_index, guidance=guidance, checkpoint=checkpoint)
