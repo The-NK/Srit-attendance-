@@ -1795,8 +1795,14 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         subject_contract.get("disciplines", [])[:1] == ["quantitative"]
         and not re.search(r"\b(?:proof|prove|theorem|topology|graph theory)\b", raw, re.I)
     )
+    # Department alone is a weak classification signal. Student-supplied quantities
+    # can also support the analysis without a separate generated formula.
     required = "=" not in supplied_notes and (
-        legacy_calculation or (k == "mini" and quantitative)
+        legacy_calculation or (
+            k == "mini" and quantitative
+            and subject_contract.get("classification") != "department"
+            and not provenance_quantities(supplied_notes)
+        )
     )
 
     async def checked_outline():
@@ -2420,7 +2426,16 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                     blocks.append(("eq", eq_txt))
             if part.get("code"):
                 code_blk = _clean_code_snippet(part.get("code"), part.get("codeLabel", ""))
-                if code_blk:
+                crowded = (
+                    k == "mini" and sp["draw"] and sp.get("includeEquation")
+                    and len(sp["requirements"]) >= 4
+                )
+                # Keep designated implementations; omit extra code from pages already
+                # containing several sections, a diagram and an equation.
+                requested_code = bool(re.search(
+                    r"\b(?:code|coding|python|sql|sqlite|program|implementation)\b", supplied_notes, re.I
+                ))
+                if code_blk and (sp.get("includeCode") or requested_code or not crowded):
                     blocks.append(code_blk)
             if sp["draw"] and sp["requirements"][z] == sp["diagramSubject"]:
                 fig_block = await _checked_figure(
@@ -2824,18 +2839,43 @@ async def repair_length_async(
         if isinstance(new, list) and len(old) == len(new):
             new_clean = [clean(s, kind=kind, strip_abstract_cits=is_abs) for s in new]
             pattern = r"\[\d+(?:\s*,\s*\d+)*\]|\d+(?:\.\d+)?"
-            if (
-                sum(map(len, new_clean)) < sum(map(len, old))
-                and not any(re.findall(pattern, a) != re.findall(pattern, b) for a, b in zip(old, new_clean))
-                and not any(check_inline_arithmetic(s) for s in new_clean)
-                and all(quantities(a) == quantities(b) for a, b in zip(old, new_clean))
-            ):
-                for idx_pos, value in zip(indices, new_clean):
+            # Keep each valid shortened paragraph and retain the original text of
+            # any paragraph whose rewrite changed evidence or failed to shorten it.
+            salvaged = [
+                b if (
+                    len(b) < len(a)
+                    and re.findall(pattern, a) == re.findall(pattern, b)
+                    and not check_inline_arithmetic(b)
+                    and quantities(a) == quantities(b)
+                ) else a
+                for a, b in zip(old, new_clean)
+            ]
+            if sum(map(len, salvaged)) < sum(map(len, old)):
+                for idx_pos, value in zip(indices, salvaged):
                     blocks[idx_pos] = p(value)
                 return True
 
     if allow_sentence_fallback:
-        return _trim_overflow_blocks_sentence_safe(blocks)
+        if _trim_overflow_blocks_sentence_safe(blocks):
+            return True
+        # Supplementary code can be removed from a crowded page when the report
+        # retains another implementation elsewhere. Keep the only code example.
+        if not is_abs:
+            kinds = {b[0] for b in blocks if isinstance(b, (list, tuple)) and b}
+            if {"code", "fig", "eq"} <= kinds:
+                other_code = any(
+                    other is not blocks and any(
+                        isinstance(b, (list, tuple)) and b and b[0] == "code" for b in other
+                    )
+                    for _, _, other in plan.get("body", [])
+                )
+                if other_code:
+                    index = max(
+                        i for i, b in enumerate(blocks)
+                        if isinstance(b, (list, tuple)) and b and b[0] == "code"
+                    )
+                    del blocks[index]
+                    return True
     return False
 
 

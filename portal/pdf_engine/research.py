@@ -83,6 +83,13 @@ async def scholarly_sources(topic, *, retry=False):
                 else:
                     excerpt = excerpt.rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
             score = matches + coverage
+            # Prefer titles that name the requested subject as a whole.
+            phrases = fallback_phrases(topic)
+            if phrases:
+                primary = [_stem(w) for w in phrases[0]]
+                title_words = [_stem(w) for w in re.findall(r"[^\W_]+", canonical_topic(title).casefold())]
+                if any(title_words[i:i + len(primary)] == primary for i in range(len(title_words) - len(primary) + 1)):
+                    score += 4
             # Among equally relevant titles, prefer those focused on the requested subject.
             if heading:
                 score += 2 * matches / len(heading)
@@ -243,6 +250,9 @@ async def broader_scholarly_sources(topic):
             context = keywords - {_stem(w) for w in phrases[0]} - {_stem(w) for w in _FRAMING}
             score += 2 * len((heading | body) & context)
             score += 3 * len(heading & context)
+            # A paper about the same subject in a different period or setting is weaker evidence.
+            if context and not ((heading | body) & context):
+                score -= 100
             if phrases[0] in matched:
                 score += 4
             if re.search(r"10\.(?:21203|48550|1101|2139|31219|59350)/", doi, re.I):

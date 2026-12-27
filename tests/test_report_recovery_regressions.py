@@ -103,3 +103,16 @@ def test_discovery_uses_broader_search_only_when_needed():
         found, _, _ = asyncio.run(planner.discover_sources("Bloom filters for web crawlers", kind="mini"))
     assert len(found) == 3
     broader.assert_not_awaited()
+
+def test_overflow_repair_keeps_valid_paragraphs_and_preserves_evidence(monkeypatch):
+    first = "The rotor converts the kinetic energy of moving water into mechanical shaft power [1]."
+    second = "The illustrative axial load is 120 kN and the member area is 1500 mm2."
+    plan = {"body": [("Analysis", "", [("p", first), ("p", second)])]}
+    reply = AsyncMock(return_value={"paragraphs": [
+        "The rotor converts water energy into shaft power [1].",
+        "The axial load is 100 kN.",
+    ]})
+    monkeypatch.setattr(planner, "_cached_call", reply)
+    assert asyncio.run(planner.repair_length_async("mini", plan, "Content on page 8 is too long. Shorten it and regenerate."))
+    assert plan["body"][0][2][0][1] == "The rotor converts water energy into shaft power [1]."
+    assert plan["body"][0][2][1][1] == second
