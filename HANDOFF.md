@@ -2,6 +2,17 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 9
+
+Commit `a68a8a1` compares verified analysis tables using equivalent display notation, distinguishes indexed variables from physical units, supports labeled count units, returns repairable errors for unknown units, and uses planned captions to separate compact figure captions from following paragraphs.
+
+- Run 12 (`c8d6fa3`, `C:\tmp\srit-v15\run12`): tidal failed after 55.37 s because display conversion changed `v^3` to `v³`; bloom failed after 22.42 s because the variable `m2` was read as square metres; bayes and dijkstra failed with HTTP 500 on count units. Interrupted during enzyme.
+- `python -m pytest -q tests/test_v15_notation_units.py tests/test_caption_wrap.py tests/test_v15_live_regressions.py tests/test_v15_academic.py tests/test_v15_evidence_regressions.py tests/test_v15_integration.py --tb=short --disable-warnings -p no:cacheprovider`: 75 passed, 2 failed because of errors in new tests; 8 subtests passed.
+- After correcting those tests, `python -m pytest -q tests/test_v15_notation_units.py tests/test_caption_wrap.py --tb=short --disable-warnings -p no:cacheprovider`: 15 passed.
+- Offline normalization and algorithm cases passed in all three styles, with matching preview and download. Artifacts: `C:\tmp\srit-v15\capture2`.
+- Gemini provider identity was confirmed, and the Gemini models endpoint returned HTTP 200.
+- Next: run 13 live matrix in `C:\tmp\srit-v15\run13` and full regression in `C:\tmp\srit-v15\regression2`. Remaining limitations: earlier bridge, printing and lichen reports contain repetition; several live topics, live presentation and assistant checks remain.
+
 ## Milestone 8
 
 Commit `c7357a3` renders flow diagrams vertically when a page has spare room, restoring page utilization lost when horizontal flow diagrams became more compact. Commit `c8d6fa3` displays large calculated integers with full precision, accepts correctly converted percentages of verified fractions, retries invalid numerical-claim repairs once, lets reviewers select exact report statements, requires probability analysis for probabilistic software, and separately reviews foundational symbolic equations.
