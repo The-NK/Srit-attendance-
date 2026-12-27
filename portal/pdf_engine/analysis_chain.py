@@ -415,10 +415,31 @@ def solve_chain(spec):
     from .quality_gate import check_inline_arithmetic
 
     exact = {r["symbol"]: r["value"] for r in input_rows + results}
+    # Once a value is printed with extra precision, every later substitution prints it the same way.
+    raised = {}
+
+    def substitute(expression, precision=0):
+        def value_text(match):
+            name = match[0]
+            if name not in exact:
+                return name
+            digits = max(precision, raised.get(name, 0))
+            if not digits:
+                value = numeric[name]
+            else:
+                value = f"{exact[name]:.{digits}g}"
+                if "e" in value and 1e-4 <= abs(exact[name]) < 1e9:
+                    from decimal import Decimal
+                    value = format(Decimal(value), "f")
+            return f"({value})" if value.startswith("-") else value
+
+        return re.sub(r"\b[A-Za-z][A-Za-z0-9]*\b", value_text, expression)
+
     approximate = False
     for r in results:
         shown = quantity_text(r["value"], r["unit"])
         expression = _display_expression(r["expression"])
+        r["substitution"] = substitute(r["expression"])
         substitution = _display_expression(r["substitution"])
         relation = "="
 
@@ -428,21 +449,14 @@ def solve_chain(spec):
         if mismatch(substitution):
             # Show enough intermediate precision for the printed calculation to reproduce the result.
             for precision in (6, 7, 8, 9, 10, 12):
-                def precise(match):
-                    name = match[0]
-                    if name not in exact:
-                        return name
-                    value = f"{exact[name]:.{precision}g}"
-                    if "e" in value and 1e-4 <= abs(exact[name]) < 1e9:
-                        from decimal import Decimal
-                        value = format(Decimal(value), "f")
-                    return f"({value})" if value.startswith("-") else value
-
-                candidate = re.sub(r"\b[A-Za-z][A-Za-z0-9]*\b", precise, r["expression"])
+                candidate = substitute(r["expression"], precision)
                 candidate_display = _display_expression(candidate)
                 if not mismatch(candidate_display):
                     r["substitution"] = candidate
                     substitution = candidate_display
+                    for name in re.findall(r"\b[A-Za-z][A-Za-z0-9]*\b", r["expression"]):
+                        if name in exact:
+                            raised[name] = max(precision, raised.get(name, 0))
                     break
             else:
                 relation = "≈"
