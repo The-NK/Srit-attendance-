@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import sys
 import sqlite3
 from contextlib import closing
@@ -144,9 +145,74 @@ EXTRA_CASES = {
 }
 
 
-def select_cases(parser, selected, live=False):
-    available = list(dict.fromkeys(DEFAULT_CASES + LIVE_CHALLENGES + list(EXTRA_CASES)))
+CUSTOM_PAGES = {"mini": (12, 24), "caseStudy": (6, 18), "seminar": (9, 9)}
+CUSTOM_FIELDS = {"name", "kind", "pages", "topic", "course", "mode", "notes", "branch"}
+
+
+def custom_case(name, case):
+    """Validate one custom report request: any title or topic, notes, report type and page count."""
+    if not isinstance(case, dict):
+        raise ValueError(f"Custom case '{name}' must be a JSON object.")
+    name = str(case.get("name") or name or "").strip()
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,39}", name):
+        raise ValueError(f"Custom case name '{name}' must use 1-40 lowercase letters, digits or hyphens.")
+    if name in DEFAULT_CASES + LIVE_CHALLENGES or name in EXTRA_CASES:
+        raise ValueError(f"Custom case name '{name}' is already a built-in case.")
+    unknown = set(case) - CUSTOM_FIELDS
+    if unknown:
+        raise ValueError(f"Custom case '{name}' has unknown fields: {', '.join(sorted(unknown))}.")
+    kind = case.get("kind", "caseStudy")
+    if kind not in CUSTOM_PAGES:
+        raise ValueError(f"Custom case '{name}': kind must be one of {', '.join(CUSTOM_PAGES)}.")
+    low, high = CUSTOM_PAGES[kind]
+    pages = case.get("pages", low)
+    if isinstance(pages, bool) or not isinstance(pages, int) or not low <= pages <= high:
+        raise ValueError(f"Custom case '{name}': a {kind} report needs {low}-{high} pages.")
+    topic = " ".join(str(case.get("topic") or "").split())
+    if not 3 <= len(topic) <= 240:
+        raise ValueError(f"Custom case '{name}': topic must contain 3-240 characters.")
+    mode = case.get("mode", "title")
+    if mode not in ("title", "topic"):
+        raise ValueError(f"Custom case '{name}': mode must be 'title' or 'topic'.")
+    notes = str(case.get("notes") or "").strip()
+    if len(notes) > 4000:
+        raise ValueError(f"Custom case '{name}': notes must contain at most 4000 characters.")
+    course = " ".join(str(case.get("course") or "General Studies").split())[:80]
+    branch = str(case.get("branch") or "").strip().upper()
+    return name, dict(kind=kind, pages=pages, topic=topic, course=course, mode=mode, notes=notes, branch=branch)
+
+
+def load_custom_cases(values):
+    """Read custom cases from JSON files or inline JSON: an object keyed by case name or a list of objects."""
+    cases = {}
+    for value in values or []:
+        try:
+            text = Path(value).read_text(encoding="utf-8") if Path(value).is_file() else value
+        except OSError:
+            text = value
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"Custom cases must be a JSON file or JSON text ({exc.msg}).") from None
+        if isinstance(data, dict):
+            items = list(data.items())
+        elif isinstance(data, list):
+            items = [(None, case) for case in data]
+        else:
+            raise ValueError("Custom cases must be a JSON object or list.")
+        for name, case in items:
+            name, case = custom_case(name, case)
+            if name in cases:
+                raise ValueError(f"Custom case '{name}' is defined more than once.")
+            cases[name] = case
+    return cases
+
+
+def select_cases(parser, selected, live=False, custom=()):
+    available = list(dict.fromkeys(DEFAULT_CASES + LIVE_CHALLENGES + list(EXTRA_CASES) + list(custom)))
     if not selected:
+        if custom:
+            return list(custom)
         return list(dict.fromkeys(list(EXTRA_CASES) + LIVE_CHALLENGES + DEFAULT_CASES)) if live else list(DEFAULT_CASES)
     names = []
     for value in selected:
@@ -166,12 +232,17 @@ def select_cases(parser, selected, live=False):
     return names
 
 
-def verify(root, live, selected=None):
+def verify(root, live, selected=None, custom=None):
     from main import app
     from portal.ai_provider import get_ai_provider_status
     from portal.pdf_engine.worked_examples import TOPICS
     from tests.test_pdf_contracts import _create_and_fill
 
+    custom = custom or {}
+    if custom and not live:
+        raise SystemExit(
+            "Custom topics need --live: offline content exists only for the bundled fixtures."
+        )
     if live and not get_ai_provider_status()["configured"]:
         raise SystemExit("Live matrix blocked. No configured AI provider.")
     jobs = [
@@ -228,7 +299,9 @@ def verify(root, live, selected=None):
     if selected is not None:
         chosen = []
         for key in selected:
-            if not live and key in EXTRA_CASES:
+            if key in custom:
+                chosen.append((custom[key]["kind"], key, custom[key]["course"], "GEN101"))
+            elif not live and key in EXTRA_CASES:
                 kind, fixture, n, course, mode, note = EXTRA_CASES[key]
                 chosen.append((kind, key, course, "GEN101"))
             else:
@@ -268,7 +341,15 @@ def verify(root, live, selected=None):
         for kind, key, course, code in jobs:
             fixture = not live and selected is not None and key in EXTRA_CASES
             extra = {}
-            if selected is not None and key in EXTRA_CASES and (fixture or key not in challenges):
+            if key in custom:
+                case = custom[key]
+                topic, n = case["topic"], case["pages"]
+                extra = dict(inputMode=case["mode"], notes=case["notes"])
+                if case["mode"] == "title":
+                    extra["title"] = topic
+                if case["branch"]:
+                    extra["branchCode"] = case["branch"]
+            elif selected is not None and key in EXTRA_CASES and (fixture or key not in challenges):
                 _, fixture_key, n, _, mode, note = EXTRA_CASES[key]
                 topic = FIXTURES[fixture_key]["topic"]
                 extra = dict(inputMode=mode, notes=note)
@@ -285,7 +366,7 @@ def verify(root, live, selected=None):
                     "Renewable Energy": "MEC",
                     "Computer Science": "CSE", "Database Systems": "CSE", "Algorithms": "CSE",
                 }
-                if course in branches:
+                if course in branches and "branchCode" not in extra:
                     extra["branchCode"] = branches[course]
             did = _create_and_fill(
                 client,
@@ -424,6 +505,14 @@ def verify(root, live, selected=None):
                     flush=True,
                 )
                 (root / "metrics.json").write_text(json.dumps(results, indent=2))
+    attempted = [job[1] for job in jobs]
+    summary = dict(
+        attempted=len(attempted), passed=len(attempted) - len(failures),
+        successRate=f"{len(attempted) - len(failures)}/{len(attempted)}",
+        failed=sorted(failures), custom={k: v for k, v in custom.items() if k in attempted},
+    )
+    (root / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print("Cases passed:", summary["successRate"], flush=True)
     if failures:
         raise SystemExit("Verification failed for: " + ", ".join(failures))
     return results
@@ -438,12 +527,43 @@ def parse_args(argv=None):
         help="Select a case; repeat or separate names with commas. Use 'all' for every offline case.",
     )
     parser.add_argument("--list-cases", action="store_true", help="List available verification cases and exit")
+    parser.add_argument(
+        "--custom", action="append", metavar="JSON",
+        help="Custom cases as a JSON file or JSON text: an object keyed by case name, or a list of objects "
+             "with name, kind (mini, caseStudy or seminar), pages, topic, course, mode (title or topic), "
+             "notes and branch. Requires --live.",
+    )
+    single = parser.add_argument_group("single custom case")
+    single.add_argument("--topic", help="Report title or topic for one custom case")
+    single.add_argument("--name", default="custom", help="Name of the custom case (default: custom)")
+    single.add_argument("--kind", choices=sorted(CUSTOM_PAGES), default="caseStudy")
+    single.add_argument("--pages", type=int)
+    single.add_argument("--course", default="General Studies")
+    single.add_argument("--mode", choices=["title", "topic"], default="title")
+    single.add_argument("--notes", default="")
+    single.add_argument("--branch", default="")
     args = parser.parse_args(argv)
     if args.list_cases:
         return parser, args
     if args.path is None:
         parser.error("the following arguments are required: path")
-    args.cases = select_cases(parser, args.cases, args.live) if args.cases or args.live else None
+    try:
+        args.custom = load_custom_cases(args.custom)
+        if args.topic:
+            name, case = custom_case(args.name, dict(
+                kind=args.kind, topic=args.topic, course=args.course, mode=args.mode,
+                notes=args.notes, branch=args.branch,
+                **({"pages": args.pages} if args.pages is not None else {}),
+            ))
+            if name in args.custom:
+                raise ValueError(f"Custom case '{name}' is defined more than once.")
+            args.custom[name] = case
+    except ValueError as exc:
+        parser.error(str(exc))
+    if args.custom and not args.live:
+        parser.error("custom topics need --live: offline content exists only for the bundled fixtures")
+    chosen = args.cases or args.live or args.custom
+    args.cases = select_cases(parser, args.cases, args.live, args.custom) if chosen else None
     return parser, args
 
 
@@ -460,7 +580,7 @@ def main(argv=None):
             PORTAL_DB_PATH=str(Path(tmp) / "fixture.db"),
             ENABLE_STUDENT_TOOLS="true",
         )
-        verify(args.path, args.live, args.cases)
+        verify(args.path, args.live, args.cases, args.custom)
 
 
 if __name__ == "__main__":
