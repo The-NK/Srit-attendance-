@@ -10,7 +10,7 @@ from .quality_gate import (
 )
 
 NUMBER = r"(?<![\w.])[-+−]?\d+(?:,\d{3})*(?:\.\d+)?(?!\d|\.\d)"
-UNIT = r"%|°|percent|milliseconds?|ms|seconds?|s|minutes?|min|hours?|hz|khz|[km]?wh?|[gmk]?bytes?|[tgmk]b(?:ps)?|bps|b|[cmk]?m|kg|volts?|[km]v|v|db|fps|tps|qps|requests?/s|transactions?/s|ops/s|rows/s|/s|iterations?|cycles?|points?|utils?|units?|tasks?"
+UNIT = r"rpm|Nm|rad/s|kNm?|%|°|percent|milliseconds?|ms|seconds?|s|minutes?|min|hours?|hz|khz|[km]?wh?|[gmk]?bytes?|[tgmk]b(?:ps)?|bps|b|[cmk]?m|kg|volts?|[km]v|v|db|fps|tps|qps|requests?/s|transactions?/s|ops/s|rows/s|/s|iterations?|cycles?|points?|utils?|units?|tasks?"
 QUANTITY = re.compile(rf"({NUMBER})(\s*)({UNIT})(?!\w)", re.I)
 _DECADE = re.compile(r"^(?:1[5-9]\d0|20\d0)$")
 
@@ -133,9 +133,14 @@ def check_chart(data, prose, notes):
         raise ValueError("Only compare one metric in a chart.")
 
 
-def verify_claims(plan, notes):
+def verify_claims(plan, notes, teaching=""):
     """Rebuild records from the draft at generation and rerender. No client proof is trusted."""
-    supplied = quantities(notes)
+    user_values = quantities(notes)
+    teaching_values = quantities(teaching)
+    notes = notes + "\n" + teaching
+    supplied = user_values | teaching_values
+    citations = {}
+    passages = set()
     used = set()
     groups = [plan.get("abstract", [])] + [
         blocks for _, _, blocks in plan.get("body", [])
@@ -161,6 +166,24 @@ def verify_claims(plan, notes):
                 or sources[int(match[1]) - 1] != record.get("url")
             ):
                 raise ValueError("Numeric evidence does not match the cited source.")
+            from .academic import publication
+
+            paper = publication(record["url"])
+            passage = str(record.get("passage", "")).strip()
+            if len(passage) < 24 or passage not in paper["abstract"]:
+                raise ValueError("Missing exact supporting passage in DOI abstract.")
+            if record.get("equation"):
+                formula = record["equation"]
+                if "=" not in formula or formula not in passage:
+                    raise ValueError("Equation missing from verified passage.")
+                passages.add(formula)
+            else:
+                pair = number(record.get("value")), unit(record.get("unit", ""))
+                if pair not in quantities(passage):
+                    raise ValueError("Quantity absent from supporting passage.")
+                supplied.add(pair)
+                citations[pair] = record["url"]
+            record["publication"] = {k:v for k,v in paper.items() if k != "abstract"}
         if basis == "computed":
             expr = str(record.get("derivation", "")).split("=")[0].strip()
             if len(expr) > 160 or not re.search(r"[+*/×÷−-]|tan|cos|sin", expr):
@@ -183,7 +206,11 @@ def verify_claims(plan, notes):
                 number(m[0]) for m in re.finditer(NUMBER, notes)
             }:
                 raise ValueError("Calculation inputs must be supplied in the notes.")
-            supplied.add((shown, unit(record["unit"])))
+            output_unit = unit(record["unit"])
+            dimensions = {u for value,u in supplied if value in inputs}
+            if len(dimensions) == 1 and output_unit not in dimensions and output_unit != "%" and "/" not in expr:
+                raise ValueError("Calculation changes units without a checked conversion.")
+            supplied.add((shown, output_unit))
     for group in groups:
         prose = " ".join(b[1] for b in group if b[0] == "p")
         for block in group:
@@ -195,7 +222,7 @@ def verify_claims(plan, notes):
                 key = lambda s: re.sub(
                     r"\s+", "", normalize_math_and_prose(s, equation=True)
                 )
-                if key(block[1]) not in key(notes):
+                if key(block[1]) not in key(notes) and block[1] not in passages:
                     raise ValueError("Display equation is not documented in the notes.")
             text = " ".join(str(x) for x in block[1:])
             if block[0] == "table":
@@ -233,7 +260,9 @@ def verify_claims(plan, notes):
             "value": str(v),
             "unit": u,
             "source": (
-                "draft notes" if (v, u) in quantities(notes) else "checked calculation"
+                "draft notes" if (v, u) in user_values else
+                "illustrative example" if (v, u) in teaching_values else
+                citations.get((v,u), "checked calculation")
             ),
         }
         for v, u in sorted(used)

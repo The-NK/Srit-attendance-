@@ -565,6 +565,28 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
                 if rel_label:
                     txt(center, mid + 4, wrap(rel_label, "Sans", 10, abs(ex - sx) - 8, 1)[0], 10, S_c, "Sans")
 
+    elif key == "architecture" and isinstance(items, dict) and "nodes" in items:
+        from .academic import graph
+        graph(items)
+        colors = {"power": O_c, "data": N_c, "feedback": T_c}
+        count = (len(items["nodes"])+1)//2
+        step = 460/count
+        points = [(step*(i%count+.5), vh*(.73-.43*(i//count))) for i in range(len(items["nodes"]))]
+        for i, (name, color) in enumerate(colors.items()):
+            txt(80+150*i, 6, name.upper(), 10, color, "SansB")
+        for label, (cx,cy) in zip(items["nodes"], points):
+            rows = wrap(label, "Sans", 10, step-34, 2)
+            box(cx-step/2+13, cy-15, step-26, 30, F_c, S_c)
+            for j,row in enumerate(rows):
+                txt(cx, cy-3+6*(len(rows)-1)-12*j, row, 10, N_c)
+        for a,b,t in items["edges"]:
+            sx,sy = points[a]
+            ex,ey = points[b]
+            angle = atan2(ey-sy,ex-sx)
+            radius = 15 if sx == ex else step/2-13
+            dx,dy = radius*cos(angle),radius*sin(angle)
+            line(sx+dx,sy+dy,ex-dx,ey-dy,colors[t],1.6)
+            arrow_head(ex-dx,ey-dy,angle,colors[t])
     elif key == "architecture":
         if isinstance(items, dict):
             blocks = items.get("blocks", [])

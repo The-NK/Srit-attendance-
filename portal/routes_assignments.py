@@ -1460,7 +1460,11 @@ def _render_binaries_sync(
     if d["source"] == "ai":
         from .pdf_engine.provenance import verify_claims
 
-        verify_claims(plan, d.get("notes", ""))
+        from .pdf_engine.academic import example, audit
+
+        topic = d.get("input", "")
+        verify_claims(plan, d.get("notes", ""), example(topic))
+        audit(topic, plan)
     with pdf_lock:
         binaries = {
             st: checkpoints.render(render_pdf_bytes, {**d, "style": st}, plan, template=pinned_tpl)
@@ -1481,6 +1485,8 @@ def _render_binaries_sync(
             photo_pages=photo_pages,
             strict_fill=strict,
         )
+        qa["academicReview"] = "unverified"
+        qa["scoreScope"] = "automated checks only"
         qa_by_style[st] = qa
         if not qa.get("ok") or qa.get("errors"):
             for err in qa.get("errors") or ["Quality gate rejected the rendered PDF."]:

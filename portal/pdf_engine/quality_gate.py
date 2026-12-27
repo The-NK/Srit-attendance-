@@ -1708,7 +1708,7 @@ def score_pdf_v10(
     plan: Optional[dict[str, Any]] = None,
     audit: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
-    """Compute an objective, uninflated 7-category V10 scorecard from measured PDF metrics.
+    """Compute legacy document diagnostics from measured PDF metrics.
 
     Categories:
       1. academic_presentation
@@ -1800,6 +1800,8 @@ def score_pdf_v10(
     }
     return {
         "ok": res["ok"],
+        "academicPass": None,
+        "scope": "Automated document checks only. Independent academic review required.",
         "scores": scores,
         "average": round(sum(scores.values()) / len(scores), 2),
         "metrics": {

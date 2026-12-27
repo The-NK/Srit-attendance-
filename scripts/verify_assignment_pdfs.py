@@ -133,6 +133,20 @@ def verify(root, live):
         ("caseStudy", "survey", "Engineering Mathematics", "MATH101"),
         ("seminar", "archive", "Oral History", "HIST101"),
     ]
+    challenges = {
+        "motor": ("Electromechanical Design and Transient Analysis of Three Phase Induction Motors", 24),
+        "beam": ("Simply supported beam with central point load", 16),
+        "roots": ("Bisection method and error bounds", 16),
+        "algorithm": ("A stable event coalescing algorithm for delayed sensor streams", 16),
+        "protocol": ("Proposed experimental comparison of insulation cooling rates", 16),
+        "history": ("Competing interpretations of the abolition of the Corn Laws", 9),
+    }
+    if live:
+        jobs = [(kind,key,course,"GEN101") for kind,key,course in [
+            ("mini","motor","Machines"), ("mini","beam","Structures"),
+            ("caseStudy","roots","Numerical Methods"), ("mini","algorithm","Algorithms"),
+            ("caseStudy","protocol","Physics"), ("seminar","history","History")
+        ]] + jobs
     # The live request supplies known inputs. The provider still builds every section.
     notes = {
         "orders": (
@@ -165,7 +179,7 @@ def verify(root, live):
     results = {}
     with TestClient(app, base_url="http://localhost:8000") as client:
         for kind, key, course, code in jobs:
-            topic, n = TOPICS[kind]
+            topic, n = challenges.get(key, TOPICS[kind])
             if key == "survey":
                 topic = "Trigonometry"
             did = _create_and_fill(
@@ -173,7 +187,7 @@ def verify(root, live):
                 kind,
                 topicInput=topic,
                 totalPages=n,
-                notes=notes[key] if live else "",
+                notes=notes.get(key, "") if live else "",
                 courseTitle=course,
                 courseCode=code,
                 guideName="Example Guide",
@@ -215,7 +229,7 @@ def verify(root, live):
                 assert qa["ok"] and qa["pages"] == n + (kind == "seminar")
                 (root / "reports" / (name + ".pdf")).write_bytes(binary)
                 results[name] = {
-                    **qa,
+                    **qa, "academicReview": "pending independent review",
                     "source": "live" if live else "offline",
                     "sha256": hashlib.sha256(binary).hexdigest(),
                 }

@@ -1,3 +1,21 @@
+# Academic evidence milestone (partial, review only)
+
+Branch `academic-evidence` starts at main 2392ab0. No deployment. This supersedes the branch and test status in the archived V10 notes below.
+
+## What changed
+- Planner builds discipline guidance and optional teaching inputs before allocating sections. Empty notes can use approved examples or a cited formula from a matching DOI passage. The same example is regenerated on the server when rendering edited drafts. The motor routine assumes steady motoring, shaft power and fixed locked-rotor impedance for the voltage comparison. It does not solve transients.
+- Verify cited numeric records against the Crossref abstract and retain metadata. The published FIDVR DOI 10.3390/electricity6010008 returned a 2025 abstract during review. Metadata or abstract retrieval failure blocks use of a cited number. No full-text table extraction.
+- Architecture figures accept 3 to 8 labels, row major on a two-row grid. Edges [from,to,type] use zero-based indices, adjacent cells and power/data/feedback. Feedback must close a cycle. Legacy blocks remain supported.
+- score_pdf_v10 retains legacy heuristic scores for compatibility. academicPass is null, including on a layout pass. Never use scores alone as acceptance evidence.
+
+## Remaining work
+The discipline rules are preliminary. No universal verifier for arbitrary prose, paraphrase, scientific relevance, input ranges, dimensions, code execution, diagram meaning or citation entailment. A matched number can still be misinterpreted. Teaching values are illustrative. Only a few domains have examples, and the motor gate checks particular expected values rather than arbitrary designs. Additional source retrieval, per-section evidence binding, semantic repairs and independent review remain necessary. Do not claim simulation, live coverage or academic acceptance.
+
+## Reproduction
+143 pytest tests plus 9 subtests passed with one Starlette deprecation warning. 67 unittest tests passed. Offline portal verification passed for 12 PDFs and 156 pages across three styles. Contact sheets reviewed at thumbnail scale only. No independent factual score assigned.
+
+Use an isolated test database as in scripts/verify_assignment_pdfs.py. Run python -m unittest discover -s tests and python -m pytest -q tests. The suites overlap. Run python scripts/verify_assignment_pdfs.py --live /tmp/academic-live with a configured development provider. The local preflight stopped with no configured provider. This matrix adds title-only motor, beam, bisection, event coalescing, cooling and Corn Laws topics. No live 24-page motor result exists for this milestone. Review all pages, inputs, diagrams, calculations and citations independently before release.
+
 # SRIT assignment PDFs, V10 review
 
 Branch `fix/assignments-v9` builds on `b774d29dbf5879e079c0adcfed7f99e1b43e0846`. Verified implementation `61be4d998e8cf6510208e409adc15c221817ab15`. Main stayed at `76fed9f42ad7dfbd7fc08eee8a832446cd3fd023`. No deployment. The previous V9 handoff remains in the base commit.

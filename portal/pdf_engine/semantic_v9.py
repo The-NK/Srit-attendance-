@@ -166,7 +166,10 @@ def figure_contract(expected_type, block):
         )
     ):
         raise ValueError("Incomplete comparison figure.")
-    if actual == "architecture" and (
+    if actual == "architecture" and isinstance(data, dict) and "nodes" in data:
+        from .academic import graph
+        graph(data)
+    elif actual == "architecture" and (
         not isinstance(data, dict)
         or not 3 <= len(data.get("blocks", [])) <= 4
         or not data.get("feedback")
