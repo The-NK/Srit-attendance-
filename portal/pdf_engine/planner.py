@@ -263,6 +263,29 @@ def heading(s: Any, fallback: str = "Technical Analysis") -> str:
     return check_complete_phrase(t, "section heading")
 
 
+def _title_key(title: Any) -> str:
+    return " ".join(str(title).split()).casefold()
+
+
+def repeats_other_chapter(titles: list[Any], index: int) -> bool:
+    return any(i != index and _title_key(t) == _title_key(titles[index]) for i, t in enumerate(titles))
+
+
+def repeated_chapter_title(body: Any) -> str:
+    """Name a title shared by two different chapters; continuation pages repeat their own chapter's title."""
+    numbers: dict[str, str] = {}
+    for page in body if isinstance(body, (list, tuple)) else []:
+        if not isinstance(page, (list, tuple)) or len(page) < 2:
+            continue
+        number = re.match(r"\s*Chapter\s+(\d+)", str(page[1]), re.I)
+        if not number:
+            continue
+        key = _title_key(page[0])
+        if numbers.setdefault(key, number[1]) != number[1]:
+            return str(page[0])
+    return ""
+
+
 def section_plan(kind: str, count: int) -> list[Any]:
     if kind == "mini":
         lengths = [0] * 4
@@ -2295,6 +2318,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 k, raw, list(chapters), subject_contract.get("disciplines", []),
             )[2]
         titles[2] = heading(m.get("chapter3") or fallback_chapter, fallback_chapter)
+        if repeats_other_chapter(titles, 2):
+            titles[2] = fallback_chapter
         if prewriting is not None:
             if (
                 titles[2].casefold() == chapters[2].casefold()
