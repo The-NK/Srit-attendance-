@@ -7,6 +7,7 @@ import json
 import logging
 import math
 import re
+import time
 from typing import Any, Optional
 from urllib.parse import urlparse
 
@@ -816,7 +817,36 @@ async def provider_call(instruction: str, payload: Any, search: bool = False, ti
                     ],
                 }
             ]
-        return await _call_llm_json(instruction, json.dumps(payload, ensure_ascii=False), timeout=timeout)
+        encoded = json.dumps(payload, ensure_ascii=False)
+        waited = 0.0
+        for attempt in range(5):
+            try:
+                return await _call_llm_json(instruction, encoded, timeout=timeout)
+            except AIProviderError as exc:
+                if exc.code not in ("AI_RATE_LIMIT", "AI_HIGH_DEMAND", "AI_UNAVAILABLE", "AI_TIMEOUT", "AI_NETWORK") or attempt == 4:
+                    raise
+                from portal import ai_provider
+
+                delay = float(2 ** (attempt + 1))
+                if ai_provider.get_ai_provider_status().get("provider") == "gemini":
+                    r = ai_provider.router
+                    now = time.monotonic()
+                    remaining = [
+                        max(0.0, r.health[m].cooldown_until - now)
+                        for m in r.allowed
+                    ]
+                    if remaining:
+                        earliest = min(remaining)
+                        if earliest > 0:
+                            delay = max(delay, earliest + 0.25)
+                    elif not remaining:
+                        raise
+                # Daily quotas and permission problems should fail promptly.
+                if waited + delay > 240:
+                    raise
+                logger.info("Report AI request temporarily unavailable (%s); retrying in %.1f seconds.", exc.code, delay)
+                await asyncio.sleep(delay)
+                waited += delay
     except AIProviderError as exc:
         raise ValueError(exc.message) from None
 
@@ -959,6 +989,22 @@ async def discover_sources(
             "Automatic research could not verify enough relevant sources after retries. "
             "Please try again later. No manual references are required."
         )
+
+    # Established textbooks document the fundamental laws of the requested subject.
+    # They complement specialized research papers without inventing retrieved passages.
+    from .evidence import standard_laws
+
+    textbooks: dict[str, list[str]] = {}
+    for law in standard_laws(topic):
+        textbooks.setdefault(law["source"], []).append(f'{law["name"]}: {law["equation"]}')
+    for textbook, laws in textbooks.items():
+        before = len(found)
+        _add_ref(textbook)
+        if len(found) > before:
+            facts.append(
+                f"Source [{len(found)}] is a foundational textbook reference for these established relations only: "
+                + "; ".join(laws) + "."
+            )
 
     return found[:5], " ".join(facts)[:4500], notes_flags
 
@@ -1596,7 +1642,12 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         f"{consistency_clause}"
         "Write plain text with clean Unicode symbols (×, ÷, √, θ, π, γ, ε, Σ, ², °, ≤, ≥). No markdown, headings in prose, or LaTeX (never output sum_{}, _{}, ^{}, \\, or $). "
         "Cite naturally across ALL supplied sources [1]..[N] (at most 1-2 citations per paragraph — never repeat [1] on every sentence). "
-        "Never invent fieldwork, interviews, quotes, student details or bibliography entries."
+        "Never invent fieldwork, interviews, quotes, student details or bibliography entries. "
+        "Keep the requested subject as the central scope. Retrieved papers may describe narrower applications; "
+        "use those papers only as attributed supporting examples, and do not redefine the requested topic around them. "
+        "Begin with the fundamental principles and methods of the requested subject. "
+        "Write the abstract and conclusion as a description of the proposed analysis; do not claim that simulations, "
+        "calculations or experiments were performed by the student. Use precise disciplinary definitions in the units list."
     )
     if k == "mini":
         prompt += (
@@ -1891,7 +1942,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
     instruction += consistency_clause + " Provide passage and url for cited records, including formulas."
     instruction += (
         " Follow evidenceContract and address each page's evidenceRequirements within its existing sections. "
+        "Keep the requested subject central. Attribute specialized findings to their sources and do not generalize them to every application. "
+        "Use each citation only for claims supported by that source's supplied passage. "
         "Display equations may also be copied exactly from evidenceContract.standardEquations or extracted from a retrieved source. "
+        "Prefer a single documented symbolic equation in each equation field; put substitutions in the accompanying prose. "
         "For includeCode=true, include a short self-contained Python or SQLite example with tests in one section. "
         "Never insert faculty names, signatures or approval statements."
     )
@@ -1975,6 +2029,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                         "body": [(sp["role"], "", probe_blocks)],
                         "refs": [(f"{s}  {url}" if url else s) for s, url in src],
                         "numericEvidence": probe_ev,
+                        **({"workedFormula": proposal} if proposal else {}),
                     },
                     supplied_notes, teaching,
                 )

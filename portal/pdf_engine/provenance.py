@@ -233,7 +233,14 @@ def verify_claims(plan, notes, teaching=""):
                     from .evidence import active, allowed_equations, equation_key
 
                     if equation_key(block[1]) not in allowed_equations(active.get()):
-                        raise ValueError("Display equation is not documented in the notes or verified sources.")
+                        from .equation_check import verified_display
+
+                        if not verified_display(
+                            block[1], active.get(), plan, notes=notes, teaching=teaching
+                        ):
+                            raise ValueError(
+                                f"Display equation is not documented in the notes or verified sources: {str(block[1])[:135]}"
+                            )
             text = " ".join(str(x) for x in block[1:])
             if block[0] == "table":
                 rows = block[1]

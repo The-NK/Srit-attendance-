@@ -1,4 +1,4 @@
-import asyncio, copy, logging, math, time
+import asyncio, copy, logging, math, re, time
 from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
 import httpx
@@ -21,6 +21,36 @@ class Health:
     consecutive_failures: int = 0
     last_success_at: float = 0
     probing: bool = False
+    rate_limited: bool = False
+
+
+def rate_limit_delay(response):
+    """Read both HTTP and Gemini JSON retry instructions."""
+    value = response.headers.get("Retry-After", "")
+    if value:
+        try:
+            delay = (
+                float(value)
+                if re.fullmatch(r"\d+(?:\.\d+)?", value)
+                else max(0, parsedate_to_datetime(value).timestamp() - time.time())
+            )
+            if math.isfinite(delay):
+                return max(0, delay)
+        except (ValueError, TypeError, OverflowError):
+            pass
+    try:
+        err = response.json().get("error", {})
+        for detail in err.get("details", []) or []:
+            if isinstance(detail, dict) and detail.get("retryDelay"):
+                match = re.fullmatch(r"(\d+(?:\.\d+)?)s", str(detail["retryDelay"]))
+                if match:
+                    return float(match[1]) + 0.5
+        match = re.search(r"retry in\s+(\d+(?:\.\d+)?)\s*s", str(err.get("message", "")), re.I)
+        if match:
+            return float(match[1]) + 0.5
+    except (ValueError, TypeError, AttributeError):
+        pass
+    return 45
 
 
 def error(response, key):
@@ -165,20 +195,7 @@ class Router:
                         log.error("Check API key and billing permissions for %s", model)
                         delay = 3600
                     elif code == 429:
-                        delay = 45
-                        value = r.headers.get("Retry-After", "")
-                        try:
-                            delay = (
-                                int(value)
-                                if value.isdigit()
-                                else max(
-                                    0,
-                                    parsedate_to_datetime(value).timestamp()
-                                    - time.time(),
-                                )
-                            )
-                        except (ValueError, TypeError, OverflowError):
-                            pass
+                        delay = rate_limit_delay(r)
                     elif code == 404:
                         # A listed model may still be unavailable to this account.
                         self.allowed.discard(model)
@@ -191,9 +208,15 @@ class Router:
                 h.probing = False
             if continue_to_next:
                 continue
+            # Quota rejections and retired models should not prevent trying the
+            # remaining supported models. The outer request deadline still applies.
+            response = last[0]
+            if response is not None and response.status_code in (404, 429):
+                count -= 1
             if self.health[model] is h and (probe or h.healthy):
                 h.healthy = False
                 h.consecutive_failures += 1
+                h.rate_limited = response is not None and response.status_code == 429
                 h.cooldown_until = time.monotonic() + (
                     delay
                     if delay is not None

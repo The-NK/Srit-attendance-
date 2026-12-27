@@ -1,0 +1,80 @@
+name: Regression checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regression-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONIOENCODING: utf-8
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt pytest==9.2.0
+      - name: Python regression tests
+        run: python -m pytest -q --tb=short tests/ --junitxml=test-results/pytest.xml
+      - name: Check frontend syntax
+        run: node -e "const fs=require('fs'),cp=require('child_process');for(const f of fs.readdirSync('static/tools').filter(f=>f.endsWith('.js')))cp.execFileSync(process.execPath,['--check','static/tools/'+f],{stdio:'inherit'});"
+      - name: Frontend regression tests
+        run: node --test tests/assignment_preview.test.js tests/draft_recovery.test.js tests/notes_assistant_ui.test.js
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.os }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt pytest==9.2.0
+      - name: Verify reports in all PDF styles
+        run: python scripts/verify_assignment_pdfs.py --cases all "$RUNNER_TEMP/srit-reports"
+      - name: Upload report verification results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-verification
+          path: |
+            ${{ runner.temp }}/srit-reports/metrics.json
+            ${{ runner.temp }}/srit-reports/failures.json
+            ${{ runner.temp }}/srit-reports/reports/
+          if-no-files-found: ignore
+          retention-days: 7

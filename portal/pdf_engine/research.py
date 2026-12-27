@@ -75,5 +75,18 @@ async def scholarly_sources(topic, *, retry=False):
             if matches < min(2, len(keywords)) or coverage * 3 < len(keywords) * 2:
                 continue
             url = "https://doi.org/" + quote(doi.lower(), safe="/:().-")
-            candidates.append((matches + coverage, title, url, abstract[:850]))
+            excerpt = abstract[:850]
+            if len(abstract) > 850:
+                endings = list(re.finditer(r"[.!?](?=\s|$)", excerpt))
+                if endings and endings[-1].end() >= 100:
+                    excerpt = excerpt[:endings[-1].end()]
+                else:
+                    excerpt = excerpt.rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+            score = matches + coverage
+            # Prefer published work and introductory reviews when relevance is comparable.
+            if re.search(r"10\.(?:21203|48550|1101|2139|31219)/", str(doi), re.I):
+                score -= 3
+            if re.search(r"\b(?:review|introduction|fundamentals|overview|principles)\b", title, re.I):
+                score += 1
+            candidates.append((score, title, url, excerpt))
     return [(title, url, note) for _, title, url, note in sorted(candidates, reverse=True)]

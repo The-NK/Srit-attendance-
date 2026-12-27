@@ -60,6 +60,9 @@ DEFAULT_GEMINI_MODEL = "gemini-helium"
 from .gemini_router import Router, MODELS
 GEMINI_FALLBACK_MODELS = MODELS
 router = Router()
+# Optional search grounding has separate quotas from ordinary text generation.
+grounding_router = Router()
+_grounding_unavailable_until = 0.0
 GEMINI_STUDIO_BASE = "https://generativelanguage.googleapis.com/v1beta"
 GEMINI_VERTEX_EXPRESS_BASE = "https://aiplatform.googleapis.com/v1/publishers/google"
 
@@ -373,8 +376,13 @@ async def _call_gemini_resilient(
         return await _post_gemini_generate(client, base, model, key, payload)
 
     validate = _valid_gemini_object if body.get("generationConfig", {}).get("responseMimeType") == "application/json" else None
+    selected_router = router
+    if any("google_search" in tool for tool in body.get("tools", []) if isinstance(tool, dict)):
+        selected_router = grounding_router
+        if router.expires:
+            selected_router.allowed.intersection_update(router.allowed)
     result = await asyncio.wait_for(
-        router.run(_order_keys_round_robin(keys), gateways, body, post, _with_fast_thinking_config, validate=validate),
+        selected_router.run(_order_keys_round_robin(keys), gateways, body, post, _with_fast_thinking_config, validate=validate),
         min(total_budget, 60),
     )
     return result
@@ -732,6 +740,12 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
 
 
 async def call_llm_grounded_sources(topic: str, timeout: float = 16.0):
+    if (
+        time.monotonic() < _grounding_unavailable_until
+        and get_ai_provider_status().get("provider") == "gemini"
+        and not get_ai_provider_status().get("backupProvider")
+    ):
+        return [], ""
     try:
         return await asyncio.wait_for(_grounded(topic, timeout), min(60, timeout))
     except asyncio.TimeoutError:
@@ -741,6 +755,7 @@ async def call_llm_grounded_sources(topic: str, timeout: float = 16.0):
 async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], str]:
     """Fetch 4-5 verified educational/primary HTTPS web citations using server AI search grounding.
     Receives ONLY the academic topic (never personal student/staff fields) and caches shared topic research."""
+    global _grounding_unavailable_until
     from urllib.parse import urlparse
 
     status = get_ai_provider_status()
@@ -791,6 +806,8 @@ async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], 
                     resp, _gw, _m, _k = await _call_gemini_resilient(
                         client, body, total_budget=search_budget
                     )
+                    if resp is not None and resp.status_code in (403, 429):
+                        _grounding_unavailable_until = time.monotonic() + 300
                     if resp is not None and resp.status_code == 200:
                         data = resp.json()
                         txt = _extract_gemini_text(data)

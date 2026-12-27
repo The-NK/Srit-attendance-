@@ -261,8 +261,9 @@ def source_records(sources, reading="", user_refs=None):
         r"Source \[(\d+)\] (?:abstract excerpt|published abstract\. Attribute to authors, never to students\.)\s*"
     )
     matches = list(pattern.finditer(reading or ""))
-    for i, m in enumerate(matches):
-        end = matches[i + 1].start() if i + 1 < len(matches) else len(reading)
+    boundaries = list(re.finditer(r"Source \[\d+\] ", reading or ""))
+    for m in matches:
+        end = next((b.start() for b in boundaries if b.start() >= m.end()), len(reading))
         passages[int(m[1])] = reading[m.end():end].strip()
     for i, (title, url) in enumerate(sources or [], 1):
         host = (urlparse(url).hostname or "").lower() if url else ""
