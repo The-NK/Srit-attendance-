@@ -20,6 +20,7 @@ from portal.pdf_engine.quality_gate import (
     check_clean,
     check_complete_phrase,
     check_topic_relevance,
+    code_markup_artifact,
     ensure_sentence,
     merge_citations,
     normalize_math_and_prose,
@@ -1464,10 +1465,6 @@ def _reconcile_page_sections(
     return out
 
 
-_CODE_TEMPLATE_SLOT = re.compile(r"\{\{\s*[A-Za-z_][\w .-]{0,40}\}\}")
-_F_STRING = re.compile(r"""\b[fF][rR]?(['"])(?:(?!\1).)*\1""")
-
-
 def _clean_code_snippet(raw: Any, raw_label: Any = "") -> Optional[tuple[Any, ...]]:
     """Validate and normalize an optional monospaced code/SQL snippet block."""
     src = str(raw or "").replace("\r\n", "\n").replace("\r", "\n").strip()
@@ -1479,9 +1476,7 @@ def _clean_code_snippet(raw: Any, raw_label: Any = "") -> Optional[tuple[Any, ..
     if not src:
         return None
     low = src.lower()
-    # Nested literals such as {"D": {}} legitimately end in braces, and f-strings escape braces
-    # by doubling them; only template slots elsewhere are placeholders.
-    if _CODE_TEMPLATE_SLOT.search(_F_STRING.sub("", src)) or any(
+    if code_markup_artifact(src, latex=False) or any(
         tok in low for tok in ("[insert", "[placeholder", "lorem ipsum", "verify edition")
     ):
         raise ValueError("Placeholder text detected inside code snippet.")
@@ -1738,8 +1733,6 @@ def validate_plan_v4_guards(plan: dict[str, Any], kind: str) -> None:
                 _register_table(tuple(blk), seen_titles, seen_row_sigs, seen_data_rows)
 
     # 4. Zero raw LaTeX tokens anywhere in plan prose, headings, equations, or table cells
-    _code_latex_re = re.compile(r"sum_|prod_|_\{|\^\{|\\(?:frac|sqrt|sum|times|theta|gamma)\b|\$\$|\{\{|\}\}")
-
     def _walk_strings(obj: Any) -> None:
         if isinstance(obj, str):
             if RAW_LATEX_RE.search(obj):
@@ -1751,7 +1744,7 @@ def validate_plan_v4_guards(plan: dict[str, Any], kind: str) -> None:
                 return
             # Allow valid programming braces/operators in code blocks while still blocking LaTeX/placeholders
             if len(obj) >= 2 and obj[0] == "code":
-                if _code_latex_re.search(str(obj[1])):
+                if code_markup_artifact(str(obj[1])):
                     raise ValueError("Raw LaTeX math artifact detected in code block. Please regenerate.")
                 if len(obj) >= 3 and obj[2]:
                     _walk_strings(obj[2])

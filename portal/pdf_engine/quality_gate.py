@@ -1037,6 +1037,22 @@ def default_body_pages(
     return []
 
 
+_CODE_LATEX_RE = re.compile(r"_\{|\^\{|\\(?:frac|sqrt|sum|prod|times|theta|gamma)(?![A-Za-z])|\$\$")
+_CODE_TEMPLATE_SLOT_RE = re.compile(r"\{\{\s*[A-Za-z_][\w .-]{0,40}\}\}")
+_F_STRING_RE = re.compile(r"""\b[fF][rR]?(['"])(?:(?!\1).)*\1""")
+
+
+def code_markup_artifact(code: str, latex: bool = True) -> Optional[re.Match[str]]:
+    """Find LaTeX or template-slot residue in a code block.
+
+    Identifiers such as sum_sq, nested literals such as {"D": {}} and f-strings such as
+    f"{a}_{b}" or f"{{x}}" are ordinary code, so f-string literals are ignored and only
+    template slots, braced sub- or superscripts and LaTeX commands count.
+    """
+    code = _F_STRING_RE.sub("", str(code))
+    return (latex and _CODE_LATEX_RE.search(code)) or _CODE_TEMPLATE_SLOT_RE.search(code)
+
+
 _RAW_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("raw LaTeX / markup", re.compile(r"sum_|prod_|_\{|\^\{|\^\*|\\[A-Za-z]+|\$|\{\{|\}\}|\*\*|###|[{}]")),
     ("placeholder text", re.compile(r"verify edition|course textbook & verified|\[insert|\[placeholder|lorem ipsum|\bNaN\b|\bundefined\b|\[null\]|\(cid:", re.I)),
@@ -1797,14 +1813,13 @@ def audit_pdf_bytes(
             if codes:
                 planned_code_by_page[start_p + i_b] = codes
 
-    _CODE_BAD_RE = re.compile(r"sum_|prod_|_\{|\^\{|\\(?:frac|sqrt|sum|times|theta|gamma)\b|\$\$|\{\{|\}\}")
     words: dict[int, int] = {}
     for idx, pg in enumerate(pages, 1):
         txt = re.sub(r"https?://\S+|\S+@\S+", "", _norm_ws(pg["text"]))
         words[idx] = len(txt.split())
         code_snips = planned_code_by_page.get(idx, [])
         for code_snip in code_snips:
-            m_cb = _CODE_BAD_RE.search(code_snip)
+            m_cb = code_markup_artifact(code_snip)
             if m_cb:
                 errors.append(f'Page {idx} code block contains raw LaTeX / markup: "{code_snip[max(0, m_cb.start() - 15): m_cb.end() + 15]}".')
         for label, pat in _RAW_PATTERNS:
