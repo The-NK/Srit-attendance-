@@ -121,7 +121,7 @@
   function invalidatePreview(reasonText = '', options = {}) {
     const interrupted = renderOp;
     renderVersion++;
-    stopRender(!options.detach);
+    if (!options.keepOperation) stopRender(!options.detach);
     renderBundle = null;
     if (typeof setGenProgress === 'function') setGenProgress(false, 0, '');
     if (interrupted && !options.keepOperation) {
@@ -207,6 +207,7 @@
         for (const value of [category.label, score, (category.findings || []).join(' ')]) {
           const td = document.createElement('td');
           td.style.cssText = 'padding:6px;vertical-align:top;border-bottom:1px solid var(--border);';
+          if (typeof category.score === 'number' && value === score) td.style.whiteSpace = 'nowrap';
           td.textContent = String(value || '');
           tr.append(td);
         }
@@ -1020,6 +1021,7 @@
       }
 
       let state = null;
+      const loadedVersion = renderVersion;
       try {
         const jobRes = await fetch(`/api/tools/assignments/drafts/${draftId}/render-pdf/jobs`, {
           credentials: 'same-origin', cache: 'no-store',
@@ -1027,7 +1029,7 @@
         if (jobRes.ok) state = await jobRes.json();
       } catch {}
       if (sequence !== loadSequence || currentBundle !== loaded) return true;
-      if (renderOp) return true;
+      if (renderOp || loadedVersion !== renderVersion) return true;
 
       const job = state && state.job;
       if (restoredEdits) {

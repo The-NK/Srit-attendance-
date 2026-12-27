@@ -1363,7 +1363,13 @@ def _audit_references(pages: list[dict[str, Any]], kind: Optional[str], errors: 
     if kind == "mini" and not 3 <= len(refs) <= 5:
         errors.append(f"A mini project needs 3 to 5 references; found {len(refs)}.")
     for num, cit in refs:
-        body = re.sub(r"\s*https?://\S+", "", cit).strip()
+        # PDF text extraction separates a long URL wherever the renderer wraps it.
+        # Remove only continuation fragments that belong to that URL.
+        body = re.sub(
+            r"\s*https?://\S+(?:\s+(?=\S*[/?=&_%#-]|\S*\.[A-Za-z]{2,})[A-Za-z0-9./?=&_%#~:+-]+)*",
+            "",
+            cit,
+        ).strip()
         problem = phrase_problem(body, "reference")
         if problem:
             errors.append(f"Reference [{num}]: {problem}")
