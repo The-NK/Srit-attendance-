@@ -2,6 +2,15 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 10
+
+Commit `57d9d89` replaces the trigonometry example's chapter title during planning for other subjects, uses planned subject-specific subsection headings, repairs specialized headings that do not match their sections, accepts exact statement identifiers returned in the reviewer's claim field, and treats reviewer findings about missing source support as major.
+
+- Run 13 (`a68a8a1`, `C:\tmp\srit-v15\run13`): tidal generated a rendered draft, but independent review was incomplete after 110.92 s. The reviewer placed statement identifiers in the claim field. The draft also used the unrelated chapter title "Trigonometric Models in Engineering", and the reviewer marked insufficient citation support as minor.
+- `python -m pytest -q tests/test_v15_review_consistency.py tests/test_v15_academic.py tests/test_v15_integration.py tests/test_v15_live_regressions.py tests/test_v15_foundational_equations.py --tb=short --disable-warnings -p no:cacheprovider`: 63 passed, 5 subtests passed.
+- Full regression on `a68a8a1`: `python -m unittest discover -v` passed.
+- Next: continue the live matrix, then regenerate saved drafts that contain the earlier heading problem. Gemini requests are experiencing timeouts, 503 responses and daily quota limits.
+
 ## Milestone 9
 
 Commit `a68a8a1` compares verified analysis tables using equivalent display notation, distinguishes indexed variables from physical units, supports labeled count units, returns repairable errors for unknown units, and uses planned captions to separate compact figure captions from following paragraphs.
