@@ -86,6 +86,14 @@
       color: var(--ink-secondary);
       font-size: 0.86rem;
     }
+    .notes-state-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    #uploadProgressArea { display: flex; flex-direction: column; gap: 6px; }
+    #upProgress { width: 100%; height: 12px; accent-color: var(--accent, #345); }
+    .star-btn:disabled { cursor: default; transform: none; }
+    #notesListContainer .note-card, #upFileInfo { overflow-wrap: anywhere; }
+    @media (max-width: 600px) {
+      #previewNoteModal .modal-box > div:first-child { flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body>
@@ -165,8 +173,29 @@
         </div>
       </div>
 
+      <div class="form-grid cols-2">
+        <div class="field">
+          <label for="fNoteType">File Type</label>
+          <select id="fNoteType" class="select" onchange="NotesApp.loadNotes()">
+            <option value="all">All File Types</option>
+            <option value="pdf">PDF</option>
+            <option value="docx">Word (DOCX)</option>
+            <option value="pptx">PowerPoint (PPTX)</option>
+            <option value="png">PNG Image</option>
+            <option value="jpg">JPG Image</option>
+            <option value="txt">Text</option>
+          </select>
+        </div>
+        <div class="field" style="justify-content:center;">
+          <label for="fNoteMine" style="display:flex;align-items:center;gap:8px;">
+            <input id="fNoteMine" type="checkbox" onchange="NotesApp.loadNotes()" />
+            Show only my notes
+          </label>
+        </div>
+      </div>
+
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-        <span id="notesCountLabel" class="pill">Loading notes...</span>
+        <span id="notesCountLabel" class="pill" role="status" aria-live="polite">Loading notes...</span>
         <button type="button" class="btn btn-secondary btn-sm" onclick="NotesApp.resetFilters()">Reset Filters</button>
       </div>
     </section>
@@ -207,7 +236,7 @@
         <button type="button" class="icon-btn" aria-label="Close" onclick="NotesApp.closeUploadModal()">✕</button>
       </div>
 
-      <div id="uploadErrorBox" class="hidden alert alert-error"></div>
+      <div id="uploadErrorBox" class="hidden alert alert-error" role="alert"></div>
 
       <form id="uploadNoteForm" onsubmit="NotesApp.submitUpload(event)" style="display:flex;flex-direction:column;gap:12px;">
         <div class="field">
@@ -255,11 +284,19 @@
           <label for="upFile">File (PDF, DOCX, PPTX, PNG, JPG, TXT — max 10 MB) <span class="req-star">*</span></label>
           <div id="noteDropzone" class="photo-dropzone">
             <input id="upFile" type="file" class="input" required accept=".pdf,.docx,.pptx,.png,.jpg,.jpeg,.txt" onchange="NotesApp.onFileSelected()" />
-            <span id="upFileInfo" class="field-hint">Drop a file here or choose from your device.</span>
+            <span id="upFileInfo" class="field-hint" aria-live="polite">Drop a file here or choose from your device.</span>
           </div>
         </div>
+        <div id="uploadProgressArea" class="hidden">
+          <label for="upProgress">Upload progress</label>
+          <progress id="upProgress" max="100" value="0" aria-describedby="upProgressText"></progress>
+          <span id="upProgressText" class="field-hint" role="status" aria-live="polite"></span>
+        </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
-          <button type="button" class="btn btn-secondary" onclick="NotesApp.closeUploadModal()">Cancel</button>
+          <button type="button" id="cancelUploadBtn" class="hidden btn btn-danger-soft" onclick="NotesApp.cancelUpload()">Cancel Upload</button>
+          <button type="button" class="btn btn-secondary" onclick="NotesApp.discardUpload()">Discard</button>
+          <button type="button" class="btn btn-secondary" onclick="NotesApp.closeUploadModal()">Close</button>
+          <button type="button" id="retryUploadBtn" class="hidden btn btn-primary" onclick="NotesApp.submitUpload(event)">Retry Upload</button>
           <button type="submit" id="upSubmitBtn" class="btn btn-primary">Upload Note</button>
         </div>
       </form>
@@ -273,14 +310,14 @@
         <h2 id="reportModalTitle" style="margin:0;font-size:1rem;font-weight:800;">Report Note</h2>
         <button type="button" class="icon-btn" aria-label="Close" onclick="NotesApp.closeReportModal()">✕</button>
       </div>
-      <div id="reportErrorBox" class="hidden alert alert-error"></div>
+      <div id="reportErrorBox" class="hidden alert alert-error" role="alert"></div>
       <div class="field">
         <label for="reportReason">Reason <span class="req-star">*</span></label>
         <textarea id="reportReason" class="textarea" maxlength="400" placeholder="Explain why this file should be reviewed (broken file, spam, unrelated, copyright)..."></textarea>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button type="button" class="btn btn-secondary btn-sm" onclick="NotesApp.closeReportModal()">Cancel</button>
-        <button type="button" class="btn btn-danger-soft btn-sm" onclick="NotesApp.submitReport()">Submit Report</button>
+        <button type="button" id="submitReportBtn" class="btn btn-danger-soft btn-sm" onclick="NotesApp.submitReport()">Submit Report</button>
       </div>
     </div>
   </div>

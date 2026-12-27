@@ -441,6 +441,10 @@ def clear_guest_data(request: Request):
             conn.execute("DELETE FROM assignment_drafts WHERE owner_id = ?", (actor.owner_id,))
             conn.execute("DELETE FROM student_profiles WHERE owner_id = ?", (actor.owner_id,))
             conn.execute("DELETE FROM assistant_messages WHERE owner_id = ?", (actor.owner_id,))
+            conn.execute(
+                "UPDATE assistant_clear_versions SET version = version + 1 WHERE owner_id = ?",
+                (actor.owner_id,),
+            )
             conn.execute("DELETE FROM ppt_decks WHERE owner_id = ?", (actor.owner_id,))
             conn.execute("DELETE FROM tool_checkpoints WHERE owner_id = ?", (actor.owner_id,))
     resp = JSONResponse(content={"ok": True, "cleared": True}, headers={"Cache-Control": "no-store"})
