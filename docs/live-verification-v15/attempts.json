@@ -684,5 +684,78 @@
     "status": 200,
     "seconds": 83.08,
     "exported": true
+  },
+  {
+    "run": "run15",
+    "case": "dijkstra",
+    "commit": "072dcb252edf17cde2c5b1ade3b49bffa507057d",
+    "status": 503,
+    "seconds": 2.71,
+    "exported": false,
+    "error": {
+      "detail": "The executable example could not be verified. Your completed research is saved; retry to continue. The code example could not be executed: Unsupported expression. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The executable example could not be verified. Your completed research is saved; retry to continue. The code example could not be executed: Unsupported expression.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "d85d66744c8f"
+      }
+    }
+  },
+  {
+    "run": "run15",
+    "case": "enzyme",
+    "commit": "072dcb252edf17cde2c5b1ade3b49bffa507057d",
+    "status": 200,
+    "seconds": 451.88,
+    "exported": true
+  },
+  {
+    "run": "run15",
+    "case": "heat",
+    "commit": "072dcb252edf17cde2c5b1ade3b49bffa507057d",
+    "status": 503,
+    "seconds": 110.1,
+    "exported": false,
+    "error": {
+      "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, Abstract: The claim is attributed to student data, but no student notes were supplied.; Page 14, Conclusion: The claim is attributed to student data, but no student notes were supplied.; Page 14, Conclusion: The claim is attributed to student data, but no student notes were supplied. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, Abstract: The claim is attributed to student data, but no student notes were supplied.; Page 14, Conclusion: The claim is attributed to student data, but no student notes were supplied.; Page 14, Conclusion: The claim is attributed to student data, but no student notes were supplied.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "d31b37ff5a4d"
+      }
+    }
+  },
+  {
+    "run": "run15",
+    "case": "salt",
+    "commit": "072dcb252edf17cde2c5b1ade3b49bffa507057d",
+    "status": 200,
+    "seconds": 34.2,
+    "exported": true
+  },
+  {
+    "run": "run15",
+    "case": "tidal",
+    "commit": "072dcb252edf17cde2c5b1ade3b49bffa507057d",
+    "status": 503,
+    "seconds": 69.11,
+    "exported": false,
+    "error": {
+      "detail": "The generated report did not pass verification. Your completed research is saved. Content on page 11 is too long. Shorten it and regenerate. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The generated report did not pass verification. Your completed research is saved. Content on page 11 is too long. Shorten it and regenerate.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "c53578cc0ba6"
+      }
+    }
   }
 ]

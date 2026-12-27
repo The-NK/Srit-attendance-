@@ -2,6 +2,18 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 22 — completed run 15
+
+Previous handoff commit: `7457db2`. Live application code remains `7c30506`; run 15 used `072dcb2`, which differs only in review-response recovery and documentation.
+
+- Command: `python -u C:\tmp\srit-v15\run.py C:\tmp\srit-v15\live C:\tmp\srit-v15\run15 bloom,enzyme,tidal,heat,dijkstra,salt`. The process has finished.
+- Bloom filters: 200, 83.08 s. Catalase enzyme experiment: 200, 451.88 s. Salt March: 200, 34.2 s, 10 pages in all three styles with matching preview and download. Enzyme and Salt March exports have not yet received a detailed content or visual review.
+- Tidal turbine: 503, 69.11 s. Page 11 content is too long; this also failed in run 14.
+- Heat transfer: 503, 110.1 s. The abstract on page 6 and conclusion on page 14 attributed claims to student data although the input contained only a title.
+- Dijkstra: 503, 2.71 s. The executable example failed with `Unsupported expression`.
+- Evidence and latest checkpoints are saved in `docs/live-verification-v15/`. Seven of ten cases now have exports.
+- Next: fix the three failures generally, add regression tests, retry tidal, heat and Dijkstra, reassess earlier reports, verify live presentations and assistant, audit every page, run full regression and CI, and prepare the final scorecard. Do not merge or deploy.
+
 ## Milestone 21 — paused for transfer to another agent
 
 The user requested a status update to continue on another agent. Latest application commit: `7c30506`. The following commit saves verification evidence in `docs/live-verification-v15/`, including exported PDFs and DOCX files, metrics, responses, failure records, regression results and compressed checkpoints. No API key or signing secret is included. Signed evidence may need to be regenerated on another machine because the original local signing secret was not transferred.

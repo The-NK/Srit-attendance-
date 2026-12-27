@@ -1,0 +1,1667 @@
+{
+  "salt-modern": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 91.6,
+      "3": 94.5,
+      "4": 93.7,
+      "5": 93.9,
+      "6": 94.1,
+      "7": 93.8,
+      "8": 93.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 30.74,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 91.58,
+        "band_coverage_pct": 72.28,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 94.52,
+        "band_coverage_pct": 68.87,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 93.67,
+        "band_coverage_pct": 54.87,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.95,
+        "band_coverage_pct": 56.55,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 94.09,
+        "band_coverage_pct": 58.22,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 93.81,
+        "band_coverage_pct": 66.57,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 93.59,
+        "band_coverage_pct": 56.82,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 3.06,
+        "band_coverage_pct": 3.06,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 38.19,
+        "largest_internal_gap_pt": 252.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.3,
+        "research_and_references": 8.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 8, Synthesis and Conclusion: Use a specific explanation instead of a general phrase."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 8, Synthesis and Conclusion: Use a specific explanation instead of a general phrase."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.2,
+          "status": "assessed",
+          "findings": [
+            "9 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.13,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 91.58,
+        "ordinary_body_avg_span_pct": 93.6,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [
+        {
+          "sectionId": "s7.1",
+          "page": 8,
+          "section": "Synthesis and Conclusion",
+          "block": "7.3",
+          "category": "filler",
+          "severity": "minor",
+          "message": "Use a specific explanation instead of a general phrase.",
+          "evidence": "Ultimately, the 1930 movement stands as a testament to the efficacy of nonviolent resistance, yet scholars must continue to rigorously distinguish between its foundational political utility and the diverse ways in which its narrative is repurposed in contemporary societal discourse."
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "filler",
+              "severity": "minor",
+              "message": "Use a specific explanation instead of a general phrase.",
+              "evidence": "Ultimately, the 1930 movement stands as a testament to the efficacy of nonviolent resistance, yet scholars must continue to rigorously distinguish between its foundational political utility and the diverse ways in which its narrative is repurposed in contemporary societal discourse."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "daily wages were insufficient to secure basic nutritional requirements for a family, leaving many to rely on mere subsistence or starvation diets."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "source-content mismatch",
+              "severity": "major",
+              "message": "Source [3] (Clark, 1930) contains contemporaneous observations of poverty but does not contain 'retrospective evaluations of political strategy.' The report incorrectly attributes this synthesis to the archival source.",
+              "evidence": "1.1#2 cites [3] for documenting rural poverty and famine conditions alongside retrospective political strategy evaluations."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.0",
+              "category": "imprecise citation",
+              "severity": "minor",
+              "message": "The abstract of [1] only confirms the departure date and location. The claim about unifying diverse populations is not supported by the cited abstract.",
+              "evidence": "1.0#2 cites [1] for the claim that the event served to unify diverse Indian populations."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This approach enables a critical comparison between contemporaneous observations\u2014such as those documenting severe rural poverty and famine conditions\u2014and retrospective evaluations of political strategy [3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Citation 1 (abstract only) does not support the claim that the salt tax protest neutralized administration dismissal or unified social strata.",
+              "evidence": "the movement transformed a mundane household requirement into a profound site of political resistance against the British Empire [1]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Citation 1 does not address mass mobilization impacts, the global stage, or the binary dilemma forced upon British administrators.",
+              "evidence": "the salt protest acted as a catalyst for mass mobilization that challenged the legitimacy of British rule on a global stage [1]"
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "filler",
+              "severity": "minor",
+              "message": "Use a specific explanation instead of a general phrase.",
+              "evidence": "Ultimately, the 1930 movement stands as a testament to the efficacy of nonviolent resistance, yet scholars must continue to rigorously distinguish between its foundational political utility and the diverse ways in which its narrative is repurposed in contemporary societal discourse."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Archival observations from this period, particularly those detailing life in local districts like Ahmednagar, provide a critical window into the hardships faced by the rural population."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "external perspectives, often captured by contemporaries like Alden Hyde Clark, provide granular, localized insights into the socio-economic distress\u2014such as famine and systemic poverty"
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "citation mismatch",
+              "severity": "major",
+              "message": "The source only provides a anecdotal account of hunger; it does not contain a historical narrative synthesis or comparison. Remove the claim of meta-historical comparison.",
+              "evidence": "1.1#2 cites [3] for documentation of severe rural poverty but describes a comparison to historical narratives not contained in the source."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "citation mismatch",
+              "severity": "major",
+              "message": "Source [2] is an abstract about salt fortification and blood pressure. It does not contain an analysis of historical conflation or interpretative boundaries. Remove this claim.",
+              "evidence": "1.1#3 cites [2] for the claim of conflating historical goals with medical concerns."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Contemporary accounts, often filtered through missionary or external administrative lenses, capture the immediacy of colonial poverty and the volatility of village life during the struggle but lack the distance required to assess the long-term political evolution of the Indian independence movement"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Provides a cohesive historical overview consistent with the cited source.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "On the morning of March 12, 1930, Mahatma Gandhi and a dedicated group of ashram followers departed from Sabarmati",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "He told his band of male ashram followers to be ready to leave Sabarmati on the morning of March 12, 1930"
+            },
+            {
+              "block": "2.1",
+              "claim": "introducing participants to political leaders and exposing the stark realities of rural existence under colonial administration",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We are also going to intro- duce you to a few of India\u2019s political leaders and British administrators... The householder next door had failed altogether, and he and his family had gone hungry to bed"
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Provides adequate socio-economic context for the protest.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The domestic conditions were characterized by extreme scarcity, where daily wages were insufficient to secure basic nutritional requirements for a family, leaving many to rely on meager rations to avoid starvation.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives align with the seminar's research question and the interpretative methodology.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This seminar report pursues a multifaceted analytical framework to examine the 1930 Salt March within its historical and political context.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes the seminar's inquiry and utilizes the provided sources within their documented limitations.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "The analysis centers on Mahatma Gandhi\u2019s departure from Sabarmati on March 12, 1930, an event that served to unify diverse Indian populations under the shared symbol of salt [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "He told his band of male ashram followers to be ready to leave Sabarmati on the morning of March 12, 1930, and resolve not to return there until India was free."
+            },
+            {
+              "block": "1.1",
+              "claim": "This approach enables a critical review of contemporaneous observations, such as those documenting severe rural poverty [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The householder next door had failed altogether, and he and his family had gone hungry to bed after drinking a little salt and water at food time."
+            },
+            {
+              "block": "1.1",
+              "claim": "The seminar identifies significant interpretive boundaries regarding how modern public health discourse on salt fortification utilizes the imagery of the Salt March [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Salt plays a critical role in India\u2019s past as well as its present, from Dandi March to its role as a vehicle for micronutrient fortification."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section effectively contrasts archival evidence of poverty with the limitations of symbolic protest. Citations 3 are used accurately to reflect contemporary socio-economic conditions.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "Archival accounts from 1930 illustrate a stark existence for rural families, where even basic nutritional sustenance was frequently inaccessible",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The householder next door had failed altogether, and he and his family had gone hungry to bed after drinking a little salt and water at food time."
+            },
+            {
+              "block": "6.1",
+              "claim": "Missionary records from the time emphasize that for many villagers, the daily struggle against famine and the failure of agricultural conditions overshadowed political developments",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "But what can they do when the rain fails and famine comes? They are naturally the ones who suffer first and most."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Critically engages with modern scholarship without over-relying on the provided source.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Modern academic research, such as the synthesis provided by Shivashankar et al. (2023), illustrates a duality in interpreting salt: as a historical symbol of nationalist defiance against colonial oppression and as a critical focus in current public health initiatives",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Salt plays a critical role in India\u2019s past as well as its present, from Dandi March to its role as a vehicle for micronutrient fortification."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis effectively addresses the research goals while acknowledging the limitations of archival records.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "This seminar report has synthesized the multifaceted nature of the 1930 Salt March, concluding that its primary success lay in its symbolic power to unify a fragmented populace against imperial hegemony.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately discusses the symbolic advantage of the salt tax protest.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "By targeting a ubiquitous, low-cost commodity necessary for human survival, the movement highlighted a mundane household requirement as a focal point of contention against the British Empire",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Thus was launched Gandhi's most famous and difficult struggle against the world's largest, wealthiest, and most powerful empire."
+            },
+            {
+              "block": "5.1",
+              "claim": "Gandhi signaled the departure from Sabarmati on March 12, 1930",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "He told his band of male ashram followers to be ready to leave Sabarmati on the morning of March 12, 1930"
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "The Salt March and Prison Aftermath",
+          "authors": [
+            "Wolpert"
+          ],
+          "year": 2001,
+          "doi": "10.1093/oso/9780195130607.003.0015",
+          "url": "https://doi.org/10.1093/oso/9780195130607.003.0015",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Thus was launched Gandhi's most famous and difficult struggle against the world's largest, wealthiest, and most powerful empire. He told his band of male ashram followers to be ready to leave Sabarmati on the morning of March 12, 1930, and resolve not to return there until India was free.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "India\u2019s tryst with salt: Dandi march to low sodium salts",
+          "authors": [
+            "Shivashankar",
+            "Sharma",
+            "Sharma",
+            "Bhardwaj",
+            "Ide",
+            "Cobb",
+            "Bhargava"
+          ],
+          "year": 2023,
+          "doi": "10.4103/ijmr.ijmr_1059_23",
+          "url": "https://doi.org/10.4103/ijmr.ijmr_1059_23",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Salt plays a critical role in India\u2019s past as well as its present, from Dandi March to its role as a vehicle for micronutrient fortification. However, excess salt intake is a risk factor for high blood pressure and cardiovascular diseases (CVDs). Indians consume double the World Health Organization recommended daily salt (",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "India on the march",
+          "authors": [
+            "Clark, Alden Hyde, 1878-"
+          ],
+          "year": 1930,
+          "doi": "",
+          "url": "https://archive.org/details/indiaonmarch00clar_0",
+          "metadataStatus": "verified",
+          "evidenceScope": "archival text excerpts",
+          "passage": "kind, with a hop, skip, and a jump between the sights. We've invited you because we want you to know the people of India and to respect and like them, as we are sure you will if you only know them. We are going to take you right out for a real visit with the village people of India. We are also going to intro- duce you to a few of India\u2019s political leaders and British administrators, and give you an opportunity to know some of our fellow-missionaries and Indian Christians. But you really must have a chance for at least a glimpse of the wonderful show places of India \u2014no trip in India would be complete without that\u2014 and we have only a few short weeks for everything. Somehow we must manage to take a lightning trip over India. Then we shall be ready to spend the rest of our time in making friends with the people. Would you like to try a truly Indian plan? In my own city of Ahmednagar there lived a Hindu holy man who, by his long meditation and his austerities, gained miraculous power; at least that is what people think.\nBut what can they do when the rain fails and famine comes? They are naturally the ones who suffer first and most. Godfrey Phillips, in The Outcastes\u2019 Hope, wrote of South India that he had \u201cseen a man come home late at night to a family of five persons with a smile of triumph at his success, and all he had brought in a filthy pot as his day\u2019s wages was a mess of millet gruel about equivalent to the porridge which two English children take for breakfast, and this was the sole nourishment of five persons for that twenty- four hours. The householder next door had failed altogether, and he and his family had gone hungry to bed after drinking a little salt and water at food time.\u201d",
+          "limitation": "This archival text dates from the requested period. Interpret it in its own context.",
+          "issues": []
+        }
+      },
+      "contentHash": "52ee1dbfa0d6723ace3a2b8e1b8ad9c7dbd1a0111034113a1bf0f54cff64c9f4",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "salt-modern.docx",
+    "sha256": "b0d271a9192c3cfc4da1a23fb4b24fe623f39f8e3e26fdb4bb4f5ef0e7cf0225",
+    "bookmarks": 10,
+    "links": 3
+  },
+  "salt-classic": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 93.4,
+      "3": 93.8,
+      "4": 95.0,
+      "5": 93.3,
+      "6": 93.4,
+      "7": 96.3,
+      "8": 95.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 42.64,
+        "largest_internal_gap_pt": 172.2
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.43,
+        "band_coverage_pct": 72.19,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 93.82,
+        "band_coverage_pct": 67.05,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 95.03,
+        "band_coverage_pct": 53.29,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.25,
+        "band_coverage_pct": 54.93,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 93.39,
+        "band_coverage_pct": 56.58,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 96.27,
+        "band_coverage_pct": 64.79,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 55.21,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.33,
+        "band_coverage_pct": 2.33,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 37.04,
+        "largest_internal_gap_pt": 267.8
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.3,
+        "research_and_references": 8.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 8, Synthesis and Conclusion: Use a specific explanation instead of a general phrase."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 8, Synthesis and Conclusion: Use a specific explanation instead of a general phrase."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.2,
+          "status": "assessed",
+          "findings": [
+            "9 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.13,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 93.25,
+        "ordinary_body_avg_span_pct": 94.2,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [
+        {
+          "sectionId": "s7.1",
+          "page": 8,
+          "section": "Synthesis and Conclusion",
+          "block": "7.3",
+          "category": "filler",
+          "severity": "minor",
+          "message": "Use a specific explanation instead of a general phrase.",
+          "evidence": "Ultimately, the 1930 movement stands as a testament to the efficacy of nonviolent resistance, yet scholars must continue to rigorously distinguish between its foundational political utility and the diverse ways in which its narrative is repurposed in contemporary societal discourse."
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "filler",
+              "severity": "minor",
+              "message": "Use a specific explanation instead of a general phrase.",
+              "evidence": "Ultimately, the 1930 movement stands as a testament to the efficacy of nonviolent resistance, yet scholars must continue to rigorously distinguish between its foundational political utility and the diverse ways in which its narrative is repurposed in contemporary societal discourse."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "daily wages were insufficient to secure basic nutritional requirements for a family, leaving many to rely on mere subsistence or starvation diets."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "source-content mismatch",
+              "severity": "major",
+              "message": "Source [3] (Clark, 1930) contains contemporaneous observations of poverty but does not contain 'retrospective evaluations of political strategy.' The report incorrectly attributes this synthesis to the archival source.",
+              "evidence": "1.1#2 cites [3] for documenting rural poverty and famine conditions alongside retrospective political strategy evaluations."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.0",
+              "category": "imprecise citation",
+              "severity": "minor",
+              "message": "The abstract of [1] only confirms the departure date and location. The claim about unifying diverse populations is not supported by the cited abstract.",
+              "evidence": "1.0#2 cites [1] for the claim that the event served to unify diverse Indian populations."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This approach enables a critical comparison between contemporaneous observations\u2014such as those documenting severe rural poverty and famine conditions\u2014and retrospective evaluations of political strategy [3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Citation 1 (abstract only) does not support the claim that the salt tax protest neutralized administration dismissal or unified social strata.",
+              "evidence": "the movement transformed a mundane household requirement into a profound site of political resistance against the British Empire [1]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Citation 1 does not address mass mobilization impacts, the global stage, or the binary dilemma forced upon British administrators.",
+              "evidence": "the salt protest acted as a catalyst for mass mobilization that challenged the legitimacy of British rule on a global stage [1]"
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "filler",
+              "severity": "minor",
+              "message": "Use a specific explanation instead of a general phrase.",
+              "evidence": "Ultimately, the 1930 movement stands as a testament to the efficacy of nonviolent resistance, yet scholars must continue to rigorously distinguish between its foundational political utility and the diverse ways in which its narrative is repurposed in contemporary societal discourse."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Archival observations from this period, particularly those detailing life in local districts like Ahmednagar, provide a critical window into the hardships faced by the rural population."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "external perspectives, often captured by contemporaries like Alden Hyde Clark, provide granular, localized insights into the socio-economic distress\u2014such as famine and systemic poverty"
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "citation mismatch",
+              "severity": "major",
+              "message": "The source only provides a anecdotal account of hunger; it does not contain a historical narrative synthesis or comparison. Remove the claim of meta-historical comparison.",
+              "evidence": "1.1#2 cites [3] for documentation of severe rural poverty but describes a comparison to historical narratives not contained in the source."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "citation mismatch",
+              "severity": "major",
+              "message": "Source [2] is an abstract about salt fortification and blood pressure. It does not contain an analysis of historical conflation or interpretative boundaries. Remove this claim.",
+              "evidence": "1.1#3 cites [2] for the claim of conflating historical goals with medical concerns."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Contemporary accounts, often filtered through missionary or external administrative lenses, capture the immediacy of colonial poverty and the volatility of village life during the struggle but lack the distance required to assess the long-term political evolution of the Indian independence movement"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Provides a cohesive historical overview consistent with the cited source.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "On the morning of March 12, 1930, Mahatma Gandhi and a dedicated group of ashram followers departed from Sabarmati",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "He told his band of male ashram followers to be ready to leave Sabarmati on the morning of March 12, 1930"
+            },
+            {
+              "block": "2.1",
+              "claim": "introducing participants to political leaders and exposing the stark realities of rural existence under colonial administration",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We are also going to intro- duce you to a few of India\u2019s political leaders and British administrators... The householder next door had failed altogether, and he and his family had gone hungry to bed"
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Provides adequate socio-economic context for the protest.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The domestic conditions were characterized by extreme scarcity, where daily wages were insufficient to secure basic nutritional requirements for a family, leaving many to rely on meager rations to avoid starvation.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives align with the seminar's research question and the interpretative methodology.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This seminar report pursues a multifaceted analytical framework to examine the 1930 Salt March within its historical and political context.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes the seminar's inquiry and utilizes the provided sources within their documented limitations.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "The analysis centers on Mahatma Gandhi\u2019s departure from Sabarmati on March 12, 1930, an event that served to unify diverse Indian populations under the shared symbol of salt [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "He told his band of male ashram followers to be ready to leave Sabarmati on the morning of March 12, 1930, and resolve not to return there until India was free."
+            },
+            {
+              "block": "1.1",
+              "claim": "This approach enables a critical review of contemporaneous observations, such as those documenting severe rural poverty [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The householder next door had failed altogether, and he and his family had gone hungry to bed after drinking a little salt and water at food time."
+            },
+            {
+              "block": "1.1",
+              "claim": "The seminar identifies significant interpretive boundaries regarding how modern public health discourse on salt fortification utilizes the imagery of the Salt March [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Salt plays a critical role in India\u2019s past as well as its present, from Dandi March to its role as a vehicle for micronutrient fortification."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section effectively contrasts archival evidence of poverty with the limitations of symbolic protest. Citations 3 are used accurately to reflect contemporary socio-economic conditions.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "Archival accounts from 1930 illustrate a stark existence for rural families, where even basic nutritional sustenance was frequently inaccessible",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The householder next door had failed altogether, and he and his family had gone hungry to bed after drinking a little salt and water at food time."
+            },
+            {
+              "block": "6.1",
+              "claim": "Missionary records from the time emphasize that for many villagers, the daily struggle against famine and the failure of agricultural conditions overshadowed political developments",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "But what can they do when the rain fails and famine comes? They are naturally the ones who suffer first and most."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Critically engages with modern scholarship without over-relying on the provided source.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Modern academic research, such as the synthesis provided by Shivashankar et al. (2023), illustrates a duality in interpreting salt: as a historical symbol of nationalist defiance against colonial oppression and as a critical focus in current public health initiatives",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Salt plays a critical role in India\u2019s past as well as its present, from Dandi March to its role as a vehicle for micronutrient fortification."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis effectively addresses the research goals while acknowledging the limitations of archival records.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "This seminar report has synthesized the multifaceted nature of the 1930 Salt March, concluding that its primary success lay in its symbolic power to unify a fragmented populace against imperial hegemony.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately discusses the symbolic advantage of the salt tax protest.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "By targeting a ubiquitous, low-cost commodity necessary for human survival, the movement highlighted a mundane household requirement as a focal point of contention against the British Empire",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Thus was launched Gandhi's most famous and difficult struggle against the world's largest, wealthiest, and most powerful empire."
+            },
+            {
+              "block": "5.1",
+              "claim": "Gandhi signaled the departure from Sabarmati on March 12, 1930",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "He told his band of male ashram followers to be ready to leave Sabarmati on the morning of March 12, 1930"
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "The Salt March and Prison Aftermath",
+          "authors": [
+            "Wolpert"
+          ],
+          "year": 2001,
+          "doi": "10.1093/oso/9780195130607.003.0015",
+          "url": "https://doi.org/10.1093/oso/9780195130607.003.0015",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Thus was launched Gandhi's most famous and difficult struggle against the world's largest, wealthiest, and most powerful empire. He told his band of male ashram followers to be ready to leave Sabarmati on the morning of March 12, 1930, and resolve not to return there until India was free.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "India\u2019s tryst with salt: Dandi march to low sodium salts",
+          "authors": [
+            "Shivashankar",
+            "Sharma",
+            "Sharma",
+            "Bhardwaj",
+            "Ide",
+            "Cobb",
+            "Bhargava"
+          ],
+          "year": 2023,
+          "doi": "10.4103/ijmr.ijmr_1059_23",
+          "url": "https://doi.org/10.4103/ijmr.ijmr_1059_23",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Salt plays a critical role in India\u2019s past as well as its present, from Dandi March to its role as a vehicle for micronutrient fortification. However, excess salt intake is a risk factor for high blood pressure and cardiovascular diseases (CVDs). Indians consume double the World Health Organization recommended daily salt (",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "India on the march",
+          "authors": [
+            "Clark, Alden Hyde, 1878-"
+          ],
+          "year": 1930,
+          "doi": "",
+          "url": "https://archive.org/details/indiaonmarch00clar_0",
+          "metadataStatus": "verified",
+          "evidenceScope": "archival text excerpts",
+          "passage": "kind, with a hop, skip, and a jump between the sights. We've invited you because we want you to know the people of India and to respect and like them, as we are sure you will if you only know them. We are going to take you right out for a real visit with the village people of India. We are also going to intro- duce you to a few of India\u2019s political leaders and British administrators, and give you an opportunity to know some of our fellow-missionaries and Indian Christians. But you really must have a chance for at least a glimpse of the wonderful show places of India \u2014no trip in India would be complete without that\u2014 and we have only a few short weeks for everything. Somehow we must manage to take a lightning trip over India. Then we shall be ready to spend the rest of our time in making friends with the people. Would you like to try a truly Indian plan? In my own city of Ahmednagar there lived a Hindu holy man who, by his long meditation and his austerities, gained miraculous power; at least that is what people think.\nBut what can they do when the rain fails and famine comes? They are naturally the ones who suffer first and most. Godfrey Phillips, in The Outcastes\u2019 Hope, wrote of South India that he had \u201cseen a man come home late at night to a family of five persons with a smile of triumph at his success, and all he had brought in a filthy pot as his day\u2019s wages was a mess of millet gruel about equivalent to the porridge which two English children take for breakfast, and this was the sole nourishment of five persons for that twenty- four hours. The householder next door had failed altogether, and he and his family had gone hungry to bed after drinking a little salt and water at food time.\u201d",
+          "limitation": "This archival text dates from the requested period. Interpret it in its own context.",
+          "issues": []
+        }
+      },
+      "contentHash": "52ee1dbfa0d6723ace3a2b8e1b8ad9c7dbd1a0111034113a1bf0f54cff64c9f4",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "salt-classic.docx",
+    "sha256": "b44af47adceec7e5a4b596c81e3138081a7e940e9e8b2d0b56891379244baeb5",
+    "bookmarks": 10,
+    "links": 3
+  },
+  "salt-original": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 86.4,
+      "3": 94.9,
+      "4": 93.7,
+      "5": 94.2,
+      "6": 94.4,
+      "7": 94.9,
+      "8": 95.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 87.79,
+        "band_coverage_pct": 37.4,
+        "largest_internal_gap_pt": 140.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 86.42,
+        "band_coverage_pct": 69.86,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 94.95,
+        "band_coverage_pct": 66.92,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 93.7,
+        "band_coverage_pct": 53.15,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 94.24,
+        "band_coverage_pct": 54.79,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 94.45,
+        "band_coverage_pct": 56.44,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 94.93,
+        "band_coverage_pct": 64.66,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 95.84,
+        "band_coverage_pct": 55.07,
+        "largest_internal_gap_pt": 27.3
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.19,
+        "band_coverage_pct": 2.19,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 36.93,
+        "largest_internal_gap_pt": 283.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.3,
+        "research_and_references": 8.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 8, Synthesis and Conclusion: Use a specific explanation instead of a general phrase."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 8, Synthesis and Conclusion: Use a specific explanation instead of a general phrase."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.2,
+          "status": "assessed",
+          "findings": [
+            "9 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.13,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 86.42,
+        "ordinary_body_avg_span_pct": 93.12,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [
+        {
+          "sectionId": "s7.1",
+          "page": 8,
+          "section": "Synthesis and Conclusion",
+          "block": "7.3",
+          "category": "filler",
+          "severity": "minor",
+          "message": "Use a specific explanation instead of a general phrase.",
+          "evidence": "Ultimately, the 1930 movement stands as a testament to the efficacy of nonviolent resistance, yet scholars must continue to rigorously distinguish between its foundational political utility and the diverse ways in which its narrative is repurposed in contemporary societal discourse."
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "filler",
+              "severity": "minor",
+              "message": "Use a specific explanation instead of a general phrase.",
+              "evidence": "Ultimately, the 1930 movement stands as a testament to the efficacy of nonviolent resistance, yet scholars must continue to rigorously distinguish between its foundational political utility and the diverse ways in which its narrative is repurposed in contemporary societal discourse."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "daily wages were insufficient to secure basic nutritional requirements for a family, leaving many to rely on mere subsistence or starvation diets."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "source-content mismatch",
+              "severity": "major",
+              "message": "Source [3] (Clark, 1930) contains contemporaneous observations of poverty but does not contain 'retrospective evaluations of political strategy.' The report incorrectly attributes this synthesis to the archival source.",
+              "evidence": "1.1#2 cites [3] for documenting rural poverty and famine conditions alongside retrospective political strategy evaluations."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.0",
+              "category": "imprecise citation",
+              "severity": "minor",
+              "message": "The abstract of [1] only confirms the departure date and location. The claim about unifying diverse populations is not supported by the cited abstract.",
+              "evidence": "1.0#2 cites [1] for the claim that the event served to unify diverse Indian populations."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This approach enables a critical comparison between contemporaneous observations\u2014such as those documenting severe rural poverty and famine conditions\u2014and retrospective evaluations of political strategy [3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Citation 1 (abstract only) does not support the claim that the salt tax protest neutralized administration dismissal or unified social strata.",
+              "evidence": "the movement transformed a mundane household requirement into a profound site of political resistance against the British Empire [1]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Citation 1 does not address mass mobilization impacts, the global stage, or the binary dilemma forced upon British administrators.",
+              "evidence": "the salt protest acted as a catalyst for mass mobilization that challenged the legitimacy of British rule on a global stage [1]"
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "filler",
+              "severity": "minor",
+              "message": "Use a specific explanation instead of a general phrase.",
+              "evidence": "Ultimately, the 1930 movement stands as a testament to the efficacy of nonviolent resistance, yet scholars must continue to rigorously distinguish between its foundational political utility and the diverse ways in which its narrative is repurposed in contemporary societal discourse."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Archival observations from this period, particularly those detailing life in local districts like Ahmednagar, provide a critical window into the hardships faced by the rural population."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "external perspectives, often captured by contemporaries like Alden Hyde Clark, provide granular, localized insights into the socio-economic distress\u2014such as famine and systemic poverty"
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "citation mismatch",
+              "severity": "major",
+              "message": "The source only provides a anecdotal account of hunger; it does not contain a historical narrative synthesis or comparison. Remove the claim of meta-historical comparison.",
+              "evidence": "1.1#2 cites [3] for documentation of severe rural poverty but describes a comparison to historical narratives not contained in the source."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "citation mismatch",
+              "severity": "major",
+              "message": "Source [2] is an abstract about salt fortification and blood pressure. It does not contain an analysis of historical conflation or interpretative boundaries. Remove this claim.",
+              "evidence": "1.1#3 cites [2] for the claim of conflating historical goals with medical concerns."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Contemporary accounts, often filtered through missionary or external administrative lenses, capture the immediacy of colonial poverty and the volatility of village life during the struggle but lack the distance required to assess the long-term political evolution of the Indian independence movement"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Provides a cohesive historical overview consistent with the cited source.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "On the morning of March 12, 1930, Mahatma Gandhi and a dedicated group of ashram followers departed from Sabarmati",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "He told his band of male ashram followers to be ready to leave Sabarmati on the morning of March 12, 1930"
+            },
+            {
+              "block": "2.1",
+              "claim": "introducing participants to political leaders and exposing the stark realities of rural existence under colonial administration",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We are also going to intro- duce you to a few of India\u2019s political leaders and British administrators... The householder next door had failed altogether, and he and his family had gone hungry to bed"
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Provides adequate socio-economic context for the protest.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The domestic conditions were characterized by extreme scarcity, where daily wages were insufficient to secure basic nutritional requirements for a family, leaving many to rely on meager rations to avoid starvation.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives align with the seminar's research question and the interpretative methodology.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This seminar report pursues a multifaceted analytical framework to examine the 1930 Salt March within its historical and political context.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes the seminar's inquiry and utilizes the provided sources within their documented limitations.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "The analysis centers on Mahatma Gandhi\u2019s departure from Sabarmati on March 12, 1930, an event that served to unify diverse Indian populations under the shared symbol of salt [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "He told his band of male ashram followers to be ready to leave Sabarmati on the morning of March 12, 1930, and resolve not to return there until India was free."
+            },
+            {
+              "block": "1.1",
+              "claim": "This approach enables a critical review of contemporaneous observations, such as those documenting severe rural poverty [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The householder next door had failed altogether, and he and his family had gone hungry to bed after drinking a little salt and water at food time."
+            },
+            {
+              "block": "1.1",
+              "claim": "The seminar identifies significant interpretive boundaries regarding how modern public health discourse on salt fortification utilizes the imagery of the Salt March [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Salt plays a critical role in India\u2019s past as well as its present, from Dandi March to its role as a vehicle for micronutrient fortification."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section effectively contrasts archival evidence of poverty with the limitations of symbolic protest. Citations 3 are used accurately to reflect contemporary socio-economic conditions.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "Archival accounts from 1930 illustrate a stark existence for rural families, where even basic nutritional sustenance was frequently inaccessible",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The householder next door had failed altogether, and he and his family had gone hungry to bed after drinking a little salt and water at food time."
+            },
+            {
+              "block": "6.1",
+              "claim": "Missionary records from the time emphasize that for many villagers, the daily struggle against famine and the failure of agricultural conditions overshadowed political developments",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "But what can they do when the rain fails and famine comes? They are naturally the ones who suffer first and most."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Critically engages with modern scholarship without over-relying on the provided source.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Modern academic research, such as the synthesis provided by Shivashankar et al. (2023), illustrates a duality in interpreting salt: as a historical symbol of nationalist defiance against colonial oppression and as a critical focus in current public health initiatives",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Salt plays a critical role in India\u2019s past as well as its present, from Dandi March to its role as a vehicle for micronutrient fortification."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis effectively addresses the research goals while acknowledging the limitations of archival records.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "This seminar report has synthesized the multifaceted nature of the 1930 Salt March, concluding that its primary success lay in its symbolic power to unify a fragmented populace against imperial hegemony.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately discusses the symbolic advantage of the salt tax protest.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "By targeting a ubiquitous, low-cost commodity necessary for human survival, the movement highlighted a mundane household requirement as a focal point of contention against the British Empire",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Thus was launched Gandhi's most famous and difficult struggle against the world's largest, wealthiest, and most powerful empire."
+            },
+            {
+              "block": "5.1",
+              "claim": "Gandhi signaled the departure from Sabarmati on March 12, 1930",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "He told his band of male ashram followers to be ready to leave Sabarmati on the morning of March 12, 1930"
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "The Salt March and Prison Aftermath",
+          "authors": [
+            "Wolpert"
+          ],
+          "year": 2001,
+          "doi": "10.1093/oso/9780195130607.003.0015",
+          "url": "https://doi.org/10.1093/oso/9780195130607.003.0015",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Thus was launched Gandhi's most famous and difficult struggle against the world's largest, wealthiest, and most powerful empire. He told his band of male ashram followers to be ready to leave Sabarmati on the morning of March 12, 1930, and resolve not to return there until India was free.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "India\u2019s tryst with salt: Dandi march to low sodium salts",
+          "authors": [
+            "Shivashankar",
+            "Sharma",
+            "Sharma",
+            "Bhardwaj",
+            "Ide",
+            "Cobb",
+            "Bhargava"
+          ],
+          "year": 2023,
+          "doi": "10.4103/ijmr.ijmr_1059_23",
+          "url": "https://doi.org/10.4103/ijmr.ijmr_1059_23",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Salt plays a critical role in India\u2019s past as well as its present, from Dandi March to its role as a vehicle for micronutrient fortification. However, excess salt intake is a risk factor for high blood pressure and cardiovascular diseases (CVDs). Indians consume double the World Health Organization recommended daily salt (",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "India on the march",
+          "authors": [
+            "Clark, Alden Hyde, 1878-"
+          ],
+          "year": 1930,
+          "doi": "",
+          "url": "https://archive.org/details/indiaonmarch00clar_0",
+          "metadataStatus": "verified",
+          "evidenceScope": "archival text excerpts",
+          "passage": "kind, with a hop, skip, and a jump between the sights. We've invited you because we want you to know the people of India and to respect and like them, as we are sure you will if you only know them. We are going to take you right out for a real visit with the village people of India. We are also going to intro- duce you to a few of India\u2019s political leaders and British administrators, and give you an opportunity to know some of our fellow-missionaries and Indian Christians. But you really must have a chance for at least a glimpse of the wonderful show places of India \u2014no trip in India would be complete without that\u2014 and we have only a few short weeks for everything. Somehow we must manage to take a lightning trip over India. Then we shall be ready to spend the rest of our time in making friends with the people. Would you like to try a truly Indian plan? In my own city of Ahmednagar there lived a Hindu holy man who, by his long meditation and his austerities, gained miraculous power; at least that is what people think.\nBut what can they do when the rain fails and famine comes? They are naturally the ones who suffer first and most. Godfrey Phillips, in The Outcastes\u2019 Hope, wrote of South India that he had \u201cseen a man come home late at night to a family of five persons with a smile of triumph at his success, and all he had brought in a filthy pot as his day\u2019s wages was a mess of millet gruel about equivalent to the porridge which two English children take for breakfast, and this was the sole nourishment of five persons for that twenty- four hours. The householder next door had failed altogether, and he and his family had gone hungry to bed after drinking a little salt and water at food time.\u201d",
+          "limitation": "This archival text dates from the requested period. Interpret it in its own context.",
+          "issues": []
+        }
+      },
+      "contentHash": "52ee1dbfa0d6723ace3a2b8e1b8ad9c7dbd1a0111034113a1bf0f54cff64c9f4",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "salt-original.docx",
+    "sha256": "5649dbec7df940a7946cd2f33c26d77e5d0c8e95389d52bf8a3a1c154b40ed7f",
+    "bookmarks": 10,
+    "links": 3
+  }
+}
