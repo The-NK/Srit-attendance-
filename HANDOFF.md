@@ -2,6 +2,14 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 16
+
+Commit `5f794ce` flags interpretive sections that retell a named example from an earlier section and proposed studies that claim their controls ensure the isolation of confounding variables.
+
+- `python -m pytest -q tests/test_v15_historical_repetition.py tests/test_v15_protected_layout.py tests/test_v15_academic.py tests/test_v15_integration.py --disable-warnings --tb=short -p no:cacheprovider`: 49 passed, 5 subtests passed.
+- The saved printing checkpoint was checked with `python C:\tmp\srit-v15\debugprint.py`; the repeated example on page 8 was detected.
+- Next: finish run 14 and retry failed cases from checkpoints. The earlier printing report also retained an irrelevant archival source that planning had rejected; current code removes rejected sources before writing. Live presentation and assistant checks remain.
+
 ## Milestone 15
 
 Commit `a9c6afe` makes concurrent Gemini requests wait for an ongoing model recovery check before retrying.
