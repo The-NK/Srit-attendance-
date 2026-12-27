@@ -1462,6 +1462,13 @@ def _render_binaries_sync(
                 caption = ensure_sentence(block[2])
                 if caption != block[2]:
                     blocks[idx] = ("fig", block[1], caption, *block[3:])
+    from .pdf_engine import evidence as evidence_contract
+
+    subject_contract = evidence_contract.trusted(plan.get("evidenceContract"))
+    if subject_contract and (
+        subject_contract.get("topic") != d.get("input", "") or subject_contract.get("kind") != d["kind"]
+    ):
+        subject_contract = None
     if d["source"] == "ai":
         from .pdf_engine.provenance import verify_claims
 
@@ -1470,8 +1477,23 @@ def _render_binaries_sync(
         topic = d.get("input", "")
         from .pdf_engine.subject_review import validate_example
 
-        verify_claims(plan, d.get("notes", ""), example(topic) or validate_example(plan))
-        audit(topic, plan)
+        # Older saved reports can still use the server's established equations.
+        if subject_contract is None:
+            subject_contract = evidence_contract.build_contract(d)
+        token = evidence_contract.active.set(subject_contract)
+        try:
+            verify_claims(plan, d.get("notes", ""), example(topic) or validate_example(plan))
+            audit(topic, plan)
+            issues = evidence_contract.integrity_issues(plan, d)
+            if issues:
+                raise ValueError(issues[0])
+        finally:
+            evidence_contract.active.reset(token)
+    if subject_contract is None:
+        plan.pop("evidenceContract", None)
+    plan["evidenceLedger"] = evidence_contract.build_ledger(
+        plan, d, subject_contract or evidence_contract.build_contract(d)
+    )
     with pdf_lock:
         binaries = {
             st: checkpoints.render(render_pdf_bytes, {**d, "style": st}, plan, template=pinned_tpl)
