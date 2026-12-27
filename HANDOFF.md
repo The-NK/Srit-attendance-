@@ -2,6 +2,17 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 8
+
+Commit `c7357a3` renders flow diagrams vertically when a page has spare room, restoring page utilization lost when horizontal flow diagrams became more compact. Commit `c8d6fa3` displays large calculated integers with full precision, accepts correctly converted percentages of verified fractions, retries invalid numerical-claim repairs once, lets reviewers select exact report statements, requires probability analysis for probabilistic software, and separately reviews foundational symbolic equations.
+
+- `python -m pytest -q tests/test_v15_live_regressions.py tests/test_claim_recovery.py tests/test_v15_evidence_regressions.py tests/test_v15_academic.py tests/test_v15_integration.py --tb=short --disable-warnings -p no:cacheprovider`: 70 passed, 1 failed because the new test assumed review dictionary order; 8 subtests passed.
+- After correcting that test, `python -m pytest -q tests/test_v15_foundational_equations.py tests/test_v15_live_regressions.py tests/test_v15_integration.py tests/test_pdf_contracts.py::test_trignometry_topic_vs_exact_title_and_long_titles tests/test_pdf_contracts.py::test_invalidation_on_edit_cross_owner_privacy_and_special_chars tests/test_tools_full.py::test_ai_key_missing_mocked_privacy_and_edit_rerender --tb=short --disable-warnings -p no:cacheprovider`: 19 passed.
+- `python -m pytest -q tests/test_v10_upgrades.py --tb=short --disable-warnings -p no:cacheprovider`: 9 passed.
+- Full regression on `8069c50` (`python -u C:\tmp\srit-v15\regression.py C:\tmp\srit-v15\work C:\tmp\srit-v15\regression1`): unittest 138 tests, 3 failures; pytest 431 passed, 6 failed; frontend syntax and 11 frontend tests passed; offline PDF matrix failed for archive, normalization and algorithm; offline student tools passed.
+- Run 11 (`917abca`, `C:\tmp\srit-v15\run11`): tidal failed after 56.16 s (rounded large result); bloom failed after 62.0 s (reviewer copied source text into the claim field); bayes failed after 27.45 s (percentage conversion and invalid repair); dijkstra failed after 166.2 s (standard symbolic equation). Interrupted during enzyme to apply fixes.
+- Run 12 started on `c8d6fa3` in `C:\tmp\srit-v15\run12`.
+
 ## Milestone 7
 
 Commit 9b23598 accepts published quantities when the same statement cites the verified source, distinguishes numeric lists in code from citations, requires archival sources to match the main subject, removes rejected sources before writing, and returns recoverable errors for failed AI generation. Commit 917abca accepts correctly rounded calculated values, preserves mathematical functions and Greek letters during cleanup, recognizes verified analysis equations, removes unsupported extra equations, and preserves intermediate precision in displayed calculations.
@@ -20,7 +31,7 @@ Commit d2da64c supports subscript-style calculation symbols and inequality check
 ## Additional live attempts
 
 - Run 7 completed the bridge in 27.3 s from saved checkpoints: 17 pages in each of the three styles.
-- Run 8 on a39a91: tidal failed after 18.41 s (calculation symbols and inequality); bloom failed after 29.88 s (unsupported code); lichen failed after 179.4 s (independent review). Printing completed in 62.27 s in all three styles, but its prose is repetitive and largely lacks primary-source analysis. The run was interrupted during heat transfer to apply the fixes.
+- Run 8 on `aa39a91`: tidal failed after 18.41 s (calculation symbols and inequality); bloom failed after 29.88 s (unsupported code); lichen failed after 179.4 s (independent review). Printing completed in 62.27 s in all three styles, but its prose is repetitive and largely lacks primary-source analysis. The run was interrupted during heat transfer to apply the fixes.
 - Run 9 started on d2da64c for tidal, bloom and lichen in C:\tmp\srit-v15\run9.
 - Probes of additional stronger Gemini models returned quota errors, unavailability or timeouts. Live generation currently depends on lite models.
 
@@ -74,7 +85,7 @@ Google Search grounding returned quota errors, and some Gemini models timed out 
 
 ## Next step
 
-Check `C:\tmp\srit-v15\run7\run.log`. The resumable runner is `python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- <new-output-directory> <cases>`; it stores per-case checkpoints in `C:\tmp\srit-v15\checkpoints`. Copy selected entries from `C:\tmp\srit-v15\custom.json` into `custom.json` in the output directory for other cases. After the bridge passes, run the four existing live cases and unseen topics, then presentations and the assistant.
+Check `C:\tmp\srit-v15\run12\run.log`. The resumable runner is `python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- <new-output-directory> <cases>`; it stores per-case checkpoints in `C:\tmp\srit-v15\checkpoints`. Copy `C:\tmp\srit-v15\custom.json` into `custom.json` in the output directory. Continue with remaining live cases, then presentations and the assistant.
 
 ## Remaining limitations
 
