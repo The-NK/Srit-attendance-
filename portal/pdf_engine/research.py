@@ -170,6 +170,32 @@ async def _openalex(client, query):
     return rows
 
 
+_ORDINALS = {
+    word: i for i, word in enumerate(
+        ("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth "
+         "thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth "
+         "twenty-first").split(), 1
+    )
+}
+
+
+def _centuries(text):
+    """Identify explicitly named historical centuries or years."""
+    found = set()
+    for match in re.finditer(
+        r"\b(twenty[- ]first|\d{1,2}(?:st|nd|rd|th)|[a-z]+)[-\s]+centur(?:y|ies)\b",
+        text.casefold(),
+    ):
+        word = match[1].replace(" ", "-")
+        if word in _ORDINALS:
+            found.add(_ORDINALS[word])
+        elif word[0].isdigit():
+            found.add(int(re.match(r"\d+", word)[0]))
+    for year in re.findall(r"\b(1[0-9]{3}|20[0-9]{2})\b", text):
+        found.add((int(year) - 1) // 100 + 1)
+    return found
+
+
 async def broader_scholarly_sources(topic):
     """Recover sources for long or application-specific titles without accepting unrelated papers."""
     phrases = fallback_phrases(topic)
@@ -253,6 +279,11 @@ async def broader_scholarly_sources(topic):
             # A paper about the same subject in a different period or setting is weaker evidence.
             if context and not ((heading | body) & context):
                 score -= 100
+            requested_centuries = _centuries(topic)
+            if requested_centuries:
+                source_centuries = _centuries(title + " " + excerpt)
+                if source_centuries and not (requested_centuries & source_centuries):
+                    score -= 100
             if phrases[0] in matched:
                 score += 4
             if re.search(r"10\.(?:21203|48550|1101|2139|31219|59350)/", doi, re.I):
