@@ -2,6 +2,14 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 15
+
+Commit `a9c6afe` makes concurrent Gemini requests wait for an ongoing model recovery check before retrying.
+
+- Run 14 (`078b7ed`, `C:\tmp\srit-v15\run14`): enzyme failed after 88.98 s with a recoverable provider error. Concurrent requests returned immediately while another request was checking a model.
+- `python -m pytest -q tests/test_v15_provider_probe.py tests/test_resume_router.py --disable-warnings --tb=short -p no:cacheprovider`: 15 passed.
+- Next: finish run 14 and retry failed cases from checkpoints. Earlier reports still contain repetitive prose. Live presentation and assistant checks remain.
+
 ## Milestone 14
 
 Commit `5e4fea2` requires planned Python examples to call their functions and assert a result, repairs saved code examples that fail this check, retains permitted repairs when a response also proposes changes to protected or unrelated blocks, and flags duplicate calculation tables.
