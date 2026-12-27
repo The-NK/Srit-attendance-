@@ -510,6 +510,32 @@ def deterministic(plan, d, sources, analysis):
                     ))
                     break
 
+    if proposed:
+        overconfidence = re.compile(
+            r"\b(?:ensur(?:e|es|ing)|guarante(?:e|es|eing))\s+that\s+[^.!?]{0,160}"
+            r"\b(?:attributable|reflect\s+true|free\s+from|unbiased|no\s+confounding)\b"
+            r"|\b(?:effectively|completely|fully|entirely)\s+"
+            r"(?:isolat\w*|eliminat\w*|remov\w*|exclud\w*)\s+[^.!?]{0,100}"
+            r"\b(?:confound\w*|noise|bias\w*|contamination|background)\b",
+            re.I,
+        )
+        for section in inventory.values():
+            for key, value in section["blocks"].items():
+                if not isinstance(value, str) or key in section.get("codeBlocks", []):
+                    continue
+                for sentence in sentences(value):
+                    match = overconfidence.search(sentence)
+                    if match and not re.search(
+                        r"\b(?:not|cannot|never|whether|unlikely)\b", sentence[:match.end()], re.I,
+                    ):
+                        findings.append(_finding(
+                            section, key, "unsupported control claim", "major",
+                            "The proposed controls may reduce confounding, but they do not guarantee "
+                            "that every observation is attributable to the studied factor. Qualify this claim.",
+                            sentence,
+                        ))
+                        break
+
     # Specialized methods named in a heading must appear in the section they introduce.
     specialized = {
         "trigonometry": r"trigonometr\w*|sine|cosine|tangent|sin|cos|tan",
@@ -615,7 +641,38 @@ def _validate_reviews(answer, requested, sources, d, analysis):
                     severity, message, proof,
                 ))
             checked_claims = []
+            expanded_claims = []
             for claim in claims:
+                citation_value = claim.get("citation") if isinstance(claim, dict) else None
+                if isinstance(citation_value, list) and all(
+                    type(c) in (str, int) for c in citation_value
+                ):
+                    citation_text = ", ".join(str(c) for c in citation_value)
+                else:
+                    citation_text = str(citation_value or "")
+                grouped = re.fullmatch(r"\[?\s*(\d+(?:\s*,\s*\d+)+)\s*\]?", citation_text)
+                if grouped and claim.get("basis") == "published" and isinstance(claim.get("quote"), str):
+                    numbers = list(dict.fromkeys(re.findall(r"\d+", grouped[1])))
+                    attributed = {}
+                    position = 0
+                    quote_text = claim["quote"]
+                    for marker in re.finditer(r"\[(\d+)\]", quote_text):
+                        part = quote_text[position:marker.start()].strip()
+                        attributed.setdefault(marker[1], []).append(part)
+                        position = marker.end()
+                    # Split only when every citation has its own explicitly attributed quotation.
+                    if (
+                        set(attributed) == set(numbers)
+                        and not quote_text[position:].strip(" .")
+                        and all(all(len(p) >= 12 for p in attributed[n]) for n in numbers)
+                    ):
+                        for n in numbers:
+                            expanded_claims.append(dict(
+                                claim, citation=n, quote=" ... ".join(attributed[n]),
+                            ))
+                        continue
+                expanded_claims.append(claim)
+            for claim in expanded_claims:
                 if not isinstance(claim, dict):
                     raise ValueError("invalid claim record")
                 block = str(claim.get("block") or "")
