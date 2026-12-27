@@ -1,0 +1,170 @@
+import os, sys, json, time, logging, tempfile, traceback
+from pathlib import Path
+
+repo = Path(sys.argv[1]).resolve()
+root = Path(sys.argv[2]).resolve()
+cases = sys.argv[3].split(",")
+sys.path.insert(0, str(repo))
+os.chdir(repo)
+root.mkdir(parents=True, exist_ok=True)
+tmp = root / "data"
+tmp.mkdir(exist_ok=True)
+os.environ.update(PORTAL_DATA_DIR=str(tmp), PORTAL_DB_PATH=str(tmp/"fixture.db"), ENABLE_STUDENT_TOOLS="true", PYTHONIOENCODING="utf-8")
+# Keep signatures valid when separate verification processes resume saved checkpoints.
+import secrets
+_secret_file = Path(r"C:\tmp\srit-v15\verification-session-secret")
+if not os.environ.get("PORTAL_SESSION_SECRET") and not os.environ.get("ADMIN_SECRET"):
+    if not _secret_file.exists():
+        _secret_file.write_text(secrets.token_hex(32), encoding="utf8")
+    os.environ["PORTAL_SESSION_SECRET"] = _secret_file.read_text(encoding="utf8").strip()
+key = os.environ.get("GEMINI_API_KEY", "")
+
+class Redact(logging.Filter):
+    def filter(self, record):
+        if key:
+            record.msg = record.getMessage().replace(key, "[REDACTED]")
+            record.args = ()
+        return True
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s",
+                    handlers=[logging.StreamHandler(sys.stdout)])
+for h in logging.getLogger().handlers:
+    h.addFilter(Redact())
+logging.getLogger("httpx").setLevel(logging.WARNING)
+
+from scripts import verify_assignment_pdfs as v
+from portal import ai_provider
+
+original_post_gemini = ai_provider._post_gemini_generate
+async def traced_gemini(client, base_url, model, api_key, body):
+    started = time.time()
+    kind = "search" if body.get("tools") else "text"
+    try:
+        r = await original_post_gemini(client, base_url, model, api_key, body)
+        print(f"API {time.strftime('%H:%M:%S')} {model} {kind} {r.status_code} {time.time()-started:.1f}s", flush=True)
+        if r.status_code == 200 and kind == "text":
+            try:
+                system = body.get("systemInstruction") or body.get("system_instruction") or {}
+                prompt = json.dumps(system, ensure_ascii=False)[:500]
+                text = ai_provider._extract_gemini_text(r.json())
+                record = dict(time=time.strftime("%H:%M:%S"), model=model, seconds=round(time.time()-started,2), prompt=prompt, response=text)
+                line=json.dumps(record,ensure_ascii=False)
+                if key: line=line.replace(key,"[REDACTED]")
+                with (root/"model-responses.jsonl").open("a",encoding="utf8") as f: f.write(line+"\n")
+            except Exception as exc:
+                print("trace error",type(exc).__name__,flush=True)
+        if r.status_code == 200 and kind == "text":
+            try:
+                c = r.json().get("candidates", [{}])[0]
+                if not ai_provider._valid_gemini_object(r):
+                    text = ai_provider._extract_gemini_text(r.json())
+                    with (root / "invalid-responses.txt").open("a", encoding="utf-8") as f:
+                        f.write(f"\n=== {model} {c.get('finishReason')} ===\n" + text.replace(key, "[REDACTED]") + "\n")
+            except Exception:
+                pass
+        return r
+    except BaseException as e:
+        print(f"API {time.strftime('%H:%M:%S')} {model} {kind} {type(e).__name__} {time.time()-started:.1f}s", flush=True)
+        raise
+ai_provider._post_gemini_generate = traced_gemini
+
+import subprocess, hashlib, shutil
+from portal.pdf_engine import checkpoints
+
+shared = Path(r"C:\tmp\srit-v15\checkpoints")
+shared.mkdir(exist_ok=True)
+original_init = checkpoints.Job.__init__
+original_save = checkpoints.Job.save
+active_case = [None]
+
+def resume_init(self, job_id, inputs, force=False):
+    original_init(self, job_id, inputs, force)
+    case = active_case[0]
+    if case and not self.data and not force:
+        saved = shared / (case + ".json")
+        if saved.exists():
+            state = json.loads(saved.read_text())
+            if state.get("input") == self.key:
+                self.data = state["outputs"]
+                print("RESUMED", case, len(self.data), "checkpoints", flush=True)
+
+def resume_save(self):
+    original_save(self)
+    case = active_case[0]
+    if case:
+        shutil.copyfile(self.path, shared / (case + ".json"))
+
+checkpoints.Job.__init__ = resume_init
+checkpoints.Job.save = resume_save
+
+commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+diff = subprocess.check_output(["git", "diff", "HEAD"], cwd=repo)
+untracked = subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard"], cwd=repo, text=True).splitlines()
+h = hashlib.sha256(diff)
+for name in sorted(untracked):
+    f = repo / name
+    if f.is_file():
+        h.update(name.encode())
+        h.update(f.read_bytes())
+(root / "revision.json").write_text(json.dumps({
+    "commit": commit,
+    "workingTreeDirty": bool(diff or untracked),
+    "workingTreeChangesSha256": h.hexdigest() if diff or untracked else None,
+    "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+}, indent=2), encoding="utf8")
+
+from fastapi.testclient import TestClient
+
+custom = root / "custom.json"
+if custom.exists():
+    from scripts import assignment_fixtures
+    for name, c in json.loads(custom.read_text(encoding="utf-8")).items():
+        v.EXTRA_CASES[name] = (c["kind"], name, c["pages"], c["course"], c.get("mode","title"), c.get("notes",""))
+        assignment_fixtures.TOPICS[name] = {"topic": c["topic"]}
+
+orig_post = TestClient.post
+counter = [0]
+def post(self, url, *args, **kwargs):
+    started = time.time()
+    r = orig_post(self, url, *args, **kwargs)
+    if str(url).endswith("/render-pdf"):
+        counter[0] += 1
+        idx = counter[0] - 1
+        name = cases[idx] if idx < len(cases) else str(idx)
+        try:
+            data = r.json()
+        except Exception:
+            data = {"text": r.text}
+        text = json.dumps({"status": r.status_code, "seconds": round(time.time()-started,2), "response": data}, indent=2, ensure_ascii=False)
+        if key:
+            text = text.replace(key, "[REDACTED]")
+        (root / f"{name}-response.json").write_text(text, encoding="utf-8")
+        print("RENDER", name, r.status_code, round(time.time()-started,2), flush=True)
+    return r
+TestClient.post = post
+
+# Continue other cases if one case raises an unexpected exception.
+original_verify = v.verify
+failed = []
+for case in cases:
+    active_case[0] = case
+    print("START", case, time.strftime("%H:%M:%S"), flush=True)
+    out = root / case
+    out.mkdir(exist_ok=True)
+    counter[0] = 0
+    old_cases = cases
+    cases = [case]
+    try:
+        original_verify(out, True, [case])
+    except BaseException as e:
+        failed.append(case)
+        msg = traceback.format_exc()
+        if key:
+            msg = msg.replace(key, "[REDACTED]")
+        print(msg, flush=True)
+        (out/"error.txt").write_text(msg, encoding="utf-8")
+    finally:
+        cases = old_cases
+    print("END", case, time.strftime("%H:%M:%S"), flush=True)
+print("FAILED CASES:", failed, flush=True)
+sys.exit(1 if failed else 0)

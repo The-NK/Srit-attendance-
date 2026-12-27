@@ -2,6 +2,17 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 21 — paused for transfer to another agent
+
+The user requested a status update to continue on another agent. Latest application commit: `7c30506`. The following commit saves verification evidence in `docs/live-verification-v15/`, including exported PDFs and DOCX files, metrics, responses, failure records, regression results and compressed checkpoints. No API key or signing secret is included. Signed evidence may need to be regenerated on another machine because the original local signing secret was not transferred.
+
+- Run 15 (`072dcb2`, `C:\tmp\srit-v15\run15`) completed Bloom filters in 83.08 s: six pages in all three styles. Visual inspection of all 18 pages found readable layouts. Remaining content issues: the Benefits section truncates 0.00019587 to 0.00019 instead of rounding to 0.00020; the code uses three hash functions while the diagram and analysis use seven; the architecture diagram adds an unexplained feedback loop; several sections are brief or repetitive.
+- Run 15 continued with enzyme, tidal, heat, dijkstra and salt. Gemini returned temporary 503 errors and timeouts. Check the latest process state before starting another run on the same machine.
+- Five of ten live cases have produced exports: bridge (run 7), printing (run 8), lichens (run 9), Bayes (run 14) and Bloom filters (run 15). Printing, lichens and Bayes still have known content defects; the bridge also has some repetitive prose.
+- Remaining cases without exports: tidal turbine, heat transfer, Dijkstra, catalase enzyme experiment and Salt March.
+- Next: finish those five cases, repair and revalidate earlier reports, run live presentation and assistant checks with `python scripts/verify_student_tools.py <path> --live`, audit every page, run the full regression and CI, and publish the final before/after scorecard. Do not merge or deploy.
+- To resume on another machine, copy `docs/live-verification-v15/runner/*.py` and `custom.json` into `C:\tmp\srit-v15\`, decompress checkpoints into `C:\tmp\srit-v15\checkpoints\`, and copy `custom.json` into a new output directory. Adjust Windows paths if needed. Command: `python -u C:\tmp\srit-v15\run.py <repo> <output> <comma-separated cases>`. Full offline regression: `python C:\tmp\srit-v15\regression.py <repo> <output>`. The last full regression, on `078b7ed`, passed all six checks.
+
 ## Milestone 20
 
 Commit `7c30506` recovers complete review responses in which the reviewer wrote a malformed statement field. Truncated responses remain rejected.

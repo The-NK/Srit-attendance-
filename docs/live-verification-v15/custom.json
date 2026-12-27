@@ -1,0 +1,72 @@
+{
+  "tidal": {
+    "kind": "mini",
+    "pages": 12,
+    "course": "Renewable Energy",
+    "mode": "title",
+    "topic": "Tidal Stream Turbines for Coastal Energy Generation"
+  },
+  "bloom": {
+    "kind": "caseStudy",
+    "pages": 6,
+    "course": "Computer Science",
+    "mode": "title",
+    "topic": "Bloom Filters for Detecting Duplicate Web Crawler URLs"
+  },
+  "lichen": {
+    "kind": "caseStudy",
+    "pages": 6,
+    "course": "Biology",
+    "mode": "topic",
+    "topic": "Lichens as bioindicators of urban air pollution",
+    "notes": "Propose a repeatable field study with control sites. Explain confounding variables and sampling limitations. No field measurements have been collected."
+  },
+  "printing": {
+    "kind": "seminar",
+    "pages": 9,
+    "course": "History",
+    "mode": "topic",
+    "topic": "The spread of movable type printing in fifteenth-century Europe",
+    "notes": "Compare the roles of commercial printers, religious institutions and readers. Use qualitative historical analysis and distinguish contemporary evidence from later interpretations."
+  },
+  "heat": {
+    "kind": "mini",
+    "pages": 14,
+    "course": "Mechanical Engineering",
+    "mode": "title",
+    "topic": "Heat Transfer through Composite Building Walls: Thermal Resistance, Heat Loss and the Effect of Insulation Thickness",
+    "notes": ""
+  },
+  "dijkstra": {
+    "kind": "caseStudy",
+    "pages": 8,
+    "course": "Computer Science",
+    "mode": "title",
+    "topic": "Dijkstra's Algorithm for Shortest Paths in Weighted Graphs",
+    "notes": ""
+  },
+  "bayes": {
+    "kind": "caseStudy",
+    "pages": 7,
+    "course": "Probability and Statistics",
+    "mode": "topic",
+    "topic": "Bayes theorem and diagnostic testing",
+    "notes": "Use an illustrative population of 10000 people. Assume prevalence 2%, sensitivity 95% and false-positive rate 10%. These are hypothetical assumptions. Include a table and explain why a positive test does not imply certainty."
+  },
+  "enzyme": {
+    "kind": "caseStudy",
+    "pages": 9,
+    "course": "Biology",
+    "mode": "title",
+    "topic": "Proposed Experiment on the Effect of Temperature on Catalase Activity",
+    "notes": ""
+  },
+  "salt": {
+    "kind": "seminar",
+    "pages": 9,
+    "course": "History",
+    "mode": "topic",
+    "topic": "The Salt March and civil disobedience in India in 1930",
+    "notes": ""
+  }
+}

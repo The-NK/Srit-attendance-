@@ -1,0 +1,1139 @@
+{
+  "bayes-modern": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 92.2,
+      "3": 92.7,
+      "4": 92.6,
+      "5": 87.7,
+      "6": 92.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 29.07,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.21,
+        "band_coverage_pct": 71.73,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.67,
+        "band_coverage_pct": 73.26,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.58,
+        "band_coverage_pct": 71.45,
+        "largest_internal_gap_pt": 23.4
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 87.69,
+        "band_coverage_pct": 51.6,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.97,
+        "band_coverage_pct": 57.66,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 32.41,
+        "largest_internal_gap_pt": 258.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 7.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "12 calculations or worked formulas were recomputed; 14 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 7.2,
+          "status": "assessed",
+          "findings": [
+            "No reference has a retrieved passage recorded by the server.",
+            "2 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.1,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 87.69,
+        "ordinary_body_avg_span_pct": 91.29,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Provides a sound explanation of Bayes theorem in diagnostics, correctly citing source 1 for the mathematical relation.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Formally, the theorem is expressed as P(A|B) = P(B|A) P(A) / P(B), where each probability term represents a dimensionless ratio bounded between zero and one, establishing a rigorous foundation for conditional reasoning in clinical evaluations.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Bayes' theorem: P(A|B) = P(B|A) P(A) / P(B)"
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Methodology accurately presents Bayes theorem and references source 1 appropriately.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The foundational relationship defines the posterior probability of an event A given condition B in terms of the prior probability P(A), the likelihood P(B|A), and the marginal probability P(B).",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Bayes' theorem: P(A|B) = P(B|A) P(A) / P(B)"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a clear introduction to diagnostic screening and the application of Bayes' theorem.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "A diagnostic test result does not exist in a vacuum; its clinical significance is intrinsically linked to the underlying prevalence of the condition within the population.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Bayes' theorem provides the essential mathematical framework for adjusting the probability of a hypothesis in light of new evidence.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "The overview correctly sets the hypothetical parameters for the case study analysis.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "This analysis uses an illustrative population of 10,000 individuals to quantify diagnostic outcomes.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "2.3",
+              "claim": "The assumptions include a disease prevalence of 2 percent, a sensitivity of 95 percent, and a false-positive rate of 10 percent.",
+              "basis": "user-supplied",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objectives are clearly stated and align with the research question.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this quantitative evaluation is to establish the precise mathematical relationship between test accuracy metrics and the positive predictive value in clinical diagnostics.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.1",
+              "claim": "By applying Bayes' theorem, this evaluation quantifies the positive predictive value to demonstrate why a positive test result does not imply absolute certainty.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The scope, parameters, and calculations are consistent with the provided model.",
+          "claims": [
+            {
+              "block": "3.8",
+              "claim": "Number of diseased individuals: D = N \u00d7 p = 10000 \u00d7 0.02 = 200.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.8",
+              "claim": "Positive predictive value: PPV = TP / (TP + FP) = 190 / (190 + 980) = 0.16239.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.4": {
+          "verdict": "pass",
+          "assessment": "The methodology results correctly reproduce the calculated illustrative data.",
+          "claims": [
+            {
+              "block": "4.5",
+              "claim": "Using an illustrative population of N = 10000 individuals, a disease prevalence p = 0.02, a test sensitivity sens = 0.95, and a false-positive rate fpr = 0.1, the number of diseased individuals is calculated as D = N \u00d7 p = 10000 \u00d7 0.02 = 200.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "True positives are derived as TP = D \u00d7 sens = 200 \u00d7 0.95 = 190.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "The computation of the false positives and PPV is mathematically accurate.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "False positives are computed from the healthy population as FP = (N - D) \u00d7 fpr = (10000 - 200) \u00d7 0.1 = 980.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "The positive predictive value is then calculated as PPV = TP / (TP + FP) = 190 / (190 + 980) = 0.16239, confirming that a positive test does not imply diagnostic certainty.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes the diagnostic challenge and provides appropriate mitigation strategies aligned with the case study parameters.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "A primary diagnostic challenge is the base rate fallacy, where clinicians and patients incorrectly equate test sensitivity with the positive predictive value.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "In this scenario, 980 false positives overwhelm the 190 true positives, leading to a positive predictive value of only 0.16239.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "To mitigate this challenge, clinical protocols must incorporate stratified risk screening, confirmatory secondary testing, and mandatory pre-test probability assessments before ordering broad diagnostic panels.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "The conclusion correctly synthesizes the findings and acknowledges the model limitations mentioned in the scope.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "This case study confirms that the post-test probability of disease is heavily constrained by the base rate of the target condition.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "The inherent sensitivity of the model to the false-positive rate highlights the limitations of applying population-wide screening without stratification.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "OpenStax, Introductory Statistics.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Bayes' theorem: P(A|B) = P(B|A) P(A) / P(B)",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        }
+      },
+      "contentHash": "1e036fcd2c760be61031f66ae4f88f3e1ac0c7107e76f5eb569dac5d798ca988",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "bayes-modern.docx",
+    "sha256": "6bd2ade2ae9462caa4e3f96d62d681b410fa09ed22dd36ea9b87c743dd6f1b66",
+    "bookmarks": 7,
+    "links": 0
+  },
+  "bayes-classic": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 94.4,
+      "3": 94.4,
+      "4": 96.7,
+      "5": 87.1,
+      "6": 93.4
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.0,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.42,
+        "band_coverage_pct": 69.86,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 94.35,
+        "band_coverage_pct": 71.37,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 96.68,
+        "band_coverage_pct": 71.64,
+        "largest_internal_gap_pt": 34.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 87.1,
+        "band_coverage_pct": 46.37,
+        "largest_internal_gap_pt": 36.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 93.45,
+        "band_coverage_pct": 56.03,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 31.36,
+        "largest_internal_gap_pt": 274.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 7.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "12 calculations or worked formulas were recomputed; 14 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 7.2,
+          "status": "assessed",
+          "findings": [
+            "No reference has a retrieved passage recorded by the server.",
+            "2 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.1,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 87.1,
+        "ordinary_body_avg_span_pct": 93.14,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Provides a sound explanation of Bayes theorem in diagnostics, correctly citing source 1 for the mathematical relation.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Formally, the theorem is expressed as P(A|B) = P(B|A) P(A) / P(B), where each probability term represents a dimensionless ratio bounded between zero and one, establishing a rigorous foundation for conditional reasoning in clinical evaluations.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Bayes' theorem: P(A|B) = P(B|A) P(A) / P(B)"
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Methodology accurately presents Bayes theorem and references source 1 appropriately.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The foundational relationship defines the posterior probability of an event A given condition B in terms of the prior probability P(A), the likelihood P(B|A), and the marginal probability P(B).",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Bayes' theorem: P(A|B) = P(B|A) P(A) / P(B)"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a clear introduction to diagnostic screening and the application of Bayes' theorem.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "A diagnostic test result does not exist in a vacuum; its clinical significance is intrinsically linked to the underlying prevalence of the condition within the population.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Bayes' theorem provides the essential mathematical framework for adjusting the probability of a hypothesis in light of new evidence.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "The overview correctly sets the hypothetical parameters for the case study analysis.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "This analysis uses an illustrative population of 10,000 individuals to quantify diagnostic outcomes.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "2.3",
+              "claim": "The assumptions include a disease prevalence of 2 percent, a sensitivity of 95 percent, and a false-positive rate of 10 percent.",
+              "basis": "user-supplied",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objectives are clearly stated and align with the research question.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this quantitative evaluation is to establish the precise mathematical relationship between test accuracy metrics and the positive predictive value in clinical diagnostics.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.1",
+              "claim": "By applying Bayes' theorem, this evaluation quantifies the positive predictive value to demonstrate why a positive test result does not imply absolute certainty.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The scope, parameters, and calculations are consistent with the provided model.",
+          "claims": [
+            {
+              "block": "3.8",
+              "claim": "Number of diseased individuals: D = N \u00d7 p = 10000 \u00d7 0.02 = 200.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.8",
+              "claim": "Positive predictive value: PPV = TP / (TP + FP) = 190 / (190 + 980) = 0.16239.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.4": {
+          "verdict": "pass",
+          "assessment": "The methodology results correctly reproduce the calculated illustrative data.",
+          "claims": [
+            {
+              "block": "4.5",
+              "claim": "Using an illustrative population of N = 10000 individuals, a disease prevalence p = 0.02, a test sensitivity sens = 0.95, and a false-positive rate fpr = 0.1, the number of diseased individuals is calculated as D = N \u00d7 p = 10000 \u00d7 0.02 = 200.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "True positives are derived as TP = D \u00d7 sens = 200 \u00d7 0.95 = 190.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "The computation of the false positives and PPV is mathematically accurate.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "False positives are computed from the healthy population as FP = (N - D) \u00d7 fpr = (10000 - 200) \u00d7 0.1 = 980.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "The positive predictive value is then calculated as PPV = TP / (TP + FP) = 190 / (190 + 980) = 0.16239, confirming that a positive test does not imply diagnostic certainty.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes the diagnostic challenge and provides appropriate mitigation strategies aligned with the case study parameters.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "A primary diagnostic challenge is the base rate fallacy, where clinicians and patients incorrectly equate test sensitivity with the positive predictive value.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "In this scenario, 980 false positives overwhelm the 190 true positives, leading to a positive predictive value of only 0.16239.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "To mitigate this challenge, clinical protocols must incorporate stratified risk screening, confirmatory secondary testing, and mandatory pre-test probability assessments before ordering broad diagnostic panels.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "The conclusion correctly synthesizes the findings and acknowledges the model limitations mentioned in the scope.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "This case study confirms that the post-test probability of disease is heavily constrained by the base rate of the target condition.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "The inherent sensitivity of the model to the false-positive rate highlights the limitations of applying population-wide screening without stratification.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "OpenStax, Introductory Statistics.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Bayes' theorem: P(A|B) = P(B|A) P(A) / P(B)",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        }
+      },
+      "contentHash": "1e036fcd2c760be61031f66ae4f88f3e1ac0c7107e76f5eb569dac5d798ca988",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "bayes-classic.docx",
+    "sha256": "c5c4e06dbdcd40e3c23748388bd76f8ceaf7516b882c3b667dd55d766a4025e3",
+    "bookmarks": 7,
+    "links": 0
+  },
+  "bayes-original": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 90.7,
+      "3": 95.2,
+      "4": 97.8,
+      "5": 85.8,
+      "6": 92.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 90.66,
+        "band_coverage_pct": 67.53,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 95.23,
+        "band_coverage_pct": 71.23,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 97.81,
+        "band_coverage_pct": 73.56,
+        "largest_internal_gap_pt": 25.9
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 85.76,
+        "band_coverage_pct": 46.23,
+        "largest_internal_gap_pt": 36.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 92.11,
+        "band_coverage_pct": 55.89,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 31.25,
+        "largest_internal_gap_pt": 290.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 7.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "12 calculations or worked formulas were recomputed; 14 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 7.2,
+          "status": "assessed",
+          "findings": [
+            "No reference has a retrieved passage recorded by the server.",
+            "2 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.1,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 85.76,
+        "ordinary_body_avg_span_pct": 92.37,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 36.5,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Provides a sound explanation of Bayes theorem in diagnostics, correctly citing source 1 for the mathematical relation.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Formally, the theorem is expressed as P(A|B) = P(B|A) P(A) / P(B), where each probability term represents a dimensionless ratio bounded between zero and one, establishing a rigorous foundation for conditional reasoning in clinical evaluations.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Bayes' theorem: P(A|B) = P(B|A) P(A) / P(B)"
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Methodology accurately presents Bayes theorem and references source 1 appropriately.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The foundational relationship defines the posterior probability of an event A given condition B in terms of the prior probability P(A), the likelihood P(B|A), and the marginal probability P(B).",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Bayes' theorem: P(A|B) = P(B|A) P(A) / P(B)"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a clear introduction to diagnostic screening and the application of Bayes' theorem.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "A diagnostic test result does not exist in a vacuum; its clinical significance is intrinsically linked to the underlying prevalence of the condition within the population.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Bayes' theorem provides the essential mathematical framework for adjusting the probability of a hypothesis in light of new evidence.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "The overview correctly sets the hypothetical parameters for the case study analysis.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "This analysis uses an illustrative population of 10,000 individuals to quantify diagnostic outcomes.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "2.3",
+              "claim": "The assumptions include a disease prevalence of 2 percent, a sensitivity of 95 percent, and a false-positive rate of 10 percent.",
+              "basis": "user-supplied",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objectives are clearly stated and align with the research question.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this quantitative evaluation is to establish the precise mathematical relationship between test accuracy metrics and the positive predictive value in clinical diagnostics.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.1",
+              "claim": "By applying Bayes' theorem, this evaluation quantifies the positive predictive value to demonstrate why a positive test result does not imply absolute certainty.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The scope, parameters, and calculations are consistent with the provided model.",
+          "claims": [
+            {
+              "block": "3.8",
+              "claim": "Number of diseased individuals: D = N \u00d7 p = 10000 \u00d7 0.02 = 200.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.8",
+              "claim": "Positive predictive value: PPV = TP / (TP + FP) = 190 / (190 + 980) = 0.16239.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.4": {
+          "verdict": "pass",
+          "assessment": "The methodology results correctly reproduce the calculated illustrative data.",
+          "claims": [
+            {
+              "block": "4.5",
+              "claim": "Using an illustrative population of N = 10000 individuals, a disease prevalence p = 0.02, a test sensitivity sens = 0.95, and a false-positive rate fpr = 0.1, the number of diseased individuals is calculated as D = N \u00d7 p = 10000 \u00d7 0.02 = 200.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "True positives are derived as TP = D \u00d7 sens = 200 \u00d7 0.95 = 190.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "The computation of the false positives and PPV is mathematically accurate.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "False positives are computed from the healthy population as FP = (N - D) \u00d7 fpr = (10000 - 200) \u00d7 0.1 = 980.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "The positive predictive value is then calculated as PPV = TP / (TP + FP) = 190 / (190 + 980) = 0.16239, confirming that a positive test does not imply diagnostic certainty.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes the diagnostic challenge and provides appropriate mitigation strategies aligned with the case study parameters.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "A primary diagnostic challenge is the base rate fallacy, where clinicians and patients incorrectly equate test sensitivity with the positive predictive value.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "In this scenario, 980 false positives overwhelm the 190 true positives, leading to a positive predictive value of only 0.16239.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "To mitigate this challenge, clinical protocols must incorporate stratified risk screening, confirmatory secondary testing, and mandatory pre-test probability assessments before ordering broad diagnostic panels.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "The conclusion correctly synthesizes the findings and acknowledges the model limitations mentioned in the scope.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "This case study confirms that the post-test probability of disease is heavily constrained by the base rate of the target condition.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "The inherent sensitivity of the model to the false-positive rate highlights the limitations of applying population-wide screening without stratification.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "OpenStax, Introductory Statistics.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Bayes' theorem: P(A|B) = P(B|A) P(A) / P(B)",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        }
+      },
+      "contentHash": "1e036fcd2c760be61031f66ae4f88f3e1ac0c7107e76f5eb569dac5d798ca988",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "bayes-original.docx",
+    "sha256": "63603c10099e813c3b94ccb5c1002579a562113b1db6aa32d9d50523cccbfb17",
+    "bookmarks": 7,
+    "links": 0
+  }
+}

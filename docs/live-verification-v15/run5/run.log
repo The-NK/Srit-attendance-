@@ -1,0 +1,5 @@
+START truss 06:10:44
+RESUMED truss 58 checkpoints
+RENDER truss 422 0.05
+END truss 06:10:45
+FAILED CASES: ['truss']

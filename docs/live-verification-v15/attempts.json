@@ -1,0 +1,688 @@
+[
+  {
+    "run": "run1",
+    "case": "truss",
+    "commit": null,
+    "status": 422,
+    "seconds": 69.26,
+    "exported": false,
+    "error": {
+      "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Provide a complete planar truss analysis with joints, supports, loads and members.",
+      "error": {
+        "category": "invalid-input",
+        "code": "HTTP_422",
+        "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Provide a complete planar truss analysis with joints, supports, loads and members.",
+        "nextAction": "Correct the submitted information and try again.",
+        "retryable": false,
+        "reference": "423d3e8d6226"
+      }
+    }
+  },
+  {
+    "run": "run2",
+    "case": "truss",
+    "commit": null,
+    "status": 422,
+    "seconds": 83.39,
+    "exported": false,
+    "error": {
+      "detail": "Page group 7: A chart value is absent from its supporting page prose.",
+      "error": {
+        "category": "invalid-input",
+        "code": "HTTP_422",
+        "message": "Page group 7: A chart value is absent from its supporting page prose.",
+        "nextAction": "Correct the submitted information and try again.",
+        "retryable": false,
+        "reference": "b2ccab9276fd"
+      }
+    }
+  },
+  {
+    "run": "run3",
+    "case": "truss",
+    "commit": "6f55654beb06b6cedc131b9cc1ae5017c77d47f3",
+    "status": 422,
+    "seconds": 65.36,
+    "exported": false,
+    "error": {
+      "detail": "Table column widths must fit the printable area.",
+      "error": {
+        "category": "invalid-input",
+        "code": "HTTP_422",
+        "message": "Table column widths must fit the printable area.",
+        "nextAction": "Correct the submitted information and try again.",
+        "retryable": false,
+        "reference": "2b9d15777de5"
+      }
+    }
+  },
+  {
+    "run": "run4",
+    "case": "truss",
+    "commit": "5ec25587a075f9eb3ddcbfc38f9d7742ed6fecf7",
+    "status": 503,
+    "seconds": 105.7,
+    "exported": false,
+    "error": {
+      "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s5.0: claim excerpt is not present in the reviewed block; s6.4: citation review missing for block 6.5: 4; s6.7: citation review missing for block 6.8: 4; s7.0: citation review missing for block 7.1: 4; s7.6: citation review missing for block 7.7: 4 Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s5.0: claim excerpt is not present in the reviewed block; s6.4: citation review missing for block 6.5: 4; s6.7: citation review missing for block 6.8: 4; s7.0: citation review missing for block 7.1: 4; s7.6: citation review missing for block 7.7: 4",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "20875598fc2d"
+      }
+    }
+  },
+  {
+    "run": "run5",
+    "case": "truss",
+    "commit": "b44761ba7576e19b96164112dd0fbf9acf040e9f",
+    "status": 422,
+    "seconds": 0.05,
+    "exported": false,
+    "error": {
+      "detail": "Chart needs AB and its exact value and unit in source notes and prose.",
+      "error": {
+        "category": "invalid-input",
+        "code": "HTTP_422",
+        "message": "Chart needs AB and its exact value and unit in source notes and prose.",
+        "nextAction": "Correct the submitted information and try again.",
+        "retryable": false,
+        "reference": "8e031a7f584c"
+      }
+    }
+  },
+  {
+    "run": "run6",
+    "case": "truss",
+    "commit": "26fd11a460c5f43343783ad9ba5ada93abf7eb20",
+    "status": 503,
+    "seconds": 70.58,
+    "exported": false,
+    "error": {
+      "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s9.0: citation review missing for block 9.2: 2 Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s9.0: citation review missing for block 9.2: 2",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "e17482c61b01"
+      }
+    }
+  },
+  {
+    "run": "run7",
+    "case": "truss",
+    "commit": "d4473d5c2a23e60c856fe932ca683440ef0e0f4f",
+    "status": 200,
+    "seconds": 27.29,
+    "exported": true
+  },
+  {
+    "run": "run8",
+    "case": "bloom",
+    "commit": "aa39a9182bca1ab482957812182a12448c04eff3",
+    "status": 503,
+    "seconds": 29.88,
+    "exported": false,
+    "error": {
+      "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. The code example could not be executed by the restricted interpreter: use basic Python or SQLite syntax. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. The code example could not be executed by the restricted interpreter: use basic Python or SQLite syntax.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "e975a2df5a64"
+      }
+    }
+  },
+  {
+    "run": "run8",
+    "case": "lichen",
+    "commit": "aa39a9182bca1ab482957812182a12448c04eff3",
+    "status": 503,
+    "seconds": 179.4,
+    "exported": false,
+    "error": {
+      "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Results: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Results: The cited source passage does not establish this published claim.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "ba7de1c2d1ea"
+      }
+    }
+  },
+  {
+    "run": "run8",
+    "case": "printing",
+    "commit": "aa39a9182bca1ab482957812182a12448c04eff3",
+    "status": 200,
+    "seconds": 62.27,
+    "exported": true
+  },
+  {
+    "run": "run8",
+    "case": "tidal",
+    "commit": "aa39a9182bca1ab482957812182a12448c04eff3",
+    "status": 503,
+    "seconds": 18.41,
+    "exported": false,
+    "error": {
+      "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Analysis consistency check failed: Power limit check Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Analysis consistency check failed: Power limit check",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "f64ffcb408d2"
+      }
+    }
+  },
+  {
+    "run": "run9",
+    "case": "bloom",
+    "commit": "d2da64cbdcf0d8ec96399faf28310196f9338b0f",
+    "status": 422,
+    "seconds": 46.7,
+    "exported": false,
+    "error": {
+      "detail": "Quality check failed (modern): Citation(s) [7] have no matching reference (list ends at [3]).",
+      "error": {
+        "category": "invalid-input",
+        "code": "HTTP_422",
+        "message": "Quality check failed (modern): Citation(s) [7] have no matching reference (list ends at [3]).",
+        "nextAction": "Correct the submitted information and try again.",
+        "retryable": false,
+        "reference": "c6978fc643a7"
+      }
+    }
+  },
+  {
+    "run": "run9",
+    "case": "lichen",
+    "commit": "d2da64cbdcf0d8ec96399faf28310196f9338b0f",
+    "status": 200,
+    "seconds": 107.59,
+    "exported": true
+  },
+  {
+    "run": "run9",
+    "case": "tidal",
+    "commit": "d2da64cbdcf0d8ec96399faf28310196f9338b0f",
+    "status": 422,
+    "seconds": 23.58,
+    "exported": false,
+    "error": {
+      "detail": "Measured claims require a documented method, dataset and results.",
+      "error": {
+        "category": "invalid-input",
+        "code": "HTTP_422",
+        "message": "Measured claims require a documented method, dataset and results.",
+        "nextAction": "Correct the submitted information and try again.",
+        "retryable": false,
+        "reference": "f9cf280d11b4"
+      }
+    }
+  },
+  {
+    "run": "run10",
+    "case": "bloom",
+    "commit": "9b2359838c685da5d3544dbf44849b539575b813",
+    "status": 503,
+    "seconds": 31.08,
+    "exported": false,
+    "error": {
+      "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 2, 1. Introduction: The verified multi-step analysis or its results table is missing or altered. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 2, 1. Introduction: The verified multi-step analysis or its results table is missing or altered.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "f232d641fdbc"
+      }
+    }
+  },
+  {
+    "run": "run10",
+    "case": "tidal",
+    "commit": "9b2359838c685da5d3544dbf44849b539575b813",
+    "status": 503,
+    "seconds": 26.1,
+    "exported": false,
+    "error": {
+      "detail": "The generated report did not pass verification. Your completed research is saved. Display equation is not documented in the notes or verified sources: v(t) = V(mean) + Σ A(i) (ω(i) t - (i)) Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The generated report did not pass verification. Your completed research is saved. Display equation is not documented in the notes or verified sources: v(t) = V(mean) + Σ A(i) (ω(i) t - (i))",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "f6c9d635b2a4"
+      }
+    }
+  },
+  {
+    "run": "run11",
+    "case": "bayes",
+    "commit": "917abcaeb32ee0c572390c5f166c8846ce91569c",
+    "status": 503,
+    "seconds": 27.45,
+    "exported": false,
+    "error": {
+      "detail": "The generated report did not pass verification. Your completed research is saved. The revised claim changed evidence or citation markers. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The generated report did not pass verification. Your completed research is saved. The revised claim changed evidence or citation markers.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "7be49fb3add6"
+      }
+    }
+  },
+  {
+    "run": "run11",
+    "case": "bloom",
+    "commit": "917abcaeb32ee0c572390c5f166c8846ce91569c",
+    "status": 503,
+    "seconds": 62.0,
+    "exported": false,
+    "error": {
+      "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s4.7: claim excerpt is not present in the reviewed block 4.8; copy a contiguous exact excerpt without paraphrasing Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s4.7: claim excerpt is not present in the reviewed block 4.8; copy a contiguous exact excerpt without paraphrasing",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "4ae0763be0d2"
+      }
+    }
+  },
+  {
+    "run": "run11",
+    "case": "dijkstra",
+    "commit": "917abcaeb32ee0c572390c5f166c8846ce91569c",
+    "status": 503,
+    "seconds": 166.2,
+    "exported": false,
+    "error": {
+      "detail": "The generated report did not pass verification. Your completed research is saved. Display equation is not documented in the notes or verified sources: d(v) = min(d(v), d(u) + w(u, v)) Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The generated report did not pass verification. Your completed research is saved. Display equation is not documented in the notes or verified sources: d(v) = min(d(v), d(u) + w(u, v))",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "5cb4697c53b7"
+      }
+    }
+  },
+  {
+    "run": "run11",
+    "case": "tidal",
+    "commit": "917abcaeb32ee0c572390c5f166c8846ce91569c",
+    "status": 503,
+    "seconds": 56.16,
+    "exported": false,
+    "error": {
+      "detail": "The generated report did not pass verification. Your completed research is saved. Worked calculation error detected: Arithmetic mismatch: \"0.5 × 1025 × 314.16 × 0.42 × 2.1651 ^ 3 = 686290\" (exact value is 686322.01). Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The generated report did not pass verification. Your completed research is saved. Worked calculation error detected: Arithmetic mismatch: \"0.5 × 1025 × 314.16 × 0.42 × 2.1651 ^ 3 = 686290\" (exact value is 686322.01).",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "83e540278899"
+      }
+    }
+  },
+  {
+    "run": "run12",
+    "case": "bayes",
+    "commit": "c8d6fa3212d150e1b1696ff4c5eec10da666aaa2",
+    "status": 500,
+    "seconds": 4.26,
+    "exported": false,
+    "error": {
+      "detail": "The portal could not complete this operation. Retry from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "HTTP_500",
+        "message": "The portal could not complete this operation.",
+        "nextAction": "Retry from your saved work.",
+        "retryable": true,
+        "reference": "388db0bf8966"
+      }
+    }
+  },
+  {
+    "run": "run12",
+    "case": "bloom",
+    "commit": "c8d6fa3212d150e1b1696ff4c5eec10da666aaa2",
+    "status": 503,
+    "seconds": 22.42,
+    "exported": false,
+    "error": {
+      "detail": "The generated report did not pass verification. Your completed research is saved. Unsupported quantity 2 m^2. No verified evidence supports this figure. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The generated report did not pass verification. Your completed research is saved. Unsupported quantity 2 m^2. No verified evidence supports this figure.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "0dc2a6210a22"
+      }
+    }
+  },
+  {
+    "run": "run12",
+    "case": "dijkstra",
+    "commit": "c8d6fa3212d150e1b1696ff4c5eec10da666aaa2",
+    "status": 500,
+    "seconds": 3.84,
+    "exported": false,
+    "error": {
+      "detail": "The portal could not complete this operation. Retry from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "HTTP_500",
+        "message": "The portal could not complete this operation.",
+        "nextAction": "Retry from your saved work.",
+        "retryable": true,
+        "reference": "77598f3b4f18"
+      }
+    }
+  },
+  {
+    "run": "run12",
+    "case": "tidal",
+    "commit": "c8d6fa3212d150e1b1696ff4c5eec10da666aaa2",
+    "status": 503,
+    "seconds": 55.37,
+    "exported": false,
+    "error": {
+      "detail": "The generated report did not pass verification. Your completed research is saved. The verified analysis table was altered. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The generated report did not pass verification. Your completed research is saved. The verified analysis table was altered.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "2caee83f8ce7"
+      }
+    }
+  },
+  {
+    "run": "run13",
+    "case": "bayes",
+    "commit": "a68a8a13ea3cb983dbc9c6725ce52d25b248d7df",
+    "status": 503,
+    "seconds": 88.79,
+    "exported": false,
+    "error": {
+      "detail": "The generated report did not pass verification. Your completed research is saved. Empty section or orphaned heading in 6. Methodology. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The generated report did not pass verification. Your completed research is saved. Empty section or orphaned heading in 6. Methodology.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "275e86e9c544"
+      }
+    }
+  },
+  {
+    "run": "run13",
+    "case": "bloom",
+    "commit": "a68a8a13ea3cb983dbc9c6725ce52d25b248d7df",
+    "status": 503,
+    "seconds": 113.0,
+    "exported": false,
+    "error": {
+      "detail": "The generated report did not pass verification. Your completed research is saved. Gemini is checking model availability. Please retry shortly. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The generated report did not pass verification. Your completed research is saved. Gemini is checking model availability. Please retry shortly.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "c5542d620443"
+      }
+    }
+  },
+  {
+    "run": "run13",
+    "case": "dijkstra",
+    "commit": "a68a8a13ea3cb983dbc9c6725ce52d25b248d7df",
+    "status": 503,
+    "seconds": 8.39,
+    "exported": false,
+    "error": {
+      "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Unsupported operation in analysis Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Unsupported operation in analysis",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "3fd5a322d608"
+      }
+    }
+  },
+  {
+    "run": "run13",
+    "case": "enzyme",
+    "commit": "a68a8a13ea3cb983dbc9c6725ce52d25b248d7df",
+    "status": 503,
+    "seconds": 37.86,
+    "exported": false,
+    "error": {
+      "detail": "The generated report did not pass verification. Your completed research is saved. The revised claim changed evidence or citation markers. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The generated report did not pass verification. Your completed research is saved. The revised claim changed evidence or citation markers.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "e316c8c30a6e"
+      }
+    }
+  },
+  {
+    "run": "run13",
+    "case": "heat",
+    "commit": "a68a8a13ea3cb983dbc9c6725ce52d25b248d7df",
+    "status": 503,
+    "seconds": 14.86,
+    "exported": false,
+    "error": {
+      "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Use SI symbols such as kg*m/s^2 Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Use SI symbols such as kg*m/s^2",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "7b8556bdeaaf"
+      }
+    }
+  },
+  {
+    "run": "run13",
+    "case": "salt",
+    "commit": "a68a8a13ea3cb983dbc9c6725ce52d25b248d7df",
+    "status": 503,
+    "seconds": 69.7,
+    "exported": false,
+    "error": {
+      "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s1.0: claim excerpt is not present in the reviewed block 1.0; copy a contiguous exact excerpt without paraphrasing; s3.0: claim excerpt is not present in the reviewed block 3.0; copy a contiguous exact excerpt without paraphrasing Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s1.0: claim excerpt is not present in the reviewed block 1.0; copy a contiguous exact excerpt without paraphrasing; s3.0: claim excerpt is not present in the reviewed block 3.0; copy a contiguous exact excerpt without paraphrasing",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "a7cf4bfee292"
+      }
+    }
+  },
+  {
+    "run": "run13",
+    "case": "tidal",
+    "commit": "a68a8a13ea3cb983dbc9c6725ce52d25b248d7df",
+    "status": 503,
+    "seconds": 110.92,
+    "exported": false,
+    "error": {
+      "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s1.0: claim excerpt is not present in the reviewed block 1.1; copy a contiguous exact excerpt without paraphrasing; s1.3: claim excerpt is not present in the reviewed block 1.4; copy a contiguous exact excerpt without paraphrasing; s1.5: claim excerpt is not present in the reviewed block 1.6; copy a contiguous exact excerpt without paraphrasing; s1.9: claim excerpt is not present in the reviewed block 1.10; copy a contiguous exact excerpt without paraphrasing; s2.0: claim excerpt is not present in the reviewed block 2.1; copy a contiguous exact excerpt without paraphrasing Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s1.0: claim excerpt is not present in the reviewed block 1.1; copy a contiguous exact excerpt without paraphrasing; s1.3: claim excerpt is not present in the reviewed block 1.4; copy a contiguous exact excerpt without paraphrasing; s1.5: claim excerpt is not present in the reviewed block 1.6; copy a contiguous exact excerpt without paraphrasing; s1.9: claim excerpt is not present in the reviewed block 1.10; copy a contiguous exact excerpt without paraphrasing; s2.0: claim excerpt is not present in the reviewed block 2.1; copy a contiguous exact excerpt without paraphrasing",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "d6c8a9760434"
+      }
+    }
+  },
+  {
+    "run": "run14",
+    "case": "bayes",
+    "commit": "078b7eda8cb763ff90ab16748123a5f22fbe5b68",
+    "status": 200,
+    "seconds": 129.17,
+    "exported": true
+  },
+  {
+    "run": "run14",
+    "case": "bloom",
+    "commit": "078b7eda8cb763ff90ab16748123a5f22fbe5b68",
+    "status": 503,
+    "seconds": 10.82,
+    "exported": false,
+    "error": {
+      "detail": "The generated report did not pass verification. Your completed research is saved. Unsupported quantity 2 m^2. No verified evidence supports this figure. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The generated report did not pass verification. Your completed research is saved. Unsupported quantity 2 m^2. No verified evidence supports this figure.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "a8d40c2a9f1d"
+      }
+    }
+  },
+  {
+    "run": "run14",
+    "case": "dijkstra",
+    "commit": "078b7eda8cb763ff90ab16748123a5f22fbe5b68",
+    "status": 503,
+    "seconds": 149.63,
+    "exported": false,
+    "error": {
+      "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, 5. Scope: The formula for Dijkstra with a binary heap is O(E log V), not E log2(V) as a literal product of edges and log nodes; the calculation omits the vertex log factor in the complexity class.; Page 7, 8. Challenges & Solutions: Repeats the incorrect complexity formula C2 = E * log2(V) from section 4, failing to reflect the standard O((E+V) log V) or O(E + V log V) complexity.; Page 7, 9. Conclusion: The conclusion relies on the incorrect mathematical calculation identified in section 4.4 and repeated in 6.2. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, 5. Scope: The formula for Dijkstra with a binary heap is O(E log V), not E log2(V) as a literal product of edges and log nodes; the calculation omits the vertex log factor in the complexity class.; Page 7, 8. Challenges & Solutions: Repeats the incorrect complexity formula C2 = E * log2(V) from section 4, failing to reflect the standard O((E+V) log V) or O(E + V log V) complexity.; Page 7, 9. Conclusion: The conclusion relies on the incorrect mathematical calculation identified in section 4.4 and repeated in 6.2.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "d151fda739ff"
+      }
+    }
+  },
+  {
+    "run": "run14",
+    "case": "enzyme",
+    "commit": "078b7eda8cb763ff90ab16748123a5f22fbe5b68",
+    "status": 503,
+    "seconds": 88.98,
+    "exported": false,
+    "error": {
+      "detail": "The generated report did not pass verification. Your completed research is saved. Gemini is checking model availability. Please retry shortly. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The generated report did not pass verification. Your completed research is saved. Gemini is checking model availability. Please retry shortly.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "330ada8c58b1"
+      }
+    }
+  },
+  {
+    "run": "run14",
+    "case": "heat",
+    "commit": "078b7eda8cb763ff90ab16748123a5f22fbe5b68",
+    "status": 503,
+    "seconds": 288.67,
+    "exported": false,
+    "error": {
+      "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s2.0: claim excerpt is not present in the reviewed block 2.1; copy a contiguous exact excerpt without paraphrasing; s2.3: claim excerpt is not present in the reviewed block 2.4; copy a contiguous exact excerpt without paraphrasing; s2.7: claim excerpt is not present in the reviewed block 2.8; copy a contiguous exact excerpt without paraphrasing Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s2.0: claim excerpt is not present in the reviewed block 2.1; copy a contiguous exact excerpt without paraphrasing; s2.3: claim excerpt is not present in the reviewed block 2.4; copy a contiguous exact excerpt without paraphrasing; s2.7: claim excerpt is not present in the reviewed block 2.8; copy a contiguous exact excerpt without paraphrasing",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "57e64b8e5005"
+      }
+    }
+  },
+  {
+    "run": "run14",
+    "case": "salt",
+    "commit": "078b7eda8cb763ff90ab16748123a5f22fbe5b68",
+    "status": 503,
+    "seconds": 39.21,
+    "exported": false,
+    "error": {
+      "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s1.0: claim excerpt is not present in the reviewed block 1.0; copy a contiguous exact excerpt without paraphrasing Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s1.0: claim excerpt is not present in the reviewed block 1.0; copy a contiguous exact excerpt without paraphrasing",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "bea8e9e7ba55"
+      }
+    }
+  },
+  {
+    "run": "run14",
+    "case": "tidal",
+    "commit": "078b7eda8cb763ff90ab16748123a5f22fbe5b68",
+    "status": 503,
+    "seconds": 64.07,
+    "exported": false,
+    "error": {
+      "detail": "The generated report did not pass verification. Your completed research is saved. Content on page 11 is too long. Shorten it and regenerate. Retry to continue from your saved work.",
+      "error": {
+        "category": "recoverable",
+        "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+        "message": "The generated report did not pass verification. Your completed research is saved. Content on page 11 is too long. Shorten it and regenerate.",
+        "nextAction": "Retry to continue from your saved work.",
+        "retryable": true,
+        "reference": "f01a3c8b6ace"
+      }
+    }
+  },
+  {
+    "run": "run15",
+    "case": "bloom",
+    "commit": "072dcb252edf17cde2c5b1ade3b49bffa507057d",
+    "status": 200,
+    "seconds": 83.08,
+    "exported": true
+  }
+]
