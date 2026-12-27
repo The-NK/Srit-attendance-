@@ -1,3 +1,25 @@
+# Subject review milestone
+
+Local branch `subject-review`, based on main 6994a85. The earlier milestone below has since shipped on main. This milestone has not been deployed.
+Final local verification passed 149 pytest tests plus 17 subtests and 73 unittest tests (overlapping suites). One Starlette deprecation warning. JavaScript syntax and pip dependency checks passed.
+
+
+## How to verify
+
+Install requirements including Pint in the development environment. Use `python -m pytest -q tests`, `python -m unittest discover -s tests`, `node --check static/tools/assignments.js` and `python scripts/verify_assignment_pdfs.py --live /tmp/subject-live`. Live preflight currently reports no configured provider. The selected cloud instance has no attached secrets or runtime variables. Do not put credentials in this file or source control.
+
+## What to review
+
+- The outline may propose a named-variable workedFormula for an unfamiliar quantitative discipline. A restricted arithmetic interpreter checks dimensions, conversion and results and rejects unsupported syntax. Inputs are illustrative. Invalid proposals use the outline retry and missing worked steps use the existing page repair. Server recalculation also runs on edits. Existing dedicated examples still take priority.
+- The planner can route a visual intent to existing architecture, ER, state, comparison or process renderers. It cannot invent a new specialist renderer.
+- The academicReview response is separate from the legacy layout scorecard. For a fresh configured AI generation it runs a separate reading of the final plan before preview. The reviewer uses the same provider, at most two concurrent requests and a 60-second overall budget. Each content block is rated 0, 1 or 2 with reasons. The rating is five times the mean, independent of layout. Unsupported citations cap a block at 1 and detected near-repetition sets it to 0. Review does not certify submission readiness. A timeout, unverifiable passage after repair, or incomplete coverage withholds the rating. Edited and sample PDFs do not reuse the rating. Review can add provider charges and latency.
+- The UI reports flagged counts and up to two findings. Full block results are in qa.academicReview. Block ids use zero for the abstract group and one-based body group numbers, followed by the zero-based block position.
+- Verified against the published FIDVR Crossref abstract. Exact first sentence matched and replacing fifth-order with first-order failed. Tests use simulated AI responses. No independent human or second-provider review has occurred.
+
+## Known limitations
+
+Dimensional consistency does not prove physical relevance. This calculator covers named variables, products, ratios, sums, differences, squares and cubes. It does not validate every inline statement, domain assumption or existing legacy calculation. Exact text matching is limited to available Crossref abstracts for up to five DOI references. Interpretation is assessed by a model at block level and can be wrong. Non-DOI and full-text findings need human review. The academic review is advisory and does not automatically rewrite or block flagged drafts. No claim of universal coverage.
+
 # Academic evidence milestone (partial, review only)
 
 Branch `academic-evidence` starts at main 2392ab0. No deployment. This supersedes the branch and test status in the archived V10 notes below.

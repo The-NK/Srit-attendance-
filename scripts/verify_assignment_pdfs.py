@@ -229,7 +229,7 @@ def verify(root, live):
                 assert qa["ok"] and qa["pages"] == n + (kind == "seminar")
                 (root / "reports" / (name + ".pdf")).write_bytes(binary)
                 results[name] = {
-                    **qa, "academicReview": "pending independent review",
+                    **qa, "academicReview": response["qa"].get("academicReview", {"status": "unreviewed"}),
                     "source": "live" if live else "offline",
                     "sha256": hashlib.sha256(binary).hexdigest(),
                 }

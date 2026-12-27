@@ -1463,7 +1463,9 @@ def _render_binaries_sync(
         from .pdf_engine.academic import example, audit
 
         topic = d.get("input", "")
-        verify_claims(plan, d.get("notes", ""), example(topic))
+        from .pdf_engine.subject_review import validate_example
+
+        verify_claims(plan, d.get("notes", ""), example(topic) or validate_example(plan))
         audit(topic, plan)
     with pdf_lock:
         binaries = {
@@ -1678,6 +1680,16 @@ async def _render_impl(
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Could not render PDF: {str(e)[:180]}")
 
+    academic_review = {"status": "unreviewed"}
+    if used_ai and get_ai_provider_status().get("configured"):
+        from .pdf_engine.subject_review import review
+        from .pdf_engine.planner import _cached_call
+
+        _emit("Checking evidence and technical depth…", 94)
+        try:
+            academic_review = await asyncio.wait_for(review(plan, _cached_call), timeout=60)
+        except (ValueError, asyncio.TimeoutError):
+            academic_review = {"status": "incomplete"}
     _emit("Step 4/4: Saving draft & preparing preview pages…", 95)
 
     qa_warnings: list[str] = []
@@ -1794,6 +1806,7 @@ async def _render_impl(
             "page_metrics": primary_qa.get("page_metrics", []),
             "strict_fill": strict_audit,
             "scorecard": primary_scorecard,
+            "academicReview": academic_review,
             "styles": {
                 st: {
                     "ok": st_qa.get("ok", True),

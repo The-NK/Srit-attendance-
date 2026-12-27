@@ -1371,6 +1371,16 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
     con_paras: list[str] = []
     mini_units: list[list[str]] = []
     mini_abstract_table: Optional[tuple[Any, ...]] = None
+    from .subject_review import choose_figure, illustration, validate_example
+    prompt += (
+        ' Add visualIntent, a short description of the central system or process. '
+        'When the subject needs quantitative work and serverExample is empty, select a relevant law '
+        'and propose workedFormula as {"expression":"U * I","variables":{"U":{"value":12,"unit":"V"},'
+        '"I":{"value":2,"unit":"A"}},"output":"P","unit":"W","assumption":"Explain the domain and realistic assumptions"}. '
+        'Adapt symbols and law to this subject. Use only named variables with explicit * / + - and ^2 or ^3. '
+        'Use SI symbols. Do not use an electrical law outside that domain. Omit workedFormula for qualitative work. '
+        'Reserve the calculation for the body. Do not claim an experiment.'
+    )
     step2_prompt = prompt
     step2_err: Optional[Exception] = None
     for s2_try in range(2):
@@ -1397,7 +1407,13 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
                 "refs": [(f"{s}  {url}" if url else s) for s, url in src],
                 "numericEvidence": cand.get("numericEvidence", []) if isinstance(cand.get("numericEvidence"), list) else [],
             }
-            verify_claims(probe_plan, supplied_notes, teaching)
+            proposal = None if teaching else cand.get("workedFormula")
+            if not proposal and not teaching and "=" not in supplied_notes and any(
+                "show substitutions" in rule for rule in requirements
+            ):
+                raise ValueError("Supply a dimensionally checked workedFormula for the quantitative topic.")
+            generated = illustration(proposal)
+            verify_claims(probe_plan, supplied_notes, teaching or generated)
             m, abs_paras, con_paras = cand, ap, cp
             mini_units, mini_abstract_table = cand_units, cand_tbl
             step2_err = None
@@ -1415,6 +1431,11 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
         if step2_err is not None:
             raise step2_err
         raise ValueError("Incomplete AI reply. Please regenerate.")
+    if generated:
+        teaching = generated
+        notes = supplied_notes + "\n" + teaching
+        requirements.append("Justify the assumptions and explain the model limits. " + proposal["assumption"])
+        has_notes_evidence = True
     m["abstract"] = abs_paras
     m["conclusion"] = con_paras
 
@@ -1491,6 +1512,8 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
             want_eq = k == "caseStudy" and (not is_cont) and (3 in group or 5 in group)
         anchor = group.index(5) if k == "caseStudy" and 5 in group else (group.index(6) if k == "caseStudy" and 6 in group else 0)
         diag_kind = _diagram_kind_for(k, idx, group) if diagram else ""
+        if (diag_kind == "architecture" or (k == "seminar" and diag_kind == "flow" and idx == 1)) and m.get("visualIntent"):
+            diag_kind = choose_figure(str(m["visualIntent"]), diag_kind)
         if diag_kind == "architecture" and re.search(r"database|normaliz|relational schema|sql\b", title, re.I):
             diag_kind = "er"
         elif diag_kind == "architecture" and re.search(
@@ -1508,6 +1531,8 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
         ):
             diag_kind = "line"
         want_eq = want_eq and ("=" in notes or "=" in facts or "show substitutions" in " ".join(requirements))
+        if generated and idx == min(2, len(layout) - 1):
+            want_eq = True
         # Empirically calibrated A4 full-page word budgets across Modern, SRIT Classic & SRIT Original
         # (targets 88-95% genuine vertical fill across all 3 styles without overflowing Modern)
         if idx == 0 and k == "seminar":
@@ -1544,6 +1569,8 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
             "targetWords": words,
             "sectionWords": [words // len(tasks) + int(j < words % len(tasks)) for j in range(len(tasks))],
         }
+        if generated and idx == min(2, len(layout)-1):
+            spec_obj["workedExample"] = teaching
         if want_table:
             spec_obj["tablePurpose"] = _table_purpose_for(k, group, tasks, has_worked)
         if has_worked:
@@ -1587,6 +1614,10 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
 
     # Keep compact 2-page batches (~1,000 output tokens, ~5-10s) so Gemini emits crisp, well-formed JSON every time
     batch_size = 2
+    if generated:
+        instruction += (" On the page marked workedExample, include the word illustrative and all inputs and "
+                        "the result verbatim with units in prose. Copy the formula verbatim. Show substitution and limitations. "
+                        "Cite the relevant law. Do not invent additional numeric evidence.")
     batches = [specs[start : start + batch_size] for start in range(0, len(layout), batch_size)]
     all_pages_overview = [{"pageId": sp["pageId"], "role": sp["role"], "requirements": sp["requirements"]} for sp in specs]
     instruction += (
@@ -1654,6 +1685,11 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
                 if not tbl:
                     return "missing or malformed required table"
                 probe_blocks.append(tbl)
+            if sp.get("workedExample"):
+                try:
+                    validate_example(dict(body=[("", "", probe_blocks)], workedFormula=proposal))
+                except ValueError as exc:
+                    return str(exc)
             probe_ev = obj.get("numericEvidence", []) if isinstance(obj.get("numericEvidence"), list) else []
             try:
                 verify_claims(
@@ -1901,6 +1937,9 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
                         "AI-generated measured performance evidence is not authorized; provide real experiment results."
                     )
                 evidence.append(record)
+    if generated:
+        plan["workedFormula"] = proposal
+        validate_example(plan)
     plan["numericEvidence"] = evidence
     rebalance_adjacent_pages(plan, k)
     verify_claims(plan, supplied_notes, teaching)

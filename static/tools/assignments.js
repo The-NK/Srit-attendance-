@@ -902,7 +902,12 @@
       const qaWarns = (data.qa && Array.isArray(data.qa.warnings) && data.qa.warnings.length)
         ? ` Note: ${data.qa.warnings.join(' ')}`
         : '';
-      setFormStatus(`All three styles passed automated PDF checks.${qaWarns} Review every page, details, and citations before submitting.`, false);
+      const review = data.qa?.academicReview;
+      const reviewText = review?.status === 'automated'
+        ? `AI evidence review ${review.rubricScore}/10. ${review.flagged} blocks need review. ` +
+          Object.values(review.ledger).filter(row => row.level < 2).slice(0, 2).map(row => row.finding).join(' ')
+        : 'Academic content has not been independently verified.';
+      setFormStatus(`All three styles passed automated PDF checks. ${reviewText}${qaWarns} Review every page, details, and citations before submitting.`, false);
     } catch (err) {
       if (err && err.name === 'AbortError') return;
       if (myVersion !== renderVersion) return;
