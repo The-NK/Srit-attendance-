@@ -892,6 +892,28 @@ def _statement_index(section):
     return index
 
 
+_NO_CLAIM = "no claim was reviewed"
+
+
+def review_retry_prompt(error=""):
+    if not error:
+        return REVIEW_PROMPT
+    prompt = (
+        REVIEW_PROMPT
+        + "\nThe previous review was incomplete. Correct these problems: " + error[:1200]
+        + "\nFor each claim, select the corresponding statement ID from statementIndex "
+        "and return it in the statement field. Include a separate claim for every required citation."
+    )
+    if _NO_CLAIM in error:
+        prompt += (
+            "\nAn empty claims list is not a review. For every section named above, return at least one "
+            "claim for each of its main statements: basis published for cited statements, foundational "
+            "for standard subject knowledge, scope for the report's own aims, structure or method, and "
+            "illustrative, proposed or computed where those apply."
+        )
+    return prompt
+
+
 def _validate_reviews(answer, requested, sources, d, analysis, interpretive=False):
     reviews = answer.get("reviews") if isinstance(answer, dict) else None
     if not isinstance(reviews, dict):
@@ -1118,7 +1140,7 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                         + ", ".join(sorted(cited - reviewed))
                     )
             if not claims and not findings:
-                raise ValueError("no claim was reviewed")
+                raise ValueError(_NO_CLAIM)
             blocking = any(f["severity"] in BLOCKING for f in findings)
             if verdict == "fail" and not blocking:
                 raise ValueError("failed review has no critical or major finding")
@@ -1231,13 +1253,7 @@ async def review_sections(plan, d, call, selected=None):
                     ),
                     codeExecution=code_results,
                 )
-                prompt = REVIEW_PROMPT
-                if error:
-                    prompt += (
-                        "\nThe previous review was incomplete. Correct these problems: " + error[:1200]
-                        + "\nFor each claim, select the corresponding statement ID from statementIndex "
-                        "and return it in the statement field. Include a separate claim for every required citation."
-                    )
+                prompt = review_retry_prompt(error)
                 try:
                     answer = await call(prompt, payload)
                     valid, errors = _validate_reviews(answer, remaining, sources, d, analysis, interpretive)
