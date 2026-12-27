@@ -11,6 +11,7 @@ from unittest.mock import AsyncMock, patch
 from portal import ai_provider
 from portal.pdf_engine import planner
 from portal.pdf_engine.academic import audit as academic_audit, graph
+from portal.pdf_engine.graphics import architecture_route_conflicts, architecture_routes
 from portal.pdf_engine.quality_gate import audit_pdf_bytes, figure_fit_problem
 from portal.pdf_engine.report import STYLES, render as render_pdf_bytes
 
@@ -100,6 +101,38 @@ class TestV11ArchitectureGraphContract(unittest.TestCase):
         g = graph(data)
         self.assertEqual(len(g["edges"]), 3)
         self.assertIsNone(figure_fit_problem("architecture", g))
+        self.assertEqual(architecture_route_conflicts(g), [])
+
+    def test_complex_architecture_routes_avoid_unrelated_boxes(self):
+        nodes = [{"id": f"stage_{i}", "label": f"Stage {i + 1}"} for i in range(8)]
+        edges = [
+            {"from": f"stage_{i}", "to": f"stage_{i + 1}", "type": "power" if i < 2 else "data"}
+            for i in range(7)
+        ]
+        edges.extend(
+            [
+                {"from": "stage_7", "to": "stage_0", "type": "feedback"},
+                {"from": "stage_0", "to": "stage_5", "type": "data"},
+                {"from": "stage_2", "to": "stage_6", "type": "data"},
+            ]
+        )
+        g = graph({"title": "8-Stage Control Architecture", "nodes": nodes, "edges": edges})
+        self.assertEqual(architecture_route_conflicts(g), [])
+        routes = {(r["from"], r["to"]): r["points"] for r in architecture_routes(g)}
+        stage1_to_6 = routes[("stage_0", "stage_5")]
+        stage3_to_7 = routes[("stage_2", "stage_6")]
+        vertical_xs = {
+            round(stage1_to_6[0][0], 1),
+            round(stage1_to_6[-1][0], 1),
+            round(stage3_to_7[0][0], 1),
+            round(stage3_to_7[-1][0], 1),
+        }
+        self.assertEqual(len(vertical_xs), 4)
+        self.assertFalse(
+            any("crosses" in item or "overlaps" in item for item in architecture_route_conflicts(g))
+        )
+        motor = graph(_valid_named_motor_graph(with_nonadjacent=True))
+        self.assertEqual(architecture_route_conflicts(motor), [])
 
     def test_rejects_one_based_indices_without_silent_subtraction(self):
         # Exact failure class from production ("Page group 7: Invalid node index")

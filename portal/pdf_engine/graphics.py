@@ -184,6 +184,541 @@ def er_displayed_cardinality(edge: dict, coords: list[tuple[float, float]]) -> s
 
 from .checkpoints import diagram
 
+
+def _arch_clamp(val: float, lo: float, hi: float) -> float:
+    return max(lo, min(hi, val))
+
+
+def _arch_segment_hits_box(p, q, box, pad: float = 1.6) -> bool:
+    """True when an orthogonal segment enters a box interior."""
+    (x1, y1), (x2, y2) = p, q
+    bx, by, bw, bh = box
+    left, right = bx + pad, bx + bw - pad
+    bottom, top = by + pad, by + bh - pad
+    if abs(y1 - y2) < 0.45:
+        y = (y1 + y2) / 2.0
+        if not (bottom < y < top):
+            return False
+        xa, xb = sorted((x1, x2))
+        return xa < right and xb > left
+    if abs(x1 - x2) < 0.45:
+        x = (x1 + x2) / 2.0
+        if not (left < x < right):
+            return False
+        ya, yb = sorted((y1, y2))
+        return ya < top and yb > bottom
+    return False
+
+
+def _arch_point_on_segment(pt, p, q, tol: float = 1.8, interior: bool = True) -> bool:
+    """True when an orthogonal point lies on a segment, optionally excluding endpoints."""
+    x, y = pt
+    (x1, y1), (x2, y2) = p, q
+    if abs(y1 - y2) < 0.45 and abs(y - ((y1 + y2) / 2.0)) <= tol:
+        xa, xb = sorted((x1, x2))
+        if interior:
+            return xa + 2.4 < x < xb - 2.4
+        return xa - tol <= x <= xb + tol
+    if abs(x1 - x2) < 0.45 and abs(x - ((x1 + x2) / 2.0)) <= tol:
+        ya, yb = sorted((y1, y2))
+        if interior:
+            return ya + 2.4 < y < yb - 2.4
+        return ya - tol <= y <= yb + tol
+    return False
+
+
+def _arch_vertical_gap(a, b) -> float | None:
+    """Return the y-gap between two nearly collinear vertical segments, or None."""
+    (ax1, ay1), (ax2, ay2) = a
+    (bx1, by1), (bx2, by2) = b
+    if abs(ax1 - ax2) >= 0.45 or abs(bx1 - bx2) >= 0.45:
+        return None
+    if abs(((ax1 + ax2) / 2.0) - ((bx1 + bx2) / 2.0)) >= 3.2:
+        return None
+    a0, a1 = sorted((ay1, ay2))
+    b0, b1 = sorted((by1, by2))
+    if a1 < b0:
+        return b0 - a1
+    if b1 < a0:
+        return a0 - b1
+    return 0.0
+
+
+def _arch_ortho_cross(p, q, op, oq, eps: float = 1.2) -> bool:
+    """True when one horizontal and one vertical segment cross in both interiors."""
+    (x1, y1), (x2, y2) = p, q
+    (ox1, oy1), (ox2, oy2) = op, oq
+    h_seg = abs(y1 - y2) < 0.45 and abs(x1 - x2) >= 0.45
+    v_seg = abs(x1 - x2) < 0.45 and abs(y1 - y2) >= 0.45
+    oh_seg = abs(oy1 - oy2) < 0.45 and abs(ox1 - ox2) >= 0.45
+    ov_seg = abs(ox1 - ox2) < 0.45 and abs(oy1 - oy2) >= 0.45
+    if h_seg and ov_seg:
+        hx1, hx2, hy = x1, x2, (y1 + y2) / 2.0
+        vx, vy1, vy2 = (ox1 + ox2) / 2.0, oy1, oy2
+    elif v_seg and oh_seg:
+        hx1, hx2, hy = ox1, ox2, (oy1 + oy2) / 2.0
+        vx, vy1, vy2 = (x1 + x2) / 2.0, y1, y2
+    else:
+        return False
+    xa, xb = sorted((hx1, hx2))
+    ya, yb = sorted((vy1, vy2))
+    return xa + eps < vx < xb - eps and ya + eps < hy < yb - eps
+
+
+def _arch_collinear_overlap(p, q, op, oq, min_len: float = 3.0) -> bool:
+    """True when two orthogonal segments share a collinear interior span."""
+    (x1, y1), (x2, y2) = p, q
+    (ox1, oy1), (ox2, oy2) = op, oq
+    if abs(y1 - y2) < 0.45 and abs(oy1 - oy2) < 0.45 and abs(((y1 + y2) / 2.0) - ((oy1 + oy2) / 2.0)) < 0.8:
+        a0, a1 = sorted((x1, x2))
+        b0, b1 = sorted((ox1, ox2))
+        return min(a1, b1) - max(a0, b0) > min_len
+    if abs(x1 - x2) < 0.45 and abs(ox1 - ox2) < 0.45 and abs(((x1 + x2) / 2.0) - ((ox1 + ox2) / 2.0)) < 0.8:
+        a0, a1 = sorted((y1, y2))
+        b0, b1 = sorted((oy1, oy2))
+        return min(a1, b1) - max(a0, b0) > min_len
+    return False
+
+
+def _arch_routes_interfere(a_pts, b_pts) -> bool:
+    for p, q in zip(a_pts, a_pts[1:]):
+        for op, oq in zip(b_pts, b_pts[1:]):
+            if _arch_ortho_cross(p, q, op, oq) or _arch_collinear_overlap(p, q, op, oq):
+                return True
+    return False
+
+
+def architecture_layout(norm: dict) -> dict:
+    """Place 3-8 named architecture nodes on a coordinate-free two-row grid."""
+    nodes = norm["nodes"]
+    edges = norm["edges"]
+    n = len(nodes)
+    ids_orig = [nd["id"] for nd in nodes]
+
+    def _layout_cost(order_ids):
+        cols_c = 3 if n <= 3 else (n + 1) // 2
+        pos_map = {nid: (0, i) if n <= 3 else (i // cols_c, i % cols_c) for i, nid in enumerate(order_ids)}
+        cost = 0
+        for e in edges:
+            r1, c1 = pos_map[e["from"]]
+            r2, c2 = pos_map[e["to"]]
+            dist = abs(r1 - r2) + abs(c1 - c2)
+            cost += dist * (2 if dist > 1 else 1)
+            if e["type"] in ("power", "data") and r1 == r2 and c2 < c1:
+                cost += 1
+        return cost
+
+    fwd_in = {nid: 0 for nid in ids_orig}
+    fwd_out = {nid: [] for nid in ids_orig}
+    all_adj = {nid: [] for nid in ids_orig}
+    for e in edges:
+        all_adj[e["from"]].append(e["to"])
+        all_adj[e["to"]].append(e["from"])
+        if e["type"] in ("power", "data"):
+            fwd_in[e["to"]] += 1
+            fwd_out[e["from"]].append(e["to"])
+
+    start_id = min(ids_orig, key=lambda nid: (fwd_in[nid], -len(fwd_out[nid]), ids_orig.index(nid)))
+    bfs_order = []
+    bfs_seen = {start_id}
+    q_ord = [start_id]
+    while q_ord:
+        cur = q_ord.pop(0)
+        bfs_order.append(cur)
+        for nxt in fwd_out[cur] + all_adj[cur]:
+            if nxt not in bfs_seen:
+                bfs_seen.add(nxt)
+                q_ord.append(nxt)
+    for nid in ids_orig:
+        if nid not in bfs_seen:
+            bfs_order.append(nid)
+
+    candidates = [ids_orig, bfs_order]
+    if n >= 4:
+        cols_tmp = (n + 1) // 2
+        candidates.append(bfs_order[:cols_tmp] + list(reversed(bfs_order[cols_tmp:])))
+        candidates.append(ids_orig[:cols_tmp] + list(reversed(ids_orig[cols_tmp:])))
+
+    best_order = min(candidates, key=_layout_cost)
+    if n <= 3:
+        bw, bh = 114.0, 36.0
+        xs = [24.0, 173.0, 322.0]
+        y_row = 72.0
+        coords = {nid: (0, i, xs[i], y_row, bw, bh) for i, nid in enumerate(best_order)}
+        top_lane_base = y_row + bh + 16.0
+        bot_lane_base = y_row - 16.0
+        corridor = []
+    else:
+        cols_g = (n + 1) // 2
+        bh = 34.0
+        if cols_g == 2:
+            bw, xs = 148.0, [46.0, 266.0]
+        elif cols_g == 3:
+            bw, xs = 114.0, [21.0, 173.0, 325.0]
+        else:
+            bw, xs = 88.0, [18.0, 128.0, 238.0, 348.0]
+        y_top = 132.0
+        y_bot = 50.0
+        coords = {}
+        top_ids = best_order[:cols_g]
+        bot_ids = best_order[cols_g:]
+        for i, nid in enumerate(top_ids):
+            coords[nid] = (0, i, xs[i], y_top, bw, bh)
+        for i, nid in enumerate(bot_ids):
+            coords[nid] = (1, i, xs[i], y_bot, bw, bh)
+        top_lane_base = y_top + bh + 11.0
+        bot_lane_base = y_bot - 11.0
+        corridor_lo = y_bot + bh + 8.0
+        corridor_hi = y_top - 8.0
+        mid = (corridor_lo + corridor_hi) / 2.0
+        corridor = [mid]
+        step = 12.0
+        k = 1
+        while len(corridor) < 12:
+            up = mid + k * step
+            dn = mid - k * step
+            if up <= corridor_hi:
+                corridor.append(up)
+            if dn >= corridor_lo:
+                corridor.append(dn)
+            if up > corridor_hi and dn < corridor_lo:
+                break
+            k += 1
+    return {
+        "best_order": best_order,
+        "coords": coords,
+        "n": n,
+        "top_lane_base": top_lane_base,
+        "bot_lane_base": bot_lane_base,
+        "corridor": corridor,
+    }
+
+
+def architecture_routes(norm: dict, vh: float = 212.0) -> list[dict]:
+    """Return orthogonal polylines that stop on box perimeters and avoid unrelated cards."""
+    layout = architecture_layout(norm)
+    coords = layout["coords"]
+    edges = norm["edges"]
+    n = layout["n"]
+    title_s = norm.get("title", "")
+    boxes = {nid: (c[2], c[3], c[4], c[5]) for nid, c in coords.items()}
+    edge_pairs = {(e["from"], e["to"]) for e in edges}
+    top_bypass_idx = 0
+    bot_bypass_idx = 0
+    lane_idx = 0
+    used_ports: dict[tuple[str, str], list[float]] = {}
+    same_col_x: dict[int, list[float]] = {}
+    band_vertical_x: dict[str, list[float]] = {"mid": [], "top": [], "bot": []}
+
+    def _x_clear(band: str, x: float, gap: float = 10.0) -> bool:
+        return all(abs(x - u) >= gap for u in band_vertical_x[band])
+
+    def _reserve_vertical(band: str, x: float) -> None:
+        if all(abs(x - u) >= 1.0 for u in band_vertical_x[band]):
+            band_vertical_x[band].append(x)
+
+    def _pick_port(nid: str, face: str, prefer: float, avoid_band: str | None = None) -> float:
+        _r, _c, bx, by, bw, bh = coords[nid]
+        lo, hi = bx + 10.0, bx + bw - 10.0
+        used = used_ports.setdefault((nid, face), [])
+        candidates = [
+            prefer,
+            prefer - 12.0,
+            prefer + 12.0,
+            prefer - 22.0,
+            prefer + 22.0,
+            (lo + hi) / 2.0,
+            lo,
+            hi,
+            lo + 8.0,
+            hi - 8.0,
+        ]
+        for raw in candidates:
+            x = _arch_clamp(raw, lo, hi)
+            if all(abs(x - u) >= 8.0 for u in used) and (avoid_band is None or _x_clear(avoid_band, x)):
+                used.append(x)
+                return x
+        x = _arch_clamp(prefer, lo, hi)
+        used.append(x)
+        return x
+
+    # Reserve same-column verticals first so later corridor routes can dodge them.
+    for e in edges:
+        r1, c1, x1, y1, w1, h1 = coords[e["from"]]
+        r2, c2, x2, y2, w2, h2 = coords[e["to"]]
+        if r1 != r2 and c1 == c2:
+            cx = (x1 + w1 / 2.0 + x2 + w2 / 2.0) / 2.0
+            same_col_x.setdefault(c1, []).append(cx)
+            _reserve_vertical("mid", cx)
+
+    routes = []
+    for e in edges:
+        u, v, et = e["from"], e["to"], e["type"]
+        r1, c1, x1, y1, w1, h1 = coords[u]
+        r2, c2, x2, y2, w2, h2 = coords[v]
+        cx1, cy1 = x1 + w1 / 2.0, y1 + h1 / 2.0
+        cx2, cy2 = x2 + w2 / 2.0, y2 + h2 / 2.0
+        has_rev = (v, u) in edge_pairs
+        par = (6.0 if u < v else -6.0) if has_rev else 0.0
+
+        if r1 == r2 and abs(c1 - c2) == 1:
+            if c1 < c2:
+                pts = [(x1 + w1, cy1 + par), (x2, cy2 + par)]
+            else:
+                pts = [(x1, cy1 + par), (x2 + w2, cy2 + par)]
+        elif r1 != r2 and c1 == c2:
+            shift = 0.0
+            occupied = same_col_x.get(c1, [])
+            if len(occupied) > 1:
+                shift = -10.0 if occupied.index(cx1) % 2 == 0 else 10.0
+            sx = _pick_port(u, "bot" if r1 < r2 else "top", cx1 + par + shift)
+            ex = _pick_port(v, "top" if r1 < r2 else "bot", cx2 + par + shift)
+            # Keep the vertical aligned when both ports can share an x inside both cards.
+            shared_lo = max(x1 + 10.0, x2 + 10.0)
+            shared_hi = min(x1 + w1 - 10.0, x2 + w2 - 10.0)
+            if shared_lo <= shared_hi:
+                mid_x = _arch_clamp((sx + ex) / 2.0, shared_lo, shared_hi)
+                sx = ex = mid_x
+            _reserve_vertical("mid", sx)
+            if r1 < r2:
+                pts = [(sx, y1), (ex, y2 + h2)]
+            else:
+                pts = [(sx, y1 + h1), (ex, y2)]
+        elif r1 == r2:
+            use_bottom = (n <= 3 and et == "feedback") or (n >= 4 and r1 == 1)
+            if use_bottom:
+                ly = max(24.0, layout["bot_lane_base"] - bot_bypass_idx * 7.0)
+                bot_bypass_idx += 1
+                sx = _pick_port(u, "bot", cx1 + (6.0 if c2 > c1 else -6.0), avoid_band="bot")
+                ex = _pick_port(v, "bot", cx2 + (-6.0 if c2 > c1 else 6.0), avoid_band="bot")
+                pts = [(sx, y1), (sx, ly), (ex, ly), (ex, y2)]
+                _reserve_vertical("bot", sx)
+                _reserve_vertical("bot", ex)
+            else:
+                ly = min(vh - (32.0 if title_s else 16.0), layout["top_lane_base"] + top_bypass_idx * 7.0)
+                top_bypass_idx += 1
+                sx = _pick_port(u, "top", cx1 + (6.0 if c2 > c1 else -6.0), avoid_band="top")
+                ex = _pick_port(v, "top", cx2 + (-6.0 if c2 > c1 else 6.0), avoid_band="top")
+                pts = [(sx, y1 + h1), (sx, ly), (ex, ly), (ex, y2 + h2)]
+                _reserve_vertical("top", sx)
+                _reserve_vertical("top", ex)
+        else:
+            lanes = layout["corridor"] or [108.0]
+            ly = lanes[lane_idx % len(lanes)]
+            lane_idx += 1
+            toward = 12.0 if c2 > c1 else -12.0
+            if r1 < r2:
+                sx = _pick_port(u, "bot", cx1 + toward, avoid_band="mid")
+                ex = _pick_port(v, "top", cx2 - toward, avoid_band="mid")
+                pts = [(sx, y1), (sx, ly), (ex, ly), (ex, y2 + h2)]
+            else:
+                sx = _pick_port(u, "top", cx1 + toward, avoid_band="mid")
+                ex = _pick_port(v, "bot", cx2 - toward, avoid_band="mid")
+                pts = [(sx, y1 + h1), (sx, ly), (ex, ly), (ex, y2)]
+            # If a vertical stub would clip an unrelated card, slide that stub outward.
+            for end_name, idx in (("from", 0), ("to", -1)):
+                nid = u if end_name == "from" else v
+                px, py = pts[idx]
+                for other, box in boxes.items():
+                    if other in (u, v):
+                        continue
+                    probe = (px, py - 8.0 if py > box[1] + box[3] else py + 8.0)
+                    if _arch_segment_hits_box((px, py), probe, box):
+                        delta = 14.0 if px <= box[0] + box[2] / 2.0 else -14.0
+                        pts[idx] = (_arch_clamp(px + delta, coords[nid][2] + 10.0, coords[nid][2] + coords[nid][4] - 10.0), py)
+                        if idx == 0:
+                            pts[1] = (pts[0][0], pts[1][1])
+                        else:
+                            pts[-2] = (pts[-1][0], pts[-2][1])
+            _reserve_vertical("mid", pts[0][0])
+            _reserve_vertical("mid", pts[-1][0])
+
+        routes.append({"from": u, "to": v, "type": et, "points": pts})
+
+    def _pick_side_y(nid: str, face: str, prefer: float) -> float:
+        _r, _c, _bx, by, _bw, bh = coords[nid]
+        lo, hi = by + 8.0, by + bh - 8.0
+        used = used_ports.setdefault((nid, face), [])
+        for raw in (prefer, prefer - 8.0, prefer + 8.0, (lo + hi) / 2.0, lo, hi):
+            y = _arch_clamp(raw, lo, hi)
+            if all(abs(y - u) >= 7.0 for u in used):
+                used.append(y)
+                return y
+        y = _arch_clamp(prefer, lo, hi)
+        used.append(y)
+        return y
+
+    def _path_hits_foreign(pts, ends: set[str]) -> bool:
+        for p, q in zip(pts, pts[1:]):
+            for nid, box in boxes.items():
+                if nid in ends:
+                    continue
+                if _arch_segment_hits_box(p, q, box):
+                    return True
+        return False
+
+    def _outer_detour(route: dict, side: str, channel_y: float) -> list | None:
+        """Route a crossing edge around the canvas margin and a clear outer channel."""
+        u, v = route["from"], route["to"]
+        ru, _cu, ux, uy, uw, uh = coords[u]
+        rv, _cv, vx, vy, vw, vh_box = coords[v]
+        margin = 8.0 if side == "left" else 452.0
+        face = "left" if side == "left" else "right"
+        src_x = ux if side == "left" else ux + uw
+        sy = _pick_side_y(u, face, uy + uh / 2.0)
+        # Prefer entering the target from the channel that sits outside its row.
+        if rv == 1 and channel_y < vy:
+            tx = _pick_port(v, "bot", vx + vw / 2.0)
+            pts = [(src_x, sy), (margin, sy), (margin, channel_y), (tx, channel_y), (tx, vy)]
+        elif rv == 0 and channel_y > vy + vh_box:
+            tx = _pick_port(v, "top", vx + vw / 2.0)
+            pts = [
+                (src_x, sy),
+                (margin, sy),
+                (margin, channel_y),
+                (tx, channel_y),
+                (tx, vy + vh_box),
+            ]
+        else:
+            # Side entry is safe only when the target is the outermost card on that side.
+            outer_x = vx if side == "left" else vx + vw
+            neighbor_blocks = any(
+                other != v
+                and coords[other][0] == rv
+                and ((side == "left" and coords[other][2] < vx) or (side == "right" and coords[other][2] > vx))
+                for other in coords
+            )
+            if neighbor_blocks:
+                return None
+            ty = _pick_side_y(v, face, vy + vh_box / 2.0)
+            pts = [(src_x, sy), (margin, sy), (margin, ty), (outer_x, ty)]
+        if _path_hits_foreign(pts, {u, v}):
+            return None
+        if any(x < 4.0 or x > 456.0 or y < 22.0 or y > vh - 8.0 for x, y in pts):
+            return None
+        return pts
+
+    # Corridor polylines can still cross even when each one misses every card.
+    # Reroute the longer crossing edge around an outer channel when that happens.
+    outer_idx = 0
+    for _ in range(8):
+        crossing = None
+        for i, route in enumerate(routes):
+            for j in range(i + 1, len(routes)):
+                if _arch_routes_interfere(route["points"], routes[j]["points"]):
+                    crossing = (i, j)
+                    break
+            if crossing:
+                break
+        if crossing is None:
+            break
+        i, j = crossing
+
+        def _span(route: dict) -> float:
+            pts = route["points"]
+            return sum(abs(q[0] - p[0]) + abs(q[1] - p[1]) for p, q in zip(pts, pts[1:]))
+
+        order = sorted((i, j), key=lambda idx: _span(routes[idx]), reverse=True)
+        repaired = False
+        for idx in order:
+            route = routes[idx]
+            src_cx = coords[route["from"]][2] + coords[route["from"]][4] / 2.0
+            sides = ("left", "right") if src_cx <= 230.0 else ("right", "left")
+            channels = [32.0 - outer_idx * 6.0, 178.0 + outer_idx * 6.0]
+            for side in sides:
+                for channel_y in channels:
+                    if channel_y < 24.0:
+                        continue
+                    port_snapshot = {key: list(vals) for key, vals in used_ports.items()}
+                    candidate = _outer_detour(route, side, channel_y)
+                    rejected = candidate is None or any(
+                        k != idx and _arch_routes_interfere(candidate, other["points"])
+                        for k, other in enumerate(routes)
+                    )
+                    if rejected:
+                        used_ports.clear()
+                        used_ports.update(port_snapshot)
+                        continue
+                    route["points"] = candidate
+                    outer_idx += 1
+                    repaired = True
+                    break
+                if repaired:
+                    break
+            if repaired:
+                break
+        if not repaired:
+            break
+    return routes
+
+
+def architecture_route_conflicts(norm: dict, vh: float = 212.0) -> list[str]:
+    """Return routing defects: box hits, missing endpoints, false joins, crossings, or shared spans."""
+    layout = architecture_layout(norm)
+    coords = layout["coords"]
+    boxes = {nid: (c[2], c[3], c[4], c[5]) for nid, c in coords.items()}
+    routes = architecture_routes(norm, vh)
+    problems = []
+    for route in routes:
+        pts = route["points"]
+        ends = {route["from"], route["to"]}
+        for p, q in zip(pts, pts[1:]):
+            for nid, box in boxes.items():
+                if nid in ends:
+                    continue
+                if _arch_segment_hits_box(p, q, box):
+                    problems.append(f"{route['from']}->{route['to']} crosses {nid}")
+        for nid, pt in ((route["from"], pts[0]), (route["to"], pts[-1])):
+            bx, by, bw, bh = boxes[nid]
+            x, y = pt
+            on_border = (
+                (abs(x - bx) <= 1.2 or abs(x - (bx + bw)) <= 1.2 or abs(y - by) <= 1.2 or abs(y - (by + bh)) <= 1.2)
+                and (bx - 1.2) <= x <= (bx + bw + 1.2)
+                and (by - 1.2) <= y <= (by + bh + 1.2)
+            )
+            if not on_border:
+                problems.append(f"{route['from']}->{route['to']} misses {nid} border")
+    for i, route in enumerate(routes):
+        pts = route["points"]
+        for other in routes[i + 1 :]:
+            opts = other["points"]
+            for end in (pts[0], pts[-1]):
+                for p, q in zip(opts, opts[1:]):
+                    if _arch_point_on_segment(end, p, q, interior=True):
+                        problems.append(
+                            f"{route['from']}->{route['to']} joins {other['from']}->{other['to']}"
+                        )
+            for end in (opts[0], opts[-1]):
+                for p, q in zip(pts, pts[1:]):
+                    if _arch_point_on_segment(end, p, q, interior=True):
+                        problems.append(
+                            f"{other['from']}->{other['to']} joins {route['from']}->{route['to']}"
+                        )
+            for p, q in zip(pts, pts[1:]):
+                for op, oq in zip(opts, opts[1:]):
+                    gap = _arch_vertical_gap((p, q), (op, oq))
+                    if gap is not None and gap < 8.0:
+                        problems.append(
+                            f"{route['from']}->{route['to']} shares a vertical with {other['from']}->{other['to']}"
+                        )
+                    if _arch_ortho_cross(p, q, op, oq):
+                        problems.append(
+                            f"{route['from']}->{route['to']} crosses {other['from']}->{other['to']}"
+                        )
+                    elif _arch_collinear_overlap(p, q, op, oq):
+                        problems.append(
+                            f"{route['from']}->{route['to']} overlaps {other['from']}->{other['to']}"
+                        )
+    # Preserve first occurrence order while dropping duplicate messages.
+    seen = set()
+    unique = []
+    for item in problems:
+        if item not in seen:
+            seen.add(item)
+            unique.append(item)
+    return unique
+
+
 @diagram
 def graphic(c, key, x, y, w, h, items=None, classic=False):
     if classic:
@@ -603,111 +1138,18 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
             (px, py), (qx, qy) = pts_list[-2], pts_list[-1]
             arrow_head(qx, qy, atan2(qy - py, qx - px), col, sz=5.8)
 
-        # Separate graph semantics from render coordinates: pick low-crossing slot assignment.
-        ids_orig = [nd["id"] for nd in nodes]
         label_by_id = {nd["id"]: nd["label"] for nd in nodes}
-
-        def _layout_cost(order_ids):
-            cols_c = 3 if n <= 3 else (n + 1) // 2
-            pos_map = {nid: (0, i) if n <= 3 else (i // cols_c, i % cols_c) for i, nid in enumerate(order_ids)}
-            cost = 0
-            for e in edges:
-                r1, c1 = pos_map[e["from"]]
-                r2, c2 = pos_map[e["to"]]
-                dist = abs(r1 - r2) + abs(c1 - c2)
-                # Penalize nonadjacent jumps and backwards forward-edges slightly so flow reads left-to-right.
-                cost += dist * (2 if dist > 1 else 1)
-                if e["type"] in ("power", "data") and r1 == r2 and c2 < c1:
-                    cost += 1
-            return cost
-
-        # Candidate 1: caller order. Candidate 2: forward-flow BFS starting from lowest forward in-degree node.
-        fwd_in = {nid: 0 for nid in ids_orig}
-        fwd_out = {nid: [] for nid in ids_orig}
-        all_adj = {nid: [] for nid in ids_orig}
-        for e in edges:
-            all_adj[e["from"]].append(e["to"])
-            all_adj[e["to"]].append(e["from"])
-            if e["type"] in ("power", "data"):
-                fwd_in[e["to"]] += 1
-                fwd_out[e["from"]].append(e["to"])
-
-        start_id = min(ids_orig, key=lambda nid: (fwd_in[nid], -len(fwd_out[nid]), ids_orig.index(nid)))
-        bfs_order = []
-        bfs_seen = {start_id}
-        q_ord = [start_id]
-        while q_ord:
-            cur = q_ord.pop(0)
-            bfs_order.append(cur)
-            for nxt in fwd_out[cur] + all_adj[cur]:
-                if nxt not in bfs_seen:
-                    bfs_seen.add(nxt)
-                    q_ord.append(nxt)
-        for nid in ids_orig:
-            if nid not in bfs_seen:
-                bfs_order.append(nid)
-
-        candidates = [ids_orig, bfs_order]
-        if n >= 4:
-            cols_tmp = (n + 1) // 2
-            # Also try reversing bottom row of BFS order (classic control-loop U-turn: motor -> sensor -> controller -> inverter)
-            candidates.append(bfs_order[:cols_tmp] + list(reversed(bfs_order[cols_tmp:])))
-            candidates.append(ids_orig[:cols_tmp] + list(reversed(ids_orig[cols_tmp:])))
-
-        best_order = min(candidates, key=_layout_cost)
+        layout = architecture_layout(norm)
+        best_order = layout["best_order"]
+        coords = layout["coords"]
+        routes = architecture_routes(norm, vh)
 
         # Draw optional clean title with >= 9pt top border air
         if title_s:
             for j, z in enumerate(wrap(title_s, "SansB", 10.5, 420, 1)):
                 txt(20, vh - 19 - j * 12, z, 10.5, N_c, "SansB", "left")
 
-        # Compute clean box coordinates (never overlapping title, lanes, or bottom legend)
-        if n <= 3:
-            bw, bh = 114.0, 36.0
-            xs = [24.0, 173.0, 322.0]
-            y_row = 72.0
-            coords = {nid: (0, i, xs[i], y_row, bw, bh) for i, nid in enumerate(best_order)}
-            top_lane_base = y_row + bh + 16.0
-            bot_lane_base = y_row - 16.0
-            mid_lanes = []
-        else:
-            cols_g = (n + 1) // 2
-            bh = 34.0
-            if cols_g == 2:
-                bw, xs = 148.0, [46.0, 266.0]
-            elif cols_g == 3:
-                bw, xs = 114.0, [21.0, 173.0, 325.0]
-            else:
-                bw, xs = 88.0, [18.0, 128.0, 238.0, 348.0]
-            y_top = 132.0
-            y_bot = 50.0
-            coords = {}
-            top_ids = best_order[:cols_g]
-            bot_ids = best_order[cols_g:]
-            # Center bottom row cleanly when odd total (5 or 7 nodes) while preserving column alignment
-            for i, nid in enumerate(top_ids):
-                coords[nid] = (0, i, xs[i], y_top, bw, bh)
-            for i, nid in enumerate(bot_ids):
-                coords[nid] = (1, i, xs[i], y_bot, bw, bh)
-            top_lane_base = y_top + bh + 11.0
-            bot_lane_base = y_bot - 11.0
-            mid_lanes = [108.0, 100.0, 116.0, 92.0, 124.0]
-
-        # Pre-check antiparallel edge pairs for parallel arrow offsets
-        edge_pairs = {(e["from"], e["to"]) for e in edges}
-        top_bypass_idx = 0
-        bot_bypass_idx = 0
-        mid_lane_idx = 0
-        port_counts: dict[tuple[str, str], int] = {}
-
-        def _port_offset(nid: str, face: str, bias: float = 0.0) -> float:
-            k_p = (nid, face)
-            cnt = port_counts.get(k_p, 0)
-            port_counts[k_p] = cnt + 1
-            spread = [0.0, -12.0, 12.0, -22.0, 22.0]
-            return bias + spread[cnt % len(spread)]
-
-        # Draw edges BEFORE boxes? No, draw boxes first, then edges cleanly stop at exact box perimeters!
+        # Draw boxes first, then edges that stop on the card perimeters.
         for nid in best_order:
             _r, _c, bx, by, w_b, h_b = coords[nid]
             lbl = label_by_id[nid]
@@ -718,60 +1160,8 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
             for j, row_s in enumerate(rows_lbl):
                 txt(bx + w_b / 2.0, cy - 3.2 + 5.6 * (len(rows_lbl) - 1) - 11.2 * j, row_s, 10, N_c, "SansB")
 
-        for e in edges:
-            u, v, et = e["from"], e["to"], e["type"]
-            r1, c1, x1, y1, w1, h1 = coords[u]
-            r2, c2, x2, y2, w2, h2 = coords[v]
-            cx1, cy1 = x1 + w1 / 2.0, y1 + h1 / 2.0
-            cx2, cy2 = x2 + w2 / 2.0, y2 + h2 / 2.0
-            has_rev = (v, u) in edge_pairs
-            par = (6.0 if u < v else -6.0) if has_rev else 0.0
-
-            if r1 == r2 and abs(c1 - c2) == 1:
-                # Direct horizontal adjacent arrow
-                if c1 < c2:
-                    pts_e = [(x1 + w1, cy1 + par), (x2, cy2 + par)]
-                else:
-                    pts_e = [(x1, cy1 + par), (x2 + w2, cy2 + par)]
-                draw_edge_poly(pts_e, et)
-            elif r1 != r2 and c1 == c2:
-                # Direct vertical adjacent arrow
-                if r1 < r2:
-                    pts_e = [(cx1 + par, y1), (cx2 + par, y2 + h2)]
-                else:
-                    pts_e = [(cx1 + par, y1 + h1), (cx2 + par, y2)]
-                draw_edge_poly(pts_e, et)
-            elif r1 == r2:
-                # Same-row nonadjacent edge -> route cleanly via outer bypass lane
-                use_bottom = (n <= 3 and et == "feedback") or (n >= 4 and r1 == 1)
-                if use_bottom:
-                    ly = max(24.0, bot_lane_base - bot_bypass_idx * 7.0)
-                    bot_bypass_idx += 1
-                    sx = max(x1 + 10.0, min(x1 + w1 - 10.0, cx1 + _port_offset(u, "bot", 6.0 if c2 > c1 else -6.0)))
-                    ex = max(x2 + 10.0, min(x2 + w2 - 10.0, cx2 + _port_offset(v, "bot", -6.0 if c2 > c1 else 6.0)))
-                    pts_e = [(sx, y1), (sx, ly), (ex, ly), (ex, y2)]
-                else:
-                    ly = min(vh - (32.0 if title_s else 16.0), top_lane_base + top_bypass_idx * 7.0)
-                    top_bypass_idx += 1
-                    sx = max(x1 + 10.0, min(x1 + w1 - 10.0, cx1 + _port_offset(u, "top", 6.0 if c2 > c1 else -6.0)))
-                    ex = max(x2 + 10.0, min(x2 + w2 - 10.0, cx2 + _port_offset(v, "top", -6.0 if c2 > c1 else 6.0)))
-                    pts_e = [(sx, y1 + h1), (sx, ly), (ex, ly), (ex, y2 + h2)]
-                draw_edge_poly(pts_e, et)
-            else:
-                # Cross-row nonadjacent / diagonal edge -> route cleanly through wide center corridor
-                ly = mid_lanes[mid_lane_idx % len(mid_lanes)]
-                mid_lane_idx += 1
-                bias_u = 10.0 if c2 > c1 else -10.0
-                bias_v = -10.0 if c2 > c1 else 10.0
-                if r1 < r2:
-                    sx = max(x1 + 10.0, min(x1 + w1 - 10.0, cx1 + _port_offset(u, "bot", bias_u)))
-                    ex = max(x2 + 10.0, min(x2 + w2 - 10.0, cx2 + _port_offset(v, "top", bias_v)))
-                    pts_e = [(sx, y1), (sx, ly), (ex, ly), (ex, y2 + h2)]
-                else:
-                    sx = max(x1 + 10.0, min(x1 + w1 - 10.0, cx1 + _port_offset(u, "top", bias_u)))
-                    ex = max(x2 + 10.0, min(x2 + w2 - 10.0, cx2 + _port_offset(v, "bot", bias_v)))
-                    pts_e = [(sx, y1 + h1), (sx, ly), (ex, ly), (ex, y2)]
-                draw_edge_poly(pts_e, et)
+        for route in routes:
+            draw_edge_poly(route["points"], route["type"])
 
         # Crisp bottom legend strip with colored + dashed line swatches (>= 6pt above bottom border)
         legend_items = [("power", "POWER"), ("data", "DATA"), ("feedback", "FEEDBACK")]

@@ -5,7 +5,6 @@ import hmac
 import logging
 import os
 import re
-import resource
 import secrets
 import time
 from collections import OrderedDict, deque
@@ -13,6 +12,11 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Optional
 from urllib.parse import parse_qs, urljoin, urlparse
+
+try:
+    import resource
+except ImportError:  # resource is Unix-only; Windows verification hosts skip RSS via getrusage.
+    resource = None
 
 import httpx
 from bs4 import BeautifulSoup
@@ -392,6 +396,8 @@ def get_memory_rss_mb() -> float:
                     return round(kb / 1024.0, 2)
     except OSError:
         pass
+    if resource is None:
+        return 0.0
     usage_kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return round(usage_kb / 1024.0, 2)
 
