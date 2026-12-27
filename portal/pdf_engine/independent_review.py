@@ -83,6 +83,17 @@ If a dependent summary is affected, update it so it agrees with the corrected an
 """
 
 
+_UNSUPPORTED_REVIEW = re.compile(
+    r"\b(?:source|abstract|passage|citation|reference|study|paper)s?\b[^.!?]{0,100}?"
+    r"\b(?:does not|do not|doesn't|don't|fails? to|cannot|can't)\s+"
+    r"(?:explicitly\s+|fully\s+|directly\s+)?"
+    r"(?:support|confirm|establish|mention|state|justify|substantiate|provide evidence)\b"
+    r"|\b(?:claim|statement|assertion|conclusion|finding)\s+(?:is|remains)\s+"
+    r"(?:unsupported|unsubstantiated|incorrect|fabricated)\b",
+    re.I,
+)
+
+
 def _norm(text):
     return " ".join(re.sub(r"\s+", " ", str(text or "")).casefold().split())
 
@@ -499,6 +510,32 @@ def deterministic(plan, d, sources, analysis):
                     ))
                     break
 
+    # Specialized methods named in a heading must appear in the section they introduce.
+    specialized = {
+        "trigonometry": r"trigonometr\w*|sine|cosine|tangent|sin|cos|tan",
+        "quantum": r"quantum\w*",
+        "bayesian": r"bayes\w*|posterior|prior",
+        "genetic algorithms": r"genetic|evolution\w*|chromosome\w*",
+        "neural networks": r"neural|deep learning|perceptron\w*",
+        "finite element": r"finite[ -]element\w*|mesh\w*",
+        "monte carlo": r"monte[ -]carlo",
+    }
+    for section in inventory.values():
+        heading_text = section["section"]
+        content_text = " ".join(
+            value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+            for value in section["blocks"].values()
+        )
+        for subject, pattern in specialized.items():
+            if re.search(r"\b(?:" + pattern + r")\b", heading_text, re.I):
+                if not re.search(r"\b(?:" + pattern + r")\b", content_text, re.I):
+                    key = next(iter(section["blocks"]))
+                    findings.append(_finding(
+                        section, key, "heading mismatch", "major",
+                        f'The heading "{heading_text}" names {subject}, but this section does not discuss it.',
+                        heading_text,
+                    ))
+
     headings = " ".join(
         str(page[0]) + " " + " ".join(str(b[1]) for b in page[2] if b[0] == "h")
         for page in plan.get("body", [])
@@ -568,9 +605,14 @@ def _validate_reviews(answer, requested, sources, d, analysis):
                     raise ValueError("finding has no explanation")
                 if not isinstance(proof, str) or not proof.strip():
                     raise ValueError("finding has no evidence")
+                severity = f["severity"]
+                category = str(f.get("category") or "academic content")
+                if severity == "minor" and _UNSUPPORTED_REVIEW.search(message):
+                    # A reviewer's own statement that evidence is missing is a substantive defect.
+                    severity = "major"
                 findings.append(_finding(
-                    section, block, f.get("category") or "academic content",
-                    f["severity"], message, proof,
+                    section, block, category,
+                    severity, message, proof,
                 ))
             checked_claims = []
             for claim in claims:
@@ -579,6 +621,18 @@ def _validate_reviews(answer, requested, sources, d, analysis):
                 block = str(claim.get("block") or "")
                 text = claim.get("claim")
                 basis = claim.get("basis")
+                # Some reviewers place the supplied statement identifier in the claim field.
+                # Resolve only an exact identifier from this same section.
+                if (
+                    claim.get("statement") in (None, "")
+                    and isinstance(text, str)
+                    and text.strip() in _statement_index(section)
+                ):
+                    selected_id = text.strip()
+                    selected = _statement_index(section)[selected_id]
+                    if block and block != selected["block"]:
+                        raise ValueError("claim statement refers to a different report block")
+                    claim = dict(claim, statement=selected_id)
                 if claim.get("statement") not in (None, ""):
                     selected = _statement_index(section).get(str(claim["statement"]))
                     if selected is None:
@@ -970,6 +1024,12 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None):
 
     for attempt in range(max_repairs + 1):
         local = deterministic(working, d, sources, analysis)
+        # Apply the same severity rule to reviews saved before this check was added.
+        for reviewed in reviews.values():
+            for finding in reviewed["findings"]:
+                if finding["severity"] == "minor" and _UNSUPPORTED_REVIEW.search(finding["message"]):
+                    finding["severity"] = "major"
+                    reviewed["verdict"] = "fail"
         findings = _combine(local, *(r["findings"] for r in reviews.values()))
         blocking = _blocking(findings)
         inventory = sections(working, d["kind"])
@@ -1000,8 +1060,15 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None):
 
         targets = {}
         for f in blocking:
-            if f["block"] not in protected:
-                targets.setdefault(f["block"], []).append(f)
+            target = f["block"]
+            if f["category"] == "heading mismatch":
+                group, index = _locate(working, target)
+                for previous_index in range(index - 1, -1, -1):
+                    if group[previous_index][0] == "h":
+                        target = f'{target.split(".")[0]}.{previous_index}'
+                        break
+            if target not in protected:
+                targets.setdefault(target, []).append(f)
         if not targets:
             # A protected calculation may itself be inappropriate for the subject.
             # Do not silently alter verified arithmetic or accept the report.
@@ -1010,6 +1077,7 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None):
         affected = {
             sid for sid, s in inventory.items()
             if any(key in s["blocks"] for key in targets)
+            or any(f["sectionId"] == sid for f in blocking)
         }
         dependencies = _summary_ids(inventory) - affected
         # Allow dependent summaries to change only when the reviewer identified a dependency,

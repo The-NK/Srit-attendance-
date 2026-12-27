@@ -1992,11 +1992,24 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
     analysis_text = ""
     if research_record is not None:
         _emit("Step 2/4: Defining chapter objectives and checking the planned analysis…", 19)
+        planning_chapters = academic_plan.planning_chapters(
+            k, raw, list(chapters), subject_contract.get("disciplines", []),
+        )
         prewriting = await stage(
             "academic-plan-v15:" + digest((raw, supplied_notes, k, total, research_record)),
             academic_plan.create, d, layout, subject_contract, research_record, provider_call,
-            MINI_TOPICS, seed[k].get("sections", []), list(chapters),
+            MINI_TOPICS, seed[k].get("sections", []), planning_chapters,
         )
+        if k == "mini" and len(chapters) > 2 and planning_chapters[2] != chapters[2]:
+            # Correct plans saved before the example report's chapter title was removed.
+            prewriting = copy.deepcopy(prewriting)
+            for row in prewriting["sections"]:
+                if row.get("chapter") == chapters[2]:
+                    row["chapter"] = planning_chapters[2]
+                    if row.get("heading") and row["heading"].casefold() in chapters[2].casefold():
+                        row["heading"] = _normalize_req_heading(
+                            row["requirement"], planning_chapters[2], 0,
+                        )
         if prewriting.get("rejectedSources"):
             research_record, prewriting = research_ledger.remove_rejected(
                 research_record, prewriting, k, d.get("userRefs")
@@ -2189,7 +2202,23 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
 
     titles = list(chapters)
     if k == "mini":
-        titles[2] = heading(m.get("chapter3") or "System Architecture and Design", "System Architecture and Design")
+        fallback_chapter = "System Architecture and Design"
+        if prewriting is not None:
+            fallback_chapter = academic_plan.planning_chapters(
+                k, raw, list(chapters), subject_contract.get("disciplines", []),
+            )[2]
+        titles[2] = heading(m.get("chapter3") or fallback_chapter, fallback_chapter)
+        if prewriting is not None:
+            if (
+                titles[2].casefold() == chapters[2].casefold()
+                and fallback_chapter != chapters[2]
+            ):
+                titles[2] = fallback_chapter
+            prewriting = copy.deepcopy(prewriting)
+            for row in prewriting["sections"]:
+                if 0 <= int(row["page"]) < len(layout) and layout[int(row["page"])][0] == 2:
+                    row["chapter"] = titles[2]
+            payload["academicPlan"]["sections"] = prewriting["sections"]
 
     # Pre-validate Abstract Table 1 & Units BEFORE drafting body pages so we can explicitly forbid reusing Table 1!
     seen_table_titles: set[str] = set()
@@ -2728,8 +2757,21 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         tbl_inserted = False
         for z, part in enumerate(parts):
             if k == "mini":
+                written_heading = part.get("heading")
+                if prewriting is not None:
+                    planned_section = next(
+                        (
+                            row for row in prewriting["sections"]
+                            if row.get("page") == sp["pageId"] and row.get("id") == f'{sp["pageId"]}.{z}'
+                        ),
+                        None,
+                    )
+                    planned_heading = (planned_section or {}).get("heading", "")
+                    planned_heading = re.sub(r"^\d+(?:\.\d+)*\.?\s+", "", planned_heading).strip()
+                    if planned_heading:
+                        written_heading = planned_heading
                 label = FIXED.get((i, counts[i])) or _unique_mini_heading(
-                    part.get("heading"),
+                    written_heading,
                     sp["requirements"][z],
                     name,
                     seen,

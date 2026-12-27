@@ -103,6 +103,21 @@ def outline(kind, layout, mini_topics, heads, chapters):
     return sections
 
 
+def planning_chapters(kind, topic, chapters, disciplines):
+    """Replace the built-in example's chapter title with a discipline-appropriate one."""
+    result = list(chapters)
+    if kind == "mini" and len(result) > 2 and result[2] == "Trigonometric Models in Engineering":
+        if not re.search(r"\btrigonometr\w*", topic or "", re.I):
+            primary = disciplines[0] if disciplines else ""
+            result[2] = {
+                "quantitative": "Principles and Mathematical Analysis",
+                "software": "System Design and Implementation",
+                "experimental": "Experimental Design and Methodology",
+                "interpretive": "Context and Interpretation",
+            }.get(primary, "System Architecture and Design")
+    return result
+
+
 def _short(value, limit=500):
     if not isinstance(value, str):
         return ""
