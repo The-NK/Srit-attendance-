@@ -304,7 +304,7 @@ def architecture_layout(norm: dict) -> dict:
             r2, c2 = pos_map[e["to"]]
             dist = abs(r1 - r2) + abs(c1 - c2)
             cost += dist * (2 if dist > 1 else 1)
-            if e["type"] in ("power", "data") and r1 == r2 and c2 < c1:
+            if e["type"] in ("power", "data", "load", "flow", "relation") and r1 == r2 and c2 < c1:
                 cost += 1
         return cost
 
@@ -314,7 +314,7 @@ def architecture_layout(norm: dict) -> dict:
     for e in edges:
         all_adj[e["from"]].append(e["to"])
         all_adj[e["to"]].append(e["from"])
-        if e["type"] in ("power", "data"):
+        if e["type"] in ("power", "data", "load", "flow", "relation"):
             fwd_in[e["to"]] += 1
             fwd_out[e["from"]].append(e["to"])
 
@@ -1112,8 +1112,8 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
         edges = norm["edges"]
         title_s = norm.get("title", "")
         n = len(nodes)
-        colors = {"power": O_c, "data": N_c, "feedback": T_c}
-        widths_sw = {"power": 2.0, "data": 1.45, "feedback": 1.6}
+        colors = {"power": O_c, "data": N_c, "feedback": T_c, "load": O_c, "flow": N_c, "relation": S_c}
+        widths_sw = {"power": 2.0, "data": 1.45, "feedback": 1.6, "load": 2.0, "flow": 1.45, "relation": 1.45}
 
         def dashed_poly(pts_list, col, sw):
             dash_len, gap_len = 4.2, 2.6
@@ -1165,8 +1165,18 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
 
         # Crisp bottom legend strip with colored + dashed line swatches (>= 6pt above bottom border)
         legend_items = [("power", "POWER"), ("data", "DATA"), ("feedback", "FEEDBACK")]
+        used_types = {e["type"] for e in edges}
+        spacing = 134.0
+        if used_types & {"load", "flow", "relation"}:
+            legend_items = [
+                (t, t.upper()) for t in ("power", "data", "load", "flow", "relation", "feedback")
+                if t in used_types
+            ]
+            spacing = min(134.0, 400.0 / len(legend_items))
         for i_l, (et_k, et_lbl) in enumerate(legend_items):
-            lx = 62.0 + i_l * 134.0
+            lx = 62.0 + i_l * spacing
+            if len(legend_items) > 3:
+                lx = 20.0 + i_l * spacing
             ly = 12.0
             if et_k == "feedback":
                 dashed_poly([(lx, ly), (lx + 24.0, ly)], colors[et_k], widths_sw[et_k])

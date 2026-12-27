@@ -83,6 +83,9 @@ async def scholarly_sources(topic, *, retry=False):
                 else:
                     excerpt = excerpt.rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
             score = matches + coverage
+            # Among equally relevant titles, prefer those focused on the requested subject.
+            if heading:
+                score += 2 * matches / len(heading)
             # Prefer published work and introductory reviews when relevance is comparable.
             if re.search(r"10\.(?:21203|48550|1101|2139|31219)/", str(doi), re.I):
                 score -= 3

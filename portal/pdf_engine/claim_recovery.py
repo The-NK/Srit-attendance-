@@ -13,6 +13,7 @@ from .provenance import (
     UNIT,
     number,
     unit,
+    table_units,
 )
 from .quality_gate import strip_citations
 
@@ -85,7 +86,7 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
                 rows = block[1]
                 for r, row in enumerate(rows):
                     for col, cell in enumerate(row):
-                        tag = re.search(rf"\(({UNIT})\)", rows[0][col], re.I)
+                        tag = re.search(rf"\(({table_units()})\)", rows[0][col], re.I)
                         if (
                             r
                             and tag

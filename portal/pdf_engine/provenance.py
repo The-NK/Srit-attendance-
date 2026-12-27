@@ -1,5 +1,6 @@
 """Keep user evidence separate from model output. Never evaluate supplied code."""
 
+import contextvars
 import re
 from collections import defaultdict
 from decimal import Decimal
@@ -20,7 +21,7 @@ def number(v):
 
 
 def unit(s):
-    word = s.strip().casefold()
+    word = s.strip().casefold().replace("²", "^2").replace("³", "^3").replace("⁴", "^4")
     return {
         "milliseconds": "ms",
         "millisecond": "ms",
@@ -61,12 +62,62 @@ def _valid_quantity_match(raw_num, ws, raw_unit):
     return True
 
 
+# Additional physical units are case-sensitive: N is a newton, whereas n may be a variable.
+_EXTENDED_UNIT = (
+    r"(?:[kMG]?Pa|MN|N|[kMG]?J|"
+    r"(?:mm|cm|km|m)(?:\^[234]|[²³⁴])|"
+    r"m/s(?:\^2|²)?|km/h)"
+)
+_EXTENDED_QUANTITY = re.compile(rf"({NUMBER})(\s*)({_EXTENDED_UNIT})(?!\w)")
+extended_checks: contextvars.ContextVar[bool] = contextvars.ContextVar("extended_quantity_checks", default=True)
+
+
 def quantities(s):
-    return {
-        (number(m[1]), unit(m[3]))
-        for m in QUANTITY.finditer(strip_citations(s))
-        if _valid_quantity_match(m[1], m[2], m[3])
-    }
+    text = strip_citations(s)
+    result = set()
+    spans = []
+    if extended_checks.get():
+        for m in _EXTENDED_QUANTITY.finditer(text):
+            result.add((number(m[1]), unit(m[3])))
+            spans.append(m.span())
+    for m in QUANTITY.finditer(text):
+        if any(start < m.end() and m.start() < end for start, end in spans):
+            continue
+        if _valid_quantity_match(m[1], m[2], m[3]):
+            result.add((number(m[1]), unit(m[3])))
+    return result
+
+
+_SCALES = {}
+for _dimension, _entries in {
+    "force": {"n": "1", "kn": "1000", "mn": "1000000"},
+    "pressure": {"pa": "1", "kpa": "1000", "mpa": "1000000", "gpa": "1000000000"},
+    "energy": {"j": "1", "kj": "1000", "mj": "1000000", "gj": "1000000000"},
+    "length": {"mm": "0.001", "cm": "0.01", "m": "1", "km": "1000"},
+    "time": {"ms": "0.001", "s": "1", "min": "60", "hours": "3600"},
+}.items():
+    for _name, _factor in _entries.items():
+        _SCALES[_name] = (_dimension, Decimal(_factor))
+for _base, _factor in (("mm", "0.001"), ("cm", "0.01"), ("m", "1"), ("km", "1000")):
+    for _power in (2, 3, 4):
+        _SCALES[f"{_base}^{_power}"] = (f"length{_power}", Decimal(_factor) ** _power)
+
+
+def equivalent_quantity(pair, available):
+    """Find an exactly equivalent documented quantity expressed in another unit."""
+    value, label = pair
+    target = _SCALES.get(label)
+    if not target:
+        return None
+    for source in sorted(available):
+        origin = _SCALES.get(source[1])
+        if origin and origin[0] == target[0] and source[0] * origin[1] == value * target[1]:
+            return source
+    return None
+
+
+def table_units():
+    return f"{_EXTENDED_UNIT}|{UNIT}" if extended_checks.get() else UNIT
 
 
 def chart_available(notes):
@@ -246,7 +297,7 @@ def verify_claims(plan, notes, teaching=""):
                 rows = block[1]
                 text = " | ".join(str(cell) for row in rows for cell in row)
                 for idx, header in enumerate(rows[0]):
-                    tag = re.search(rf"\(({UNIT})\)", header, re.I)
+                    tag = re.search(rf"\(({table_units()})\)", header, re.I)
                     if tag:
                         for row in rows[1:]:
                             used.update(
@@ -267,6 +318,13 @@ def verify_claims(plan, notes, teaching=""):
                     "Measured claims require a documented method, dataset and results."
                 )
     missing = used - supplied
+    converted = {}
+    if extended_checks.get():
+        for pair in sorted(missing):
+            source = equivalent_quantity(pair, supplied)
+            if source is not None:
+                converted[pair] = source
+        missing -= set(converted)
     if missing:
         raise UnsupportedQuantity(missing)
     plan["quantitySources"] = [
@@ -276,7 +334,7 @@ def verify_claims(plan, notes, teaching=""):
             "source": (
                 "draft notes" if (v, u) in user_values else
                 "illustrative example" if (v, u) in teaching_values else
-                citations.get((v,u), "checked calculation")
+                citations.get((v,u), f"unit conversion from {converted[(v,u)][0]} {converted[(v,u)][1]}" if (v,u) in converted else "checked calculation")
             ),
         }
         for v, u in sorted(used)

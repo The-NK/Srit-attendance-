@@ -4,6 +4,7 @@ import copy
 import datetime
 import io
 import json
+import logging
 import math
 import re
 import time
@@ -1527,6 +1528,10 @@ def _render_binaries_sync(
         if subject_contract is None:
             subject_contract = evidence_contract.build_contract(d)
         token = evidence_contract.active.set(subject_contract)
+        from .pdf_engine.provenance import extended_checks
+
+        # Saved reports retain the quantity checks under which they were generated.
+        quantity_token = extended_checks.set(plan.get("quantityPolicy") == 2)
         try:
             verify_claims(plan, d.get("notes", ""), example(topic) or validate_example(plan))
             audit(topic, plan)
@@ -1534,6 +1539,7 @@ def _render_binaries_sync(
             if issues:
                 raise ValueError(issues[0])
         finally:
+            extended_checks.reset(quantity_token)
             evidence_contract.active.reset(token)
     if subject_contract is None:
         plan.pop("evidenceContract", None)
@@ -1894,10 +1900,24 @@ async def _render_impl(
         from .pdf_engine.planner import _cached_call
 
         _emit("Checking evidence and technical depth…", 94)
+        partial_review = {}
         try:
-            academic_review = await asyncio.wait_for(review(plan, _cached_call), timeout=60)
-        except (ValueError, asyncio.TimeoutError):
-            academic_review = {"status": "incomplete"}
+            academic_review = await asyncio.wait_for(
+                review(plan, _cached_call, ledger=partial_review), timeout=120
+            )
+        except (ValueError, asyncio.TimeoutError) as exc:
+            from .pdf_engine.subject_review import inventory
+
+            reason = "Review time limit reached." if isinstance(exc, asyncio.TimeoutError) else str(exc)
+            logging.getLogger(__name__).warning("Academic review incomplete: %s", reason)
+            academic_review = {
+                "status": "incomplete",
+                "reason": reason,
+                "reviewedBlocks": len(partial_review),
+                "totalBlocks": len(inventory(plan)[0]),
+                "flagged": sum(item["level"] < 2 for item in partial_review.values()),
+                "ledger": partial_review,
+            }
     _emit("Step 4/4: Saving draft & preparing preview pages…", 95)
 
     qa_warnings: list[str] = []

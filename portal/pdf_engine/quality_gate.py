@@ -215,6 +215,32 @@ def normalize_math_and_prose(
     s = _SUPERSCRIPT_RUN.sub(_superscripts, s)
     s = s.translate(GLYPH_MAP)
     if "://" not in s:
+        # Typeset common unit powers without changing code or URLs.
+        s = re.sub(
+            r"(?<![\w^])(mm|cm|km|m|s)\^([23])(?![\w.])",
+            lambda m: m[1] + {"2": "²", "3": "³"}[m[2]],
+            s,
+        )
+        if not equation:
+            greek = {
+                "alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "Delta": "Δ",
+                "epsilon": "ε", "theta": "θ", "lambda": "λ", "mu": "μ", "pi": "π",
+                "sigma": "σ", "omega": "ω",
+            }
+            names = "|".join(greek)
+            # Only mathematical contexts: preserve ordinary phrases such as "six sigma".
+            s = re.sub(
+                rf"(?<![\w-])({names})(?=\s*(?:=|≤|≥|<|>|\)))",
+                lambda m: greek[m[1]] if (
+                    not m.string[:m.start()].rstrip().lower().endswith(("six", "alpha", "beta"))
+                    and (
+                        m.string[m.end():].lstrip().startswith(("=", "≤", "≥", "<", ">"))
+                        or re.search(r"\(\s*$", m.string[:m.start()])
+                    )
+                ) else m[0],
+                s,
+            )
+    if "://" not in s:
         s = s.replace("->", "→").replace("<-", "←")
 
     # 2. Merge adjacent citations; strip inline citations from Abstract

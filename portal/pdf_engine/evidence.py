@@ -389,6 +389,17 @@ def assign_pages(specs, contract):
         pool = eligible[start:]
         index = pool[min(len(pool) - 1, i * len(pool) // max(1, len(items)))]
         specs[index].setdefault("evidenceRequirements", {})[name] = requirement
+    # Keep calculation requirements with the section designated for worked analysis.
+    target = next(
+        (s for s in specs if s.get("workedExample") or s.get("workedExampleRequired")),
+        None,
+    )
+    if target is not None:
+        for name in ("assumptions", "calculations"):
+            for spec in specs:
+                requirements = spec.get("evidenceRequirements", {})
+                if spec is not target and name in requirements:
+                    target.setdefault("evidenceRequirements", {})[name] = requirements.pop(name)
     if "software" in contract["disciplines"]:
         for spec in specs:
             if "code" in spec.get("evidenceRequirements", {}):
