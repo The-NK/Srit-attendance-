@@ -1,13 +1,14 @@
 """Server-computed, multi-step illustrative analyses for any quantitative subject."""
 
 import ast
+import copy
 import math
 import re
 
 from .subject_review import registry, units
 
 _SYMBOL = re.compile(r"[A-Za-z][A-Za-z0-9]{0,9}")
-_FUNCTIONS = {"exp", "ln", "log10", "sqrt", "sin", "cos", "tan", "abs"}
+_FUNCTIONS = {"exp", "ln", "log", "log2", "log10", "sqrt", "sin", "cos", "tan", "abs"}
 
 
 def fmt(value):
@@ -39,6 +40,16 @@ def _unit(label):
     if not isinstance(label, str):
         raise ValueError("Invalid analysis unit")
     label = label.replace("²", "^2").replace("³", "^3").replace("**", "^")
+    label = label.strip().replace("·", "*").replace("⋅", "*").replace("×", "*")
+    # Expand a parenthesized denominator without changing its meaning.
+    grouped = re.fullmatch(
+        r"(1|[A-Za-z]+(?:\^[1-6])?)/"
+        r"\(([A-Za-z]+(?:\^[1-6])?(?:\s*\*\s*[A-Za-z]+(?:\^[1-6])?){0,3})\)",
+        label,
+    )
+    if grouped:
+        denominator = re.sub(r"\s+", "", grouped[2]).split("*")
+        label = grouped[1] + "/" + "/".join(denominator)
     label = {"unitless": "1", "%": "percent"}.get(label, label)
     counts = {
         "people", "person", "persons", "individuals", "patients", "items", "elements",
@@ -50,6 +61,11 @@ def _unit(label):
     from pint.errors import PintError
 
     try:
+        if re.fullmatch(r"1(?:/[A-Za-z]+(?:\^[1-6])?){1,4}", label):
+            unit = registry().dimensionless
+            for part in label.split("/")[1:]:
+                unit = unit / units(part)
+            return unit, label
         return units(label), label
     except PintError as exc:
         raise ValueError(
@@ -148,8 +164,13 @@ def evaluate(expression, values):
                 angle = a.to("rad").magnitude if a.dimensionality else dimensionless(a)
                 return getattr(math, name)(angle) * q.dimensionless
             x = dimensionless(a)
-            return {"exp": math.exp, "ln": math.log, "log10": math.log10}[name](x) * q.dimensionless
-        raise ValueError("Unsupported operation in analysis")
+            return {
+                "exp": math.exp, "ln": math.log, "log": math.log,
+                "log2": math.log2, "log10": math.log10,
+            }[name](x) * q.dimensionless
+        raise ValueError(
+            "Unsupported operation in analysis. Use arithmetic and exp, ln, log2, log10, sqrt, sin, cos, tan or abs."
+        )
 
     try:
         result = walk(tree.body)
@@ -164,6 +185,8 @@ def evaluate(expression, values):
 
 
 def _display_expression(expression):
+    # Display the natural-logarithm convention explicitly.
+    expression = re.sub(r"\blog\s*\(", "ln(", expression)
     return " ".join(
         expression.replace("**", "^").replace("*", " × ").replace("/", " / ").split()
     )
@@ -239,14 +262,31 @@ def solve_chain(spec):
         raise ValueError("Supply between one and eight analysis steps")
     values, numeric = {}, {}
     input_rows = []
+    conversions = []
     for symbol, row in inputs.items():
         if not isinstance(symbol, str) or not _SYMBOL.fullmatch(symbol) or symbol in _FUNCTIONS:
             raise ValueError("Invalid analysis input symbol")
         if not isinstance(row, dict):
             raise ValueError("Invalid analysis input")
         value = _finite(row.get("value"))
-        unit, label = _unit(row.get("unit"))
         meaning = _text(row.get("meaning"), 80, "input meaning")
+        input_unit = row.get("unit")
+        if isinstance(input_unit, str) and input_unit.strip().casefold() in (
+            "cel", "°c", "℃", "degc", "celsius", "degrees celsius",
+        ):
+            difference = bool(re.search(
+                r"\b(?:difference|change|rise|drop|increase|decrease|delta)\b", meaning, re.I,
+            ))
+            converted = value if difference else value + 273.15
+            if converted < 0 and not difference:
+                raise ValueError("Temperature is below absolute zero")
+            conversions.append(
+                f"{symbol}: {input_fmt(value)} °C = {input_fmt(converted)} K"
+                + (" (temperature difference)" if difference else "")
+            )
+            value = round(converted, 10)
+            input_unit = "K"
+        unit, label = _unit(input_unit)
         values[symbol] = value * unit
         numeric[symbol] = input_fmt(value)
         input_rows.append(dict(symbol=symbol, value=value, unit=label, meaning=meaning))
@@ -263,6 +303,7 @@ def solve_chain(spec):
             raise ValueError("Analysis step symbols must be unique")
         label_text = _text(step.get("label"), 48, "step label")
         expression = _text(step.get("expression"), 180, "expression")
+        expression = re.sub(r"\blog\s*\(", "ln(", expression)
         unit, label = _unit(step.get("unit"))
         result = evaluate(expression, values)
         try:
@@ -302,8 +343,21 @@ def solve_chain(spec):
         if relation not in ("=", "<", "<=", ">", ">="):
             raise ValueError("Consistency check relation must be =, <, <=, > or >=")
         try:
-            a = float(left.to_base_units().magnitude)
-            b = float(right.to(left.units).to_base_units().magnitude)
+            left_zero = isinstance(check["left"], str) and re.fullmatch(r"[+-]?0+(?:\.0+)?", check["left"].strip())
+            right_zero = isinstance(check["right"], str) and re.fullmatch(r"[+-]?0+(?:\.0+)?", check["right"].strip())
+            if type(check["left"]) in (int, float) and check["left"] == 0:
+                left_zero = True
+            if type(check["right"]) in (int, float) and check["right"] == 0:
+                right_zero = True
+            if right_zero and not left_zero:
+                a = float(left.to_base_units().magnitude)
+                b = 0.0
+            elif left_zero and not right_zero:
+                a = 0.0
+                b = float(right.to_base_units().magnitude)
+            else:
+                a = float(left.to_base_units().magnitude)
+                b = float(right.to(left.units).to_base_units().magnitude)
         except Exception as exc:
             raise ValueError("Consistency check compares incompatible units") from exc
         satisfied = {
@@ -378,6 +432,8 @@ def solve_chain(spec):
     if approximate:
         lines.append("Subsequent calculations use unrounded intermediate values; displayed results are rounded.")
     intro = f"Illustrative assumptions only. {assumptions.rstrip('.')}. Inputs: {input_text}."
+    if conversions:
+        intro += " Temperature conversion: " + "; ".join(conversions) + "."
     ending = ""
     if checks:
         ending = "Consistency checks satisfied: " + "; ".join(checks) + "."
@@ -558,6 +614,58 @@ def solve_truss(spec):
         residual=residual, paragraphs=[intro, verification],
         table=dict(title="Illustrative Truss Member Forces", rows=rows),
     )
+
+
+def compact_chain(spec, limit=5):
+    """Substitute intermediate expressions into dependent steps to fit a page."""
+    original = solve_chain(spec)
+    if len(original["steps"]) <= limit:
+        return copy.deepcopy(spec), original
+    candidate = _normalize_symbols(spec)
+    while len(candidate["steps"]) > limit:
+        options = []
+        for i, step in enumerate(candidate["steps"]):
+            symbol = step["symbol"]
+            pattern = re.compile(r"\b" + re.escape(symbol) + r"\b")
+            expression = step["expression"].strip()
+            replacement = expression if re.fullmatch(r"[A-Za-z0-9.]+", expression) else f"({expression})"
+            trial = copy.deepcopy(candidate)
+            uses = 0
+
+            def substitute(value):
+                nonlocal uses
+                if not isinstance(value, str):
+                    return value
+                uses += len(pattern.findall(value))
+                return pattern.sub(lambda _: replacement, value)
+
+            for later in trial["steps"][i + 1:]:
+                later["expression"] = substitute(later["expression"])
+            step_uses = uses
+            if not step_uses:
+                # Retain final results; only combine intermediate calculations.
+                continue
+            for check in trial.get("checks") or []:
+                for side in ("left", "right"):
+                    check[side] = substitute(check[side])
+            trial["steps"].pop(i)
+            try:
+                solved = solve_chain(trial)
+            except (ValueError, TypeError, KeyError, ArithmeticError):
+                continue
+            before = {s["symbol"]: s for s in original["steps"]}
+            if any(
+                not math.isclose(s["value"], before[s["symbol"]]["value"], rel_tol=1e-9, abs_tol=1e-12)
+                or s["unit"] != before[s["symbol"]]["unit"]
+                for s in solved["steps"]
+            ):
+                continue
+            length = sum(len(s["expression"]) for s in trial["steps"])
+            options.append((length, i, trial, solved))
+        if not options:
+            raise ValueError(f"Use no more than five calculation steps so the analysis fits on the page.")
+        _, _, candidate, result = min(options, key=lambda item: (item[0], item[1]))
+    return candidate, result
 
 
 def solve(spec):

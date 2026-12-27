@@ -644,6 +644,32 @@ def _validate_reviews(answer, requested, sources, d, analysis):
                 content_text = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False)
                 if isinstance(content, dict) and "rows" in content:
                     content_text += "\n" + "\n".join(" | ".join(map(str, r)) for r in content["rows"])
+                if _norm(text) not in _norm(content_text) and re.search(r"\.\.\.|…", text):
+                    # Expand ordered exact fragments to the complete intervening report text.
+                    fragments = [p.strip() for p in re.split(r"\.\.\.|…", text) if p.strip()]
+                    if len(fragments) >= 2 and all(len(p) >= 12 for p in fragments):
+                        candidates = [block] + [b for b in section["blocks"] if b != block]
+                        matches_with_spans = []
+                        for candidate_block in candidates:
+                            value = section["blocks"][candidate_block]
+                            rendered = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+                            if isinstance(value, dict) and "rows" in value:
+                                rendered += "\n" + "\n".join(" | ".join(map(str, r)) for r in value["rows"])
+                            rendered = " ".join(rendered.split())
+                            expression = r"[\s\S]*?".join(
+                                re.escape(" ".join(fragment.split())) for fragment in fragments
+                            )
+                            match = re.search(expression, rendered, re.I)
+                            if match:
+                                matches_with_spans.append((candidate_block, match[0]))
+                        preferred = [m for m in matches_with_spans if m[0] == block]
+                        chosen = preferred or (matches_with_spans if len(matches_with_spans) == 1 else [])
+                        if chosen:
+                            block, text = chosen[0]
+                            content = section["blocks"][block]
+                            content_text = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False)
+                            if isinstance(content, dict) and "rows" in content:
+                                content_text += "\n" + "\n".join(" | ".join(map(str, r)) for r in content["rows"])
                 if _norm(text) not in _norm(content_text):
                     # A reviewer may attach an exact excerpt to a neighbouring block
                     # in the same section. Relocate it only when the match is unique.

@@ -9,7 +9,7 @@ import pytest
 from tests.test_pdf_contracts import _create_and_fill, _mock_ai_provider
 
 
-@pytest.mark.parametrize("kind,total", [("caseStudy", 6), ("seminar", 9)])
+@pytest.mark.parametrize("kind,total", [("caseStudy", 6), ("caseStudy", 7), ("seminar", 9)])
 def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, total):
     from portal.pdf_engine import planner, research_ledger
 
@@ -64,6 +64,11 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
                 },
                 "code": None,
             }
+        if instruction.startswith("FOUNDATIONAL EQUATION REVIEW"):
+            return {"equations": [
+                {"id": item["id"], "approved": False}
+                for item in payload["equations"]
+            ]}
         if instruction.startswith("INDEPENDENT ACADEMIC REVIEW"):
             reviews = {}
             for sid, section in payload["sections"].items():

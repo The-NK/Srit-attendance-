@@ -182,6 +182,21 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
                     replacements[i] = new
         for req, (target, pos), new in zip(requests, edits, replacements):
             if not valid(req, new):
+                # Remove an unsupported sentence only when its paragraph retains other content.
+                # Do not transfer its citation to a different statement.
+                if req["kind"] == "sentence":
+                    deleted = {
+                        j for r, (t, j), replacement in zip(requests, edits, replacements)
+                        if t is target and r["kind"] == "sentence" and not valid(r, replacement)
+                    }
+                    remaining = "".join(
+                        part for j, part in enumerate(target) if j not in deleted
+                    ).strip()
+                    if len(remaining.split()) >= 8:
+                        target[pos] = ""
+                        if pos + 1 < len(target) and not target[pos + 1].strip():
+                            target[pos + 1] = ""
+                        continue
                 raise ValueError(
                     "The revised claim changed evidence or citation markers."
                 )
@@ -190,7 +205,13 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
     for blocks in groups:
         for i, block in enumerate(blocks):
             if block[0] == "p":
-                blocks[i] = ("p", "".join(block[1]))
+                joined = "".join(block[1])
+                if any(
+                    not part and j % 2 == 0
+                    for j, part in enumerate(block[1])
+                ):
+                    joined = joined.strip()
+                blocks[i] = ("p", joined)
             elif block[0] == "table":
                 rows = block[1]
                 removed = [row for row in rows[1:] if any(row is item for item in unsupported_rows)]

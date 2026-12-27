@@ -389,7 +389,7 @@ class _Skip(Exception):
 
 _RHS_RE = re.compile(r"(?:=|≈|~)\s*(?P<rhs>(?:[+\-−–]\s*)?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?P<tail>\s*[%°]?)")
 _OPS = "+-−–×*/÷^"
-_SAFE_FUNCS = {"sin", "cos", "tan", "arctan", "atan", "sqrt", "ln", "log10", "exp", "deg"}
+_SAFE_FUNCS = {"sin", "cos", "tan", "arctan", "atan", "sqrt", "ln", "log2", "log10", "exp", "deg"}
 
 
 def _safe_eval_decimal(expr: str) -> Optional[Decimal]:
@@ -440,7 +440,7 @@ def _to_py(expr: str) -> str:
     e = re.sub(r"(\d+(?:\.\d+)?)\s*°", r"deg(\1)", e)
     e = e.replace("π", "pi")
     e = re.sub(r"(?<=\d)\s*(?=(?:tan|cos|sin)\s*\()", "*", e)
-    e = re.sub(r"\b(sin|cos|tan|arctan|atan|sqrt|ln|log10|exp)\s+(?=[\d(])(deg\([^)]*\)|[\d.]+|\([^)]*\))", r"\1(\2)", e)
+    e = re.sub(r"\b(sin|cos|tan|arctan|atan|sqrt|ln|log2|log10|exp)\s+(?=[\d(])(deg\([^)]*\)|[\d.]+|\([^)]*\))", r"\1(\2)", e)
     return e
 
 
@@ -487,6 +487,8 @@ def _eval_node(node: ast.AST, *, deg_out: bool = False) -> float:
             return math.log(v)
         if name == "log10":
             return math.log10(v)
+        if name == "log2":
+            return math.log2(v)
         return math.exp(v)
     raise _Skip()
 
@@ -504,7 +506,7 @@ def evaluate_numeric_expression(expr: str, *, deg_out: bool = False) -> Optional
     return float(val) if math.isfinite(val) else None
 
 
-_LHS_START = re.compile(r"(?:[+\-−–]|\d|\(|π|sin\b|cos\b|tan\b|arctan\b|atan\b|sqrt\b|ln\b|log10\b|exp\b)")
+_LHS_START = re.compile(r"(?:[+\-−–]|\d|\(|π|sin\b|cos\b|tan\b|arctan\b|atan\b|sqrt\b|ln\b|log2\b|log10\b|exp\b)")
 _LHS_CHARS = re.compile(r"[0-9.,+\-−–×*/÷^()°π\sA-Za-z]+$")
 
 
@@ -525,7 +527,7 @@ def _candidate_lhs(before: str, *, deg_out: bool = False) -> Optional[tuple[str,
         if seg[start] in "+-−–" and re.search(r"(?:[0-9)π]|\b[A-Za-z])$", prev):
             continue
         cand = seg[start:].strip()
-        if not re.search(r"[+\-−–×*/÷^]|sin|cos|tan|arctan|atan|sqrt|ln|log10|exp", cand.lstrip("+-−– ")):
+        if not re.search(r"[+\-−–×*/÷^]|sin|cos|tan|arctan|atan|sqrt|ln|log2|log10|exp", cand.lstrip("+-−– ")):
             continue
         dec = _safe_eval_decimal(cand)
         if dec is not None:

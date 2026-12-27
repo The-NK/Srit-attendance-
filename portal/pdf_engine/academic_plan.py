@@ -67,7 +67,7 @@ Choose analysis according to the subject:
    "steps":[{"symbol":"P","label":"short quantity name","expression":"rho * ...","unit":"W"}],
    "checks":[]}
   Use only letters and digits in variable symbols, starting with a letter. Use SI units; use "1" for dimensionless.
-  Expressions support + - * / ** parentheses and exp, ln, log10, sqrt, sin, cos, tan, abs.
+  Expressions support + - * / ** parentheses and exp, ln, log2, log10, sqrt, sin, cos, tan, abs. Use at most five calculation steps.
   Later steps may refer to earlier step symbols. Use correct established formulas and realistic illustrative inputs.
   Preserve numerical values supplied by the student.   Optional checks are {"label":"...","left":"expression","right":"expression","relation":"="}
   for exact equalities such as conservation. For a limit, set relation to <, <=, > or >=.
@@ -265,7 +265,7 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
         if result["type"] == "chain" and len(result["steps"]) < 2 and primary == "quantitative" and not proof:
             raise ValueError("Provide at least two connected calculation steps.")
         if result["type"] == "chain" and len(result["steps"]) > 5:
-            raise ValueError("Use no more than five calculation steps so the analysis fits on the page.")
+            spec, result = analysis_chain.compact_chain(spec, limit=5)
     elif not outline_only and primary == "quantitative" and not proof and not notes.strip():
         raise ValueError("Provide a reproducible multi-step analysis for this quantitative topic.")
 

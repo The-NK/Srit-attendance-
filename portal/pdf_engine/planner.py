@@ -2809,6 +2809,13 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                         paras_clean = split_rb
                     else:
                         raise ValueError("Explain the separate results and benefits of the case.")
+                # The two subsections replace the parent subheading, avoiding consecutive headings.
+                if (
+                    z and blocks
+                    and blocks[-1][0] == "h"
+                    and blocks[-1][1] == h(f"{group[z] + 1}. " + heads[group[z]])[1]
+                ):
+                    blocks.pop()
                 blocks.extend([
                     h(f"{group[z] + 1}.1 Results"), p(paras_clean[0]),
                     h(f"{group[z] + 1}.2 Benefits"),
