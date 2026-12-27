@@ -25,6 +25,7 @@ def _find_ttf_font(bold: bool = False) -> Optional[str]:
             "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
         ]
     )
+    candidates.append("C:/Windows/Fonts/calibrib.ttf" if bold else "C:/Windows/Fonts/calibri.ttf")
     for path in candidates:
         if Path(path).exists():
             return path

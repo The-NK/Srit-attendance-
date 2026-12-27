@@ -808,6 +808,11 @@ def test_ppt_ai_slide_count_reconciliation_and_ai_single_slide_regen(client, mon
 
     monkeypatch.setattr(ai_mod, "_call_llm_json", fake_llm_json)
 
+    async def no_grounded_sources(topic, timeout=16.0):
+        return [], ""
+
+    monkeypatch.setattr(ai_mod, "call_llm_grounded_sources", no_grounded_sources)
+
     r = client.post(
         "/api/tools/ppt/generate",
         json={"topic": "Edge AI Inference", "slideCount": 6, "simplicity": "Balanced", "tone": "Technical"},
