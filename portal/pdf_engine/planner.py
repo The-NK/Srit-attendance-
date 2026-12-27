@@ -222,6 +222,10 @@ def validate_units_rows(units: list[list[str]]) -> None:
         check_complete_phrase(desc, "Units description")
 
 
+# An asterisk between two operands is multiplication; "A* search", "int *p" and list bullets are not.
+_ASTERISK_PRODUCT = re.compile(r"(?<=[\w)²³])(?: \* |\*)(?=[\w(])")
+
+
 def _sanitize_text(s: Any, is_equation: bool = False, *, kind: Optional[str] = None, strip_abstract_cits: bool = False) -> str:
     raw = str(s if s is not None else "")
     # Preserve genuine placeholder tokens so clean() still rejects them explicitly
@@ -234,6 +238,7 @@ def _sanitize_text(s: Any, is_equation: bool = False, *, kind: Optional[str] = N
     t = re.sub(r"(?m)^\s*#{1,6}\s+", "", t)
     t = t.replace("**", "").replace("__", "").replace("`", "")
     t = re.sub(r"#{2,}", "", t)
+    t = _ASTERISK_PRODUCT.sub(" × ", t)
     return _proofread_prose(t)
 
 
