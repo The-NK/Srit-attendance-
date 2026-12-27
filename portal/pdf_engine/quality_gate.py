@@ -1321,13 +1321,20 @@ def _audit_captions(pages: list[dict[str, Any]], errors: list[str]) -> None:
             m = re.match(r"^(Figure|Table)\s+\d+\.\s+\S", txt)
             if not m:
                 continue
-            full, bottom = txt, b
+            full, bottom, top = txt.strip(), b, t
             for nl, nb, nr, nt, ntxt in lines[idx + 1: idx + 4]:
-                if 0 <= bottom - nt <= 5.0 and not re.match(r"^(Figure|Table)\s+\d+\.", ntxt):
-                    full += " " + ntxt
-                    bottom = nb
-                else:
+                if re.match(r"^(Figure|Table)\s+\d+\.", ntxt):
                     break
+                if m.group(1) == "Figure":
+                    # PDFium measures ink, so descenders change the apparent line gap.
+                    # All three styles use 13.2pt leading, left or centre aligned.
+                    aligned = abs(nl - l) <= 3 or abs((nl + nr) - (l + r)) <= 6
+                    if not aligned or not 10 <= top - nt <= 16 or not 0 <= bottom - nt <= 9:
+                        break
+                elif not 0 <= bottom - nt <= 5:
+                    break
+                full += " " + ntxt.strip()
+                bottom, top = nb, nt
             if m.group(1) == "Figure" and full[-1] not in ".!?":
                 errors.append(f'Page {i}: figure caption does not end with a full stop: "{full[-60:]}".')
                 continue

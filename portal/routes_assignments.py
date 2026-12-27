@@ -56,7 +56,7 @@ from portal.pdf_engine.cache import (
 )
 from portal.pdf_engine import worked_examples
 from portal.pdf_engine.planner import build_plan_async, repair_density_async, repair_length_async, sanitize_edited_plan
-from portal.pdf_engine.quality_gate import audit_pdf_bytes, score_pdf_v10
+from portal.pdf_engine.quality_gate import audit_pdf_bytes, ensure_sentence, score_pdf_v10
 from portal.pdf_engine.report import (
     DEFAULT_STYLE,
     KIND_FILES,
@@ -1450,6 +1450,13 @@ def _render_binaries_sync(
     styles_to_render: list[str],
     pinned_tpl: dict[str, Any],
 ) -> tuple[dict[str, bytes], dict[str, Any], dict[str, dict[str, Any]], bool]:
+    # Repair punctuation in older saved plans before looking up the PDF by plan hash.
+    for blocks in [plan.get("abstract", []), *(page[2] for page in plan["body"])]:
+        for idx, block in enumerate(blocks):
+            if block[0] == "fig" and isinstance(block[2], str):
+                caption = ensure_sentence(block[2])
+                if caption != block[2]:
+                    blocks[idx] = ("fig", block[1], caption, *block[3:])
     if d["source"] == "ai":
         from .pdf_engine.provenance import verify_claims
 
