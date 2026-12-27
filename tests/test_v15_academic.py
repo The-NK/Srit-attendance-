@@ -463,12 +463,68 @@ class ReviewTests(unittest.TestCase):
             asyncio.run(independent_review.enforce(report_plan(), D, call))
         self.assertEqual(len(calls), 2)
 
+    def test_resume_reuses_only_completed_section_reviews(self):
+        plan = report_plan()
+        seen = []
+
+        async def interrupted(prompt, payload):
+            answer = passing_review(payload)
+            seen.append(list(payload["sections"]))
+            if len(seen) == 1:
+                answer["reviews"].pop("s2.0")
+                return answer
+            return {"reviews": {}}
+
+        async def resumed(prompt, payload):
+            seen.append(list(payload["sections"]))
+            return passing_review(payload)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch("portal.db.get_db_path", return_value=str(Path(tmp) / "fixture.db")):
+                with checkpoints.scope("partial-review", {"topic": "printing"}):
+                    with self.assertRaises(academic_plan.RecoverableAcademicError):
+                        asyncio.run(independent_review.review_sections(plan, D, interrupted))
+                    result = asyncio.run(
+                        independent_review.review_sections(plan, D, resumed)
+                    )
+                    self.assertEqual(seen[-1], ["s2.0"])
+                    self.assertEqual(len(result), 3)
+                    plan["body"][0][2][1][1] += " Merchants carried printed editions between towns."
+                    asyncio.run(independent_review.review_sections(plan, D, resumed))
+                    self.assertEqual(len(seen[-1]), 3)
+
+    def test_paraphrased_paragraph_is_detected(self):
+        plan = report_plan()
+        plan["body"][0][2][1][1] = (
+            "Commercial printers transported Latin manuscripts and vernacular books across European cities. "
+            "Merchants financed workshops, purchased paper and distributed editions to universities."
+        )
+        plan["body"][1][2][1][1] = (
+            "Merchants financed workshops and purchased paper across European cities. "
+            "Commercial printers transported vernacular books and Latin manuscripts, distributing editions to universities."
+        )
+        findings = independent_review.deterministic(plan, D, {"1": ENTRIES[0]}, None)
+        self.assertTrue(any(
+            f["category"] == "repetition" and f["block"] == "2.1" for f in findings
+        ), findings)
+
     def test_missing_citation_review_is_incomplete(self):
         plan = report_plan()
         inventory = independent_review.sections(plan, "caseStudy")
         answer = passing_review({"sections": inventory})
         first = next(iter(answer["reviews"]))
         answer["reviews"][first]["claims"][0]["basis"] = "foundational"
+        # A cited foundational statement still needs an exact supporting quotation.
+        accepted, errors = independent_review._validate_reviews(
+            answer, inventory, {"1": ENTRIES[0]}, D, None
+        )
+        self.assertEqual(accepted[first]["verdict"], "pass")
+        answer["reviews"][first]["claims"][0]["quote"] = "An invented quotation that is absent from this source."
+        accepted, errors = independent_review._validate_reviews(
+            answer, inventory, {"1": ENTRIES[0]}, D, None
+        )
+        self.assertEqual(accepted[first]["verdict"], "fail")
+        answer["reviews"][first]["claims"][0]["quote"] = ""
         accepted, errors = independent_review._validate_reviews(
             answer, inventory, {"1": ENTRIES[0]}, D, None
         )

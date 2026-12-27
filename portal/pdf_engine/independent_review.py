@@ -42,8 +42,13 @@ Return {"reviews":{"SECTION_ID":{
 }}}.
 Include the important claims of every section, including each cited claim, up to six claims per section.
 For published claims, citation must identify the supplied source and quote must be an exact supporting passage.
+Every claim must be copied verbatim as one contiguous excerpt from its block, including for tables and figures.
+Review every citation in every paragraph, using a separate claim record for each citation number.
+Use basis published for any cited statement, including standard principles attributed to a cited source.
 Use critical for fabricated evidence or dangerous unsupported conclusions; major for incorrect, unsupported,
 missing or substantially repeated content; minor only for wording that does not affect correctness.
+Compare sections across the whole document. Flag sections that restate assumptions, numerical results or
+examples already explained elsewhere, and flag generic passages that could describe almost any topic.
 Use verdict fail if there is any critical or major finding. Keep assessments and messages under 35 words.
 """
 
@@ -316,6 +321,47 @@ def deterministic(plan, d, sources, analysis):
                         "Use a specific explanation instead of a general phrase.", sentence,
                     ))
 
+    # Detect paragraphs that restate an earlier paragraph across several sentences.
+    protected = protected_blocks(plan, analysis)
+    earlier = []
+    for section in inventory.values():
+        if re.search(
+            r"abstract|summary|conclusion|synthesis",
+            section["section"] + " " + section["chapter"], re.I,
+        ):
+            continue
+        for key, value in section["blocks"].items():
+            group, index = _locate(plan, key)
+            if group[index][0] != "p" or not isinstance(value, str):
+                continue
+            tokens = set(concept_tokens(value))
+            if len(tokens) < 12:
+                continue
+            for old_section, old_key, old_text, old_tokens in earlier:
+                common = len(tokens & old_tokens)
+                containment = common / min(len(tokens), len(old_tokens))
+                overlap = common / len(tokens | old_tokens)
+                if containment >= 0.80 and overlap >= 0.45:
+                    target, target_key, proof = section, key, value
+                    other = old_section["section"]
+                    if key in protected:
+                        if old_key in protected:
+                            continue
+                        target, target_key, proof = old_section, old_key, old_text
+                        other = section["section"]
+                    if not any(
+                        f["block"] == target_key and f["category"] == "repetition"
+                        for f in findings
+                    ):
+                        findings.append(_finding(
+                            target, target_key, "repetition", "major",
+                            f"This paragraph repeats material from {other}. Replace it with distinct "
+                            "analysis that answers this section's heading.",
+                            proof,
+                        ))
+                    break
+            earlier.append((section, key, value, tokens))
+
     if analysis:
         present = [
             str(b[1]) for _, _, blocks in evidence.blocks(plan)
@@ -419,11 +465,35 @@ def _validate_reviews(answer, requested, sources, d, analysis):
                 if isinstance(content, dict) and "rows" in content:
                     content_text += "\n" + "\n".join(" | ".join(map(str, r)) for r in content["rows"])
                 if _norm(text) not in _norm(content_text):
-                    raise ValueError("claim excerpt is not present in the reviewed block")
+                    # A reviewer may attach an exact excerpt to a neighbouring block
+                    # in the same section. Relocate it only when the match is unique.
+                    matches = []
+                    for other, value in section["blocks"].items():
+                        rendered = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+                        if isinstance(value, dict) and "rows" in value:
+                            rendered += "\n" + "\n".join(" | ".join(map(str, r)) for r in value["rows"])
+                        if _norm(text) in _norm(rendered):
+                            matches.append(other)
+                    if len(matches) != 1:
+                        raise ValueError(
+                            f"claim excerpt is not present in the reviewed block {block}; "
+                            "copy a contiguous exact excerpt without paraphrasing"
+                        )
+                    block = matches[0]
+                    content = section["blocks"][block]
+                    content_text = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False)
+                    if isinstance(content, dict) and "rows" in content:
+                        content_text += "\n" + "\n".join(" | ".join(map(str, r)) for r in content["rows"])
                 if basis not in BASES:
                     raise ValueError("invalid claim basis")
                 record = dict(block=block, claim=text, basis=basis, supported=True)
-                if basis == "published":
+                cited_foundation = (
+                    basis == "foundational"
+                    and claim.get("citation") not in (None, "")
+                    and isinstance(claim.get("quote"), str)
+                    and bool(claim["quote"].strip())
+                )
+                if basis == "published" or cited_foundation:
                     citation = str(claim.get("citation") or "").strip("[] ")
                     quote = claim.get("quote")
                     source = sources.get(citation)
@@ -467,7 +537,7 @@ def _validate_reviews(answer, requested, sources, d, analysis):
                 }
                 reviewed = {
                     str(c.get("citation")) for c in checked_claims
-                    if c["block"] == block and c["basis"] == "published"
+                    if c["block"] == block and c.get("citation") and c["basis"] in ("published", "foundational")
                 }
                 flagged = any(f["block"] == block and f["severity"] in BLOCKING for f in findings)
                 if cited - reviewed and not flagged:
@@ -528,6 +598,21 @@ async def review_sections(plan, d, call, selected=None):
             remaining = dict(requested)
             accepted = {}
             error = ""
+            job = checkpoints.current.get()
+
+            def section_key(sid):
+                return "independent-review-section-v15:" + checkpoints.digest(dict(
+                    sid=sid, inventory=inventory, sources=sources,
+                ))
+
+            if job is not None:
+                for sid in list(remaining):
+                    saved = job.get(section_key(sid))
+                    if isinstance(saved, dict):
+                        accepted[sid] = saved
+                        remaining.pop(sid)
+                if not remaining:
+                    return accepted
             for attempt in range(2):
                 payload = dict(
                     title=plan["title"],
@@ -553,10 +638,14 @@ async def review_sections(plan, d, call, selected=None):
                 except (ValueError, asyncio.TimeoutError) as exc:
                     valid, errors = {}, [str(exc) or type(exc).__name__]
                 accepted.update(valid)
+                if job is not None:
+                    for sid, reviewed in valid.items():
+                        job.put(section_key(sid), reviewed)
                 remaining = {sid: s for sid, s in remaining.items() if sid not in accepted}
                 if not remaining:
                     return accepted
                 error = "; ".join(errors)
+                logger.info("Independent review retry: %s", error[:1200])
             raise RecoverableAcademicError(
                 "Independent academic review is incomplete. Your work is saved; retry to continue. "
                 + error[:700]

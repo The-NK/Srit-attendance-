@@ -23,6 +23,13 @@ _SAFETY = re.compile(
     r"(?:requirements?|standards?|codes?|criteria|limits?)\b",
     re.I,
 )
+_ASSURANCE = re.compile(
+    r"\bwithout\s+(?:compromising|sacrificing|reducing|affecting)\s+"
+    r"(?:(?:structural|operational|patient|public|user)\s+)?(?:safety|reliability)\b"
+    r"|\b(?:ensures?|guarantees?)\s+(?:(?:the|its|their|structural|operational|public)\s+)*safety\b"
+    r"|\b(?:ensures?|guarantees?)\s+that\s+[^.!?;]{0,80}\b(?:do|does|will)\s+not\s+fail\b",
+    re.I,
+)
 _NEGATION = re.compile(
     r"\b(?:not|no evidence|cannot|can't|neither|nor|whether|unless|if|without|"
     r"unlikely|incorrect|misleading|false claim)\b|n't\b",
@@ -102,7 +109,7 @@ def claim_issues(text, evidence="", *, numeric_ranges=True):
                 evidence=sentence,
                 message="Remove or qualify this absolute claim unless supplied evidence establishes it.",
             ))
-        for match in _SAFETY.finditer(sentence):
+        for match in list(_SAFETY.finditer(sentence)) + list(_ASSURANCE.finditer(sentence)):
             if _negated(sentence, match.start()):
                 continue
             if sentence.casefold().rstrip(".") in evidence.casefold():
