@@ -2,6 +2,15 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 13
+
+Commit `98fc2b4` gives verified calculations their own heading when they follow an introductory, objective, scope or background section. Independent review now flags paragraphs that repeat several verified calculations and Benefits sections that do not explain a benefit.
+
+- Run 14 (`078b7ed`, `C:\tmp\srit-v15\run14`): Bayes completed in 129.17 s and rendered seven pages in all three styles, with matching preview and download. Artifacts: `C:\tmp\srit-v15\run14\bayes`. Its calculations were correct, but they appeared under Scope, and the Results and Benefits sections repeated them.
+- `python -m pytest -q tests/test_v15_protected_layout.py tests/test_v15_integration.py`: 8 passed.
+- `python C:\tmp\srit-v15\checkbayes.py` detected the repeated calculations and the unanswered Benefits section in the saved Bayes report.
+- Next: finish run 14, then retry tidal and Bloom filters from checkpoints. The saved Bayes, bridge, printing and lichen reports still contain repetitive prose. Live presentation and assistant checks remain.
+
 ## Milestone 12
 
 Commit `1aa40ae` preserves verified calculations during overflow and density repairs, recomputes saved analyses when resuming, verifies grouped review citations against each attributed source, and flags proposed studies that claim their controls guarantee attribution.
