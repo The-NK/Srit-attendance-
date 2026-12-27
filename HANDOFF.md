@@ -2,6 +2,15 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 18
+
+Commit `f208b67` reduces scorecard ratings when the independent review records content defects. The offline export audit also reruns current deterministic checks and includes newly detected defects.
+
+- `python scripts/audit_academic_exports.py C:\tmp\srit-v15\run14`, with the local verification signing secret: the saved Bayes report's academic presentation and technical depth scores changed from 9.5 to 5.0 because of three newly detected major findings. All three styles retained embedded fonts and matching DOCX paragraphs.
+- `python -m pytest -q` on the test files referencing the scorecard and `tests/test_v15_integration.py`: 7 passed.
+- Full regression on `078b7ed` (`C:\tmp\srit-v15\regression3`) completed with all six checks passing.
+- Next: finish run 14 and retry failed cases from checkpoints. Live presentation and assistant checks remain.
+
 ## Milestone 17
 
 Commit `709d613` requires archival excerpts to discuss the main subject and, for later accounts, the requested historical period. It also discloses when only a later archival account was retrieved.
