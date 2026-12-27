@@ -34,6 +34,31 @@ def input_fmt(value):
     return fmt(value)
 
 
+_UNIT_POWER = re.compile(r"(?<![A-Za-z])(mm|cm|km|m|s)([2-4])(?![0-9])")
+
+
+def _engineering_unit(label):
+    """Read compound units as engineering texts write them.
+
+    In W/m²·K, W/m²K, W/mK, W/(m·K) and J/kg·K every factor after a single solidus is in
+    the denominator, and mK inside a compound unit is metre-kelvin rather than millikelvin.
+    """
+    label = _UNIT_POWER.sub(r"\1^\2", label)
+    label = re.sub(r"(\^[1-6])(?=[A-Za-z])", r"\1*", label)
+    grouped = re.fullmatch(r"([^/()]+)/\(([^/()]+)\)", label)
+    if grouped:
+        numerator, denominator = grouped[1], grouped[2]
+    elif label.count("/") == 1 and "(" not in label:
+        numerator, denominator = label.split("/")
+    else:
+        return label
+
+    def factors(part):
+        return [x for token in part.split("*") for x in (["m", "K"] if token == "mK" else [token])]
+
+    return "*".join(factors(numerator)) + "/" + "/".join(factors(denominator))
+
+
 def _unit(label):
     if label in ("dimensionless", "", None):
         label = "1"
@@ -41,15 +66,9 @@ def _unit(label):
         raise ValueError("Invalid analysis unit")
     label = label.replace("²", "^2").replace("³", "^3").replace("**", "^")
     label = label.strip().replace("·", "*").replace("⋅", "*").replace("×", "*")
-    # Expand a parenthesized denominator without changing its meaning.
-    grouped = re.fullmatch(
-        r"(1|[A-Za-z]+(?:\^[1-6])?)/"
-        r"\(([A-Za-z]+(?:\^[1-6])?(?:\s*\*\s*[A-Za-z]+(?:\^[1-6])?){0,3})\)",
-        label,
-    )
-    if grouped:
-        denominator = re.sub(r"\s+", "", grouped[2]).split("*")
-        label = grouped[1] + "/" + "/".join(denominator)
+    label = re.sub(r"\s*([*/])\s*", r"\1", label)
+    label = re.sub(r"(?<=[A-Za-z0-9])\s+(?=[A-Za-z(])", "*", label)
+    label = _engineering_unit(label)
     label = {"unitless": "1", "%": "percent"}.get(label, label)
     counts = {
         "people", "person", "persons", "individuals", "patients", "items", "elements",
@@ -74,6 +93,10 @@ def _unit(label):
 
 
 def display_unit(label):
+    if label.count("/") > 1:
+        numerator, *denominator = label.split("/")
+        label = numerator + "/(" + "·".join(denominator) + ")"
+    label = label.replace("*", "·")
     return label.replace("^2", "²").replace("^3", "³").replace("^4", "⁴")
 
 
