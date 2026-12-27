@@ -61,6 +61,47 @@ def display_notation(text: str) -> str:
     )
 
 
+_POSITION_REFERENCE = re.compile(
+    r"\b(?P<noun>code|implementation|listing|snippet|program|figure|diagram|table)\b"
+    r"(?:\s+(?:provided|shown|given|presented|listed|displayed|included|illustrated|depicted))?"
+    r"\s+(?P<direction>below|above)\b",
+    re.I,
+)
+_REFERENCE_KIND = {
+    "code": "code", "implementation": "code", "listing": "code", "snippet": "code", "program": "code",
+    "figure": "fig", "diagram": "fig", "table": "table",
+}
+
+
+def correct_position_references(groups: list) -> None:
+    """Point "below" or "above" at the side where the unnumbered code, figure or table actually is."""
+    order = [(g, i) for g, group in enumerate(groups) for i in range(len(group))]
+    for position, (g, i) in enumerate(order):
+        block = groups[g][i]
+        if block[0] != "p":
+            continue
+
+        def kinds(span):
+            return {groups[h][j][0] for h, j in span}
+
+        earlier, later = kinds(order[:position]), kinds(order[position + 1:])
+
+        def point(match):
+            kind = _REFERENCE_KIND[match["noun"].lower()]
+            stated = match["direction"].lower()
+            if stated == "below" and kind not in later and kind in earlier:
+                corrected = "above"
+            elif stated == "above" and kind not in earlier and kind in later:
+                corrected = "below"
+            else:
+                return match[0]
+            if match["direction"][0].isupper():
+                corrected = corrected.capitalize()
+            return match[0][:match.start("direction") - match.start()] + corrected
+
+        groups[g][i] = (block[0], _POSITION_REFERENCE.sub(point, str(block[1])), *block[2:])
+
+
 def normalize_generated_display(plan: dict, supplied: str = "") -> None:
     illustrative = bool(plan.get("workedFormula"))
     qualify = illustrative and not _LIMIT_TERMS.search(supplied or "")
@@ -93,6 +134,7 @@ def normalize_generated_display(plan: dict, supplied: str = "") -> None:
         return "".join(parts)
 
     groups = [plan.get("abstract", [])] + [page[2] for page in plan.get("body", [])]
+    correct_position_references(groups)
     for group in groups:
         for i, block in enumerate(group):
             if block[0] == "p":
