@@ -514,6 +514,9 @@ def deterministic(plan, d, sources, analysis):
         overconfidence = re.compile(
             r"\b(?:ensur(?:e|es|ing)|guarante(?:e|es|eing))\s+that\s+[^.!?]{0,160}"
             r"\b(?:attributable|reflect\s+true|free\s+from|unbiased|no\s+confounding)\b"
+            r"|\b(?:ensur(?:e|es|ing)|guarante(?:e|es|eing))\s+that\s+[^.!?]{0,100}"
+            r"\b(?:confound\w*|bias\w*|contamination)\b[^.!?]{0,60}"
+            r"\b(?:isolat\w*|eliminat\w*|remov\w*|exclud\w*)\b"
             r"|\b(?:effectively|completely|fully|entirely)\s+"
             r"(?:isolat\w*|eliminat\w*|remov\w*|exclud\w*)\s+[^.!?]{0,100}"
             r"\b(?:confound\w*|noise|bias\w*|contamination|background)\b",
@@ -627,6 +630,48 @@ def deterministic(plan, d, sources, analysis):
                         "information that answers this section's heading.",
                         _text(block),
                     ))
+
+    # In interpretive reports, a named historical example should not be retold in several sections.
+    academic = plan.get("academicPlan") or {}
+    if (academic.get("disciplines") or [])[:1] == ["interpretive"]:
+        topic = _norm(str(d.get("input") or "") + " " + str(plan.get("title") or ""))
+        named = re.compile(
+            r"\b[A-Z][a-z]+(?:\s+(?:(?:in|of|de|di)\s+)?[A-Z][a-z]+)+\b"
+        )
+        earlier_names = {}
+        for section in inventory.values():
+            if re.search(
+                r"abstract|summary|conclusion|synthesis",
+                section["section"] + " " + section["chapter"], re.I,
+            ):
+                continue
+            current_names = {}
+            flagged = False
+            for key in section["blocks"]:
+                group, index = _locate(plan, key)
+                if group[index][0] != "p":
+                    continue
+                for sentence in sentences(str(group[index][1])):
+                    names = {
+                        m[0].casefold() for m in named.finditer(sentence)
+                        if _norm(m[0]) not in topic
+                    }
+                    repeated = [name for name in names if name in earlier_names]
+                    if len(repeated) >= 2 and not flagged:
+                        previous_section = earlier_names[sorted(repeated)[0]]
+                        findings.append(_finding(
+                            section, key, "repetition", "major",
+                            "This passage reuses the named example from " + previous_section
+                            + " (" + ", ".join(sorted(repeated)) + "). "
+                            "Use a different documented example or develop a distinct analysis "
+                            "that answers this section's heading.",
+                            sentence,
+                        ))
+                        flagged = True
+                    for name in names:
+                        current_names.setdefault(name, section["section"])
+            for name, label in current_names.items():
+                earlier_names.setdefault(name, label)
 
     # Specialized methods named in a heading must appear in the section they introduce.
     specialized = {
