@@ -235,6 +235,13 @@ def transfer_guest_work(request: Request):
     retained_profile = False
     with db_session() as conn:
         conn.execute("BEGIN IMMEDIATE")
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ppt_operation_leases'").fetchone():
+            active = conn.execute(
+                "SELECT 1 FROM ppt_operation_leases WHERE owner_id=? AND expires_at>?",
+                (guest, time.time()),
+            ).fetchone()
+            if active:
+                raise HTTPException(409, "A guest presentation is still being processed. Wait for it to finish before transferring your work.")
         for table, column in (
             ("assignment_drafts", "owner_id"),
             ("assignment_files", "owner_id"),
