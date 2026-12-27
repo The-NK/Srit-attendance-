@@ -55,7 +55,20 @@ class _Module:
 MAX_SOURCE = 1500
 MAX_NODES = 900
 MAX_STEPS = 30000
-MAX_ITEMS = 1000
+# Large enough for bit arrays and lookup tables of realistic size. Containers built in one
+# operation are also charged to a per-run budget so that loops cannot retain many of them.
+MAX_ITEMS = 1 << 16
+MAX_ALLOCATED = 1 << 19
+VALUE_LIMIT = f"Code value exceeded the verification limit of {MAX_ITEMS:,} items per list, string or collection."
+ALLOCATION_LIMIT = (
+    f"Code created more than {MAX_ALLOCATED:,} list, string or collection items in total; "
+    "reuse containers instead of copying them."
+)
+_FRESH_METHODS = {
+    "copy", "union", "intersection", "difference", "split", "join", "replace", "keys", "values",
+    "items", "most_common", "lower", "upper", "strip", "lstrip", "rstrip",
+    "deque", "Counter", "nsmallest", "nlargest",
+}
 
 _deque = collections.deque
 _defaultdict = collections.defaultdict
@@ -138,6 +151,7 @@ def _math_members():
 class Interpreter:
     def __init__(self):
         self.steps = 0
+        self.allocated = 0
         self.depth = 0
         self.output = []
         self.called_functions = set()
@@ -178,12 +192,21 @@ class Interpreter:
     def bound(self, value):
         if isinstance(value, (str, list, tuple, set, frozenset, dict, range, _deque)):
             if len(value) > MAX_ITEMS:
-                raise UnsupportedCode("Code value exceeded the verification limit.")
+                raise UnsupportedCode(VALUE_LIMIT)
         elif isinstance(value, (int, float)) and not isinstance(value, bool):
             if isinstance(value, int) and value.bit_length() > 256:
                 raise UnsupportedCode("Code number exceeded the verification limit.")
             if isinstance(value, float) and math.isnan(value):
                 raise UnsupportedCode("Code produced an undefined number.")
+        return value
+
+    def fresh(self, value):
+        """Bound a value created in a single operation and charge its items to the run."""
+        self.bound(value)
+        if isinstance(value, (str, list, tuple, set, frozenset, dict, _deque)):
+            self.allocated += len(value)
+            if self.allocated > MAX_ALLOCATED:
+                raise UnsupportedCode(ALLOCATION_LIMIT)
         return value
 
     def _items(self, value):
@@ -418,7 +441,7 @@ class Interpreter:
             for seq, count in ((left, right), (right, left)):
                 if isinstance(seq, (str, list, tuple)) and isinstance(count, int):
                     if len(seq) * max(0, count) > MAX_ITEMS:
-                        raise UnsupportedCode("Code value exceeded the verification limit.")
+                        raise UnsupportedCode(VALUE_LIMIT)
         if isinstance(op, ast.Pow):
             if not isinstance(right, (int, float)) or abs(right) > 64:
                 raise UnsupportedCode("Exponent exceeded the verification limit.")
@@ -437,7 +460,7 @@ class Interpreter:
         }.get(type(op))
         if fn is None:
             raise UnsupportedCode("Unsupported operator.")
-        return self.bound(fn(left, right))
+        return self.fresh(fn(left, right))
 
     def slice(self, node, env):
         return slice(*(self.expr(x, env) if x is not None else None for x in (node.lower, node.upper, node.step)))
@@ -456,7 +479,7 @@ class Interpreter:
             raise UnsupportedCode("Unsupported format specification.")
         text = format(value, spec)
         if len(text) > MAX_ITEMS:
-            raise UnsupportedCode("Code value exceeded the verification limit.")
+            raise UnsupportedCode(VALUE_LIMIT)
         return text
 
     def comprehension(self, node, env):
@@ -494,7 +517,7 @@ class Interpreter:
             result = fn(*args, **kwargs)
             for value in args:
                 self.bound(value)
-            return self.bound(result)
+            return self.fresh(result) if name in _FRESH_METHODS else self.bound(result)
         if name not in _METHODS.get(type(obj), set()):
             raise UnsupportedCode("Unsupported method.")
         if kwargs and not (type(obj) is list and name == "sort" and set(kwargs) <= {"key", "reverse"}):
@@ -506,19 +529,19 @@ class Interpreter:
                 if not args or type(args[0]) not in (list, tuple) or any(type(x) is not str for x in args[0]):
                     raise UnsupportedCode("Unsupported join.")
                 if sum(len(x) for x in args[0]) + len(obj) * len(args[0]) > MAX_ITEMS:
-                    raise UnsupportedCode("Code value exceeded the verification limit.")
+                    raise UnsupportedCode(VALUE_LIMIT)
             else:
                 if len(args) < 2 or any(type(x) is not str for x in args[:2]):
                     raise UnsupportedCode("Unsupported replacement.")
                 if len(obj) * (len(args[1]) + 1) + len(args[1]) > MAX_ITEMS:
-                    raise UnsupportedCode("Code value exceeded the verification limit.")
+                    raise UnsupportedCode(VALUE_LIMIT)
         if name in ("extend", "update", "union", "intersection", "difference") and args:
             args = [self._items(args[0]) if type(args[0]) not in _DICTS else args[0], *args[1:]]
         value = getattr(obj, name)(*args, **kwargs)
         self.bound(obj)
         if name in ("keys", "values", "items"):
             value = list(value)
-        return self.bound(value)
+        return self.fresh(value) if name in _FRESH_METHODS else self.bound(value)
 
     def expr(self, node, env):
         self.tick()
@@ -586,7 +609,7 @@ class Interpreter:
             if isinstance(node.slice, ast.Slice):
                 if type(obj) not in (list, tuple, str, range):
                     raise UnsupportedCode("Unsupported slicing.")
-                return self.bound(obj[self.slice(node.slice, env)])
+                return self.fresh(obj[self.slice(node.slice, env)])
             value = obj[self.expr(node.slice, env)]
             self.bound(obj)
             return value
@@ -603,7 +626,7 @@ class Interpreter:
                     self.format_value(value, env) if isinstance(value, ast.FormattedValue)
                     else str(self.expr(value, env))
                 )
-            return self.bound("".join(parts))
+            return self.fresh("".join(parts))
         if isinstance(node, ast.Attribute):
             obj = self.expr(node.value, env)
             if isinstance(obj, _Module) and node.attr in obj.members:
@@ -642,7 +665,8 @@ class Interpreter:
                     args = [self._items(args[0]) if type(args[0]) not in _DICTS else args[0], *args[1:]]
                 if fn in (min, max) and len(args) == 1:
                     args = [self._items(args[0])]
-                return self.bound(fn(*args, **kwargs))
+                result = fn(*args, **kwargs)
+                return self.bound(result) if fn in (min, max) else self.fresh(result)
             raise UnsupportedCode("Unsupported call.")
         raise UnsupportedCode("Unsupported expression.")
 
