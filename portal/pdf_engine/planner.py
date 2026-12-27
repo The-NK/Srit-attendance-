@@ -2737,7 +2737,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                         paras_clean = split_rb
                     else:
                         raise ValueError("Explain the separate results and benefits of the case.")
-                blocks.extend([h("Results"), p(paras_clean[0]), h("Benefits")])
+                blocks.extend([
+                    h(f"{group[z] + 1}.1 Results"), p(paras_clean[0]),
+                    h(f"{group[z] + 1}.2 Benefits"),
+                ])
                 blocks.extend(p(value) for value in paras_clean[1:])
             else:
                 blocks.extend(p(value) for value in paras_clean)
@@ -2817,6 +2820,12 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 # Keep the verified assumptions and result visible even if the prose omitted them.
                 equation_index = next(j for j, block in enumerate(blocks) if block[0] == "eq")
                 blocks.insert(equation_index, p(generated + " " + proposal["assumption"]))
+        if (
+            sp.get("closingSynthesis")
+            and any(b[0] == "h" and b[1] == "Synthesis and Conclusion" for b in blocks)
+            and "conclusion" not in name.casefold()
+        ):
+            name += " and Conclusion"
         body.append((name, ch, blocks))
 
     _diversify_duplicate_diagrams(body, k)

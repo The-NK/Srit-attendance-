@@ -53,6 +53,7 @@ class Interpreter:
             "range": self._range, "enumerate": lambda x, start=0: list(enumerate(x, start)),
             "zip": lambda *xs: list(zip(*xs)), "reversed": lambda x: list(reversed(x)),
             "print": self._print,
+            "ord": self._ord,
         }
 
     def tick(self):
@@ -70,6 +71,11 @@ class Interpreter:
             if isinstance(value, float) and not math.isfinite(value):
                 raise UnsupportedCode("Code produced a non-finite number.")
         return value
+
+    def _ord(self, value):
+        if type(value) is not str or len(value) != 1:
+            raise UnsupportedCode("ord requires one character.")
+        return ord(value)
 
     def _range(self, *args):
         return self.bound(range(*args))
@@ -423,3 +429,25 @@ def _check(code):
 
 def check_code(code):
     return json.loads(_check(str(code)))
+
+
+def diagnostic(code):
+    """Describe why a restricted example could not be verified."""
+    try:
+        tree = ast.parse(str(code))
+    except SyntaxError as exc:
+        return f"Syntax error on line {exc.lineno}."
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ClassDef):
+            return "Classes are unsupported."
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            return "Imports are unsupported."
+        if isinstance(node, ast.Lambda):
+            return "Lambda expressions are unsupported."
+    try:
+        Interpreter().run(str(code))
+    except UnsupportedCode as exc:
+        return str(exc)
+    except Exception as exc:
+        return f"{type(exc).__name__}: verification failed."
+    return "Use basic Python or SQLite syntax."

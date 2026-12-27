@@ -138,9 +138,52 @@ def _display_expression(expression):
     ).strip()
 
 
+def _normalize_symbols(spec):
+    """Convert subscript-style identifiers such as P_kin into displayable symbols."""
+    import copy
+
+    spec = copy.deepcopy(spec)
+    inputs = spec.get("inputs")
+    steps = spec.get("steps")
+    if not isinstance(inputs, dict) or not isinstance(steps, list):
+        return spec
+    names = list(inputs) + [
+        s.get("symbol") for s in steps if isinstance(s, dict)
+    ]
+    mapping = {}
+    for name in names:
+        if isinstance(name, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,30}", name) and "_" in name:
+            mapping[name] = name.replace("_", "")[:10]
+    if not mapping:
+        return spec
+    converted = [mapping.get(n, n) if isinstance(n, str) else n for n in names]
+    if len({str(n) for n in converted}) != len(converted):
+        raise ValueError("Analysis symbols collide after removing underscores.")
+
+    def replace(value):
+        if isinstance(value, str):
+            return re.sub(r"\b[A-Za-z][A-Za-z0-9_]*\b", lambda m: mapping.get(m[0], m[0]), value)
+        return value
+
+    spec["inputs"] = {mapping.get(k, k): v for k, v in inputs.items()}
+    for step in steps:
+        if isinstance(step, dict):
+            if isinstance(step.get("symbol"), str):
+                step["symbol"] = mapping.get(step["symbol"], step["symbol"])
+            if "expression" in step:
+                step["expression"] = replace(step["expression"])
+    for check in spec.get("checks") or []:
+        if isinstance(check, dict):
+            for side in ("left", "right"):
+                if side in check:
+                    check[side] = replace(check[side])
+    return spec
+
+
 def solve_chain(spec):
     if not isinstance(spec, dict):
         raise ValueError("Missing multi-step analysis")
+    spec = _normalize_symbols(spec)
     assumptions = _text(spec.get("assumptions"), 420, "assumptions")
     inputs = spec.get("inputs")
     steps = spec.get("steps")
@@ -201,15 +244,42 @@ def solve_chain(spec):
         if not isinstance(check, dict) or len(checks) >= 4:
             raise ValueError("Invalid analysis consistency check")
         label_text = _text(check.get("label"), 100, "check label")
-        left = evaluate(_text(check.get("left"), 180, "check"), values)
-        right = evaluate(_text(check.get("right"), 180, "check"), values)
+        sides = []
+        for side in ("left", "right"):
+            expression = check.get(side)
+            if type(expression) in (int, float):
+                expression = str(_finite(expression))
+            sides.append(evaluate(_text(expression, 180, "check"), values))
+        left, right = sides
+        relation = check.get("relation", "=")
+        relation = {"==": "=", "≤": "<=", "≥": ">="}.get(relation, relation) if isinstance(relation, str) else None
+        if relation not in ("=", "<", "<=", ">", ">="):
+            raise ValueError("Consistency check relation must be =, <, <=, > or >=")
         try:
             a = float(left.to_base_units().magnitude)
             b = float(right.to(left.units).to_base_units().magnitude)
         except Exception as exc:
             raise ValueError("Consistency check compares incompatible units") from exc
-        if not math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-8):
-            raise ValueError(f"Analysis consistency check failed: {label_text}")
+        satisfied = {
+            "=": math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-8),
+            "<": a < b,
+            "<=": a <= b,
+            ">": a > b,
+            ">=": a >= b,
+        }[relation]
+        if not satisfied:
+            raise ValueError(
+                f"Analysis consistency check failed: {label_text}. "
+                f"Left side is {fmt(left.magnitude)} {left.units}; "
+                f"right side is {fmt(right.magnitude)} {right.units}; relation {relation}. "
+                "Use = only for equal quantities, or specify an inequality relation for a limit."
+            )
+        if relation != "=":
+            shown = {"<": "<", "<=": "≤", ">": ">", ">=": "≥"}[relation]
+            label_text += (
+                f" ({_display_expression(str(check['left']))} {shown} "
+                f"{_display_expression(str(check['right']))})"
+            )
         checks.append(label_text)
 
     input_text = "; ".join(

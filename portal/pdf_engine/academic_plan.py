@@ -69,8 +69,9 @@ Choose analysis according to the subject:
   Use only letters and digits in variable symbols, starting with a letter. Use SI units; use "1" for dimensionless.
   Expressions support + - * / ** parentheses and exp, ln, log10, sqrt, sin, cos, tan, abs.
   Later steps may refer to earlier step symbols. Use correct established formulas and realistic illustrative inputs.
-  Preserve numerical values supplied by the student. Optional checks are {"label":"...","left":"expression","right":"expression"}
-  for exact equalities such as conservation. Do not use offset temperature units.
+  Preserve numerical values supplied by the student.   Optional checks are {"label":"...","left":"expression","right":"expression","relation":"="}
+  for exact equalities such as conservation. For a limit, set relation to <, <=, > or >=.
+  Do not use offset temperature units.
 - For structural analysis of a truss, provide a small statically determinate planar truss:
   {"type":"truss","joints":[{"id":"A","x":0,"y":0,"support":"pin","fx":0,"fy":0},
    {"id":"B","x":6,"y":0,"support":"roller","fx":0,"fy":0},
@@ -80,7 +81,8 @@ Choose analysis according to the subject:
 - For humanities and other qualitative topics, set analysis to null.
 - For software, provide code as {"language":"Python","source":"short self-contained code with assertions"}.
   Use at most 10 lines, each under 65 characters. Use basic Python lists, loops, functions and assertions,
-  or SQLite. Do not import third-party modules. A probabilistic software topic may also have a chain analysis.
+  or SQLite. Do not use classes, imports, hash(), lambda or random functions. For hashing examples,
+  compute a deterministic integer from characters with sum and ord. A probabilistic software topic may also have a chain analysis.
 Never invent experiments, surveys, approvals, citations or measured results.
 """
 
@@ -246,9 +248,14 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
             raise ValueError("Shorten the code example to at most 10 lines of fewer than 65 characters.")
         execution = check_code(source)
         if execution["status"] != "executed":
+            from .code_evidence import diagnostic
+
+            detail = execution.get("detail") or diagnostic(source)
             raise ValueError(
                 "The code example could not be executed by the restricted interpreter: "
-                + execution.get("detail", "use basic Python or SQLite syntax.")
+                + detail
+                + " Rewrite it using only lists, dictionaries, loops and plain functions; "
+                "do not use classes, imports, hash(), lambda or random functions."
             )
         checked_code = dict(
             source=source, language=execution["language"], output=execution.get("output", []),
@@ -337,8 +344,20 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
                 if not isinstance(repair, dict):
                     raise ValueError("Return an object containing the corrected analysis and code.")
                 for field in ("analysis", "code"):
-                    if field in repair:
-                        retained[field] = repair[field]
+                    if field not in repair:
+                        continue
+                    # Keep a previously verified component when only the other component failed.
+                    if field == "analysis" and retained.get("analysis"):
+                        try:
+                            validate(
+                                dict(retained, code=repair.get("code", retained.get("code"))),
+                                sections, research["entries"], d["input"], disciplines, notes,
+                            )
+                        except (ValueError, TypeError, KeyError, ArithmeticError):
+                            pass
+                        else:
+                            continue
+                    retained[field] = repair[field]
                 answer = retained
             else:
                 prompt = PROMPT if not attempt else PROMPT + "\nCorrect the previous planning error: " + error

@@ -74,6 +74,23 @@ def _norm(text):
     return " ".join(re.sub(r"\s+", " ", str(text or "")).casefold().split())
 
 
+def _quote_matches(quote, passage):
+    """Accept exact contiguous quotations or exact ordered fragments separated by ellipses."""
+    quote, passage = _norm(quote), _norm(passage)
+    if quote in passage:
+        return True
+    parts = [p.strip() for p in re.split(r"\.\.\.|…", quote) if p.strip()]
+    if len(parts) < 2 or any(len(p) < 12 for p in parts):
+        return False
+    position = 0
+    for part in parts:
+        found = passage.find(part, position)
+        if found < 0:
+            return False
+        position = found + len(part)
+    return True
+
+
 def _content(block):
     kind = block[0]
     if kind == "table":
@@ -403,6 +420,54 @@ def deterministic(plan, d, sources, analysis):
                 analysis["table"]["title"],
             ))
 
+    request = " ".join(str(d.get(k) or "") for k in ("input", "notes"))
+    proposed = bool(re.search(
+        r"\b(?:no (?:field |experimental )?(?:measurements|data|observations|experiments|samples)"
+        r"(?: have| has| were| was)?(?: been)? (?:collected|conducted|performed|available)"
+        r"|proposed (?:experiment|study|protocol|field study)"
+        r"|propose a (?:\w+ ){0,3}(?:study|experiment|protocol))\b",
+        request, re.I,
+    ))
+    for section in inventory.values():
+        for key in section["blocks"]:
+            group, index = _locate(plan, key)
+            block = group[index]
+            if block[0] == "fig" and len(block) > 2:
+                parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", str(block[2])) if p.strip()]
+                if len(parts) >= 2:
+                    a, b = set(concept_tokens(parts[0])), set(concept_tokens(parts[1]))
+                    if a and b and len(a & b) / len(a) >= 0.5:
+                        findings.append(_finding(
+                            section, key, "diagram", "major",
+                            "The figure caption repeats its opening phrase. Write one concise caption.",
+                            str(block[2]),
+                        ))
+            if not proposed or block[0] != "p":
+                continue
+            text = str(block[1])
+            result_section = bool(re.search(r"\b(?:results|findings|benefits)\b", section["section"], re.I))
+            for sentence in sentences(text):
+                claimed = re.search(
+                    r"\b(?:projections?|results?|findings|analysis|analyses|data)\s+"
+                    r"(?:demonstrate|demonstrates|show|shows|showed|confirm|confirms|prove|proves)\b"
+                    r"|\bthese results support\b"
+                    r"|\bour (?:\w+\s+){0,3}(?:index|model|experiment|results?|measurements?)\s+"
+                    r"(?:provides?|shows?|demonstrates?|confirms?|achieves?)\b",
+                    sentence, re.I,
+                )
+                qualified = re.search(
+                    r"\b(?:would|could|might|may|expected|hypothes\w*|if|whether|no)\b",
+                    sentence, re.I,
+                )
+                if result_section and claimed and not qualified:
+                    findings.append(_finding(
+                        section, key, "proposed work", "major",
+                        "This study is proposed and has no collected results. Describe expected outcomes "
+                        "conditionally, or attribute published results explicitly to the cited study.",
+                        sentence,
+                    ))
+                    break
+
     headings = " ".join(
         str(page[0]) + " " + " ".join(str(b[1]) for b in page[2] if b[0] == "h")
         for page in plan.get("body", [])
@@ -505,7 +570,7 @@ def _validate_reviews(answer, requested, sources, d, analysis):
                         source and source.get("passage")
                         and source.get("metadataStatus") != "mismatch"
                         and isinstance(quote, str) and len(quote.strip()) >= 12
-                        and _norm(quote) in _norm(source["passage"])
+                        and _quote_matches(quote, source["passage"])
                     )
                     record.update(citation=citation, quote=quote if isinstance(quote, str) else "", supported=valid)
                     if not valid:

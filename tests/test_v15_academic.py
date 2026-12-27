@@ -152,6 +152,33 @@ class AnalysisTests(unittest.TestCase):
             _clean_fig_payload("truss", {"spec": {"joints": []}})
 
 
+class AnalysisNotationTests(unittest.TestCase):
+    def test_subscript_symbols_and_inequality_checks(self):
+        spec = copy.deepcopy(TIDAL)
+        spec["steps"][0]["symbol"] = "P_out"
+        spec["steps"][1]["expression"] = "P_out * t"
+        spec["checks"] = [
+            {"label": "Power conversion limit", "left": "P_out", "right": "0.5 * rho * A * v**3",
+             "relation": "<="},
+        ]
+        result = analysis_chain.solve(spec)
+        self.assertEqual(result["steps"][0]["symbol"], "Pout")
+        self.assertAlmostEqual(result["steps"][0]["value"], 64.0625)
+        self.assertIn("≤", result["checks"][0])
+        spec["checks"][0]["relation"] = ">"
+        with self.assertRaisesRegex(ValueError, "consistency check failed"):
+            analysis_chain.solve(spec)
+
+    def test_unsupported_code_reports_specific_reason(self):
+        from portal.pdf_engine.code_evidence import check_code, diagnostic
+
+        code = "class Item:\n    pass"
+        self.assertEqual(check_code(code)["status"], "not-executed")
+        self.assertEqual(diagnostic(code), "Classes are unsupported.")
+        checked = check_code("bits = [0] * 8\nindex = sum(ord(c) for c in 'url') % 8\nbits[index] = 1\nassert sum(bits) == 1")
+        self.assertEqual(checked["status"], "executed")
+
+
 class ChartRecoveryTests(unittest.TestCase):
     def test_unsupported_chart_is_rebuilt_from_verified_analysis(self):
         from portal.pdf_engine import planner
@@ -530,6 +557,33 @@ class ReviewTests(unittest.TestCase):
         )
         self.assertNotIn(first, accepted)
         self.assertTrue(any("citation review missing" in e for e in errors))
+
+    def test_abbreviated_quotes_require_exact_ordered_fragments(self):
+        match = independent_review._quote_matches
+        self.assertTrue(match(
+            "Printers in fifteenth-century Europe ... distributed Latin and vernacular books", PASSAGE
+        ))
+        self.assertFalse(match(
+            "distributed Latin and vernacular books ... Printers in fifteenth-century Europe", PASSAGE
+        ))
+        self.assertFalse(match(
+            "Printers in fifteenth-century Europe ... guaranteed universal literacy", PASSAGE
+        ))
+
+    def test_proposed_study_cannot_report_projected_findings(self):
+        plan = report_plan()
+        plan["body"][1][2][0][1] = "7.1 Results"
+        plan["body"][1][2][1][1] = (
+            "The projections demonstrate that stratified sampling reduces measurement error."
+        )
+        proposed = dict(D, notes="No field measurements have been collected.")
+        findings = independent_review.deterministic(plan, proposed, {"1": ENTRIES[0]}, None)
+        self.assertTrue(any(f["category"] == "proposed work" for f in findings), findings)
+        plan["body"][1][2][1][1] = (
+            "If the hypothesis is correct, stratified sampling would reduce measurement error."
+        )
+        findings = independent_review.deterministic(plan, proposed, {"1": ENTRIES[0]}, None)
+        self.assertFalse(any(f["category"] == "proposed work" for f in findings), findings)
 
     def test_invented_supporting_quote_blocks_claim(self):
         inventory = independent_review.sections(report_plan(), "caseStudy")

@@ -111,6 +111,17 @@ def figure_height(key: str, items=None, width: float = 469.27) -> float:
         else:
             vh = 228 if has_attrs else 198
         return round(vh * scale, 1)
+    if key == "flow" and isinstance(items, (list, tuple)) and 3 <= len(items) <= 5:
+        # Fit the labels without leaving unused space around the diagram.
+        width_slot = 436.0 / len(items)
+        lines = 1
+        for item in items:
+            try:
+                count = len(simpleSplit(str(item), "SansB", 10.5, width_slot - 9))
+            except KeyError:
+                count = 4
+            lines = max(lines, count)
+        return round((100 + 14 * (min(lines, 4) - 1)) * scale, 1)
     if key in ("state", "line"):
         return round(192 * scale, 1)
     if key == "architecture" and isinstance(items, dict) and "nodes" in items:
@@ -809,7 +820,7 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
         joints = model["joints"]
         xs = [j["x"] for j in joints.values()]
         ys = [j["y"] for j in joints.values()]
-        left, right, bottom, top = 95.0, 365.0, 65.0, vh - 43.0
+        left, right, bottom, top = 95.0, 365.0, 75.0, vh - 43.0
         dx, dy = max(xs) - min(xs), max(ys) - min(ys)
         factor = min(
             (right - left) / dx if dx else float("inf"),
@@ -1092,7 +1103,10 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
     elif key == "flow":
         assert 3 <= len(items) <= 5
         width_slot = 436.0 / len(items)
-        cy = vh * 0.65
+        max_lines = max(len(wrap(s, "SansB", 10.5, width_slot - 9, 4)) for s in items)
+        # Center the circles and their labels together within the figure.
+        content_height = 16 + 36 + 14 * (max_lines - 1)
+        cy = (vh + content_height) / 2 - 16
         for i, s in enumerate(items):
             mid = 12 + width_slot * (i + 0.5)
             if i < len(items) - 1:
@@ -1344,7 +1358,8 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
     elif key == "bar":
         title_s = items.get("title", "Performance Comparison") if isinstance(items, dict) else "Performance Comparison"
         bars = items.get("bars", []) if isinstance(items, dict) else []
-        hi = items.get("highlight", len(bars) // 2) if isinstance(items, dict) else 0
+        # A single series uses one color; an unexplained highlight implies a different category.
+        hi = -1
         if not 3 <= len(bars) <= 6:
             raise ValueError("Use three to six complete chart labels.")
         vals = [float(v) for _, v in bars]
