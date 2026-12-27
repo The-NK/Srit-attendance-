@@ -140,7 +140,10 @@ Return:
 Each section id must appear exactly once. Give each section a distinct objective that answers its required role.
 Distribute different examples and source passages across sections. Keep the requested subject central even when
 retrieved papers discuss specialized applications. Assess every supplied source in sourceUse. Mark a source
-irrelevant if it concerns another subject, period or method. Quote only exact text from its passage.
+irrelevant if it concerns another subject, period or method. A source that shares a keyword but studies a later
+or different field, such as a modern medical, policy or commercial use of a historical symbol, may support only one
+brief legacy point in one section; never use it to set the research question, objectives, method or summary.
+Quote only exact text from its passage.
 Objectives, method, analysis and conclusion must form one coherent investigation.
 
 Choose analysis according to the subject:
@@ -365,6 +368,17 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
         )
     if spec:
         result = analysis_chain.solve(spec)
+        if result["type"] == "chain":
+            vague = [
+                text for text in [s["label"] for s in result["steps"]] + [r["meaning"] for r in result["inputs"]]
+                if re.fullmatch(r"[A-Za-z]+\s*\d+|(?:value|result|step|case|quantity)\s*\w?", text.strip(), re.I)
+            ]
+            if vague:
+                raise ValueError(
+                    "Give every analysis input meaning and step label a descriptive name that a reader can "
+                    "understand without the symbol (for example 'false-positive rate with 10,000 bits'), "
+                    "not " + ", ".join(repr(v) for v in vague[:3]) + "."
+                )
         if result["type"] == "chain" and len(result["steps"]) < 2 and primary == "quantitative" and not proof:
             raise ValueError("Provide at least two connected calculation steps.")
         if result["type"] == "chain" and len(result["steps"]) > 5:

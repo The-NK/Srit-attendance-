@@ -341,6 +341,17 @@ def diagram_labels(block):
     return labels
 
 
+_MONTHS = {
+    "january", "february", "march", "april", "may", "june", "july", "august",
+    "september", "october", "november", "december",
+}
+_MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+_FULL_DATE = re.compile(
+    rf"\b(?:{_MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+\d{{3,4}}|\d{{1,2}}(?:st|nd|rd|th)?\s+{_MONTH},?\s+\d{{3,4}})\b"
+)
+_PROPER = re.compile(r"(?<![.!?]\s)(?<!^)\b[A-Z][a-z]{3,}\b")
+
+
 def deterministic(plan, d, sources, analysis):
     from .quality_gate import check_inline_arithmetic
     from .code_evidence import check_code
@@ -621,7 +632,11 @@ def deterministic(plan, d, sources, analysis):
             r"\b(?:isolat\w*|eliminat\w*|remov\w*|exclud\w*)\b"
             r"|\b(?:effectively|completely|fully|entirely)\s+"
             r"(?:isolat\w*|eliminat\w*|remov\w*|exclud\w*)\s+[^.!?]{0,100}"
-            r"\b(?:confound\w*|noise|bias\w*|contamination|background)\b",
+            r"\b(?:confound\w*|noise|bias\w*|contamination|background)\b"
+            r"|\b(?:ensur\w*|guarante\w*)\b[^.!?]{0,160}\b(?:stem|stems|result|results|arise|arises)\s+"
+            r"(?:strictly|solely|only|purely|exclusively|directly)\s+from\b"
+            r"|\b(?:reflect|reflects|isolat\w*)\s+(?:purely|solely|exclusively)\b"
+            r"|\beliminat\w*\s+(?:all\s+)?(?:ambiguity|uncertainty|error|variance|confound\w*)\b",
             re.I,
         )
         for section in inventory.values():
@@ -758,6 +773,13 @@ def deterministic(plan, d, sources, analysis):
                         m[0].casefold() for m in named.finditer(sentence)
                         if _norm(m[0]) not in topic
                     }
+                    dates = {m[0].casefold() for m in _FULL_DATE.finditer(sentence)}
+                    if dates:
+                        # A dated episode is identified by its date and the people or places in it.
+                        names |= dates | {
+                            m[0].casefold() for m in _PROPER.finditer(sentence)
+                            if _norm(m[0]) not in topic and m[0].casefold() not in _MONTHS
+                        }
                     repeated = [name for name in names if name in earlier_names]
                     if len(repeated) >= 2 and not flagged:
                         previous_section = earlier_names[sorted(repeated)[0]]

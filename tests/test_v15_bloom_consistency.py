@@ -13,14 +13,16 @@ BLOOM = {
     "type": "chain",
     "assumptions": "m = array size, n = elements, k = hashes, p = false positive rate.",
     "inputs": {
-        "m1": {"value": 10000, "unit": "bits", "meaning": "size 1"},
-        "m2": {"value": 20000, "unit": "bits", "meaning": "size 2"},
-        "n": {"value": 1000, "unit": "count", "meaning": "elements"},
+        "m1": {"value": 10000, "unit": "bits", "meaning": "original bit-array size"},
+        "m2": {"value": 20000, "unit": "bits", "meaning": "doubled bit-array size"},
+        "n": {"value": 1000, "unit": "count", "meaning": "stored URLs"},
         "k": {"value": 7, "unit": "count", "meaning": "hash functions"},
     },
     "steps": [
-        {"symbol": "P1", "label": "Prob1", "expression": "(1 - exp(-k * n / m1))**k", "unit": "1"},
-        {"symbol": "P2", "label": "Prob2", "expression": "(1 - exp(-k * n / m2))**k", "unit": "1"},
+        {"symbol": "P1", "label": "False-positive rate, original array",
+         "expression": "(1 - exp(-k * n / m1))**k", "unit": "1"},
+        {"symbol": "P2", "label": "False-positive rate, doubled array",
+         "expression": "(1 - exp(-k * n / m2))**k", "unit": "1"},
     ],
     "checks": [{"label": "Improvement", "left": "P2", "right": "P1", "relation": "<"}],
 }
@@ -51,6 +53,7 @@ def test_misrounded_analysis_values_are_major_findings(spec, text, expected):
     found = review(text, analysis_chain.solve(spec))
     assert found and all(f["severity"] == "major" for f in found)
     assert any(f"rounds to {expected}" in f["message"] for f in found)
+    assert all(f["section"] == "Results" for f in found)
 
 
 @pytest.mark.parametrize("spec, text", [
@@ -85,6 +88,17 @@ def test_program_must_use_the_analysis_hash_count():
         SECTIONS, ENTRIES, TOPIC, ["software"],
     )
     assert plan["code"]["status"] == "executed"
+
+
+def test_placeholder_analysis_labels_are_rejected():
+    vague = copy.deepcopy(BLOOM)
+    vague["steps"][0]["label"] = "Prob1"
+    vague["inputs"]["m1"]["meaning"] = "size 1"
+    with pytest.raises(ValueError, match="descriptive name"):
+        academic_plan.validate(
+            planning_answer(vague, {"language": "Python", "source": MATCHING_CODE}),
+            SECTIONS, ENTRIES, TOPIC, ["software"],
+        )
 
 
 def test_unrelated_loops_are_not_parameter_conflicts():
