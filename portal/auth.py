@@ -56,7 +56,7 @@ def _verify_token(token: Optional[str], expected_kind: str) -> Optional[str]:
         return None
     payload = f"{kind}.{subject_id}.{exp_str}.{nonce}"
     expected_sig = hmac.new(_signing_secret(), payload.encode("utf-8"), hashlib.sha256).hexdigest()
-    if not hmac.compare_digest(expected_sig, sig):
+    if not hmac.compare_digest(expected_sig.encode("ascii"), sig.encode("utf-8")):
         return None
     return subject_id
 
@@ -107,7 +107,7 @@ def is_author(request: Request) -> bool:
         return False
     key = hmac.new(secret.encode("utf-8"), b"srit-author-cookie-v1", hashlib.sha256).digest()
     expected_sig = hmac.new(key, f"{exp_str}.{nonce}".encode("utf-8"), hashlib.sha256).hexdigest()
-    return hmac.compare_digest(expected_sig, provided_sig)
+    return hmac.compare_digest(expected_sig.encode("ascii"), provided_sig.encode("utf-8"))
 
 
 def require_author(request: Request) -> None:
@@ -126,12 +126,63 @@ class PortalActor:
     new_guest_cookie: Optional[str] = None
 
 
+def _session_hash(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
 def resolve_actor(request: Request, create_guest: bool = True) -> PortalActor:
+    actor = _resolve_actor(request, create_guest)
+    from portal.reliability import trace
+
+    current = trace.get()
+    if current is not None:
+        current.actor = actor
+    return actor
+
+
+def _expired_session(request: Request) -> None:
+    request.state.student_session_expired = True
+    if request.method not in ("GET", "HEAD", "OPTIONS") and request.url.path not in (
+        "/api/tools/auth/login", "/api/tools/auth/register", "/api/tools/auth/logout",
+    ):
+        from portal.reliability import FailureKind, ReliabilityError
+
+        raise ReliabilityError(
+            FailureKind.UNAUTHORIZED, "SESSION_EXPIRED",
+            "Your student session has ended.",
+            "Sign in again to continue with your saved work.", 401,
+        )
+
+
+def revoke_user_session(request: Request) -> None:
+    token = request.cookies.get(USER_COOKIE_NAME)
+    if not token or not _verify_token(token, "usr"):
+        return
+    expires = int(token.split(".")[2])
+    with db_session() as conn:
+        conn.execute("DELETE FROM revoked_student_sessions WHERE expires_at < ?", (int(time.time()),))
+        conn.execute(
+            "INSERT OR IGNORE INTO revoked_student_sessions(token_hash, expires_at) VALUES(?,?)",
+            (_session_hash(token), expires),
+        )
+
+
+def _resolve_actor(request: Request, create_guest: bool = True) -> PortalActor:
     """Resolve verified identity (signed-in user, Author, or isolated signed guest session).
     Roll numbers NEVER authenticate anyone."""
     author = is_author(request)
 
-    user_id = _verify_token(request.cookies.get(USER_COOKIE_NAME), "usr")
+    token = request.cookies.get(USER_COOKIE_NAME)
+    user_id = _verify_token(token, "usr")
+    if user_id and token:
+        with db_session() as conn:
+            revoked = conn.execute(
+                "SELECT 1 FROM revoked_student_sessions WHERE token_hash=?", (_session_hash(token),)
+            ).fetchone()
+        if revoked:
+            user_id = None
+    if token and not user_id:
+        _expired_session(request)
     if user_id:
         with db_session() as conn:
             row = conn.execute(
@@ -147,6 +198,9 @@ def resolve_actor(request: Request, create_guest: bool = True) -> PortalActor:
                 email=row["email"],
                 display_name=row["display_name"],
             )
+
+    if user_id:
+        _expired_session(request)
 
     guest_id = _verify_token(request.cookies.get(GUEST_COOKIE_NAME), "gst")
     if guest_id:

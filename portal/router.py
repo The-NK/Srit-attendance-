@@ -53,6 +53,25 @@ def build_portal_router() -> APIRouter:
     root.include_router(assistant_router)
     root.include_router(ppt_router)
 
+    @root.get("/api/tools/admin/reliability")
+    def reliability_metrics(request: Request):
+        from fastapi.responses import JSONResponse
+        from portal.auth import require_author
+        from portal.reliability import metrics, _gates
+
+        require_author(request)
+        result = metrics.snapshot()
+        result["providers"] = {
+            name: {"active": gate.active, "limit": gate.limit, "circuit": gate.breaker.state()}
+            for name, gate in list(_gates.items())
+        }
+        import sys
+
+        main = sys.modules.get("main")
+        if main is not None and hasattr(main, "get_memory_rss_mb"):
+            result["memoryRssMb"] = main.get_memory_rss_mb()
+        return JSONResponse(result, headers={"Cache-Control": "no-store"})
+
     @root.get("/tools/assignments")
     def serve_assignments_page():
         return FileResponse(TOOLS_STATIC_DIR / "assignments.html", headers={"Cache-Control": "no-cache"})

@@ -1131,6 +1131,20 @@ async def add_security_headers(request: Request, call_next):
     return response
 
 
+if _env_bool("ENABLE_STUDENT_TOOLS", True):
+    from portal.reliability_http import StudentToolsReliabilityMiddleware
+
+    app.add_middleware(StudentToolsReliabilityMiddleware)
+    from fastapi.responses import JSONResponse
+    from portal.reliability import ReliabilityError
+
+    @app.exception_handler(ReliabilityError)
+    async def student_tools_reliability_error(request: Request, exc: ReliabilityError):
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={"detail": exc.detail, "error": exc.failure.as_dict()},
+            headers=exc.headers,
+        )
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(
     CORSMiddleware,

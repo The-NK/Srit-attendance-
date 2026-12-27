@@ -354,6 +354,7 @@ def get_portal_me(request: Request):
             "profile": profile,
             "ai": get_ai_provider_status(),
             "pdfEngine": "reportlab-a4",
+            "sessionExpired": bool(getattr(request.state, "student_session_expired", False)),
         },
         headers={"Cache-Control": "no-store"},
     )
@@ -408,6 +409,9 @@ def portal_login(req: LoginRequest, request: Request):
 
 @router.post("/auth/logout")
 def portal_logout(request: Request):
+    from portal.auth import revoke_user_session
+
+    revoke_user_session(request)
     resp = JSONResponse(content={"ok": True}, headers={"Cache-Control": "no-store"})
     clear_user_cookie(resp, request)
     return resp

@@ -261,6 +261,43 @@ def get_ai_provider_status() -> dict[str, Any]:
     }
 
 
+async def _metered_provider_call(provider: str, send) -> httpx.Response:
+    from portal.reliability import metrics, provider_gate, trace
+
+    gate = provider_gate(provider)
+    async with gate.slot():
+        metrics.count(f"ai.{provider}.calls")
+        current = trace.get()
+        if current is not None:
+            current.ai_calls += 1
+        started = time.monotonic()
+        try:
+            response = await send()
+        except (httpx.HTTPError, asyncio.TimeoutError):
+            metrics.count(f"ai.{provider}.network_errors")
+            raise
+        finally:
+            metrics.count(f"ai.{provider}.elapsed_ms", int((time.monotonic() - started) * 1000))
+        if response.status_code >= 400:
+            metrics.count(f"ai.{provider}.http_errors")
+        try:
+            data = response.json()
+            usage = data.get("usageMetadata") or data.get("usage") or {} if isinstance(data, dict) else {}
+            if isinstance(usage, dict):
+                for source, target in (
+                    ("promptTokenCount", "input_tokens"), ("prompt_tokens", "input_tokens"),
+                    ("input_tokens", "input_tokens"),
+                    ("candidatesTokenCount", "output_tokens"), ("completion_tokens", "output_tokens"),
+                    ("output_tokens", "output_tokens"),
+                ):
+                    value = usage.get(source)
+                    if type(value) is int and value >= 0:
+                        metrics.count(f"ai.{provider}.{target}", value)
+        except (ValueError, TypeError, RecursionError):
+            pass
+        return response
+
+
 async def _post_gemini_generate(
     client: httpx.AsyncClient,
     base_url: str,
@@ -269,14 +306,23 @@ async def _post_gemini_generate(
     body: dict[str, Any],
 ) -> httpx.Response:
     url = f"{base_url.rstrip('/')}/models/{model}:generateContent"
-    return await client.post(
-        url,
-        headers={
-            "Content-Type": "application/json",
-            "x-goog-api-key": api_key,
-        },
-        json=body,
-    )
+    from portal.privacy import sanitize
+
+    safe_body = dict(body)
+    if "contents" in body:
+        safe_body["contents"] = sanitize(body["contents"])
+
+    async def send():
+        return await client.post(
+            url,
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": api_key,
+            },
+            json=safe_body,
+        )
+
+    return await _metered_provider_call("gemini", send)
 
 
 async def _post_openai_chat(
@@ -287,19 +333,26 @@ async def _post_openai_chat(
     system_prompt: str,
     user_prompt: str,
 ) -> httpx.Response:
-    return await client.post(
-        url,
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        json={
-            "model": model,
-            "temperature": 0.35,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-        },
-    )
+    from portal.privacy import sanitize
+
+    safe_prompt = sanitize(user_prompt)
+
+    async def send():
+        return await client.post(
+            url,
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+            json={
+                "model": model,
+                "temperature": 0.35,
+                "response_format": {"type": "json_object"},
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": safe_prompt},
+                ],
+            },
+        )
+
+    return await _metered_provider_call("openai", send)
 
 
 async def _call_gemini_resilient(
@@ -336,6 +389,40 @@ async def refresh_models():
 
 
 async def _call_openai_resilient(
+    client: httpx.AsyncClient,
+    system_prompt: str,
+    user_prompt: str,
+    model: str,
+    retry_rounds: int = 2,
+    total_budget: float = 48.0,
+) -> tuple[Optional[httpx.Response], str]:
+    from portal.reliability import provider_gate
+
+    breaker = provider_gate("openai").breaker
+    if not breaker.acquire():
+        raise AIProviderError(
+            "The AI provider is temporarily unavailable. Your saved work is preserved.",
+            "AI_CIRCUIT_OPEN", 503,
+        )
+    try:
+        result = await asyncio.wait_for(
+            _openai_attempts(client, system_prompt, user_prompt, model, retry_rounds, total_budget),
+            timeout=max(0.1, min(60.0, total_budget)),
+        )
+        response = result[0]
+        if response is None or response.status_code in TRANSIENT_STATUS_CODES:
+            breaker.failure()
+        else:
+            breaker.success()
+        return result
+    except (httpx.HTTPError, asyncio.TimeoutError):
+        breaker.failure()
+        raise
+    finally:
+        breaker.release()
+
+
+async def _openai_attempts(
     client: httpx.AsyncClient,
     system_prompt: str,
     user_prompt: str,
@@ -579,8 +666,19 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                         client, system_prompt, user_prompt, openai_model, retry_rounds=2, total_budget=total_budget
                     )
                     if resp is not None and resp.status_code == 200:
-                        data = resp.json()
-                        text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
+                        try:
+                            data = resp.json()
+                            choice = data["choices"][0]
+                            if choice.get("finish_reason") not in (None, "stop"):
+                                raise ValueError("Incomplete completion")
+                            text = choice["message"]["content"]
+                            if not isinstance(text, str) or not text.strip():
+                                raise ValueError("Empty completion")
+                        except (ValueError, KeyError, IndexError, TypeError, AttributeError, RecursionError):
+                            raise AIProviderError(
+                                "The AI returned an incomplete section. Click Generate again to resume.",
+                                "AI_INVALID_SCHEMA", 502,
+                            ) from None
                         last_error = None
                         break
                     if resp is None:
@@ -606,8 +704,11 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                             503,
                         )
                         continue
-                    suffix = f" ({detail})" if detail else ""
-                    raise AIProviderError(f"AI provider returned HTTP {resp.status_code}{suffix}.", "AI_UPSTREAM_ERROR", 502)
+                    raise AIProviderError(
+                        f"AI provider returned HTTP {resp.status_code}. Your saved work is preserved. "
+                        "Retry later or ask the portal administrator to check AI settings.",
+                        "AI_UPSTREAM_ERROR", 502,
+                    )
 
             if last_error is not None:
                 raise last_error
@@ -713,18 +814,25 @@ async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], 
                             break
                 else:
                     for api_key in _order_keys_round_robin(_get_openai_api_keys()):
-                        resp = await client.post(
-                            "https://api.openai.com/v1/responses",
-                            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-                            json={
-                                "model": os.getenv("OPENAI_MODEL", "gpt-4.1-mini"),
-                                "instructions": instruction,
-                                "input": json.dumps(topic[:240], ensure_ascii=False),
-                                "store": False,
-                                "tools": [{"type": "web_search"}],
-                                "tool_choice": "required",
-                            },
-                        )
+                        from portal.privacy import sanitize
+
+                        grounded_body = {
+                            "model": os.getenv("OPENAI_MODEL", "gpt-4.1-mini"),
+                            "instructions": instruction,
+                            "input": json.dumps(sanitize(topic[:240]), ensure_ascii=False),
+                            "store": False,
+                            "tools": [{"type": "web_search"}],
+                            "tool_choice": "required",
+                        }
+
+                        async def send_grounded(key=api_key):
+                            return await client.post(
+                                "https://api.openai.com/v1/responses",
+                                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                                json=grounded_body,
+                            )
+
+                        resp = await _metered_provider_call("openai", send_grounded)
                         if resp.status_code == 200:
                             data = resp.json()
                             for item in data.get("output") or []:

@@ -250,6 +250,40 @@ MIGRATIONS: list[tuple[int, str, str]] = [
         CREATE INDEX IF NOT EXISTS idx_ppt_owner ON ppt_decks(owner_id, updated_at DESC);
         """,
     ),
+    (
+        2,
+        "student_tools_reliability",
+        """
+        CREATE TABLE IF NOT EXISTS tool_checkpoints (
+            job_id TEXT NOT NULL,
+            stage TEXT NOT NULL,
+            owner_id TEXT NOT NULL,
+            tool TEXT NOT NULL,
+            fingerprint TEXT NOT NULL,
+            value_json TEXT NOT NULL,
+            checksum TEXT NOT NULL,
+            updated_at INTEGER NOT NULL,
+            PRIMARY KEY (job_id, stage)
+        );
+        CREATE INDEX IF NOT EXISTS idx_tool_checkpoints_owner ON tool_checkpoints(owner_id, tool);
+        CREATE TABLE IF NOT EXISTS revoked_student_sessions (
+            token_hash TEXT PRIMARY KEY,
+            expires_at INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS note_integrity (
+            note_id TEXT PRIMARY KEY,
+            sha256 TEXT NOT NULL,
+            FOREIGN KEY(note_id) REFERENCES shared_notes(id) ON DELETE CASCADE
+        );
+        CREATE INDEX IF NOT EXISTS idx_note_integrity_hash ON note_integrity(sha256);
+        CREATE TABLE IF NOT EXISTS assistant_clear_versions (
+            owner_id TEXT NOT NULL,
+            conversation_id TEXT NOT NULL,
+            version INTEGER NOT NULL,
+            PRIMARY KEY(owner_id, conversation_id)
+        );
+        """,
+    ),
 ]
 
 
@@ -320,6 +354,35 @@ def _seed_initial_template_and_notices(conn: sqlite3.Connection) -> None:
         )
 
 
+def backup_database(destination: Path, source: sqlite3.Connection | None = None) -> Path:
+    """Create a consistent SQLite backup, including committed WAL contents."""
+    destination = Path(destination)
+    if destination.resolve() == get_db_path().resolve():
+        raise ValueError("Backup destination must differ from the active database.")
+    if destination.exists():
+        raise FileExistsError("Backup destination already exists.")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    own = source is None
+    src = get_connection() if own else source
+    temp = destination.with_name(destination.name + f".{time.time_ns()}.tmp")
+    try:
+        target = sqlite3.connect(str(temp))
+        try:
+            src.backup(target)
+            result = target.execute("PRAGMA quick_check").fetchone()
+            if not result or result[0] != "ok":
+                raise sqlite3.DatabaseError("Backup integrity check failed.")
+        finally:
+            target.close()
+        os.replace(temp, destination)
+        return destination
+    finally:
+        if temp.exists():
+            temp.unlink()
+        if own:
+            src.close()
+
+
 def init_db(force: bool = False) -> None:
     global _initialized_db_path
     cur_path = str(get_db_path())
@@ -345,6 +408,12 @@ def init_db(force: bool = False) -> None:
                 for row in conn.execute("SELECT version FROM schema_migrations").fetchall()
             }
             now = int(time.time())
+            pending = [version for version, _, _ in MIGRATIONS if version not in applied]
+            if applied and pending:
+                backup_dir = Path(cur_path).parent / "backups"
+                backup_dir.mkdir(parents=True, exist_ok=True)
+                backup_path = backup_dir / f"{Path(cur_path).stem}-before-v{min(pending)}-{time.time_ns()}.db"
+                backup_database(backup_path, source=conn)
             for version, name, sql in MIGRATIONS:
                 if version not in applied:
                     conn.executescript(sql)
