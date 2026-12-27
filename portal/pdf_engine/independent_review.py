@@ -39,6 +39,10 @@ factual claim, citation, calculation, table and diagram. Identify missing analys
 ideas or examples across chapters, paraphrased filler, unrelated material, heading-content mismatch,
 misleading comparisons, diagram semantics and arrow directions, arithmetic errors, and inconsistency between
 abstract, objectives, methods, results and conclusion. Summaries may briefly restate the report's main result.
+Technical statements must be correct, not merely plausible: a performance, complexity or efficiency claim must
+hold for the input sizes and conditions it names, and the consequence of each error type, such as a false
+positive or a false negative, must be stated correctly. Abstracts and conclusions may claim only what the
+report's analysis computed or its sources establish.
 A cited passage supports only what it explicitly states. Do not infer detailed findings from an abstract.
 Foundational knowledge may be accepted without a citation when it is standard and correctly stated.
 Clearly labeled illustrative calculations and proposed procedures are acceptable; invented experiments,
@@ -895,6 +899,11 @@ def _statement_index(section):
 _NO_CLAIM = "no claim was reviewed"
 
 
+def review_cache_key(prefix, **parts):
+    """Saved reviews are valid only under the review criteria that produced them."""
+    return f"{prefix}:" + checkpoints.digest(dict(parts, criteria=REVIEW_PROMPT))
+
+
 def review_retry_prompt(error=""):
     if not error:
         return REVIEW_PROMPT
@@ -1201,9 +1210,9 @@ async def review_sections(plan, d, call, selected=None):
             job = checkpoints.current.get()
 
             def section_key(sid):
-                return "independent-review-section-v15:" + checkpoints.digest(dict(
-                    sid=sid, inventory=inventory, sources=sources,
-                ))
+                return review_cache_key(
+                    "independent-review-section-v15", sid=sid, inventory=inventory, sources=sources,
+                )
 
             if job is not None:
                 for sid in list(remaining):
@@ -1280,9 +1289,9 @@ async def review_sections(plan, d, call, selected=None):
                 + error[:700]
             )
 
-        key = "independent-review-v15:" + checkpoints.digest(dict(
-            requested=requested, inventory=inventory, sources=sources,
-        ))
+        key = review_cache_key(
+            "independent-review-v15", requested=requested, inventory=inventory, sources=sources,
+        )
         completed.update(await checkpoints.stage(key, run))
     return {
         sid: refresh_saved_review(review, d, analysis, inventory.get(sid), interpretive)
