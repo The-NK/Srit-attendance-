@@ -40,7 +40,21 @@ def _unit(label):
         raise ValueError("Invalid analysis unit")
     label = label.replace("²", "^2").replace("³", "^3").replace("**", "^")
     label = {"unitless": "1", "%": "percent"}.get(label, label)
-    return units(label), label
+    counts = {
+        "people", "person", "persons", "individuals", "patients", "items", "elements",
+        "nodes", "vertices", "edges", "operations", "ops", "steps", "events",
+        "samples", "observations", "queries", "comparisons", "requests",
+    }
+    if label in counts:
+        return registry().dimensionless, label
+    from pint.errors import PintError
+
+    try:
+        return units(label), label
+    except PintError as exc:
+        raise ValueError(
+            f"Unknown analysis unit '{label}'. Use SI units, or '1' for dimensionless quantities."
+        ) from exc
 
 
 def display_unit(label):
@@ -171,6 +185,16 @@ def _normalize_symbols(spec):
     for name in names:
         if isinstance(name, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,30}", name) and "_" in name:
             mapping[name] = name.replace("_", "")[:10]
+        candidate = mapping.get(name, name) if isinstance(name, str) else name
+        # Distinguish indexed variables such as m2 from square and cubic units.
+        if isinstance(candidate, str) and re.fullmatch(r"(?:mm|cm|km|m|s)[234]", candidate):
+            unit_name, digit = candidate[:-1], candidate[-1]
+            replacement = f"{unit_name}Index{digit}"
+            while replacement in names or replacement in mapping.values():
+                replacement = replacement[:-1] + "X" + digit if len(replacement) < 10 else replacement[:5] + "Z" + digit
+                if replacement in names or replacement in mapping.values():
+                    raise ValueError("Analysis symbols collide with unit notation.")
+            mapping[name] = replacement
     if not mapping:
         return spec
     converted = [mapping.get(n, n) if isinstance(n, str) else n for n in names]
@@ -194,6 +218,11 @@ def _normalize_symbols(spec):
             for side in ("left", "right"):
                 if side in check:
                     check[side] = replace(check[side])
+    for original, replacement in mapping.items():
+        if re.fullmatch(r"(?:mm|cm|km|m|s)Index[234]", replacement) and isinstance(spec.get("assumptions"), str):
+            spec["assumptions"] = re.sub(
+                r"\b" + re.escape(original) + r"\b", replacement, spec["assumptions"]
+            )
     return spec
 
 
@@ -588,7 +617,12 @@ def table_quantities(result):
 
 
 def normalized_rows(rows):
-    return [[" ".join(str(cell).split()) for cell in row] for row in rows]
+    from .display_consistency import display_notation
+
+    return [
+        [" ".join(display_notation(str(cell)).split()) for cell in row]
+        for row in rows
+    ]
 
 
 def validate_plan_tables(plan, result):

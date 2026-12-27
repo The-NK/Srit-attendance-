@@ -1472,7 +1472,21 @@ def _audit_duplicates(pages: list[dict[str, Any]], kind: Optional[str], errors: 
             titles.setdefault(key, i)
 
 
-def _audit_captions(pages: list[dict[str, Any]], errors: list[str]) -> None:
+def _audit_captions(
+    pages: list[dict[str, Any]], errors: list[str], plan: Optional[dict[str, Any]] = None,
+) -> None:
+    planned: dict[str, list[str]] = {}
+    if plan:
+        groups = [plan.get("abstract") or []] + [
+            blocks or [] for _, _, blocks in (plan.get("body") or [])
+        ]
+        number = 0
+        for blocks in groups:
+            for block in blocks:
+                if block and block[0] == "fig" and len(block) > 2:
+                    number += 1
+                    planned.setdefault(str(number), []).append(_norm_key(str(block[2])))
+
     for i, pg in enumerate(pages, 1):
         lines = sorted((r for r in pg["rects"] if r[4]), key=lambda r: (-round(r[3]), r[0]))
         for idx, (l, b, r, t, txt) in enumerate(lines):
@@ -1480,7 +1494,18 @@ def _audit_captions(pages: list[dict[str, Any]], errors: list[str]) -> None:
             if not m:
                 continue
             full, bottom, top = txt.strip(), b, t
+            expected_captions = []
+            if m.group(1) == "Figure":
+                figure_id = re.match(r"^Figure\s+(\d+)\.\s+", txt)
+                expected_captions = planned.get(figure_id.group(1), []) if figure_id else []
             for nl, nb, nr, nt, ntxt in lines[idx + 1: idx + 4]:
+                # The rendered caption ends where the complete planned caption ends.
+                # A following paragraph may be close to it in compact layouts.
+                if expected_captions:
+                    printed = re.sub(r"^Figure\s+\d+\.\s+", "", full)
+                    if _norm_key(printed) in expected_captions:
+                        break
+
                 if re.match(r"^(Figure|Table)\s+\d+\.", ntxt):
                     break
                 if m.group(1) == "Figure":
@@ -1804,7 +1829,7 @@ def audit_pdf_bytes(
 
     _audit_glyphs(pages, errors)
     _audit_geometry(pages, errors)
-    _audit_captions(pages, errors)
+    _audit_captions(pages, errors, plan=plan)
     _audit_footers(pages, detected_kind, errors)
     _audit_references(pages, detected_kind, errors, warnings, planned_code_by_page)
     _audit_duplicates(pages, detected_kind, errors)
