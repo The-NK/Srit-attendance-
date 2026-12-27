@@ -32,7 +32,7 @@ def units(label):
 
 def compute(spec):
     """Recalculate a proposed illustrative example, including every intermediate unit."""
-    from pint.errors import PintError
+    from pint.errors import DimensionalityError, PintError, UndefinedUnitError
 
     try:
         expression = spec["expression"]
@@ -92,6 +92,14 @@ def compute(spec):
         if not steps or not math.isfinite(result):
             raise ValueError("A finite worked calculation is required")
         return dict(value=float(result), unit=spec["unit"], steps=steps)
+    except DimensionalityError as exc:
+        raise ValueError("Incompatible dimensions. Check the operands and requested output unit.") from exc
+    except UndefinedUnitError as exc:
+        raise ValueError("Unknown unit. Use case-sensitive SI symbols.") from exc
+    except ZeroDivisionError as exc:
+        raise ValueError("The denominator is zero. Check the illustrative inputs.") from exc
+    except SyntaxError as exc:
+        raise ValueError("Invalid expression syntax. Use balanced parentheses and explicit operators.") from exc
     except (
         ArithmeticError,
         TypeError,
@@ -100,7 +108,7 @@ def compute(spec):
         PintError,
         AttributeError,
     ) as exc:
-        raise ValueError("Check formula syntax, units and input domain") from exc
+        raise ValueError("Invalid formula inputs. Define each variable with a finite value and unit.") from exc
 
 
 def illustration(spec):

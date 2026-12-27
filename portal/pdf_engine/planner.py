@@ -1576,12 +1576,8 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
             "(max 32, 68 chars). Use no fillers."
         )
     _emit("Step 2/4: Planning title, abstract, tables & chapter structure…", 22)
-    m: Any = None
-    abs_paras: list[str] = []
-    con_paras: list[str] = []
-    mini_units: list[list[str]] = []
-    mini_abstract_table: Optional[tuple[Any, ...]] = None
-    from .subject_review import choose_figure, illustration, validate_example
+    from .subject_review import choose_figure, validate_example
+    from .formula_recovery import resolve_formula, RequiredFormulaError
     prompt += (
         ' Add visualIntent, a short description of the central system or process. '
         'When the subject needs quantitative work and serverExample is empty, select a relevant law '
@@ -1591,65 +1587,61 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
         'Use SI symbols. Do not use an electrical law outside that domain. Omit workedFormula for qualitative work. '
         'Reserve the calculation for the body. Do not claim an experiment.'
     )
-    step2_prompt = prompt
-    step2_err: Optional[Exception] = None
-    for s2_try in range(2):
-        cand = await stage("plan:"+digest(step2_prompt), _cached_call, step2_prompt, payload)
-        if isinstance(cand, list) and len(cand) == 1 and isinstance(cand[0], dict):
-            cand = cand[0]
-        try:
-            if not isinstance(cand, dict):
-                raise ValueError("Incomplete AI reply. Please regenerate.")
-            ap = _coerce_paragraph_list(cand.get("abstract"), max_src, kind=k, strip_abstract_cits=True)
-            cp = _coerce_paragraph_list(cand.get("conclusion"), max_src, kind=k)
-            if not ap or not cp:
-                raise ValueError("Incomplete AI reply. Please regenerate.")
-            cand_title = d["input"] if d["modeInput"] == "title" else (_trim_words(clean_soft(cand.get("title"), raw) or raw, 128))
-            cand_units: list[list[str]] = []
-            cand_tbl: Optional[tuple[Any, ...]] = None
-            if k == "mini":
-                cand_units, cand_tbl = project_table(cand, report_title=cand_title)
-            probe_body: list[Any] = [p(x) for x in cp]
-            probe_abs: list[Any] = [p(x) for x in ap] + ([cand_tbl] if cand_tbl else [])
-            probe_plan: dict[str, Any] = {
-                "abstract": probe_abs,
-                "body": [("Conclusion", "", probe_body)],
-                "refs": [(f"{s}  {url}" if url else s) for s, url in src],
-                "numericEvidence": cand.get("numericEvidence", []) if isinstance(cand.get("numericEvidence"), list) else [],
-            }
-            proposal = None if teaching else cand.get("workedFormula")
-            if not proposal and not teaching and "=" not in supplied_notes and any(
-                "show substitutions" in rule for rule in requirements
-            ):
-                raise ValueError("Supply a dimensionally checked workedFormula for the quantitative topic.")
-            generated = illustration(proposal)
-            if s2_try == 0:
-                verify_claims(probe_plan, supplied_notes, teaching or generated)
-            else:
-                # Reuse the existing outline retry before targeted claim recovery.
-                await verify_generated(probe_plan, supplied_notes, teaching or generated, src, facts, _cached_call)
-            ap = [b[1] for b in probe_plan["abstract"] if b[0] == "p"]
-            cp = [b[1] for b in probe_plan["body"][0][2]]
-            if cand_tbl:
-                cand_tbl = probe_plan["abstract"][-1]
-            cand["numericEvidence"] = probe_plan["numericEvidence"]
-            m, abs_paras, con_paras = cand, ap, cp
-            mini_units, mini_abstract_table = cand_units, cand_tbl
-            step2_err = None
-            break
-        except ValueError as err:
-            step2_err = err
-            if s2_try == 0:
-                logger.info("Step 2 outline validation failed (%s); retrying once.", err)
-                step2_prompt = (
-                    prompt
-                    + f"\nREPAIR REQUIRED: Your previous outline failed validation ({err}). "
-                    + consistency_clause
+    required = "=" not in supplied_notes and any("show substitutions" in rule for rule in requirements)
+
+    async def checked_outline():
+        # Checkpoint only a complete, verified outline, never either raw provider reply.
+        step2_prompt = prompt
+        for s2_try in range(2):
+            cand = await provider_call(step2_prompt, payload)
+            if isinstance(cand, list) and len(cand) == 1 and isinstance(cand[0], dict):
+                cand = cand[0]
+            try:
+                if not isinstance(cand, dict):
+                    raise ValueError("Incomplete AI reply. Please regenerate.")
+                ap = _coerce_paragraph_list(cand.get("abstract"), max_src, kind=k, strip_abstract_cits=True)
+                cp = _coerce_paragraph_list(cand.get("conclusion"), max_src, kind=k)
+                if not ap or not cp:
+                    raise ValueError("Incomplete AI reply. Please regenerate.")
+                cand_title = d["input"] if d["modeInput"] == "title" else (_trim_words(clean_soft(cand.get("title"), raw) or raw, 128))
+                cand_units: list[list[str]] = []
+                cand_tbl: Optional[tuple[Any, ...]] = None
+                if k == "mini":
+                    cand_units, cand_tbl = project_table(cand, report_title=cand_title)
+                probe_body: list[Any] = [p(x) for x in cp]
+                probe_abs: list[Any] = [p(x) for x in ap] + ([cand_tbl] if cand_tbl else [])
+                probe_plan: dict[str, Any] = {
+                    "abstract": probe_abs,
+                    "body": [("Conclusion", "", probe_body)],
+                    "refs": [(f"{s}  {url}" if url else s) for s, url in src],
+                    "numericEvidence": cand.get("numericEvidence", []) if isinstance(cand.get("numericEvidence"), list) else [],
+                }
+                proposal, generated = (None, "") if teaching else await resolve_formula(
+                    cand.get("workedFormula"), raw, supplied_notes, required, provider_call
                 )
-    if not isinstance(m, dict) or not abs_paras or not con_paras:
-        if step2_err is not None:
-            raise step2_err
-        raise ValueError("Incomplete AI reply. Please regenerate.")
+                cand.pop("workedFormula", None)
+                if s2_try == 0:
+                    verify_claims(probe_plan, supplied_notes, teaching or generated)
+                else:
+                    # Reuse the existing outline retry before targeted claim recovery.
+                    await verify_generated(probe_plan, supplied_notes, teaching or generated, src, facts, _cached_call)
+                ap = [b[1] for b in probe_plan["abstract"] if b[0] == "p"]
+                cp = [b[1] for b in probe_plan["body"][0][2]]
+                if cand_tbl:
+                    cand_tbl = probe_plan["abstract"][-1]
+                cand["numericEvidence"] = probe_plan["numericEvidence"]
+                return cand, ap, cp, cand_units, cand_tbl, proposal, generated
+            except RequiredFormulaError:
+                raise
+            except ValueError as err:
+                if s2_try:
+                    raise
+                logger.info("Step 2 outline validation failed (%s); retrying once.", err)
+                step2_prompt = prompt + f"\nREPAIR REQUIRED: Your previous outline failed validation ({err}). " + consistency_clause
+
+    m, abs_paras, con_paras, mini_units, mini_abstract_table, proposal, generated = await stage(
+        "checked-outline:" + digest((prompt, payload)), checked_outline
+    )
     if generated:
         teaching = generated
         notes = supplied_notes + "\n" + teaching
@@ -1990,7 +1982,10 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
         )
         return ordered
 
-    batch_results = await asyncio.gather(*(stage(f"sections[{b[0]['pageId']}]", _run_batch, b) for b in batches))
+    section_key = digest((instruction, page_payload))
+    batch_results = await asyncio.gather(*(
+        stage(f"sections[{b[0]['pageId']}]:{section_key}", _run_batch, b) for b in batches
+    ))
     result: list[dict[str, Any]] = [obj for group_objs in batch_results for obj in group_objs]
 
     # Deepen ANY underfilled pages (<76% targetWords) in parallel while within comfortable latency budget (<75s elapsed)
@@ -2116,7 +2111,11 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
                 blocks.extend(p(value) for value in paras_clean[1:])
             else:
                 blocks.extend(p(value) for value in paras_clean)
-            if part.get("equation") and sp.get("includeEquation"):
+            if sp.get("workedExample"):
+                # Render the checked expression directly. Model notation can change units.
+                if z == 0:
+                    blocks.append(("eq", proposal["output"] + " = " + proposal["expression"]))
+            elif part.get("equation") and sp.get("includeEquation"):
                 eq_txt = clean_soft(part["equation"], "", is_equation=True)
                 if not eq_txt or len(eq_txt) > 135:
                     raise ValueError("Provide a complete, shorter equation for this section.")
@@ -2136,6 +2135,13 @@ async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[st
                 blocks.append(tbl_block)
                 tbl_inserted = True
 
+        if sp.get("workedExample"):
+            try:
+                validate_example(dict(body=[(name, ch, blocks)], workedFormula=proposal))
+            except ValueError:
+                # Keep the verified assumptions and result visible even if the prose omitted them.
+                equation_index = next(j for j, block in enumerate(blocks) if block[0] == "eq")
+                blocks.insert(equation_index, p(generated + " " + proposal["assumption"]))
         body.append((name, ch, blocks))
 
     _diversify_duplicate_diagrams(body, k)

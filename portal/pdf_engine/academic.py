@@ -64,7 +64,7 @@ def example(topic):
 
 def contract(topic, kind):
     rules = {
-        r"motor|beam|physics|numerical|calculus|mechanics|mathematical": "Define variables and units, show substitutions and checked results, vary an input.",
+        r"motor|beam|\btruss(?:es)?\b|physics|numerical|calculus|mechanics|mathematical": "Define variables and units, show substitutions and checked results, vary an input.",
         r"software|algorithm|programming|database": "Give pseudocode, runnable implementation, edge tests, expected outputs and complexity.",
         r"experiment|laboratory|assay": "Specify controls, variables, repeatable protocol and uncertainty. Propose tests only.",
         r"architecture|design": "Compare alternatives against constraints and show directed interfaces and validation.",
