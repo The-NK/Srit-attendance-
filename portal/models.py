@@ -258,6 +258,7 @@ class AssistantChatRequest(BaseModel):
     language: str = Field(default="English", min_length=2, max_length=40, pattern=r"^[^\W\d_][\w ()-]*$")
     examMarks: Optional[int] = Field(default=None, ge=1, le=100, strict=True)
     answerLength: Literal["concise", "standard", "detailed"] = "standard"
+    clearVersion: Optional[int] = Field(default=None, ge=0, strict=True)
 
 
 class NoticePayload(BaseModel):

@@ -220,7 +220,7 @@ def test_notes_sharing_upload_validation_filters_rating_report_delete(client, se
 
     # 4. Download increments counter
     dl = client.get(f"/api/tools/notes/{note1_id}/download")
-    assert dl.status_code == 200 and dl.content.startswith(b"%PDF-1.4")
+    assert dl.status_code == 200 and dl.content == pdf_buffer.getvalue()
     after_dl = client.get("/api/tools/notes", params={"sort": "downloads"}).json()["notes"]
     assert next(n for n in after_dl if n["id"] == note1_id)["downloads"] == 1
 

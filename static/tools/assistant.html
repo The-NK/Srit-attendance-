@@ -79,6 +79,24 @@
       gap: 6px;
       font-size: 0.82rem;
     }
+    .assistant-options { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin: 0; min-width: 0; }
+    .assistant-options legend { padding: 0 5px; font-size: .8rem; font-weight: 700; }
+    .assistant-options-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .assistant-options-grid .input, .assistant-options-grid .select { width: 100%; min-width: 0; }
+    .assistant-provenance { font-size: .74rem; font-weight: 800; margin-bottom: 8px; color: var(--accent-ink, var(--ink)); }
+    .chat-msg.official { border-left: 4px solid var(--accent); }
+    .chat-sources { display: block; }
+    .chat-official-source { margin-top: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-subtle); }
+    .chat-official-source summary { cursor: pointer; font-weight: 700; }
+    .chat-official-source p { margin: 6px 0 0; }
+    .assistant-history-controls { display: flex; justify-content: center; gap: 8px; }
+    .assistant-history-controls:not(:has(button:not(.hidden))) { display: none; }
+    .chat-msg.rich-md { width: 92%; }
+    .assistant-long-answer { margin-top: 4px; }
+    @media (max-width: 600px) {
+      .assistant-options-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .assistant-options-grid .field:first-child { grid-column: 1 / -1; }
+    }
   </style>
 </head>
 <body>
@@ -109,18 +127,73 @@
           <button type="button" class="sdg-chip" onclick="AssistantApp.useStarter('Tell me verified official SRIT college profile details.')">SRIT Official Profile</button>
         </div>
 
+        <div id="assistantHistoryControls" class="assistant-history-controls">
+          <button type="button" id="loadOlderChatBtn" class="hidden btn btn-secondary btn-sm" onclick="AssistantApp.loadOlder()">Load Earlier Messages</button>
+          <button type="button" id="reloadChatBtn" class="hidden btn btn-secondary btn-sm" onclick="AssistantApp.loadHistory()">Reload Conversation</button>
+        </div>
         <div id="chatMessages" class="chat-messages" aria-live="polite">
           <div style="text-align:center;color:var(--ink-muted);font-size:0.84rem;margin:auto;">Loading your private conversation...</div>
         </div>
 
         <form class="chat-composer" onsubmit="AssistantApp.sendMessage(event)">
+          <fieldset class="assistant-options">
+            <legend>Answer preferences</legend>
+            <div class="assistant-options-grid">
+              <div class="field">
+                <label for="chatTopic">Topic (optional)</label>
+                <input id="chatTopic" class="input" maxlength="120" placeholder="e.g. Operating Systems" />
+              </div>
+              <div class="field">
+                <label for="chatDifficulty">Difficulty</label>
+                <select id="chatDifficulty" class="select">
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate" selected>Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="chatLanguage">Language</label>
+                <select id="chatLanguage" class="select">
+                  <option value="English" selected>English</option>
+                  <option value="Auto">Same as my question</option>
+                  <option value="Telugu">Telugu</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Tamil">Tamil</option>
+                  <option value="Kannada">Kannada</option>
+                  <option value="Malayalam">Malayalam</option>
+                  <option value="Marathi">Marathi</option>
+                  <option value="Bengali">Bengali</option>
+                  <option value="Urdu">Urdu</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="chatMarks">Exam marks</label>
+                <select id="chatMarks" class="select">
+                  <option value="">General study</option>
+                  <option value="2">2 marks</option>
+                  <option value="5">5 marks</option>
+                  <option value="10">10 marks</option>
+                  <option value="15">15 marks</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="chatLength">Answer length</label>
+                <select id="chatLength" class="select">
+                  <option value="concise">Concise</option>
+                  <option value="standard" selected>Standard</option>
+                  <option value="detailed">Detailed</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
           <div class="field">
             <label for="chatInput">Ask an academic or study question</label>
             <textarea id="chatInput" class="textarea" rows="3" maxlength="3000" placeholder="Type your engineering question, syllabus topic, code doubt, or SRIT notice query..." onkeydown="AssistantApp.onKeyDown(event)"></textarea>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <span class="field-hint">Press Enter to send (Shift+Enter for new line). Your chat stays private to your browser/account.</span>
-            <div style="display:flex;gap:8px;">
+            <span class="field-hint" id="chatPrivacyHint">Press Enter to send (Shift+Enter for new line). Your chat stays private to your browser/account. Avoid including personal information in questions.</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="retryChatBtn" class="hidden btn btn-secondary btn-sm" onclick="AssistantApp.retryMessage()">Retry Question</button>
               <button type="button" id="stopChatBtn" class="hidden btn btn-danger-soft btn-sm" onclick="AssistantApp.stopRequest()">Stop</button>
               <button type="submit" id="sendChatBtn" class="btn btn-primary btn-sm">Send Question</button>
             </div>
