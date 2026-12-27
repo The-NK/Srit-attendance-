@@ -474,8 +474,13 @@
             (txt.length > 60000 ? '<p class="field-hint">This preview shows the beginning of the file. Download the file to read all of it.</p>' : '');
         } else if (ext === 'PDF') {
           controller.abort();
-          body.innerHTML = `<iframe class="note-preview-frame" src="${esc(note.previewUrl)}" title="PDF Preview: ${esc(note.title)}"></iframe>
-            <p class="field-hint">If your browser cannot display PDFs, use Download to open the file.</p>`;
+          const narrow = window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
+          if (narrow || navigator.pdfViewerEnabled === false) {
+            await this.renderPdfPage(note, 1);
+          } else {
+            body.innerHTML = `<iframe class="note-preview-frame" src="${esc(note.previewUrl)}" title="PDF Preview: ${esc(note.title)}"></iframe>
+              <p class="field-hint">If your browser cannot display PDFs, use Download to open the file.</p>`;
+          }
         } else if (ext === 'PNG' || ext === 'JPG' || ext === 'JPEG') {
           const blob = await res.blob();
           if (sequence !== this.previewSequence) return;
@@ -493,6 +498,50 @@
       } catch (err) {
         if (sequence !== this.previewSequence || err.name === 'AbortError') return;
         this.previewError(note, err instanceof TypeError ? 'Could not connect to the portal. Retry the preview or download the file.' : err.message);
+      }
+    },
+
+    async renderPdfPage(note, pageNumber, moveFocus = false) {
+      if (this.previewController) this.previewController.abort();
+      const sequence = ++this.previewSequence;
+      const controller = new AbortController();
+      this.previewController = controller;
+      const body = $('previewNoteBody');
+      body.setAttribute('aria-busy', 'true');
+      try {
+        const url = `/api/tools/notes/${encodeURIComponent(note.id)}/preview/pages/${pageNumber}`;
+        const res = await fetch(url, { credentials: 'same-origin', cache: 'no-store', signal: controller.signal });
+        if (sequence !== this.previewSequence) return;
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(errorMessage(data, 'Could not load this PDF page. Retry or download the file.'));
+        }
+        const count = Number(res.headers.get('X-PDF-Page-Count')) || 1;
+        const blob = await res.blob();
+        if (sequence !== this.previewSequence) return;
+        this.releasePreviewUrl();
+        this.previewObjectUrl = URL.createObjectURL(blob);
+        body.innerHTML = `
+          <img class="note-preview-img note-pdf-page" src="${esc(this.previewObjectUrl)}" alt="${esc(note.title)} — page ${pageNumber} of ${count}" />
+          <div class="note-pdf-navigation">
+            <button type="button" id="pdfPreviousPage" class="btn btn-secondary btn-sm" ${pageNumber <= 1 ? 'disabled' : ''}>Previous Page</button>
+            <span role="status">Page ${pageNumber} of ${count}</span>
+            <button type="button" id="pdfNextPage" class="btn btn-secondary btn-sm" ${pageNumber >= count ? 'disabled' : ''}>Next Page</button>
+          </div>`;
+        body.querySelector('img').onerror = () => {
+          if (sequence === this.previewSequence) this.previewError(note, 'Could not display this PDF page. Retry or download the file.');
+        };
+        $('pdfPreviousPage').addEventListener('click', () => this.renderPdfPage(note, pageNumber - 1, true));
+        $('pdfNextPage').addEventListener('click', () => this.renderPdfPage(note, pageNumber + 1, true));
+        if (moveFocus) {
+          const focusTarget = pageNumber < count ? $('pdfNextPage') : $('pdfPreviousPage');
+          if (focusTarget && !focusTarget.disabled) focusTarget.focus();
+        }
+      } catch (err) {
+        if (sequence !== this.previewSequence || err.name === 'AbortError') return;
+        this.previewError(note, err instanceof TypeError ? 'Could not connect to the portal. Retry the preview or download the file.' : err.message);
+      } finally {
+        if (sequence === this.previewSequence) body.setAttribute('aria-busy', 'false');
       }
     },
 
@@ -725,7 +774,8 @@
         this.showSuccess(result.data.duplicate ? result.data.message : 'Note uploaded successfully!');
         await this.loadNotes();
       } else {
-        this.uploadError(`${result.message}${result.cancelled ? '' : ' Your form has been kept.'}`);
+        const separator = /[.!?…]$/.test(result.message) ? '' : '.';
+        this.uploadError(`${result.message}${result.cancelled ? '' : `${separator} Your form has been kept.`}`);
         status.textContent = result.cancelled ? 'Upload cancelled.' : 'Upload not completed.';
         $('retryUploadBtn').classList.remove('hidden');
       }
