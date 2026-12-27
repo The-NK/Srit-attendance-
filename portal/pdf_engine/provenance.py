@@ -230,7 +230,10 @@ def verify_claims(plan, notes, teaching=""):
                     r"\s+", "", normalize_math_and_prose(s, equation=True)
                 )
                 if key(block[1]) not in key(notes) and block[1] not in passages:
-                    raise ValueError("Display equation is not documented in the notes.")
+                    from .evidence import active, allowed_equations, equation_key
+
+                    if equation_key(block[1]) not in allowed_equations(active.get()):
+                        raise ValueError("Display equation is not documented in the notes or verified sources.")
             text = " ".join(str(x) for x in block[1:])
             if block[0] == "table":
                 rows = block[1]
