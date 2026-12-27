@@ -642,30 +642,82 @@
     saveTimer = setTimeout(() => { saveNow(); }, 450);
   }
 
-  async function saveNow() {
-    if (!currentBundle) return false;
+  // Serialize autosave and Generate so an older response cannot undo a recovery.
+  let saves = Promise.resolve();
+  function saveNow(allowRecovery = false) {
     clearTimeout(saveTimer);
+    const bundle = currentBundle;
+    saves = saves.then(() => saveBundle(bundle, allowRecovery));
+    return saves;
+  }
+
+  async function saveBundle(bundle, allowRecovery) {
+    if (!bundle || currentBundle !== bundle) return false;
     setSavePill('Saving…');
+    const send = (path, method, payload) => fetch('/api/tools/assignments/drafts' + path, {
+      method, credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
     try {
-      const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}`, {
-        method: 'PUT',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ draft: currentBundle.draft }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setSavePill('Save error', 'warn');
-        setGlobalAlert(typeof data.detail === 'string' ? data.detail : 'Could not save draft.');
-        return false;
+      let recovered = false;
+      let missingPhotos = false;
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const snapshot = JSON.stringify(bundle.draft);
+        const res = await send('/' + bundle.id, 'PUT', { draft: bundle.draft });
+        const data = await res.json();
+        if (currentBundle !== bundle) return false;
+        if (res.ok) {
+          if (JSON.stringify(bundle.draft) !== snapshot) {
+            scheduleSave();
+            if (allowRecovery) setGlobalAlert('The form changed while saving. Click Generate again.');
+            return false;
+          }
+          Object.assign(bundle, data);
+          setSavePill('Saved', 'ok');
+          if (missingPhotos) {
+            setGlobalAlert('Form recovered. Please upload the seminar photos again before generating.');
+            return false;
+          }
+          if (recovered) setGlobalAlert('');
+          return true;
+        }
+        if (res.status !== 404 || data.detail !== 'Draft not found.' || attempt) {
+          throw new Error(typeof data.detail === 'string' ? data.detail : 'Could not save draft.');
+        }
+        setSavePill('Unsaved', 'warn');
+        const notice = 'This draft is unavailable in the current session. Keep this tab open.';
+        if (!allowRecovery || !confirm(notice + ' Save the visible form as a new draft in this session? Uploaded files cannot be copied.')) {
+          setGlobalAlert(notice + ' Click Generate to recover the form.');
+          return false;
+        }
+        const created = await send('', 'POST', {
+          reportType: bundle.reportType, pdfStyle: bundle.draft.pdfStyle || selectedStyle,
+        });
+        const replacement = await created.json();
+        if (currentBundle !== bundle) return false;
+        if (!created.ok || !replacement.id) throw new Error(replacement.detail || 'Could not recover draft.');
+        missingPhotos = Boolean(bundle.files?.length);
+        const draft = bundle.draft;
+        Object.assign(bundle, replacement, { draft });
+        try { sessionStorage.setItem(ACTIVE_DRAFT_KEY, bundle.id); } catch {}
+        recovered = true;
+        invalidatePreview();
+        if (missingPhotos) renderPhotosList();
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('draft')) {
+          url.searchParams.set('draft', bundle.id);
+          history.replaceState(history.state, '', url);
+        }
       }
-      currentBundle = data;
-      setSavePill('Saved', 'ok');
-      return true;
-    } catch {
-      setSavePill('Offline', 'warn');
-      return false;
+    } catch (err) {
+      if (currentBundle === bundle) {
+        setSavePill('Save error', 'warn');
+        setGlobalAlert(err.message || 'Could not save draft. Keep this tab open and retry.');
+      }
     }
+    return false;
   }
 
   async function createFreshDraft(reportType, duplicateFromId = null) {
@@ -771,7 +823,7 @@
     if (!currentBundle) return;
     setGlobalAlert('');
     cancelServerJobIfActive();
-    const saved = await saveNow();
+    const saved = await saveNow(true);
     if (!saved) return;
 
     invalidatePreview();
