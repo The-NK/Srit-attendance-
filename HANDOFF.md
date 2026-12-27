@@ -2,6 +2,15 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 20
+
+Commit `7c30506` recovers complete review responses in which the reviewer wrote a malformed statement field. Truncated responses remain rejected.
+
+- Run 14 (`078b7ed`, `C:\tmp\srit-v15\run14`) finished with only Bayes successful. Salt failed after 39.21 s because the reviewer used a prefixed statement identifier; two earlier Salt review responses also contained malformed statement fields.
+- `python -m pytest -q tests/test_v15_review_identifiers.py --disable-warnings --tb=short -p no:cacheprovider`: 3 passed.
+- Run 15 started on `072dcb2` in `C:\tmp\srit-v15\run15`: bloom, enzyme, tidal, heat, dijkstra, salt, resuming saved checkpoints.
+- Next: inspect run 15, reassess earlier reports, and run live presentation and assistant checks.
+
 ## Milestone 19
 
 Commit `8b88145` resolves reviewer references such as `statement:2.1#1` to the exact statement in the same section, preserving the reviewer's findings.
