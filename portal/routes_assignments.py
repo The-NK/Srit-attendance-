@@ -56,7 +56,7 @@ from portal.pdf_engine.cache import (
 )
 from portal.pdf_engine import worked_examples
 from portal.pdf_engine.planner import build_plan_async, repair_density_async, repair_length_async, sanitize_edited_plan
-from portal.pdf_engine.quality_gate import audit_pdf_bytes, ensure_sentence, score_pdf_v10
+from portal.pdf_engine.quality_gate import audit_pdf_bytes, ensure_sentence
 from portal.pdf_engine.report import (
     DEFAULT_STYLE,
     FieldOverflow,
@@ -84,6 +84,7 @@ from portal.templates_repo import (
 )
 
 from contextlib import asynccontextmanager
+from portal.report_runtime import run_render
 
 
 @asynccontextmanager
@@ -1819,11 +1820,17 @@ async def _render_impl(
             v_obj["pdf"] = base64.b64encode(binaries[st]).decode()
         variants_out[st] = v_obj
 
-    scorecard_by_style = {
-        st: score_pdf_v10(binaries[st], kind=d["kind"], style=st, plan=plan, audit=st_qa)
-        for st, st_qa in qa_by_style.items()
-        if st in binaries
-    }
+    from .pdf_engine.scorecard import assess as assess_report
+
+    def _score_all():
+        return {
+            st: assess_report(binaries[st], kind=d["kind"], style=st, plan=plan, audit=st_qa,
+                              review=academic_review)
+            for st, st_qa in qa_by_style.items()
+            if st in binaries
+        }
+
+    scorecard_by_style = await run_render(_score_all)
     primary_scorecard = scorecard_by_style.get(primary_style) or (next(iter(scorecard_by_style.values())) if scorecard_by_style else None)
 
     _emit("Ready", 100)
