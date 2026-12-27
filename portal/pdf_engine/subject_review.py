@@ -40,7 +40,7 @@ def compute(spec):
         if (
             not isinstance(expression, str)
             or len(expression) > 96
-            or not re.fullmatch(r"[A-Za-z0-9 +*/()^-]+", expression)
+            or not re.fullmatch(r"[A-Za-z0-9 . +*/()^-]+", expression)
         ):
             raise ValueError("Invalid mathematical expression")
         if not isinstance(inputs, dict) or not 1 <= len(inputs) <= 8:
@@ -64,6 +64,13 @@ def compute(spec):
         def evaluate(node):
             if isinstance(node, ast.Name):
                 return values[node.id]
+            if (
+                isinstance(node, ast.Constant)
+                and type(node.value) in (int, float)
+                and math.isfinite(node.value)
+                and abs(node.value) <= 1e15
+            ):
+                return node.value * registry().dimensionless
             if not isinstance(node, ast.BinOp):
                 raise ValueError("Only named inputs and arithmetic are supported")
             left = evaluate(node.left)

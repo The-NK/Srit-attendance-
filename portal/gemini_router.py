@@ -143,6 +143,8 @@ class Router:
     async def run(self, keys, gateways, body, post, tune, *, validate=None):
         last = (None, "", "", keys[0])
         count = 0
+        attempts = 0
+        invalid_responses = 0
         route = self.gateway if self.gateway in gateways else gateways[0]
         now = time.monotonic()
 
@@ -164,7 +166,8 @@ class Router:
                 continue
             if count >= 3:
                 break
-            key = keys[count % len(keys)]
+            key = keys[attempts % len(keys)]
+            attempts += 1
             gw, base = route
             count += 1
             probe = not h.healthy
@@ -235,6 +238,9 @@ class Router:
             finally:
                 h.probing = False
             if continue_to_next:
+                invalid_responses += 1
+                if invalid_responses >= 3:
+                    break
                 if not body.get("tools"):
                     count -= 1
                 continue

@@ -534,6 +534,24 @@ def _parse_llm_json_lenient(text: str) -> Any:
     # Strip trailing commas only outside strings, including escaped quotes.
     candidate = re.sub(r'"(?:[^"\\]|\\.)*"|,(?=\s*[}\]])',
                        lambda m: "" if m[0] == "," else m[0], candidate, flags=re.S)
+    # Remove an accidentally repeated opening brace before an object property.
+    # Accept the repair only if the entire document then parses as JSON.
+    repaired = re.sub(
+        r'"(?:[^"\\]|\\.)*"|([\[,]\s*\{)\s*\{(?=\s*"[^"\\]+"\s*:)',
+        lambda m: m[1] if m[1] is not None else m[0],
+        candidate, flags=re.S,
+    )
+    # Restore quotes around a property written as a list item, such as -rows: [...].
+    repaired = re.sub(
+        r'"(?:[^"\\]|\\.)*"|([\{,]\s*)-\s*([A-Za-z_]\w*)\s*:',
+        lambda m: m[1] + json.dumps(m[2]) + ":" if m[1] is not None else m[0],
+        repaired, flags=re.S,
+    )
+    if repaired != candidate:
+        try:
+            return json.loads(repaired, strict=False)
+        except json.JSONDecodeError:
+            pass
     for _ in range(12):
         try:
             return json.loads(candidate, strict=False)

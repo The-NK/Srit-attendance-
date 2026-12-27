@@ -147,6 +147,9 @@ LAWS = [
         ("σ = M y / I", "Flexural stress", "Russell C. Hibbeler, Mechanics of Materials."),
         ("M = F L / 4", "Central moment of a simply supported beam", "Russell C. Hibbeler, Mechanics of Materials."),
     ]),
+    (r"\b(?:kinetic energy)\b", [
+        ("E = 0.5 m v²", "Translational kinetic energy", "OpenStax, University Physics Volume 1."),
+    ]),
     (r"\binduction motors?\b", [
         ("Ns = 120 f / P", "Synchronous speed", "Stephen J. Chapman, Electric Machinery Fundamentals."),
         ("s = (Ns − N) / Ns", "Slip", "Stephen J. Chapman, Electric Machinery Fundamentals."),
