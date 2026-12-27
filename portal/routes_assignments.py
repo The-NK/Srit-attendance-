@@ -1783,12 +1783,13 @@ async def _render_impl(
                     try:
                         from .pdf_engine import evidence as saved_evidence
 
-                        if not saved_evidence.trusted(saved_plan.get("evidenceContract")):
+                        saved_contract = saved_evidence.trusted(saved_plan.get("evidenceContract"))
+                        if not saved_contract:
                             raise ValueError("The saved evidence signature is no longer valid.")
                         validate_plan_tables(saved_plan, saved_plan["academicPlan"].get("analysis"))
-                        from .pdf_engine.academic_plan import saved_plan_issue
+                        from .pdf_engine.academic_plan import saved_plan_issue, stale_analysis_issue
 
-                        stale_issue = saved_plan_issue(
+                        stale_issue = stale_analysis_issue(saved_plan["academicPlan"], saved_contract) or saved_plan_issue(
                             saved_plan["academicPlan"], d["input"],
                             saved_plan["academicPlan"].get("disciplines") or [],
                         )

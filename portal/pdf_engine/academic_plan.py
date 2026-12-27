@@ -570,6 +570,20 @@ def saved_plan_issue(plan, topic, disciplines):
     return ""
 
 
+def stale_analysis_issue(plan, contract):
+    """A saved plan must print the analysis exactly as the current solver writes its signed specification."""
+    spec = (contract or {}).get("analysisSpec")
+    if not spec:
+        return ""
+    try:
+        current = analysis_chain.solve(spec)
+    except ValueError:
+        return "The saved analysis specification no longer solves."
+    if not isinstance(plan, dict) or plan.get("analysis") != current:
+        return "The saved analysis text differs from the current verified analysis."
+    return ""
+
+
 async def repair_saved_code(plan, d, call, issue):
     """Replace only a saved code example that does not demonstrate its behavior."""
     previous = plan.get("code")
