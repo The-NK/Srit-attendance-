@@ -155,6 +155,8 @@
       const signedIn = !!me.isAuthenticatedUser;
       document.getElementById('accSignedInPane').classList.toggle('hidden', !signedIn);
       document.getElementById('accAuthPane').classList.toggle('hidden', signedIn);
+      document.getElementById('accSignedInPane').style.display = signedIn ? 'flex' : 'none';
+      document.getElementById('accAuthPane').style.display = signedIn ? 'none' : 'flex';
       if (signedIn && me.user) {
         document.getElementById('accUserInfo').textContent = `${me.user.displayName} (${me.user.email})`;
       }
@@ -179,9 +181,13 @@
       errBox.classList.add('hidden');
       const box = isErr ? errBox : okBox;
       box.textContent = msg;
+      box.setAttribute('role', isErr ? 'alert' : 'status');
+      box.setAttribute('aria-live', isErr ? 'assertive' : 'polite');
       box.classList.remove('hidden');
+      if (typeof box.scrollIntoView === 'function') box.scrollIntoView({block:'nearest'});
     },
     async login() {
+      ['accStatusBox', 'accErrorBox'].forEach(id => document.getElementById(id).classList.add('hidden'));
       try {
         const res = await fetch('/api/tools/auth/login', {
           method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
@@ -198,6 +204,7 @@
       } catch (e) { this._showAccMsg(e.message, true); }
     },
     async register() {
+      ['accStatusBox', 'accErrorBox'].forEach(id => document.getElementById(id).classList.add('hidden'));
       try {
         const res = await fetch('/api/tools/auth/register', {
           method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
@@ -219,6 +226,7 @@
         const res = await fetch('/api/tools/auth/logout', { method: 'POST', credentials: 'same-origin' });
         if (!res.ok) throw new Error('Could not sign out. Please try again.');
         // Reload to remove the previous account's content from every tool.
+        this.discardAssistantDraft();
         location.reload();
       } catch (e) {
         this._showAccMsg(e.message || 'Could not sign out. Please try again.', true);
@@ -257,10 +265,15 @@
             if (k.startsWith('srit_tools_')) localStorage.removeItem(k);
           });
         } catch (e) {}
+        this.discardAssistantDraft();
         location.reload();
       } catch (e) {
         this._showAccMsg(e.message || 'Could not clear guest data. Please try again.', true);
       }
+    },
+    discardAssistantDraft() {
+      this.assistantDraftDiscarded = true;
+      try { sessionStorage.removeItem('srit_assistant_draft_v1'); } catch (e) {}
     },
   };
 
@@ -392,6 +405,7 @@
     const input = document.createElement('input');
     input.id = id;
     input.type = type || 'text';
+    input.className = 'input';
     input.autocomplete = type === 'password' ? 'current-password' : 'off';
     wrap.append(l, input);
     parent.appendChild(wrap);
@@ -405,9 +419,17 @@
     b.addEventListener('click', async () => {
       if (b.disabled) return;
       b.disabled = true;
+      ['accStatusBox','accErrorBox'].forEach(id => {
+        const box = document.getElementById(id);
+        if (box) { box.classList.add('hidden'); box.textContent = ''; }
+      });
       try { await action(); }
       catch (e) { app._showAccMsg(e.message || 'The account request failed.', true); }
-      finally { b.disabled = false; }
+      finally {
+        b.disabled = false;
+        const modal = document.getElementById('toolAccountModal');
+        if (modal && !modal.classList.contains('hidden') && b.isConnected && !modal.contains(document.activeElement)) b.focus({preventScroll:true});
+      }
     });
     parent.appendChild(b);
     return b;
@@ -493,6 +515,7 @@
         button(transfer, 'Transfer to my account', async () => {
           if (!confirm('Transfer the guest work in this browser to your signed-in account?')) return;
           await accountCall('guest-work', {});
+          try { sessionStorage.setItem('srit_guest_transfer_done', '1'); } catch (e) {}
           location.reload();
         });
       }).catch(() => {});
@@ -534,14 +557,24 @@
       app.closeAccountModal();
     } else if (e.key === 'Tab') {
       const items = Array.from(modal.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])'))
-        .filter(el => !el.disabled && el.getClientRects().length);
+        .filter(el => {
+          if (el.disabled || !el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') return false;
+          let parent = el.parentElement;
+          while (parent && parent !== modal) {
+            if (parent.tagName === 'DETAILS' && !parent.open) {
+              const summary = parent.querySelector(':scope > summary');
+              if (el !== summary && !(summary && summary.contains(el))) return false;
+            }
+            parent = parent.parentElement;
+          }
+          return true;
+        });
       if (!items.length) return;
-      const first = items[0], last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault(); last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault(); first.focus();
-      }
+      const index = items.indexOf(document.activeElement);
+      e.preventDefault();
+      const next = index < 0 ? (e.shiftKey ? items.length - 1 : 0)
+        : (index + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+      items[next].focus();
     }
   });
 
@@ -559,6 +592,14 @@
   const mountOriginal = app.mountHeader.bind(app);
   app.mountHeader = function(activeTool) {
     mountOriginal(activeTool);
+    try {
+      if (sessionStorage.getItem('srit_guest_transfer_done') === '1') {
+        sessionStorage.removeItem('srit_guest_transfer_done');
+        banner('sritTransferBanner', 'Your guest work was transferred to your account.', [
+          ['Dismiss', () => { const b = document.getElementById('sritTransferBanner'); if (b) b.remove(); }],
+        ]);
+      }
+    } catch (e) {}
     const active = document.querySelector('.tool-nav a.active');
     if (active) active.setAttribute('aria-current', 'page');
     const main = document.querySelector('main');

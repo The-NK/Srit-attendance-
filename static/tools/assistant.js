@@ -151,6 +151,7 @@
         if (panel) panel.classList.toggle('hidden', !(me && me.isAuthor));
         const key = me ? JSON.stringify([!!me.isAuthenticatedUser, me.user && (me.user.id || me.user.email), !!me.isAuthor]) : '';
         if (this.identityKey !== undefined && this.identityKey !== key) {
+          this.clearDraft();
           this.invalidateRequests();
           this.messages = [];
           this.retryData = null;
@@ -164,9 +165,20 @@
           this.renderMessages();
           this.loadHistory();
         }
+        const changedIdentity = this.identityKey !== key;
+        const initialIdentity = this.identityKey === undefined;
         this.identityKey = key;
+        if (changedIdentity) this.restoreDraft(initialIdentity);
         this.renderNotices();
       };
+      const draftFields = ['chatInput', 'chatTopic', 'chatDifficulty', 'chatLanguage', 'chatMarks', 'chatLength'];
+      draftFields.forEach(id => {
+        const el = $(id);
+        if (!el) return;
+        el.addEventListener('input', () => this.saveDraft());
+        el.addEventListener('change', () => this.saveDraft());
+      });
+      window.addEventListener('pagehide', () => this.saveDraft());
       window.SRITTools.mountHeader('assistant');
       this.loadHistory();
       this.loadNotices();
@@ -176,6 +188,40 @@
       window.addEventListener('focus', () => {
         if (!this.isSending && !this.isClearing) this.syncHistory();
       });
+    },
+
+    saveDraft() {
+      if (this.identityKey === undefined || window.SRITTools.assistantDraftDiscarded) return;
+      try {
+        const fields = {};
+        ['chatInput', 'chatTopic', 'chatDifficulty', 'chatLanguage', 'chatMarks', 'chatLength'].forEach(id => {
+          const el = $(id);
+          if (el) fields[id] = el.value;
+        });
+        if (this.pendingMessage && !fields.chatInput) fields.chatInput = this.pendingMessage.payload.message;
+        sessionStorage.setItem('srit_assistant_draft_v1', JSON.stringify({owner:this.identityKey, fields}));
+      } catch (e) { /* The current page retains the draft when browser storage is unavailable. */ }
+    },
+
+    restoreDraft(initial) {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('srit_assistant_draft_v1') || 'null');
+        if (!saved || saved.owner !== this.identityKey || !saved.fields) {
+          sessionStorage.removeItem('srit_assistant_draft_v1');
+          return;
+        }
+        ['chatInput', 'chatTopic', 'chatDifficulty', 'chatLanguage', 'chatMarks', 'chatLength'].forEach(id => {
+          const el = $(id);
+          const value = saved.fields[id];
+          if (!el || typeof value !== 'string') return;
+          if (initial && (id === 'chatInput' || id === 'chatTopic') && el.value) return;
+          el.value = value;
+        });
+      } catch (e) { /* Ignore unavailable or invalid browser storage. */ }
+    },
+
+    clearDraft() {
+      try { sessionStorage.removeItem('srit_assistant_draft_v1'); } catch (e) {}
     },
 
     invalidateRequests() {
@@ -521,7 +567,9 @@
               ? 'The connection was interrupted. Your question has been kept.'
               : err.message;
           this.showAlert(message);
-          $('reloadChatBtn').classList.remove('hidden');
+          if (err instanceof TypeError || err.name === 'AbortError') {
+            $('reloadChatBtn').classList.remove('hidden');
+          }
         }
         this.renderMessages();
       } finally {
@@ -530,6 +578,7 @@
           this.abortController = null;
           this.pendingMessage = null;
           this.setSending(false);
+          this.saveDraft();
         }
       }
     },
@@ -548,6 +597,9 @@
         this.nextBefore = null;
         this.clearVersion = Number.isInteger(data.clearVersion) ? data.clearVersion : null;
         this.retryData = null;
+        $('chatInput').value = '';
+        $('chatTopic').value = '';
+        this.clearDraft();
         $('retryChatBtn').classList.add('hidden');
         $('reloadChatBtn').classList.add('hidden');
         this.showAlert('');

@@ -1105,12 +1105,12 @@ async def answer_academic_question(
     if not status["configured"]:
         if notices:
             return official_fallback(
-                "Note: General AI Assistant responses require GEMINI_API_KEY or OPENAI_API_KEY on the server, "
+                "Note: General AI Assistant responses are currently unavailable, "
                 "but verified SRIT notices are always available."
             )
         raise AIProviderError(
-            "AI Assistant requires GEMINI_API_KEY or OPENAI_API_KEY to answer open-ended academic questions. "
-            "Configure one of those keys in your server environment variables.",
+            "The AI Assistant is currently unavailable for general academic questions. "
+            "Try again later or read the official SRIT notices.",
             code="AI_KEY_MISSING",
             status_code=503,
         )

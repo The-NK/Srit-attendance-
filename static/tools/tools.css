@@ -1382,3 +1382,22 @@ html.dark :is(button, a, input, select, textarea, summary):focus-visible { outli
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
 
+
+#toolAccountModal .hidden { display: none !important; }
+#toolAccountModal #accErrorBox, #toolAccountModal #accStatusBox {
+  position: sticky; top: 0; z-index: 2;
+}
+#toolAccountModal #accErrorBox { background: #fef2f2; color: #991b1b; }
+#toolAccountModal #accStatusBox { background: #f0fdf4; color: #166534; }
+.srit-account-extra summary { padding: 6px 0; }
+.srit-account-extra label { display: block; margin-bottom: 5px; font-size: .84rem; font-weight: 600; }
+.srit-account-extra input {
+  min-height: 40px; padding: 8px 11px; border: 1px solid var(--border, #cbd5e1);
+  border-radius: 9px; background: var(--surface, #fff); color: var(--ink, #142033);
+  font: inherit;
+}
+#quickBranchPills .branch-pill { min-height: 40px; min-width: 40px; padding: 8px 12px; box-sizing: border-box; }
+@media (max-width: 640px) {
+  .tool-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; box-sizing: border-box; overflow: visible; }
+  .tool-nav a { justify-content: center; white-space: normal; text-align: center; min-height: 40px; padding: 8px; }
+}

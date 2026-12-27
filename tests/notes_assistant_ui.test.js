@@ -152,3 +152,55 @@ test('assistant labels generated and official content separately', () => {
   assert.match(html, /Official SRIT notice/);
   assert.doesNotMatch(html, /<script>/);
 });
+
+test('assistant drafts survive reloads and remain private to their owner', () => {
+  const storage = new Map();
+  const sessionStorage = {
+    getItem: (k) => storage.has(k) ? storage.get(k) : null,
+    setItem: (k, v) => storage.set(k, String(v)),
+    removeItem: (k) => storage.delete(k),
+  };
+  function open(user) {
+    const s = setup('static/tools/assistant.js');
+    s.ctx.sessionStorage = sessionStorage;
+    s.ctx.window.SRITTools.mountHeader = () => s.ctx.window.SRITTools.onIdentityChange({
+      isAuthenticatedUser: true, user: { id: user }, isAuthor: false,
+    });
+    const app = s.ctx.window.AssistantApp;
+    app.loadHistory = () => {};
+    app.loadNotices = () => {};
+    app.renderNotices = () => {};
+    app.init();
+    return s;
+  }
+  const first = open('student-a');
+  first.element('chatInput').value = 'Explain normalization';
+  first.element('chatDifficulty').value = 'advanced';
+  first.ctx.window.AssistantApp.saveDraft();
+  const second = open('student-a');
+  assert.equal(second.element('chatInput').value, 'Explain normalization');
+  assert.equal(second.element('chatDifficulty').value, 'advanced');
+  const other = open('student-b');
+  assert.equal(other.element('chatInput').value, '');
+  assert.equal(storage.size, 0);
+  other.element('chatInput').value = 'Private question';
+  other.ctx.window.SRITTools.assistantDraftDiscarded = true;
+  other.ctx.window.AssistantApp.saveDraft();
+  assert.equal(storage.size, 0);
+});
+
+test('assistant preserves failed questions and offers conversation reload only for interrupted requests', async () => {
+  for (const interrupted of [false, true]) {
+    const s = setup('static/tools/assistant.js');
+    const app = s.ctx.window.AssistantApp;
+    s.element('reloadChatBtn').classList.add('hidden');
+    s.element('chatInput').value = 'Explain induction motors';
+    const sending = app.sendMessage();
+    if (interrupted) s.requests[0].reject(vm.runInContext("new TypeError('Failed to fetch')", s.ctx));
+    else s.reply(s.requests[0], { detail: 'The AI Assistant is currently unavailable.' }, 503);
+    await sending;
+    assert.equal(s.element('chatInput').value, 'Explain induction motors');
+    assert.equal(s.element('retryChatBtn').classList.contains('hidden'), false);
+    assert.equal(s.element('reloadChatBtn').classList.contains('hidden'), !interrupted);
+  }
+});
