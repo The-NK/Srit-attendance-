@@ -1628,6 +1628,7 @@ async def _render_impl(
                     err_msg,
                     allow_sentence_fallback=True,
                     allow_ai=use_ai_here,
+                    prose_ratio=getattr(err, "prose_ratio", 0.85),
                 )
                 if use_ai_here:
                     ai_overflow_repairs += 1

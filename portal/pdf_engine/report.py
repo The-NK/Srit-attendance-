@@ -226,6 +226,31 @@ def resolve_branch(d: dict[str, Any], tpl: dict[str, Any]) -> tuple[dict[str, An
     return entry, dept, code
 
 
+class PageOverflow(ValueError):
+    """Carry the measured prose space left after all fixed elements are laid out."""
+
+    def __init__(self, message, bottom, prose_height, limit):
+        super().__init__(message)
+        self.prose_ratio = max(0.35, min(0.95, 1 - (bottom - limit + 12) / max(1, prose_height)))
+
+
+def _fit_prose(measure, options, limit, message):
+    # Prefer the original size. Only try smaller academic sizes on overflow.
+    for size in (12, 11.5, 11):
+        candidates = []
+        choices = list(options)
+        if size < 12:
+            choices.append((round(size * 1.25, 1), 5.5))
+        for lead, gap in choices:
+            bottom, prose = measure(False, lead, gap, size)
+            if bottom <= limit:
+                candidates.append((abs(bottom - 754), lead, gap))
+        if candidates:
+            _, lead, gap = min(candidates, key=lambda item: (item[0], abs(item[1] - 18)))
+            return measure(True, lead, gap, size)[0]
+    raise PageOverflow(message, bottom, prose, limit)
+
+
 class Report:
     prose = "#1C3041"
 
@@ -701,7 +726,8 @@ class Report:
         caption, chapter, blocks = page
         y0 = self.start(caption, chapter)
 
-        def layout(draw, lead, gap):
+        def layout(draw, lead, gap, size):
+            prose = 0
             y = y0
             table_number, figure_number = self.table_no, self.fig
             for k, block in enumerate(blocks):
@@ -721,7 +747,9 @@ class Report:
                                 self.txt(X, y + 15 + hi * 17, hln, "SerB", 14, T, limit=B)
                         y += 19 + (len(h_lines) - 1) * 17
                 elif typ == "p":
-                    y = self.text(y, s, 12, lead, draw=draw)
+                    start = y
+                    y = self.text(y, s, size, lead, draw=draw)
+                    prose += y - start
                 elif typ == "eq":
                     y = self.equation(y, s, draw=draw)
                 elif typ == "code":
@@ -789,7 +817,7 @@ class Report:
                         self.c.linkURL(params[2], (X + 26, H - y - 2, R, H - y_start + 3), relative=0, thickness=0)
                 else:
                     raise ValueError("Invalid content type")
-            return y
+            return y, prose
 
         # V10 measured scholarly rhythm: stay within natural academic leading (14.8-20.0pt)
         # targeting 88-95% frame fill (y~754) without artificial stretching.
@@ -806,12 +834,7 @@ class Report:
             (15.4, 7),
             (14.8, 6),
         ]
-        fitted = [(layout(False, l, g), l, g) for l, g in options]
-        fitted = [item for item in fitted if item[0] <= 774]
-        if not fitted:
-            raise ValueError(f"Content on page {self.p} is too long. Shorten it and regenerate.")
-        _, lead, gap = min(fitted, key=lambda item: (abs(item[0] - 754), abs(item[1] - 18), abs(item[2] - 14)))
-        y = layout(True, lead, gap)
+        y = _fit_prose(layout, options, 774, f"Content on page {self.p} is too long. Shorten it and regenerate.")
         if y > 777:
             raise ValueError("Page overflow.")
 
@@ -943,21 +966,14 @@ def render(d: dict[str, Any], plan: dict[str, Any], template: Optional[dict[str,
             raise ValueError("Start the report with text.")
         opening = y
 
-        def opening_layout(lead: float, gap: float, draw: bool) -> float:
+        def opening_layout(draw, lead, gap, size):
             pos = opening
             for b in parts:
-                pos = r.text(pos, b[1], 12, lead, draw=draw) + gap
-            return pos
+                pos = r.text(pos, b[1], size, lead, draw=draw) + gap
+            return pos, pos - opening - gap * len(parts)
 
-        open_candidates = [
-            (opening_layout(l, g, False), l, g)
-            for l, g in ((18, 11), (17.3, 11), (17, 9), (16.5, 8), (16, 7), (15.5, 6))
-        ]
-        open_fits = [t for t in open_candidates if t[0] <= 780]
-        if not open_fits:
-            raise ValueError("Shorten the opening summary to fit below the course table.")
-        _, o_lead, o_gap = min(open_fits, key=lambda t: abs(t[0] - 752))
-        y = opening_layout(o_lead, o_gap, True)
+        _fit_prose(opening_layout, ((18, 11), (17.3, 11), (17, 9), (16.5, 8), (16, 7), (15.5, 6)),
+                   780, "Shorten the opening summary to fit below the course table.")
         for index, pg in enumerate(body[1:], 1):
             if kind == "seminar" and not photos and index == len(body) - 1:
                 pg = (pg[0], pg[1], list(pg[2]) + [("photo_slot", merged_tpl["seminar"]["photoLabel"])])
