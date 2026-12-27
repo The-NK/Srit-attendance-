@@ -2,6 +2,19 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 6
+
+Commit d2da64c supports subscript-style calculation symbols and inequality checks, reports specific reasons for unsupported code, preserves verified analysis during planning repairs, separates truss arrows from legends, reduces unused space in flow diagrams, and uses one color for single-series charts. It also numbers case-study results and benefits, names the final seminar page as a conclusion, accepts exact ordered source fragments separated by ellipses, and flags proposed studies that present projected results as findings.
+
+- python -m pytest -q tests/test_v15_academic.py tests/test_v15_integration.py --tb=short --disable-warnings -p no:cacheprovider: 41 passed, 5 subtests passed in 10.98 s.
+
+## Additional live attempts
+
+- Run 7 completed the bridge in 27.3 s from saved checkpoints: 17 pages in each of the three styles.
+- Run 8 on a39a91: tidal failed after 18.41 s (calculation symbols and inequality); bloom failed after 29.88 s (unsupported code); lichen failed after 179.4 s (independent review). Printing completed in 62.27 s in all three styles, but its prose is repetitive and largely lacks primary-source analysis. The run was interrupted during heat transfer to apply the fixes.
+- Run 9 started on d2da64c for tidal, bloom and lichen in C:\tmp\srit-v15\run9.
+- Probes of additional stronger Gemini models returned quota errors, unavailability or timeouts. Live generation currently depends on lite models.
+
 ## Milestone 5
 
 Commit `d4473d5` gives the independent reviewer an explicit list of citations required for each block and allows one additional review attempt when the preceding attempt completed some sections.
