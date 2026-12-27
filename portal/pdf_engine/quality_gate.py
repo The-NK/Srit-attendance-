@@ -830,6 +830,12 @@ def _polish_fig(blk: tuple[Any, ...], kind: Optional[str]) -> tuple[Any, ...]:
     return ("fig", key, cap, payload)
 
 
+def opens_first_subsection(parent: Any, child: Any) -> bool:
+    """A numbered chapter heading may be followed directly by its own first subsection."""
+    number = re.match(r"\s*(\d+)\.\s+\S", str(parent))
+    return bool(number) and re.match(rf"\s*{number[1]}\.1\s+\S", str(child)) is not None
+
+
 def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
     """Final pre-render pass across the entire report plan (raises ValueError on any defect)."""
     arith: list[str] = []
@@ -872,7 +878,10 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
 
     new_body: list[Any] = []
     for name, chapter, blocks in plan.get("body", []):
-        if not blocks or blocks[-1][0] == "h" or any(a[0] == b[0] == "h" for a, b in zip(blocks, blocks[1:])):
+        if not blocks or blocks[-1][0] == "h" or any(
+            a[0] == b[0] == "h" and not opens_first_subsection(a[1], b[1])
+            for a, b in zip(blocks, blocks[1:])
+        ):
             raise ValueError(f"Empty section or orphaned heading in {name}.")
         out_blocks: list[Any] = []
         for blk in blocks:
