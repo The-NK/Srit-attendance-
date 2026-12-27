@@ -10,7 +10,11 @@ def test_existing_and_selected_verification_commands(tmp_path):
     assert verify.select_cases(None, None) == ["orders", "policy", "survey", "archive"]
 
     _, live = verify.parse_args([str(tmp_path), "--live"])
-    assert live.live and live.cases is None
+    assert live.live
+    assert live.cases[0] == "truss"
+    assert set(verify.EXTRA_CASES) <= set(live.cases)
+    assert set(verify.LIVE_CHALLENGES + verify.DEFAULT_CASES) <= set(live.cases)
+    assert len(live.cases) == len(set(live.cases))
 
     _, selected = verify.parse_args([
         str(tmp_path), "--case", "truss,motor", "--cases", "humanities", "--case", "truss"

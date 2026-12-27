@@ -147,7 +147,7 @@ EXTRA_CASES = {
 def select_cases(parser, selected, live=False):
     available = list(dict.fromkeys(DEFAULT_CASES + LIVE_CHALLENGES + list(EXTRA_CASES)))
     if not selected:
-        return (LIVE_CHALLENGES + DEFAULT_CASES) if live else list(DEFAULT_CASES)
+        return list(dict.fromkeys(list(EXTRA_CASES) + LIVE_CHALLENGES + DEFAULT_CASES)) if live else list(DEFAULT_CASES)
     names = []
     for value in selected:
         for name in value.split(","):
@@ -419,7 +419,7 @@ def parse_args(argv=None):
         return parser, args
     if args.path is None:
         parser.error("the following arguments are required: path")
-    args.cases = select_cases(parser, args.cases, args.live) if args.cases else None
+    args.cases = select_cases(parser, args.cases, args.live) if args.cases or args.live else None
     return parser, args
 
 

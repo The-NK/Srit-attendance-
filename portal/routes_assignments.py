@@ -1199,6 +1199,13 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
         and not worked
         and not re.search(r"trig(?:o)?nometry|trigonometric|tower height", topic_or_title, re.I)
     ):
+        from portal.ai_provider import get_ai_provider_status
+
+        if not get_ai_provider_status()["configured"]:
+            raise ValueError(
+                "AI generation is currently unavailable. Choose trigonometry or a listed worked example, "
+                "or try this subject again when AI generation is available."
+            )
         raise ValueError(
             "Choose trigonometry or a listed worked example. For another subject, switch Content source to Generate with AI."
         )
