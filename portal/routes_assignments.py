@@ -442,6 +442,7 @@ def clear_guest_data(request: Request):
             conn.execute("DELETE FROM student_profiles WHERE owner_id = ?", (actor.owner_id,))
             conn.execute("DELETE FROM assistant_messages WHERE owner_id = ?", (actor.owner_id,))
             conn.execute("DELETE FROM ppt_decks WHERE owner_id = ?", (actor.owner_id,))
+            conn.execute("DELETE FROM tool_checkpoints WHERE owner_id = ?", (actor.owner_id,))
     resp = JSONResponse(content={"ok": True, "cleared": True}, headers={"Cache-Control": "no-store"})
     clear_guest_cookie(resp, request)
     return resp
@@ -532,7 +533,9 @@ def get_branch_preview(branch_code: str, revision: Optional[int] = Query(default
             pub_rev = revision
     code = validate_branch_code(branch_code, tpl, required=True)
     assert code is not None
-    branch_rec = tpl["branches"][code]
+    branch_rec = tpl["branches"].get(code)
+    if branch_rec is None:
+        raise HTTPException(status_code=404, detail="No institutional template is available for this custom branch.")
     return JSONResponse(
         content={
             "revision": pub_rev,

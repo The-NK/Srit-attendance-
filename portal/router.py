@@ -52,6 +52,9 @@ def build_portal_router() -> APIRouter:
     root.include_router(notes_router)
     root.include_router(assistant_router)
     root.include_router(ppt_router)
+    from portal.account_security import router as account_security_router
+
+    root.include_router(account_security_router)
 
     @root.get("/api/tools/admin/reliability")
     def reliability_metrics(request: Request):

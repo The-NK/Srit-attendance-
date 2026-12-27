@@ -287,6 +287,21 @@ MIGRATIONS: list[tuple[int, str, str]] = [
 ]
 
 
+MIGRATIONS.append((
+    3,
+    "student_account_recovery",
+    """
+    CREATE TABLE IF NOT EXISTS student_account_recovery (
+        user_id TEXT PRIMARY KEY,
+        code_hash TEXT NOT NULL,
+        session_version INTEGER NOT NULL DEFAULT 0,
+        updated_at INTEGER NOT NULL,
+        FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    """,
+))
+
+
 def _seed_initial_template_and_notices(conn: sqlite3.Connection) -> None:
     if not SEED_PATH.exists():
         raise RuntimeError(f"Missing template seed file: {SEED_PATH}")

@@ -138,95 +138,131 @@ def validate_template_structure(data: dict[str, Any]) -> None:
         if not inst["mission"].get(mk):
             raise HTTPException(status_code=400, detail=f"Institution mission missing '{mk}'.")
 
-    options = data["mini"].get("branchSelector", {}).get("options", [])
-    if not options:
-        raise HTTPException(status_code=400, detail="mini.branchSelector.options cannot be empty.")
+    selector = data["mini"].get("branchSelector", {})
+    options = selector.get("options", []) if isinstance(selector, dict) else None
+    if not isinstance(options, list) or not options or any(not isinstance(c, str) or not c for c in options):
+        raise HTTPException(status_code=400, detail="mini.branchSelector.options must be a non-empty list of branch codes.")
+    if len(set(options)) != len(options):
+        raise HTTPException(status_code=400, detail="mini.branchSelector.options contains duplicate branch codes.")
     branches = data["branches"]
     for code in options:
         if code not in branches:
             raise HTTPException(status_code=400, detail=f"Branch '{code}' listed in options is missing from branches.")
         b = branches[code]
+        if not isinstance(b, dict):
+            raise HTTPException(status_code=400, detail=f"Branch '{code}' must be an object.")
         if not b.get("branch") or not b.get("department") or not b.get("vision") or not isinstance(b.get("mission"), dict) or not b["mission"]:
             raise HTTPException(status_code=400, detail=f"Branch '{code}' must define branch, department, vision, and mission.")
 
 
-def save_template_draft(data: dict[str, Any], note: str = "", actor_label: str = "author") -> dict[str, Any]:
+def _validate_template_content(data: dict[str, Any]) -> None:
     validate_template_structure(data)
-    pub_rev, _ = get_latest_published_template()
-    next_rev = pub_rev + 1
+    try:
+        encoded = json.dumps(data, ensure_ascii=False, allow_nan=False).encode("utf-8")
+    except (ValueError, TypeError, RecursionError):
+        raise HTTPException(status_code=400, detail="Template must contain valid JSON data.")
+    if len(encoded) > 1024 * 1024:
+        raise HTTPException(status_code=400, detail="Template exceeds the 1 MB limit.")
+    stack = [(data, 0)]
+    while stack:
+        value, depth = stack.pop()
+        if depth > 40:
+            raise HTTPException(status_code=400, detail="Template nesting is too deep.")
+        if isinstance(value, dict):
+            stack.extend((v, depth + 1) for v in value.values())
+        elif isinstance(value, list):
+            stack.extend((v, depth + 1) for v in value)
+        elif isinstance(value, str):
+            if re.search(r"<\s*/?\s*(script|iframe|object|embed)\b|javascript\s*:", value, re.I):
+                raise HTTPException(status_code=400, detail="Template contains unsafe active content.")
+
+
+def _begin_template_write(conn) -> int:
+    conn.execute("BEGIN IMMEDIATE")
+    row = conn.execute(
+        "SELECT MAX(revision) AS latest FROM template_revisions WHERE template_id=? AND status IN ('published','archived')",
+        (TEMPLATE_ID,),
+    ).fetchone()
+    if not row or row["latest"] is None:
+        raise HTTPException(status_code=500, detail="Template registry is not initialized.")
+    return int(row["latest"]) + 1
+
+
+def save_template_draft(data: dict[str, Any], note: str = "", actor_label: str = "author") -> dict[str, Any]:
+    _validate_template_content(data)
     draft_data = copy.deepcopy(data)
-    draft_data["templateId"] = TEMPLATE_ID
-    draft_data["revision"] = next_rev
     now = int(time.time())
     with db_session() as conn:
+        next_rev = _begin_template_write(conn)
+        draft_data["templateId"] = TEMPLATE_ID
+        draft_data["revision"] = next_rev
+        conn.execute("DELETE FROM template_revisions WHERE template_id = ? AND status = 'draft'", (TEMPLATE_ID,))
         conn.execute(
-            "DELETE FROM template_revisions WHERE template_id = ? AND status = 'draft'",
-            (TEMPLATE_ID,),
-        )
-        conn.execute(
-            """
-            INSERT INTO template_revisions (template_id, revision, status, data_json, note, created_by, created_at)
-            VALUES (?, ?, 'draft', ?, ?, ?, ?)
-            """,
+            """INSERT INTO template_revisions (template_id, revision, status, data_json, note, created_by, created_at)
+               VALUES (?, ?, 'draft', ?, ?, ?, ?)""",
             (TEMPLATE_ID, next_rev, json.dumps(draft_data, ensure_ascii=False), note.strip()[:240], actor_label, now),
         )
     return {"revision": next_rev, "status": "draft", "data": draft_data, "note": note.strip()[:240]}
 
 
 def publish_template_draft(note: str = "", actor_label: str = "author") -> dict[str, Any]:
-    draft = get_template_draft()
-    if not draft:
-        raise HTTPException(status_code=404, detail="No unpublished template draft exists.")
-    validate_template_structure(draft["data"])
-    pub_rev, _ = get_latest_published_template()
-    new_rev = pub_rev + 1
-    pub_data = copy.deepcopy(draft["data"])
-    pub_data["revision"] = new_rev
-    pub_data["status"] = "published"
-    final_note = note.strip()[:240] or draft["note"] or f"Published revision {new_rev}"
     now = int(time.time())
     with db_session() as conn:
-        conn.execute(
-            "UPDATE template_revisions SET status = 'archived' WHERE template_id = ? AND status = 'published'",
+        new_rev = _begin_template_write(conn)
+        draft = conn.execute(
+            "SELECT data_json, note FROM template_revisions WHERE template_id=? AND status='draft' ORDER BY revision DESC LIMIT 1",
             (TEMPLATE_ID,),
-        )
+        ).fetchone()
+        if not draft:
+            raise HTTPException(status_code=404, detail="No unpublished template draft exists.")
+        pub_data = json.loads(draft["data_json"])
+        _validate_template_content(pub_data)
+        pub_data["revision"] = new_rev
+        pub_data["status"] = "published"
+        final_note = note.strip()[:240] or draft["note"] or f"Published revision {new_rev}"
+        conn.execute("UPDATE template_revisions SET status='archived' WHERE template_id=? AND status='published'", (TEMPLATE_ID,))
+        conn.execute("DELETE FROM template_revisions WHERE template_id=? AND status='draft'", (TEMPLATE_ID,))
         conn.execute(
-            "DELETE FROM template_revisions WHERE template_id = ? AND status = 'draft'",
-            (TEMPLATE_ID,),
-        )
-        conn.execute(
-            """
-            INSERT INTO template_revisions (template_id, revision, status, data_json, note, created_by, created_at)
-            VALUES (?, ?, 'published', ?, ?, ?, ?)
-            """,
+            """INSERT INTO template_revisions (template_id, revision, status, data_json, note, created_by, created_at)
+               VALUES (?, ?, 'published', ?, ?, ?, ?)""",
             (TEMPLATE_ID, new_rev, json.dumps(pub_data, ensure_ascii=False), final_note, actor_label, now),
         )
     return {"revision": new_rev, "status": "published", "data": pub_data, "note": final_note}
 
 
 def rollback_template(target_revision: int, actor_label: str = "author") -> dict[str, Any]:
-    target = get_template_by_revision(target_revision)
-    if not target:
-        raise HTTPException(status_code=404, detail=f"Template revision {target_revision} not found.")
-    pub_rev, _ = get_latest_published_template()
-    new_rev = pub_rev + 1
-    rolled = copy.deepcopy(target)
-    rolled["revision"] = new_rev
-    rolled["status"] = "published"
     now = int(time.time())
     note = f"Rolled back to revision {target_revision}"
     with db_session() as conn:
+        new_rev = _begin_template_write(conn)
+        target = conn.execute(
+            """SELECT data_json FROM template_revisions WHERE template_id=? AND revision=?
+               AND status IN ('published','archived')
+               ORDER BY CASE status WHEN 'published' THEN 0 ELSE 1 END LIMIT 1""",
+            (TEMPLATE_ID, target_revision),
+        ).fetchone()
+        if not target:
+            raise HTTPException(status_code=404, detail=f"Template revision {target_revision} not found.")
+        rolled = json.loads(target["data_json"])
+        _validate_template_content(rolled)
+        rolled["revision"] = new_rev
+        rolled["status"] = "published"
+        conn.execute("UPDATE template_revisions SET status='archived' WHERE template_id=? AND status='published'", (TEMPLATE_ID,))
         conn.execute(
-            "UPDATE template_revisions SET status = 'archived' WHERE template_id = ? AND status = 'published'",
-            (TEMPLATE_ID,),
-        )
-        conn.execute(
-            """
-            INSERT INTO template_revisions (template_id, revision, status, data_json, note, created_by, created_at)
-            VALUES (?, ?, 'published', ?, ?, ?, ?)
-            """,
+            """INSERT INTO template_revisions (template_id, revision, status, data_json, note, created_by, created_at)
+               VALUES (?, ?, 'published', ?, ?, ?, ?)""",
             (TEMPLATE_ID, new_rev, json.dumps(rolled, ensure_ascii=False), note, actor_label, now),
         )
+        # An unpublished draft was based on the previous published revision.
+        conn.execute("UPDATE template_revisions SET revision=? WHERE template_id=? AND status='draft'",
+                     (new_rev + 1, TEMPLATE_ID))
+        draft = conn.execute("SELECT id, data_json FROM template_revisions WHERE template_id=? AND status='draft'",
+                             (TEMPLATE_ID,)).fetchone()
+        if draft:
+            pending = json.loads(draft["data_json"])
+            pending["revision"] = new_rev + 1
+            conn.execute("UPDATE template_revisions SET data_json=? WHERE id=?",
+                         (json.dumps(pending, ensure_ascii=False), draft["id"]))
     return {"revision": new_rev, "status": "published", "rolledBackFrom": target_revision, "data": rolled}
 
 

@@ -1355,3 +1355,30 @@ html.dark .pdf-stage {
   white-space: pre-wrap;
 }
 
+/* Shared Student Tools accessibility and status indicators */
+.srit-status-banner {
+  position: fixed; z-index: 10000; left: 50%; bottom: 16px; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 24px); box-sizing: border-box;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 12px 16px; border: 1px solid var(--border, #cbd5e1); border-radius: 12px;
+  background: var(--surface, #fff); color: var(--ink, #142033);
+  box-shadow: 0 8px 28px rgba(0,0,0,.18); font-size: .9rem;
+}
+#sritAccountSecurity { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.srit-account-extra { border: 1px solid var(--border, #cbd5e1); border-radius: 12px; padding: 10px 14px; }
+.srit-account-extra summary { cursor: pointer; font-weight: 700; }
+.srit-account-extra[open] { display: flex; flex-direction: column; gap: 10px; }
+.srit-account-extra p { font-size: .84rem; line-height: 1.5; }
+.srit-account-extra input { width: 100%; box-sizing: border-box; }
+.srit-account-extra > button { align-self: flex-start; }
+.srit-recovery-code { overflow-wrap: anywhere; }
+.srit-recovery-code code { display: block; margin-top: 6px; user-select: all; font-weight: 700; }
+.srit-skip-link { position: fixed; top: -100px; left: 12px; z-index: 11000; padding: 10px 14px; background: #fff; color: #111; }
+.srit-skip-link:focus { top: 12px; }
+:is(button, a, input, select, textarea, summary):focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+html.dark :is(button, a, input, select, textarea, summary):focus-visible { outline-color: #93c5fd; }
+#toolAccountModal .modal-box { max-height: calc(100dvh - 24px); overflow-y: auto; box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+

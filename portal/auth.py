@@ -4,6 +4,7 @@ import hmac
 import os
 import re
 import secrets
+import sqlite3
 import time
 import uuid
 from dataclasses import dataclass
@@ -43,9 +44,18 @@ def _verify_token(token: Optional[str], expected_kind: str) -> Optional[str]:
     if not token:
         return None
     parts = token.split(".")
-    if len(parts) != 5:
+    if len(parts) == 5:
+        kind, subject_id, exp_str, nonce, sig = parts
+        version = 0
+    elif len(parts) == 6 and expected_kind == "usr":
+        kind, subject_id, exp_str, nonce, version_str, sig = parts
+        try:
+            version = int(version_str)
+        except ValueError:
+            return None
+    else:
         return None
-    kind, subject_id, exp_str, nonce, sig = parts
+    kind = parts[0]
     if kind != expected_kind:
         return None
     try:
@@ -54,9 +64,11 @@ def _verify_token(token: Optional[str], expected_kind: str) -> Optional[str]:
         return None
     if exp < int(time.time()):
         return None
-    payload = f"{kind}.{subject_id}.{exp_str}.{nonce}"
+    payload = ".".join(parts[:-1])
     expected_sig = hmac.new(_signing_secret(), payload.encode("utf-8"), hashlib.sha256).hexdigest()
     if not hmac.compare_digest(expected_sig.encode("ascii"), sig.encode("utf-8")):
+        return None
+    if expected_kind == "usr" and version != _user_session_version(subject_id):
         return None
     return subject_id
 
@@ -239,10 +251,22 @@ def attach_guest_cookie_if_needed(response: Response, request: Request, actor: P
         )
 
 
+def _user_session_version(user_id: str) -> int:
+    with db_session() as conn:
+        row = conn.execute("SELECT session_version FROM student_account_recovery WHERE user_id=?", (user_id,)).fetchone()
+    return int(row["session_version"]) if row else 0
+
+
 def set_user_cookie(response: Response, request: Request, user_id: str) -> None:
+    token = _sign_token("usr", user_id)
+    version = _user_session_version(user_id)
+    if version:
+        payload = token.rsplit(".", 1)[0] + f".{version}"
+        sig = hmac.new(_signing_secret(), payload.encode("utf-8"), hashlib.sha256).hexdigest()
+        token = f"{payload}.{sig}"
     response.set_cookie(
         key=USER_COOKIE_NAME,
-        value=_sign_token("usr", user_id),
+        value=token,
         max_age=SESSION_TTL,
         httponly=True,
         samesite="lax",
@@ -260,6 +284,9 @@ def clear_guest_cookie(response: Response, request: Request) -> None:
 
 
 def register_user(email: str, password: str, display_name: str) -> dict:
+    from portal.account_security import validate_credentials
+
+    validate_credentials(email, password)
     clean_email = email.strip().lower()
     if not EMAIL_RE.match(clean_email):
         raise HTTPException(status_code=400, detail="Please enter a valid email address.")
@@ -274,20 +301,29 @@ def register_user(email: str, password: str, display_name: str) -> dict:
         existing = conn.execute("SELECT id FROM users WHERE email = ?", (clean_email,)).fetchone()
         if existing:
             raise HTTPException(status_code=409, detail="An account with this email already exists.")
-        conn.execute(
-            "INSERT INTO users (id, email, display_name, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
-            (uid, clean_email, clean_name, pw_hash, now),
-        )
+        try:
+            conn.execute(
+                "INSERT INTO users (id, email, display_name, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
+                (uid, clean_email, clean_name, pw_hash, now),
+            )
+        except sqlite3.IntegrityError:
+            raise HTTPException(status_code=409, detail="An account with this email already exists.") from None
     return {"id": uid, "email": clean_email, "displayName": clean_name}
 
 
 def authenticate_user(email: str, password: str) -> dict:
+    from portal.account_security import check_limit, record_failure, reset_failures, validate_credentials
+
+    validate_credentials(email, password)
     clean_email = email.strip().lower()
+    check_limit("login", clean_email, 10)
     with db_session() as conn:
         row = conn.execute(
             "SELECT id, email, display_name, password_hash FROM users WHERE email = ?",
             (clean_email,),
         ).fetchone()
     if not row or not verify_password(password, row["password_hash"]):
+        record_failure("login", clean_email)
         raise HTTPException(status_code=401, detail="Invalid email or password.")
+    reset_failures("login", clean_email)
     return {"id": row["id"], "email": row["email"], "displayName": row["display_name"]}
