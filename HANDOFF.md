@@ -2,6 +2,15 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 12
+
+Commit `1aa40ae` preserves verified calculations during overflow and density repairs, recomputes saved analyses when resuming, verifies grouped review citations against each attributed source, and flags proposed studies that claim their controls guarantee attribution.
+
+- Run 14 (`078b7ed`, `C:\tmp\srit-v15\run14`): tidal failed after 64.07 s because page 11 overflowed; the shortening responses also removed calculation substitutions. Bloom failed after 10.82 s because a saved analysis retained the old variable `m2`, which was interpreted as square metres.
+- `python -m pytest -q tests/test_v15_protected_layout.py tests/test_v15_academic.py tests/test_v15_integration.py tests/test_v15_review_consistency.py tests/test_claim_recovery.py --disable-warnings --tb=short -p no:cacheprovider`: 63 passed, 5 subtests passed.
+- Full regression on `078b7ed` started in `C:\tmp\srit-v15\regression3`; unittest passed in 29.16 s.
+- Next: finish run 14, then retry tidal and Bloom filters from checkpoints. Earlier bridge, printing and lichen reports still contain academic weaknesses. Live presentation and assistant checks remain.
+
 ## Milestone 11
 
 Commit `32882f8` supports natural and binary logarithms, parenthesized compound units and Celsius input conversion, combines intermediate calculations when an analysis exceeds five steps, removes the redundant parent heading in case studies, removes an unsupported sentence when its repair fails and other sentences remain, and expands reviewer excerpts containing ellipses into the exact contiguous report text.
