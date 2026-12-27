@@ -360,7 +360,55 @@ def assess(pdf_bytes, *, kind=None, style=None, plan=None, audit=None, review=No
             findings.append(f"All {len(refs)} references are cited and have traceable supporting material.")
         record("research_and_references", score, findings)
 
+    # Include defects identified by the separate content review.
+    content_review = review if isinstance(review, dict) and "sections" in review else plan.get("independentReview")
+    if isinstance(content_review, dict) and content_review.get("version") == 15:
+        from .independent_review import content_digest
+
+        if content_review.get("contentHash") == content_digest(plan):
+            _apply_content_findings(categories, content_review.get("findings") or [])
+
     return _finish(res, categories, layout)
+
+
+def _apply_content_findings(categories, findings):
+    deductions = {}
+    for finding in findings:
+        category = str(finding.get("category") or "").casefold()
+        severity = finding.get("severity")
+        if severity not in ("critical", "major", "minor"):
+            continue
+        if re.search(r"diagram|figure|chart|caption", category):
+            targets = ["diagrams_and_charts"]
+        elif re.search(r"arithmetic|calculation|numeric|unit", category) and "repeat" not in category:
+            targets = ["numerical_accuracy"]
+        elif re.search(r"citation|source|unsupported|proposed|safety|control claim", category):
+            targets = ["research_and_references", "technical_depth"]
+        else:
+            targets = ["academic_presentation", "technical_depth"]
+        penalty = {"critical": 3.0, "major": 1.5, "minor": 0.2}[severity]
+        for target in targets:
+            row = categories.get(target)
+            if not row or row["score"] is None:
+                continue
+            deductions[target] = deductions.get(target, 0.0) + penalty
+            row["findings"] = [
+                item for item in row["findings"]
+                if item not in (
+                    "The report has an organized structure, complete paragraphs and a conclusion.",
+                    "The discussion covers the subject requirements and explains relationships and limitations.",
+                    "All references are cited and have traceable supporting material.",
+                )
+            ]
+            message = (
+                f'Page {finding.get("page")}, {finding.get("section")}: '
+                f'{finding.get("message")}'
+            )
+            if message not in row["findings"]:
+                row["findings"].append(message)
+    for target, penalty in deductions.items():
+        row = categories[target]
+        row["score"] = round(max(0.0, row["score"] - penalty), 1)
 
 
 def _finish(res, categories, layout):

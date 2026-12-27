@@ -47,12 +47,41 @@ def audit(root):
             findings=review.get("findings", []),
             styles={},
         )
+        from portal.pdf_engine import independent_review
+
+        generated = plan.get("generatedFor") or {}
+        data = dict(
+            input=generated.get("input") or plan["title"],
+            kind=response.get("reportType") or generated.get("kind"),
+            notes=generated.get("notes") or "",
+        )
+        try:
+            _, sources, analysis = independent_review.source_evidence(plan, data)
+        except (ValueError, KeyError, TypeError):
+            entry["currentChecks"] = dict(
+                status="incomplete",
+                reason="The signed source evidence could not be read in this process.",
+            )
+        else:
+            entry["currentChecks"] = dict(
+                status="completed",
+                findings=independent_review.deterministic(plan, data, sources, analysis),
+            )
         for pdf in sorted((root / case / "reports").glob("*.pdf")):
             binary = pdf.read_bytes()
             style = pdf.stem[len(case) + 1:]
             card = scorecard.assess(
                 binary, kind=response.get("reportType"), style=style, plan=plan, review=review
             )
+            current = entry.get("currentChecks", {}).get("findings") or []
+            if current:
+                from copy import deepcopy
+                from portal.pdf_engine.scorecard import _apply_content_findings
+
+                existing = review.get("findings") or []
+                additional = [f for f in deepcopy(current) if f not in existing]
+                _apply_content_findings(card["categories"], additional)
+                card["scores"] = {k: v["score"] for k, v in card["categories"].items()}
             from portal.pdf_engine.quality_gate import audit_pdf_bytes
 
             qa = audit_pdf_bytes(
