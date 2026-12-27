@@ -415,6 +415,9 @@ def verify_claims(plan, notes, teaching=""):
                                 f"Display equation is not documented in the notes or verified sources: {str(block[1])[:135]}"
                             )
             text = " ".join(str(x) for x in block[1:])
+            if block[0] == "h":
+                # Section numbers such as "2.4 Second ..." or "3.2 Minutes of ..." are not measurements.
+                text = re.sub(r"^\s*\d+(?:\.\d+)*\.?\s+", "", text)
             if block[0] == "table":
                 rows = block[1]
                 text = " | ".join(str(cell) for row in rows for cell in row)
