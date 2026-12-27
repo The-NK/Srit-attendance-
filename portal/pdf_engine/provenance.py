@@ -240,6 +240,65 @@ def _rounded_analysis_quantities(plan, result):
     return "\n".join(dict.fromkeys(accepted))
 
 
+def _fraction_percentages(plan, result):
+    """Recognize percentages equivalent to verified dimensionless probabilities and proportions."""
+    if not result or result.get("type") != "chain":
+        return ""
+    fractional = re.compile(
+        r"probabilit|prevalence|sensitivity|specificity|fraction|proportion|ratio|"
+        r"efficien|rate|share|coefficient|recall|precision|accuracy|predictive|"
+        r"likelihood|posterior|prior|yield|occupancy|utilization",
+        re.I,
+    )
+    fractions = []
+    for item in result["inputs"] + result["steps"]:
+        label = str(item.get("label") or item.get("meaning") or "")
+        value = float(item["value"])
+        if item["unit"] == "1" and 0 <= value <= 1 and fractional.search(label):
+            words = {
+                w for w in re.findall(r"[a-z]{4,}", label.casefold())
+                if w not in {"value", "rate", "initial", "final", "total", "assumed"}
+            }
+            acronym = "".join(w[0] for w in re.findall(r"[A-Za-z]+", label)).casefold()
+            fractions.append((value * 100, words, item["symbol"], acronym))
+    if not fractions:
+        return ""
+
+    accepted = []
+    groups = [plan.get("abstract", [])] + [blocks for _, _, blocks in plan.get("body", [])]
+    for group in groups:
+        for block in group:
+            if block[0] == "p":
+                texts = [str(block[1])]
+            elif block[0] == "table":
+                texts = [" | ".join(str(c) for c in row) for row in block[1]]
+            else:
+                continue
+            for text in texts:
+                text = strip_citations(text)
+                for match in QUANTITY.finditer(text):
+                    if unit(match[3]) != "%":
+                        continue
+                    raw = match[1].replace(",", "").replace("−", "-")
+                    shown = Decimal(raw)
+                    half = Decimal("0.5").scaleb(shown.as_tuple().exponent)
+                    for percent, words, symbol, acronym in fractions:
+                        related = (
+                            any(re.search(r"\b" + re.escape(w[:5]), text, re.I) for w in words)
+                            or bool(re.search(r"(?<!\w)" + re.escape(symbol) + r"(?!\w)", text))
+                            or (len(acronym) >= 2 and bool(
+                                re.search(r"\b" + re.escape(acronym) + r"\b", text, re.I)
+                            ))
+                        )
+                        if not related:
+                            continue
+                        difference = abs(Decimal(str(percent)) - shown)
+                        if difference <= half + Decimal("0.000000001"):
+                            accepted.append(f"{raw} {match[3]}")
+                            break
+    return "\n".join(dict.fromkeys(accepted))
+
+
 def verify_claims(plan, notes, teaching=""):
     """Rebuild records from the draft at generation and rerender. No client proof is trusted."""
     from .evidence import active, trusted
@@ -252,6 +311,8 @@ def verify_claims(plan, notes, teaching=""):
         checked_result = solve(contract["analysisSpec"])
         checked = evidence_text(checked_result) + "\n" + table_quantities(checked_result)
         rounded = _rounded_analysis_quantities(plan, checked_result)
+        percentages = _fraction_percentages(plan, checked_result)
+        rounded = "\n".join(x for x in (rounded, percentages) if x)
         teaching = (teaching + "\n" + checked + ("\n" + rounded if rounded else "")).strip()
     user_values = quantities(notes)
     teaching_values = quantities(teaching)

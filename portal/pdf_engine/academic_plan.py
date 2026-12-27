@@ -82,7 +82,7 @@ Choose analysis according to the subject:
 - For software, provide code as {"language":"Python","source":"short self-contained code with assertions"}.
   Use at most 10 lines, each under 65 characters. Use basic Python lists, loops, functions and assertions,
   or SQLite. Do not use classes, imports, hash(), lambda or random functions. For hashing examples,
-  compute a deterministic integer from characters with sum and ord. A probabilistic software topic may also have a chain analysis.
+  compute a deterministic integer from characters with sum and ord. A probabilistic software topic must also have a chain analysis showing its probability formula and trade-offs.
 Never invent experiments, surveys, approvals, citations or measured results.
 """
 
@@ -117,6 +117,18 @@ def needs_truss(topic, disciplines):
     return bool(
         re.search(r"\btruss(?:es)?\b", topic, re.I)
         and disciplines[:1] != ["interpretive"]
+    )
+
+
+def needs_probability_analysis(topic, disciplines):
+    return bool(
+        disciplines
+        and disciplines[0] == "software"
+        and re.search(
+            r"\b(?:probabilistic|randomi[sz]ed|monte[ -]carlo|bloom filters?|cuckoo filters?|"
+            r"hyperloglog|count[ -]min|locality[ -]sensitive|stochastic)\b",
+            topic or "", re.I,
+        )
     )
 
 
@@ -228,6 +240,11 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
     if not outline_only and needs_truss(topic, disciplines):
         if not isinstance(spec, dict) or spec.get("type") != "truss":
             raise ValueError("Provide a complete planar truss analysis with joints, supports, loads and members.")
+    if not outline_only and needs_probability_analysis(topic, disciplines) and not spec:
+        raise ValueError(
+            "Provide a chain analysis demonstrating this probabilistic algorithm's error probability "
+            "or guarantee, including a comparison that shows its resource trade-off."
+        )
     if spec:
         result = analysis_chain.solve(spec)
         if result["type"] == "chain" and len(result["steps"]) < 2 and primary == "quantitative" and not proof:
@@ -316,6 +333,12 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
         payload["requiredAnalysis"] = "none"
     if primary == "software":
         payload["requiredCode"] = True
+    if needs_probability_analysis(d["input"], disciplines):
+        payload["requiredAnalysis"] = (
+            "chain: calculate the probabilistic guarantee or error probability and compare at least "
+            "two parameter settings to demonstrate the trade-off"
+        )
+
 
     error = ""
     retained = None

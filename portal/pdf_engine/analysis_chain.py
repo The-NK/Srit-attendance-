@@ -13,12 +13,24 @@ _FUNCTIONS = {"exp", "ln", "log10", "sqrt", "sin", "cos", "tan", "abs"}
 def fmt(value):
     if abs(value) < 1e-10:
         return "0"
+    # Plain large integers are checked to the nearest whole number, so retain every integer digit.
+    if 100000 <= abs(value) < 1e9:
+        return f"{value:.0f}"
     shown = f"{value:.5g}"
     if "e" in shown and 1e-4 <= abs(value) < 1e9:
         from decimal import Decimal
 
         return format(Decimal(shown), "f")
     return shown
+
+
+def input_fmt(value):
+    """Preserve supplied large fractional inputs instead of rounding them to whole numbers."""
+    if 100000 <= abs(value) < 1e9 and not float(value).is_integer():
+        from decimal import Decimal
+
+        return format(Decimal(str(float(value))), "f")
+    return fmt(value)
 
 
 def _unit(label):
@@ -207,7 +219,7 @@ def solve_chain(spec):
         unit, label = _unit(row.get("unit"))
         meaning = _text(row.get("meaning"), 80, "input meaning")
         values[symbol] = value * unit
-        numeric[symbol] = fmt(value)
+        numeric[symbol] = input_fmt(value)
         input_rows.append(dict(symbol=symbol, value=value, unit=label, meaning=meaning))
 
     results = []
@@ -288,7 +300,8 @@ def solve_chain(spec):
         checks.append(label_text)
 
     input_text = "; ".join(
-        f"{r['meaning']} {r['symbol']} = {quantity_text(r['value'], r['unit'])}"
+        f"{r['meaning']} {r['symbol']} = {input_fmt(r['value'])}"
+        + ("" if r["unit"] == "1" else "%" if r["unit"] == "percent" else " " + display_unit(r["unit"]))
         for r in input_rows
     )
     lines = []

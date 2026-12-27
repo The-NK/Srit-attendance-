@@ -3006,6 +3006,12 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         validate_example(plan)
     plan["numericEvidence"] = evidence
     restore_generated_signs(plan)
+    if prewriting is not None:
+        from .foundational_equations import verify as verify_foundational_equations
+
+        await verify_foundational_equations(
+            plan, subject_contract, supplied_notes, teaching, _cached_call,
+        )
     if prewriting is not None and analysis:
         _remove_unsupported_extra_equations(plan, supplied_notes, teaching)
     await verify_generated(plan, supplied_notes, teaching, src, facts, _cached_call)

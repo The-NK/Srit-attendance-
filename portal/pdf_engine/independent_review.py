@@ -43,6 +43,12 @@ Return {"reviews":{"SECTION_ID":{
 Include the important claims of every section, including each cited claim, up to six claims per section.
 For published claims, citation must identify the supplied source and quote must be an exact supporting passage.
 Every claim must be copied verbatim as one contiguous excerpt from its block, including for tables and figures.
+The claim field describes the REPORT; never put source text in claim. Put source text only in quote.
+Each section provides statementIndex, a numbered list of exact report statements. You may return
+"statement":"STATEMENT_ID" instead of copying claim text; the server will use that exact report statement.
+Assess whether the cited passage supports every part of that report statement. Shared subject matter or
+support for only one part is insufficient. If the source does not establish the whole statement, record
+a major finding. Do not classify a cited claim as foundational to avoid checking its source.
 Review every citation in every paragraph, using a separate claim record for each citation number.
 Each section's requiredCitations lists every citation that must be reviewed in each block.
 If a source does not support the cited statement, record a major finding for that block.
@@ -57,6 +63,9 @@ If the student requested a proposed study, check that methods and results remain
 Flag assertions that controls or cleaning completely eliminate confounding, and preparation steps that lack
 justification. For historical reports, flag repeated use of the same example across sections and conclusions
 that do not answer the stated objectives.
+Compare the report with plannedObjectives when supplied. Flag missing central analysis or conclusions that do
+not answer the research question. For probabilistic algorithms, require an explicit probability or error
+formula and an explanation of the trade-offs; approximate membership must not be described as retrieving stored items.
 Use verdict fail if there is any critical or major finding. Keep assessments and messages under 35 words.
 """
 
@@ -504,6 +513,27 @@ def deterministic(plan, d, sources, analysis):
     return findings
 
 
+def _statement_index(section):
+    """Index exact report statements so a reviewer need not reproduce long excerpts."""
+    index = {}
+    for block, content in section["blocks"].items():
+        if block in section.get("codeBlocks", []):
+            continue
+        if isinstance(content, str):
+            parts = [p.strip() for p in sentences(content) if p and p.strip()]
+            parts = [p for p in parts if _norm(p) in _norm(content)]
+            if not parts:
+                parts = [content]
+        elif isinstance(content, dict) and "rows" in content:
+            parts = [" | ".join(map(str, row)) for row in content["rows"]]
+        else:
+            caption = str(content.get("caption") or "") if isinstance(content, dict) else ""
+            parts = [caption] if caption else [json.dumps(content, ensure_ascii=False)]
+        for i, part in enumerate(parts, 1):
+            index[f"{block}#{i}"] = dict(block=block, text=part)
+    return index
+
+
 def _validate_reviews(answer, requested, sources, d, analysis):
     reviews = answer.get("reviews") if isinstance(answer, dict) else None
     if not isinstance(reviews, dict):
@@ -549,6 +579,11 @@ def _validate_reviews(answer, requested, sources, d, analysis):
                 block = str(claim.get("block") or "")
                 text = claim.get("claim")
                 basis = claim.get("basis")
+                if claim.get("statement") not in (None, ""):
+                    selected = _statement_index(section).get(str(claim["statement"]))
+                    if selected is None:
+                        raise ValueError("claim refers to an unknown report statement")
+                    block, text = selected["block"], selected["text"]
                 if block not in section["blocks"] or not isinstance(text, str) or not text.strip():
                     raise ValueError("claim does not identify its content")
                 content = section["blocks"][block]
@@ -721,6 +756,8 @@ async def review_sections(plan, d, call, selected=None):
                             if cited:
                                 required[block] = cited
                     review_input[sid] = dict(section, requiredCitations=required)
+                    if error:
+                        review_input[sid]["statementIndex"] = _statement_index(section)
                 payload = dict(
                     title=plan["title"],
                     topic=d.get("input", ""),
@@ -733,6 +770,13 @@ async def review_sections(plan, d, call, selected=None):
                     ],
                     sources=sources,
                     studentNotes=str(d.get("notes") or ""),
+                    plannedObjectives=(
+                        {
+                            k: plan["academicPlan"].get(k)
+                            for k in ("researchQuestion", "objectives", "method", "limitations")
+                        }
+                        if isinstance(plan.get("academicPlan"), dict) else None
+                    ),
                     calculatedAnalysis=(
                         dict(
                             type=analysis["type"],
@@ -744,7 +788,11 @@ async def review_sections(plan, d, call, selected=None):
                 )
                 prompt = REVIEW_PROMPT
                 if error:
-                    prompt += "\nThe previous review was incomplete. Correct these problems: " + error[:1200]
+                    prompt += (
+                        "\nThe previous review was incomplete. Correct these problems: " + error[:1200]
+                        + "\nFor each claim, select the corresponding statement ID from statementIndex "
+                        "and return it in the statement field. Include a separate claim for every required citation."
+                    )
                 try:
                     answer = await call(prompt, payload)
                     valid, errors = _validate_reviews(answer, remaining, sources, d, analysis)
