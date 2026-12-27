@@ -831,6 +831,7 @@ class Report:
         y0 = self.start(caption, chapter)
 
         tight = False
+        vertical_flows = {}
 
         def layout(draw, lead, gap, size):
             prose = 0
@@ -866,6 +867,8 @@ class Report:
                 elif typ == "fig":
                     payload = params[2] if len(params) > 2 else None
                     gh = figure_height(s, payload, width=B)
+                    if k in vertical_flows:
+                        gh = vertical_flows[k]
                     if draw:
                         if s == "flow" and isinstance(payload, list):
                             for label in payload:
@@ -953,6 +956,37 @@ class Report:
             (14.8, 6),
         ]
         message = f"Content on page {self.p} is too long. Shorten it and regenerate."
+        # A page with spare room can show a flow diagram from top to bottom,
+        # giving each step a wider, more readable label.
+        for k, block in enumerate(blocks):
+            if block[0] == "fig" and block[1] == "flow" and len(block) > 3:
+                payload = block[3]
+                if not isinstance(payload, (list, tuple)) or not 3 <= len(payload) <= 5:
+                    continue
+                bottom, _ = layout(False, 20.0, 17, 12)
+                available = 754 - y0
+                if available <= 0 or (bottom - y0) / available >= 0.88:
+                    continue
+                from .graphics import vertical_flow_height
+
+                horizontal = figure_height("flow", payload, width=B)
+                preferred = vertical_flow_height(payload, width=B)
+                n = len(payload)
+                wrapped = any(len(simpleSplit(str(label).strip(), "SansB", 10.5, 265)) > 1 for label in payload)
+                card = 32 if wrapped else 28
+                minimum = max(round((24 + n * card + (n - 1) * 12) * B / 460.0, 1), horizontal + 20)
+                chosen = preferred if bottom + preferred - horizontal <= 774 else horizontal + 768 - bottom
+                if chosen >= minimum:
+                    try:
+                        for label in payload:
+                            lines = simpleSplit(str(label).strip(), "SansB", 10.5, 265)
+                            if not lines or len(lines) > 2 or any(
+                                fm.stringWidth(z, "SansB", 10.5) > 265.1 for z in lines
+                            ):
+                                raise ValueError("Label needs horizontal layout")
+                    except ValueError:
+                        continue
+                    vertical_flows[k] = chosen
         try:
             y = _fit_prose(layout, options, 774, message)
         except PageOverflow:

@@ -133,6 +133,13 @@ def figure_height(key: str, items=None, width: float = 469.27) -> float:
     return round(180 * scale, 1)
 
 
+def vertical_flow_height(items, width: float = 469.27) -> float:
+    """Height of a top-to-bottom flow diagram with one labeled card per step."""
+    n = len(items)
+    height = 24 + n * 40 + (n - 1) * 16
+    return max(round(height * width / 460.0, 1), figure_height("flow", items, width=width) + 20)
+
+
 def er_geometry(items: dict, vh: float = 186.0) -> tuple[list[tuple[float, float]], float, float]:
     """Compute entity card positions (bottom-left x, y), card width, and card height for 2..6 entities."""
     entities = items.get("entities") or []
@@ -745,7 +752,7 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
     c.translate(x, y)
     # Uniform 1:1 scaling prevents stretched ovals and distorted fonts while keeping >=10pt labels.
     scale = w / 460.0
-    vh = max(120.0, h / scale)
+    vh = h / scale if key == "flow" else max(120.0, h / scale)
     c.scale(scale, scale)
 
     def line(a, b, u, v, col=N_c, sz=1.0):
@@ -1099,6 +1106,27 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
             dot(gx, gy, O_c, 3.5)
         txt(42, vh - 21, "Voltage (V)", 10, N_c, "SansB", "left")
         txt(422, vh - 21, "50 Hz / 20 ms per cycle", 10, T_c, "SansB", "right")
+
+    elif key == "flow" and h > figure_height("flow", items, width=w) + 10:
+        assert 3 <= len(items) <= 5
+        n = len(items)
+        gap = 16.0 if vh >= 24 + n * 40 + (n - 1) * 16 - 1 else 12.0
+        card_h = (vh - 24 - gap * (n - 1)) / n
+        for i, s in enumerate(items):
+            top = vh - 12 - i * (card_h + gap)
+            bottom = top - card_h
+            center = (top + bottom) / 2
+            box(70, bottom, 320, card_h, CARD, L_c, 0.9, r=4)
+            dot(91, center, T_c if i else N_c, 11)
+            txt(91, center - 3.5, str(i + 1), 10.5, "#ffffff", "SansB")
+            words = wrap(s, "SansB", 10.5, 265, 2)
+            first = center - 3.5 + (len(words) - 1) * 6.5
+            for j, z in enumerate(words):
+                txt(112, first - j * 13, z, 10.5, N_c, "SansB", "left")
+            if i < n - 1:
+                end = bottom - gap + 1
+                line(230, bottom, 230, end, T_c, 1.4)
+                path([(225, end + 5), (230, end), (235, end + 5)], T_c, 1.4)
 
     elif key == "flow":
         assert 3 <= len(items) <= 5
