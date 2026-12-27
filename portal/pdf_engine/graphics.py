@@ -85,6 +85,8 @@ def _er_has_attributes(items) -> bool:
 def figure_height(key: str, items=None, width: float = 469.27) -> float:
     """Return the ideal A4 height (pt) for uniform 1:1 rendering without dead space or clipping."""
     scale = width / 460.0
+    if key == "truss":
+        return round(235 * scale, 1)
     if key == "compare" and isinstance(items, dict):
         max_pts = max(len(items.get("leftPoints") or []), len(items.get("rightPoints") or []), 2)
         long_wrap = any(
@@ -798,7 +800,117 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
 
     box(0, 0, 460, vh, F_c)
 
-    if key in ("tower", "triangle"):
+    if key == "truss":
+        from .analysis_chain import fmt, solve_truss
+
+        if not isinstance(items, dict) or not isinstance(items.get("spec"), dict):
+            raise ValueError("Missing truss diagram data.")
+        model = solve_truss(items["spec"])
+        joints = model["joints"]
+        xs = [j["x"] for j in joints.values()]
+        ys = [j["y"] for j in joints.values()]
+        left, right, bottom, top = 95.0, 365.0, 65.0, vh - 43.0
+        dx, dy = max(xs) - min(xs), max(ys) - min(ys)
+        factor = min(
+            (right - left) / dx if dx else float("inf"),
+            (top - bottom) / dy if dy else float("inf"),
+        )
+        if factor == float("inf"):
+            raise ValueError("Truss diagram has no geometric extent.")
+        cx = (min(xs) + max(xs)) / 2
+        cy = (min(ys) + max(ys)) / 2
+        pos = {
+            name: (
+                (left + right) / 2 + (j["x"] - cx) * factor,
+                (bottom + top) / 2 + (j["y"] - cy) * factor,
+            )
+            for name, j in joints.items()
+        }
+        center = (
+            sum(p[0] for p in pos.values()) / len(pos),
+            sum(p[1] for p in pos.values()) / len(pos),
+        )
+
+        def force_arrow(start, end, col):
+            line(start[0], start[1], end[0], end[1], col, 1.5)
+            arrow_head(end[0], end[1], atan2(end[1] - start[1], end[0] - start[0]), col, 6)
+
+        def label(tx, ty, value, col=N_c, font="SansB"):
+            width = c.stringWidth(value, font, 10)
+            tx = min(max(tx, width / 2 + 4), 456 - width / 2)
+            ty = min(max(ty, 4), vh - 13)
+            box(tx - width / 2 - 2, ty - 2, width + 4, 12, F_c)
+            txt(tx, ty, value, 10, col, font)
+
+        for member in model["members"]:
+            a, b = member["member"][0], member["member"][1]
+            col = T_c if member["state"] == "Tension" else O_c if member["state"] == "Compression" else S_c
+            line(*pos[a], *pos[b], col, 2.6)
+
+        for member in model["members"]:
+            a, b = member["member"][0], member["member"][1]
+            ax, ay = pos[a]
+            bx, by = pos[b]
+            mx, my = (ax + bx) / 2, (ay + by) / 2
+            length = hypot(bx - ax, by - ay) or 1
+            nx, ny = -(by - ay) / length, (bx - ax) / length
+            if nx * (mx - center[0]) + ny * (my - center[1]) < 0:
+                nx, ny = -nx, -ny
+            code = "T" if member["state"] == "Tension" else "C" if member["state"] == "Compression" else "0"
+            value = f'{a}{b}: {fmt(abs(member["force"]))} kN {code}' if code != "0" else f"{a}{b}: 0 kN"
+            width = c.stringWidth(value, "SansB", 10)
+            distance = 10 + abs(nx) * width / 2 + abs(ny) * 4
+            col = T_c if code == "T" else O_c if code == "C" else S_c
+            label(mx + nx * distance, my + ny * distance - 3, value, col)
+
+        for name, joint in joints.items():
+            px, py = pos[name]
+            if joint["support"] != "none":
+                path([(px, py - 5), (px - 9, py - 17), (px + 9, py - 17), (px, py - 5)], N_c, 1.2)
+                line(px - 13, py - 19, px + 13, py - 19, N_c, 1.2)
+                if joint["support"] == "roller":
+                    dot(px - 6, py - 22, S_c, 2)
+                    dot(px + 6, py - 22, S_c, 2)
+                reaction = model["reactions"].get(f"R{name}y", 0)
+                if abs(reaction) > 1e-9:
+                    if reaction > 0:
+                        force_arrow((px, py - 43), (px, py - 24), N_c)
+                    else:
+                        force_arrow((px, py - 24), (px, py - 43), N_c)
+                rx = model["reactions"].get(f"R{name}x", 0)
+                if abs(rx) > 1e-9:
+                    direction = 1 if rx > 0 else -1
+                    force_arrow((px - direction * 38, py), (px - direction * 8, py), N_c)
+                reaction_text = f"R{name}y = {fmt(reaction)} kN"
+                side = -1 if px < 230 else 1
+                label(px + side * (c.stringWidth(reaction_text, "SansB", 10) / 2 + 15), py - 38, reaction_text)
+                if abs(rx) > 1e-9:
+                    label(px + side * 45, py + 12, f"R{name}x = {fmt(rx)} kN")
+
+            fx, fy = joint["fx"], joint["fy"]
+            magnitude = hypot(fx, fy)
+            if magnitude:
+                ux, uy = fx / magnitude, fy / magnitude
+                end = (px - ux * 8, py - uy * 8)
+                start = (px - ux * 34, py - uy * 34)
+                force_arrow(start, end, O_c)
+                force_text = f"{fmt(magnitude)} kN"
+                label(start[0] + 8 + c.stringWidth(force_text, "SansB", 10) / 2,
+                      (start[1] + end[1]) / 2, force_text, O_c)
+
+            c.setFillColor(HexColor(CARD))
+            c.setStrokeColor(HexColor(N_c))
+            c.setLineWidth(1.3)
+            c.circle(px, py, 7.5, stroke=1, fill=1)
+            txt(px, py - 3.5, name, 10, N_c, "SansB")
+
+        line(18, 12, 38, 12, T_c, 2.6)
+        txt(43, 9, "T: tension", 10, N_c, "Sans", "left")
+        line(119, 12, 139, 12, O_c, 2.6)
+        txt(144, 9, "C: compression", 10, N_c, "Sans", "left")
+        txt(247, 9, "Applied loads: orange; reactions: dark", 10, S_c, "Sans", "left")
+
+    elif key in ("tower", "triangle"):
         a, b = 58, 36
         dx = 200
         dy = dx * tan(pi / 6)

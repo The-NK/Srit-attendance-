@@ -1,0 +1,459 @@
+"""Server-computed, multi-step illustrative analyses for any quantitative subject."""
+
+import ast
+import math
+import re
+
+from .subject_review import registry, units
+
+_SYMBOL = re.compile(r"[A-Za-z][A-Za-z0-9]{0,9}")
+_FUNCTIONS = {"exp", "ln", "log10", "sqrt", "sin", "cos", "tan", "abs"}
+
+
+def fmt(value):
+    if abs(value) < 1e-10:
+        return "0"
+    return f"{value:.5g}"
+
+
+def _unit(label):
+    if label in ("dimensionless", "", None):
+        label = "1"
+    if not isinstance(label, str):
+        raise ValueError("Invalid analysis unit")
+    label = label.replace("²", "^2").replace("³", "^3").replace("**", "^")
+    label = {"unitless": "1", "%": "percent"}.get(label, label)
+    return units(label), label
+
+
+def display_unit(label):
+    return label.replace("^2", "²").replace("^3", "³").replace("^4", "⁴")
+
+
+def quantity_text(value, label):
+    if label == "1":
+        return fmt(value)
+    if label == "percent":
+        return fmt(value) + "%"
+    return f"{fmt(value)} {display_unit(label)}"
+
+
+def _finite(value):
+    if type(value) not in (int, float) or not math.isfinite(value) or abs(value) > 1e15:
+        raise ValueError("Analysis inputs must be finite numbers")
+    return float(value)
+
+
+def _text(value, limit, name):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"Missing analysis {name}")
+    value = " ".join(value.split())
+    if len(value) > limit:
+        raise ValueError(f"Analysis {name} is too long")
+    return value
+
+
+def evaluate(expression, values):
+    """Evaluate a restricted expression while preserving physical dimensions."""
+    if not isinstance(expression, str) or not expression or len(expression) > 180:
+        raise ValueError("Invalid analysis expression")
+    expression = (
+        expression.replace("×", "*").replace("÷", "/").replace("−", "-")
+        .replace("²", "**2").replace("³", "**3")
+    )
+    expression = expression.replace("^", "**")
+    try:
+        tree = ast.parse(expression, mode="eval")
+    except SyntaxError as exc:
+        raise ValueError("Invalid analysis expression") from exc
+    if len(list(ast.walk(tree))) > 70:
+        raise ValueError("Analysis expression is too complex")
+    q = registry()
+
+    def dimensionless(v):
+        try:
+            return float(v.to("").magnitude)
+        except Exception as exc:
+            raise ValueError("A dimensionless value is required here") from exc
+
+    def walk(n):
+        if isinstance(n, ast.Constant) and type(n.value) in (int, float):
+            return _finite(n.value) * q.dimensionless
+        if isinstance(n, ast.Name):
+            if n.id == "pi" and "pi" not in values:
+                return math.pi * q.dimensionless
+            if n.id not in values:
+                raise ValueError(f"Undefined analysis variable {n.id}")
+            return values[n.id]
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.USub, ast.UAdd)):
+            v = walk(n.operand)
+            return -v if isinstance(n.op, ast.USub) else v
+        if isinstance(n, ast.BinOp):
+            a, b = walk(n.left), walk(n.right)
+            if isinstance(n.op, ast.Add):
+                return a + b
+            if isinstance(n.op, ast.Sub):
+                return a - b
+            if isinstance(n.op, ast.Mult):
+                return a * b
+            if isinstance(n.op, ast.Div):
+                return a / b
+            if isinstance(n.op, ast.Pow):
+                exponent = dimensionless(b)
+                if abs(exponent) > 1000:
+                    raise ValueError("Analysis exponent is too large")
+                return a ** exponent
+        if (
+            isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+            and n.func.id in _FUNCTIONS and len(n.args) == 1 and not n.keywords
+        ):
+            a = walk(n.args[0])
+            name = n.func.id
+            if name == "sqrt":
+                return a ** 0.5
+            if name == "abs":
+                return abs(a)
+            if name in ("sin", "cos", "tan"):
+                angle = a.to("rad").magnitude if a.dimensionality else dimensionless(a)
+                return getattr(math, name)(angle) * q.dimensionless
+            x = dimensionless(a)
+            return {"exp": math.exp, "ln": math.log, "log10": math.log10}[name](x) * q.dimensionless
+        raise ValueError("Unsupported operation in analysis")
+
+    try:
+        result = walk(tree.body)
+        magnitude = float(result.magnitude)
+        if isinstance(result.magnitude, complex) or not math.isfinite(magnitude):
+            raise ValueError("Analysis result is not a finite real number")
+        return result
+    except ValueError:
+        raise
+    except Exception as exc:
+        raise ValueError(f"Could not verify analysis expression {expression}: {type(exc).__name__}") from exc
+
+
+def _display_expression(expression):
+    return (
+        expression.replace("**", "^").replace("*", " × ").replace("/", " / ")
+    ).strip()
+
+
+def solve_chain(spec):
+    if not isinstance(spec, dict):
+        raise ValueError("Missing multi-step analysis")
+    assumptions = _text(spec.get("assumptions"), 420, "assumptions")
+    inputs = spec.get("inputs")
+    steps = spec.get("steps")
+    if not isinstance(inputs, dict) or not 1 <= len(inputs) <= 10:
+        raise ValueError("Supply between one and ten analysis inputs")
+    if not isinstance(steps, list) or not 1 <= len(steps) <= 8:
+        raise ValueError("Supply between one and eight analysis steps")
+    values, numeric = {}, {}
+    input_rows = []
+    for symbol, row in inputs.items():
+        if not isinstance(symbol, str) or not _SYMBOL.fullmatch(symbol) or symbol in _FUNCTIONS:
+            raise ValueError("Invalid analysis input symbol")
+        if not isinstance(row, dict):
+            raise ValueError("Invalid analysis input")
+        value = _finite(row.get("value"))
+        unit, label = _unit(row.get("unit"))
+        meaning = _text(row.get("meaning"), 80, "input meaning")
+        values[symbol] = value * unit
+        numeric[symbol] = fmt(value)
+        input_rows.append(dict(symbol=symbol, value=value, unit=label, meaning=meaning))
+
+    results = []
+    for step in steps:
+        if not isinstance(step, dict):
+            raise ValueError("Invalid analysis step")
+        symbol = step.get("symbol")
+        if (
+            not isinstance(symbol, str) or not _SYMBOL.fullmatch(symbol)
+            or symbol in values or symbol in _FUNCTIONS
+        ):
+            raise ValueError("Analysis step symbols must be unique")
+        label_text = _text(step.get("label"), 48, "step label")
+        expression = _text(step.get("expression"), 180, "expression")
+        unit, label = _unit(step.get("unit"))
+        result = evaluate(expression, values)
+        try:
+            value = float(result.to(unit).magnitude)
+        except Exception as exc:
+            raise ValueError(f"Incompatible units for {symbol}") from exc
+        if not math.isfinite(value) or abs(value) > 1e15:
+            raise ValueError("Analysis result is outside the supported range")
+        substituted = re.sub(
+            r"\b[A-Za-z][A-Za-z0-9]*\b",
+            lambda m: (
+                f"({numeric[m[0]]})" if numeric[m[0]].startswith("-") else numeric[m[0]]
+            ) if m[0] in numeric else m[0],
+            expression,
+        )
+        values[symbol] = result
+        numeric[symbol] = fmt(value)
+        results.append(dict(
+            symbol=symbol, label=label_text, expression=expression,
+            substitution=substituted, value=value, unit=label,
+        ))
+
+    checks = []
+    for check in spec.get("checks") or []:
+        if not isinstance(check, dict) or len(checks) >= 4:
+            raise ValueError("Invalid analysis consistency check")
+        label_text = _text(check.get("label"), 100, "check label")
+        left = evaluate(_text(check.get("left"), 180, "check"), values)
+        right = evaluate(_text(check.get("right"), 180, "check"), values)
+        try:
+            a = float(left.to_base_units().magnitude)
+            b = float(right.to(left.units).to_base_units().magnitude)
+        except Exception as exc:
+            raise ValueError("Consistency check compares incompatible units") from exc
+        if not math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-8):
+            raise ValueError(f"Analysis consistency check failed: {label_text}")
+        checks.append(label_text)
+
+    input_text = "; ".join(
+        f"{r['meaning']} {r['symbol']} = {quantity_text(r['value'], r['unit'])}"
+        for r in input_rows
+    )
+    lines = []
+    rows = [["Quantity", "Calculation", "Result"]]
+    for r in results:
+        shown = quantity_text(r["value"], r["unit"])
+        expression = _display_expression(r["expression"])
+        substitution = _display_expression(r["substitution"])
+        lines.append(
+            f"{r['label']}: {r['symbol']} = {expression} = {substitution} = {shown}."
+        )
+        rows.append([r["label"], f"{r['symbol']} = {expression}", shown])
+    intro = f"Illustrative assumptions only. {assumptions.rstrip('.')}. Inputs: {input_text}."
+    ending = ""
+    if checks:
+        ending = "Consistency checks satisfied: " + "; ".join(checks) + "."
+    return dict(
+        type="chain", assumptions=assumptions, inputs=input_rows, steps=results,
+        checks=checks, paragraphs=[intro, " ".join(lines)] + ([ending] if ending else []),
+        table=dict(title="Illustrative Calculated Results", rows=rows),
+    )
+
+
+def _solve_linear(matrix, vector):
+    n = len(vector)
+    a = [list(map(float, row)) + [float(vector[i])] for i, row in enumerate(matrix)]
+    for col in range(n):
+        pivot = max(range(col, n), key=lambda r: abs(a[r][col]))
+        if abs(a[pivot][col]) < 1e-10:
+            raise ValueError("The structural model is unstable or indeterminate")
+        a[col], a[pivot] = a[pivot], a[col]
+        scale = a[col][col]
+        a[col] = [x / scale for x in a[col]]
+        for r in range(n):
+            if r != col and abs(a[r][col]) > 0:
+                factor = a[r][col]
+                a[r] = [x - factor * y for x, y in zip(a[r], a[col])]
+    return [a[i][-1] for i in range(n)]
+
+
+def solve_truss(spec):
+    """Solve joint equilibrium for a statically determinate planar pin-jointed truss."""
+    if not isinstance(spec, dict):
+        raise ValueError("Missing planar truss model")
+    joints = spec.get("joints")
+    members = spec.get("members")
+    if not isinstance(joints, list) or not 3 <= len(joints) <= 5:
+        raise ValueError("Supply three to five truss joints")
+    nodes = {}
+    for j in joints:
+        if not isinstance(j, dict):
+            raise ValueError("Invalid truss joint")
+        name = j.get("id")
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Z]", name) or name in nodes:
+            raise ValueError("Truss joints need unique single-letter identifiers")
+        support = j.get("support", "none") or "none"
+        if support not in ("none", "pin", "roller"):
+            raise ValueError("Truss supports must be pin, roller or none")
+        nodes[name] = dict(
+            x=_finite(j.get("x")), y=_finite(j.get("y")), support=support,
+            fx=_finite(j.get("fx", 0)), fy=_finite(j.get("fy", 0)),
+        )
+    if not isinstance(members, list) or not 3 <= len(members) <= 7:
+        raise ValueError("Supply three to seven truss members")
+    unknowns = []
+    edges = []
+    seen = set()
+    for m in members:
+        if (
+            not isinstance(m, (list, tuple)) or len(m) != 2
+            or m[0] not in nodes or m[1] not in nodes or m[0] == m[1]
+        ):
+            raise ValueError("Invalid truss member")
+        key = frozenset(m)
+        if key in seen:
+            raise ValueError("Duplicate truss member")
+        seen.add(key)
+        a, b = nodes[m[0]], nodes[m[1]]
+        length = math.hypot(b["x"] - a["x"], b["y"] - a["y"])
+        if length <= 0:
+            raise ValueError("Truss members need positive length")
+        edges.append((m[0], m[1], (b["x"] - a["x"]) / length, (b["y"] - a["y"]) / length, length))
+        unknowns.append(("member", len(edges) - 1))
+    for name, node in nodes.items():
+        if node["support"] == "pin":
+            unknowns.append(("x", name))
+        if node["support"] in ("pin", "roller"):
+            unknowns.append(("y", name))
+    if len(unknowns) != 2 * len(nodes):
+        raise ValueError("The truss must be statically determinate")
+    if not any(n["fx"] or n["fy"] for n in nodes.values()):
+        raise ValueError("The truss needs an applied load")
+
+    index = {name: i for i, name in enumerate(nodes)}
+    matrix = [[0.0] * len(unknowns) for _ in range(2 * len(nodes))]
+    rhs = [0.0] * (2 * len(nodes))
+    for name, n in nodes.items():
+        rhs[2 * index[name]] = -n["fx"]
+        rhs[2 * index[name] + 1] = -n["fy"]
+    for col, (kind, item) in enumerate(unknowns):
+        if kind == "member":
+            a, b, cx, cy, _ = edges[item]
+            # Positive member force is tension: it pulls each joint toward the other end.
+            matrix[2 * index[a]][col] = cx
+            matrix[2 * index[a] + 1][col] = cy
+            matrix[2 * index[b]][col] = -cx
+            matrix[2 * index[b] + 1][col] = -cy
+        else:
+            matrix[2 * index[item] + (0 if kind == "x" else 1)][col] = 1
+    solution = _solve_linear(matrix, rhs)
+    residual = max(
+        abs(sum(matrix[r][c] * solution[c] for c in range(len(solution))) - rhs[r])
+        for r in range(len(rhs))
+    )
+    if residual > 1e-6:
+        raise ValueError("Truss joint equilibrium verification failed")
+
+    coordinates = ", ".join(f"{name} ({fmt(n['x'])}, {fmt(n['y'])})" for name, n in nodes.items())
+    supports = ", ".join(
+        f"{n['support']} at {name}" for name, n in nodes.items() if n["support"] != "none"
+    )
+    loads = []
+    for name, n in nodes.items():
+        if n["fx"]:
+            loads.append(f"horizontal force {fmt(n['fx'])} kN at {name}")
+        if n["fy"]:
+            direction = "downward" if n["fy"] < 0 else "upward"
+            loads.append(f"{direction} force {fmt(abs(n['fy']))} kN at {name}")
+    reactions = []
+    reaction_values = {}
+    for col, (kind, item) in enumerate(unknowns):
+        if kind != "member":
+            reaction_values[f"R{item}{kind}"] = solution[col]
+            reactions.append(f"R{item}{kind} = {fmt(solution[col])} kN")
+
+    rows = [["Member", "Length (m)", "Axial force (kN)", "State"]]
+    member_results = []
+    for i, (a, b, _, _, length) in enumerate(edges):
+        force = solution[i]
+        state = "Zero force" if abs(force) < 1e-8 else ("Tension" if force > 0 else "Compression")
+        rows.append([a + b, fmt(length), fmt(abs(force)), state])
+        member_results.append(dict(member=a + b, length=length, force=force, state=state))
+
+    joint_checks = []
+    for name, n in nodes.items():
+        xterms, yterms = [], []
+        if n["fx"]:
+            xterms.append(fmt(n["fx"]))
+        if n["fy"]:
+            yterms.append(fmt(n["fy"]))
+        for axis, terms in (("x", xterms), ("y", yterms)):
+            key = f"R{name}{axis}"
+            if key in reaction_values:
+                terms.append(fmt(reaction_values[key]))
+        for i, (a, b, cx, cy, _) in enumerate(edges):
+            if name in (a, b):
+                sign = 1 if name == a else -1
+                xterms.append(fmt(sign * solution[i] * cx))
+                yterms.append(fmt(sign * solution[i] * cy))
+
+        def signed(terms):
+            out = ""
+            for t in terms:
+                if not out:
+                    out = t
+                elif t.startswith("-"):
+                    out += " − " + t[1:]
+                else:
+                    out += " + " + t
+            return out or "0"
+
+        joint_checks.append(f"Joint {name}: ΣFx = {signed(xterms)} ≈ 0; ΣFy = {signed(yterms)} ≈ 0.")
+
+    intro = (
+        "Illustrative assumptions only. Consider an ideal planar truss with frictionless pin joints, "
+        "axial members and loads applied only at joints; self-weight is neglected. "
+        f"Joint coordinates in metres are {coordinates}, with {supports}. "
+        f"Applied loads: {', '.join(loads)}. Positive horizontal forces act to the right and positive "
+        f"vertical reactions act upward. Solving joint equilibrium gives {', '.join(reactions)}."
+    )
+    verification = (
+        "The table lists force magnitudes; tension pulls on a joint and compression pushes on it. "
+        "Resolving the forces at every joint into horizontal and vertical components gives zero within "
+        "rounding, so both global and local equilibrium are satisfied. "
+        + " ".join(joint_checks[:2])
+        + " These illustrative forces do not establish structural safety, which also requires material "
+        "properties, connection checks, buckling analysis and applicable design criteria."
+    )
+    return dict(
+        type="truss", joints=nodes, members=member_results, reactions=reaction_values,
+        residual=residual, paragraphs=[intro, verification],
+        table=dict(title="Illustrative Truss Member Forces", rows=rows),
+    )
+
+
+def solve(spec):
+    if not isinstance(spec, dict):
+        raise ValueError("Missing analysis specification")
+    if spec.get("type") == "truss":
+        return solve_truss(spec)
+    if spec.get("type") == "chain":
+        return solve_chain(spec)
+    raise ValueError("Unknown analysis type")
+
+
+def chart_series(result):
+    """Return a comparable series derived only from verified analysis."""
+    if not result:
+        return None
+    if result["type"] == "truss":
+        values = [[m["member"], float(fmt(abs(m["force"])))] for m in result["members"][:6]]
+        return dict(title="Illustrative Axial Forces (kN)", unit="kN", values=values)
+    groups = {}
+    for step in result["steps"]:
+        groups.setdefault(step["unit"], []).append(step)
+    for unit, steps in groups.items():
+        if len(steps) >= 3:
+            shown = "units" if unit == "1" else "%" if unit == "percent" else display_unit(unit)
+            return dict(
+                title=f"Illustrative Calculated Values ({shown})",
+                unit=shown,
+                values=[[s["label"], float(fmt(s["value"]))] for s in steps[:6]],
+            )
+    return None
+
+
+def chart_sentence(series):
+    values = "; ".join(
+        f"{label}: {fmt(value)} {series['unit']}" for label, value in series["values"]
+    )
+    return f"The illustrative chart compares calculated values: {values}."
+
+
+def evidence_text(result):
+    if not result:
+        return ""
+    text = " ".join(result.get("paragraphs", [])) + " " + " ".join(
+        " | ".join(row) for row in result.get("table", {}).get("rows", [])
+    )
+    series = chart_series(result)
+    if series:
+        text += "\n" + chart_sentence(series)
+    return text

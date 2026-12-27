@@ -657,7 +657,58 @@ def _extract_architecture_node_hints(diag: Any) -> list[str]:
     return out
 
 
-async def _checked_figure(page, spec, kind, group, subject, notes, used):
+def _recover_analysis_chart(page, spec, kind, group, notes, used, analysis, prewriting=None):
+    """Replace an unsupported chart with verified values or a qualitative comparison."""
+    from . import analysis_chain
+    from .provenance import check_chart
+
+    series = analysis_chain.chart_series(analysis)
+    if series and spec["diagramType"] == "bar":
+        sentence = analysis_chain.chart_sentence(series)
+        candidate = dict(page)
+        candidate["sections"] = list(page.get("sections") or []) + [{"paragraphs": [sentence]}]
+        candidate["nodes"] = []
+        candidate["diagram"] = dict(
+            type="bar", title=series["title"], unit=series["unit"], basis="illustrative",
+            dataExplanation="Calculated by the server from the stated assumptions of the illustrative analysis.",
+            bars=copy.deepcopy(series["values"]), highlight=0,
+        )
+        candidate["caption"] = "Illustrative comparison of values calculated in the worked analysis."
+        try:
+            fig, sig = _parse_diagram(candidate, "bar", kind, group)
+            validate_chart_basis(candidate, fig[3])
+            check_chart(fig[3], _page_prose(candidate), notes + "\n" + analysis_chain.evidence_text(analysis))
+            if sig not in used:
+                used.add(sig)
+                return fig, sentence
+        except (ValueError, TypeError, KeyError):
+            pass
+
+    if prewriting:
+        # Use the planned subject-specific objectives to compare the model's scope and limits.
+        objectives = [str(x).strip().rstrip(".") for x in prewriting.get("objectives", [])]
+        limitations = [str(x).strip().rstrip(".") for x in prewriting.get("limitations", [])]
+        left = [x for x in objectives if 3 <= len(x.split()) and len(x) <= 85][:3]
+        right = [x for x in limitations if 3 <= len(x.split()) and len(x) <= 85][:3]
+        if len(left) >= 2 and len(right) >= 2:
+            candidate = dict(page)
+            candidate["nodes"] = []
+            candidate["diagram"] = dict(
+                type="compare", leftTitle="Investigation Objectives", rightTitle="Limits of the Analysis",
+                leftPoints=left, rightPoints=right,
+            )
+            candidate["caption"] = "Comparison of the investigation objectives and the limitations of its analysis."
+            try:
+                fig, sig = _parse_diagram(candidate, "compare", kind, group)
+                if sig not in used:
+                    used.add(sig)
+                    return fig, ""
+            except (ValueError, TypeError, KeyError):
+                pass
+    return None, ""
+
+
+async def _checked_figure(page, spec, kind, group, subject, notes, used, analysis=None, prewriting=None):
     """Bounded local figure validation and up to 2 targeted repairs, preserving prose and evidence."""
     expected = spec["diagramType"]
     original = page.get("diagram") or {}
@@ -711,6 +762,15 @@ async def _checked_figure(page, spec, kind, group, subject, notes, used):
             return fig
         except ValueError as err:
             err_msg = str(err)
+            if prewriting is not None and expected in ("bar", "line"):
+                recovered, sentence = _recover_analysis_chart(
+                    page, spec, kind, group, notes, used, analysis, prewriting
+                )
+                if recovered is not None:
+                    if sentence:
+                        page["_recoveredChartText"] = sentence
+                    logger.info("Page group %s: replaced unsupported chart (%s).", spec["pageId"], err_msg)
+                    return recovered
             if attempt >= max_repairs:
                 raise ValueError(f"Page group {spec['pageId']}: {err_msg}") from err
             prior_errors.append(err_msg)
@@ -1698,6 +1758,125 @@ def _regroup_summary(paragraphs: list[str], count: int) -> list[str]:
     return groups
 
 
+def _set_words(sp, words):
+    count = len(sp["requirements"])
+    words = max(words, count * 22)
+    sp["targetWords"] = words
+    sp["sectionWords"] = [words // count + int(j < words % count) for j in range(count)]
+
+
+def _assign_academic_analysis(specs, prewriting, kind, worked_index):
+    if not specs:
+        return
+    analysis = prewriting.get("analysis")
+    eligible = [
+        i for i, sp in enumerate(specs)
+        if (kind == "mini" or i > 0)
+        and not any(re.search(r"conclusion", t, re.I) for t in sp["requirements"])
+    ]
+    if not eligible:
+        eligible = list(range(len(specs)))
+
+    def choose(preferred, avoid=()):
+        pool = [i for i in eligible if i not in avoid] or eligible
+        return min(
+            pool,
+            key=lambda i: (
+                bool(specs[i]["draw"]),
+                len(specs[i]["requirements"]) > 3,
+                abs(i - preferred),
+            ),
+        )
+
+    analysis_index = None
+    if analysis:
+        preferred = worked_index
+        if kind == "seminar":
+            preferred = min(3, len(specs) - 1)
+        analysis_index = choose(preferred)
+        sp = specs[analysis_index]
+        tasks = sp["requirements"]
+        section = next(
+            (j for j, task in enumerate(tasks)
+             if re.search(r"worked example|methodology|procedure|operation", task, re.I)),
+            len(tasks) - 1,
+        )
+        if kind == "caseStudy" and "Results & Benefits" in tasks and len(tasks) > 1:
+            # Results are split into separate headings during assembly.
+            section = next(j for j, task in enumerate(tasks) if task != "Results & Benefits")
+        sp["analysisSection"] = section
+        sp["includeTable"] = True
+        sp["serverAnalysisTable"] = True
+        sp["includeEquation"] = False
+        sp["tablePurpose"] = "The server inserts the verified analysis table."
+        inserted = sum(len(t.split()) for t in analysis["paragraphs"])
+        table_words = 35 + 18 * (len(analysis["table"]["rows"]) - 1)
+        capacity = 390 - (150 if sp["draw"] else 0)
+        _set_words(sp, max(65, min(sp["targetWords"], capacity - inserted - table_words)))
+        sp["analysisInstruction"] = (
+            "The server will insert the verified illustrative analysis and its table into this page. "
+            "Write only a concise introduction and interpretation of that analysis. "
+            "Do not repeat its calculations or introduce a different numerical example."
+        )
+        if analysis["type"] == "truss":
+            diagram_pages = [
+                i for i, item in enumerate(specs)
+                if item["draw"] and item["diagramType"] in ("architecture", "flow", "compare", "bar", "line")
+            ]
+            if diagram_pages:
+                # Prefer the model chapter, then the diagram closest to the analysis.
+                target = min(
+                    diagram_pages,
+                    key=lambda i: (
+                        specs[i]["diagramType"] != "architecture",
+                        abs(i - analysis_index),
+                    ),
+                )
+                specs[target]["serverTrussDiagram"] = True
+
+    code = prewriting.get("code")
+    if code:
+        preferred = next(
+            (i for i, sp in enumerate(specs) if sp.get("includeCode")),
+            min(len(specs) - 1, max(1, len(specs) // 2)),
+        )
+        avoid = (analysis_index,) if analysis_index is not None else ()
+        code_index = choose(preferred, avoid)
+        for i, sp in enumerate(specs):
+            if i != code_index:
+                sp.pop("includeCode", None)
+        sp = specs[code_index]
+        sp["includeCode"] = True
+        tasks = sp["requirements"]
+        section = next(
+            (j for j, task in enumerate(tasks) if task != "Results & Benefits"),
+            0,
+        )
+        if analysis_index == code_index and len(tasks) > 1:
+            section = next(j for j in range(len(tasks)) if j != sp.get("analysisSection"))
+        sp["codeSection"] = section
+        sp["codeInstruction"] = (
+            "The server will insert the planned executable example here. Explain its purpose, "
+            "invariants and edge cases without repeating the code."
+        )
+        _set_words(sp, min(sp["targetWords"], max(100, 330 - 13 * len(code["source"].splitlines())
+                                                - (150 if sp["draw"] else 0))))
+
+    if kind == "seminar":
+        last = specs[-1]
+        last["closingSynthesis"] = True
+        last["sectionObjectives"][-1]["objective"] += (
+            " Use the final paragraphs for a distinct synthesis of the seminar and a conclusion "
+            "that answers its objectives and states the limits of the evidence."
+        )
+
+
+def evidence_classify(raw, d):
+    from .evidence import classify
+
+    return classify(raw, str(d.get("course") or ""), str(d.get("branch") or ""), str(d.get("notes") or ""))
+
+
 async def automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[str, Any]:
     from . import evidence as evidence_contract
 
@@ -1725,6 +1904,23 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
     total = d["pages"]
     _emit("Step 1/4: Gathering verified academic sources…", 10)
     src, facts, flags = await stage("research", discover_sources, raw, d.get("userRefs"), kind=k)
+    from . import academic_plan, research_ledger
+
+    research_record = None
+    if academic_plan.enabled():
+        initial_kinds, _ = evidence_classify(raw, d)
+        research_record = await stage(
+            "verified-research-v15:" + digest((raw, src, facts)),
+            research_ledger.build, d, src, facts, initial_kinds,
+        )
+        src = [tuple(s) for s in research_record["sources"]]
+        facts = research_record["reading"]
+        flags = list(flags) + list(research_record["limitations"])
+        minimum = 3 if k == "mini" else 1
+        if len(src) < minimum:
+            raise academic_plan.RecoverableAcademicError(
+                "Research verification could not confirm enough relevant sources. Retry to continue."
+            )
     max_src = len(src)
     notes = d.get("notes", "")
     from .provenance import chart_available, quantities as provenance_quantities, verify_claims
@@ -1770,6 +1966,30 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         if requirement not in requirements:
             requirements.append(requirement)
     layout = section_plan(k, total)
+    prewriting = None
+    analysis = None
+    analysis_text = ""
+    if research_record is not None:
+        _emit("Step 2/4: Defining chapter objectives and checking the planned analysis…", 19)
+        prewriting = await stage(
+            "academic-plan-v15:" + digest((raw, supplied_notes, k, total, research_record)),
+            academic_plan.create, d, layout, subject_contract, research_record, provider_call,
+            MINI_TOPICS, seed[k].get("sections", []), list(chapters),
+        )
+        analysis = prewriting.get("analysis")
+        if analysis:
+            from .analysis_chain import evidence_text
+
+            analysis_text = evidence_text(analysis)
+            subject_contract["analysisSpec"] = copy.deepcopy(prewriting["analysisSpec"])
+        subject_contract["researchLedger"] = copy.deepcopy(research_record["entries"])
+        subject_contract["academicVersion"] = 15
+        for source, entry in zip(subject_contract["sources"], research_record["entries"]):
+            if entry.get("type") == "archival text" and entry.get("passage"):
+                source.update(status="retrieved", passage=entry["passage"])
+            elif entry.get("metadataStatus") == "mismatch":
+                source.update(status="mismatch", passage="")
+        evidence_contract.active.set(subject_contract)
     payload: dict[str, Any] = {
         "subject": raw,
         "mode": d["modeInput"],
@@ -1781,6 +2001,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         "kind": k,
         "evidenceContract": evidence_contract.prompt_contract(subject_contract),
     }
+    if prewriting is not None:
+        payload["academicPlan"] = academic_plan.writer_context(prewriting, research_record)
+        payload["academicPlan"]["sections"] = prewriting["sections"]
     concl_spec = (
         "115-145 words total across 2 paragraphs"
         if k == "caseStudy"
@@ -1879,16 +2102,19 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                     "refs": [(f"{s}  {url}" if url else s) for s, url in src],
                     "numericEvidence": cand.get("numericEvidence", []) if isinstance(cand.get("numericEvidence"), list) else [],
                 }
-                proposal, generated = (None, "") if teaching else await resolve_formula(
+                proposal, generated = (None, "") if teaching or analysis else await resolve_formula(
                     cand.get("workedFormula"), raw, supplied_notes, required, provider_call,
                     recover=quantitative and "=" not in supplied_notes,
                 )
                 cand.pop("workedFormula", None)
+                outline_evidence = "\n".join(
+                    value for value in (teaching or generated, analysis_text) if value
+                )
                 if s2_try == 0:
-                    verify_claims(probe_plan, supplied_notes, teaching or generated)
+                    verify_claims(probe_plan, supplied_notes, outline_evidence)
                 else:
                     # Reuse the existing outline retry before targeted claim recovery.
-                    await verify_generated(probe_plan, supplied_notes, teaching or generated, src, facts, _cached_call)
+                    await verify_generated(probe_plan, supplied_notes, outline_evidence, src, facts, _cached_call)
                 ap = [b[1] for b in probe_plan["abstract"] if b[0] == "p"]
                 cp = [b[1] for b in probe_plan["body"][0][2]]
                 if cand_tbl:
@@ -1910,6 +2136,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         teaching = generated
         notes = supplied_notes + "\n" + teaching
         requirements.append("Justify the assumptions and explain the model limits. " + proposal["assumption"])
+        has_notes_evidence = True
+    if analysis_text:
+        teaching = (teaching + "\n" + analysis_text).strip()
+        notes = (supplied_notes + "\n" + teaching).strip()
         has_notes_evidence = True
     m["abstract"] = abs_paras
     m["conclusion"] = con_paras
@@ -2080,6 +2310,14 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         specs.append(spec_obj)
 
     evidence_contract.assign_pages(specs, subject_contract)
+    if prewriting is not None:
+        page_payload["academicPlan"] = academic_plan.writer_context(prewriting, research_record)
+        for sp in specs:
+            sp["sectionObjectives"] = [
+                {key: row[key] for key in ("heading", "objective", "sources", "example")}
+                for row in prewriting["sections"] if row["page"] == sp["pageId"]
+            ]
+
     if subject_contract["standardEquations"]:
         for spec_obj in specs:
             if "equations" in spec_obj.get("evidenceRequirements", {}) and not spec_obj["draw"]:
@@ -2090,6 +2328,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                     spec_obj["targetWords"] // count + int(j < spec_obj["targetWords"] % count)
                     for j in range(count)
                 ]
+
+    if prewriting is not None:
+        _assign_academic_analysis(specs, prewriting, k, worked_index)
 
     instruction = (
         'Return JSON only as {"pages":[{"pageId":0,"sections":[{"heading":"short, no numbering","paragraphs":["...","..."],'
@@ -2173,6 +2414,22 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         "Explain concrete procedures, invariants and limiting conditions instead of repeating general advantages. "
         "Never insert faculty names, signatures or approval statements."
     )
+    if prewriting is not None:
+        instruction += (
+            " Follow each page's sectionObjectives in order and use specific headings that match the content. "
+            "Every section must answer its heading with distinct knowledge. Do not repeat examples assigned to other sections. "
+            "Cite only the supplied source passages and respect their evidence scope; an abstract does not establish unreported details. "
+            "Do not cite sources listed in academicPlan.doNotCite. "
+            "Distinguish published findings, illustrative assumptions, proposed procedures and supplied measurements. "
+            "Never claim safety, compliance, design adequacy or absolute certainty without applicable criteria and evidence. "
+            "If evidence is insufficient, state the specific limitation. "
+            "The conclusion must synthesize the actual analysis and answer the objectives. "
+            "Diagram arrows must follow the actual direction of loads, energy, material or information. "
+            + " ".join(
+                academic_plan.GUIDANCE[x] for x in prewriting["disciplines"][:1]
+                if x in academic_plan.GUIDANCE
+            )
+        )
     total_batches = len(batches)
     completed_batches = 0
     completed_pages = 0
@@ -2198,6 +2455,13 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                     for key in ("pageId", "sections", "diagram", "table", "nodes", "caption", "numericEvidence")
                     if key in ans
                 }
+        if analysis:
+            for sp in batch:
+                obj = mapped.get(sp["pageId"])
+                if sp.get("serverAnalysisTable") and isinstance(obj, dict):
+                    obj = dict(obj)
+                    obj["table"] = copy.deepcopy(analysis["table"])
+                    mapped[sp["pageId"]] = obj
         return mapped
 
     async def _run_batch(batch: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -2456,7 +2720,17 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             )
             if not paras_clean:
                 raise ValueError(f"Missing paragraphs for {sp['requirements'][z]}. Regenerate this section.")
-            if k == "caseStudy" and group[z] == 6:
+            if sp.get("closingSynthesis") and z == len(parts) - 1:
+                closing = list(paras_clean)
+                if len(closing) == 1:
+                    closing = _split_into_chunks(closing[0], 2)
+                if len(closing) >= 2:
+                    blocks.append(p(closing[0]))
+                    blocks.append(h("Synthesis and Conclusion"))
+                    blocks.extend(p(value) for value in closing[1:])
+                else:
+                    blocks.extend(p(value) for value in closing)
+            elif k == "caseStudy" and group[z] == 6:
                 if len(paras_clean) < 2:
                     split_rb = _split_into_chunks(paras_clean[0], 2)
                     if len(split_rb) >= 2:
@@ -2487,7 +2761,18 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 if eq_txt:
                     check_topic_relevance(title, eq_txt)
                     blocks.append(("eq", eq_txt))
-            if part.get("code"):
+            if analysis and sp.get("analysisSection") == z:
+                for paragraph in analysis["paragraphs"]:
+                    blocks.append(p(clean(paragraph, kind=k)))
+                if tbl_block and not tbl_inserted:
+                    blocks.append(tbl_block)
+                    tbl_inserted = True
+            if prewriting is not None and prewriting.get("code") and sp.get("codeSection") == z:
+                checked_code = prewriting["code"]
+                blocks.append(_clean_code_snippet(
+                    checked_code["source"], checked_code["language"] + " · Illustrative implementation"
+                ))
+            elif part.get("code") and not (prewriting is not None and prewriting.get("code")):
                 code_blk = _clean_code_snippet(part.get("code"), part.get("codeLabel", ""))
                 crowded = (
                     k == "mini" and sp["draw"] and sp.get("includeEquation")
@@ -2501,11 +2786,27 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 if code_blk and (sp.get("includeCode") or requested_code or not crowded):
                     blocks.append(code_blk)
             if sp["draw"] and sp["requirements"][z] == sp["diagramSubject"]:
-                fig_block = await _checked_figure(
-                    page, sp, k, group[z] if k != "mini" else z, title, notes, figure_signatures
-                )
+                if analysis and sp.get("serverTrussDiagram"):
+                    fig_block = (
+                        "fig", "truss",
+                        "Illustrative truss showing applied loads, member forces and support reactions.",
+                        dict(spec=copy.deepcopy(prewriting["analysisSpec"])),
+                    )
+                else:
+                    if prewriting is not None:
+                        fig_block = await _checked_figure(
+                            page, sp, k, group[z] if k != "mini" else z, title, notes, figure_signatures,
+                            analysis=analysis, prewriting=prewriting,
+                        )
+                        chart_text = page.pop("_recoveredChartText", "")
+                        if chart_text:
+                            blocks.append(p(clean(chart_text, kind=k)))
+                    else:
+                        fig_block = await _checked_figure(
+                            page, sp, k, group[z] if k != "mini" else z, title, notes, figure_signatures
+                        )
                 blocks.append(fig_block)
-            if tbl_block and not tbl_inserted and z == 0:
+            if tbl_block and not tbl_inserted and z == 0 and "analysisSection" not in sp:
                 blocks.append(tbl_block)
                 tbl_inserted = True
 
@@ -2694,6 +2995,14 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
     issues = evidence_contract.integrity_issues(plan, d)
     if issues:
         raise ValueError(issues[0])
+    if prewriting is not None:
+        plan["academicPlan"] = {
+            key: copy.deepcopy(prewriting[key])
+            for key in (
+                "version", "researchQuestion", "objectives", "method", "disciplines",
+                "sections", "sourceUse", "rejectedSources", "limitations", "analysis", "code",
+            )
+        }
     plan["quantityPolicy"] = 2
     plan["evidenceContract"] = evidence_contract.seal(subject_contract)
     plan["evidenceLedger"] = evidence_contract.build_ledger(plan, d, subject_contract)
@@ -3185,6 +3494,13 @@ async def repair_arithmetic_async(kind: str, plan: dict[str, Any]) -> bool:
 
 
 def _clean_fig_payload(fig_key: str, payload: Any) -> Any:
+    if fig_key == "truss":
+        from .analysis_chain import solve_truss
+
+        if not isinstance(payload, dict) or not isinstance(payload.get("spec"), dict):
+            raise ValueError("Invalid truss figure data.")
+        solve_truss(payload["spec"])
+        return {"spec": copy.deepcopy(payload["spec"])}
     if fig_key in {"flow", "architecture", "compare", "er", "bar", "line", "state"}:
         diag = {"nodes": payload} if fig_key == "flow" else payload
         if not isinstance(diag, dict):

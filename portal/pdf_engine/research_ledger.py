@@ -1,0 +1,568 @@
+"""Verify bibliographic metadata and collect the passages available for claim review."""
+
+import asyncio
+import html
+import re
+import unicodedata
+from urllib.parse import quote, unquote
+
+import httpx
+
+from .research import _centuries, _stem, clean_text, terms
+
+
+def normalize(text):
+    text = unicodedata.normalize("NFKC", clean_text(text)).casefold()
+    return " ".join(re.findall(r"[^\W_]+", text))
+
+
+def content_terms(text):
+    return {_stem(w) for w in terms(text)}
+
+
+def _overlap(topic, text):
+    wanted = content_terms(topic)
+    available = {_stem(w) for w in re.findall(r"[^\W_]+", clean_text(text).casefold())}
+    return len(wanted & available) / len(wanted) if wanted else 0.0
+
+
+def _year(data):
+    for key in ("published", "published-print", "published-online", "issued", "created"):
+        try:
+            value = data[key]["date-parts"][0][0]
+            if value:
+                return int(value)
+        except (KeyError, IndexError, TypeError, ValueError):
+            continue
+    return None
+
+
+def _abstract(index):
+    positions = {}
+    for word, offsets in (index or {}).items():
+        for offset in offsets:
+            if isinstance(offset, int):
+                positions[offset] = word
+    return clean_text(" ".join(positions[i] for i in sorted(positions)))
+
+
+def compare_metadata(citation, url, metadata):
+    """Compare the recorded citation with registry metadata; resolving a DOI is not enough."""
+    issues = []
+    doi = unquote(url[len("https://doi.org/"):]) if url.startswith("https://doi.org/") else ""
+    if not doi or doi.casefold() != str(metadata.get("doi") or "").casefold():
+        issues.append("The registered DOI does not match the citation.")
+    title = normalize(metadata.get("title", ""))
+    recorded = normalize(citation)
+    if not title:
+        issues.append("The registry did not provide a title.")
+    elif title not in recorded:
+        wanted = set(title.split())
+        actual = set(recorded.split())
+        if len(wanted & actual) / max(1, len(wanted)) < 0.85:
+            issues.append("The cited title differs from the registered title.")
+    year = metadata.get("year")
+    if year:
+        # Years can also occur inside a publication title.
+        remainder = recorded.replace(title, " ") if title else recorded
+        years = re.findall(r"\b(?:1[5-9]\d{2}|20\d{2})\b", remainder)
+        if years and str(year) not in years:
+            issues.append("The cited year differs from the registered publication year.")
+    authors = [normalize(a) for a in metadata.get("authors", []) if a]
+    # Only check an author when the citation explicitly identifies one before the title.
+    if authors and title and title in recorded:
+        prefix = recorded.split(title, 1)[0].strip()
+        if prefix and not any(a and a in prefix for a in authors):
+            issues.append("The cited author differs from the registered authors.")
+    if metadata.get("retracted"):
+        issues.append("The publication has been retracted.")
+    return issues
+
+
+async def _crossref(client, doi):
+    r = await client.get("https://api.crossref.org/works/" + quote(doi, safe="/"))
+    r.raise_for_status()
+    data = r.json()["message"]
+    updates = data.get("updated-by") or []
+    return dict(
+        doi=data.get("DOI", ""),
+        title=clean_text((data.get("title") or [""])[0]),
+        authors=[
+            clean_text(a.get("family") or a.get("name") or a.get("given") or "")
+            for a in data.get("author") or []
+        ],
+        year=_year(data),
+        type=data.get("type", ""),
+        venue=clean_text((data.get("container-title") or [""])[0]),
+        abstract=clean_text(data.get("abstract")),
+        retracted=any(
+            isinstance(u, dict) and u.get("type") in ("retraction", "withdrawal")
+            for u in updates
+        ),
+        registry="Crossref",
+    )
+
+
+async def _openalex(client, doi):
+    r = await client.get(
+        "https://api.openalex.org/works/https://doi.org/" + quote(doi, safe="/"),
+        params={"select": "doi,title,publication_year,authorships,type,abstract_inverted_index,is_retracted,primary_location"},
+    )
+    r.raise_for_status()
+    data = r.json()
+    location = data.get("primary_location") or {}
+    source = location.get("source") or {}
+    return dict(
+        doi=re.sub(r"^https?://(?:dx\.)?doi\.org/", "", str(data.get("doi") or "")),
+        title=clean_text(data.get("title")),
+        authors=[
+            clean_text((a.get("author") or {}).get("display_name"))
+            for a in data.get("authorships") or []
+        ],
+        year=data.get("publication_year"),
+        type=data.get("type", ""),
+        venue=clean_text(source.get("display_name")),
+        abstract=_abstract(data.get("abstract_inverted_index")),
+        retracted=bool(data.get("is_retracted")),
+        registry="OpenAlex",
+    )
+
+
+def relevant_excerpts(text, topic, limit=2200):
+    """Select complete passages from retrieved full text by relevance to the topic."""
+    paragraphs = [
+        clean_text(p) for p in re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", text, flags=re.S | re.I)
+    ]
+    if not paragraphs:
+        paragraphs = [clean_text(p) for p in re.split(r"\n\s*\n", text)]
+    wanted = content_terms(topic)
+    method = re.compile(
+        r"\b(?:sampl\w*|control\w*|method\w*|protocol|washed|washing|replicat\w*|"
+        r"limitations?|primary source\w*)\b", re.I,
+    )
+    ranked = []
+    for i, paragraph in enumerate(paragraphs):
+        if len(paragraph) < 80:
+            continue
+        words = {_stem(w) for w in re.findall(r"[^\W_]+", paragraph.casefold())}
+        score = 2 * len(words & wanted) + min(3, len(method.findall(paragraph)))
+        if score:
+            ranked.append((-score, i, paragraph))
+    chosen = []
+    size = 0
+    for _, i, paragraph in sorted(ranked):
+        if len(paragraph) > 1100:
+            sentences = re.split(r"(?<=[.!?])\s+", paragraph)
+            kept = ""
+            for sentence in sentences:
+                if len(kept) + len(sentence) + 1 > 1100:
+                    break
+                kept = (kept + " " + sentence).strip()
+            paragraph = kept
+        if paragraph and size + len(paragraph) <= limit:
+            chosen.append((i, paragraph))
+            size += len(paragraph)
+        if size >= limit * 0.8:
+            break
+    return "\n".join(p for _, p in sorted(chosen))
+
+
+async def _full_text(client, doi, topic):
+    r = await client.get(
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+        params={"query": f'DOI:"{doi}"', "format": "json", "resultType": "core", "pageSize": 2},
+    )
+    r.raise_for_status()
+    for row in r.json().get("resultList", {}).get("result", []):
+        if str(row.get("doi") or "").casefold() != doi.casefold():
+            continue
+        pmcid = str(row.get("pmcid") or "")
+        if row.get("isOpenAccess") == "Y" and re.fullmatch(r"PMC\d+", pmcid):
+            full = await client.get(
+                f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
+            )
+            full.raise_for_status()
+            body = re.search(r"<body(?:\s[^>]*)?>(.*?)</body>", full.text, flags=re.S | re.I)
+            if body:
+                return relevant_excerpts(body[1], topic)
+        return ""
+    return ""
+
+
+async def verify_source(client, index, citation, url, record, topic, disciplines):
+    result = dict(
+        citation=index,
+        recordedCitation=str(citation),
+        url=str(url or ""),
+        title=str(citation),
+        authors=[],
+        year=None,
+        doi="",
+        metadataStatus="unverified",
+        evidenceScope="none",
+        passage=str(record.get("passage") or ""),
+        issues=[],
+    )
+    if url and str(url).startswith("https://doi.org/"):
+        doi = unquote(str(url)[len("https://doi.org/"):])
+        metadata = None
+        for lookup in (_crossref, _openalex):
+            try:
+                metadata = await asyncio.wait_for(lookup(client, doi), 8)
+                break
+            except (httpx.HTTPError, ValueError, KeyError, TypeError, asyncio.TimeoutError):
+                continue
+        if metadata:
+            # Crossref often omits abstracts that OpenAlex or the original search retained.
+            if not metadata.get("abstract") and not result["passage"] and metadata["registry"] == "Crossref":
+                try:
+                    other = await asyncio.wait_for(_openalex(client, doi), 6)
+                    if str(other.get("doi", "")).casefold() == doi.casefold():
+                        metadata["abstract"] = other.get("abstract", "")
+                except (httpx.HTTPError, ValueError, KeyError, TypeError, asyncio.TimeoutError):
+                    pass
+            issues = compare_metadata(citation, url, metadata)
+            result.update(
+                title=metadata["title"],
+                authors=metadata["authors"],
+                year=metadata["year"],
+                doi=metadata["doi"],
+                type=metadata["type"],
+                venue=metadata["venue"],
+                registry=metadata["registry"],
+                issues=issues,
+                metadataStatus="mismatch" if issues else "verified",
+            )
+            passage = metadata.get("abstract") or result["passage"]
+            result["passage"] = passage[:2400]
+            result["evidenceScope"] = "abstract only" if passage else "none"
+            if "experimental" in disciplines and not issues:
+                try:
+                    full = await asyncio.wait_for(_full_text(client, doi, topic), 8)
+                except (httpx.HTTPError, ValueError, KeyError, TypeError, asyncio.TimeoutError):
+                    full = ""
+                if full:
+                    result["passage"] = (result["passage"] + "\n" + full).strip()
+                    result["evidenceScope"] = "abstract and open-access full-text excerpts"
+        else:
+            result["issues"] = ["Publication metadata could not be retrieved."]
+            if result["passage"]:
+                result["evidenceScope"] = "previously retrieved abstract only"
+    else:
+        result["metadataStatus"] = record.get("status", "discovered")
+        if record.get("foundational"):
+            result["passage"] = record["foundational"]
+            result["evidenceScope"] = "established relations only"
+        elif record.get("passage"):
+            result["passage"] = record["passage"]
+            result["evidenceScope"] = record.get("scope", "retrieved passage")
+
+    evidence = result["title"] + " " + result["passage"]
+    result["relevance"] = round(_overlap(topic, evidence), 3)
+    requested = _centuries(topic)
+    found = _centuries(evidence)
+    if requested and found and not requested.intersection(found):
+        result["issues"].append("The source discusses a different historical period.")
+        result["periodMismatch"] = True
+    if not result["passage"]:
+        result["limitation"] = "No source passage is available; do not use this reference to support detailed claims."
+    elif result["evidenceScope"] in ("abstract only", "previously retrieved abstract only"):
+        result["limitation"] = "Only the abstract is available. Do not infer methods, measurements or findings absent from it."
+    else:
+        result["limitation"] = "Use only the statements established by the supplied passage."
+    return result
+
+
+def bibliography(entry):
+    authors = [a for a in entry.get("authors", []) if a]
+    if len(authors) > 3:
+        author = authors[0] + " et al."
+    else:
+        author = ", ".join(authors)
+    title = entry["title"].rstrip(".")
+    year = f" ({entry['year']})" if entry.get("year") else ""
+    citation = (f"{author}{year}. " if author else "") + title + ("" if author else year) + "."
+    if len(citation) > 240:
+        citation = title[:220].rstrip(".") + year + "."
+    return citation
+
+
+def historical(topic, disciplines):
+    return bool(
+        re.search(
+            r"\b(?:histor\w*|centur\w*|medieval|ancient|renaissance|revolution\w*|"
+            r"colonial\w*|empire|dynast\w*|reformation|enlightenment)\b",
+            topic, re.I,
+        )
+        or ("interpretive" in disciplines and _centuries(topic))
+    )
+
+
+async def archival_sources(client, topic):
+    """Retrieve public archival texts for interpretive subjects from Internet Archive."""
+    words = [w for w in terms(topic) if w not in {
+        "history", "historical", "spread", "development", "social", "cultural", "impact", "effects"
+    }]
+    if not words:
+        return []
+    # Prefer documents from the requested period when the topic names one.
+    centuries = sorted(_centuries(topic))
+    subject = [w for w in words if not re.fullmatch(r"\d+(?:st|nd|rd|th)?|centur\w*", w)
+               and w not in {"fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth",
+                             "twentieth", "fourteenth", "thirteenth", "twelfth"}]
+    if not subject:
+        return []
+    query_terms = " OR ".join(f"title:({w})" for w in subject[:4])
+    query = f"({query_terms}) AND mediatype:texts"
+    if centuries:
+        end = max(centuries) * 100
+        start = (min(centuries) - 1) * 100 + 1
+        query += f" AND year:[{start} TO {min(1928, max(end, start))}]"
+    else:
+        query += " AND year:[1000 TO 1928]"
+    r = await client.get(
+        "https://archive.org/advancedsearch.php",
+        params=[
+            ("q", query), ("fl[]", "identifier"), ("fl[]", "title"),
+            ("fl[]", "creator"), ("fl[]", "year"), ("fl[]", "description"),
+            ("rows", "10"), ("output", "json"),
+        ],
+    )
+    r.raise_for_status()
+    docs = r.json().get("response", {}).get("docs", [])
+    docs = [
+        d for d in docs
+        if re.fullmatch(r"[A-Za-z0-9_.-]+", str(d.get("identifier") or ""))
+        and _overlap(" ".join(subject), str(d.get("title") or "")) > 0
+    ]
+    docs.sort(key=lambda d: -_overlap(" ".join(subject), str(d.get("title") or "")))
+    out = []
+    for doc in docs[:3]:
+        identifier = doc["identifier"]
+        try:
+            meta = await client.get(f"https://archive.org/metadata/{identifier}")
+            meta.raise_for_status()
+            data = meta.json()
+            if str((data.get("metadata") or {}).get("access-restricted-item", "")).lower() == "true":
+                continue
+            names = [
+                f.get("name", "") for f in data.get("files", [])
+                if str(f.get("name", "")).endswith("_djvu.txt")
+            ]
+            if not names:
+                continue
+            url = f"https://archive.org/download/{identifier}/" + quote(names[0], safe="/")
+            chunks = []
+            size = 0
+            async with client.stream("GET", url) as response:
+                response.raise_for_status()
+                async for chunk in response.aiter_bytes():
+                    chunks.append(chunk)
+                    size += len(chunk)
+                    if size >= 600000:
+                        break
+            text = b"".join(chunks).decode("utf-8", errors="replace")
+            excerpt = relevant_excerpts(text, " ".join(subject), limit=1800)
+            if len(excerpt) < 150:
+                continue
+            creator = doc.get("creator") or ""
+            if isinstance(creator, list):
+                creator = ", ".join(map(str, creator))
+            title = clean_text(doc.get("title"))
+            year = doc.get("year")
+            citation = (
+                (clean_text(creator) + ". " if creator else "")
+                + title + (f" ({year})" if year else "") + ". Internet Archive."
+            )
+            if len(citation) > 240:
+                continue
+            out.append(dict(
+                citationText=citation,
+                url=f"https://archive.org/details/{identifier}",
+                title=title,
+                authors=[clean_text(creator)] if creator else [],
+                year=year,
+                doi="",
+                metadataStatus="verified",
+                registry="Internet Archive",
+                type="archival text",
+                evidenceScope="archival text excerpts",
+                passage=excerpt,
+                issues=[],
+                relevance=round(_overlap(topic, title + " " + excerpt), 3),
+                limitation="Interpret this archival document in its own date and context; it is not necessarily contemporary with every event discussed.",
+            ))
+            break
+        except (httpx.HTTPError, ValueError, KeyError, TypeError):
+            continue
+    return out
+
+
+async def build(d, sources, reading, disciplines):
+    """Return verified sources, reading text and a citation-aligned research ledger."""
+    from . import evidence
+    from .research import broader_scholarly_sources, scholarly_sources
+
+    topic = str(d.get("input") or "")
+    sources = [tuple(s) for s in sources]
+    records = evidence.source_records(sources, reading, d.get("userRefs"))
+    laws = evidence.standard_laws(topic)
+    for record in records:
+        foundational = [
+            f'{law["name"]}: {law["equation"]}'
+            for law in laws if record["title"].strip() == law["source"]
+        ]
+        if foundational:
+            record["foundational"] = "; ".join(foundational)
+
+    async with httpx.AsyncClient(
+        timeout=8, follow_redirects=True,
+        headers={"User-Agent": "SRIT-academic-report/1.0 (educational report research)"},
+    ) as client:
+        ledger = list(await asyncio.gather(*(
+            verify_source(client, i, title, url, records[i - 1], topic, disciplines)
+            for i, (title, url) in enumerate(sources, 1)
+        )))
+
+        def unsuitable(entry):
+            return (
+                entry["metadataStatus"] == "mismatch"
+                or entry.get("periodMismatch", False)
+                or (
+                    entry.get("doi")
+                    and entry["relevance"] == 0
+                    and not entry.get("foundational")
+                )
+            )
+
+        user_records = {
+            i for i, record in enumerate(records, 1) if record.get("status") == "user-supplied"
+        }
+        # Preserve user-supplied references, but never present mismatched metadata as verified.
+        retained = [
+            entry for entry in ledger
+            if entry["citation"] in user_records or not unsuitable(entry)
+        ]
+        excluded = [
+            dict(title=e["title"], url=e["url"], issues=e["issues"] or ["Unrelated to the requested topic."])
+            for e in ledger if e not in retained
+        ]
+
+        usable = [
+            e for e in retained
+            if e["passage"] and e["metadataStatus"] != "mismatch" and not e.get("periodMismatch")
+        ]
+        is_history = historical(topic, disciplines)
+        need_more = len(usable) < 2 or (is_history and len(usable) < 3)
+        if need_more:
+            try:
+                candidates = await asyncio.wait_for(broader_scholarly_sources(topic), 18)
+            except (httpx.HTTPError, ValueError, asyncio.TimeoutError):
+                candidates = []
+            if not candidates:
+                try:
+                    candidates = await asyncio.wait_for(scholarly_sources(topic, retry=True), 12)
+                except (httpx.HTTPError, ValueError, asyncio.TimeoutError):
+                    candidates = []
+            known = {e["url"].casefold() for e in retained}
+            selected = []
+            for title, url, abstract in candidates:
+                if url.casefold() in known:
+                    continue
+                requested = _centuries(topic)
+                periods = _centuries(title + " " + abstract)
+                if requested and periods and not requested.intersection(periods):
+                    continue
+                if _overlap(topic, title + " " + abstract) < min(0.4, 1 / max(1, len(content_terms(topic)))):
+                    continue
+                selected.append((title, url, abstract))
+                known.add(url.casefold())
+                if len(selected) >= 3:
+                    break
+            extra = await asyncio.gather(*(
+                verify_source(
+                    client, 0, title, url, dict(passage=abstract), topic, disciplines
+                )
+                for title, url, abstract in selected
+            ))
+            for entry in extra:
+                if len(retained) >= 5:
+                    break
+                if not unsuitable(entry) and entry["metadataStatus"] == "verified":
+                    retained.append(entry)
+
+        if is_history or disciplines[:1] == ["interpretive"]:
+            try:
+                archives = await asyncio.wait_for(archival_sources(client, topic), 12)
+            except (httpx.HTTPError, ValueError, KeyError, TypeError, asyncio.TimeoutError):
+                archives = []
+            if archives:
+                archive = archives[0]
+                if len(retained) < 5:
+                    retained.append(archive)
+                else:
+                    # Replace the least relevant automatically discovered source.
+                    replaceable = [
+                        (e.get("relevance", 0), i) for i, e in enumerate(retained)
+                        if e.get("citation") not in user_records
+                        and e.get("evidenceScope") != "established relations only"
+                    ]
+                    if replaceable:
+                        _, position = min(replaceable)
+                        old = retained[position]
+                        excluded.append(dict(
+                            title=old["title"], url=old["url"],
+                            issues=["Replaced by a retrieved archival text for primary-source analysis."],
+                        ))
+                        retained[position] = archive
+
+    final_sources = []
+    facts = []
+    for i, entry in enumerate(retained, 1):
+        entry["citation"] = i
+        if entry.get("citationText"):
+            citation = entry.pop("citationText")
+        elif entry["metadataStatus"] == "verified" and entry.get("doi"):
+            citation = bibliography(entry)
+        else:
+            citation = entry.get("recordedCitation") or entry["title"]
+        entry.pop("recordedCitation", None)
+        if entry["metadataStatus"] == "mismatch":
+            # Keep the user's bibliography entry without allowing it to establish claims.
+            entry["passage"] = ""
+            entry["evidenceScope"] = "none"
+        final_sources.append((citation, entry["url"]))
+        if entry["passage"]:
+            facts.append(
+                f'Source [{i}] ({entry["evidenceScope"]}): {entry["passage"]} '
+                f'Limitation: {entry["limitation"]}'
+            )
+        else:
+            facts.append(f"Source [{i}]: no verified passage is available. Do not infer findings from this reference.")
+
+    # Preserve the original reading format for DOI abstracts used by existing evidence checks.
+    compatible = []
+    for entry in retained:
+        if entry["url"].startswith("https://doi.org/") and entry["passage"]:
+            compatible.append(f'Source [{entry["citation"]}] abstract excerpt: {entry["passage"]}')
+        elif entry["passage"]:
+            compatible.append(
+                f'Source [{entry["citation"]}] ({entry["evidenceScope"]}): {entry["passage"]}'
+            )
+    limitations = []
+    supported = sum(bool(e["passage"]) for e in retained)
+    if supported < 2:
+        limitations.append(
+            "Few retrieved sources provide readable evidence for this topic. State this limitation and avoid unsupported detailed findings."
+        )
+    if is_history and not any(e.get("type") == "archival text" for e in retained):
+        limitations.append(
+            "No primary archival text was retrieved. Distinguish secondary scholarship from primary evidence and do not invent primary quotations."
+        )
+    return dict(
+        sources=final_sources,
+        reading=" ".join(compatible),
+        entries=retained,
+        excluded=excluded,
+        limitations=limitations,
+    )

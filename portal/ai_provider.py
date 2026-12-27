@@ -1488,6 +1488,33 @@ async def answer_academic_question(
             parsed = decode_reply(raw)
             verified, errors = calculation_report(parsed["reply"], parsed.get("calculations"))
             code_issues = python_syntax_issues(parsed["reply"])
+            from portal.pdf_engine.academic_plan import enabled as academic_enabled
+
+            if academic_enabled():
+                from portal.claim_checks import claim_issues
+
+                supplied_evidence = json.dumps(
+                    {
+                        "question": user_payload["currentQuestion"],
+                        "history": [
+                            h for h in bounded_history if h.get("role") == "user"
+                        ],
+                        "notices": user_payload["officialNotices"],
+                        "calculations": local_calculations,
+                        "verified": verified,
+                    },
+                    ensure_ascii=False, default=str,
+                )
+                prose = re.sub(r"```.*?```", "", parsed["reply"], flags=re.S)
+                unsupported = claim_issues(prose, supplied_evidence)
+                if unsupported:
+                    raise ValueError(
+                        "Correct unsupported claims: "
+                        + "; ".join(
+                            f'{item["message"]} ({item["evidence"][:120]})'
+                            for item in unsupported[:3]
+                        )
+                    )
             citations = parsed.get("citedNoticeIds", [])
             if citations is None:
                 citations = []

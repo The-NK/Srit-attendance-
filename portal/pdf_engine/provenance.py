@@ -193,6 +193,15 @@ class UnsupportedQuantity(ValueError):
 
 def verify_claims(plan, notes, teaching=""):
     """Rebuild records from the draft at generation and rerender. No client proof is trusted."""
+    from .evidence import active, trusted
+
+    contract = active.get() or trusted(plan.get("evidenceContract"))
+    if contract and contract.get("analysisSpec"):
+        from .analysis_chain import evidence_text, solve
+
+        # Recompute the signed specification instead of trusting stored numerical results.
+        checked = evidence_text(solve(contract["analysisSpec"]))
+        teaching = (teaching + "\n" + checked).strip()
     user_values = quantities(notes)
     teaching_values = quantities(teaching)
     notes = notes + "\n" + teaching

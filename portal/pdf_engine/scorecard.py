@@ -230,6 +230,15 @@ def assess(pdf_bytes, *, kind=None, style=None, plan=None, audit=None, review=No
             checked += 1
         except ValueError as exc:
             numeric_errors.append(str(exc))
+    signed = evidence.trusted(plan.get("evidenceContract"))
+    if signed and signed.get("analysisSpec"):
+        from .analysis_chain import solve
+
+        try:
+            analysis = solve(signed["analysisSpec"])
+            checked += len(analysis.get("steps") or analysis.get("members") or [])
+        except ValueError as exc:
+            numeric_errors.append(str(exc))
     from .calculations import check_worked_tables
 
     try:

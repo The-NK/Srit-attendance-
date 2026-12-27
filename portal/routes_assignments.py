@@ -1888,6 +1888,15 @@ async def _render_impl(
     except HTTPException:
         raise
     except ValueError as e:
+        from .pdf_engine.academic_plan import RecoverableAcademicError
+
+        if isinstance(e, RecoverableAcademicError):
+            from .reliability import FailureKind, ReliabilityError
+
+            raise ReliabilityError(
+                FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
+                str(e), "Retry to continue from your saved work.", 503,
+            ) from e
         raise HTTPException(status_code=422, detail=str(e))
     except asyncio.CancelledError:
         raise
@@ -1895,7 +1904,114 @@ async def _render_impl(
         raise _internal_render_error(e)
 
     academic_review = {"status": "unreviewed"}
-    if used_ai and get_ai_provider_status().get("configured"):
+    from .pdf_engine import independent_review
+    from .pdf_engine import evidence as review_evidence
+
+    review_contract = review_evidence.trusted(plan.get("evidenceContract")) or {}
+    if used_ai and review_contract.get("academicVersion") == 15:
+        from .pdf_engine.planner import provider_call
+
+        _emit("Independently reviewing academic content and source evidence…", 94)
+        rendered = {}
+
+        async def rerender_reviewed(candidate):
+            # Keep the last successfully rendered candidate separate until review completes.
+            for layout_attempt in range(3):
+                try:
+                    output = await run_render(
+                        _render_binaries_sync, d, candidate, styles_to_render, pinned_tpl,
+                    )
+                    rendered[independent_review.content_digest(candidate)] = output
+                    return candidate
+                except _QualityAuditError as exc:
+                    if layout_attempt == 2:
+                        raise ValueError(str(exc)) from exc
+                    pages = []
+                    for _, message in exc.failures:
+                        match = _sparse_pat.search(message)
+                        if not match:
+                            raise ValueError(str(exc)) from exc
+                        pages.append(int(match[1]))
+                    if not await repair_density_async(d["kind"], candidate, sorted(set(pages)), d["pages"]):
+                        raise ValueError(str(exc)) from exc
+                except FieldOverflow:
+                    raise
+                except ValueError as exc:
+                    if layout_attempt == 2 or not any(
+                        token in str(exc).lower() for token in ("too long", "overflow")
+                    ):
+                        raise
+                    if not await repair_length_async(d["kind"], candidate, str(exc)):
+                        raise
+            raise ValueError("The repaired report could not be rendered.")
+
+        try:
+            if not get_ai_provider_status().get("configured"):
+                raise ValueError("Independent academic review requires the configured AI service. Retry when it is available.")
+            job = checkpoints.current.get()
+            pending_key = "independent-review-unresolved-v15"
+            previous = job.get(pending_key) if job is not None else None
+            original_review_hash = independent_review.content_digest(plan)
+            review_input = plan
+            if isinstance(previous, dict) and isinstance(previous.get("plan"), dict):
+                # Resume from the preserved draft after an unsuccessful review.
+                review_input = previous["plan"]
+            plan, academic_review = await asyncio.wait_for(
+                independent_review.enforce(
+                    review_input, d, provider_call, rerender=rerender_reviewed,
+                ),
+                timeout=600,
+            )
+            final_hash = independent_review.content_digest(plan)
+            if final_hash in rendered:
+                binaries, primary_qa, qa_by_style, strict_audit = rendered[final_hash]
+            elif final_hash != original_review_hash:
+                binaries, primary_qa, qa_by_style, strict_audit = await run_render(
+                    _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
+                )
+            if job is not None:
+                job.put("independent-review-passed-v15", dict(contentHash=final_hash))
+        except asyncio.CancelledError:
+            raise
+        except asyncio.TimeoutError:
+            raise HTTPException(
+                status_code=503,
+                detail="Independent academic review timed out. Your work is saved; retry to continue.",
+            )
+        except HTTPException:
+            raise
+        except ValueError as exc:
+            from .reliability import FailureKind, ReliabilityError
+
+            raise ReliabilityError(
+                FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
+                str(exc), "Retry to continue from your saved work.", 503,
+            ) from exc
+        except Exception as exc:
+            from .ai_provider import AIProviderError
+            from .reliability import FailureKind, ReliabilityError
+
+            if not isinstance(exc, AIProviderError):
+                raise
+            raise ReliabilityError(
+                FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
+                "Independent academic review could not reach the AI service.",
+                "Retry to continue from your saved work.", 503,
+            ) from exc
+    elif not used_ai and review_contract.get("academicVersion") == 15:
+        previous_review = plan.get("independentReview") or {}
+        if (
+            previous_review.get("status") == "passed"
+            and previous_review.get("contentHash") == independent_review.content_digest(plan)
+        ):
+            academic_review = previous_review
+        else:
+            plan.pop("independentReview", None)
+            academic_review = {
+                "status": "unreviewed",
+                "reason": "The report content changed after its independent review.",
+            }
+    elif used_ai and get_ai_provider_status().get("configured"):
         from .pdf_engine.subject_review import review
         from .pdf_engine.planner import _cached_call
 
@@ -2108,6 +2224,17 @@ async def _render_impl(
         "title": plan["title"],
         "titleSuggestion": updated_draft["titleSuggestion"],
         "totalPages": total_pages,
+        "pagination": {
+            "requestedPages": d["pages"],
+            "exhibitPages": math.ceil(len(d.get("photos", [])) / 2) if d["kind"] == "seminar" else 0,
+            "totalPages": total_pages,
+            "policy": (
+                "The seminar template contains 9 pages. Uploaded photos are appended on additional exhibit pages, "
+                "with up to two photos per page."
+                if d["kind"] == "seminar"
+                else "The requested page count is the total length of the PDF."
+            ),
+        },
         "qa": {
             "pages": primary_qa["pages"],
             "warnings": qa_warnings,

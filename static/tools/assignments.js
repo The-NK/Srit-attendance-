@@ -392,7 +392,12 @@
       ? [`Cover (1)`, `Front Matter (${n === 12 ? 6 : 7})`, `Chapters 1–4 (${Math.max(4, n - (n === 12 ? 8 : 9))})`, `Conclusion & Refs (1)`]
       : rt === 'caseStudy'
         ? [`Cover (1)`, `Course + Intro (1)`, `Analysis & Diagrams (${Math.max(3, n - 3)})`, `Rubric & Signatures (1)`]
-        : [`Cover (1)`, `13-Row Table + Summary (1)`, `Sections & Photos (${6 + photoPages})`, `Evaluation & Refs (1)`];
+        : [
+          `Cover (1)`, `13-Row Table + Summary (1)`, `Seminar Sections (6)`,
+          ...(photoPages ? [`Photo Exhibits (${photoPages})`] : []),
+          `Evaluation & Refs (1)`,
+          `Total: ${9 + photoPages} pages`,
+        ];
     pills.forEach(t => {
       const sp = document.createElement('span');
       sp.textContent = t;
@@ -449,7 +454,7 @@
     const help = $('totalPagesHelp');
 
     if (isSem) {
-      help.textContent = 'Seminar pagination is 9 pages plus 1 page per two uploaded photos.';
+      help.textContent = 'The seminar template contains 9 pages. Each pair of uploaded photos adds one exhibit page.';
     } else {
       const lo = fixed ? example[1] : isMini ? 12 : 6;
       const hi = fixed ? example[1] : isMini ? (isSample ? 17 : 24) : (isSample ? 11 : 18);
@@ -533,10 +538,12 @@
     }
     const files = currentBundle.files || [];
     if (!files.length) {
-      list.innerHTML = '<div style="font-size:0.76rem;color:var(--ink-secondary);">No photos uploaded. Two clean boxes will be reserved for printed photographs.</div>';
+      list.innerHTML = '<div style="font-size:0.76rem;color:var(--ink-secondary);">No photos uploaded. The seminar will contain 9 pages, with two boxes reserved for printed photographs on the final seminar section. Each pair of uploaded photos adds one exhibit page.</div>';
       return;
     }
-    list.innerHTML = files.map((f, idx) => `
+    const exhibitPages = Math.ceil(files.length / 2);
+    const pagination = `<div style="font-size:0.76rem;color:var(--ink-secondary);" role="status">Total PDF length: ${9 + exhibitPages} pages — 9 seminar pages plus ${exhibitPages} exhibit page${exhibitPages === 1 ? '' : 's'} for ${files.length} uploaded photo${files.length === 1 ? '' : 's'}. Each exhibit page holds up to two photos.</div>`;
+    list.innerHTML = pagination + files.map((f, idx) => `
       <div style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle);">
         <img src="${esc(f.url)}?t=${Date.now()}" alt="Photo ${idx + 1}" style="width:52px;height:52px;object-fit:cover;border-radius:7px;transform:rotate(${Number(f.rotation || 0)}deg);" />
         <div style="flex:1;min-width:0;">
@@ -1330,11 +1337,17 @@
         ? ` Note: ${data.qa.warnings.join(' ')}`
         : '';
       const review = data.qa?.academicReview;
-      const reviewText = review?.status === 'automated'
+      const reviewText = review?.status === 'passed'
+        ? `Independent academic review passed for ${review.reviewedSections} of ${review.totalSections} sections. ${review.flagged || 0} minor findings remain.`
+        : review?.status === 'automated'
         ? `AI evidence review ${review.rubricScore}/10. ${review.flagged} blocks need review. ` +
           Object.values(review.ledger || {}).filter(row => row.level < 2).slice(0, 2).map(row => row.finding).join(' ')
         : 'Academic content has not been independently verified.';
-      setFormStatus(`All three styles passed automated PDF checks. ${reviewText}${qaWarns} Review every page, details, and citations before submitting.`, false);
+      const pagination = data.pagination;
+      const pageText = pagination?.exhibitPages
+        ? `The PDF contains ${pagination.totalPages} pages: ${pagination.requestedPages} seminar pages and ${pagination.exhibitPages} additional photo exhibit page${pagination.exhibitPages === 1 ? '' : 's'}. `
+        : '';
+      setFormStatus(`${pageText}All three styles passed automated PDF checks. ${reviewText}${qaWarns} Review every page, details, and citations before submitting.`, false);
     } catch (err) {
       if (!active()) return;
       renderOp = null;

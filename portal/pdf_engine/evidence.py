@@ -657,6 +657,10 @@ def build_ledger(plan, d, contract=None):
         except ValueError:
             formula_result = None
 
+    if contract.get("analysisSpec"):
+        from .analysis_chain import evidence_text, solve
+
+        teaching = (teaching + "\n" + evidence_text(solve(contract["analysisSpec"]))).strip()
     user_quantities = quantities(notes)
     teaching_quantities = quantities(teaching)
     numeric = plan.get("numericEvidence") or []

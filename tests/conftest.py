@@ -67,6 +67,15 @@ def second_client(app_module):
         yield c
 
 
+@pytest.fixture(autouse=True)
+def academic_pipeline_for_test(request):
+    from tests.legacy_pipeline import pipeline_for
+
+    module = getattr(request.module, "__name__", "")
+    with pipeline_for(module):
+        yield
+
+
 @pytest.fixture()
 def author_headers():
     return {
