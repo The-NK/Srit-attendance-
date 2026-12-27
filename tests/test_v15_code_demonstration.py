@@ -27,9 +27,15 @@ def test_planned_code_must_demonstrate_behavior(source):
         )
 
 
-def test_unsupported_syntax_in_unexecuted_branch_is_rejected():
-    source = "x = 2\nif x == 3:\n y = lambda z: z\nassert x == 2"
-    assert "Lambda" in demonstration_issue(source)
+@pytest.mark.parametrize("branch, reason", [
+    (" try:\n  y = 1\n except ValueError:\n  y = 2", "Try"),
+    (" import os", "heapq, math and collections"),
+    (" y = x.__class__", "Private attributes"),
+    (" y = (z := 3)", "NamedExpr"),
+])
+def test_unsupported_syntax_in_unexecuted_branch_is_rejected(branch, reason):
+    source = f"x = 2\nif x == 3:\n{branch}\nassert x == 2"
+    assert reason in demonstration_issue(source)
 
 
 def test_saved_code_repair_preserves_analysis():

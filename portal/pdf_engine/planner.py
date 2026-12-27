@@ -1472,8 +1472,8 @@ def _clean_code_snippet(raw: Any, raw_label: Any = "") -> Optional[tuple[Any, ..
         lines.pop(0)
     while lines and not lines[-1].strip():
         lines.pop()
-    if not lines or len(lines) > 14 or len("\n".join(lines)) > 950:
-        raise ValueError("Code snippet must be concise (1 to 14 lines, under 950 characters).")
+    if not lines or len(lines) > 18 or len("\n".join(lines)) > 1200:
+        raise ValueError("Code snippet must be concise (1 to 18 lines, under 1200 characters).")
     cleaned_src = "\n".join(lines).translate(_GLYPH_MAP)
     import sys
 
