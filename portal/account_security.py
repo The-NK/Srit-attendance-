@@ -223,9 +223,11 @@ def transfer_guest_work(request: Request):
     guest = _guest_owner(request)
     if not guest:
         raise HTTPException(404, "No guest work is available in this browser.")
-    from portal.routes_assignments import _render_jobs
+    from portal.routes_assignments import _direct_renders, _render_jobs
     from portal.reliability import operations
 
+    if any(key[0] == guest and not entry["task"].done() for key, entry in list(_direct_renders.items())):
+        raise HTTPException(409, "A guest report is still generating. Wait for it to finish before transferring your work.")
     if any(j.get("ownerId") == guest and j.get("status") == "running" for j in list(_render_jobs.values())):
         raise HTTPException(409, "A guest report is still generating. Wait for it to finish before transferring your work.")
     with operations._lock:
