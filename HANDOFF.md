@@ -2,6 +2,30 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 24 — custom cases in the HTTP-route verifier (V15.1 phase 8, offline part)
+
+Commit `a911cd0` lets `scripts/verify_assignment_pdfs.py` run arbitrary titles or topics, notes, report types, page counts and branches through the real HTTP routes.
+
+- JSON file or inline JSON, repeatable: `--custom cases.json` or `--custom '[{"name": "glacier", "kind": "mini", "pages": 14, "topic": "...", "notes": "...", "mode": "title", "course": "...", "branch": "CIVIL"}]'`. An object keyed by case name is also accepted.
+- One case from flags: `--topic "..." [--name custom] [--kind mini|caseStudy|seminar] [--pages N] [--course ...] [--mode title|topic] [--notes ...] [--branch ...]`.
+- Validation matches the route: mini 12–24 pages, case study 6–18, seminar 9; topic 3–240 characters; notes up to 4,000 characters; unknown fields, duplicate names and built-in names are rejected. Custom cases need `--live`, because offline content exists only for the bundled fixtures. They can be mixed with built-in cases through `--case`.
+- Each run writes `summary.json` with `successRate` as passed/attempted cases, the failed case names and the custom inputs.
+- `python -m pytest -q tests/test_assignment_verification_cli.py`: 22 passed.
+- Full offline regression on `a911cd0` (`python -u C:\tmp\srit-v15\regression.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\regression4`) passed all six checks: unittest 139 tests OK in 30.2 s; pytest 589 passed and 61 subtests passed in 242.06 s; frontend syntax; frontend 11 of 11; offline PDF/DOCX matrix 14/14 cases in all three styles with matching preview and download (137.66 s); offline student tools.
+- Not yet done: the live ten-case matrix, 20+ subject benchmark, holdout and metamorphic runs need `GEMINI_API_KEY`, which is not present in this VM's environment.
+
+## Milestone 23 — run 15 failures and Bloom defects fixed offline (V15.1 phase 1)
+
+Commits `e189412`, `c944555`, `c04b385`, `2a8c2ca`, `a331cc9` and `17b124c`. None has been verified live yet, because `GEMINI_API_KEY` is unavailable in this VM.
+
+- Dijkstra (`e189412`): the restricted interpreter now evaluates lambdas, dict comprehensions, f-strings, key functions, map and filter, bit operations and allow-listed `heapq`, `math` and `collections` members, still without compiling or executing generated code. Unsupported syntax is rejected statically, including in branches that never run. Test: `tests/test_v15_algorithm_sandbox.py`.
+- Heat transfer, title only (`c944555`, `c04b385`): statements that describe the report itself are scope claims, not user-supplied data; text crediting student, survey, field or measured data without notes remains blocking. Quantitative topics need verified analysis even when notes exist (the planning loophole is removed), and effect or comparison topics must recalculate a changed case. Tests: `tests/test_v15_claim_basis.py`, `tests/test_v15_quantitative_requirements.py`.
+- Tidal page 11 (`2a8c2ca`): a page holding a verified calculation and its table fits about 30 prose words per section beside a diagram and about 120 without one. Such pages now drop the diagram, and the sentence-safe overflow fallback removes the measured shortfall in one pass. A synthetic overlong analysis page recovers in one repair at 93–95% fill in all three styles, keeping the calculation and table. Test: `tests/test_v15_analysis_page_capacity.py`.
+- Bloom filters (`a331cc9`): prose decimals that quote a verified value must be correctly rounded (the saved export's 0.00019 for 0.00019587 is now a major finding; published values in notes or sources are exempt); code may not loop a different number of times than an analysis parameter (the saved code's three hashes against k = 7 is detected); feedback edges the page never explains are removed from architecture diagrams; indexed symbols display as m₂ instead of `mIndex2`. Test: `tests/test_v15_bloom_consistency.py`.
+- Offline audit of the enzyme and Salt March exports (`17b124c`): a dated episode retold with the same people or places is now a repetition finding; proposed experiments may not claim that variation stems strictly from the studied factor or that the design eliminates ambiguity; analysis inputs and steps need descriptive names; the planning prompt limits keyword-sharing sources from other fields (such as the modern sodium-intake source in Salt March) to one brief legacy point. Test: `tests/test_v15_historical_repetition.py`.
+- Remaining audit findings, left to the AI reviewer because bag-of-words similarity cannot separate them from legitimate overlap: paraphrased repetition in Salt March (word overlap about 0.23) and the repeated antioxidant description and practicum framing in the enzyme report. Salt March also omits core events (Dandi, the arrests). These saved exports predate the fixes and must be regenerated live.
+- Offline audit commands use `C:\tmp\srit-v15\auditall.py`, which replaces the evidence-signature check because the original signing secret was not transferred; it is never used for live runs.
+
 ## Milestone 22 — completed run 15
 
 Previous handoff commit: `7457db2`. Live application code remains `7c30506`; run 15 used `072dcb2`, which differs only in review-response recovery and documentation.
