@@ -2000,6 +2000,20 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             academic_plan.create, d, layout, subject_contract, research_record, provider_call,
             MINI_TOPICS, seed[k].get("sections", []), planning_chapters,
         )
+        if prewriting.get("code"):
+            from .code_evidence import demonstration_issue
+
+            code_issue = demonstration_issue(prewriting["code"]["source"])
+            if code_issue:
+                prewriting = await academic_plan.repair_saved_code(prewriting, d, provider_call, code_issue)
+                from . import checkpoints
+
+                job = checkpoints.current.get()
+                if job is not None:
+                    job.put(
+                        "academic-plan-v15:" + digest((raw, supplied_notes, k, total, research_record)),
+                        prewriting,
+                    )
         if k == "mini" and len(chapters) > 2 and planning_chapters[2] != chapters[2]:
             # Correct plans saved before the example report's chapter title was removed.
             prewriting = copy.deepcopy(prewriting)

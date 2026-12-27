@@ -601,6 +601,33 @@ def deterministic(plan, d, sources, analysis):
                         prose,
                     ))
 
+    # A second table that reproduces the verified results adds no new information.
+    if analysis and analysis.get("type") == "chain":
+        protected = protected_blocks(plan, analysis)
+        expected = [str(analysis_chain.fmt(step["value"])) for step in analysis.get("steps") or []]
+        for section in inventory.values():
+            for key in section["blocks"]:
+                group, index = _locate(plan, key)
+                block = group[index]
+                if block[0] != "table" or key in protected or len(expected) < 2:
+                    continue
+                rows = block[1][1:]
+                matched = 0
+                for value in expected:
+                    if any(
+                        str(cell).strip() == value
+                        or str(cell).strip().startswith(value + " ")
+                        for row in rows for cell in row
+                    ):
+                        matched += 1
+                if matched >= 2 and matched >= len(expected) - 1:
+                    findings.append(_finding(
+                        section, key, "repeated calculation", "major",
+                        "This table repeats the verified analysis table. Replace it with distinct "
+                        "information that answers this section's heading.",
+                        _text(block),
+                    ))
+
     # Specialized methods named in a heading must appear in the section they introduce.
     specialized = {
         "trigonometry": r"trigonometr\w*|sine|cosine|tangent|sin|cos|tan",
@@ -1083,8 +1110,11 @@ def _replace(block, value, kind, abstract=False):
             raise ValueError("Code repair is empty.")
         from .code_evidence import check_code
 
-        if check_code(result[1])["status"] != "executed":
-            raise ValueError("Repaired code could not be executed.")
+        from .code_evidence import demonstration_issue
+
+        issue = demonstration_issue(result[1])
+        if issue:
+            raise ValueError("Repaired code could not be executed. " + issue)
         return result
     if typ == "table":
         if not isinstance(value, dict):
@@ -1262,7 +1292,13 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None):
             if not isinstance(changes, dict) or not changes:
                 raise ValueError("The repair returned no changes.")
             if not set(changes) <= allowed:
-                raise ValueError("The repair attempted to change unrelated or protected content.")
+                ignored = sorted(set(changes) - allowed)
+                # Discard unauthorized edits while retaining repairs to the affected content.
+                # The resulting document still undergoes validation and independent review.
+                history[-1]["ignoredRepairBlocks"] = ignored
+                changes = {key: value for key, value in changes.items() if key in allowed}
+                if not changes:
+                    raise ValueError("The repair attempted to change unrelated or protected content.")
             candidate = copy.deepcopy(working)
             changed = set()
             for key, value in changes.items():

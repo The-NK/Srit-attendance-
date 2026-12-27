@@ -44,6 +44,8 @@ class Interpreter:
         self.steps = 0
         self.depth = 0
         self.output = []
+        self.called_functions = set()
+        self.assertions = 0
         self.deadline = time.monotonic() + 0.25
         self.builtins = {
             "len": len, "sum": sum, "min": min, "max": max, "abs": abs,
@@ -177,6 +179,8 @@ class Interpreter:
             elif isinstance(node, ast.Assert):
                 if not self.expr(node.test, env):
                     raise AssertionError("An assertion in the code sample failed.")
+                if not isinstance(node.test, ast.Constant):
+                    self.assertions += 1
             else:
                 raise UnsupportedCode("Unsupported code statement.")
 
@@ -347,6 +351,7 @@ class Interpreter:
                     local[key] = value
                 if any(p not in params[:len(args)] and p not in kwargs for p in params):
                     raise UnsupportedCode("Missing function argument.")
+                self.called_functions.add(fn.node.name)
                 self.depth += 1
                 try:
                     if self.depth > 30:
@@ -429,6 +434,35 @@ def _check(code):
 
 def check_code(code):
     return json.loads(_check(str(code)))
+
+
+def demonstration_issue(code):
+    """Require planned Python examples to execute their functions and check an actual result."""
+    code = str(code)
+    checked = check_code(code)
+    if checked["status"] != "executed":
+        return "The code example could not be executed: " + (checked.get("detail") or diagnostic(code))
+    if checked["language"] == "SQL":
+        return ""
+    tree = ast.parse(code)
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Lambda, ast.ClassDef, ast.Import, ast.ImportFrom)):
+            return diagnostic(code)
+    interpreter = Interpreter()
+    try:
+        interpreter.run(code)
+    except Exception:
+        return "The code example could not be executed: " + diagnostic(code)
+    defined = {node.name for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)}
+    unused = sorted(defined - interpreter.called_functions)
+    if unused:
+        return (
+            "The code defines functions that are never called: " + ", ".join(unused)
+            + ". Add a small input and call each function."
+        )
+    if not interpreter.assertions:
+        return "Add an assertion that checks the result of the code on a small example input."
+    return ""
 
 
 def diagnostic(code):

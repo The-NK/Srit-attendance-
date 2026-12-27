@@ -1786,6 +1786,13 @@ async def _render_impl(
                         if not saved_evidence.trusted(saved_plan.get("evidenceContract")):
                             raise ValueError("The saved evidence signature is no longer valid.")
                         validate_plan_tables(saved_plan, saved_plan["academicPlan"].get("analysis"))
+                        saved_code = saved_plan["academicPlan"].get("code")
+                        if saved_code:
+                            from .pdf_engine.code_evidence import demonstration_issue
+
+                            code_issue = demonstration_issue(saved_code["source"])
+                            if code_issue:
+                                raise ValueError(code_issue)
                     except ValueError:
                         # Discard only the invalid assembled plan; retain earlier verified stages.
                         with job.lock:
