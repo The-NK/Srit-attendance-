@@ -515,7 +515,208 @@ def _escape_inner_json_quotes(raw: str) -> str:
     return "".join(out)
 
 
+_REPORT_JSON_TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|[{}\[\],:]|\s+|[^"\s{}\[\],:]+')
+
+def _repair_report_delimiters(text):
+    """Repair misplaced delimiters in a completed report response using its known structure."""
+    if not re.match(r'\s*\{\s*"pages"\s*:\s*\[', text):
+        return None
+    tokens = _REPORT_JSON_TOKEN.findall(text)
+    out = []
+    stack = []  # [delimiter, kind]
+    changes = 0
+
+    def close(n):
+        nonlocal changes
+        for _ in range(n):
+            d = stack.pop()[0]
+            out.append("}" if d == "{" else "]")
+            changes += 1
+
+    history = []
+    pending_key = None
+    for i, t in enumerate(tokens):
+        if t.isspace():
+            out.append(t)
+            continue
+        following = next((x for x in tokens[i+1:] if not x.isspace()), "")
+        if t in "{[":
+            kind = ""
+            if not stack and t == "{":
+                kind = "root"
+            elif pending_key:
+                kind = pending_key
+            elif stack and stack[-1] == ["[", "pages"] and t == "{":
+                kind = "page"
+            elif stack and stack[-1] == ["[", "sections"] and t == "{":
+                kind = "section"
+            elif stack and stack[-1][:2] == ["{", "section"] and t == "{":
+                # A new section began before the preceding section closed.
+                if following == '"heading"':
+                    # Remove preceding comma temporarily.
+                    j = len(out)-1
+                    while j >= 0 and out[j].isspace():
+                        j -= 1
+                    if j >= 0 and out[j] == ",":
+                        out.insert(j, "}")
+                        stack.pop()
+                        changes += 1
+                        kind = "section"
+            elif stack and stack[-1][1] in ("page", "section") and t == "{" and following == '"pageId"':
+                j = len(out)-1
+                while j >= 0 and out[j].isspace():
+                    j -= 1
+                if j >= 0 and out[j] == ",":
+                    additions = ""
+                    while stack and stack[-1][1] != "pages":
+                        d = stack.pop()[0]
+                        additions += "}" if d == "{" else "]"
+                        changes += 1
+                    out.insert(j, additions)
+                    kind = "page"
+            stack.append([t, kind])
+            out.append(t)
+            pending_key = None
+            continue
+
+        if t in "}]":
+            wanted = "{" if t == "}" else "["
+            if stack and stack[-1][0] == wanted:
+                history.append((len(out), list(map(list, stack))))
+                stack.pop()
+                out.append(t)
+            elif stack:
+                idx = next((j for j in range(len(stack)-1, -1, -1) if stack[j][0] == wanted), None)
+                if idx is None:
+                    return None
+                close(len(stack)-1-idx)
+                history.append((len(out), list(map(list, stack))))
+                stack.pop()
+                out.append(t)
+            else:
+                # Extra closing delimiters after a complete root are harmless only
+                # if the remainder consists entirely of closing delimiters.
+                if all(x.isspace() or x in "}]" for x in tokens[i:]):
+                    changes += 1
+                    break
+                return None
+            continue
+
+        if t.startswith('"') and following == ":":
+            key = json.loads(t)
+            if key == "heading" and stack and stack[-1][:2] == ["{", "section"]:
+                if len(stack[-1]) > 2:
+                    j = len(out)-1
+                    while j >= 0 and out[j].isspace():
+                        j -= 1
+                    if j >= 0 and out[j] == ",":
+                        out.insert(j, "}")
+                        out.append("{")
+                        stack[-1] = ["{", "section", "heading"]
+                        changes += 2
+                else:
+                    stack[-1].append("heading")
+            if key in ("diagram", "table", "nodes", "caption"):
+                if stack and stack[-1][1] == "section":
+                    j = len(out)-1
+                    while j >= 0 and out[j].isspace():
+                        j -= 1
+                    if j >= 0 and out[j] == ",":
+                        out.insert(j, "}]")
+                        stack.pop()
+                        stack.pop()
+                        changes += 2
+                elif stack and stack[-1] == ["[", "sections"]:
+                    j = len(out)-1
+                    while j >= 0 and out[j].isspace():
+                        j -= 1
+                    if j >= 0 and out[j] == ",":
+                        out.insert(j, "]")
+                        stack.pop()
+                        changes += 1
+                elif stack and stack[-1][1] in ("pages", "root"):
+                    # Page-level field appeared after the page was closed prematurely.
+                    # Find the most recent closure that closed a page.
+                    target = None
+                    for h in range(len(history)-1, -1, -1):
+                        pos, before = history[h]
+                        if before[-1][1] == "page":
+                            target = h
+                            break
+                    if target is not None:
+                        pos, before = history[target]
+                        between = out[pos:]
+                        if all(x.isspace() or x in "}]," for x in between):
+                            commas = sum(x == "," for x in between)
+                            if commas == 1:
+                                out[pos:] = [","]
+                                stack[:] = [list(x) for x in before]
+                                history[target:] = []
+                                changes += 1
+            out.append(t)
+            pending_key = key
+            continue
+
+        out.append(t)
+        if t != ":":
+            pending_key = None
+
+    if stack or not changes or changes > 12:
+        return None
+
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate JSON key")
+            result[key] = value
+        return result
+
+    try:
+        result = json.loads("".join(out), strict=False, object_pairs_hook=unique)
+    except ValueError:
+        return None
+    return result
+
+def _lost_report_sections(text, parsed):
+    if not isinstance(parsed, dict) or not isinstance(parsed.get("pages"), list):
+        return False
+    tokens = [t for t in _REPORT_JSON_TOKEN.findall(text) if not t.isspace()]
+    written = sum(
+        t == '"heading"' and i + 1 < len(tokens) and tokens[i + 1] == ":"
+        for i, t in enumerate(tokens)
+    )
+
+    def count(value):
+        if isinstance(value, dict):
+            return int("heading" in value) + sum(count(v) for v in value.values())
+        if isinstance(value, list):
+            return sum(count(v) for v in value)
+        return 0
+
+    return written > count(parsed)
+
+
 def _parse_llm_json_lenient(text: str) -> Any:
+    try:
+        parsed = _parse_llm_json_basic(text)
+        if not _lost_report_sections(text or "", parsed):
+            return parsed
+        raise json.JSONDecodeError("Report response overwrote a section", text, 0)
+    except json.JSONDecodeError as original:
+        cleaned = (text or "").lstrip("\ufeff").strip()
+        if cleaned.startswith("```"):
+            cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.S).strip()
+        try:
+            repaired = _repair_report_delimiters(cleaned)
+        except (ValueError, IndexError, RecursionError):
+            repaired = None
+        if repaired is not None and not _lost_report_sections(cleaned, repaired):
+            return repaired
+        raise original
+
+
+def _parse_llm_json_basic(text: str) -> Any:
     """Parse AI JSON reliably, tolerating BOM, markdown fences, leading/trailing prose,
     trailing commas, raw newlines, missing separators, and stray unescaped inner double quotes."""
     cleaned = (text or "").lstrip("\ufeff").strip()

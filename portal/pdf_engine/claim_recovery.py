@@ -67,6 +67,7 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
         blocks for _, _, blocks in candidate["body"]
     ]
     papers, requests, edits = {}, [], []
+    unsupported_rows = []
     for blocks in groups:
         for i, block in enumerate(blocks):
             if block[0] == "p":
@@ -95,12 +96,9 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
                                 for n in re.findall(NUMBER, cell)
                             )
                         ):
-                            # Replace only unsupported entries, never adjacent evidence.
-                            def mark_unknown(match):
-                                pair = number(match[0]), unit(tag[1])
-                                return "Unverified" if pair in missing else match[0]
-
-                            row[col] = re.sub(NUMBER, mark_unknown, cell)
+                            # Remove the whole row so related values do not imply an incomplete result.
+                            if not any(item is row for item in unsupported_rows):
+                                unsupported_rows.append(row)
                         elif quantities(cell) & missing:
                             requests.append(
                                 dict(kind="cell", text=cell, header=rows[0][col])
@@ -153,5 +151,20 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
         for i, block in enumerate(blocks):
             if block[0] == "p":
                 blocks[i] = ("p", "".join(block[1]))
+            elif block[0] == "table":
+                rows = block[1]
+                removed = [row for row in rows[1:] if any(row is item for item in unsupported_rows)]
+                if removed:
+                    retained = [rows[0]] + [
+                        row for row in rows[1:]
+                        if not any(row is item for item in unsupported_rows)
+                    ]
+                    if len(retained) == 1:
+                        # Preserve a qualitative evaluation criterion when every numerical row is unsupported.
+                        retained = [
+                            ["Evaluation criterion", "Proposed assessment"],
+                            ["Subject performance", "Compare documented inputs with the applicable criteria."],
+                        ]
+                    rows[:] = retained
     verify_claims(candidate, notes, teaching)
     plan.update(candidate)
