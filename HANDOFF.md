@@ -2,6 +2,15 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 7
+
+Commit 9b23598 accepts published quantities when the same statement cites the verified source, distinguishes numeric lists in code from citations, requires archival sources to match the main subject, removes rejected sources before writing, and returns recoverable errors for failed AI generation. Commit 917abca accepts correctly rounded calculated values, preserves mathematical functions and Greek letters during cleanup, recognizes verified analysis equations, removes unsupported extra equations, and preserves intermediate precision in displayed calculations.
+
+- python -m pytest -q tests/test_v15_evidence_regressions.py tests/test_v15_academic.py tests/test_v15_integration.py --tb=short --disable-warnings -p no:cacheprovider: 50 passed, 8 subtests passed in 10.93 s.
+- Run 9 (d2da64c): tidal failed after 23.58 s; bloom failed after 46.7 s; lichen completed and rendered in all three styles. The lichen report resumed an older draft and still contains repetition and overly strong statements about controls.
+- Run 10 (9b23598): tidal failed after 26.1 s; bloom failed after 31.08 s because arithmetic repair changed a verified calculation.
+- Run 11 started on 917abca in C:\tmp\srit-v15\run11: tidal, bloom, bayes, dijkstra, enzyme, salt, heat.
+
 ## Milestone 6
 
 Commit d2da64c supports subscript-style calculation symbols and inequality checks, reports specific reasons for unsupported code, preserves verified analysis during planning repairs, separates truss arrows from legends, reduces unused space in flow diagrams, and uses one color for single-series charts. It also numbers case-study results and benefits, names the final seminar page as a conclusion, accepts exact ordered source fragments separated by ellipses, and flags proposed studies that present projected results as findings.
