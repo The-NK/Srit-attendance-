@@ -250,6 +250,21 @@ def verify(root, live, selected=None):
     results = {}
     failures = {}
     with TestClient(app, base_url="http://localhost:8000") as client, ExitStack() as stack:
+        if not live:
+            # Offline fixtures must remain deterministic even when the host has AI credentials.
+            from portal.pdf_engine import planner, subject_review
+
+            async def offline_review(plan, call, ledger=None):
+                return {"status": "unreviewed"}
+
+            async def offline_provider(*args, **kwargs):
+                raise ValueError(
+                    "The AI service is not configured on the server. Use the included Trigonometry example "
+                    "or set GEMINI_API_KEY / OPENAI_API_KEY in server environment variables."
+                )
+
+            stack.enter_context(patch.object(subject_review, "review", offline_review))
+            stack.enter_context(patch.object(planner, "provider_call", offline_provider))
         for kind, key, course, code in jobs:
             fixture = not live and selected is not None and key in EXTRA_CASES
             extra = {}
