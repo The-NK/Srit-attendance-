@@ -815,6 +815,21 @@ def _validate_reviews(answer, requested, sources, d, analysis):
                 block = str(claim.get("block") or "")
                 text = claim.get("claim")
                 basis = claim.get("basis")
+                # Accept a prefixed identifier only when its exact identifier exists in this section.
+                def statement_id(value):
+                    if not isinstance(value, str):
+                        return value
+                    match = re.fullmatch(
+                        r"\s*(?:statement(?:Index)?\s*[:=]\s*)?\[?(\d+\.\d+#\d+)\]?\s*",
+                        value, flags=re.I,
+                    )
+                    if match and match[1] in _statement_index(section):
+                        return match[1]
+                    return value
+
+                text = statement_id(text)
+                if claim.get("statement") not in (None, ""):
+                    claim = dict(claim, statement=statement_id(claim["statement"]))
                 # Some reviewers place the supplied statement identifier in the claim field.
                 # Resolve only an exact identifier from this same section.
                 if (
