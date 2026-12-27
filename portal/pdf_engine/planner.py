@@ -1464,6 +1464,10 @@ def _reconcile_page_sections(
     return out
 
 
+_CODE_TEMPLATE_SLOT = re.compile(r"\{\{\s*[A-Za-z_][\w .-]{0,40}\}\}")
+_F_STRING = re.compile(r"""\b[fF][rR]?(['"])(?:(?!\1).)*\1""")
+
+
 def _clean_code_snippet(raw: Any, raw_label: Any = "") -> Optional[tuple[Any, ...]]:
     """Validate and normalize an optional monospaced code/SQL snippet block."""
     src = str(raw or "").replace("\r\n", "\n").replace("\r", "\n").strip()
@@ -1475,7 +1479,11 @@ def _clean_code_snippet(raw: Any, raw_label: Any = "") -> Optional[tuple[Any, ..
     if not src:
         return None
     low = src.lower()
-    if any(tok in low for tok in ("{{", "}}", "[insert", "[placeholder", "lorem ipsum", "verify edition")):
+    # Nested literals such as {"D": {}} legitimately end in braces, and f-strings escape braces
+    # by doubling them; only template slots elsewhere are placeholders.
+    if _CODE_TEMPLATE_SLOT.search(_F_STRING.sub("", src)) or any(
+        tok in low for tok in ("[insert", "[placeholder", "lorem ipsum", "verify edition")
+    ):
         raise ValueError("Placeholder text detected inside code snippet.")
     if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", src):
         raise ValueError("Invalid control character in code snippet.")
