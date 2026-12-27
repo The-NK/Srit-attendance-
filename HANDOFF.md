@@ -1,3 +1,38 @@
+# SRIT V15 Elite — academic quality and release gate (in progress)
+
+Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
+
+## Milestone 1
+
+Commit `38b16db` adds prewriting objectives, a verified research ledger, multi-step calculations, truss analysis and diagrams, independent report review with targeted repairs, presentation and assistant claim checks, and an explicit seminar exhibit-page policy.
+
+Commands and results:
+
+- `python -m pytest -q tests/test_v15_academic.py tests/test_ppt_reliability.py tests/test_pdf_contracts.py::test_ai_min_max_page_boundaries_and_overflow_repair --tb=short --disable-warnings -p no:cacheprovider`: 56 passed, 5 subtests passed.
+- `python -m pytest -q tests/test_v15_academic.py --tb=short --disable-warnings -p no:cacheprovider`: 31 passed, 5 subtests passed after adding chart recovery.
+- `node --check static/tools/assignments.js`: passed.
+- Existing tests retain coverage of the previous pipeline through `tests/legacy_pipeline.py`; `tests/test_v15_academic.py` enables V15.
+
+Live attempts, all for the 17-page steel truss bridge:
+
+| Attempt | Time | Result |
+| --- | --- | --- |
+| `C:\tmp\srit-v15\run1` | 69.26 s | Failed: the planning model omitted the required truss analysis. Planning now retains valid objectives and repairs only the missing analysis. |
+| `C:\tmp\srit-v15\run2` | 83.39 s | Failed: a chart based on calculated member forces lacked supporting prose on its page. Charts can now be rebuilt from verified analysis. The outline also initially rejected a verified 45 kN force; outline verification now receives the calculated analysis. |
+| `C:\tmp\srit-v15\run3` | — | Started from 21 saved checkpoints. |
+
+Google Search grounding returned quota errors, and some Gemini models timed out or returned 503.
+
+## Next step
+
+Check `C:\tmp\srit-v15\run3\run.log`. The resumable runner is `python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- <new-output-directory> <cases>`; it stores per-case checkpoints in `C:\tmp\srit-v15\checkpoints`. After the bridge passes, run the four existing live cases and unseen topics, then presentations and the assistant.
+
+## Remaining limitations
+
+Full live acceptance, visual auditing, full regression testing and CI for V15 have not been completed. No V15 report has yet passed the complete live pipeline.
+
+---
+
 # SRIT V14 Elite — live verification
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Nothing has been merged or deployed. `GEMINI_API_KEY` was available in the process environment and was used for live generation; its value was not printed. Live generation now works across all three report types and all three PDF styles. The reports still require academic editing before submission, so this verification does not establish an ELITE or 10/10 rating.
