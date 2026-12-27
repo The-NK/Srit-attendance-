@@ -2996,6 +2996,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
     if issues:
         raise ValueError(issues[0])
     if prewriting is not None:
+        from .analysis_chain import validate_plan_tables
+
+        validate_plan_tables(plan, analysis)
         plan["academicPlan"] = {
             key: copy.deepcopy(prewriting[key])
             for key in (

@@ -182,6 +182,50 @@ class ChartRecoveryTests(unittest.TestCase):
         check_chart(fig[3], text, analysis_chain.evidence_text(analysis))
 
 
+class TableProvenanceTests(unittest.TestCase):
+    def test_verified_table_values_are_accepted_as_evidence(self):
+        from portal.pdf_engine.provenance import verify_claims
+
+        result = analysis_chain.solve(TRUSS)
+        contract = {"analysisSpec": TRUSS}
+        plan = {
+            "abstract": [],
+            "body": [["Analysis", "", [
+                ["table", copy.deepcopy(result["table"]["rows"]), [0.25] * 4, result["table"]["title"]]
+            ]]],
+        }
+        token = evidence.active.set(contract)
+        try:
+            verify_claims(plan, "", "")
+            plan["body"][0][2][0][1][1][2] = "999"
+            with self.assertRaises(ValueError):
+                verify_claims(plan, "", "")
+        finally:
+            evidence.active.reset(token)
+
+    def test_removing_unsupported_table_rows_preserves_columns(self):
+        from portal.pdf_engine.claim_recovery import verify_generated
+        from portal.pdf_engine.report import Report
+
+        plan = {
+            "abstract": [],
+            "body": [["Analysis", "", [[
+                "table",
+                [["Item", "Length (m)", "Force (kN)", "State"], ["AB", "987", "654", "Tension"]],
+                [0.25] * 4, "Unsupported table",
+            ]]]],
+        }
+        plan["body"][0][2][0] = tuple(plan["body"][0][2][0])
+
+        async def call(*args):
+            return {"replacements": []}
+
+        asyncio.run(verify_generated(plan, "", "", [], "", call))
+        table = plan["body"][0][2][0]
+        self.assertTrue(all(len(row) == len(table[2]) for row in table[1]))
+        Report.table_widths(table[1], table[2])
+
+
 class PlanningTests(unittest.TestCase):
     def test_pipeline_is_enabled_by_default(self):
         with patch.dict(os.environ, {}, clear=False):

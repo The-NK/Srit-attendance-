@@ -447,6 +447,47 @@ def chart_sentence(series):
     return f"The illustrative chart compares calculated values: {values}."
 
 
+def table_quantities(result):
+    """Express every numeric result with its unit for provenance checks."""
+    if not result:
+        return ""
+    out = []
+    if result["type"] == "truss":
+        for member in result["members"]:
+            out.append(f'Member {member["member"]} length: {fmt(member["length"])} m.')
+            out.append(f'Member {member["member"]} axial force: {fmt(abs(member["force"]))} kN.')
+        for name, joint in result["joints"].items():
+            out.append(f"Joint {name}: x = {fmt(joint['x'])} m; y = {fmt(joint['y'])} m.")
+    else:
+        for row in result["inputs"] + result["steps"]:
+            if row["unit"] != "1":
+                out.append(f'{row["symbol"]}: {quantity_text(row["value"], row["unit"])}.')
+    return " ".join(out)
+
+
+def normalized_rows(rows):
+    return [[" ".join(str(cell).split()) for cell in row] for row in rows]
+
+
+def validate_plan_tables(plan, result):
+    """Reject malformed tables and missing or altered server-computed results."""
+    from .report import Report
+
+    found = False
+    groups = [plan.get("abstract", [])] + [blocks for _, _, blocks in plan.get("body", [])]
+    for blocks in groups:
+        for block in blocks:
+            if block[0] != "table":
+                continue
+            Report.table_widths(block[1], block[2] if len(block) > 2 else None)
+            if result and len(block) > 3 and block[3] == result["table"]["title"]:
+                if normalized_rows(block[1]) != normalized_rows(result["table"]["rows"]):
+                    raise ValueError("The verified analysis table was altered.")
+                found = True
+    if result and not found:
+        raise ValueError("The verified analysis table is missing.")
+
+
 def evidence_text(result):
     if not result:
         return ""

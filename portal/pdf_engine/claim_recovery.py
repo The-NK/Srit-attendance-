@@ -165,6 +165,26 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
                             ["Evaluation criterion", "Proposed assessment"],
                             ["Subject performance", "Compare documented inputs with the applicable criteria."],
                         ]
+                        if len(block) > 2:
+                            blocks[i] = (block[0], rows, [0.35, 0.65], *block[3:])
                     rows[:] = retained
+    from . import evidence
+
+    contract = evidence.active.get() or evidence.trusted(plan.get("evidenceContract"))
+    if contract and contract.get("analysisSpec"):
+        from .analysis_chain import normalized_rows, solve
+
+        expected = solve(contract["analysisSpec"])["table"]
+        original_groups = [plan.get("abstract", [])] + [b for _, _, b in plan["body"]]
+        for before, after in zip(original_groups, groups):
+            for old, new in zip(before, after):
+                if (
+                    old[0] == "table" and len(old) > 3 and old[3] == expected["title"]
+                    and normalized_rows(old[1]) == normalized_rows(expected["rows"])
+                    and normalized_rows(new[1]) != normalized_rows(old[1])
+                ):
+                    raise ValueError(
+                        "The verified analysis table could not be preserved. Retry to continue."
+                    )
     verify_claims(candidate, notes, teaching)
     plan.update(candidate)

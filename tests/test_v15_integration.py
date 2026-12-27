@@ -1,0 +1,136 @@
+"""Offline integration coverage for the default V15 report route."""
+
+import io
+import json
+
+import pymupdf
+import pytest
+
+from tests.test_pdf_contracts import _create_and_fill, _mock_ai_provider
+
+
+@pytest.mark.parametrize("kind,total", [("caseStudy", 6), ("seminar", 9)])
+def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, total):
+    from portal.pdf_engine import planner, research_ledger
+
+    calls = []
+
+    async def research(d, sources, reading, disciplines):
+        entries = []
+        for i, (title, url) in enumerate(sources, 1):
+            entries.append(dict(
+                citation=i, title=title, url=url, authors=[], year=None, doi="",
+                metadataStatus="retrieved", evidenceScope="retrieved passage",
+                passage="Surveying uses measured baselines and elevation angles to calculate heights.",
+                limitation="Use only the statements established by the supplied passage.",
+                issues=[],
+            ))
+        return dict(
+            sources=list(sources),
+            reading=" ".join(
+                f'Source [{e["citation"]}] (retrieved passage): {e["passage"]}' for e in entries
+            ),
+            entries=entries, excluded=[], limitations=[],
+        )
+
+    async def provider(instruction, payload, search=False):
+        calls.append(instruction[:60])
+        if instruction.startswith("ACADEMIC PREWRITING PLAN"):
+            return {
+                "researchQuestion": "How do surveying measurements determine elevation?",
+                "objectives": ["Explain how baseline and angle measurements determine height."],
+                "method": "Interpret surveying measurements and their limitations.",
+                "sections": [
+                    {
+                        "id": s["id"], "heading": "Surveying measurements",
+                        "objective": f'Describe surveying measurement procedure {s["id"]} and its purpose.',
+                        "sources": [1], "example": "",
+                    }
+                    for s in payload["sections"]
+                ],
+                "sourceUse": [],
+                "limitations": [],
+                "analysis": {
+                    "type": "chain",
+                    "assumptions": "Level ground and a stationary instrument.",
+                    "inputs": {
+                        "d": {"value": 50, "unit": "m", "meaning": "horizontal distance"},
+                        "e": {"value": 1.5, "unit": "m", "meaning": "instrument height"},
+                    },
+                    "steps": [
+                        {"symbol": "h", "label": "Rise", "expression": "d * 0.5774", "unit": "m"},
+                        {"symbol": "H", "label": "Total height", "expression": "h + e", "unit": "m"},
+                    ],
+                },
+                "code": None,
+            }
+        if instruction.startswith("INDEPENDENT ACADEMIC REVIEW"):
+            reviews = {}
+            for sid, section in payload["sections"].items():
+                claims = []
+                for block, content in section["blocks"].items():
+                    text = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False)
+                    import re
+
+                    cited = {
+                        n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", text)
+                        for n in re.findall(r"\d+", group)
+                    } if isinstance(content, str) else set()
+                    if cited:
+                        for n in sorted(cited):
+                            claims.append(dict(
+                                block=block, claim=text, basis="published", citation=int(n),
+                                quote=payload["sources"][n]["passage"],
+                            ))
+                    elif not claims:
+                        claims.append(dict(block=block, claim=text, basis="illustrative"))
+                reviews[sid] = dict(
+                    verdict="pass", assessment="Synthetic review for route integration testing.",
+                    claims=claims, findings=[],
+                )
+            return {"reviews": reviews}
+        if instruction.startswith("TARGETED ACADEMIC REPAIR"):
+            changes = {}
+            for finding in payload["findings"]:
+                key = finding["block"]
+                original = changes.get(key, payload["blocks"].get(key))
+                if finding["category"] == "repetition" and isinstance(original, str):
+                    # Remove only the repeated synthetic sentence when other content remains.
+                    remaining = original.replace(finding["evidence"], "").strip()
+                    if remaining:
+                        changes[key] = remaining
+            return {"changes": changes}
+        return await _mock_ai_provider(instruction, payload, search=search)
+
+    monkeypatch.setattr(research_ledger, "build", research)
+    monkeypatch.setattr(planner, "provider_call", provider)
+    did = _create_and_fill(
+        client, kind, contentSource="ai", inputMode="topic", topicInput="Trigonometry",
+        notes="Assume 50 m horizontal distance, 28.87 m rise and 1.50 m instrument height.",
+        totalPages=total,
+    )
+    from portal import routes_assignments
+
+    monkeypatch.setattr(
+        routes_assignments, "get_ai_provider_status",
+        lambda: {"configured": True, "provider": "gemini"},
+    )
+    response = client.post(
+        f"/api/tools/assignments/drafts/{did}/render-pdf",
+        json={"action": "generate", "style": "modern", "includeAll": True},
+    )
+    assert any(c.startswith("ACADEMIC PREWRITING PLAN") for c in calls), response.text
+    assert any(c.startswith("INDEPENDENT ACADEMIC REVIEW") for c in calls), response.text
+    assert response.status_code == 200, response.text
+    data = response.json()
+    assert data["qa"]["academicReview"]["status"] == "passed"
+    assert data["reportPlan"]["academicPlan"]["version"] == 15
+    assert data["pagination"]["totalPages"] == total
+    for variant in data["variants"].values():
+        binary = client.get(variant["downloadUrl"]).content
+        assert binary == client.get(variant["openUrl"]).content
+        with pymupdf.open(stream=binary, filetype="pdf") as doc:
+            assert len(doc) == total
+            for page in doc:
+                for font in page.get_fonts(full=True):
+                    assert doc.extract_font(font[0])[3], font

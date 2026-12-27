@@ -1774,6 +1774,20 @@ async def _render_impl(
                 verify_example_edits(plan, build_offline_example(d))
             used_ai = False
         else:
+            job = checkpoints.current.get()
+            if job is not None and d["source"] == "ai":
+                saved_plan = job.get("validated_plan")
+                if isinstance(saved_plan, dict) and saved_plan.get("academicPlan"):
+                    from .pdf_engine.analysis_chain import validate_plan_tables
+
+                    try:
+                        validate_plan_tables(saved_plan, saved_plan["academicPlan"].get("analysis"))
+                    except ValueError:
+                        # Discard only the invalid assembled plan; retain earlier verified stages.
+                        with job.lock:
+                            job.data.pop("validated_plan", None)
+                            job.data.pop("independent-review-unresolved-v15", None)
+                            job.save()
             plan = await checkpoints.stage("validated_plan", build_plan_async, d, progress_cb=_emit)
             used_ai = d["source"] == "ai"
             if used_ai:

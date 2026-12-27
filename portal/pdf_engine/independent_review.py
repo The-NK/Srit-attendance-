@@ -332,14 +332,17 @@ def deterministic(plan, d, sources, analysis):
         # Display normalization may change exponent notation; compare normalized notation.
         from .display_consistency import display_notation
 
-        normalized_present = {display_notation(p) for p in present}
+        def canonical(value):
+            return " ".join(display_notation(str(value)).split())
+
+        normalized_present = {canonical(p) for p in present}
         missing = any(
-            display_notation(clean_soft(p, p, kind=kind)) not in normalized_present
+            canonical(clean_soft(p, p, kind=kind)) not in normalized_present
             for p in analysis["paragraphs"]
         )
         table_missing = not any(
-            [[display_notation(str(c)) for c in row] for row in table]
-            == [[display_notation(str(c)) for c in row] for row in analysis["table"]["rows"]]
+            [[canonical(c) for c in row] for row in table]
+            == [[canonical(c) for c in row] for row in analysis["table"]["rows"]]
             for table in tables
         )
         if (missing or table_missing) and inventory:
@@ -580,8 +583,11 @@ def protected_blocks(plan, analysis):
     protected = set()
     if not analysis:
         return protected
-    from .display_consistency import display_notation
+    from .display_consistency import display_notation as notation
     from .planner import clean_soft
+
+    def display_notation(value):
+        return " ".join(notation(str(value)).split())
 
     paragraphs = {
         display_notation(clean_soft(p, p)) for p in analysis["paragraphs"]

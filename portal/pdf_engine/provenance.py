@@ -197,10 +197,11 @@ def verify_claims(plan, notes, teaching=""):
 
     contract = active.get() or trusted(plan.get("evidenceContract"))
     if contract and contract.get("analysisSpec"):
-        from .analysis_chain import evidence_text, solve
+        from .analysis_chain import evidence_text, solve, table_quantities
 
         # Recompute the signed specification instead of trusting stored numerical results.
-        checked = evidence_text(solve(contract["analysisSpec"]))
+        checked_result = solve(contract["analysisSpec"])
+        checked = evidence_text(checked_result) + "\n" + table_quantities(checked_result)
         teaching = (teaching + "\n" + checked).strip()
     user_values = quantities(notes)
     teaching_values = quantities(teaching)

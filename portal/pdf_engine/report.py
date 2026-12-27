@@ -271,7 +271,10 @@ class Report:
 
     def __init__(self, d, total, template: Optional[dict[str, Any]] = None):
         self.file = io.BytesIO()
-        self.c = Canvas(self.file, pagesize=A4, pageCompression=1, invariant=1)
+        self.c = Canvas(
+            self.file, pagesize=A4, pageCompression=1, invariant=1,
+            initialFontName="Sans", initialFontSize=10, initialLeading=12,
+        )
         self.d = d
         self.total = total
         self.p = 0
