@@ -823,7 +823,7 @@ async def provider_call(instruction: str, payload: Any, search: bool = False, ti
             try:
                 return await _call_llm_json(instruction, encoded, timeout=timeout)
             except AIProviderError as exc:
-                if exc.code not in ("AI_RATE_LIMIT", "AI_HIGH_DEMAND", "AI_UNAVAILABLE", "AI_TIMEOUT", "AI_NETWORK") or attempt == 4:
+                if exc.code not in ("AI_RATE_LIMIT", "AI_HIGH_DEMAND", "AI_UNAVAILABLE", "AI_TIMEOUT", "AI_NETWORK", "AI_INVALID_SCHEMA") or attempt == 4:
                     raise
                 from portal import ai_provider
 

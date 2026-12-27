@@ -69,9 +69,11 @@ def test_probe():
         for delay in (60, 120, 300, 300):
             h = router.health[MODELS[0]]
             h.cooldown_until = 0
+            router.recent_failures.clear()
             await run(router, AsyncMock(side_effect=[response(503), response(200)]))
             assert h.cooldown_until - time.monotonic() == pytest.approx(delay, abs=1)
         h.cooldown_until = 0
+        router.recent_failures.clear()
 
         async def ok(*args):
             await asyncio.sleep(0)
@@ -87,7 +89,8 @@ def test_probe():
 def test_cap_and_discovery(monkeypatch):
     post = AsyncMock(return_value=response(503))
     asyncio.run(run(Router(), post))
-    assert post.await_count == 3
+    # Each supported model is tried at most once during an outage.
+    assert post.await_count == len(MODELS)
     get = AsyncMock(
         return_value=httpx.Response(
             200,

@@ -163,7 +163,9 @@ def _with_fast_thinking_config(model: str, body: dict[str, Any]) -> dict[str, An
     out = dict(body)
     gen_cfg = dict(out.get("generationConfig") or {})
     if "thinkingConfig" not in gen_cfg:
-        if "helium" in m_low or ("gemini-3" in m_low and "pro" not in m_low):
+        if m_low in ("gemini-3.7-flash", "gemini-3.8-flash"):
+            gen_cfg["thinkingConfig"] = {"thinkingLevel": "LOW"}
+        elif "helium" in m_low or ("gemini-3" in m_low and "pro" not in m_low):
             gen_cfg["thinkingConfig"] = {"thinkingLevel": "MINIMAL"}
         elif any(tok in m_low for tok in ("gemini-3", "gemini-4", "neon", "hydrogen", "argon", "carbon")):
             gen_cfg["thinkingConfig"] = {"thinkingLevel": "LOW"}
@@ -806,7 +808,11 @@ async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], 
                     resp, _gw, _m, _k = await _call_gemini_resilient(
                         client, body, total_budget=search_budget
                     )
-                    if resp is not None and resp.status_code in (403, 429):
+                    grounding_limited = any(
+                        h.rate_limited and h.cooldown_until > time.monotonic()
+                        for h in grounding_router.health.values()
+                    )
+                    if grounding_limited or (resp is not None and resp.status_code in (403, 429)):
                         _grounding_unavailable_until = time.monotonic() + 300
                     if resp is not None and resp.status_code == 200:
                         data = resp.json()

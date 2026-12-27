@@ -9,6 +9,8 @@ MODELS = (
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
     "gemini-3-flash-preview",
+    "gemini-3.5-flash",
+    "gemini-3.1-flash-lite",
     "gemini-2.5-flash",
 
 )
@@ -90,6 +92,7 @@ class Router:
         self.allowed = set(MODELS)
         self.expires = 0
         self.gateway = None
+        self.recent_failures = {}
 
     async def discover(self, base, key):
         if time.monotonic() < self.expires:
@@ -141,10 +144,21 @@ class Router:
         last = (None, "", "", keys[0])
         count = 0
         route = self.gateway if self.gateway in gateways else gateways[0]
-        for model in sorted(
-            self.allowed,
-            key=lambda m: (MODELS.index(m), -self.health[m].last_success_at),
-        ):
+        now = time.monotonic()
+
+        def priority(model):
+            # Avoid immediately returning to a model that recently failed while
+            # another model is known to be working.
+            failed = self.recent_failures.get(model, 0)
+            alternatives = any(
+                m != model and self.health[m].healthy and self.health[m].last_success_at
+                and self.health[m].cooldown_until <= now
+                for m in self.allowed
+            )
+            deferred = bool(failed and now - failed < 300 and alternatives)
+            return (1 if deferred else 0, MODELS.index(model))
+
+        for model in sorted(self.allowed, key=priority):
             h = self.health[model]
             if h.probing or h.cooldown_until > time.monotonic():
                 continue
@@ -172,6 +186,7 @@ class Router:
                                 continue_to_next = True
                             break
                         self.health[model] = Health(last_success_at=time.monotonic())
+                        self.recent_failures.pop(model, None)
                         self.gateway = (gw, base)
                         return last
                     error(r, key)
@@ -182,6 +197,11 @@ class Router:
                         route = gateways[1] if route == gateways[0] else gateways[0]
                     if code == 400:
                         fixed = sanitize(model, payload)
+                        if "thinking level" in r.text.lower() and "not supported" in r.text.lower():
+                            fixed = copy.deepcopy(payload)
+                            fixed.setdefault("generationConfig", {})["thinkingConfig"] = {"thinkingLevel": "LOW"}
+                            if fixed == payload:
+                                fixed = sanitize(model, payload)
                         if (
                             not attempt
                             and fixed != payload
@@ -201,18 +221,32 @@ class Router:
                         self.allowed.discard(model)
                         delay = 3600
                     break
+            except asyncio.CancelledError:
+                # The enclosing deadline expired while this model was responding.
+                if self.health[model] is h:
+                    h.healthy = False
+                    h.consecutive_failures += 1
+                    h.cooldown_until = time.monotonic() + 60
+                    self.recent_failures[model] = time.monotonic()
+                raise
             except (httpx.HTTPError, TimeoutError):
                 last = (None, gw, model, key)
                 log.warning("Network failure for %s", model)
             finally:
                 h.probing = False
             if continue_to_next:
+                if not body.get("tools"):
+                    count -= 1
                 continue
             # Quota rejections and retired models should not prevent trying the
             # remaining supported models. The outer request deadline still applies.
             response = last[0]
-            if response is not None and response.status_code in (404, 429):
+            if response is not None and (
+                response.status_code == 404
+                or (response.status_code in (429, 503) and not body.get("tools"))
+            ):
                 count -= 1
+            self.recent_failures[model] = time.monotonic()
             if self.health[model] is h and (probe or h.healthy):
                 h.healthy = False
                 h.consecutive_failures += 1
