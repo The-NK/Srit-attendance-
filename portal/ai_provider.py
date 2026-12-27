@@ -319,7 +319,11 @@ async def _call_gemini_resilient(
     async def post(base, model, key, payload):
         return await _post_gemini_generate(client, base, model, key, payload)
 
-    result = await asyncio.wait_for(router.run(_order_keys_round_robin(keys), gateways, body, post, _with_fast_thinking_config), min(total_budget, 60))
+    validate = _valid_gemini_object if body.get("generationConfig", {}).get("responseMimeType") == "application/json" else None
+    result = await asyncio.wait_for(
+        router.run(_order_keys_round_robin(keys), gateways, body, post, _with_fast_thinking_config, validate=validate),
+        min(total_budget, 60),
+    )
     return result
 
 
@@ -424,24 +428,56 @@ def _parse_llm_json_lenient(text: str) -> Any:
         return json.loads(cleaned)
     except json.JSONDecodeError:
         pass
-    # Extract outermost JSON object
+    # Never salvage a nested object from a truncated array or incomplete root.
     start = cleaned.find("{")
     end = cleaned.rfind("}")
-    candidate = cleaned[start : end + 1] if (start != -1 and end > start) else cleaned
-    candidate = re.sub(r",\s*([}\]])", r"\1", candidate)
+    candidate = cleaned
+    if start >= 0 and end > start and "[" not in cleaned[:start]:
+        candidate = cleaned[start:end+1]
+    # Strip trailing commas only outside strings, including escaped quotes.
+    candidate = re.sub(r'"(?:[^"\\]|\\.)*"|,(?=\s*[}\]])',
+                       lambda m: "" if m[0] == "," else m[0], candidate, flags=re.S)
+    for _ in range(4):
+        try:
+            return json.loads(candidate, strict=False)
+        except json.JSONDecodeError as err:
+            if err.msg != "Expecting ',' delimiter":
+                raise
+            left = candidate[:err.pos].rstrip()
+            right = candidate[err.pos:]
+            # Insert a separator only at a decoder-confirmed field or container boundary.
+            if re.match(r'"[^"\\]+?"\s*:', right) or (
+                left.endswith(("}", "]")) and right.startswith(("{", "["))
+            ):
+                candidate = left + "," + right
+                continue
+            if right.startswith('"') and left.endswith('"'):
+                raise
+            return json.loads(_escape_inner_json_quotes(candidate), strict=False)
+    return json.loads(candidate, strict=False)
+
+
+def _gemini_object(response):
+    data = response.json()
+    if not isinstance(data, dict):
+        raise ValueError("Missing provider envelope")
+    candidates = data.get("candidates")
+    if not isinstance(candidates, list) or not candidates or not isinstance(candidates[0], dict):
+        raise ValueError("Missing candidate")
+    if candidates[0].get("finishReason") not in (None, "STOP"):
+        raise ValueError("Incomplete candidate")
+    parsed = _parse_llm_json_lenient(_extract_gemini_text(data))
+    if not isinstance(parsed, dict) or not parsed:
+        raise ValueError("Missing JSON object")
+    return parsed
+
+
+def _valid_gemini_object(response):
     try:
-        return json.loads(candidate, strict=False)
-    except json.JSONDecodeError:
-        pass
-    # Escape literal unescaped newlines inside quoted strings
-    repaired_nl = re.sub(r'(?<!\\)\r?\n', r'\\n', candidate)
-    try:
-        return json.loads(repaired_nl, strict=False)
-    except json.JSONDecodeError:
-        pass
-    # Final recovery: escape unescaped inner double quotes inside JSON string values
-    repaired_q = _escape_inner_json_quotes(candidate)
-    return json.loads(repaired_q, strict=False)
+        _gemini_object(response)
+        return True
+    except (ValueError, RecursionError):
+        return False
 
 
 async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 60.0):
@@ -477,7 +513,6 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
         )
 
     total_budget = min(60.0, float(timeout))
-    last_json_err: Optional[Exception] = None
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(25, connect=5)) as client:
             providers_order = [provider]
@@ -499,9 +534,14 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                         client, body, total_budget=total_budget
                     )
                     if resp is not None and resp.status_code == 200:
-                        text = _extract_gemini_text(resp.json())
-                        last_error = None
-                        break
+                        try:
+                            return _gemini_object(resp)
+                        except (ValueError, RecursionError):
+                            last_error = AIProviderError(
+                                "The AI returned an incomplete section. Click Generate again to resume.",
+                                "AI_INVALID_SCHEMA", 502,
+                            )
+                            continue
                     if resp is None:
                         last_error = AIProviderError(
                             router.availability_message(),
@@ -569,12 +609,11 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
 
             try:
                 parsed = _parse_llm_json_lenient(text)
-                if isinstance(parsed, dict):
+                if isinstance(parsed, dict) and parsed:
                     return parsed
-                last_json_err = ValueError("AI output must be a JSON object.")
-            except json.JSONDecodeError as e:
-                last_json_err = e
-            raise AIProviderError(f"AI provider returned malformed JSON: {last_json_err}", "AI_INVALID_SCHEMA", 502)
+            except (json.JSONDecodeError, RecursionError):
+                pass
+            raise AIProviderError("The AI returned an incomplete section. Click Generate again to resume.", "AI_INVALID_SCHEMA", 502)
     except AIProviderError:
         raise
     except httpx.TimeoutException:

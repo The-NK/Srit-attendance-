@@ -107,7 +107,7 @@ class Router:
             return f"Gemini models are temporarily unavailable. The next retry window opens in {wait} seconds."
         return "Gemini did not complete this request. Please retry to resume generation."
 
-    async def run(self, keys, gateways, body, post, tune):
+    async def run(self, keys, gateways, body, post, tune, *, validate=None):
         last = (None, "", "", keys[0])
         count = 0
         route = self.gateway if self.gateway in gateways else gateways[0]
@@ -126,6 +126,7 @@ class Router:
             probe = not h.healthy
             h.probing = probe
             payload = tune(model, body)
+            continue_to_next = False
             delay = None
             try:
                 for attempt in range(2):
@@ -133,6 +134,13 @@ class Router:
                     last = (r, gw, model, key)
                     code = r.status_code
                     if code == 200:
+                        if validate is not None and not validate(r):
+                            log.warning("Incomplete structured response from %s", model)
+                            # A single bad completion is request-specific. Try the next
+                            # model without cooling down healthy models for other jobs.
+                            if not probe:
+                                continue_to_next = True
+                            break
                         self.health[model] = Health(last_success_at=time.monotonic())
                         self.gateway = (gw, base)
                         return last
@@ -181,6 +189,8 @@ class Router:
                 log.warning("Network failure for %s", model)
             finally:
                 h.probing = False
+            if continue_to_next:
+                continue
             if self.health[model] is h and (probe or h.healthy):
                 h.healthy = False
                 h.consecutive_failures += 1
