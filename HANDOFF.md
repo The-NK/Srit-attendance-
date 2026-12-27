@@ -2,6 +2,14 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 19
+
+Commit `8b88145` resolves reviewer references such as `statement:2.1#1` to the exact statement in the same section, preserving the reviewer's findings.
+
+- Run 14 (`078b7ed`, `C:\tmp\srit-v15\run14`): heat failed after 288.67 s because independent review remained incomplete. The retry response prefixed statement identifiers with `statement:`.
+- `python -m pytest -q tests/test_v15_review_identifiers.py tests/test_v15_review_consistency.py tests/test_v15_academic.py --disable-warnings --tb=short -p no:cacheprovider`: 49 passed, 5 subtests passed.
+- Next: finish run 14 and retry failed cases from checkpoints. Live presentation and assistant checks remain.
+
 ## Milestone 18
 
 Commit `f208b67` reduces scorecard ratings when the independent review records content defects. The offline export audit also reruns current deterministic checks and includes newly detected defects.
