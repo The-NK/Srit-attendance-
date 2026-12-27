@@ -2,6 +2,15 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 11
+
+Commit `32882f8` supports natural and binary logarithms, parenthesized compound units and Celsius input conversion, combines intermediate calculations when an analysis exceeds five steps, removes the redundant parent heading in case studies, removes an unsupported sentence when its repair fails and other sentences remain, and expands reviewer excerpts containing ellipses into the exact contiguous report text.
+
+- Run 13 (`a68a8a1`, `C:\tmp\srit-v15\run13`) failed for all seven attempted cases: tidal 110.92 s and salt 69.7 s (incomplete review), bloom 113.0 s (Gemini unavailable), bayes 88.79 s (orphaned heading), dijkstra 8.39 s (unsupported logarithm), enzyme 37.86 s (claim repair), heat 14.86 s (compound units).
+- `python -m pytest -q tests/test_v15_compound_analysis.py tests/test_v15_logarithms.py tests/test_claim_recovery.py tests/test_v15_integration.py tests/test_v15_review_consistency.py tests/test_v15_notation_units.py tests/test_v15_academic.py`: 76 passed, 1 failed because removing a middle sentence left a double space; 5 subtests passed.
+- After fixing that spacing, `python -m pytest -q tests/test_v15_compound_analysis.py tests/test_claim_recovery.py -p no:warnings`: 18 passed.
+- Next: resume the live matrix in `C:\tmp\srit-v15\run14`. The saved salt history draft contains repetitive prose and an unrelated discussion of salt fortification. Earlier bridge, printing and lichen reports also need content reassessment. Live presentation and assistant checks remain.
+
 ## Milestone 10
 
 Commit `57d9d89` replaces the trigonometry example's chapter title during planning for other subjects, uses planned subject-specific subsection headings, repairs specialized headings that do not match their sections, accepts exact statement identifiers returned in the reviewer's claim field, and treats reviewer findings about missing source support as major.
