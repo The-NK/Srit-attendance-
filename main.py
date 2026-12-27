@@ -397,6 +397,37 @@ def get_memory_rss_mb() -> float:
     except OSError:
         pass
     if resource is None:
+        if os.name == "nt":
+            try:
+                import ctypes
+                from ctypes import wintypes
+
+                class ProcessMemoryCounters(ctypes.Structure):
+                    _fields_ = [
+                        ("cb", wintypes.DWORD),
+                        ("PageFaultCount", wintypes.DWORD),
+                        ("PeakWorkingSetSize", ctypes.c_size_t),
+                        ("WorkingSetSize", ctypes.c_size_t),
+                        ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                        ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                        ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                        ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                        ("PagefileUsage", ctypes.c_size_t),
+                        ("PeakPagefileUsage", ctypes.c_size_t),
+                    ]
+
+                counters = ProcessMemoryCounters()
+                counters.cb = ctypes.sizeof(counters)
+                kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+                kernel.GetCurrentProcess.restype = wintypes.HANDLE
+                psapi = ctypes.WinDLL("psapi", use_last_error=True)
+                psapi.GetProcessMemoryInfo.argtypes = [
+                    wintypes.HANDLE, ctypes.POINTER(ProcessMemoryCounters), wintypes.DWORD,
+                ]
+                if psapi.GetProcessMemoryInfo(kernel.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+                    return round(counters.WorkingSetSize / (1024 * 1024), 2)
+            except (OSError, AttributeError, ValueError):
+                pass
         return 0.0
     usage_kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return round(usage_kb / 1024.0, 2)
