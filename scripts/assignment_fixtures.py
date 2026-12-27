@@ -92,7 +92,7 @@ TOPICS = {
                 "A three-phase supply produces a rotating magnetic field in the stator of an induction motor. The field induces currents in the rotor, and interaction between those currents and the field produces torque. The rotor must turn at a different speed from the field for sustained motoring torque to develop [1].",
                 "Synchronous speed depends on supply frequency f and the number of poles P. Increasing the number of poles lowers the synchronous speed at a given frequency. This relationship provides the starting point for selecting a motor for a driven load."]),
             ("Illustrative operating point", [
-                "Consider an illustrative four-pole induction motor supplied at 50 Hz and running at 1450 rpm. The synchronous speed is Ns = 120 × 50 / 4 = 1500 rpm. The slip is s = (1500 − 1450) / 1500 = 3.33%, and the rotor frequency is approximately 1.67 Hz.",
+                "Consider an illustrative four-pole induction motor supplied at 50 Hz and running at 1450 rpm. The synchronous speed is Ns = 120 × 50 / 4 = 1500 rpm. The slip is s = (1500 − 1450) / 1500 × 100 = 3.33%, and the rotor frequency is approximately 1.67 Hz.",
                 "These values are educational assumptions rather than measurements from a machine. Slip is dimensionless when expressed as a fraction. At standstill the slip equals unity, whereas a rotor approaching synchronous speed has a slip approaching zero."]),
             ("Starting methods", [
                 "A soft starter reduces the voltage applied during startup. At fixed frequency and unchanged impedance, an illustrative supply at 70% of rated voltage gives approximately 49% of the full-voltage starting torque. The reduction in current therefore comes with a reduction in available accelerating torque.",
@@ -209,7 +209,7 @@ TOPICS = {
         equations=["A v = λ v", "det(A − λ I) = 0"],
         nodes=["Form matrix", "Find polynomial", "Solve vectors", "Check products"],
         table=[["Concept", "Meaning", "Verification"],
-               ["Eigenvector", "Nonzero direction preserved by transformation", "Apply the matrix"],
+               ["Eigenvector", "Nonzero direction preserved by transformation", "Transform each candidate vector"],
                ["Eigenvalue", "Scalar factor along that direction", "Compare scaled vector"],
                ["Characteristic polynomial", "Determinant defining eigenvalues", "Substitute each root"]],
         units=[["A", "square matrix", "Linear transformation under study"],
@@ -325,3 +325,425 @@ TOPICS = {
         ],
     ),
 }
+from portal.pdf_engine.subject_review import illustration, validate_example
+
+# Additional subject-specific discussion, distributed across fixture pages.
+EXTRA = {
+"truss": [
+"Triangular panels give a truss its geometric stability. Unlike a four-sided frame with pinned corners, a triangle cannot change shape unless the length of at least one side changes. This property allows slender steel members to carry loads efficiently across a span.",
+"The choice between a through truss and a deck truss depends on clearance, drainage and the position of the roadway. In a through truss, vehicles travel between the main side frames. In a deck truss, the roadway lies above the supporting structure, which can simplify lateral bracing.",
+"Support conditions must be represented consistently. A pinned support restrains movement in both planar directions, while a roller permits longitudinal movement caused by thermal expansion. Restraining both ends against expansion would introduce forces that the simple gravity model does not include.",
+"Zero-force members are another useful feature of joint analysis. Such a member may carry no force under one loading arrangement but become active when the loading changes. It may also brace a longer member, so identifying it as inactive under a single load does not justify removing it.",
+"Steel grades differ in yield strength, tensile strength and ductility. The designer should obtain these properties from the relevant material specification. Using a higher-strength grade does not necessarily increase stiffness, because the elastic modulus of common structural steels varies much less than their strength.",
+"Built-up sections and rolled sections offer different fabrication advantages. A rolled section is usually simpler to obtain and detail, whereas a built-up section can place material farther from its centre and improve resistance to bending or buckling. Welding and inspection requirements influence that choice.",
+"Deflection can be estimated by applying virtual work to the axial deformations of all members. The calculation sums the contribution of each member's extension or shortening. Members with large forces and long lengths generally contribute more to the displacement.",
+"Fatigue deserves attention when vehicles repeatedly cross the bridge. Stress ranges and the number of cycles affect welded details even when the maximum stress remains below yield. Smooth transitions and accessible inspection points reduce the likelihood that small cracks will remain unnoticed.",
+"Corrosion protection commonly combines suitable detailing with paint or galvanizing. Water should drain away from joints, and enclosed spaces should be sealed or made accessible. Maintenance planning should identify locations where debris can retain moisture against the steel.",
+"Erection can create load paths that differ from those of the completed bridge. Temporary supports and lifting points therefore require their own analysis. A member that is stable after the deck and bracing are installed may need temporary restraint during assembly.",
+"Wind acts on the exposed deck, vehicles and truss members. Horizontal bracing transfers these forces toward the bearings and foundations. Considering wind separately also helps establish whether a chord experiences a reversal between tension and compression.",
+"The foundations receive vertical reactions and any horizontal forces transmitted by the bearings. Soil conditions, settlement and scour near water can alter support levels. Differential settlement introduces additional demands, particularly in structures with redundant members.",
+"A preliminary comparison of alternatives should use the same span, loading and material assumptions. Recording mass, estimated deflection, connection complexity and maintenance access in a consistent format prevents an apparently lighter option from being selected without considering its drawbacks.",
+"Dimension checks provide a simple review of the calculations. Dividing force by area must produce pressure, and multiplying strain by length must produce a change in length. These checks do not prove that the structural model is complete, but they reveal inconsistent substitutions.",
+"The final arrangement should coordinate structural requirements with construction tolerances. Bolt-hole alignment, member straightness and bearing positions affect how the assembled bridge behaves. Clear drawings and a defined inspection sequence connect the analytical model to practical fabrication.",
+"Service inspections should look for deformation, loose fasteners, coating damage and unusual movement at bearings. Comparing successive inspections helps distinguish stable conditions from progressive deterioration. The inspection plan is therefore part of the bridge design rather than an activity added only after damage appears.",
+],
+"motor": [
+"The stator winding is distributed around the air gap so that balanced phase currents create a travelling field. Reversing the sequence of any two supply phases reverses the direction of this field and therefore reverses the motor's direction of rotation.",
+"A squirrel-cage rotor contains conducting bars joined by end rings. Its simple construction makes it robust, although the rotor bar geometry still affects starting current, starting torque and efficiency. A wound rotor permits external resistance to be connected during starting.",
+"The air gap influences the magnetizing current. A larger gap requires more current to establish the magnetic field, which can reduce the power factor. Mechanical design must nevertheless maintain sufficient clearance between the rotor and stator.",
+"Rotor frequency decreases as the machine accelerates. At the instant of connection, the rotor sees the full supply frequency; near normal running speed, the induced frequency is much smaller. This change also alters rotor leakage reactance during the starting period.",
+"Electrical transients and mechanical transients occur on different time scales. Flux and current can change rapidly after switching, whereas the speed of a large rotating load usually changes more slowly. A detailed model may need to represent both effects.",
+"Direct numerical integration replaces the continuous torque balance with a sequence of small time steps. At each step, the net torque determines the change in speed. The updated speed then determines slip and the next value of electromagnetic torque.",
+"Load characteristics influence the final operating point. A fan often requires torque that rises strongly with speed, while a lifting mechanism may impose an approximately constant torque. The intersection of motor and load torque curves identifies possible steady operation.",
+"Protection should distinguish a normal acceleration from a stalled rotor. Overload relays, temperature sensors and short-circuit protection address different fault conditions. Their settings need to reflect the motor rating and the expected starting duty.",
+"Cooling depends on the motor's construction and speed. A shaft-mounted fan moves less air at low speed, so continuous low-speed operation may require additional cooling or reduced load. This consideration is important for variable-speed applications.",
+"Power factor and efficiency vary with loading. Selecting a much larger motor than required can leave it operating under light load for long periods. The selection should consider the actual duty cycle, starting requirements and available supply.",
+"Harmonic components from an inverter can increase losses and produce torque ripple. Filtering, cable selection and appropriate switching strategies can reduce these effects. The drive and motor should therefore be considered as a combined system.",
+"Before interpreting a simulated speed curve, check its initial value and final equilibrium. The initial slope should agree with the net starting torque divided by inertia. At equilibrium, the calculated acceleration should approach zero.",
+],
+"normalization": [
+"Insertion anomalies occur when a fact cannot be stored without also supplying an unrelated fact. Deletion anomalies occur when removing one record unintentionally removes the only stored description of another entity. Separating entities reduces both problems.",
+"A candidate key may contain several attributes. In an enrolment example, the combination of student and course can identify an enrolment even though neither attribute identifies it alone. The choice of key determines which dependencies are considered partial.",
+"Armstrong's axioms provide rules for deriving additional dependencies. Reflexivity, augmentation and transitivity can be applied repeatedly to obtain a closure. These rules allow a designer to reason about dependencies without enumerating every possible database instance.",
+"A relation can satisfy third normal form while retaining some redundancy if it has overlapping candidate keys. Boyce–Codd normal form addresses this situation by applying a stricter condition to determinants. The distinction matters mainly when several candidate keys share attributes.",
+"Dependency preservation means that the original constraints can be checked within the decomposed relations. If a dependency spans multiple tables, enforcing it may require a join or an additional application check. This can make updates more complicated.",
+"Surrogate keys simplify references but do not replace the constraints of the underlying data. If an external identifier must remain unique, the schema should still declare a uniqueness constraint on that identifier.",
+"Indexes can improve retrieval after decomposition, especially for columns used in joins. Each additional index also consumes storage and must be updated when data changes. Index selection should follow the queries that the application actually performs.",
+"Transactions keep related changes consistent. Moving information between tables during a migration should occur within a transaction, with checks that compare the original and reconstructed data before the migration is accepted.",
+"Null values require careful interpretation. A missing instructor and an instructor who is not applicable are different situations. Defining whether an attribute permits nulls helps prevent ambiguous records and unexpected query results.",
+"Denormalization may be justified for reporting systems that repeatedly read the same combined information. Such a decision should identify how copied data will remain synchronized and who is responsible for correcting discrepancies.",
+"Testing a migration with an empty database checks that the schema can be created, but it does not show that existing records survive transformation. A separate test should populate the original schema with representative records, including duplicates and missing optional values.",
+"The relational model separates logical organization from physical storage. This separation allows indexes or storage layouts to change while preserving the meaning of queries, provided that the declared relations and constraints remain the same.",
+],
+"algorithm": [
+"The order of first appearance gives the output a deterministic arrangement. A consumer comparing two runs receives the same ordering whenever the input ordering is the same. This property is useful when reviewing logs or writing regression tests.",
+"If the required summary were a maximum rather than a sum, the update operation could be replaced while retaining the same dictionary structure. The chosen operation must still be associative if partial summaries are to be combined later.",
+"Negative values are acceptable for signed adjustments because they can be added to an existing total. If the application represents counts that cannot be negative, validation should reject such values and identify the offending event.",
+"Memory consumption depends on the number of distinct keys rather than solely on the number of events. A long stream containing a small set of repeated sources can therefore be summarized compactly, while a stream of unique identifiers retains nearly every input.",
+"A window-based implementation can emit completed groups when a time boundary is reached. Events arriving after that boundary require a defined policy: they may be rejected, placed in a correction output or used to reopen the window.",
+"Hash collisions affect running time even though they do not change the meaning of dictionary lookup. The expected linear bound assumes that keys are distributed reasonably and that computing a hash is inexpensive relative to the input.",
+"Parallel aggregation can divide the stream among workers and merge their local mappings. The merge operation must preserve the same combination rules. If output ordering matters, each worker also needs to retain information about the original positions.",
+"A reference implementation can use a simple list and scan it for each event. Although inefficient for large inputs, this reference is easy to understand and can serve as an independent comparison during testing on small sequences.",
+"Property-based tests can generate many input sequences and check that the sum of all output values equals the sum of all input values. They can also verify that processing two partitions and merging the results agrees with processing the complete sequence.",
+"The algorithm does not itself recover missing sensor events. It summarizes only the events it receives. Detecting loss would require sequence numbers, timestamps or another source of information about expected deliveries.",
+"Logging invalid events should avoid storing unnecessary sensitive payload data. Recording an error category and a position in the input is often sufficient for diagnosis, while preserving the privacy of the original stream.",
+"The proposed design is most suitable when the summary retains everything the consumer needs. If later analysis requires individual timing or the distribution of values within a group, the system should preserve the original events alongside the aggregate.",
+],
+"mathematics": [
+"The eigenspace associated with an eigenvalue consists of all vectors satisfying the rearranged equation, including zero. It is a subspace because linear combinations of solutions remain solutions. Only its nonzero members are called eigenvectors.",
+"Algebraic multiplicity counts how often a root occurs in the characteristic polynomial. Geometric multiplicity is the dimension of the corresponding eigenspace. Geometric multiplicity cannot exceed algebraic multiplicity, and a difference between them prevents diagonalization.",
+"Real symmetric matrices have particularly useful properties: their eigenvalues are real, and eigenvectors belonging to different eigenvalues are orthogonal. They admit an orthonormal basis of eigenvectors, which simplifies many calculations in mechanics and data analysis.",
+"The characteristic polynomial is unchanged by a similarity transformation. Consequently, changing coordinates does not alter the eigenvalues. This invariance supports the interpretation of eigenvalues as properties of the linear transformation itself.",
+"If a matrix is triangular, its determinant is the product of its diagonal entries. Applying the same observation after subtracting the unknown scalar from the diagonal shows that the diagonal entries of a triangular matrix are its eigenvalues.",
+"Eigenvectors are not unique in length or direction along their line. Multiplying an eigenvector by any nonzero scalar produces another eigenvector for the same eigenvalue. Normalization chooses a convenient representative without changing the underlying direction.",
+"The power method repeatedly applies a matrix to a starting vector and rescales the result. Under suitable conditions, the iteration approaches an eigenvector associated with the dominant eigenvalue. It may fail to converge for an unsuitable starting vector or for eigenvalues of equal magnitude.",
+"For numerical work, explicitly forming a characteristic polynomial can be less stable than applying iterative matrix algorithms. The polynomial remains valuable for understanding small examples and proving properties, while larger computations generally use other methods.",
+"A zero eigenvalue means that the matrix has a nontrivial kernel. The corresponding eigenvectors are mapped to zero, and the matrix is not invertible. Conversely, if every eigenvalue is nonzero, the linear transformation is invertible.",
+"Complex eigenvalues of a real matrix occur in conjugate pairs. They often describe rotational behavior, as in a two-dimensional rotation. Discarding them would lose information about the transformation.",
+"In a discrete dynamical system, repeatedly applying a transformation multiplies each eigenvector component by the corresponding eigenvalue. Components whose eigenvalue magnitude is less than one decay, while those with magnitude greater than one grow.",
+"The relationship between a determinant and eigenvalues also helps explain volume changes. The determinant gives the signed factor by which a linear transformation scales volume. It can therefore be interpreted through the combined scaling represented by the eigenvalues.",
+],
+"experiment": [
+"Before starting, conduct a small pilot to check that the containers, lighting equipment and measurement procedure work as intended. Data from a pilot should be identified separately if they are not part of the final study.",
+"Use the same type of water and the same watering schedule for all groups. If soil moisture differs substantially among containers, record that difference rather than assuming that equal watering produced identical conditions.",
+"Light intensity can vary with distance from the source. Position the lamps consistently and check illumination at the level of the plants. A timer can control exposure duration and reduce variation caused by manual switching.",
+"Label containers with identifiers that remain readable throughout the study. Keeping the allocation list separate from the measurement sheet can allow the person taking measurements to work without knowing each plant's assigned condition.",
+"Define the observation period in advance. Stopping early because an apparent difference has emerged can exaggerate chance variation. A fixed schedule also makes comparisons between plants more consistent.",
+"If destructive measurements such as dry mass are planned, they should occur only at the end of the study. Non-destructive measurements can track the same plant over time and reveal the pattern of growth.",
+"Plants sharing a tray or a lighting fixture may experience common influences. The analysis should recognize this grouping, because several plants in one shared environment are not necessarily independent replicates.",
+"Record calibration checks for rulers, balances and light meters along with instrument resolution. When an instrument is replaced during the study, compare readings from the old and new instruments before continuing.",
+"A graph of individual growth trajectories can reveal unusual patterns that group averages conceal. Any visualization should identify the units and distinguish missing observations from actual zero values.",
+"The conclusion should address the original hypothesis directly and state the limits of generalization. If the observed variation is large, collecting additional data may be more appropriate than making a strong claim.",
+"Dispose of or retain plant material according to the laboratory's normal procedures. Keep electrical lighting equipment away from spilled water, and ensure that the growing area remains safe throughout the proposed experiment.",
+"Store the protocol, allocation record and raw data together. Documentation of changes to the environment, including equipment failures, helps explain unexpected observations and supports replication by another class or investigator.",
+],
+"humanities": [
+"The Corn Laws regulated imported grain through restrictions intended to protect domestic agriculture. Their operation changed over time, so a discussion of repeal should distinguish the original postwar legislation from the arrangements in force during the final crisis.",
+"Support for repeal brought together people whose reasons differed. Some emphasized the price of food, others the principles of political economy, and others the possibility of reducing social unrest. A shared vote did not imply a single unified political program.",
+"The language of parliamentary speeches often appealed to the national interest. Reading those speeches alongside correspondence and local reporting can show how public claims related to private concerns and to the expectations of particular constituencies.",
+"The Anti-Corn Law League used meetings, publications and electoral organization to spread its arguments. Its effectiveness is important to interpretations that emphasize civil society. Nevertheless, the ability to organize and publicize a campaign was itself unevenly distributed.",
+"Protectionist arguments were not limited to defending personal income. Some speakers connected agriculture with rural employment, national security and the established social order. Taking these arguments seriously helps explain why repeal produced such a deep political division.",
+"The famine in Ireland created an urgent moral and administrative challenge. Repeal did not immediately provide sufficient food to those who were suffering, and later interpretations have debated the relationship between commercial policy and government relief.",
+"Political consequences continued after the vote. The division among Conservatives affected party organization and the formation of subsequent governments. These consequences should be separated analytically from the causes that made repeal possible.",
+"Economic interpretations can examine prices, wages and trade, but surviving evidence does not always isolate the effect of a single law. Weather, population and other policy changes also influenced living conditions during the same period.",
+"A source's proximity to an event does not guarantee neutrality. Participants may have had detailed knowledge while also seeking to defend their own actions. Later historians may offer broader comparisons while relying on an incomplete documentary record.",
+"Teaching these competing interpretations encourages students to connect claims with specific evidence. A useful exercise is to compare two accounts of the same decision and identify the assumptions that lead their authors to different conclusions.",
+"The case also illustrates a broader question about policy change: whether institutions respond primarily to ideas, to organized interests or to emergencies. The abolition of the Corn Laws allows each of these explanations to be examined within one connected historical episode.",
+"Any synthesis should preserve uncertainty where the evidence is incomplete. Acknowledging uncertainty does not prevent a reasoned judgment; it clarifies which parts of that judgment are firmly supported and which remain open to debate.",
+],
+}
+
+
+REVIEWS = {
+"truss": [
+ ("Deck loads", "Transfer through floor beams", "Trace the complete load path"),
+ ("Support reactions", "Apply global equilibrium", "Compare reactions with applied loads"),
+ ("Joint forces", "Resolve horizontal and vertical components", "Check signs at adjacent joints"),
+ ("Member arrangement", "Examine triangular panels", "Check for mechanisms"),
+ ("Tensile members", "Evaluate net cross-sectional area", "Compare stress with material resistance"),
+ ("Compression members", "Evaluate effective lengths", "Check buckling and lateral restraint"),
+ ("Connections", "Inspect bolts, welds and gusset plates", "Account for eccentricity"),
+ ("Service conditions", "Estimate deformation under working loads", "Compare deflection with project limits"),
+ ("Wind actions", "Transfer horizontal forces through bracing", "Check possible force reversals"),
+ ("Thermal movement", "Allow expansion at suitable bearings", "Review restraint assumptions"),
+ ("Fabrication", "Detail sections and connection geometry", "Coordinate drawings and tolerances"),
+ ("Erection", "Provide temporary stability", "Analyze intermediate construction stages"),
+ ("Durability", "Protect steel against moisture", "Provide drainage and inspection access"),
+ ("Foundations", "Transmit bearing forces into supports", "Assess settlement and scour"),
+ ("Fatigue", "Identify repeated stress ranges", "Inspect critical welded details"),
+ ("Final verification", "Compare independent calculation methods", "Document unresolved design limitations"),
+],
+"motor": [
+ ("Supply", "Establish frequency and phase sequence", "Confirm balanced operating conditions"),
+ ("Stator", "Create the rotating magnetic field", "Check winding and insulation requirements"),
+ ("Rotor", "Induce current through relative motion", "Account for rotor resistance"),
+ ("Starting", "Select direct or reduced-voltage starting", "Compare starting torque with load torque"),
+ ("Drive control", "Adjust frequency through an inverter", "Maintain suitable magnetic flux"),
+ ("Mechanical load", "Determine inertia and opposing torque", "Check acceleration throughout startup"),
+ ("Thermal behavior", "Estimate losses during operation", "Review repeated starting duty"),
+ ("Protection", "Detect overload and stalled conditions", "Coordinate protective device settings"),
+ ("Transient solution", "Integrate the torque balance", "Repeat with a smaller time step"),
+ ("Steady operation", "Locate balance between driving and load torque", "Verify slip and output power"),
+ ("Cooling", "Determine airflow at operating speed", "Consider continuous low-speed duty"),
+ ("Validation", "Compare predictions with documented data", "Separate assumptions from observations"),
+],
+"normalization": [
+ ("Attributes", "Identify individual stored facts", "Remove repeating groups"),
+ ("Primary keys", "Choose identifiers for each relation", "Reject duplicate identifiers"),
+ ("Dependencies", "Record application-specific rules", "Confirm rules with domain requirements"),
+ ("Partial dependencies", "Examine composite candidate keys", "Separate partially dependent attributes"),
+ ("Transitive dependencies", "Trace relationships among non-key attributes", "Move independent facts into separate relations"),
+ ("Decomposition", "Divide relations according to dependencies", "Verify reconstruction through joins"),
+ ("Foreign keys", "Link child records to parent records", "Enable constraint enforcement"),
+ ("Updates", "Change each fact in one location", "Check consistency within transactions"),
+ ("Queries", "Join related tables when retrieving data", "Review indexes for frequent operations"),
+ ("Migration", "Transfer existing records into new relations", "Compare original and restored information"),
+ ("Missing values", "Define permitted null attributes", "Distinguish unknown and inapplicable data"),
+ ("Maintenance", "Document reasons for each constraint", "Review dependencies when requirements change"),
+],
+"algorithm": [
+ ("Input sequence", "Read events in arrival order", "Handle an empty sequence"),
+ ("Key validation", "Require identifiers usable as dictionary keys", "Report unsupported key types"),
+ ("Aggregation", "Accumulate values belonging to each key", "Confirm addition preserves meaning"),
+ ("Output ordering", "Retain the first appearance of each key", "Compare repeated executions"),
+ ("Memory use", "Store one entry per distinct key", "Set limits for unbounded streams"),
+ ("Delayed events", "Determine whether a window remains open", "Define handling of late arrivals"),
+ ("Duplicate delivery", "Identify repeated event identifiers", "Prevent unintended double counting"),
+ ("Invalid values", "Check values before aggregation", "Report the position of invalid input"),
+ ("Parallel processing", "Combine local summaries from workers", "Preserve ordering information if required"),
+ ("Testing", "Compare results with a simple reference", "Include distinct and repeated keys"),
+ ("Complexity", "Count dictionary operations and stored keys", "State assumptions about hashing"),
+ ("Deployment", "Choose suitable window and retention policies", "Monitor resource use without exposing payloads"),
+],
+"mathematics": [
+ ("Linear transformation", "Use a square array to represent transformation", "Check the chosen coordinate basis"),
+ ("Eigenvectors", "Find directions preserved under transformation", "Exclude the zero vector"),
+ ("Characteristic polynomial", "Calculate the characteristic determinant", "Substitute roots into the polynomial"),
+ ("Eigenspaces", "Solve the corresponding homogeneous system", "Identify independent free variables"),
+ ("Multiplicity", "Compare polynomial roots and eigenspace dimensions", "Determine whether diagonalization is possible"),
+ ("Diagonal representation", "Collect independent eigenvectors into a basis", "Recover the original linear transformation"),
+ ("Symmetric matrices", "Use orthogonality of distinct eigenspaces", "Normalize the resulting basis"),
+ ("Complex spectrum", "Consider roots over complex numbers", "Pair conjugate eigenvalues"),
+ ("Iterative computation", "Apply the matrix and rescale repeatedly", "Measure the residual"),
+ ("Dynamical behavior", "Follow components along eigenvectors", "Distinguish growth from decay"),
+ ("Singular transformations", "Identify eigenvalues equal to zero", "Relate them to a nontrivial kernel"),
+ ("Verification", "Compare transformed vectors with scaled vectors", "Check trace and determinant"),
+],
+"experiment": [
+ ("Seedling selection", "Choose plants of the same species", "Record initial differences"),
+ ("Allocation", "Assign seedlings randomly to groups", "Retain the allocation record"),
+ ("Illumination", "Set the assigned light conditions", "Check exposure using a timer"),
+ ("Watering", "Apply a consistent watering schedule", "Note differences in soil moisture"),
+ ("Temperature", "Monitor conditions near the plants", "Identify heating caused by lamps"),
+ ("Height measurement", "Use a consistent starting point", "Record instrument resolution"),
+ ("Replication", "Include several plants in each group", "Recognize shared environmental influences"),
+ ("Data recording", "Preserve original observations", "Document corrections and missing entries"),
+ ("Analysis", "Summarize groups and individual variation", "Follow the predefined analysis plan"),
+ ("Safety", "Keep water away from electrical equipment", "Follow laboratory procedures"),
+ ("Interpretation", "Consider confounding factors", "Limit conclusions to studied conditions"),
+ ("Replication", "Publish the protocol and recorded data", "Report deviations from the procedure"),
+],
+"humanities": [
+ ("Parliamentary debates", "Examine public justifications for repeal", "Consider the audience of each speech"),
+ ("Campaign publications", "Identify arguments circulated by reformers", "Compare circulation and authorship"),
+ ("Ministerial leadership", "Trace changes within the governing party", "Compare public and private accounts"),
+ ("Commercial interests", "Examine support from manufacturers and merchants", "Distinguish economic and moral arguments"),
+ ("Agricultural interests", "Examine arguments for continued protection", "Recognize differences among landowners"),
+ ("Food shortages", "Place repeal within the context of famine", "Separate immediate pressures from long-term causes"),
+ ("Workers and consumers", "Seek evidence of everyday experience", "Consider gaps in surviving records"),
+ ("Political consequences", "Follow subsequent changes in party organization", "Distinguish causes from consequences"),
+ ("Economic consequences", "Compare accounts of trade and prices", "Consider other simultaneous changes"),
+ ("Historical archives", "Assess how documents were preserved", "Look for underrepresented perspectives"),
+ ("Competing interpretations", "Identify the question each account addresses", "Evaluate evidence that challenges each account"),
+ ("Synthesis", "Relate institutions to individual decisions", "State remaining uncertainty"),
+],
+}
+
+def build(key, d):
+    from portal.pdf_engine.planner import section_plan
+    from portal.pdf_engine.report import seed
+    from portal.pdf_engine.quality_gate import validate_and_polish_plan
+    from portal.pdf_engine.library_content import chapters
+
+    spec = TOPICS[key]
+    kind = d["kind"]
+    sections = spec["sections"]
+    layout = section_plan(kind, d["pages"])
+    count = len(layout)
+    body = []
+    refs = spec["refs"]
+    pool = EXTRA[key]
+
+    for i, group in enumerate(layout):
+        heading, paragraphs = sections[i % len(sections)]
+        if i >= len(sections):
+            heading = heading + " and further considerations"
+        blocks = [("h", heading)] if kind == "mini" else []
+        blocks.extend(("p", text) for text in paragraphs)
+        if i == 0:
+            blocks.append(("table", copy.deepcopy(spec["table"]), [.25, .32, .43],
+                           "Concepts and definitions for " + spec["short"]))
+        equations = spec.get("equations", [])
+        if equations and i < len(equations):
+            blocks.append(("eq", equations[i]))
+        if i == 1:
+            blocks.append(("fig", "flow", "Sequence of analysis for " + spec["short"] + ".", list(spec["nodes"])))
+            blocks.append(("p", f"The diagram summarizes the sequence used to examine {spec['short']}. Each stage supplies information for the following stage, and a question raised later in the analysis may require an earlier assumption to be reconsidered."))
+        if i == 2 and spec.get("formula"):
+            blocks.append(("p", illustration(spec["formula"]) + " " + spec["formula"]["assumption"]))
+        if i == 2 and spec.get("code"):
+            blocks.append(("code", spec["code"], "Illustrative implementation"))
+        if i == 3 and d.get("notes"):
+            blocks.append(("p", "The supplied notes specify the following scope for this report: " + d["notes"]))
+
+        # Distribute unused sections and additional discussion across shorter reports.
+        remaining = []
+        for extra_heading, extra_paragraphs in sections[count:]:
+            remaining.extend(extra_paragraphs)
+        for j, text in enumerate(remaining):
+            if j % count == i:
+                blocks.append(("p", text))
+        share = [text for j, text in enumerate(pool) if j % count == i]
+        for j in range(0, len(share), 2):
+            blocks.append(("p", " ".join(share[j:j + 2])))
+
+        rows = [list(row) for j, row in enumerate(REVIEWS[key]) if j % count == i]
+        if rows:
+            blocks.append(("table", [["Review item", "Analytical approach", "Verification criterion"], *rows],
+                           [.23, .39, .38], "Review criteria: " + heading.lower()))
+        blocks.append(("p", f"The discussion of {heading[0].lower() + heading[1:]} is informed by the selected literature [{i % len(refs) + 1}]."))
+
+        if kind == "mini":
+            chapter = group[0]
+            name = chapters[chapter]
+            label = f"Chapter {chapter + 1}" + (" / continued" if group[1] else "")
+        else:
+            heads = seed[kind]["sections"]
+            name = heads[group[0]]
+            label = ""
+        body.append((name, label, blocks))
+
+    if kind != "mini":
+        # The opening page of these report types shares space with course details.
+        first_blocks = body[0][2]
+        moved = [b for b in first_blocks if b[0] != "p"]
+        body[0] = (body[0][0], body[0][1], [b for b in first_blocks if b[0] == "p"])
+        if moved and len(body) > 1:
+            body[1][2].extend(moved)
+
+    conclusion = [
+        ("p", f"This report examined {spec['short']} by relating its central concepts to a structured analysis. The discussion separates the available evidence from the assumptions introduced to explain the subject."),
+        ("p", f"The analysis also identifies the limits of its approach. Conclusions about {spec['short']} remain dependent on the stated scope, and applying them to a different situation requires the relevant evidence and conditions to be reviewed again."),
+        ("p", "A final review should check that each claim is supported, that the chosen method is appropriate and that alternative explanations or designs have been considered. These checks make the reasoning easier to evaluate and reproduce."),
+        ("p", f"The principal considerations identified for {spec['short']} include " +
+         ", ".join(row[0].lower() for row in REVIEWS[key][:3]) +
+         ". Considering these aspects together helps connect the opening question to the analysis developed in the individual sections."),
+        ("p", "Further work should begin by collecting evidence specific to the intended application. " +
+         REVIEWS[key][-1][1] + " would provide a useful next step. " +
+         REVIEWS[key][-2][1] + " would complement that review and help determine whether the conclusions remain appropriate."),
+        ("p", "The references provide starting points for readers who wish to examine the underlying principles in greater detail. "
+         "Any extension of this report should preserve the distinction between established principles, illustrative reasoning and findings supported by direct evidence."),
+    ]
+    plan = dict(title=d["input"], titleSuggestion="", body=body, unresolvedQuestions=[])
+    if kind == "mini":
+        abstract = []
+        for idx in (0, 1, 3, len(sections) - 1):
+            text = " ".join(sections[idx][1])
+            import re
+            abstract.append(("p", re.sub(r"\s*\[\d+\]", "", text)))
+        abstract.append(("table", [
+            ["Aspect", "Approach", "Purpose"],
+            ["Scope", "Define the subject and its boundaries", "Establish what the report examines"],
+            ["Method", "Apply subject-specific principles", "Make the analysis reproducible"],
+            ["Review", "Examine assumptions and limitations", "Determine where conclusions apply"],
+        ], [.2, .4, .4], "Overview of the report approach"))
+        plan.update(abstract=abstract, units=copy.deepcopy(spec["units"]),
+                    bodyStart=8 if d["pages"] == 12 else 9)
+        conclusion.append(("table", [
+            ["Closing consideration", "Recommended action"],
+            [REVIEWS[key][0][0] + " assessment", REVIEWS[key][0][2]],
+            [REVIEWS[key][1][0] + " assessment", REVIEWS[key][1][2]],
+            ["Future application", "Collect evidence for the intended setting"],
+        ], [.38, .62], "Summary of recommendations for further review"))
+        plan["body"].append(("Conclusion", "", conclusion + [("h", "References")] +
+                             [("ref", f"[{i}]", title, url) for i, (title, url) in enumerate(refs, 1)]))
+    else:
+        plan["refs"] = [f"{title}  {url}" if url else title for title, url in refs]
+    if spec.get("formula"):
+        plan["workedFormula"] = copy.deepcopy(spec["formula"])
+        validate_example(plan)
+    plan = validate_and_polish_plan(kind, plan)
+    contract = evidence.build_contract(d)
+    plan["evidenceContract"] = evidence.seal(contract)
+    plan["evidenceLedger"] = evidence.build_ledger(plan, d, contract)
+    return plan
+
+def fit(key, d, plan, template):
+    """Adjust offline fixture density using the unchanged PDF quality checks."""
+    import re
+    from portal import routes_assignments as routes
+
+    plan = copy.deepcopy(plan)
+    kind = d["kind"]
+    start = int(plan.get("bodyStart", 9)) if kind == "mini" else 2
+    additions = {}
+    reviews = REVIEWS[key]
+
+    def insert(blocks, block):
+        if any(b[0] == "ref" for b in blocks):
+            pos = next((i for i, b in enumerate(blocks) if b[0] == "h" and b[1] == "References"), len(blocks))
+            blocks.insert(pos, block)
+        else:
+            blocks.append(block)
+
+    for iteration in range(40):
+        try:
+            routes._render_binaries_sync(d, copy.deepcopy(plan), list(routes.STYLES), template)
+            return plan
+        except routes._QualityAuditError as exc:
+            pages = {}
+            for _, message in exc.failures:
+                match = re.search(r"Page (\d+): sparse", message)
+                if not match:
+                    raise
+                pages[int(match.group(1))] = message
+            for num in pages:
+                idx = num - start
+                if not 0 <= idx < len(plan["body"]):
+                    raise
+                blocks = plan["body"][idx][2]
+                attempt = additions.get(idx, 0)
+                additions[idx] = attempt + 1
+                a = reviews[idx % len(reviews)]
+                b = reviews[(idx + 3) % len(reviews)]
+                heading = sections_heading(plan, idx)
+                if attempt == 0 and not any(x[0] == "fig" for x in blocks) and not (kind != "mini" and idx == 0):
+                    figure = ("fig", "compare", f"Comparison of review considerations for {heading.lower()}.", {
+                        "leftTitle": a[0], "rightTitle": b[0],
+                        "leftPoints": [a[1], a[2]],
+                        "rightPoints": [b[1], b[2]],
+                    })
+                    insert(blocks, figure)
+                else:
+                    item = reviews[(idx + attempt * 2) % len(reviews)]
+                    variants = [
+                        f"An independent reviewer examining {item[0].lower()} would begin with the following action: {item[1].lower()}. The next step would be to {item[2].lower()}, recording any discrepancy and the evidence used to resolve it.",
+                        f"The treatment of {item[0].lower()} also affects how the findings should be communicated. A clear account identifies the relevant conditions, explains why the chosen approach is suitable, and states which questions remain open for {TOPICS[key]['short']}.",
+                        f"Consider a change in the conditions surrounding {item[0].lower()}. If the available information no longer supports the original approach, the reviewer should revisit {item[2].lower()} before extending the conclusion. This keeps the recommendation tied to the scope of the analysis.",
+                        f"For {heading.lower()}, the relationship to {item[0].lower()} can be documented through a short sequence of decisions. First identify the information required; then {item[1].lower()}; finally compare the outcome with the stated objective and explain any remaining uncertainty.",
+                    ]
+                    insert(blocks, ("p", variants[min(attempt, len(variants) - 1)]))
+        except ValueError as exc:
+            match = re.search(r"(?:Content on page|page)\s+(\d+)", str(exc), re.I)
+            if not match or not any(word in str(exc).lower() for word in ("too long", "overflow")):
+                raise
+            num = int(match.group(1))
+            idx = num - start
+            if not 0 <= idx < len(plan["body"]):
+                raise
+            blocks = plan["body"][idx][2]
+            candidates = [i for i, b in enumerate(blocks) if b[0] == "p"]
+            # Preserve the opening explanation and any detailed calculation.
+            removable = [
+                i for i in candidates[2:]
+                if not re.search(r"\d|supplied notes", blocks[i][1])
+            ]
+            if removable:
+                blocks.pop(removable[-1])
+                continue
+            moved = next((i for i in range(len(blocks) - 1, -1, -1)
+                          if blocks[i][0] in ("fig", "table")), None)
+            if moved is not None and idx + 1 < len(plan["body"]):
+                block = blocks.pop(moved)
+                insert(plan["body"][idx + 1][2], block)
+                continue
+            raise
+    raise ValueError(f"Could not fit offline fixture {key} to the required pages.")
+
+
+def sections_heading(plan, idx):
+    name, _, blocks = plan["body"][idx]
+    for block in blocks:
+        if block[0] == "h":
+            return str(block[1])
+    return str(name)

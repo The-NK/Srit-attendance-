@@ -1020,6 +1020,7 @@
       }
 
       let state = null;
+      const loadedVersion = renderVersion;
       try {
         const jobRes = await fetch(`/api/tools/assignments/drafts/${draftId}/render-pdf/jobs`, {
           credentials: 'same-origin', cache: 'no-store',
@@ -1027,7 +1028,7 @@
         if (jobRes.ok) state = await jobRes.json();
       } catch {}
       if (sequence !== loadSequence || currentBundle !== loaded) return true;
-      if (renderOp) return true;
+      if (renderOp || loadedVersion !== renderVersion) return true;
 
       const job = state && state.job;
       if (restoredEdits) {

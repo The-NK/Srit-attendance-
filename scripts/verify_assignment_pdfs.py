@@ -119,7 +119,54 @@ def verify_printed_sql(doc):
         return run_demo()
 
 
-def verify(root, live):
+DEFAULT_CASES = ["orders", "policy", "survey", "archive"]
+LIVE_CHALLENGES = ["motor", "beam", "roots", "algorithm", "protocol", "history"]
+
+# Additional offline cases use deterministic subject-specific content while
+# exercising the same HTTP rendering, validation, PDF and Word export routes.
+EXTRA_CASES = {
+    "truss": ("mini", "truss", 17, "Structural Engineering", "title", ""),
+    "truss-detailed": (
+        "mini", "truss", 17, "Structural Engineering", "title",
+        "Assume an ideal planar steel truss with loads applied at the joints. Compare tension members and compression members, and explain the limitations of the model.",
+    ),
+    "motor": ("mini", "motor", 16, "Electrical Machines", "topic", ""),
+    "normalization": ("caseStudy", "normalization", 9, "Database Systems", "topic", ""),
+    "algorithm": ("mini", "algorithm", 12, "Computer Science", "title", ""),
+    "mathematics": ("caseStudy", "mathematics", 9, "Linear Algebra", "topic", ""),
+    "experiment": ("caseStudy", "experiment", 9, "Biology", "topic", ""),
+    "humanities": ("seminar", "humanities", 9, "History", "topic", ""),
+    "title-only": ("caseStudy", "mathematics", 6, "Linear Algebra", "title", ""),
+    "detailed-notes": (
+        "caseStudy", "humanities", 9, "History", "topic",
+        "Compare parliamentary leadership with pressure from commercial campaigners. Use qualitative analysis and distinguish primary accounts from later interpretations.",
+    ),
+}
+
+
+def select_cases(parser, selected, live=False):
+    available = list(dict.fromkeys(DEFAULT_CASES + LIVE_CHALLENGES + list(EXTRA_CASES)))
+    if not selected:
+        return (LIVE_CHALLENGES + DEFAULT_CASES) if live else list(DEFAULT_CASES)
+    names = []
+    for value in selected:
+        for name in value.split(","):
+            name = name.strip()
+            if name == "all":
+                group = list(dict.fromkeys(DEFAULT_CASES + list(EXTRA_CASES)))
+            elif name == "default":
+                group = DEFAULT_CASES
+            elif name in available:
+                group = [name]
+            else:
+                parser.error(f"unknown case '{name}'. Choose from: {', '.join(available)}, default, all")
+            for item in group:
+                if item not in names:
+                    names.append(item)
+    return names
+
+
+def verify(root, live, selected=None):
     from main import app
     from portal.ai_provider import get_ai_provider_status
     from portal.pdf_engine.worked_examples import TOPICS
@@ -173,13 +220,47 @@ def verify(root, live):
         ),
         "archive": "Fictional market account. Consent covers displaying edited text but excludes audio and online reuse. No fieldwork.",
     }
+    from contextlib import ExitStack
+    from unittest.mock import patch
+    from portal import routes_assignments
+    from scripts.assignment_fixtures import TOPICS as FIXTURES, build as build_fixture
+
+    if selected is not None:
+        chosen = []
+        for key in selected:
+            if not live and key in EXTRA_CASES:
+                kind, fixture, n, course, mode, note = EXTRA_CASES[key]
+                chosen.append((kind, key, course, "GEN101"))
+            else:
+                existing = {job[1]: job for job in jobs}
+                if key in existing:
+                    chosen.append(existing[key])
+                elif key in EXTRA_CASES:
+                    kind, fixture, n, course, mode, note = EXTRA_CASES[key]
+                    chosen.append((kind, key, course, "GEN101"))
+                elif key in challenges:
+                    kind = {"beam": "mini", "roots": "caseStudy", "protocol": "caseStudy",
+                            "history": "seminar"}[key]
+                    chosen.append((kind, key, "General Studies", "GEN101"))
+        jobs = chosen
+
     for folder in ("reports", "pages", "sheets"):
         (root / folder).mkdir(parents=True, exist_ok=True)
 
     results = {}
-    with TestClient(app, base_url="http://localhost:8000") as client:
+    failures = {}
+    with TestClient(app, base_url="http://localhost:8000") as client, ExitStack() as stack:
         for kind, key, course, code in jobs:
-            topic, n = challenges.get(key, TOPICS[kind])
+            fixture = not live and selected is not None and key in EXTRA_CASES
+            extra = {}
+            if selected is not None and key in EXTRA_CASES and (fixture or key not in challenges):
+                _, fixture_key, n, _, mode, note = EXTRA_CASES[key]
+                topic = FIXTURES[fixture_key]["topic"]
+                extra = dict(inputMode=mode, notes=note)
+                if mode == "title":
+                    extra["title"] = topic
+            else:
+                topic, n = challenges.get(key, TOPICS[kind])
             if key == "survey":
                 topic = "Trigonometry"
             did = _create_and_fill(
@@ -187,14 +268,15 @@ def verify(root, live):
                 kind,
                 topicInput=topic,
                 totalPages=n,
-                notes=notes.get(key, "") if live else "",
+                notes=extra.pop("notes", notes.get(key, "") if live else ""),
                 courseTitle=course,
                 courseCode=code,
                 guideName="Example Guide",
                 hodName="Dr. A. Example",
                 coordinatorName="Example Coordinator" if kind != "mini" else "",
-                contentSource="ai" if live else "sample",
+                contentSource="ai" if live or fixture else "sample",
                 sdgs=["11"] if kind == "seminar" else ["9"],
+                **extra,
             )
             base = f"/api/tools/assignments/drafts/{did}"
             if kind == "seminar":
@@ -210,12 +292,32 @@ def verify(root, live):
                         },
                     )
                     up.raise_for_status()
-            r = client.post(
-                base + "/render-pdf",
-                json={"action": "generate", "style": "modern", "includeAll": True},
-            )
+            with ExitStack() as case_stack:
+                if fixture:
+                    from portal.db import db_session
+                    from scripts.assignment_fixtures import fit as fit_fixture
+
+                    with db_session() as conn:
+                        owner = conn.execute(
+                            "SELECT owner_id FROM assignment_drafts WHERE id = ?", (did,)
+                        ).fetchone()[0]
+                    template = routes_assignments._load_owned_draft(did, owner)["pinnedTemplate"]
+
+                    async def fixture_plan(d, progress_cb=None, _key=fixture_key, _template=template):
+                        return fit_fixture(_key, d, build_fixture(_key, d), _template)
+
+                    case_stack.enter_context(patch.object(routes_assignments, "build_plan_async", fixture_plan))
+                r = client.post(
+                    base + "/render-pdf",
+                    json={"action": "generate", "style": "modern", "includeAll": True},
+                )
             if r.status_code != 200:
-                raise RuntimeError(key + " " + r.text[:500])
+                if selected is None:
+                    raise RuntimeError(key + " " + r.text[:500])
+                failures[key] = f"HTTP {r.status_code}: {r.text[:1500]}"
+                print(key, "FAILED", failures[key], flush=True)
+                (root / "failures.json").write_text(json.dumps(failures, indent=2), encoding="utf-8")
+                continue
             response = r.json()
             assert len(response["variants"]) == 3
             for style, v in response["variants"].items():
@@ -228,9 +330,24 @@ def verify(root, live):
                 qa = response["qa"]["styles"][style]
                 assert qa["ok"] and qa["pages"] == n + (kind == "seminar")
                 (root / "reports" / (name + ".pdf")).write_bytes(binary)
+                word = client.get(v["docxUrl"])
+                assert word.status_code == 200, word.text[:500]
+                from docx import Document
+
+                document = Document(io.BytesIO(word.content))
+                assert response["reportPlan"]["title"] in [p.text for p in document.paragraphs]
+                assert document.tables
+                (root / "reports" / (name + ".docx")).write_bytes(word.content)
+                if fixture:
+                    contract = response["reportPlan"]["evidenceContract"]
+                    assert FIXTURES[fixture_key]["discipline"] in contract["disciplines"]
+                    assert response["reportPlan"]["evidenceLedger"]["entries"]
+                    if extra.get("inputMode") == "title":
+                        assert response["title"] == topic
                 results[name] = {
                     **qa, "academicReview": response["qa"].get("academicReview", {"status": "unreviewed"}),
-                    "source": "live" if live else "offline",
+                    "source": "live" if live else ("offline-fixture" if fixture else "offline"),
+                    "docx": name + ".docx",
                     "sha256": hashlib.sha256(binary).hexdigest(),
                 }
                 pages = []
@@ -283,17 +400,44 @@ def verify(root, live):
                     flush=True,
                 )
                 (root / "metrics.json").write_text(json.dumps(results, indent=2))
+    if failures:
+        raise SystemExit("Verification failed for: " + ", ".join(failures))
+    return results
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("path", type=Path)
-    parser.add_argument("--live", action="store_true")
-    args = parser.parse_args()
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("path", type=Path, nargs="?", help="Directory for PDFs, Word documents and rendered pages")
+    parser.add_argument("--live", action="store_true", help="Generate reports using the configured live AI provider")
+    parser.add_argument(
+        "--case", "--cases", dest="cases", action="append", metavar="CASE",
+        help="Select a case; repeat or separate names with commas. Use 'all' for every offline case.",
+    )
+    parser.add_argument("--list-cases", action="store_true", help="List available verification cases and exit")
+    args = parser.parse_args(argv)
+    if args.list_cases:
+        return parser, args
+    if args.path is None:
+        parser.error("the following arguments are required: path")
+    args.cases = select_cases(parser, args.cases, args.live) if args.cases else None
+    return parser, args
+
+
+def main(argv=None):
+    parser, args = parse_args(argv)
+    if args.list_cases:
+        print("Default: " + ", ".join(DEFAULT_CASES))
+        print("Additional: " + ", ".join(EXTRA_CASES))
+        print("Live challenges: " + ", ".join(LIVE_CHALLENGES))
+        return
     with tempfile.TemporaryDirectory() as tmp:
         os.environ.update(
             PORTAL_DATA_DIR=tmp,
             PORTAL_DB_PATH=str(Path(tmp) / "fixture.db"),
             ENABLE_STUDENT_TOOLS="true",
         )
-        verify(args.path, args.live)
+        verify(args.path, args.live, args.cases)
+
+
+if __name__ == "__main__":
+    main()
