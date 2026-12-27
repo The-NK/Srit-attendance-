@@ -731,7 +731,8 @@ class Report:
             raise ValueError("Table column widths must fit the printable area.")
         return parts
 
-    def table(self, y, rows, draw=True, widths=None, fields=False):
+    def table(self, y, rows, draw=True, widths=None, fields=False, *, tight=False):
+        padding = 3 if tight else 6
         parts = self.table_widths(rows, widths)
         for i, row in enumerate(rows):
             heads = i == 0 and not fields
@@ -759,13 +760,13 @@ class Report:
                         raise ValueError("Please shorten the table value " + value[:20])
                 line_step = 11.8 if is_code else 13.0
                 content.append((ls, font, size, line_step))
-            h = 12 + max(1, max(len(k[0]) * k[3] for k in content))
+            h = 2 * padding + max(1, max(len(k[0]) * k[3] for k in content))
             if draw:
                 self.rect(X, y, B, h, N if heads else (F if i % 2 == 1 else "#FCFDFD"))
                 x = X
                 for (ls, font, size, line_step), frac in zip(content, parts):
                     for k, text in enumerate(ls):
-                        self.txt(x + 8, y + 15 + k * line_step, text, font, size, "#FFFFFF" if heads else N)
+                        self.txt(x + 8, y + padding + 9 + k * line_step, text, font, size, "#FFFFFF" if heads else N)
                     x += frac * B
                 self.rule(X, y + h, R, L, 0.45)
             y += h
@@ -909,7 +910,7 @@ class Report:
                         y = self.text(y, caption_text, 11, 12.5 if tight else 13.5, font="It", col=S, draw=draw) + (
                             4 if tight else 5.5
                         )
-                    y = self.table(y, s, draw, params[1] if len(params) > 1 else None)
+                    y = self.table(y, s, draw, params[1] if len(params) > 1 else None, tight=tight)
                 elif typ == "photo_slot":
                     if draw:
                         self.txt(X, y + 13, s, "SerB", 13, T)

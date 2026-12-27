@@ -1580,7 +1580,7 @@ async def _render_impl(
         primary_qa: dict[str, Any] = {"pages": 0, "warnings": [], "fill": {}, "page_metrics": []}
         qa_by_style: dict[str, dict[str, Any]] = {}
         strict_audit = False
-        ai_overflow_repairs = 0
+        overflow_attempts: dict[str, int] = {}
         density_repairs = 0
         sparse_attempts: dict[int, int] = {}
         _sparse_pat = re.compile(r"Page (\d+): sparse(?: or imbalanced)? body")
@@ -1633,7 +1633,8 @@ async def _render_impl(
                 if not any(tok in err_msg.lower() for tok in ("too long", "overflow", "shorten the opening summary")):
                     raise
                 _emit(f"Step 4/4: Tightening page fit (pass {attempt + 1})…", min(94, 88 + attempt))
-                use_ai_here = ai_overflow_repairs < 2
+                # Earlier dense pages must not consume every later page's repair.
+                use_ai_here = overflow_attempts.get(err_msg, 0) < 2 and sum(overflow_attempts.values()) < 6
                 repaired = await repair_length_async(
                     d["kind"],
                     plan,
@@ -1643,7 +1644,7 @@ async def _render_impl(
                     prose_ratio=getattr(err, "prose_ratio", 0.85),
                 )
                 if use_ai_here:
-                    ai_overflow_repairs += 1
+                    overflow_attempts[err_msg] = overflow_attempts.get(err_msg, 0) + 1
                 if not repaired:
                     raise
         # V10 bounded density polish: if AI output already passed >=76% across all styles

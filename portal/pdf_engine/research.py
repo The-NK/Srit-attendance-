@@ -36,16 +36,26 @@ async def _query(client, service, query):
             for row in response.json()["resultList"]["result"] if row.get("isRetracted") not in ("Y", True)]
 
 
+def canonical_topic(text):
+    # Match abbreviations and expanded titles without dropping subject terms.
+    text = re.sub(r"\bartificial intelligence\b", "AI", text, flags=re.I)
+    return re.sub(r"\bhealth care\b", "healthcare", text, flags=re.I)
+
+
 async def scholarly_sources(topic, *, retry=False):
-    keywords = terms(topic)
+    keywords = terms(canonical_topic(topic))
     if not keywords:
         return []
     query = " ".join(keywords)
     services = ("crossref-broad",) if retry else ("crossref", "europepmc")
+    queries = [(service, query) for service in services]
+    if "ai" in keywords:
+        expanded = re.sub(r"\bai\b", "artificial intelligence", query)
+        queries.append((services[0], expanded))
     async with httpx.AsyncClient(timeout=9) as client:
         results = await asyncio.gather(*(
-            asyncio.wait_for(_query(client, service, query), 11)
-            for service in services
+            asyncio.wait_for(_query(client, service, phrase), 11)
+            for service, phrase in queries
         ), return_exceptions=True)
     candidates = []
     for rows in results:
@@ -58,8 +68,8 @@ async def scholarly_sources(topic, *, retry=False):
                 continue
             if re.search(r"\b(retracted|retraction|erratum|corrigendum)\b", title, re.I):
                 continue
-            heading = set(terms(title))
-            body = set(re.findall(r"\w+", abstract.casefold()))
+            heading = set(terms(canonical_topic(title)))
+            body = set(re.findall(r"\w+", canonical_topic(abstract).casefold()))
             matches = len(heading.intersection(keywords))
             coverage = len((heading | body).intersection(keywords))
             if matches < min(2, len(keywords)) or coverage * 3 < len(keywords) * 2:

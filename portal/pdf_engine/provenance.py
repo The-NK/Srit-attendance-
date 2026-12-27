@@ -133,6 +133,13 @@ def check_chart(data, prose, notes):
         raise ValueError("Only compare one metric in a chart.")
 
 
+class UnsupportedQuantity(ValueError):
+    def __init__(self, missing):
+        self.missing = frozenset(missing)
+        v, u = sorted(missing)[0]
+        super().__init__(f"Unsupported quantity {v} {u}. No verified evidence supports this figure.")
+
+
 def verify_claims(plan, notes, teaching=""):
     """Rebuild records from the draft at generation and rerender. No client proof is trusted."""
     user_values = quantities(notes)
@@ -251,10 +258,7 @@ def verify_claims(plan, notes, teaching=""):
                 )
     missing = used - supplied
     if missing:
-        v, u = sorted(missing)[0]
-        raise ValueError(
-            f"Unsupported quantity {v} {u}. Supply its inputs and unit in the notes or use qualitative analysis."
-        )
+        raise UnsupportedQuantity(missing)
     plan["quantitySources"] = [
         {
             "value": str(v),

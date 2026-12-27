@@ -233,7 +233,8 @@ class ClassicReport(Report):
         self.outline(X, top, B, y - top, MUTED, 0.65)
         self.contents_bottom = y
 
-    def table(self, y, rows, draw=True, widths=None, fields=False):
+    def table(self, y, rows, draw=True, widths=None, fields=False, *, tight=False):
+        padding = 3 if tight else 6
         parts = self.table_widths(rows, widths)
         top = y
         edges = []
@@ -263,7 +264,7 @@ class ClassicReport(Report):
                         raise ValueError("Please shorten the table value " + val_str[:20])
                 line_step = 11.8 if is_code else 13.0
                 cells.append((lines, font, size, part * B, line_step))
-            height = 12 + max(1, max(len(cell[0]) * cell[4] for cell in cells))
+            height = 2 * padding + max(1, max(len(cell[0]) * cell[4] for cell in cells))
             if draw:
                 if head:
                     self.rect(X, y, B, height, "#F3EEE5")
@@ -272,7 +273,7 @@ class ClassicReport(Report):
                 x = X
                 for j, (lines, font, size, width, line_step) in enumerate(cells):
                     for k, line in enumerate(lines):
-                        self.txt(x + 8, y + 15 + k * line_step, line, font, size, WINE if head else INK)
+                        self.txt(x + 8, y + padding + 9 + k * line_step, line, font, size, WINE if head else INK)
                     if j:
                         self.rect(x, y, 0.5, height, MUTED)
                     x += width
