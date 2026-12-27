@@ -933,8 +933,13 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                 raise ValueError("missing assessment")
             claims = row.get("claims")
             raw_findings = row.get("findings")
-            if not isinstance(claims, list) or not isinstance(raw_findings, list):
-                raise ValueError("missing claims or findings")
+            if "findings" not in row and verdict == "pass" and isinstance(claims, list) and claims:
+                # A passing review that lists its checked claims and omits findings reports none.
+                raw_findings = []
+            if not isinstance(claims, list):
+                raise ValueError("missing claims list")
+            if not isinstance(raw_findings, list):
+                raise ValueError("missing findings list; return [] when there are none")
             findings = []
             for f in raw_findings:
                 if not isinstance(f, dict) or f.get("severity") not in SEVERITIES:
@@ -1000,7 +1005,7 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     if not isinstance(value, str):
                         return value
                     match = re.fullmatch(
-                        r"\s*(?:statement(?:Index)?\s*[:=]\s*)?\[?(\d+\.\d+#\d+)\]?\s*",
+                        r"\s*(?:statement(?:Index)?\s*[:=]\s*)?\[?s?(\d+\.\d+#\d+)\]?\s*",
                         value, flags=re.I,
                     )
                     if match and match[1] in _statement_index(section):
