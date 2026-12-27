@@ -1,7 +1,7 @@
 """Native vector artwork in points, with uniform 1:1 scaling and collision-free layout."""
 
 from decimal import Decimal
-from math import atan2, cos, floor, isfinite, log10, pi, radians, sin, tan
+from math import atan2, cos, floor, hypot, isfinite, log10, pi, radians, sin, tan
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics
@@ -111,6 +111,10 @@ def figure_height(key: str, items=None, width: float = 469.27) -> float:
         return round(vh * scale, 1)
     if key in ("state", "line"):
         return round(192 * scale, 1)
+    if key == "architecture" and isinstance(items, dict) and "nodes" in items:
+        n_nodes = len(items.get("nodes") or [])
+        vh = 176 if n_nodes <= 3 else 212
+        return round(vh * scale, 1)
     if key in ("bar", "architecture", "sensitivity"):
         return round(188 * scale, 1)
     return round(180 * scale, 1)
@@ -567,26 +571,218 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
 
     elif key == "architecture" and isinstance(items, dict) and "nodes" in items:
         from .academic import graph
-        graph(items)
+
+        norm = graph(items)
+        nodes = norm["nodes"]
+        edges = norm["edges"]
+        title_s = norm.get("title", "")
+        n = len(nodes)
         colors = {"power": O_c, "data": N_c, "feedback": T_c}
-        count = (len(items["nodes"])+1)//2
-        step = 460/count
-        points = [(step*(i%count+.5), vh*(.73-.43*(i//count))) for i in range(len(items["nodes"]))]
-        for i, (name, color) in enumerate(colors.items()):
-            txt(80+150*i, 6, name.upper(), 10, color, "SansB")
-        for label, (cx,cy) in zip(items["nodes"], points):
-            rows = wrap(label, "Sans", 10, step-34, 2)
-            box(cx-step/2+13, cy-15, step-26, 30, F_c, S_c)
-            for j,row in enumerate(rows):
-                txt(cx, cy-3+6*(len(rows)-1)-12*j, row, 10, N_c)
-        for a,b,t in items["edges"]:
-            sx,sy = points[a]
-            ex,ey = points[b]
-            angle = atan2(ey-sy,ex-sx)
-            radius = 15 if sx == ex else step/2-13
-            dx,dy = radius*cos(angle),radius*sin(angle)
-            line(sx+dx,sy+dy,ex-dx,ey-dy,colors[t],1.6)
-            arrow_head(ex-dx,ey-dy,angle,colors[t])
+        widths_sw = {"power": 2.0, "data": 1.45, "feedback": 1.6}
+
+        def dashed_poly(pts_list, col, sw):
+            dash_len, gap_len = 4.2, 2.6
+            for (x1, y1), (x2, y2) in zip(pts_list, pts_list[1:]):
+                seg = hypot(x2 - x1, y2 - y1)
+                if seg < 0.5:
+                    continue
+                ux, uy = (x2 - x1) / seg, (y2 - y1) / seg
+                pos = 0.0
+                while pos < seg - 0.5:
+                    end_pos = min(seg, pos + dash_len)
+                    line(x1 + ux * pos, y1 + uy * pos, x1 + ux * end_pos, y1 + uy * end_pos, col, sw)
+                    pos += dash_len + gap_len
+
+        def draw_edge_poly(pts_list, etype):
+            col = colors[etype]
+            sw = widths_sw[etype]
+            if etype == "feedback":
+                dashed_poly(pts_list, col, sw)
+            else:
+                path(pts_list, col, sw)
+            (px, py), (qx, qy) = pts_list[-2], pts_list[-1]
+            arrow_head(qx, qy, atan2(qy - py, qx - px), col, sz=5.8)
+
+        # Separate graph semantics from render coordinates: pick low-crossing slot assignment.
+        ids_orig = [nd["id"] for nd in nodes]
+        label_by_id = {nd["id"]: nd["label"] for nd in nodes}
+
+        def _layout_cost(order_ids):
+            cols_c = 3 if n <= 3 else (n + 1) // 2
+            pos_map = {nid: (0, i) if n <= 3 else (i // cols_c, i % cols_c) for i, nid in enumerate(order_ids)}
+            cost = 0
+            for e in edges:
+                r1, c1 = pos_map[e["from"]]
+                r2, c2 = pos_map[e["to"]]
+                dist = abs(r1 - r2) + abs(c1 - c2)
+                # Penalize nonadjacent jumps and backwards forward-edges slightly so flow reads left-to-right.
+                cost += dist * (2 if dist > 1 else 1)
+                if e["type"] in ("power", "data") and r1 == r2 and c2 < c1:
+                    cost += 1
+            return cost
+
+        # Candidate 1: caller order. Candidate 2: forward-flow BFS starting from lowest forward in-degree node.
+        fwd_in = {nid: 0 for nid in ids_orig}
+        fwd_out = {nid: [] for nid in ids_orig}
+        all_adj = {nid: [] for nid in ids_orig}
+        for e in edges:
+            all_adj[e["from"]].append(e["to"])
+            all_adj[e["to"]].append(e["from"])
+            if e["type"] in ("power", "data"):
+                fwd_in[e["to"]] += 1
+                fwd_out[e["from"]].append(e["to"])
+
+        start_id = min(ids_orig, key=lambda nid: (fwd_in[nid], -len(fwd_out[nid]), ids_orig.index(nid)))
+        bfs_order = []
+        bfs_seen = {start_id}
+        q_ord = [start_id]
+        while q_ord:
+            cur = q_ord.pop(0)
+            bfs_order.append(cur)
+            for nxt in fwd_out[cur] + all_adj[cur]:
+                if nxt not in bfs_seen:
+                    bfs_seen.add(nxt)
+                    q_ord.append(nxt)
+        for nid in ids_orig:
+            if nid not in bfs_seen:
+                bfs_order.append(nid)
+
+        candidates = [ids_orig, bfs_order]
+        if n >= 4:
+            cols_tmp = (n + 1) // 2
+            # Also try reversing bottom row of BFS order (classic control-loop U-turn: motor -> sensor -> controller -> inverter)
+            candidates.append(bfs_order[:cols_tmp] + list(reversed(bfs_order[cols_tmp:])))
+            candidates.append(ids_orig[:cols_tmp] + list(reversed(ids_orig[cols_tmp:])))
+
+        best_order = min(candidates, key=_layout_cost)
+
+        # Draw optional clean title with >= 9pt top border air
+        if title_s:
+            for j, z in enumerate(wrap(title_s, "SansB", 10.5, 420, 1)):
+                txt(20, vh - 19 - j * 12, z, 10.5, N_c, "SansB", "left")
+
+        # Compute clean box coordinates (never overlapping title, lanes, or bottom legend)
+        if n <= 3:
+            bw, bh = 114.0, 36.0
+            xs = [24.0, 173.0, 322.0]
+            y_row = 72.0
+            coords = {nid: (0, i, xs[i], y_row, bw, bh) for i, nid in enumerate(best_order)}
+            top_lane_base = y_row + bh + 16.0
+            bot_lane_base = y_row - 16.0
+            mid_lanes = []
+        else:
+            cols_g = (n + 1) // 2
+            bh = 34.0
+            if cols_g == 2:
+                bw, xs = 148.0, [46.0, 266.0]
+            elif cols_g == 3:
+                bw, xs = 114.0, [21.0, 173.0, 325.0]
+            else:
+                bw, xs = 88.0, [18.0, 128.0, 238.0, 348.0]
+            y_top = 132.0
+            y_bot = 50.0
+            coords = {}
+            top_ids = best_order[:cols_g]
+            bot_ids = best_order[cols_g:]
+            # Center bottom row cleanly when odd total (5 or 7 nodes) while preserving column alignment
+            for i, nid in enumerate(top_ids):
+                coords[nid] = (0, i, xs[i], y_top, bw, bh)
+            for i, nid in enumerate(bot_ids):
+                coords[nid] = (1, i, xs[i], y_bot, bw, bh)
+            top_lane_base = y_top + bh + 11.0
+            bot_lane_base = y_bot - 11.0
+            mid_lanes = [108.0, 100.0, 116.0, 92.0, 124.0]
+
+        # Pre-check antiparallel edge pairs for parallel arrow offsets
+        edge_pairs = {(e["from"], e["to"]) for e in edges}
+        top_bypass_idx = 0
+        bot_bypass_idx = 0
+        mid_lane_idx = 0
+        port_counts: dict[tuple[str, str], int] = {}
+
+        def _port_offset(nid: str, face: str, bias: float = 0.0) -> float:
+            k_p = (nid, face)
+            cnt = port_counts.get(k_p, 0)
+            port_counts[k_p] = cnt + 1
+            spread = [0.0, -12.0, 12.0, -22.0, 22.0]
+            return bias + spread[cnt % len(spread)]
+
+        # Draw edges BEFORE boxes? No, draw boxes first, then edges cleanly stop at exact box perimeters!
+        for nid in best_order:
+            _r, _c, bx, by, w_b, h_b = coords[nid]
+            lbl = label_by_id[nid]
+            rows_lbl = wrap(lbl, "SansB", 10, w_b - 12, 2)
+            box(bx, by, w_b, h_b, CARD, S_c, 0.95, r=4)
+            box(bx, by + h_b - 3.0, w_b, 3.0, T_c)
+            cy = by + (h_b - 3.0) / 2.0
+            for j, row_s in enumerate(rows_lbl):
+                txt(bx + w_b / 2.0, cy - 3.2 + 5.6 * (len(rows_lbl) - 1) - 11.2 * j, row_s, 10, N_c, "SansB")
+
+        for e in edges:
+            u, v, et = e["from"], e["to"], e["type"]
+            r1, c1, x1, y1, w1, h1 = coords[u]
+            r2, c2, x2, y2, w2, h2 = coords[v]
+            cx1, cy1 = x1 + w1 / 2.0, y1 + h1 / 2.0
+            cx2, cy2 = x2 + w2 / 2.0, y2 + h2 / 2.0
+            has_rev = (v, u) in edge_pairs
+            par = (6.0 if u < v else -6.0) if has_rev else 0.0
+
+            if r1 == r2 and abs(c1 - c2) == 1:
+                # Direct horizontal adjacent arrow
+                if c1 < c2:
+                    pts_e = [(x1 + w1, cy1 + par), (x2, cy2 + par)]
+                else:
+                    pts_e = [(x1, cy1 + par), (x2 + w2, cy2 + par)]
+                draw_edge_poly(pts_e, et)
+            elif r1 != r2 and c1 == c2:
+                # Direct vertical adjacent arrow
+                if r1 < r2:
+                    pts_e = [(cx1 + par, y1), (cx2 + par, y2 + h2)]
+                else:
+                    pts_e = [(cx1 + par, y1 + h1), (cx2 + par, y2)]
+                draw_edge_poly(pts_e, et)
+            elif r1 == r2:
+                # Same-row nonadjacent edge -> route cleanly via outer bypass lane
+                use_bottom = (n <= 3 and et == "feedback") or (n >= 4 and r1 == 1)
+                if use_bottom:
+                    ly = max(24.0, bot_lane_base - bot_bypass_idx * 7.0)
+                    bot_bypass_idx += 1
+                    sx = max(x1 + 10.0, min(x1 + w1 - 10.0, cx1 + _port_offset(u, "bot", 6.0 if c2 > c1 else -6.0)))
+                    ex = max(x2 + 10.0, min(x2 + w2 - 10.0, cx2 + _port_offset(v, "bot", -6.0 if c2 > c1 else 6.0)))
+                    pts_e = [(sx, y1), (sx, ly), (ex, ly), (ex, y2)]
+                else:
+                    ly = min(vh - (32.0 if title_s else 16.0), top_lane_base + top_bypass_idx * 7.0)
+                    top_bypass_idx += 1
+                    sx = max(x1 + 10.0, min(x1 + w1 - 10.0, cx1 + _port_offset(u, "top", 6.0 if c2 > c1 else -6.0)))
+                    ex = max(x2 + 10.0, min(x2 + w2 - 10.0, cx2 + _port_offset(v, "top", -6.0 if c2 > c1 else 6.0)))
+                    pts_e = [(sx, y1 + h1), (sx, ly), (ex, ly), (ex, y2 + h2)]
+                draw_edge_poly(pts_e, et)
+            else:
+                # Cross-row nonadjacent / diagonal edge -> route cleanly through wide center corridor
+                ly = mid_lanes[mid_lane_idx % len(mid_lanes)]
+                mid_lane_idx += 1
+                bias_u = 10.0 if c2 > c1 else -10.0
+                bias_v = -10.0 if c2 > c1 else 10.0
+                if r1 < r2:
+                    sx = max(x1 + 10.0, min(x1 + w1 - 10.0, cx1 + _port_offset(u, "bot", bias_u)))
+                    ex = max(x2 + 10.0, min(x2 + w2 - 10.0, cx2 + _port_offset(v, "top", bias_v)))
+                    pts_e = [(sx, y1), (sx, ly), (ex, ly), (ex, y2 + h2)]
+                else:
+                    sx = max(x1 + 10.0, min(x1 + w1 - 10.0, cx1 + _port_offset(u, "top", bias_u)))
+                    ex = max(x2 + 10.0, min(x2 + w2 - 10.0, cx2 + _port_offset(v, "bot", bias_v)))
+                    pts_e = [(sx, y1 + h1), (sx, ly), (ex, ly), (ex, y2)]
+                draw_edge_poly(pts_e, et)
+
+        # Crisp bottom legend strip with colored + dashed line swatches (>= 6pt above bottom border)
+        legend_items = [("power", "POWER"), ("data", "DATA"), ("feedback", "FEEDBACK")]
+        for i_l, (et_k, et_lbl) in enumerate(legend_items):
+            lx = 62.0 + i_l * 134.0
+            ly = 12.0
+            if et_k == "feedback":
+                dashed_poly([(lx, ly), (lx + 24.0, ly)], colors[et_k], widths_sw[et_k])
+            else:
+                line(lx, ly, lx + 24.0, ly, colors[et_k], widths_sw[et_k])
+            txt(lx + 30.0, ly - 3.5, et_lbl, 10, colors[et_k], "SansB", "left")
     elif key == "architecture":
         if isinstance(items, dict):
             blocks = items.get("blocks", [])

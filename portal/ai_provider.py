@@ -419,9 +419,9 @@ def _escape_inner_json_quotes(raw: str) -> str:
 
 
 def _parse_llm_json_lenient(text: str) -> Any:
-    """Parse AI JSON reliably, tolerating markdown fences, leading/trailing prose, trailing commas,
-    raw newlines, and stray unescaped inner double quotes."""
-    cleaned = (text or "").strip()
+    """Parse AI JSON reliably, tolerating BOM, markdown fences, leading/trailing prose,
+    trailing commas, raw newlines, missing separators, and stray unescaped inner double quotes."""
+    cleaned = (text or "").lstrip("\ufeff").strip()
     if cleaned.startswith("```"):
         cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.S).strip()
     try:
@@ -437,7 +437,7 @@ def _parse_llm_json_lenient(text: str) -> Any:
     # Strip trailing commas only outside strings, including escaped quotes.
     candidate = re.sub(r'"(?:[^"\\]|\\.)*"|,(?=\s*[}\]])',
                        lambda m: "" if m[0] == "," else m[0], candidate, flags=re.S)
-    for _ in range(4):
+    for _ in range(12):
         try:
             return json.loads(candidate, strict=False)
         except json.JSONDecodeError as err:
@@ -445,13 +445,18 @@ def _parse_llm_json_lenient(text: str) -> Any:
                 raise
             left = candidate[:err.pos].rstrip()
             right = candidate[err.pos:]
-            # Insert a separator only at a decoder-confirmed field or container boundary.
+            # Insert a separator only at a decoder-confirmed field, container, or string-array element boundary.
             if re.match(r'"[^"\\]+?"\s*:', right) or (
                 left.endswith(("}", "]")) and right.startswith(("{", "["))
             ):
                 candidate = left + "," + right
                 continue
             if right.startswith('"') and left.endswith('"'):
+                # Recover missing comma between string array items e.g. ["A" "B"] ONLY when preceded by '[' or ','.
+                m_prev = re.search(r'(?:[\[,]\s*)"(?:[^"\\]|\\.)*"\s*$', left)
+                if m_prev and re.match(r'^"(?:[^"\\]|\\.)*"\s*(?:,|\]|")', right):
+                    candidate = left + "," + right
+                    continue
                 raise
             return json.loads(_escape_inner_json_quotes(candidate), strict=False)
     return json.loads(candidate, strict=False)

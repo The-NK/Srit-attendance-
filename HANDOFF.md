@@ -1,3 +1,35 @@
+# SRIT V11 — Stable Named-ID Graphs & Bounded Local Recovery (In Progress)
+
+Branch `fix/v11-graph-and-recovery` based cleanly on `origin/main` (`068775d27e9b000bde591fffc04c4f9733c3f8b6`). `main` and production deployment remain untouched.
+
+## Root Cause Fixed (`Page group 7: Invalid node index`)
+- **`portal/pdf_engine/academic.py` (`graph`)**: Replaced fragile positional grid-index coupling with stable named node IDs (`nodes: [{"id": "...", "label": "..."}]`, `edges: [{"from": "...", "to": "...", "type": "power|data|feedback"}]`). Deterministically normalizes valid legacy zero-based string-node graphs to the same canonical named-ID structure (idempotent) while strictly rejecting 1-based, negative, out-of-range, float, boolean, missing, stringified-numeric (`"0"`), positional-int-on-named-nodes, mixed-mode, unknown, or ambiguous endpoints — never blindly subtracting 1, clamping indices, dropping edges, or inventing components. Enforces full topology before layout (3–8 nodes, 1–14 typed edges, connected component, no self-loops, no duplicate or conflicting reverse non-feedback edges, and every `"feedback"` edge closing a directed forward loop). Removed the artificial 2D grid-adjacency rule so legitimate nonadjacent edges are valid.
+- **`portal/pdf_engine/graphics.py`**: Separated graph semantics from render coordinates. Added a coordinate-free layout optimizer and 90° orthogonal edge router supporting adjacent edges (with parallel offset for antiparallel power+feedback pairs), same-row outer bypass tracks, cross-row center corridor lanes, `line()`-based `dashed_poly()` (fully compatible with `checkpoints.py` replay whitelist without `setDash`), styled component cards, optional title, and legend.
+- **`portal/pdf_engine/planner.py`**:
+  - Updated Step 3 `architecture` prompt schema and `_figure_repair_schema_hint()` to prefer stable named node IDs and remove grid-adjacency instructions.
+  - Upgraded `_checked_figure()` to up to 2 bounded targeted local repairs (preserving page prose, caption, title, and chart series; passing exact `problem`, `attemptNumber`, `previousErrors`, `expectedSchema`, and `existingComponents`; failing closed cleanly on exhaustion without regenerating the report).
+  - Moved `_polish_fig()` into `_parse_diagram()` so truncated diagram labels fail inside `_checked_figure()` and repair locally.
+  - Added `_resolve_named_or_zero_based()` for ER/State diagrams and ER cardinality normalization (`1:M -> 1:N`, `M:1 -> N:1`, `M:N -> N:M`).
+  - Hardened `_parse_optional_table()` (merges split `headers`+`rows`, extracts dict cell text), wrapped `_page_defect_reason()` table/equation/code checks in `try/except ValueError`, removed the stale 85s cutoff in `_regenerate_unique_table()`, raised display equation limit to 135 chars, and excluded non-rendered graph identifier keys (`id`, `from`, `to`) from `RAW_LATEX_RE` scanning in `validate_plan_v4_guards()`.
+- **`portal/pdf_engine/quality_gate.py`**: Updated `_polish_fig()` and `_audit_plan_content()` to polish and verify printed node labels for canonical named-ID architecture figures.
+- **`portal/ai_provider.py`**: Hardened `_parse_llm_json_lenient()` (strips UTF-8 BOM, bounded missing-comma loop 4→12, safe recovery of missing commas between JSON string array items while still strictly rejecting truncated JSON).
+- **`tests/test_academic.py` & `tests/test_v11_graph_and_recovery.py`**: Updated `test_graph` for coordinate-independent routing and added 13 regression tests (32 subtests) covering named-ID graphs (3–8 nodes), legacy normalization, antiparallel power+feedback, exhaustive malformed endpoint rejections, Page group 7 `Invalid node index` bounded recovery + 2-attempt exhaustion, JSON/table/ER/state recovery, multi-style strict PDF audits (Mini Project 24p/12p, Case Study 9p, Seminar 9p across Modern/Classic/Original), and real FastAPI HTTP preview == download byte equality with unmocked `verify_claims` + `academic.audit` + `audit_pdf_bytes(strict_fill=True)`.
+
+## Verification Completed So Far
+- `node --check static/tools/assignments.js && node --test tests/draft_recovery.test.js`: **PASS (3/3)**
+- `/tmp/srit_venv/bin/python3 -m unittest discover -s tests -v`: **PASS (86/86 tests in 49.97s, OK)**
+- `/tmp/srit_venv/bin/pytest -v tests/test_v11_graph_and_recovery.py`: **PASS (13 passed, 32 subtests passed in 10.91s)**
+- Full `pytest -v tests/` reached 80% with **0 failures** before being paused on user request for agent handoff.
+
+## Remaining Tasks for Next Agent
+1. Complete full `pytest -v tests/` run from start to finish and confirm 100% pass (0 failures).
+2. Run offline portal verifier: `rm -rf /tmp/v11_verify && python3 scripts/verify_assignment_pdfs.py /tmp/v11_verify`.
+3. Render and visually inspect PNGs of the new coordinate-free directed architecture diagrams (3-node, 6-node Induction Motor closed-loop with nonadjacent bypass + cross-row feedback, 8-node complex architecture, and antiparallel power+feedback) plus sample Mini Project / Case Study / Seminar pages across all 3 styles (`modern`, `classic`, `original`); fix any visual overlap, label collision, or routing defect discovered.
+4. Check live Gemini provider credentials (`get_ai_provider_status()["configured"]`). If a live `GEMINI_API_KEY` is provided in runtime env, run real live Gemini generation (`scripts/verify_assignment_pdfs.py --live /tmp/v11_live` plus varied unfamiliar topics including Induction Motor in Mini Project, Case Study, and Seminar across all 3 styles), visually inspect every rendered page, verify all 7 quality categories, numerical evidence, source accuracy, and preview/download byte equality. If no API key is configured, report the live-test blocker honestly without fabricating live results.
+5. Commit every verified milestone on `fix/v11-graph-and-recovery`, update this `HANDOFF.md` with final commit hashes, test counts, generated PDF paths, and honest 7-category scorecards, and keep `main` and production untouched until reviewed.
+
+---
+
 # Subject review milestone
 
 Local branch `subject-review`, based on main 6994a85. The earlier milestone below has since shipped on main. This milestone has not been deployed.
