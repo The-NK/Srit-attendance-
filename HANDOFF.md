@@ -1,35 +1,69 @@
-# SRIT Student Tools reliability — work in progress
+# SRIT Student Tools reliability — integrated verification
 
-Integration branch: `cursor/student-tools-reliability-895f`, based on `e6d789cc2dff21549272eb50a18868d4aa5d23bd`.
-Integrated through `95b0c54858fdd48674024577f2507de673e23e61`. Nothing has been deployed.
+Integration branch: `cursor/student-tools-reliability-895f`, based on `e6d789cc2dff21549272eb50a18868d4aa5d23bd`. Nothing has been deployed. The portal has not been classified as ELITE because live AI generation and academic review remain outstanding.
 
-## Completed milestones
+## Integrated work
 
-- `da6a7b8` — shared failure classification, safe errors, durable checkpoints, provider limits, metrics, privacy filtering and session revocation.
-- `0793c90` — account recovery, login throttling, explicit guest-work transfer, transactional templates and shared accessibility improvements.
-- `1cf9edb` — verified backup and restore, Windows memory measurement.
-- `95b0c54` — integrated Notes Sharing Hub and Academic AI Assistant improvements.
+- Shared reliability framework: classified failures, safe errors, durable checkpoints, bounded retries, provider limits, metrics, privacy filtering, session revocation, and verified backup and restore.
+- Accounts and templates: account recovery, login throttling, explicit guest-work transfer, transactional template publishing, and accessible account controls.
+- Reports: subject-aware evidence, independent seven-category scorecards, PDF and editable DOCX exports, and recovery of report previews after reloading.
+- Notes Sharing Hub, Academic AI Assistant, and editable PowerPoint generation: all parallel work is integrated.
+- Browser fixes: report generation continues polling after clearing the previous preview; the account modal shows only the relevant sign-in or signed-in controls and keeps keyboard focus inside; assistant drafts persist for the current tab and are cleared on sign-out; mobile navigation shows every tool.
 
-## Parallel work
+## Verification on Windows
 
-- `cursor/notes-assistant-895f` — integrated.
-- `cursor/academic-reports-895f` — report evidence, editable DOCX, independent scorecards and generation reliability; integrate remaining commits.
-- `cursor/presentations-895f` — presentation reliability and rendering; integrate remaining commits.
+| Check | Result |
+| --- | --- |
+| `python -m unittest discover -v` | 87 tests passed in 26.404 s |
+| `python -m pytest -v tests/` | 356 passed, 49 subtests passed in 203.35 s |
+| `node --test tests/assignment_preview.test.js tests/draft_recovery.test.js tests/notes_assistant_ui.test.js` | 11 passed |
+| `python scripts/verify_assignment_pdfs.py C:\tmp\srit-final\offline` | 12 PDFs, 156 pages, and 12 DOCX files passed; 32.9 s including rendering and verification |
+| Additional subject fixtures with `--cases` | 30 PDFs, 342 pages, and 30 DOCX files passed; 96.72 s including rendering and verification |
+| `python scripts/verify_assignment_pdfs.py --live C:\tmp\srit-final\live` | Blocked: no configured AI provider |
 
-## Verification so far
+Browser verification with fictional data covered report preview, download, reconnection after reload, account registration, password changes and recovery, guest-work transfer, assistant notices and draft persistence, notes, presentations, and the attendance homepage. Desktop and mobile layouts were checked.
 
-- Existing pytest suite after the shared foundation: 212 passed, 49 subtests passed.
-- New foundation tests: 21 passed.
-- Account, foundation, template and attendance tests: 42 passed.
-- Integrated notes, assistant, account and foundation tests: 82 passed.
-- `tests/test_formula_recovery.py`: 8 passed.
-- Backup and restore test: 1 passed.
+## Live verification still required
 
-## Live verification and next steps
+`GEMINI_API_KEY` was checked again and is unavailable in the current process and in the Windows User and Machine environments. Its value was not printed. All progress is committed.
 
-The user added `GEMINI_API_KEY` as a Cloud Agents Runtime Secret. The current process cannot access it; its value was not printed. After resuming in an environment with the secret, check availability without printing it, verify Gemini connectivity, and run the live PDF matrix, including the 17-page Mini Project **Design and Analysis of a Steel Truss Bridge**.
+After resuming in an environment with the secret, check availability without printing the value, verify Gemini connectivity, and run `python scripts/verify_assignment_pdfs.py --live <output-directory>`. The default live matrix now starts with the 17-page Mini Project **Design and Analysis of a Steel Truss Bridge** and includes title-only and detailed-notes inputs across engineering, databases, algorithms, mathematics, experimental science, and humanities. Use `--case truss` to run only the bridge report.
 
-Then finish integration, run all regression suites and offline verification, inspect browser flows and rendered artifacts, update this handoff, and open a pull request. Do not deploy without approval.
+## Offline scorecards
+
+The following are Modern-style results. Every report was also generated in SRIT Classic and SRIT Original. Automated scores are capped at 9.5, and every scorecard requires human academic review. The additional subject reports use deterministic fixtures containing some repeated tables and generic comparison figures; they do not establish the quality of live AI writing. Some fixture pages have unused space, including page 16 of the Modern steel truss report. DOCX files were checked programmatically; they were not visually rendered in Microsoft Word or LibreOffice.
+
+| Report | Pages | academic presentation | typography and alignment | page utilization | diagrams and charts | numerical accuracy | technical depth | research and references |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| orders-modern | 24 | 8.0 | 9.5 | 9.5 | 9.5 | 8.7 | 9.5 | 6.5 |
+| policy-modern | 9 | 9.5 | 9.5 | 9.5 | 9.5 | 8.9 | 9.5 | 6.5 |
+| survey-modern | 9 | 9.5 | 9.5 | 9.5 | 9.5 | 7.3 | 9.2 | 6.5 |
+| archive-modern | 10 | 9.5 | 9.5 | 9.5 | 9.5 | unassessed | 8.0 | 6.5 |
+| truss-modern | 17 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 7.1 |
+| truss-detailed-modern | 17 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 7.1 |
+| motor-modern | 16 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 6.9 |
+| normalization-modern | 9 | 8.5 | 9.5 | 9.5 | 9.0 | unassessed | 9.5 | 6.5 |
+| algorithm-modern | 12 | 9.5 | 9.5 | 9.5 | 9.5 | unassessed | 9.5 | 6.5 |
+| mathematics-modern | 9 | 8.5 | 9.5 | 9.5 | 9.0 | 9.0 | 8.3 | 6.8 |
+| experiment-modern | 9 | 8.5 | 9.5 | 9.5 | 9.5 | unassessed | 9.5 | 6.5 |
+| humanities-modern | 10 | 9.5 | 9.5 | 9.5 | 9.0 | unassessed | 9.5 | 6.5 |
+| title-only-modern | 6 | 8.5 | 9.5 | 9.5 | 9.0 | 9.0 | 8.3 | 6.9 |
+| detailed-notes-modern | 9 | 8.5 | 9.5 | 9.5 | 9.0 | unassessed | 9.5 | 6.5 |
+
+## Local response times
+
+Ten sequential requests per path to the local server on Windows. These measurements exclude browser rendering and production network latency.
+
+| Path | HTTP status | Median (ms) | Maximum (ms) |
+| --- | ---: | ---: | ---: |
+| `/` | 200 | 15.4 | 18.2 |
+| `/tools/assignments` | 200 | 15.6 | 23.4 |
+| `/tools/notes` | 200 | 15.8 | 19.2 |
+| `/tools/assistant` | 200 | 14.1 | 16.0 |
+| `/static/tools/shell.js` | 200 | 15.5 | 16.5 |
+| `/static/tools/tools.css` | 200 | 15.5 | 16.7 |
+
+Do not deploy without approval.
 
 ---
 
