@@ -1783,7 +1783,7 @@ async def _render_impl(
             if job is not None and d["source"] == "ai":
                 saved_plan = job.get("validated_plan")
                 if isinstance(saved_plan, dict) and saved_plan.get("academicPlan"):
-                    from .pdf_engine.analysis_chain import align_unit_rows, validate_plan_tables
+                    from .pdf_engine.analysis_chain import validate_plan_tables
 
                     try:
                         from .pdf_engine import evidence as saved_evidence
@@ -1792,7 +1792,6 @@ async def _render_impl(
                         if not saved_contract:
                             raise ValueError("The saved evidence signature is no longer valid.")
                         validate_plan_tables(saved_plan, saved_plan["academicPlan"].get("analysis"))
-                        align_unit_rows(saved_plan, saved_plan["academicPlan"].get("analysis"))
                         from .pdf_engine.academic_plan import (
                             classification_issue, saved_plan_issue, screening_issue, stale_analysis_issue,
                         )
@@ -1834,10 +1833,13 @@ async def _render_impl(
             plan = await checkpoints.stage("validated_plan", build_plan_async, d, progress_cb=_emit)
             used_ai = d["source"] == "ai"
             if used_ai:
-                # A resumed job can contain a plan validated before the sign check.
+                # A resumed job can contain a plan validated before the sign check or unit-table alignment.
+                # The saved stage returns a fresh copy, so the plan that is rendered is the one aligned here.
+                from .pdf_engine.analysis_chain import align_unit_rows
                 from .pdf_engine.quality_gate import restore_generated_signs
 
                 restore_generated_signs(plan)
+                align_unit_rows(plan, (plan.get("academicPlan") or {}).get("analysis"))
 
         plan["generatedFor"] = context
         _emit("Step 4/4: Typesetting & auditing Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)

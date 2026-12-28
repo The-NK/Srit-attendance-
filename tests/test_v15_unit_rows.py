@@ -43,10 +43,32 @@ class UnitRowTests(unittest.TestCase):
         self.assertEqual(self.aligned([["M", "kg", "Mass of the member"]]), {"M": "kg"})
 
     def test_resumed_saved_plans_are_aligned(self):
+        import asyncio
+        import tempfile
         from pathlib import Path
+        from unittest.mock import patch
 
+        from portal.pdf_engine import checkpoints
+
+        saved = {"units": [["sigma", "dimensionless", "Flexural stress"]],
+                 "academicPlan": {"analysis": analysis_chain.solve(BEAM)}}
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch("portal.db.get_db_path", return_value=str(Path(tmp) / "fixture.db")):
+                with checkpoints.scope("test-unit-rows", {"topic": "beam"}):
+                    checkpoints.current.get().put("validated_plan", saved)
+
+                    async def rebuild():
+                        raise AssertionError("the saved plan should be resumed")
+
+                    first = asyncio.run(checkpoints.stage("validated_plan", rebuild))
+                    analysis_chain.align_unit_rows(first, first["academicPlan"]["analysis"])
+                    # Each resume reads a fresh copy, so alignment must be applied to the plan being rendered.
+                    second = asyncio.run(checkpoints.stage("validated_plan", rebuild))
+        self.assertEqual(first["units"], [["σ", "Pa", "Flexural stress"]])
+        self.assertEqual(second["units"], [["sigma", "dimensionless", "Flexural stress"]])
         route = (Path(__file__).resolve().parents[1] / "portal" / "routes_assignments.py").read_text(encoding="utf-8")
-        self.assertIn('align_unit_rows(saved_plan, saved_plan["academicPlan"].get("analysis"))', route)
+        stage = route.index('plan = await checkpoints.stage("validated_plan"')
+        self.assertIn('align_unit_rows(plan, (plan.get("academicPlan") or {}).get("analysis"))', route[stage:stage + 800])
 
     def test_unparsed_units_are_kept(self):
         self.assertEqual(self.aligned([["F", "kilo-newton force", "Applied force"]])["F"], "kilo-newton force")
