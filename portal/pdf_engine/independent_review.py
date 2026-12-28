@@ -1739,6 +1739,28 @@ def content_digest(plan):
     ))
 
 
+PENDING_REVIEW = "independent-review-unresolved-v15"
+
+
+def review_input(plan, job):
+    """Resume from the draft an unsuccessful review saved; drafts can predate unit-table alignment."""
+    previous = job.get(PENDING_REVIEW) if job is not None else None
+    if not (isinstance(previous, dict) and isinstance(previous.get("plan"), dict)):
+        return plan
+    draft = previous["plan"]
+    analysis_chain.align_unit_rows(draft, (draft.get("academicPlan") or {}).get("analysis"))
+    return draft
+
+
+def record_passed(job, content_hash):
+    """A passed review supersedes any saved draft, so a later resume starts from the accepted plan."""
+    if job is None:
+        return
+    with job.lock:
+        job.data.pop(PENDING_REVIEW, None)
+    job.put("independent-review-passed-v15", dict(contentHash=content_hash))
+
+
 async def enforce(plan, d, call, *, max_repairs=2, rerender=None):
     """Review, repair affected blocks and return only a completely reviewed plan."""
     contract, sources, analysis = source_evidence(plan, d)
@@ -1902,7 +1924,7 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None):
     unresolved = _blocking(_combine(local, technical, *(r["findings"] for r in reviews.values())))
     job = checkpoints.current.get()
     if job is not None:
-        job.put("independent-review-unresolved-v15", dict(
+        job.put(PENDING_REVIEW, dict(
             plan=working, findings=unresolved, history=history,
         ))
     details = "; ".join(

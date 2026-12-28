@@ -2039,13 +2039,8 @@ async def _render_impl(
             if not get_ai_provider_status().get("configured"):
                 raise ValueError("Independent academic review requires the configured AI service. Retry when it is available.")
             job = checkpoints.current.get()
-            pending_key = "independent-review-unresolved-v15"
-            previous = job.get(pending_key) if job is not None else None
             original_review_hash = independent_review.content_digest(plan)
-            review_input = plan
-            if isinstance(previous, dict) and isinstance(previous.get("plan"), dict):
-                # Resume from the preserved draft after an unsuccessful review.
-                review_input = previous["plan"]
+            review_input = independent_review.review_input(plan, job)
             plan, academic_review = await asyncio.wait_for(
                 independent_review.enforce(
                     review_input, d, provider_call, rerender=rerender_reviewed,
@@ -2059,8 +2054,7 @@ async def _render_impl(
                 binaries, primary_qa, qa_by_style, strict_audit = await run_render(
                     _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
                 )
-            if job is not None:
-                job.put("independent-review-passed-v15", dict(contentHash=final_hash))
+            independent_review.record_passed(job, final_hash)
         except asyncio.CancelledError:
             raise
         except asyncio.TimeoutError:
