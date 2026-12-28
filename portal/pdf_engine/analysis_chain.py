@@ -134,6 +134,25 @@ def display_unit(label):
     return label.replace("^2", "²").replace("^3", "³").replace("^4", "⁴")
 
 
+_COHERENT_UNITS = (
+    ("J", "joule"), ("W", "watt"), ("N", "newton"), ("Pa", "pascal"), ("C", "coulomb"), ("V", "volt"),
+    ("Ω", "ohm"), ("F", "farad"), ("H", "henry"), ("S", "siemens"), ("T", "tesla"), ("Wb", "weber"),
+)
+
+
+def _coherent(quantity):
+    """A quantity's magnitude in coherent SI units and the unit text, preferring a named unit (J for eV)."""
+    base = quantity.to_base_units()
+    for symbol, name in _COHERENT_UNITS:
+        try:
+            if base.dimensionality == registry().Quantity(1, name).dimensionality:
+                return float(base.to(name).magnitude), symbol
+        except Exception:
+            continue
+    text = "" if base.dimensionless else f"{base.units:~P}"
+    return float(base.magnitude), text
+
+
 def quantity_text(value, label):
     if label == "1":
         return fmt(value)
@@ -725,13 +744,35 @@ def solve_chain(spec):
 
         return re.sub(r"\b[A-Za-z][A-Za-z0-9]*\b", value_text, expression)
 
-    approximate = False
+    def coherent_substitution(r):
+        """Substitute coherent SI magnitudes when prefixed or non-SI inputs (nm, eV) keep the declared-unit
+        substitution from reproducing the result, and show the SI result before its declared unit."""
+        names = [n for n in re.findall(r"\b[A-Za-z][A-Za-z0-9]*\b", r["expression"]) if n in exact]
+        if not names or any(n in degrees for n in names):
+            return None
+
+        def value_text(match):
+            if match[0] not in exact:
+                return match[0]
+            text = fmt(_coherent(values[match[0]])[0])
+            return f"({text})" if text.startswith("-") else text
+
+        candidate = re.sub(r"\b[A-Za-z][A-Za-z0-9]*\b", value_text, r["expression"])
+        magnitude, unit_text = _coherent(values[r["symbol"]])
+        candidate_display = _display_expression(candidate)
+        if check_inline_arithmetic(f"{candidate_display} = {fmt(magnitude)}"):
+            return None
+        same = fmt(magnitude) == fmt(r["value"])
+        return candidate, candidate_display, "" if same else f"{fmt(magnitude)} {unit_text}".strip()
+
+    approximate = in_si = False
     for r in results:
         shown = quantity_text(r["value"], r["unit"])
         expression = _display_expression(r["expression"])
         r["substitution"] = substitute(r["expression"])
         substitution = _display_expression(r["substitution"])
         relation = "="
+        coherent_text = ""
 
         def mismatch(sub):
             return bool(check_inline_arithmetic(f"{sub} = {fmt(r['value'])}"))
@@ -749,13 +790,21 @@ def solve_chain(spec):
                             raised[name] = max(precision, raised.get(name, 0))
                     break
             else:
-                relation = "≈"
-                approximate = True
+                coherent = coherent_substitution(r)
+                if coherent:
+                    r["substitution"], substitution, coherent_text = coherent
+                    in_si = True
+                else:
+                    relation = "≈"
+                    approximate = True
         label = r["label"][:1].upper() + r["label"][1:]
+        result_text = f"{coherent_text} = {shown}" if coherent_text and coherent_text != shown else shown
         lines.append(
-            f"{label}: {r['symbol']} = {expression} = {substitution} {relation} {shown}."
+            f"{label}: {r['symbol']} = {expression} = {substitution} {relation} {result_text}."
         )
         rows.append([r["label"], f"{r['symbol']} = {expression}", shown])
+    if in_si:
+        lines.append("Inputs given in prefixed or non-SI units (such as nm or eV) are substituted in SI units.")
     if approximate:
         lines.append("Subsequent calculations use unrounded intermediate values; displayed results are rounded.")
     assumptions = _without_restated_inputs(

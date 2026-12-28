@@ -2205,7 +2205,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             if not (isinstance(spec, dict) and spec.get("type") == "chain"):
                 break
             verdict = await stage(
-                "analysis-formula-v15:" + digest((raw, spec)),
+                "analysis-formula-v15:" + digest((raw, spec, academic_plan.FORMULA_PROMPT)),
                 academic_plan.formula_check, spec, raw, provider_call,
             )
             issue = verdict.get("issue", "") if isinstance(verdict, dict) else ""
@@ -2249,7 +2249,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                         )
         if research_record.get("entries"):
             screen = await stage(
-                "source-credibility-v15:" + digest((raw, [
+                "source-credibility-v15:" + digest((raw, academic_plan.CREDIBILITY_PROMPT, [
                     (e.get("title"), e.get("url"), e.get("passage")) for e in research_record["entries"]
                 ])),
                 academic_plan.credibility_check, research_record["entries"], raw, provider_call,
