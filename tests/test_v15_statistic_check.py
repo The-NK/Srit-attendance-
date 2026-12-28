@@ -43,6 +43,34 @@ def test_a_model_verdict_without_figures_is_unusable():
     assert independent_review.statistic_verdict({"figures": ["33.4 million"]}) is None
 
 
+@pytest.mark.parametrize("stated, established, sentence, correct", [
+    (4.2, 4200000, "Brazil produced 4.2 million tonnes of coffee in 2020 [1].", True),
+    (4.2, 4.21, "Brazil produced 4.2 million tonnes of coffee in 2020 [1].", True),
+    ("4,200,000", 4200000, "Brazil produced 4,200,000 tonnes of coffee in 2020 [1].", True),
+    (2.1, 4200000, "Brazil produced 2.1 million tonnes of coffee in 2020 [1].", False),
+    (12, 12000, "The 2011 census counted 12 districts.", False),
+])
+def test_statistic_comparison_normalizes_number_and_unit_scale(stated, established, sentence, correct):
+    verdict = independent_review.statistic_verdict(
+        {"figures": [{"quantity": "coffee production, Brazil, 2020", "stated": stated, "established": established}]},
+        sentence,
+    )
+    assert verdict["correct"] is correct
+
+
+def test_a_preprint_does_not_outrank_an_official_source_for_a_national_total():
+    sources = {
+        "1": {"url": "https://doi.org/10.5281/zenodo.1234567", "title": "A preprint"},
+        "2": {"url": "https://agriculture.gov.in/statistics", "title": "Official series"},
+    }
+    sentence = "National coffee production reached 2.1 million tonnes in 2020 [1]."
+    issue = independent_review.preprint_national_figure(sentence, sources)
+    assert "Official statistics outrank a preprint" in issue
+    assert independent_review.preprint_national_figure(
+        "National coffee production reached 4.2 million tonnes in 2020 [2].", sources,
+    ) == ""
+
+
 def _plan_with(sentence):
     plan = report_plan()
     plan["body"][1][2][1][1] = "Population counts shape public planning. " + sentence
@@ -72,8 +100,8 @@ def test_figure_that_conflicts_with_official_records_is_a_major_finding_whatever
     assert (finding["block"], finding["category"], finding["severity"]) == ("2.1", "technical error", "major")
     assert finding["evidence"] == WRONG
     assert finding["message"].startswith(
-        "The figure conflicts with established records: Kerala population, 2011 census is 12 in the report "
-        "but 33.4 in the 2011 census"
+        "The figure conflicts with established records: Kerala population, 2011 census is 12000000 in the report "
+        "but 33400000 in the 2011 census"
     )
 
 

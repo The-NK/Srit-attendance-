@@ -42,6 +42,37 @@ def test_effect_claims_are_checked_against_the_chain(chain, sentence, expected):
         assert expected in message
 
 
+SHAKER = {
+    "type": "chain",
+    "assumptions": "Linear mounts under a rigid instrument platform.",
+    "inputs": {
+        "m": {"value": 80, "unit": "kg", "meaning": "platform mass"},
+        "kMount": {"value": 20000, "unit": "N/m", "meaning": "mount stiffness"},
+        "Sa": {"value": 0.2, "unit": "1", "meaning": "floor acceleration coefficient"},
+        "g": {"value": 9.81, "unit": "m/s^2", "meaning": "gravity"},
+    },
+    "steps": [
+        {"symbol": "T", "label": "isolation period", "expression": "2 * pi * sqrt(m / kMount)", "unit": "s"},
+        {"symbol": "F", "label": "transmitted force", "expression": "Sa * m * g", "unit": "N"},
+    ],
+}
+
+
+@pytest.mark.parametrize("sentence, expected", [
+    ("Increasing the stiffness typically reduces the isolation period but increases the transmitted force.",
+     "does not depend"),
+    ("Higher mount stiffness increases the transmitted force.", "does not depend"),
+    ("Increasing the stiffness reduces the isolation period.", None),
+    ("Increasing the platform mass increases the transmitted force.", None),
+])
+def test_hedged_parameter_claims_follow_the_verified_chain(sentence, expected):
+    message = analysis_chain.contradicted_effect(sentence, analysis_chain.solve(SHAKER))
+    if expected is None:
+        assert message is None
+    else:
+        assert expected in message
+
+
 def test_contradicted_effect_is_a_major_review_finding():
     plan, _ = analysis_plan()
     plan["body"].append(("Conclusion", "", [("p", (

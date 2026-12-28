@@ -12,6 +12,39 @@ from .research import _centuries, _stem, clean_text, terms
 
 # Saved research holding an archival text from an older selection rule is rebuilt; raise when the rule changes.
 ARCHIVE_CHECK = 2
+# Raise when a saved ledger must be rebuilt so official statistics can outrank a preprint.
+OFFICIAL_RANK = 1
+_PREPRINT_URL = re.compile(
+    r"zenodo\.org|arxiv\.org|biorxiv\.org|medrxiv\.org|ssrn\.com|researchsquare\.com|preprints\.org|"
+    r"doi\.org/10\.(?:21203|48550|1101|2139|31219|5281)/",
+    re.I,
+)
+_OFFICIAL_URL = re.compile(r"(?:^|\.)gov(?:\.|$)|gov\.in|\.nic\.in", re.I)
+_PREPRINT_LIMIT = (
+    "This source is a preprint. A national or official total yields to official statistics when they differ."
+)
+
+
+def is_preprint(url):
+    return bool(_PREPRINT_URL.search(str(url or "")))
+
+
+def is_official_statistic(url):
+    return bool(_OFFICIAL_URL.search(str(url or "")))
+
+
+def rank_official_statistics(entries):
+    """Official statistical sources come before preprints. Other sources keep their order."""
+    official, ordinary, preprints = [], [], []
+    for entry in entries:
+        url = entry.get("url") if isinstance(entry, dict) else ""
+        if is_official_statistic(url):
+            official.append(entry)
+        elif is_preprint(url):
+            preprints.append(entry)
+        else:
+            ordinary.append(entry)
+    return official + ordinary + preprints
 
 def normalize(text):
     text = unicodedata.normalize("NFKC", clean_text(text)).casefold()
@@ -300,6 +333,10 @@ def saved_research_issue(record):
         isinstance(e, dict) and e.get("type") == "archival text" for e in (record or {}).get("entries") or []
     ):
         return "The saved research includes an archival text selected before the current topic-phrase check."
+    if (record or {}).get("officialRank") != OFFICIAL_RANK and any(
+        isinstance(e, dict) and is_preprint(e.get("url")) for e in (record or {}).get("entries") or []
+    ):
+        return "The saved research includes a preprint ranked before official statistics for a national figure."
     return ""
 
 
@@ -693,6 +730,12 @@ async def build(d, sources, reading, disciplines):
                         ))
                         retained[position] = archive
 
+    if any(is_official_statistic(e.get("url")) for e in retained) and any(is_preprint(e.get("url")) for e in retained):
+        retained = rank_official_statistics(retained)
+    for entry in retained:
+        if is_preprint(entry.get("url")) and _PREPRINT_LIMIT not in str(entry.get("limitation") or ""):
+            entry["limitation"] = (str(entry.get("limitation") or "").rstrip() + " " + _PREPRINT_LIMIT).strip()
+
     final_sources = []
     facts = []
     for i, entry in enumerate(retained, 1):
@@ -752,6 +795,7 @@ async def build(d, sources, reading, disciplines):
         excluded=excluded,
         limitations=limitations,
         archiveCheck=ARCHIVE_CHECK,
+        officialRank=OFFICIAL_RANK,
     )
 
 

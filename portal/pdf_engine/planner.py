@@ -2724,6 +2724,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         " Follow evidenceContract and address each page's evidenceRequirements within its existing sections. "
         "Keep the requested subject central. Attribute specialized findings to their sources and do not generalize them to every application. "
         "Use each citation only for claims supported by that source's supplied passage. "
+        "A national or official total, population or official count comes from official statistics; "
+        "a preprint, blog or secondary summary does not outrank that official figure. "
         "Place each citation immediately after the specific sentence it supports. "
         "Base the main analysis and diagrams on the fundamental methods of the requested subject. "
         "For a physical device or system, explain its actual components and operating principles; "

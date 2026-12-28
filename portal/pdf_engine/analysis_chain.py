@@ -1343,6 +1343,18 @@ def _named(words, keywords):
     return len(found) >= 2 or (len(keywords) == 1 and len(found) == 1)
 
 
+def _matched_rows(phrase, rows, field):
+    """Rows named by a phrase. One shared content word is enough when it identifies a single row."""
+    named = [row for row in rows if _named(phrase, _keywords(row.get(field)))]
+    if len(named) == 1:
+        return named
+    stems = {_stem(word) for word in phrase if len(_stem(word)) >= 4}
+    hits = [row for row in rows if _keywords(row.get(field)) & stems]
+    if len(hits) == 1:
+        return hits
+    return named
+
+
 def _direction(word):
     if _RISE.fullmatch(word):
         return 1
@@ -1398,7 +1410,7 @@ def contradicted_effect(sentence, result):
             matches = [r for r in inputs if _stem(noun) in _keywords(r.get("meaning"))]
         elif _direction(word) and (lowered.endswith("ing") or lowered in _COMPARATIVES):
             sign = _direction(word)
-            matches = [r for r in inputs if _named(_phrase(words, i), _keywords(r.get("meaning")))]
+            matches = _matched_rows(_phrase(words, i), inputs, "meaning")
         else:
             continue
         if len(matches) == 1:
@@ -1417,7 +1429,7 @@ def contradicted_effect(sentence, result):
         claimed = _direction(words[j])
         if not claimed:
             continue
-        targets = [s for s in steps if _named(_phrase(words, j), _keywords(s.get("label")))]
+        targets = _matched_rows(_phrase(words, j), steps, "label")
         if len(targets) != 1:
             continue
         step = targets[0]

@@ -94,7 +94,7 @@ async def scholarly_sources(topic, *, retry=False):
             if heading:
                 score += 2 * matches / len(heading)
             # Prefer published work and introductory reviews when relevance is comparable.
-            if re.search(r"10\.(?:21203|48550|1101|2139|31219)/", str(doi), re.I):
+            if re.search(r"10\.(?:21203|48550|1101|2139|31219|5281)/", str(doi), re.I):
                 score -= 3
             if re.search(r"\b(?:review|introduction|fundamentals|overview|principles)\b", title, re.I):
                 score += 1

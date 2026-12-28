@@ -19,6 +19,18 @@ def test_references_within_the_width_are_kept():
     assert research_ledger.saved_research_issue(record) == ""
 
 
+def test_official_statistics_rank_ahead_of_a_preprint():
+    entries = [
+        {"url": "https://doi.org/10.5281/zenodo.7654321", "title": "Preprint series"},
+        {"url": "https://doi.org/10.1000/published", "title": "Journal article"},
+        {"url": "https://statistics.gov.in/coffee", "title": "Official series"},
+    ]
+    ranked = research_ledger.rank_official_statistics(entries)
+    assert [row["title"] for row in ranked] == ["Official series", "Journal article", "Preprint series"]
+    stale = {"entries": [{"url": "https://zenodo.org/records/7654321"}], "sources": []}
+    assert "preprint" in research_ledger.saved_research_issue(stale)
+
+
 def test_fresh_bibliography_entries_always_fit():
     entry = {"authors": ["A. Author"], "year": 2001, "title": "Long title words " * 30, "url": URL}
     record = {"sources": [(research_ledger.bibliography(entry), URL)]}

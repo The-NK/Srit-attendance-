@@ -598,6 +598,11 @@ def deterministic(plan, d, sources, analysis):
                     findings.append(_finding(
                         section, key, "unsupported calculation", "major", contradiction, sentence,
                     ))
+                preprint_issue = preprint_national_figure(sentence, sources)
+                if preprint_issue:
+                    findings.append(_finding(
+                        section, key, "source ranking", "major", preprint_issue, sentence,
+                    ))
 
     # Detect paragraphs that restate an earlier paragraph across several sentences.
     protected = protected_blocks(plan, analysis)
@@ -1563,17 +1568,22 @@ Statements may report real-world figures for a named place and period (a product
 measurement or count). Citations show where the report took a figure from; a cited source can be wrong, so never
 rely on it. For every real-world figure in a statement give:
 - quantity: the quantity, place and exact period the statement attaches to the figure;
-- stated: the figure as a plain number in the statement's unit;
+- stated: the figure as a plain number, keeping the scale the statement writes (72 for "72 million", not 72000000,
+unless the statement itself writes the unscaled integer);
+- statedUnit: the unit and scale written beside that figure, such as "million tonnes", or "" when none is written;
 - bound: "at least" when the statement gives it as a minimum (over, more than, at least), "at most" when it gives
 it as a maximum (under, fewer than, up to), otherwise "about";
 - established: the value official statistics or standard references give for exactly that quantity, place and
-period, as a plain number in the same unit, or null when you do not know it confidently. Never give a value for a
-different period or definition, and never copy the stated figure unless the records agree with it;
+period, or null when you do not know it confidently. Never give a value for a different period or definition, and
+never copy the stated figure unless the records agree with it. Official statistics outrank a preprint, blog or
+secondary summary for a national or official total;
+- establishedUnit: the unit and scale of the established value, such as "tonnes" or "million tonnes";
 - source: the kind of record, such as a government statistical release.
 Skip illustrative, assumed or hypothetical values and a study's estimate of its own measured effect (such as a
 yield gain it found). Check a national or global total, population or official count even when a source is named.
-Return {"results":[{"id":"ID","figures":[{"quantity":"...","stated":number,"bound":"about","established":number
-or null,"source":"..."}]}]} with one result for every statement; use an empty list when it has no such figure."""
+Return {"results":[{"id":"ID","figures":[{"quantity":"...","stated":number,"statedUnit":"...","bound":"about",
+"established":number or null,"establishedUnit":"...","source":"..."}]}]} with one result for every statement; use
+an empty list when it has no such figure."""
 # A stated figure further than this from the established value conflicts with the records.
 STATISTIC_TOLERANCE = 0.05
 _STATISTIC_YEAR = re.compile(r"\b(?:1[5-9]\d\d|20\d\d)(?:\s*[-–]\s*\d{2,4})?\b")
@@ -1593,7 +1603,173 @@ def statistic_candidates(statements):
     return candidates
 
 
-def statistic_verdict(row):
+_STAT_NUMBER = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
+_STAT_SCALES = (
+    ("trillion", 1e12), ("trillions", 1e12),
+    ("billion", 1e9), ("billions", 1e9), ("bn", 1e9),
+    ("crore", 1e7), ("crores", 1e7),
+    ("million", 1e6), ("millions", 1e6), ("mn", 1e6),
+    ("lakh", 1e5), ("lakhs", 1e5),
+    ("thousand", 1e3), ("thousands", 1e3),
+)
+_STAT_SCALE_TAIL = re.compile(
+    r"^\s*(?:(?P<word>trillions?|billions?|crores?|millions?|lakhs?|thousands?|bn|mn)|(?P<mt>Mt|MT))\b"
+)
+
+
+def _stat_number(value):
+    """A finite figure from an int, a float or a comma-grouped numeral; otherwise None."""
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return float(value) if value == value and abs(value) != float("inf") else None
+    if isinstance(value, str):
+        text = value.strip().replace(",", "")
+        match = re.match(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", text)
+        if not match:
+            return None
+        try:
+            number = float(match.group(0))
+        except ValueError:
+            return None
+        return number if number == number and abs(number) != float("inf") else None
+    return None
+
+
+def _unit_scale(unit):
+    """Scale named by a unit phrase: million, Mt, lakh, crore, thousand, billion."""
+    text = str(unit or "")
+    if re.search(r"\bMt\b|\bMT\b", text):
+        return 1e6
+    folded = text.casefold()
+    for word, scale in _STAT_SCALES:
+        if re.search(r"\b" + word + r"\b", folded):
+            return scale
+    return 1.0
+
+
+def _tail_scale(text):
+    match = _STAT_SCALE_TAIL.match(text or "")
+    if not match:
+        return 1.0
+    if match.group("mt"):
+        return 1e6
+    word = match.group("word").casefold()
+    return dict(_STAT_SCALES).get(word, 1.0)
+
+
+def _sentence_scale(sentence, stated):
+    """Scale written beside this figure in the sentence, and whether the stated number is the written coefficient."""
+    if not sentence or stated is None:
+        return 1.0, False
+    for match in _STAT_NUMBER.finditer(sentence):
+        written = float(match.group(0).replace(",", ""))
+        scale = _tail_scale(sentence[match.end():match.end() + 28])
+        if scale == 1:
+            continue
+        if abs(written - stated) <= 1e-6 * max(1.0, abs(stated)):
+            return scale, True
+        if abs(written * scale - stated) <= 1e-4 * max(1.0, abs(stated)):
+            return 1.0, False
+    return 1.0, False
+
+
+def _same_magnitude(left, right):
+    if not left or not right:
+        return False
+    ratio = abs(left / right)
+    return 0.2 <= ratio <= 5
+
+
+def aligned_statistic(stated, established, sentence="", figure=None):
+    """Put a stated figure and an established value into one unit before they are compared.
+
+    "72 million" and 72350000 tonnes are the same order of quantity. Bare 72 and 72350000 are not.
+    A power-of-1000 rescale is used only when the sentence, quantity or unit names that scale.
+    """
+    figure = figure or {}
+    stated_n, established_n = _stat_number(stated), _stat_number(established)
+    if stated_n is None or established_n is None:
+        return stated_n, established_n
+    cue = " ".join(
+        str(figure.get(key) or "")
+        for key in ("quantity", "statedUnit", "unit", "establishedUnit")
+    )
+    sentence_scale, coefficient = _sentence_scale(str(sentence or "") + " " + cue, stated_n)
+    unit_scale = _unit_scale(figure.get("statedUnit") or figure.get("unit"))
+    scale = sentence_scale if sentence_scale != 1 else unit_scale
+    if scale != 1 and coefficient:
+        stated_base = stated_n * scale
+    elif scale != 1 and unit_scale != 1 and sentence_scale == 1:
+        stated_base = stated_n * unit_scale
+    else:
+        stated_base = stated_n
+        scale = 1.0 if not coefficient else scale
+    established_unit = _unit_scale(figure.get("establishedUnit"))
+    if established_unit != 1:
+        established_base = established_n * established_unit
+    elif scale != 1 and _same_magnitude(established_n, stated_n) and not _same_magnitude(established_n, stated_base):
+        established_base = established_n * scale
+    else:
+        established_base = established_n
+    if (
+        scale == 1
+        and stated_base
+        and established_base
+        and not _same_magnitude(stated_base, established_base)
+    ):
+        ratio = abs(established_base / stated_base)
+        for power in (1e3, 1e6, 1e9, 1e12):
+            if abs(ratio / power - 1) <= STATISTIC_TOLERANCE and (
+                _tail_scale(" " + cue) != 1 or _sentence_scale(str(sentence or ""), stated_n)[0] != 1
+            ):
+                stated_base *= power
+                break
+            if abs(ratio * power - 1) <= STATISTIC_TOLERANCE and (
+                _unit_scale(cue) != 1 or _sentence_scale(str(sentence or ""), established_n)[0] != 1
+            ):
+                established_base *= power
+                break
+    return stated_base, established_base
+
+
+_NATIONAL_FIGURE = re.compile(
+    r"\b(?:national|nationwide|countrywide|official)\b.{0,48}\b(?:total|production|population|count|output|census)\b"
+    r"|\b(?:national|official)\s+(?:total|production|population|count|output)\b"
+    r"|\b(?:population|census)\b",
+    re.I,
+)
+_PREPRINT_SOURCE = re.compile(
+    r"zenodo\.org|arxiv\.org|biorxiv\.org|medrxiv\.org|ssrn\.com|researchsquare\.com|preprints\.org|"
+    r"doi\.org/10\.(?:21203|48550|1101|2139|31219|5281)/",
+    re.I,
+)
+_OFFICIAL_SOURCE = re.compile(r"(?:^|\.)gov(?:\.|$)|gov\.in|\.nic\.in", re.I)
+
+
+def preprint_national_figure(sentence, sources):
+    """A national total cited only to a preprint yields to an official statistical source."""
+    if not _STATISTIC_YEAR.search(sentence) or not _NATIONAL_FIGURE.search(sentence):
+        return ""
+    cited = [int(n) for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", sentence) for n in re.findall(r"\d+", group)]
+    if not cited:
+        return ""
+    official = [
+        source for source in (sources or {}).values()
+        if _OFFICIAL_SOURCE.search(str(source.get("url") or ""))
+    ]
+    if not official:
+        return ""
+    cited_sources = [(sources or {}).get(str(n)) or {} for n in cited]
+    if cited_sources and all(_PREPRINT_SOURCE.search(str(source.get("url") or "")) for source in cited_sources):
+        return (
+            "This national figure is cited only to a preprint, while the report also holds an official statistical "
+            "source. Official statistics outrank a preprint for a national or official total. Cite the official figure."
+        )
+    return ""
+
+
+def statistic_verdict(row, sentence=""):
     """Decide a statistic verdict from the reported numbers: the server, not the model, compares them."""
     figures = row.get("figures")
     if not isinstance(figures, list):
@@ -1602,8 +1778,10 @@ def statistic_verdict(row):
     for figure in figures:
         if not isinstance(figure, dict):
             return None
-        stated, established = figure.get("stated"), figure.get("established")
-        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (stated, established)):
+        stated, established = aligned_statistic(
+            figure.get("stated"), figure.get("established"), sentence, figure,
+        )
+        if stated is None or established is None:
             continue
         margin = STATISTIC_TOLERANCE * abs(established)
         bound = str(figure.get("bound") or "about").strip().lower()
@@ -1639,9 +1817,10 @@ async def statistic_findings(plan, call, statements, owner, job):
     async def judged(prompt, payload):
         answer = await call(prompt, payload)
         rows = answer.get("results") if isinstance(answer, dict) else None
+        texts = {str(item.get("id")): str(item.get("text") or "") for item in payload.get("statements") or []}
         verdicts = []
         for row in rows if isinstance(rows, list) else []:
-            verdict = statistic_verdict(row) if isinstance(row, dict) else None
+            verdict = statistic_verdict(row, texts.get(str(row.get("id")), "")) if isinstance(row, dict) else None
             if verdict is not None:
                 verdicts.append(dict(verdict, id=row.get("id")))
         return dict(results=verdicts)
