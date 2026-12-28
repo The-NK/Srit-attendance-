@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import pytest
 
-from portal.pdf_engine import academic_plan, checkpoints, independent_review
+from portal.pdf_engine import academic_plan, checkpoints, evidence, independent_review
 from tests.test_v15_academic import D, passing_review, report_plan
 
 WRONG = "Kerala recorded a population of 12 million in the 2011 census, making it one of India's smaller states [1]."
@@ -117,6 +117,39 @@ def test_matching_or_unknown_figures_pass(sentence, established):
 
 def test_review_retries_when_a_repair_keeps_the_rejected_census_figure():
     repairs = []
+    passage = (
+        "The 2011 census recorded 33.4 million residents in Kerala, "
+        "and Kerala recorded a population of 12 million in an earlier unofficial count."
+    )
+
+    def census_plan():
+        plan = _plan_with(WRONG)
+        plan["body"][0][2][1][1] = "European printers distributed books through regional markets."
+        ledger = plan["evidenceContract"]["researchLedger"]
+        ledger[0]["passage"] = passage
+        plan["evidenceContract"] = evidence.seal({
+            "academicVersion": 15, "disciplines": ["interpretive"], "researchLedger": ledger,
+        })
+        return plan
+
+    def census_review(payload):
+        reviews = {}
+        for sid, section in payload["sections"].items():
+            claims = []
+            for block, content in section["blocks"].items():
+                if not isinstance(content, str):
+                    continue
+                if "[1]" in content:
+                    claims.append(dict(
+                        block=block, claim=content, basis="published", citation=1, quote=passage,
+                    ))
+                else:
+                    claims.append(dict(block=block, claim=content, basis="foundational"))
+            reviews[sid] = dict(
+                verdict="pass", assessment="The section addresses its heading.",
+                claims=claims, findings=[],
+            )
+        return {"reviews": reviews}
 
     async def call(prompt, payload):
         if prompt == independent_review.STATISTIC_PROMPT:
@@ -136,12 +169,12 @@ def test_review_retries_when_a_repair_keeps_the_rejected_census_figure():
             if len(repairs) == 1:
                 return {"changes": {block: WRONG.replace("smaller states", "smaller Indian states")}}
             return {"changes": {block: DATED}}
-        return passing_review(payload)
+        return census_review(payload)
 
     with tempfile.TemporaryDirectory() as tmp:
         with patch("portal.db.get_db_path", return_value=str(Path(tmp) / "fixture.db")):
             with checkpoints.scope("test-rejected-figure", {"topic": "census"}):
-                plan, result = asyncio.run(independent_review.enforce(_plan_with(WRONG), D, call))
+                plan, result = asyncio.run(independent_review.enforce(census_plan(), D, call))
     assert result["status"] == "passed"
     assert DATED in plan["body"][1][2][1][1]
     assert "still states the rejected figure" in repairs[1]["previousRepairRejected"]

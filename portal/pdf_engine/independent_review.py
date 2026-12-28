@@ -162,6 +162,8 @@ Do not change protected blocks. Write plain Unicode text without markdown or LaT
 Return {"changes":{"BLOCK_ID": replacement}}.
 For a paragraph or heading, replacement is a string. Preserve heading numbers.
 For a table, replacement is {"rows":[[...]]} with the same number of columns.
+When a finding says a table repeats the verified analysis, replace that table with a paragraph of distinct
+information. A table replacement may be that paragraph string.
 For a figure, replacement is {"caption":"...","data":...}; retain the existing figure type and data schema.
 For code, replacement is a string containing corrected executable code.
 If a dependent summary is affected, update it so it agrees with the corrected analysis.
@@ -221,6 +223,26 @@ _COMPARATIVE_CLAIM = re.compile(
 
 def _norm(text):
     return " ".join(re.sub(r"\s+", " ", str(text or "")).casefold().split())
+
+
+def quote_supports_claim(claim, quote, source=None, topic=""):
+    """A source quote supports a claim only when they share the claim's distinctive terms."""
+    ignore = set(concept_tokens(topic))
+    ignore.update(concept_tokens((source or {}).get("title")))
+    for author in (source or {}).get("authors") or []:
+        ignore.update(concept_tokens(author))
+    year = str((source or {}).get("year") or "")
+    if year:
+        ignore.update(concept_tokens(year))
+    claim_tokens = {
+        token for token in concept_tokens(claim)
+        if token not in ignore and not token.isdigit()
+    }
+    if len(claim_tokens) < 2:
+        return True
+    shared = claim_tokens & set(concept_tokens(quote))
+    needed = 1 if len(citation_numbers(claim)) > 1 else 2
+    return len(shared) >= needed
 
 
 def _quote_matches(quote, passage):
@@ -1305,6 +1327,8 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                         and isinstance(quote, str) and len(quote.strip()) >= 12
                         and _quote_matches(quote, source["passage"])
                     )
+                    if valid and not quote_supports_claim(text, quote, source, d.get("input", "")):
+                        valid = False
                     record.update(citation=citation, quote=quote if isinstance(quote, str) else "", supported=valid)
                     if not valid:
                         copied = (
@@ -2172,6 +2196,11 @@ def _replace(block, value, kind, abstract=False):
             raise ValueError("Repaired code could not be executed. " + issue)
         return result
     if typ == "table":
+        if isinstance(value, str):
+            text = planner.clean(value, kind=kind, strip_abstract_cits=abstract)
+            if len(text) < 40:
+                raise ValueError("Table repair paragraph is too short.")
+            return ("p", text)
         if not isinstance(value, dict):
             raise ValueError("Table repair must contain rows.")
         rows = value.get("rows")

@@ -179,6 +179,33 @@ def test_short_author_token_is_not_a_named_citation():
     assert independent_review.named_citations("Plot K yielded more in 2019.", sources) == []
 
 
+def test_source_quote_must_share_the_claim_terms():
+    source = {"authors": ["Rao"], "year": 2019}
+    supported = "Shade trees lowered peak leaf temperature on the sampled coffee plots (Rao, 2019)."
+    topic = "Shade trees on coffee farms"
+    assert independent_review.quote_supports_claim(supported, PASSAGE, source, topic)
+    unsupported = (
+        "Shade trees stabilize root temperature during a drought and change the harvest date (Rao, 2019)."
+    )
+    assert not independent_review.quote_supports_claim(unsupported, PASSAGE, source, topic)
+
+    plan = coffee_plan(unsupported.replace("(Rao, 2019)", "[1]"))
+    accepted, errors = _review(plan, PASSAGE, unsupported.replace("(Rao, 2019)", "[1]"))
+    assert not errors
+    assert accepted[next(iter(accepted))]["verdict"] == "fail"
+
+
+def test_repeated_table_can_be_replaced_by_a_paragraph():
+    block = ["table", [["Metric", "Result"], ["Period", "3.9 s"]], [0.5, 0.5], "Results"]
+    paragraph = (
+        "The evaluation compares the calculated period with the assumed design limit "
+        "and records whether the illustrative case stays inside that limit."
+    )
+    replaced = independent_review._replace(block, paragraph, "caseStudy")
+    assert replaced[0] == "p"
+    assert "design limit" in replaced[1]
+
+
 def test_named_citation_helper_resolves_the_coffee_source():
     plan = coffee_plan("Shade trees lowered peak leaf temperature [1].")
     _, sources, _ = independent_review.source_evidence(plan, D)

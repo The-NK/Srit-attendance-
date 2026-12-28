@@ -25,7 +25,7 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
             entries.append(dict(
                 citation=i, title=title, url=url, authors=[], year=None, doi="",
                 metadataStatus="retrieved", evidenceScope="retrieved passage",
-                passage="Surveying uses measured baselines and elevation angles to calculate heights.",
+                passage="The surveying review considers the stated requirement.",
                 limitation="Use only the statements established by the supplied passage.",
                 issues=[],
             ))
