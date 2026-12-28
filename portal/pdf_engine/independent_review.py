@@ -593,6 +593,11 @@ def deterministic(plan, d, sources, analysis):
                         "does not calculate. Add the comparison to the analysis or remove the claim.",
                         sentence,
                     ))
+                contradiction = analysis_chain.contradicted_effect(sentence, analysis)
+                if contradiction:
+                    findings.append(_finding(
+                        section, key, "unsupported calculation", "major", contradiction, sentence,
+                    ))
 
     # Detect paragraphs that restate an earlier paragraph across several sentences.
     protected = protected_blocks(plan, analysis)

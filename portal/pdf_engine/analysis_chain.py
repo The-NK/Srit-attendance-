@@ -1308,6 +1308,139 @@ def has_comparison(result):
     return any(re.search(r"[<>≤≥]", str(check)) for check in result.get("checks") or [])
 
 
+_RISE = re.compile(
+    r"(?:increas|rais|lengthen|extend|amplif|grow|doubl|elevat)\w*|higher|greater|larger|longer|more", re.I,
+)
+_FALL = re.compile(r"(?:reduc|decreas|lower|shorten|diminish|halv|cut)\w*|smaller|shorter|less|fewer", re.I)
+_COMPARATIVES = {"higher", "greater", "larger", "longer", "lower", "smaller", "shorter"}
+# Comparative adjectives that name the parameter they change.
+_PARAMETER_ADJECTIVES = {
+    "softer": (-1, "stiffness"), "stiffer": (1, "stiffness"),
+    "heavier": (1, "mass"), "lighter": (-1, "mass"),
+}
+_NEGATION = re.compile(r"\b(?:not|no|never|without|neither|nor|independent|regardless|unaffected)\b|n't\b", re.I)
+_STOP = {
+    "the", "of", "a", "an", "and", "or", "in", "on", "at", "for", "to", "per", "by", "with", "from",
+    "its", "their", "this", "that", "total", "value", "values", "calculated", "computed",
+}
+
+
+def _stem(word):
+    word = word.casefold()
+    return word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith("ss") else word
+
+
+def _keywords(text):
+    return {_stem(w) for w in re.findall(r"[A-Za-z]+", str(text or "")) if w.casefold() not in _STOP and len(w) > 1}
+
+
+def _named(words, keywords):
+    """Whether a short word window names a quantity: two of its keywords, or its only keyword."""
+    found = keywords & {_stem(w) for w in words}
+    return len(found) >= 2 or (len(keywords) == 1 and len(found) == 1)
+
+
+def _direction(word):
+    if _RISE.fullmatch(word):
+        return 1
+    if _FALL.fullmatch(word):
+        return -1
+    return 0
+
+
+def _phrase(words, start):
+    """The words after a direction word, up to the next direction word."""
+    phrase = []
+    for word in words[start + 1:start + 6]:
+        if _direction(word):
+            break
+        phrase.append(word)
+    return phrase
+
+
+def _rerun(result, symbol, factor):
+    """Step values in base units with one input scaled; None when the chain cannot be re-evaluated."""
+    values = {}
+    for row in result.get("inputs") or []:
+        value = row["value"] * (factor if row["symbol"] == symbol else 1)
+        values[row["symbol"]] = value * _unit(row.get("unit"))[0]
+    out = {}
+    for step in result.get("steps") or []:
+        quantity = evaluate(step["expression"], values)
+        values[step["symbol"]] = quantity
+        out[step["symbol"]] = float(quantity.to_base_units().magnitude)
+    return out
+
+
+def contradicted_effect(sentence, result):
+    """Explain how a claim that changing an input changes a result contradicts the verified chain.
+
+    Recognizes "reducing <input> ... reduces <result>" and "softer/stiffer <input>" sentences, re-evaluates
+    the chain with that input changed by 10%, and reports a result that does not move or moves the other
+    way. Returns None when the sentence is not such a claim or agrees with the chain.
+    """
+    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence):
+        return None
+    inputs = [r for r in result.get("inputs") or [] if isinstance(r, dict) and r.get("symbol")]
+    steps = [s for s in result.get("steps") or [] if isinstance(s, dict) and s.get("symbol")]
+    if not inputs or not steps:
+        return None
+    words = re.findall(r"[A-Za-z]+", re.sub(r"\[\d+(?:,\s*\d+)*\]", "", sentence))
+    # Only the sentence's first changed quantity is its cause; later direction words describe effects.
+    cause = None
+    for i, word in enumerate(words):
+        lowered = word.casefold()
+        if lowered in _PARAMETER_ADJECTIVES:
+            sign, noun = _PARAMETER_ADJECTIVES[lowered]
+            matches = [r for r in inputs if _stem(noun) in _keywords(r.get("meaning"))]
+        elif _direction(word) and (lowered.endswith("ing") or lowered in _COMPARATIVES):
+            sign = _direction(word)
+            matches = [r for r in inputs if _named(_phrase(words, i), _keywords(r.get("meaning")))]
+        else:
+            continue
+        if len(matches) == 1:
+            cause = (i, sign, matches[0])
+        break
+    if cause is None:
+        return None
+    start, sign, row = cause
+    try:
+        before = _rerun(result, row["symbol"], 1.0)
+        after = _rerun(result, row["symbol"], 1.1 if sign > 0 else 0.9)
+    except Exception:
+        return None
+    changed = "increasing" if sign > 0 else "reducing"
+    for j in range(start + 1, len(words)):
+        claimed = _direction(words[j])
+        if not claimed:
+            continue
+        targets = [s for s in steps if _named(_phrase(words, j), _keywords(s.get("label")))]
+        if len(targets) != 1:
+            continue
+        step = targets[0]
+        old, new = before[step["symbol"]], after[step["symbol"]]
+        if not math.isfinite(old) or not math.isfinite(new):
+            continue
+        delta = new - old
+        moved = abs(delta) > 1e-9 * max(abs(old), 1e-300)
+        actual = 0 if not moved else (1 if delta > 0 else -1)
+        if actual == claimed:
+            continue
+        name = f"{step['label']} ({step['symbol']} = {_display_expression(step['expression'])})"
+        if actual == 0:
+            return (
+                f"In the verified analysis, {name} does not depend on {row['meaning']} ({row['symbol']}), "
+                f"so the claim that {changed} it changes {step['label']} contradicts the report's own model. "
+                "Correct or remove the claim, or state that the simplified model does not capture this effect."
+            )
+        return (
+            f"In the verified analysis, {changed} {row['meaning']} ({row['symbol']}) "
+            f"{'increases' if actual > 0 else 'decreases'} {name}, the opposite of what the sentence claims. "
+            "Correct the direction or remove the claim."
+        )
+    return None
+
+
 _DECIMAL = re.compile(r"(?<![\w.,])(\d+\.\d+)(?![\w]|\.\d)(\s*%)?")
 
 
