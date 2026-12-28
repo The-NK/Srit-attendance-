@@ -2,6 +2,91 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 35 — paused at a safe checkpoint (2026-12-28)
+
+Work is paused. No live generation, no automatic retry, and no background render is running. Nothing has been merged or deployed, and `main` is untouched. The release is not accepted.
+
+### Latest commit
+
+- Application and test head before this handoff note: `1a18588` (`Complete an omitted citation review from the cited passage`) on `cursor/student-tools-reliability-895f`.
+- That commit is pushed. The branch head after this note is the commit that adds milestone 35.
+- `1a18588` judges a citation the reviewer omitted, after retries, from the cited passage. A supporting passage sentence is recorded. A passage that does not support the sentence is a major finding. Regression tests: glacier (supported omitted citation) and canal (unsupported omitted citation).
+- The same commit lengthens the background-render poll in `tests/test_pdf_contracts.py` because Windows CI on `a8ed37a` failed `test_async_background_render_job_and_privacy` after a 2-second poll. Ubuntu tests and `reports` on `a8ed37a` succeeded.
+- Local pytest on `1a18588`: 1060 passed, 63 subtests passed. That suite is not release acceptance.
+- CI on `1a18588` at pause time: Ubuntu tests succeeded, `reports` succeeded, and Windows tests were still running. The resume should read the finished Windows result for `1a18588` and the checks for the milestone 35 commit.
+
+### Runtime secrets and keys
+
+Values are not written here.
+
+- `GEMINI_API_KEY` and `GEMINI_API_KEY_1` through `GEMINI_API_KEY_12` are present in this environment. Each value is length 53. SHA-256 prefixes: `044cc0f0`, `5ee8d98a`, `05680534`, `c5f4a248`, `21841c72`, `5b17f241`, `e2dd7393`, `686771b9`, `09161122`, `dcc3aa10`, `3783a7f1`, `54840101`, `72313d9e`. `GEMINI_API_KEY_13` and higher are absent.
+- No new provider request was sent for this pause. Earlier live runs received HTTP 200 from `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-3.5-flash`, and `gemini-helium`. `gemini-3-flash-preview` mostly returned daily quota errors. `gemini-2.5-flash` returned 404. Several models returned 503 or timed out. Not every key is exhausted for the models that served requests.
+- The verification signing secret is present (64 bytes) at `C:\cursor\stores\self\srit-v15\verification-session-secret` and was copied, without printing, to `C:\cursor\stores\user\srit-v15\verification-session-secret` so a later session can restore the same signatures. It is not in git. Secret scan of `docs/` after packing checkpoints: no key or signing-secret value.
+
+### Checkpoints and evidence
+
+- Live checkpoints: `C:\tmp\srit-v15\checkpoints\<case>.json`. h03 was last written by run80. h01 was last written during run75.
+- Portable copies: `docs/live-verification-v15/checkpoints/<case>.json.gz` for all 16 saved cases, packed from those files at this pause. h03 archive is about 94.8 MiB.
+- Small run records: `docs/live-verification-v15/pause-2026-12-28/`.
+- Full PDFs remain under `C:\tmp\srit-v15\run66`, `run75`, `run79`, and `C:\tmp\srit-v15\rerender-heading` on this VM. If that directory is gone, resume from the gzipped checkpoints. Signed stages resume only when the same signing secret is restored.
+- `docs/live-verification-v15/runner/run.py` is the runner. The scratch copy is `C:\tmp\srit-v15\run.py`. Case map: `C:\tmp\srit-v15\custom.json` and `docs/live-verification-v15/benchmark/custom.json`.
+
+### Latest live results
+
+Automated export success is not acceptance.
+
+| Case | Latest live result | Accepted |
+| --- | --- | --- |
+| h01 | run75 on `0330dff` exported 13 pages in all three styles. Review passed. T = 3.9738 s, shear ratio 0.12, Vb = 5886000 N. Cover prints CAD / CSE (AI&DS); the case course is Civil Engineering. Page 8 units list both `m kg` and `kg kilograms` for structural mass. Figure 3 legend prints `FLOW`. Section 4.3 says damping changes peak displacement, and the model has no damping input. Warning: reference [3] is never cited by number. Modern fill: page 2 74.43 (front matter), page 6 84.34, page 8 54.97, page 12 95.70. Independent audit is not closed. | No |
+| h03 | run79 on `25234dd` exported 10 pages; the case requests 9. Original page 2 prints Course and presentation details, and the course title is History. The cover department is Computer Science and Engineering (AI&DS). Summary still says India produced approximately 72 million tonnes of foodgrain in the mid-1960s, with no retrieved official passage. Reference [1] prints `K (2026)`. run80 on `a8ed37a` failed HTTP 503: citation review missing for block 5.2 citations 1, 3 and 4. The decade check in `a8ed37a` did not run. `1a18588` has not been live-retried. | No |
+| b15 | Last export is run66 on `591b0d6`. Original page 2 shows Course details. Modern page 7 fill is 84.0. The text says models reduce average vehicle delay by up to 21.8% compared with the classical baseline, and the worked case is a two-phase junction. Not re-exported on `1a18588`. | Not re-accepted |
+| h07 | Last export is run66 on `591b0d6`. M = 50 kN·m, I = 0.003125 m^4, sigma = 4000 kPa. The text calls the section an uncracked transformed section and compares 4000 kPa with an assumed allowable of 50000 kPa. `unsupported-h07-rc-beam.txt` records missing sensitivity figures. Not re-exported on `1a18588`. | Not re-accepted |
+
+b02 and h02 Original page 2 re-renders in `C:\tmp\srit-v15\rerender-heading\summary.json` show Course details. That is not a finished layout pass for the final candidate. h02 re-render prints `B1 = U × N = 8 × 1000 = 8000` and `B2 = L × N = 4.8 × 1000 = 4800`.
+
+Last recorded set in milestone 34 is matrix 10/10, benchmark 23/23, metamorphic 5/5, holdout 8/10. That is 46/48 only as that older record. It is not a current acceptance count. h01 and h03 are not accepted. Do not report 46/48 as the present result.
+
+### Completed, stopped, and remaining
+
+Completed and pushed: Course Details heading on SRIT Original page 2; statistic, effect, citation, quote, decade, and omitted-citation review fixes listed in the git log from `ca24f71` through `1a18588`.
+
+Stopped at this pause: live retry of h03 on `1a18588`. It was not started.
+
+Remaining:
+
+1. Resume h03 from the saved checkpoint on the pause head. Do not accept it while 72 million tonnes, or any dated national figure, lacks a retrieved official passage.
+2. Finish the independent audit of h01 run75, then re-export if a content major remains.
+3. Re-export or re-audit b15 and h07 on the final candidate. Re-check b02 and h02 page 2.
+4. Run live student tools: `python scripts/verify_student_tools.py <out> --live`.
+5. Full offline regression, Windows and Ubuntu CI, and secret scans on the final candidate.
+6. Update scorecards, ledger, and this handoff from the new evidence.
+
+### Resume tomorrow
+
+Do not merge or deploy. Do not restart cases whose checkpoints restore.
+
+1. `git fetch origin cursor/student-tools-reliability-895f` and check out that branch. Confirm the head is the milestone 35 commit or a later descendant.
+2. If `C:\cursor\stores\self\srit-v15\verification-session-secret` is missing, copy it from `C:\cursor\stores\user\srit-v15\verification-session-secret`. Do not print it or commit it.
+3. Confirm `GEMINI_API_KEY` and `GEMINI_API_KEY_1` through `GEMINI_API_KEY_12` are set. Refer to keys only by label or 8-character SHA-256 prefix.
+4. If `C:\tmp\srit-v15\checkpoints` is missing, recreate it and decompress:
+
+```powershell
+New-Item -ItemType Directory -Force C:\tmp\srit-v15\checkpoints | Out-Null
+Get-ChildItem docs\live-verification-v15\checkpoints\*.json.gz | ForEach-Object { python -c "import gzip,shutil,sys; shutil.copyfileobj(gzip.open(sys.argv[1]), open(sys.argv[2],'wb'))" $_.FullName ("C:\tmp\srit-v15\checkpoints\" + $_.Name -replace '\.gz$','') }
+Copy-Item docs\live-verification-v15\runner\run.py C:\tmp\srit-v15\run.py
+Copy-Item docs\live-verification-v15\benchmark\custom.json C:\tmp\srit-v15\custom.json
+```
+
+5. Resume h03 only:
+
+```powershell
+New-Item -ItemType Directory -Force C:\tmp\srit-v15\run81 | Out-Null
+Copy-Item C:\tmp\srit-v15\custom.json C:\tmp\srit-v15\run81\custom.json
+python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\run81 h03-green-revolution
+```
+
+The runner prints `RESUMED h03-green-revolution` and a stage count when the saved checkpoint matches. If the secret differs, stages rebuild. Do not delete `C:\tmp\srit-v15\checkpoints` or the gzipped copies before that resume.
+
 ## Milestone 34 — statistic and effect-claim fixes landed; live re-export blocked (no Gemini keys)
 
 Application code: `ca24f71`. Branch head is the commit that adds this milestone. Nothing has been merged or deployed, and `main` is untouched. pytest on `ca24f71`: 1020 passed, 63 subtests passed. Full offline regression (`runner/regression.py`, regression10) on `ca24f71`: unittest 162 OK, pytest 1020 passed, frontend syntax, frontend tests (11/11), offline PDF/DOCX matrix 14/14, and offline student tools, all exit 0. CI on `ca24f71` is green (`tests` on Windows and Ubuntu, and `reports`). Secret scan of `docs/`: 1,740 files, no key or signing-secret value.
