@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "aiUsed": true,
+  "notice": "Generated with gemini (gemini-helium). No source citations were available for these slides; add references before presenting.",
+  "id": "77f3ee5a28424b09",
+  "sourceDraftId": null,
+  "title": "The spread of the printing press in early modern Europe",
+  "slideCount": 5,
+  "simplicity": "Balanced",
+  "tone": "Formal",
+  "deck": {
+    "title": "The spread of the printing press in early modern Europe",
+    "courseTitle": "General Studies",
+    "presenterName": "Verification Student",
+    "presenterRoll": "",
+    "department": "",
+    "slideCount": 5,
+    "simplicity": "Balanced",
+    "tone": "Formal",
+    "theme": "emerald",
+    "slides": [
+      {
+        "title": "The Printing Revolution in Early Modern Europe",
+        "subtitle": "Technological innovation and the rapid dissemination of knowledge",
+        "layout": "title",
+        "bullets": [],
+        "speakerNotes": "This presentation examines the historical impact of the movable-type printing press. We will explore its origins, the mechanics of its spread, and the profound sociopolitical consequences of mass communication in the 15th and 16th centuries."
+      },
+      {
+        "title": "Technological Foundations",
+        "subtitle": "",
+        "layout": "two_column",
+        "bullets": [],
+        "speakerNotes": "Johannes Gutenberg’s innovation was not a single invention but a synthesis of existing technologies. By optimizing the production process, the press shifted book production from a monastic, bespoke craft to a commercial, industrial enterprise.",
+        "leftBullets": [
+          "Development of movable metal type, circa 1440.",
+          "Integration of oil-based inks and wine press mechanics.",
+          "Enabled efficient, standardized document replication."
+        ],
+        "rightBullets": [
+          "Significant reduction in per-page production costs.",
+          "Increased speed compared to manual scribal copying.",
+          "Standardization of orthography and technical terminology."
+        ],
+        "leftHeading": "The Gutenberg Innovation",
+        "rightHeading": "Systemic Advantages"
+      },
+      {
+        "title": "Mechanisms of Diffusion",
+        "subtitle": "",
+        "layout": "diagram",
+        "bullets": [],
+        "speakerNotes": "The technology spread rapidly along European trade routes. By 1500, printing houses were established in hundreds of cities, driven by demand for religious texts, classical literature, and emerging scientific works.",
+        "diagram": {
+          "type": "flow",
+          "title": "The Spread of Printing Technology",
+          "nodes": [
+            {
+              "id": "n1",
+              "label": "Mainz, Germany",
+              "sublabel": "1440s"
+            },
+            {
+              "id": "n2",
+              "label": "Major Commercial Hubs",
+              "sublabel": "1460s-1480s"
+            },
+            {
+              "id": "n3",
+              "label": "Pan-European Network",
+              "sublabel": "1500s"
+            }
+          ],
+          "edges": [
+            {
+              "from": "n1",
+              "to": "n2"
+            },
+            {
+              "from": "n2",
+              "to": "n3"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Impact and Societal Limitations",
+        "subtitle": "",
+        "layout": "content",
+        "bullets": [
+          "Accelerated the circulation of heterodox religious ideas.",
+          "Facilitated the growth of vernacular literacy and national identity.",
+          "Standardized technical texts, aiding the Scientific Revolution.",
+          "Early press was constrained by censorship and literacy rates.",
+          "Initial high capital requirements limited independent small printers."
+        ],
+        "speakerNotes": "While the press revolutionized information flow, it was not an equalizer. High illiteracy meant many remained excluded from the written word, and state or religious authorities often exercised strict control over content through licensing.",
+        "example": "The proliferation of 95 Theses pamphlets in the 1520s illustrates how the press empowered reformers to bypass traditional institutional gatekeepers."
+      },
+      {
+        "title": "Conclusion and Substantive Takeaways",
+        "subtitle": "",
+        "layout": "closing",
+        "bullets": [
+          "The printing press fundamentally restructured European information economies.",
+          "Technology catalyzed shifts in religious, scientific, and political discourse.",
+          "Mass production necessitated new frameworks for intellectual property and censorship.",
+          "The legacy of the press persists in modern digital communication structures."
+        ],
+        "speakerNotes": "In summary, the transition from manuscript to print culture was a pivotal juncture in European history. Understanding this process provides essential context for modern transformations in information technology and social connectivity."
+      }
+    ],
+    "sources": [],
+    "sourceNotes": "",
+    "chartEvidence": [],
+    "version": 1
+  },
+  "createdAt": 1798431076,
+  "updatedAt": 1798431076,
+  "revision": "b146722c356f8b48c7f63f698d1bd690edefc2368180d6c9970a4acf8201f5cf"
+}

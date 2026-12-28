@@ -1,0 +1,448 @@
+{
+  "enzyme": {
+    "status": 200,
+    "seconds": 120.95,
+    "revision": {
+      "commit": "ab4ee788ced98e69c614d7ebe58b69d190a2f8d5",
+      "workingTreeDirty": false,
+      "workingTreeChangesSha256": null,
+      "started": "2026-12-27T20:00:54-0800"
+    },
+    "title": "Proposed Experiment on the Effect of Temperature on Catalase Activity",
+    "pagination": {
+      "requestedPages": 9,
+      "exhibitPages": 0,
+      "totalPages": 9,
+      "policy": "The requested page count is the total length of the PDF."
+    },
+    "reviewStatus": "passed",
+    "reviewedSections": 10,
+    "totalSections": 10,
+    "findings": [],
+    "styles": {
+      "classic": {
+        "pdf": "enzyme-classic.pdf",
+        "sha256": "5abaea0bd0a9c5cef2bed4594f2e72b90a87cddfd008f90fd348eb0f687397e6",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": null,
+          "technical_depth": 9.5,
+          "research_and_references": 8.1
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "unassessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 91,
+            "body": false,
+            "verticalFill": 99.09,
+            "bandCoverage": 41.55,
+            "vectorDrawings": 9,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 268,
+            "body": true,
+            "verticalFill": 93.94,
+            "bandCoverage": 69.86,
+            "vectorDrawings": 33,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 276,
+            "body": true,
+            "verticalFill": 94.82,
+            "bandCoverage": 69.56,
+            "vectorDrawings": 39,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 338,
+            "body": true,
+            "verticalFill": 95.19,
+            "bandCoverage": 65.75,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 373,
+            "body": true,
+            "verticalFill": 95.04,
+            "bandCoverage": 56.85,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 348,
+            "body": true,
+            "verticalFill": 94.64,
+            "bandCoverage": 63.77,
+            "vectorDrawings": 17,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 300,
+            "body": true,
+            "verticalFill": 95.93,
+            "bandCoverage": 67.84,
+            "vectorDrawings": 20,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 353,
+            "body": true,
+            "verticalFill": 95.4,
+            "bandCoverage": 67.53,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 87,
+            "body": false,
+            "verticalFill": 97.75,
+            "bandCoverage": 37.22,
+            "vectorDrawings": 30,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "enzyme-classic.docx",
+          "sha256": "d13b1ee6912e6fe325f27b812d29ae1514f20ebb50f08a1915d503ca97eabc83",
+          "editableParagraphs": 67,
+          "editableTables": 5,
+          "reportParagraphs": 22,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "modern": {
+        "pdf": "enzyme-modern.pdf",
+        "sha256": "8d56168641c58f97b1bcc10f43b4d99c67a4a800ac5a485ec10aec64233aa697",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": null,
+          "technical_depth": 9.5,
+          "research_and_references": 8.1
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "unassessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 73,
+            "body": false,
+            "verticalFill": 94.77,
+            "bandCoverage": 30.18,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 281,
+            "body": true,
+            "verticalFill": 93.04,
+            "bandCoverage": 71.73,
+            "vectorDrawings": 21,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 289,
+            "body": true,
+            "verticalFill": 93.38,
+            "bandCoverage": 71.42,
+            "vectorDrawings": 36,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 351,
+            "body": true,
+            "verticalFill": 93.55,
+            "bandCoverage": 67.55,
+            "vectorDrawings": 11,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 386,
+            "body": true,
+            "verticalFill": 92.81,
+            "bandCoverage": 58.5,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 361,
+            "body": true,
+            "verticalFill": 92.57,
+            "bandCoverage": 65.53,
+            "vectorDrawings": 14,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 313,
+            "body": true,
+            "verticalFill": 94.28,
+            "bandCoverage": 69.67,
+            "vectorDrawings": 17,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 366,
+            "body": true,
+            "verticalFill": 93.81,
+            "bandCoverage": 69.36,
+            "vectorDrawings": 11,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 100,
+            "body": false,
+            "verticalFill": 96.23,
+            "bandCoverage": 38.37,
+            "vectorDrawings": 20,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "enzyme-modern.docx",
+          "sha256": "9fdd5aef68f08771b7c24fc345925319f2c4e768cf69aa091afb706159029539",
+          "editableParagraphs": 69,
+          "editableTables": 5,
+          "reportParagraphs": 22,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "original": {
+        "pdf": "enzyme-original.pdf",
+        "sha256": "c5b621cbebc4ccd5288690903cb314916df38ac738f72a9607b0f5ee1454d7a6",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": null,
+          "technical_depth": 9.5,
+          "research_and_references": 8.1
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "unassessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 66,
+            "body": false,
+            "verticalFill": 85.73,
+            "bandCoverage": 26.6,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 266,
+            "body": true,
+            "verticalFill": 92.17,
+            "bandCoverage": 67.53,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 276,
+            "body": true,
+            "verticalFill": 95.61,
+            "bandCoverage": 69.42,
+            "vectorDrawings": 34,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 338,
+            "body": true,
+            "verticalFill": 96.18,
+            "bandCoverage": 65.62,
+            "vectorDrawings": 13,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 373,
+            "body": true,
+            "verticalFill": 96.09,
+            "bandCoverage": 56.71,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 348,
+            "body": true,
+            "verticalFill": 96.04,
+            "bandCoverage": 63.63,
+            "vectorDrawings": 12,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 300,
+            "body": true,
+            "verticalFill": 94.6,
+            "bandCoverage": 67.7,
+            "vectorDrawings": 15,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 353,
+            "body": true,
+            "verticalFill": 96.35,
+            "bandCoverage": 67.4,
+            "vectorDrawings": 13,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 87,
+            "body": false,
+            "verticalFill": 98.61,
+            "bandCoverage": 37.11,
+            "vectorDrawings": 24,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "enzyme-original.docx",
+          "sha256": "de31ff0551c91f7fdec0ef5a568c925169875481ca09a513333859df2da0faf6",
+          "editableParagraphs": 67,
+          "editableTables": 5,
+          "reportParagraphs": 22,
+          "paragraphsNotMatchedExactly": []
+        }
+      }
+    },
+    "currentChecks": {
+      "status": "incomplete",
+      "reason": "The signed source evidence could not be read in this process."
+    }
+  },
+  "truss": {
+    "status": 503,
+    "seconds": 189.31,
+    "revision": {
+      "commit": "ab4ee788ced98e69c614d7ebe58b69d190a2f8d5",
+      "workingTreeDirty": false,
+      "workingTreeChangesSha256": null,
+      "started": "2026-12-27T20:00:54-0800"
+    },
+    "error": "The report did not pass independent academic review. Your work is saved for recovery. Page 16, 4.4 Advantages and limitations: Wind forces on bridge girders are generally proportional to the projected area, which relates to height; however, wind-induced forces (drag and lift) typically depend on the square of wind velocity, not linearly. Retry to continue from your saved work."
+  }
+}

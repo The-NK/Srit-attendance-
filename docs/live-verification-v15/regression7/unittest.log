@@ -1,0 +1,223 @@
+C:\Users\Docker\AppData\Roaming\Python\Python312\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+2026-12-27 20:01:05,734 INFO [srit-portal.db] Imported SRIT_Template_Seed.json as published revision 5
+2026-12-27 20:01:05,765 INFO [srit-attendance] Mounted SRIT Student Portal routes (/tools/*, /api/tools/*).
+test_dimension_change (tests.test_academic.EvidenceTests.test_dimension_change) ... ok
+test_empty_draft (tests.test_academic.EvidenceTests.test_empty_draft) ... ok
+test_graph (tests.test_academic.EvidenceTests.test_graph) ... ok
+test_illustration (tests.test_academic.EvidenceTests.test_illustration) ... ok
+test_source (tests.test_academic.EvidenceTests.test_source) ... ok
+test_sourced_formula (tests.test_academic.EvidenceTests.test_sourced_formula) ... ok
+test_unknown (tests.test_academic.EvidenceTests.test_unknown) ... ok
+test_illustrative_result_does_not_establish_compliance (tests.test_display_consistency.DisplayConsistencyTests.test_illustrative_result_does_not_establish_compliance) ... ok
+test_unit_notation (tests.test_display_consistency.DisplayConsistencyTests.test_unit_notation) ... ok
+test_all_seven_branches_render_and_pass_audit (tests.test_quality_gate.QualityGateTests.test_all_seven_branches_render_and_pass_audit) ... ok
+test_audit_catches_negative_defects (tests.test_quality_gate.QualityGateTests.test_audit_catches_negative_defects) ... ok
+test_bar_chart_wraps_long_labels_without_clipping (tests.test_quality_gate.QualityGateTests.test_bar_chart_wraps_long_labels_without_clipping) ... ok
+test_cross_page_consistency_guards (tests.test_quality_gate.QualityGateTests.test_cross_page_consistency_guards) ... ok
+test_genre_pleonasm_and_abstract_citation_cleanup (tests.test_quality_gate.QualityGateTests.test_genre_pleonasm_and_abstract_citation_cleanup) ... ok
+test_hod_guards_cross_branch_and_truncated (tests.test_quality_gate.QualityGateTests.test_hod_guards_cross_branch_and_truncated) ... ok
+test_inline_arithmetic_exact_verifier (tests.test_quality_gate.QualityGateTests.test_inline_arithmetic_exact_verifier) ... ok
+test_math_and_punctuation_normalization (tests.test_quality_gate.QualityGateTests.test_math_and_punctuation_normalization) ... ok
+test_normalization_preserves_ordinary_english_words (tests.test_quality_gate.QualityGateTests.test_normalization_preserves_ordinary_english_words) ... ok
+test_post_render_pdf_audit_custom_and_all_styles (tests.test_quality_gate.QualityGateTests.test_post_render_pdf_audit_custom_and_all_styles) ... ok
+test_sentence_safe_overflow_fallback_preserves_worked_equations (tests.test_quality_gate.QualityGateTests.test_sentence_safe_overflow_fallback_preserves_worked_equations) ... ok
+test_truncation_blockers_and_heading_exemption (tests.test_quality_gate.QualityGateTests.test_truncation_blockers_and_heading_exemption) ... ok
+test_validate_and_polish_plan_rejects_duplicate_tables_and_bad_arithmetic (tests.test_quality_gate.QualityGateTests.test_validate_and_polish_plan_rejects_duplicate_tables_and_bad_arithmetic) ... ok
+test_distinct_sentences (tests.test_semantic_v9.TestSemanticV9.test_distinct_sentences) ... ok
+test_duplicate_with_renamed_rows (tests.test_semantic_v9.TestSemanticV9.test_duplicate_with_renamed_rows) ... ok
+test_evidence_record_required (tests.test_semantic_v9.TestSemanticV9.test_evidence_record_required) ... ok
+test_figure_fallback (tests.test_semantic_v9.TestSemanticV9.test_figure_fallback) ... ok
+test_numbered_filler (tests.test_semantic_v9.TestSemanticV9.test_numbered_filler) ... ok
+test_numeric_data_not_stripped (tests.test_semantic_v9.TestSemanticV9.test_numeric_data_not_stripped) ... ok
+test_unsupported_latency (tests.test_semantic_v9.TestSemanticV9.test_unsupported_latency) ... ok
+test_valid_er (tests.test_semantic_v9.TestSemanticV9.test_valid_er) ... ok
+test_extra_context_findings_do_not_discard_complete_review (tests.test_subject_review.ReviewerTests.test_extra_context_findings_do_not_discard_complete_review) ... ok
+test_no_layout_credit (tests.test_subject_review.ReviewerTests.test_no_layout_credit) ... ok
+test_planner_checks_example_with_no_draft_notes (tests.test_subject_review.ReviewerTests.test_planner_checks_example_with_no_draft_notes) ... 2026-12-27 20:01:11,603 WARNING [asyncio] Executing <Task pending name='Task-18' coro=<ReviewerTests.test_planner_checks_example_with_no_draft_notes() running at C:\agent\repos\Srit-attendance-\tests\test_subject_review.py:146> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Program Files\Python312\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Program Files\Python312\Lib\asyncio\base_events.py:181] created at C:\Program Files\Python312\Lib\asyncio\runners.py:100> took 0.266 seconds
+2026-12-27 20:01:11,807 WARNING [asyncio] Executing <Task finished name='Task-18' coro=<ReviewerTests.test_planner_checks_example_with_no_draft_notes() done, defined at C:\agent\repos\Srit-attendance-\tests\test_subject_review.py:112> result=None created at C:\Program Files\Python312\Lib\asyncio\runners.py:100> took 0.156 seconds
+ok
+test_passage (tests.test_subject_review.SubjectTests.test_passage) ... ok
+test_units (tests.test_subject_review.SubjectTests.test_units) ... ok
+test_visible (tests.test_subject_review.SubjectTests.test_visible) ... ok
+test_visual (tests.test_subject_review.SubjectTests.test_visual) ... ok
+test_figure_border_clearance_detector_catches_collision (tests.test_v10_upgrades.TestV10Upgrades.test_figure_border_clearance_detector_catches_collision) ... ok
+test_line_and_state_vector_diagrams_render_and_validate (tests.test_v10_upgrades.TestV10Upgrades.test_line_and_state_vector_diagrams_render_and_validate) ... ok
+test_long_titles_complex_tables_and_seminar_photo_counts (tests.test_v10_upgrades.TestV10Upgrades.test_long_titles_complex_tables_and_seminar_photo_counts) ... ok
+test_monospaced_code_blocks_and_rich_math_sub_sup_all_styles (tests.test_v10_upgrades.TestV10Upgrades.test_monospaced_code_blocks_and_rich_math_sub_sup_all_styles) ... ok
+test_nice_axis_ticks_and_uniform_bar_formatting (tests.test_v10_upgrades.TestV10Upgrades.test_nice_axis_ticks_and_uniform_bar_formatting) ... ok
+test_portal_validation_and_mock_ai_unfamiliar_topic_with_state_and_code (tests.test_v10_upgrades.TestV10Upgrades.test_portal_validation_and_mock_ai_unfamiliar_topic_with_state_and_code) ... 2026-12-27 20:01:15,947 INFO [srit-attendance] Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=183.4MB)
+2026-12-27 20:01:16,183 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/assignments/drafts "HTTP/1.1 201 Created"
+2026-12-27 20:01:16,214 INFO [httpx] HTTP Request: PUT http://localhost:8000/api/tools/assignments/drafts/d9dc31d2e72c4d88 "HTTP/1.1 200 OK"
+2026-12-27 20:01:16,230 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/assignments/drafts/d9dc31d2e72c4d88/render-pdf "HTTP/1.1 422 Unprocessable Entity"
+2026-12-27 20:01:16,246 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/assignments/drafts "HTTP/1.1 201 Created"
+2026-12-27 20:01:16,277 INFO [httpx] HTTP Request: PUT http://localhost:8000/api/tools/assignments/drafts/e9bb22dde77d42d0 "HTTP/1.1 200 OK"
+2026-12-27 20:01:16,277 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/assignments/drafts/e9bb22dde77d42d0/render-pdf "HTTP/1.1 422 Unprocessable Entity"
+2026-12-27 20:01:16,292 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/assignments/drafts "HTTP/1.1 201 Created"
+2026-12-27 20:01:16,324 INFO [httpx] HTTP Request: GET https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000 "HTTP/1.1 200 OK"
+2026-12-27 20:01:16,324 INFO [httpx] HTTP Request: PUT http://localhost:8000/api/tools/assignments/drafts/964faec384ab4a5a "HTTP/1.1 200 OK"
+2026-12-27 20:01:17,563 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/assignments/drafts/964faec384ab4a5a/render-pdf "HTTP/1.1 200 OK"
+2026-12-27 20:01:17,594 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/assignments/drafts "HTTP/1.1 201 Created"
+2026-12-27 20:01:17,626 INFO [httpx] HTTP Request: PUT http://localhost:8000/api/tools/assignments/drafts/812974d7a1974723 "HTTP/1.1 200 OK"
+2026-12-27 20:01:19,084 WARNING [portal.routes_assignments] Academic review incomplete: Reviewer did not cover every block
+2026-12-27 20:01:19,241 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/assignments/drafts/812974d7a1974723/render-pdf "HTTP/1.1 200 OK"
+2026-12-27 20:01:19,272 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/assignments/drafts/812974d7a1974723/pdf/c50a1b4bfd60491888/modern "HTTP/1.1 200 OK"
+2026-12-27 20:01:19,288 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/assignments/drafts/812974d7a1974723/pdf/c50a1b4bfd60491888/modern?download=1 "HTTP/1.1 200 OK"
+2026-12-27 20:01:19,320 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/assignments/drafts/812974d7a1974723/pdf/c50a1b4bfd60491888/classic "HTTP/1.1 200 OK"
+2026-12-27 20:01:19,335 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/assignments/drafts/812974d7a1974723/pdf/c50a1b4bfd60491888/classic?download=1 "HTTP/1.1 200 OK"
+2026-12-27 20:01:19,367 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/assignments/drafts/812974d7a1974723/pdf/c50a1b4bfd60491888/original "HTTP/1.1 200 OK"
+2026-12-27 20:01:19,398 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/assignments/drafts/812974d7a1974723/pdf/c50a1b4bfd60491888/original?download=1 "HTTP/1.1 200 OK"
+2026-12-27 20:01:19,419 INFO [srit-attendance] Shutdown complete: all ECAP HTTP sessions closed.
+ok
+test_rebalance_adjacent_pages_preserves_headings_and_visuals (tests.test_v10_upgrades.TestV10Upgrades.test_rebalance_adjacent_pages_preserves_headings_and_visuals) ... ok
+test_score_pdf_v10_honest_deductions_and_baseline (tests.test_v10_upgrades.TestV10Upgrades.test_score_pdf_v10_honest_deductions_and_baseline) ... ok
+test_variable_entity_er_diagrams_2_3_5_6_with_attributes_and_labels (tests.test_v10_upgrades.TestV10Upgrades.test_variable_entity_er_diagrams_2_3_5_6_with_attributes_and_labels) ... ok
+test_antiparallel_power_and_feedback_allowed_and_routed (tests.test_v11_graph_and_recovery.TestV11ArchitectureGraphContract.test_antiparallel_power_and_feedback_allowed_and_routed) ... ok
+test_complex_architecture_routes_avoid_unrelated_boxes (tests.test_v11_graph_and_recovery.TestV11ArchitectureGraphContract.test_complex_architecture_routes_avoid_unrelated_boxes) ... ok
+test_legacy_zero_based_normalizes_deterministically_without_data_loss (tests.test_v11_graph_and_recovery.TestV11ArchitectureGraphContract.test_legacy_zero_based_normalizes_deterministically_without_data_loss) ... ok
+test_named_id_graphs_3_to_8_nodes_and_idempotence (tests.test_v11_graph_and_recovery.TestV11ArchitectureGraphContract.test_named_id_graphs_3_to_8_nodes_and_idempotence) ... ok
+test_rejects_malformed_endpoints_without_clamping_or_dropping (tests.test_v11_graph_and_recovery.TestV11ArchitectureGraphContract.test_rejects_malformed_endpoints_without_clamping_or_dropping) ... ok
+test_rejects_one_based_indices_without_silent_subtraction (tests.test_v11_graph_and_recovery.TestV11ArchitectureGraphContract.test_rejects_one_based_indices_without_silent_subtraction) ... ok
+test_snake_case_sum_and_prod_node_ids_pass_v4_latex_guard (tests.test_v11_graph_and_recovery.TestV11ArchitectureGraphContract.test_snake_case_sum_and_prod_node_ids_pass_v4_latex_guard) ... ok
+test_bounded_two_attempt_recovery_and_clean_exhaustion (tests.test_v11_graph_and_recovery.TestV11BoundedFigureAndJsonRecovery.test_bounded_two_attempt_recovery_and_clean_exhaustion) ... ok
+test_page_group_7_invalid_node_index_recovers_locally_preserving_prose (tests.test_v11_graph_and_recovery.TestV11BoundedFigureAndJsonRecovery.test_page_group_7_invalid_node_index_recovers_locally_preserving_prose) ... ok
+test_related_recoverable_tables_er_state_and_json_parsing (tests.test_v11_graph_and_recovery.TestV11BoundedFigureAndJsonRecovery.test_related_recoverable_tables_er_state_and_json_parsing) ... ok
+test_truncated_architecture_label_caught_and_repaired_inside_checked_figure (tests.test_v11_graph_and_recovery.TestV11BoundedFigureAndJsonRecovery.test_truncated_architecture_label_caught_and_repaired_inside_checked_figure) ... ok
+test_case_study_and_seminar_with_named_id_architecture_all_styles (tests.test_v11_graph_and_recovery.TestV11EndToEndInductionMotorRendering.test_case_study_and_seminar_with_named_id_architecture_all_styles) ... ok
+test_induction_motor_architecture_renders_and_audits_all_three_styles (tests.test_v11_graph_and_recovery.TestV11EndToEndInductionMotorRendering.test_induction_motor_architecture_renders_and_audits_all_three_styles) ... ok
+test_portal_http_preview_and_download_match_exactly_across_all_styles (tests.test_v11_graph_and_recovery.TestV11EndToEndInductionMotorRendering.test_portal_http_preview_and_download_match_exactly_across_all_styles) ... 2026-12-27 20:01:25,155 INFO [srit-attendance] Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=209.3MB)
+2026-12-27 20:01:25,171 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/assignments/drafts "HTTP/1.1 201 Created"
+2026-12-27 20:01:25,202 INFO [httpx] HTTP Request: PUT http://localhost:8000/api/tools/assignments/drafts/db980eb950a04984 "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,441 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/assignments/drafts/db980eb950a04984/render-pdf "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,472 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/assignments/drafts/db980eb950a04984/pdf/045424068133417fa7/modern "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,488 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/assignments/drafts/db980eb950a04984/pdf/045424068133417fa7/modern?download=1 "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,503 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/assignments/drafts/db980eb950a04984/pdf/045424068133417fa7/classic "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,535 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/assignments/drafts/db980eb950a04984/pdf/045424068133417fa7/classic?download=1 "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,551 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/assignments/drafts/db980eb950a04984/pdf/045424068133417fa7/original "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,566 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/assignments/drafts/db980eb950a04984/pdf/045424068133417fa7/original?download=1 "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,582 INFO [srit-attendance] Shutdown complete: all ECAP HTTP sessions closed.
+ok
+test_subscript_symbols_and_inequality_checks (tests.test_v15_academic.AnalysisNotationTests.test_subscript_symbols_and_inequality_checks) ... ok
+test_unsupported_code_reports_specific_reason (tests.test_v15_academic.AnalysisNotationTests.test_unsupported_code_reports_specific_reason) ... ok
+test_asymmetric_truss_preserves_global_equilibrium (tests.test_v15_academic.AnalysisTests.test_asymmetric_truss_preserves_global_equilibrium) ... ok
+test_bloom_probability_and_tradeoff (tests.test_v15_academic.AnalysisTests.test_bloom_probability_and_tradeoff) ... ok
+test_energy_chain_converts_units_and_shows_substitution (tests.test_v15_academic.AnalysisTests.test_energy_chain_converts_units_and_shows_substitution) ... ok
+test_expression_rejects_arbitrary_code (tests.test_v15_academic.AnalysisTests.test_expression_rejects_arbitrary_code) ... ok
+test_incompatible_units_and_false_checks_fail (tests.test_v15_academic.AnalysisTests.test_incompatible_units_and_false_checks_fail) ... ok
+test_truss_figure_survives_sanitization (tests.test_v15_academic.AnalysisTests.test_truss_figure_survives_sanitization) ... ok
+test_truss_member_forces_and_equilibrium (tests.test_v15_academic.AnalysisTests.test_truss_member_forces_and_equilibrium) ... ok
+test_unstable_or_duplicate_truss_is_rejected (tests.test_v15_academic.AnalysisTests.test_unstable_or_duplicate_truss_is_rejected) ... ok
+test_unsupported_chart_is_rebuilt_from_verified_analysis (tests.test_v15_academic.ChartRecoveryTests.test_unsupported_chart_is_rebuilt_from_verified_analysis) ... 2026-12-27 20:01:26,598 INFO [portal.pdf_engine.planner] Page group 7: replaced unsupported chart (A chart value is absent from its supporting page prose.).
+ok
+test_absolute_claims_and_ranges (tests.test_v15_academic.ClaimTests.test_absolute_claims_and_ranges) ... ok
+test_duplicate_diagram_labels (tests.test_v15_academic.ClaimTests.test_duplicate_diagram_labels) ... ok
+test_presentation_rejects_unsupported_claim (tests.test_v15_academic.ClaimTests.test_presentation_rejects_unsupported_claim) ... ok
+test_qualified_and_supported_claims (tests.test_v15_academic.ClaimTests.test_qualified_and_supported_claims) ... ok
+test_seminar_exhibit_policy_is_explicit (tests.test_v15_academic.PaginationTests.test_seminar_exhibit_policy_is_explicit) ... ok
+test_experimental_and_historical_guidance (tests.test_v15_academic.PlanningTests.test_experimental_and_historical_guidance) ... ok
+test_invented_source_quote_is_not_recorded (tests.test_v15_academic.PlanningTests.test_invented_source_quote_is_not_recorded) ... ok
+test_missing_analysis_repairs_only_analysis (tests.test_v15_academic.PlanningTests.test_missing_analysis_repairs_only_analysis) ... ok
+test_missing_and_duplicate_objectives_fail (tests.test_v15_academic.PlanningTests.test_missing_and_duplicate_objectives_fail) ... ok
+test_pipeline_is_enabled_by_default (tests.test_v15_academic.PlanningTests.test_pipeline_is_enabled_by_default) ... ok
+test_qualitative_plan_does_not_force_mathematics (tests.test_v15_academic.PlanningTests.test_qualitative_plan_does_not_force_mathematics) ... ok
+test_software_requires_executable_correct_code (tests.test_v15_academic.PlanningTests.test_software_requires_executable_correct_code) ... ok
+test_historical_period_mismatch (tests.test_v15_academic.ResearchTests.test_historical_period_mismatch) ... ok
+test_metadata_mismatch_is_detected_even_with_same_doi (tests.test_v15_academic.ResearchTests.test_metadata_mismatch_is_detected_even_with_same_doi) ... ok
+test_abbreviated_quotes_require_exact_ordered_fragments (tests.test_v15_academic.ReviewTests.test_abbreviated_quotes_require_exact_ordered_fragments) ... ok
+test_complete_review_passes_without_generator_scores (tests.test_v15_academic.ReviewTests.test_complete_review_passes_without_generator_scores) ... ok
+test_duplicate_content_and_missing_conclusion (tests.test_v15_academic.ReviewTests.test_duplicate_content_and_missing_conclusion) ... ok
+test_incomplete_review_never_passes (tests.test_v15_academic.ReviewTests.test_incomplete_review_never_passes) ... 2026-12-27 20:01:26,613 INFO [portal.pdf_engine.independent_review] Independent review retry: s1.0: missing review
+2026-12-27 20:01:26,613 INFO [portal.pdf_engine.independent_review] Independent review retry: s1.0: missing review
+ok
+test_invented_supporting_quote_blocks_claim (tests.test_v15_academic.ReviewTests.test_invented_supporting_quote_blocks_claim) ... ok
+test_missing_citation_review_is_incomplete (tests.test_v15_academic.ReviewTests.test_missing_citation_review_is_incomplete) ... ok
+test_paraphrased_paragraph_is_detected (tests.test_v15_academic.ReviewTests.test_paraphrased_paragraph_is_detected) ... ok
+test_proposed_study_cannot_report_projected_findings (tests.test_v15_academic.ReviewTests.test_proposed_study_cannot_report_projected_findings) ... ok
+test_resume_reuses_only_completed_section_reviews (tests.test_v15_academic.ReviewTests.test_resume_reuses_only_completed_section_reviews) ... 2026-12-27 20:01:26,629 INFO [portal.pdf_engine.independent_review] Independent review retry: s2.0: missing review
+2026-12-27 20:01:26,629 INFO [portal.pdf_engine.independent_review] Independent review retry: s2.0: missing review
+ok
+test_tampered_evidence_is_rejected (tests.test_v15_academic.ReviewTests.test_tampered_evidence_is_rejected) ... ok
+test_targeted_repair_rechecks_dependencies (tests.test_v15_academic.ReviewTests.test_targeted_repair_rechecks_dependencies) ... ok
+test_unresolved_findings_are_saved_and_rejected (tests.test_v15_academic.ReviewTests.test_unresolved_findings_are_saved_and_rejected) ... 2026-12-27 20:01:26,661 INFO [portal.pdf_engine.independent_review] Targeted academic repair rejected: The repair returned no changes.
+2026-12-27 20:01:26,661 INFO [portal.pdf_engine.independent_review] Targeted academic repair rejected: The repair returned no changes.
+ok
+test_removing_unsupported_table_rows_preserves_columns (tests.test_v15_academic.TableProvenanceTests.test_removing_unsupported_table_rows_preserves_columns) ... ok
+test_verified_table_values_are_accepted_as_evidence (tests.test_v15_academic.TableProvenanceTests.test_verified_table_values_are_accepted_as_evidence) ... ok
+test_archive_excerpt_must_address_subject_and_period (tests.test_v15_evidence_regressions.ArchiveRelevanceTests.test_archive_excerpt_must_address_subject_and_period) ... 2026-12-27 20:01:26,661 INFO [httpx] HTTP Request: GET https://archive.org/advancedsearch.php?q=%28%28title%3A%28salt%29+AND+title%3A%28march%29%29+OR+%28title%3A%28salt%29+AND+title%3A%28civil%29%29+OR+%28title%3A%28salt%29+AND+title%3A%28disobedience%29%29+OR+%28title%3A%28salt%29+AND+title%3A%28india%29%29+OR+%28title%3A%28march%29+AND+title%3A%28civil%29%29+OR+%28title%3A%28march%29+AND+title%3A%28disobedience%29%29+OR+%28title%3A%28march%29+AND+title%3A%28india%29%29+OR+%28title%3A%28civil%29+AND+title%3A%28disobedience%29%29+OR+%28title%3A%28civil%29+AND+title%3A%28india%29%29+OR+%28title%3A%28disobedience%29+AND+title%3A%28india%29%29%29+AND+mediatype%3Atexts+AND+year%3A%5B1925+TO+1940%5D&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&fl%5B%5D=description&rows=25&output=json "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,661 INFO [httpx] HTTP Request: GET https://archive.org/metadata/sample "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,661 INFO [httpx] HTTP Request: GET https://archive.org/download/sample/sample_djvu.txt "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,676 INFO [httpx] HTTP Request: GET https://archive.org/advancedsearch.php?q=%28%28title%3A%28salt%29+AND+title%3A%28march%29%29+OR+%28title%3A%28salt%29+AND+title%3A%28civil%29%29+OR+%28title%3A%28salt%29+AND+title%3A%28disobedience%29%29+OR+%28title%3A%28salt%29+AND+title%3A%28india%29%29+OR+%28title%3A%28march%29+AND+title%3A%28civil%29%29+OR+%28title%3A%28march%29+AND+title%3A%28disobedience%29%29+OR+%28title%3A%28march%29+AND+title%3A%28india%29%29+OR+%28title%3A%28civil%29+AND+title%3A%28disobedience%29%29+OR+%28title%3A%28civil%29+AND+title%3A%28india%29%29+OR+%28title%3A%28disobedience%29+AND+title%3A%28india%29%29%29+AND+mediatype%3Atexts+AND+year%3A%5B1925+TO+1940%5D&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&fl%5B%5D=description&rows=25&output=json "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,676 INFO [httpx] HTTP Request: GET https://archive.org/metadata/sample "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,676 INFO [httpx] HTTP Request: GET https://archive.org/download/sample/sample_djvu.txt "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,676 INFO [httpx] HTTP Request: GET https://archive.org/advancedsearch.php?q=%28%28title%3A%28movable%29+AND+title%3A%28type%29%29+OR+%28title%3A%28movable%29+AND+title%3A%28printing%29%29+OR+%28title%3A%28movable%29+AND+title%3A%28europe%29%29+OR+%28title%3A%28type%29+AND+title%3A%28printing%29%29+OR+%28title%3A%28type%29+AND+title%3A%28europe%29%29+OR+%28title%3A%28printing%29+AND+title%3A%28europe%29%29%29+AND+mediatype%3Atexts+AND+year%3A%5B1401+TO+1928%5D&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&fl%5B%5D=description&rows=25&output=json "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,676 INFO [httpx] HTTP Request: GET https://archive.org/metadata/sample "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,676 INFO [httpx] HTTP Request: GET https://archive.org/download/sample/sample_djvu.txt "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,676 INFO [httpx] HTTP Request: GET https://archive.org/advancedsearch.php?q=%28%28title%3A%28movable%29+AND+title%3A%28type%29%29+OR+%28title%3A%28movable%29+AND+title%3A%28printing%29%29+OR+%28title%3A%28movable%29+AND+title%3A%28europe%29%29+OR+%28title%3A%28type%29+AND+title%3A%28printing%29%29+OR+%28title%3A%28type%29+AND+title%3A%28europe%29%29+OR+%28title%3A%28printing%29+AND+title%3A%28europe%29%29%29+AND+mediatype%3Atexts+AND+year%3A%5B1401+TO+1928%5D&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&fl%5B%5D=description&rows=25&output=json "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,676 INFO [httpx] HTTP Request: GET https://archive.org/metadata/sample "HTTP/1.1 200 OK"
+2026-12-27 20:01:26,676 INFO [httpx] HTTP Request: GET https://archive.org/download/sample/sample_djvu.txt "HTTP/1.1 200 OK"
+ok
+test_archive_matching_only_location_is_rejected (tests.test_v15_evidence_regressions.ArchiveRelevanceTests.test_archive_matching_only_location_is_rejected) ... 2026-12-27 20:01:26,676 INFO [httpx] HTTP Request: GET https://archive.org/advancedsearch.php?q=%28%28title%3A%28movable%29+AND+title%3A%28type%29%29+OR+%28title%3A%28movable%29+AND+title%3A%28printing%29%29+OR+%28title%3A%28movable%29+AND+title%3A%28europe%29%29+OR+%28title%3A%28type%29+AND+title%3A%28printing%29%29+OR+%28title%3A%28type%29+AND+title%3A%28europe%29%29+OR+%28title%3A%28printing%29+AND+title%3A%28europe%29%29%29+AND+mediatype%3Atexts+AND+year%3A%5B1401+TO+1928%5D&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&fl%5B%5D=description&rows=25&output=json "HTTP/1.1 200 OK"
+ok
+test_correct_rounding_of_calculated_values (tests.test_v15_evidence_regressions.CalculationDisplayTests.test_correct_rounding_of_calculated_values) ... ok
+test_displayed_substitution_preserves_intermediate_precision (tests.test_v15_evidence_regressions.CalculationDisplayTests.test_displayed_substitution_preserves_intermediate_precision) ... ok
+test_latex_functions_and_greek_symbols_are_preserved (tests.test_v15_evidence_regressions.CalculationDisplayTests.test_latex_functions_and_greek_symbols_are_preserved) ... ok
+test_verified_analysis_equations_and_unsupported_extras (tests.test_v15_evidence_regressions.CalculationDisplayTests.test_verified_analysis_equations_and_unsupported_extras) ... 2026-12-27 20:01:26,692 INFO [portal.pdf_engine.planner] Omitting unsupported additional display equation: E = P / t
+ok
+test_code_lists_are_distinct_from_citations (tests.test_v15_evidence_regressions.ProgramListCitationTests.test_code_lists_are_distinct_from_citations) ... ok
+test_inline_program_lists_survive_citation_cleaning (tests.test_v15_evidence_regressions.ProgramListCitationTests.test_inline_program_lists_survive_citation_cleaning) ... ok
+test_cited_published_measurement_is_accepted (tests.test_v15_evidence_regressions.PublishedQuantityTests.test_cited_published_measurement_is_accepted) ... ok
+test_uncited_changed_and_first_person_measurements_fail (tests.test_v15_evidence_regressions.PublishedQuantityTests.test_uncited_changed_and_first_person_measurements_fail) ... ok
+test_cross_topic (tests.test_v7_regressions.V7RegressionTests.test_cross_topic) ... ok
+test_database_er_diagram (tests.test_v7_regressions.V7RegressionTests.test_database_er_diagram) ... ok
+test_decimal_arithmetic (tests.test_v7_regressions.V7RegressionTests.test_decimal_arithmetic) ... ok
+test_duplicate_table_data (tests.test_v7_regressions.V7RegressionTests.test_duplicate_table_data) ... ok
+test_every_style_audited_via_api (tests.test_v7_regressions.V7RegressionTests.test_every_style_audited_via_api) ... 2026-12-27 20:01:26,739 INFO [httpx] HTTP Request: POST http://testserver/api/tools/assignments/drafts "HTTP/1.1 201 Created"
+2026-12-27 20:01:26,770 INFO [httpx] HTTP Request: PUT http://testserver/api/tools/assignments/drafts/ac8926680b5b4b61 "HTTP/1.1 200 OK"
+2026-12-27 20:01:27,476 INFO [httpx] HTTP Request: POST http://testserver/api/tools/assignments/drafts/ac8926680b5b4b61/render-pdf "HTTP/1.1 422 Unprocessable Entity"
+ok
+test_label_preserved_or_rejected (tests.test_v7_regressions.V7RegressionTests.test_label_preserved_or_rejected) ... ok
+test_omitted_paragraph_caught_by_audit (tests.test_v7_regressions.V7RegressionTests.test_omitted_paragraph_caught_by_audit) ... ok
+test_plan_order_and_sparse_gate (tests.test_v7_regressions.V7RegressionTests.test_plan_order_and_sparse_gate) ... ok
+test_prose_not_corrupted (tests.test_v7_regressions.V7RegressionTests.test_prose_not_corrupted) ... ok
+test_unsubstantiated_chart (tests.test_v7_regressions.V7RegressionTests.test_unsubstantiated_chart) ... ok
+test_arithmetic_precision_message_and_bounded_repair (tests.test_v8_regressions.V8RegressionTests.test_arithmetic_precision_message_and_bounded_repair) ... ok
+test_case_all_styles_strict (tests.test_v8_regressions.V8RegressionTests.test_case_all_styles_strict) ... ok
+test_database_and_logic_glyphs_supported_by_bundled_fonts (tests.test_v8_regressions.V8RegressionTests.test_database_and_logic_glyphs_supported_by_bundled_fonts) ... ok
+test_density_repair_allows_normal_form_tags_and_rejects_invented_numbers (tests.test_v8_regressions.V8RegressionTests.test_density_repair_allows_normal_form_tags_and_rejects_invented_numbers) ... 2026-12-27 20:01:28,590 INFO [portal.pdf_engine.planner] Density repair skipped page 2: citation or numeric token mismatch.
+ok
+test_density_repair_expands_and_keeps_values (tests.test_v8_regressions.V8RegressionTests.test_density_repair_expands_and_keeps_values) ... ok
+test_density_repair_rejects_changed_number (tests.test_v8_regressions.V8RegressionTests.test_density_repair_rejects_changed_number) ... 2026-12-27 20:01:28,590 INFO [portal.pdf_engine.planner] Density repair skipped page 2: citation or numeric token mismatch.
+ok
+test_density_repair_rejects_cross_topic_leakage (tests.test_v8_regressions.V8RegressionTests.test_density_repair_rejects_cross_topic_leakage) ... 2026-12-27 20:01:28,590 INFO [portal.pdf_engine.planner] Density repair skipped page 2: Unrelated reinforcement-learning equation or method in a database report.
+ok
+test_normalize_operator_subscripts_and_report_type_self_reference (tests.test_v8_regressions.V8RegressionTests.test_normalize_operator_subscripts_and_report_type_self_reference) ... ok
+test_regression_a_trigonometry_deterministic_values (tests.test_v8_regressions.V8RegressionTests.test_regression_a_trigonometry_deterministic_values) ... ok
+test_same_immutable_pdf_bytes_for_preview_and_download_all_styles (tests.test_v8_regressions.V8RegressionTests.test_same_immutable_pdf_bytes_for_preview_and_download_all_styles) ... 2026-12-27 20:01:28,605 INFO [httpx] HTTP Request: POST http://testserver/api/tools/assignments/drafts "HTTP/1.1 201 Created"
+2026-12-27 20:01:28,653 INFO [httpx] HTTP Request: PUT http://testserver/api/tools/assignments/drafts/22aee7932eba420a "HTTP/1.1 200 OK"
+2026-12-27 20:01:29,892 INFO [httpx] HTTP Request: POST http://testserver/api/tools/assignments/drafts/22aee7932eba420a/render-pdf "HTTP/1.1 200 OK"
+2026-12-27 20:01:29,907 INFO [httpx] HTTP Request: GET http://testserver/api/tools/assignments/drafts/22aee7932eba420a/pdf/d9575e7802c94571a5/modern "HTTP/1.1 200 OK"
+2026-12-27 20:01:29,940 INFO [httpx] HTTP Request: GET http://testserver/api/tools/assignments/drafts/22aee7932eba420a/pdf/d9575e7802c94571a5/modern?download=1 "HTTP/1.1 200 OK"
+2026-12-27 20:01:29,986 INFO [httpx] HTTP Request: GET http://testserver/api/tools/assignments/drafts/22aee7932eba420a/pdf/d9575e7802c94571a5/modern/pages/1 "HTTP/1.1 200 OK"
+2026-12-27 20:01:30,002 INFO [httpx] HTTP Request: GET http://testserver/api/tools/assignments/drafts/22aee7932eba420a/pdf/d9575e7802c94571a5/classic "HTTP/1.1 200 OK"
+2026-12-27 20:01:30,017 INFO [httpx] HTTP Request: GET http://testserver/api/tools/assignments/drafts/22aee7932eba420a/pdf/d9575e7802c94571a5/classic?download=1 "HTTP/1.1 200 OK"
+2026-12-27 20:01:30,080 INFO [httpx] HTTP Request: GET http://testserver/api/tools/assignments/drafts/22aee7932eba420a/pdf/d9575e7802c94571a5/classic/pages/1 "HTTP/1.1 200 OK"
+2026-12-27 20:01:30,096 INFO [httpx] HTTP Request: GET http://testserver/api/tools/assignments/drafts/22aee7932eba420a/pdf/d9575e7802c94571a5/original "HTTP/1.1 200 OK"
+2026-12-27 20:01:30,127 INFO [httpx] HTTP Request: GET http://testserver/api/tools/assignments/drafts/22aee7932eba420a/pdf/d9575e7802c94571a5/original?download=1 "HTTP/1.1 200 OK"
+2026-12-27 20:01:30,206 INFO [httpx] HTTP Request: GET http://testserver/api/tools/assignments/drafts/22aee7932eba420a/pdf/d9575e7802c94571a5/original/pages/1 "HTTP/1.1 200 OK"
+ok
+test_supported_page_allocations_mini_case_seminar (tests.test_v8_regressions.V8RegressionTests.test_supported_page_allocations_mini_case_seminar) ... ok
+test_bounded_figure_repair_preserves_the_whole_series (tests.test_v9_integration.TestPortalV9.test_bounded_figure_repair_preserves_the_whole_series) ... ok
+test_changed_cell_and_wrong_figures_block_download (tests.test_v9_integration.TestPortalV9.test_changed_cell_and_wrong_figures_block_download) ... ok
+test_computation_and_notes_are_independent (tests.test_v9_integration.TestPortalV9.test_computation_and_notes_are_independent) ... ok
+test_exact_export_defects (tests.test_v9_integration.TestPortalV9.test_exact_export_defects) ... ok
+test_example_db_and_math (tests.test_v9_integration.TestPortalV9.test_example_db_and_math) ... ok
+test_provenance_decades_section_labels_and_plural_units (tests.test_v9_integration.TestPortalV9.test_provenance_decades_section_labels_and_plural_units) ... ok
+test_sample_rerender_cannot_invent_numeric_proof (tests.test_v9_integration.TestPortalV9.test_sample_rerender_cannot_invent_numeric_proof) ... ok
+test_step2_and_step3_bounded_qualitative_retry_on_unsupported_claims (tests.test_v9_integration.TestPortalV9.test_step2_and_step3_bounded_qualitative_retry_on_unsupported_claims) ... 2026-12-27 20:01:32,621 INFO [portal.pdf_engine.planner] Step 2 outline validation failed (Unsupported quantity 45 ms. No verified evidence supports this figure.); retrying once.
+ok
+test_unsupported_figures (tests.test_v9_integration.TestPortalV9.test_unsupported_figures) ... ok
+
+----------------------------------------------------------------------
+Ran 139 tests in 26.852s
+
+OK

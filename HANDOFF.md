@@ -2,6 +2,48 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 27 — updated key; stopped again by the shared daily quota
+
+The updated `GEMINI_API_KEY` passed a single minimal `generateContent` check at 19:56 VM time on 27 Dec: HTTP 200 from `gemini-3.5-flash-lite`, key length 53. It shares its Google project's free-tier daily quota with the earlier key. From 20:03 `gemini-3.5-flash-lite` returned 429 again: "Generate content requests per day limit exceeded on Free Tier", limit 500. `gemini-3-flash`, `gemini-3.6-flash`, `gemini-3.8-flash` and `gemini-helium` returned 429 at their limit of 20. Only `gemini-3.1-flash-lite` still answered, and about one call in five timed out after 25 s. The provider's retry delays (for example "retry in 3h53m14s" at about 20:06) point to a **reset at 00:00 VM time (UTC−8) on 28 Dec 2026, which is 08:00 UTC**. All live requests stopped at 20:42; no live process is running. Application code is unchanged since `145fb9b`. `1db2a17` changed only tests and scripts.
+
+### What ran (all synthetic, key from the environment only)
+
+| Step | Result |
+| --- | --- |
+| Technical check recheck, real plans, batches of 8 (`tech_batch_probe.py`) | Dijkstra dense-graph error caught 2/2 rounds (fixed). Bloom "never misses an unvisited resource" missed 2/2 rounds |
+| Bloom paragraph sent whole and as sentences (`tech_sentence_probe.py`) | Caught 1/2 rounds either way; a reason-first prompt variant (`tech_prompt_variant.py`) caught 0/3, so it was not adopted |
+| run34 enzyme, truss (`ab4ee78`) | enzyme 200 (120.95 s); truss 503, technical finding (wind force against velocity) not repaired within one request |
+| run35 truss retry (`ab4ee78`) | 200 (126.78 s); the wind sentence now reads "increase as a function of the projected area and wind velocity" |
+| Live student tools (`ab4ee78`) | 5/5 passed: authentication, notes, attendance, assistant (54.4 s), presentations (85.2 s) |
+| run36 final ten-case run (`1db2a17`) | 5/10 exported: bloom, tidal, heat (393.0 s), lichen, bayes. Dijkstra and salt: unsupported citation findings. Printing: technical check incomplete (timeouts). Enzyme and truss: the provider circuit breaker was open after the quota and timeouts, so repairs could not run |
+| Regression 7 (`ab4ee78`) | pytest failed 5 tests: the VM defines `GEMINI_API_KEY_1`, which the tests did not clear, so they reached the live provider. Fixed in `1db2a17` |
+| Regression 8 (`1db2a17`) | unittest, pytest, frontend-syntax, frontend, offline PDF/DOCX matrix and student tools all exit 0 |
+
+### Accepted outputs on the current application code
+
+6/10 matrix cases have a fresh export with no unresolved critical or major defect: tidal, heat, lichen and Bayes (run36), enzyme (run34) and truss (run35).
+
+Not accepted:
+- **Bloom** (run36 export): still contains "guarantees no false negatives, meaning the crawler never misses an unvisited resource". This is a major technical error that the flash-lite reviewer misses in most rounds. Catching it reliably needs a stronger reviewer model; a topic-specific rule is not allowed.
+- **Dijkstra and salt:** their last exports are from run32, on `57b7efd`. Dijkstra's contains the dense-graph error, which the current check now catches.
+- **Printing:** last export is run33, on `7fdcc78`.
+
+Audit of the run34–36 exports:
+- No clipping or font flags; cross-style word similarity 0.94–0.98.
+- No report credits student data (heat's only match is the disclaimer "distinct from supplied data").
+- Fill: 120 body pages; 70 in the 88–95% band, 47 above 95%, 1 below 85%. That page is truss Classic page 9 at 84.4%; the next heading and its first paragraph do not fit, and splitting them would orphan the heading.
+- Scorecard (`run3x/audit.json`): every exported case passed all seven categories, with no audit errors and no unembedded fonts, and the Word text matched. Scores are 9.0–9.5, except research and references (7.2–9.2) and truss technical depth (8.0); numerical accuracy is N/A for lichen, Bloom and enzyme. The automated scorecard gives Bloom 9.5 for technical depth despite its error, so the manual audit decides acceptance.
+
+### Not started (quota)
+
+The 23-case benchmark, the metamorphic set and the 10-case holdout. Planning estimate (not measured): with about 40–100 requests per case, the 500-request daily flash-lite quota covers roughly 5–10 cases a day.
+
+### Resume after 00:00 VM time (08:00 UTC) on 28 Dec
+
+1. Restore as in milestone 26. The signing secret is read from `C:\cursor\stores\self\srit-v15\verification-session-secret`; on a new agent, copy it from the previous agent's store without printing it. Check the key with `python C:\tmp\srit-v15\key_check.py`.
+2. Retry the failed cases from their checkpoints: `python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\run37 dijkstra,salt,printing`. Enzyme and truss need no rerun unless the application code changes.
+3. Then the benchmark, the metamorphic set and the holdout, as in milestone 26.
+
 ## Milestone 26 — V15.1 resumed; stopped by the Gemini daily quota
 
 Resumed from milestone 25 under the Platinum Elite contract (`docs/v15.1-acceptance-contract.md`). Application code: `145fb9b`. Stopped at about 19:16 VM time on 27 Dec 2026, when every Gemini model returned 429: `gemini-3.5-flash-lite` hit its free-tier limit of 500 requests a day, and `gemini-3-flash`, `gemini-3.6-flash`, `gemini-3.8-flash` and `gemini-helium` their limit of 20. The provider asked for a retry after about 4 h 46 min, around 00:05 VM time on 28 Dec. Nothing further can run live until then. No live process is running.

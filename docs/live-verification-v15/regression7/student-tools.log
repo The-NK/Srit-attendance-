@@ -1,0 +1,42 @@
+2026-12-27 20:10:52,691 INFO [srit-portal.db] Imported SRIT_Template_Seed.json as published revision 5
+2026-12-27 20:10:52,723 INFO [srit-attendance] Mounted SRIT Student Portal routes (/tools/*, /api/tools/*).
+C:\Users\Docker\AppData\Roaming\Python\Python312\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+2026-12-27 20:10:52,754 INFO [srit-attendance] Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=100.1MB)
+2026-12-27 20:10:52,943 INFO [srit-attendance] Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=103.7MB)
+2026-12-27 20:10:53,037 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/auth/register "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,037 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/me "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,099 INFO [httpx] HTTP Request: GET https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000 "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,099 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/auth/register "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,116 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/auth/logout "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,116 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/me "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,131 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/me "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,178 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/auth/login "HTTP/1.1 401 Unauthorized"
+2026-12-27 20:10:53,241 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/auth/login "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,256 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/me "HTTP/1.1 200 OK"
+authentication passed 0.31
+2026-12-27 20:10:53,366 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/notes "HTTP/1.1 201 Created"
+2026-12-27 20:10:53,366 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/notes?q=tidal&branch=MEC "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,382 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/notes/30011c0444d14344/download "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,416 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/notes/30011c0444d14344/preview "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,460 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/notes/30011c0444d14344/preview/pages/2 "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,491 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/notes/30011c0444d14344/rate "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,507 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/notes/30011c0444d14344/rate "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,517 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/notes/30011c0444d14344/rate "HTTP/1.1 422 Unprocessable Entity"
+2026-12-27 20:10:53,523 INFO [httpx] HTTP Request: DELETE http://localhost:8000/api/tools/notes/30011c0444d14344 "HTTP/1.1 403 Forbidden"
+2026-12-27 20:10:53,523 INFO [httpx] HTTP Request: POST http://localhost:8000/api/tools/notes "HTTP/1.1 400 Bad Request"
+2026-12-27 20:10:53,570 INFO [httpx] HTTP Request: DELETE http://localhost:8000/api/tools/notes/30011c0444d14344 "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,570 INFO [httpx] HTTP Request: GET http://localhost:8000/api/tools/notes/30011c0444d14344/download "HTTP/1.1 404 Not Found"
+notes passed 0.31
+2026-12-27 20:10:53,586 INFO [httpx] HTTP Request: GET http://localhost:8000/ "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,601 INFO [httpx] HTTP Request: GET http://localhost:8000/tools/assignments "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,617 INFO [httpx] HTTP Request: GET http://localhost:8000/tools/notes "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,617 INFO [httpx] HTTP Request: GET http://localhost:8000/tools/assistant "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,617 INFO [httpx] HTTP Request: GET http://localhost:8000/tools/ppt "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,617 INFO [httpx] HTTP Request: GET http://localhost:8000/api/health "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,632 INFO [httpx] HTTP Request: POST http://localhost:8000/api/attendance "HTTP/1.1 403 Forbidden"
+2026-12-27 20:10:53,632 INFO [httpx] HTTP Request: POST http://localhost:8000/api/attendance "HTTP/1.1 200 OK"
+2026-12-27 20:10:53,632 INFO [httpx] HTTP Request: GET http://localhost:8000/api/diagnose "HTTP/1.1 401 Unauthorized"
+attendance passed 0.06
+2026-12-27 20:10:53,632 INFO [srit-attendance] Shutdown complete: all ECAP HTTP sessions closed.
+2026-12-27 20:10:53,632 INFO [srit-attendance] Shutdown complete: all ECAP HTTP sessions closed.

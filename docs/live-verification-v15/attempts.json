@@ -1555,5 +1555,175 @@
     "reference": "56eb6ec56cef"
    }
   }
+ },
+ {
+  "run": "run34",
+  "case": "enzyme",
+  "commit": "ab4ee788ced98e69c614d7ebe58b69d190a2f8d5",
+  "status": 200,
+  "seconds": 120.95,
+  "exported": true
+ },
+ {
+  "run": "run34",
+  "case": "truss",
+  "commit": "ab4ee788ced98e69c614d7ebe58b69d190a2f8d5",
+  "status": 503,
+  "seconds": 189.31,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 16, 4.4 Advantages and limitations: Wind forces on bridge girders are generally proportional to the projected area, which relates to height; however, wind-induced forces (drag and lift) typically depend on the square of wind velocity, not linearly. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 16, 4.4 Advantages and limitations: Wind forces on bridge girders are generally proportional to the projected area, which relates to height; however, wind-induced forces (drag and lift) typically depend on the square of wind velocity, not linearly.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "58ff1bcc61e2"
+   }
+  }
+ },
+ {
+  "run": "run35",
+  "case": "truss",
+  "commit": "ab4ee788ced98e69c614d7ebe58b69d190a2f8d5",
+  "status": 200,
+  "seconds": 126.77,
+  "exported": true
+ },
+ {
+  "run": "run36",
+  "case": "bayes",
+  "commit": "1db2a178fc2ec6f7870f4fbf2e6d46ba583aea39",
+  "status": 200,
+  "seconds": 351.67,
+  "exported": true
+ },
+ {
+  "run": "run36",
+  "case": "bloom",
+  "commit": "1db2a178fc2ec6f7870f4fbf2e6d46ba583aea39",
+  "status": 200,
+  "seconds": 122.46,
+  "exported": true
+ },
+ {
+  "run": "run36",
+  "case": "dijkstra",
+  "commit": "1db2a178fc2ec6f7870f4fbf2e6d46ba583aea39",
+  "status": 503,
+  "seconds": 186.4,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, 5. Scope: The cited source passage does not establish this published claim.; Page 5, 5. Scope: The cited source passage does not establish this published claim.; Page 7, 9. Conclusion: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, 5. Scope: The cited source passage does not establish this published claim.; Page 5, 5. Scope: The cited source passage does not establish this published claim.; Page 7, 9. Conclusion: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "647fd9383ef7"
+   }
+  }
+ },
+ {
+  "run": "run36",
+  "case": "enzyme",
+  "commit": "1db2a178fc2ec6f7870f4fbf2e6d46ba583aea39",
+  "status": 503,
+  "seconds": 1.98,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 7, 7.2 Benefits: The cited source passage does not establish this published claim.; Page 6, 6. Methodology: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 7, 7.2 Benefits: The cited source passage does not establish this published claim.; Page 6, 6. Methodology: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "18037a928965"
+   }
+  }
+ },
+ {
+  "run": "run36",
+  "case": "heat",
+  "commit": "1db2a178fc2ec6f7870f4fbf2e6d46ba583aea39",
+  "status": 200,
+  "seconds": 392.99,
+  "exported": true
+ },
+ {
+  "run": "run36",
+  "case": "lichen",
+  "commit": "1db2a178fc2ec6f7870f4fbf2e6d46ba583aea39",
+  "status": 200,
+  "seconds": 189.1,
+  "exported": true
+ },
+ {
+  "run": "run36",
+  "case": "printing",
+  "commit": "1db2a178fc2ec6f7870f4fbf2e6d46ba583aea39",
+  "status": 503,
+  "seconds": 258.76,
+  "exported": false,
+  "error": {
+   "detail": "The technical correctness check is incomplete. Your work is saved; retry to continue. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The technical correctness check is incomplete. Your work is saved; retry to continue.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "b3a059134b1f"
+   }
+  }
+ },
+ {
+  "run": "run36",
+  "case": "salt",
+  "commit": "1db2a178fc2ec6f7870f4fbf2e6d46ba583aea39",
+  "status": 503,
+  "seconds": 128.09,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 8, Synthesis and Conclusion: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 8, Synthesis and Conclusion: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "a34be23076b4"
+   }
+  }
+ },
+ {
+  "run": "run36",
+  "case": "tidal",
+  "commit": "1db2a178fc2ec6f7870f4fbf2e6d46ba583aea39",
+  "status": 200,
+  "seconds": 121.9,
+  "exported": true
+ },
+ {
+  "run": "run36",
+  "case": "truss",
+  "commit": "1db2a178fc2ec6f7870f4fbf2e6d46ba583aea39",
+  "status": 503,
+  "seconds": 3.2,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 16, 4.4 Advantages and limitations: Wind forces on bridge girders are generally proportional to the projected area, which relates to height; however, wind-induced forces (drag and lift) typically depend on the square of wind velocity, not linearly. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 16, 4.4 Advantages and limitations: Wind forces on bridge girders are generally proportional to the projected area, which relates to height; however, wind-induced forces (drag and lift) typically depend on the square of wind velocity, not linearly.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "7e382527e0a1"
+   }
+  }
  }
 ]
