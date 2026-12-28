@@ -1,0 +1,187 @@
+"""Author-year citations, copied review quotes, and conflicting cited figures."""
+
+import copy
+
+import pytest
+
+from portal.pdf_engine import evidence, independent_review
+
+PASSAGE = (
+    "Shade trees lowered peak leaf temperature on the sampled coffee plots. "
+    "Regional coffee yield was 18 million tonnes in 2019."
+)
+CONFLICT = "Regional coffee yield was 18 million tonnes in 2019."
+D = {"kind": "caseStudy", "input": "Shade trees on coffee farms", "notes": ""}
+
+
+def coffee_plan(paragraph):
+    plan = {
+        "title": "Shade trees on coffee farms",
+        "abstract": [],
+        "body": [
+            ["Canopy", "", [["h", "Canopy"], ["p", paragraph]]],
+            ["Yield", "", [["h", "Yield"], ["p", "Yield depends on rainfall during flowering."]]],
+            ["Conclusion", "", [["h", "Conclusion"], ["p", "Shade changes the canopy climate of the sampled plots."]]],
+        ],
+        "refs": [
+            "Rao (2019). Shade and coffee yield. https://doi.org/10.1234/coffee",
+            "National Statistics Office (2020). Crop estimates. https://statistics.gov.in/coffee",
+        ],
+    }
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["interpretive"],
+        "researchLedger": [
+            {
+                "citation": 1, "title": "Shade and coffee yield",
+                "url": "https://doi.org/10.1234/coffee", "authors": ["Rao"], "year": 2019,
+                "passage": PASSAGE, "metadataStatus": "verified", "evidenceScope": "abstract only",
+            },
+            {
+                "citation": 2, "title": "Crop estimates",
+                "url": "https://statistics.gov.in/coffee", "authors": ["National Statistics Office"],
+                "year": 2020, "passage": "Official coffee yield was 21 million tonnes in 2019.",
+                "metadataStatus": "verified", "evidenceScope": "abstract only",
+            },
+        ],
+    })
+    return plan
+
+
+def _review(plan, quote, claim):
+    inventory = independent_review.sections(plan, D["kind"])
+    sid = next(iter(inventory))
+    block = next(iter(inventory[sid]["blocks"]))
+    review = dict(
+        verdict="pass", assessment="The cited statement is reviewed.",
+        claims=[dict(block=block, claim=claim, basis="published", citation=1, quote=quote)],
+        findings=[],
+    )
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    return independent_review._validate_reviews(
+        {"reviews": {sid: review}}, {sid: inventory[sid]}, sources, D, analysis,
+    )
+
+
+def test_author_year_citation_must_be_reviewed():
+    sentence = "Shade trees lowered peak leaf temperature on the sampled coffee plots (Rao, 2019)."
+    plan = coffee_plan(sentence)
+    inventory = independent_review.sections(plan, D["kind"])
+    sid = next(iter(inventory))
+    block = next(iter(inventory[sid]["blocks"]))
+    review = dict(
+        verdict="pass", assessment="The sentence is reviewed without its named source.",
+        claims=[dict(block=block, claim=sentence, basis="foundational")],
+        findings=[],
+    )
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    accepted, errors = independent_review._validate_reviews(
+        {"reviews": {sid: review}}, {sid: inventory[sid]}, sources, D, analysis,
+    )
+    assert errors and "citation review missing" in "; ".join(errors)
+    assert not accepted
+
+
+def test_author_year_citation_passes_with_a_source_quote():
+    sentence = "Shade trees lowered peak leaf temperature on the sampled coffee plots (Rao, 2019)."
+    plan = coffee_plan(sentence)
+    inventory = independent_review.sections(plan, D["kind"])
+    sid = next(iter(inventory))
+    block = next(iter(inventory[sid]["blocks"]))
+    review = dict(
+        verdict="pass", assessment="The named source is reviewed.",
+        claims=[dict(block=block, claim=sentence, basis="published", citation=1, quote=PASSAGE)],
+        findings=[],
+    )
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    accepted, errors = independent_review._validate_reviews(
+        {"reviews": {sid: review}}, {sid: inventory[sid]}, sources, D, analysis,
+    )
+    assert not errors
+    assert accepted[sid]["verdict"] == "pass"
+
+
+def test_quote_copied_from_the_report_is_an_incomplete_review():
+    sentence = "Shade trees lowered peak leaf temperature on the sampled coffee plots [1]."
+    plan = coffee_plan(sentence)
+    accepted, errors = _review(plan, sentence, sentence)
+    assert errors and "copied from the report" in "; ".join(errors)
+    assert not accepted
+
+
+def test_quote_absent_from_the_source_still_fails_the_claim():
+    sentence = "Shade trees lowered peak leaf temperature on the sampled coffee plots [1]."
+    plan = coffee_plan(sentence)
+    accepted, errors = _review(plan, "An invented quotation that is absent from this source.", sentence)
+    assert not errors
+    assert accepted[next(iter(accepted))]["verdict"] == "fail"
+
+
+def test_cited_passage_with_a_different_figure_is_rejected():
+    sentence = "Regional coffee yield was 21 million tonnes in 2019 [1]."
+    plan = coffee_plan(sentence)
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    findings = independent_review.deterministic(plan, D, sources, analysis)
+    assert any("different million tonnes figure" in item["message"] for item in findings)
+
+
+def test_cited_passage_with_the_same_figure_is_kept():
+    sentence = "Regional coffee yield was 18 million tonnes in 2019 [1]."
+    plan = coffee_plan(sentence)
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    findings = independent_review.deterministic(plan, D, sources, analysis)
+    assert not any("different million tonnes figure" in item["message"] for item in findings)
+
+
+def test_national_total_needs_an_official_passage():
+    sentence = "National coffee production reached 18 million tonnes in 2019 [1]."
+    plan = coffee_plan(sentence)
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    findings = independent_review.deterministic(plan, D, sources, analysis)
+    assert any("not stated in a retrieved official source passage" in item["message"] for item in findings)
+
+    irrigated = coffee_plan("Net irrigated area reached 4 million hectares in 2019 [1].")
+    _, sources, analysis = independent_review.source_evidence(irrigated, D)
+    findings = independent_review.deterministic(irrigated, D, sources, analysis)
+    assert any("not stated in a retrieved official source passage" in item["message"] for item in findings)
+
+    india = coffee_plan("India recorded a coffee yield of 18 million tonnes in 2019 [1].")
+    _, sources, analysis = independent_review.source_evidence(india, D)
+    findings = independent_review.deterministic(india, D, sources, analysis)
+    assert any("not stated in a retrieved official source passage" in item["message"] for item in findings)
+
+    confirmed = coffee_plan("National coffee production reached 21 million tonnes in 2019 [2].")
+    _, sources, analysis = independent_review.source_evidence(confirmed, D)
+    findings = independent_review.deterministic(confirmed, D, sources, analysis)
+    assert not any("not stated in a retrieved official source passage" in item["message"] for item in findings)
+
+
+def test_ministry_figure_needs_an_official_citation():
+    sentence = (
+        "According to the Ministry of Agriculture, regional coffee yield was 21 million tonnes in 2019 [1]."
+    )
+    plan = coffee_plan(sentence)
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    findings = independent_review.deterministic(plan, D, sources, analysis)
+    assert any("official statistical release" in item["message"] for item in findings)
+
+    official = (
+        "According to the Ministry of Agriculture, regional coffee yield was 21 million tonnes in 2019 [2]."
+    )
+    plan = coffee_plan(official)
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    findings = independent_review.deterministic(plan, D, sources, analysis)
+    assert not any("official statistical release" in item["message"] for item in findings)
+
+
+def test_short_author_token_is_not_a_named_citation():
+    sources = {"1": {"authors": ["K"], "year": 2019, "passage": PASSAGE, "url": "https://doi.org/10.1234/coffee"}}
+    assert independent_review.named_citations("Plot K yielded more in 2019.", sources) == []
+
+
+def test_named_citation_helper_resolves_the_coffee_source():
+    plan = coffee_plan("Shade trees lowered peak leaf temperature [1].")
+    _, sources, _ = independent_review.source_evidence(plan, D)
+    assert independent_review.named_citations("Canopy cooling is reported by Rao et al., 2019.", sources) == ["1"]
+    assert independent_review.citation_numbers("Yield rose (Rao, 2019) [1].", sources) == ["1"]
+    assert copy.deepcopy(sources)["1"]["year"] == 2019

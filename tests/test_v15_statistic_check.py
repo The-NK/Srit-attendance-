@@ -163,8 +163,10 @@ def test_a_repair_that_keeps_a_rejected_figure_is_not_accepted():
 def test_repair_prompt_prefers_the_established_figure_over_a_conflicting_passage():
     prompt = " ".join(independent_review.REPAIR_PROMPT.split())
     assert "conflicts with established records" in prompt
-    assert "overrides any cited passage that repeats the rejected figure" in prompt
+    assert "does not justify keeping it" in prompt
     assert "Do not restore the rejected figure" in prompt
+    assert "Do not copy an established value from the finding into the report" in prompt
+    assert "supplied official source passage" in prompt
 
 
 def test_missing_figures_fail_closed():

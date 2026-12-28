@@ -60,6 +60,7 @@ Return {"reviews":{"SECTION_ID":{
 Include the important claims of every section: one record for every citation listed in requiredCitations,
 however many there are, plus up to six other claims.
 For published claims, citation must identify the supplied source and quote must be an exact supporting passage.
+Copy that quote from the cited source passage. A quote copied from the report itself is not evidence.
 Every claim must be copied verbatim as one contiguous excerpt from its block, including for tables and figures.
 The claim field describes the REPORT; never put source text in claim. Put source text only in quote.
 Each section provides statementIndex, a numbered list of exact report statements. You may return
@@ -68,7 +69,8 @@ Assess whether the cited passage supports every part of that report statement. S
 support for only one part is insufficient. If the source does not establish the whole statement, record
 a major finding. Do not classify a cited claim as foundational to avoid checking its source.
 Review every citation in every paragraph, using a separate claim record for each citation number.
-Each section's requiredCitations lists every citation that must be reviewed in each block.
+Each section's requiredCitations lists every citation that must be reviewed in each block, including an
+author-year citation that names a supplied source.
 If a source does not support the cited statement, record a major finding for that block.
 A source that merely mentions the same subject does not support additional benefits, safety claims,
 methods or generalizations. Sources marked established relations only support their listed equations.
@@ -168,10 +170,11 @@ different correction that satisfies it (for example, state an undocumented formu
 display equation, or remove a number that no source or calculation supplies).
 Where a cited source reports a result that differs from the usual textbook account, present it as that source's
 finding under its stated model or conditions, with its citation, rather than as a general rule.
-When a finding says a figure conflicts with established records, the established value named in that finding
-overrides any cited passage that repeats the rejected figure. Correct the figure to that established value,
-keeping the same year, geographical scope, unit and metric definition, or remove the figure. Do not restore the
-rejected figure, and do not cite a passage that supports only the rejected figure.
+When a finding says a figure conflicts with established records, a cited passage that repeats the rejected
+figure does not justify keeping it. Do not restore the rejected figure. Replace it only with a figure that a
+supplied official source passage states for the same quantity, year, unit and metric definition. If no supplied
+official passage states that figure, remove the figure. Do not copy an established value from the finding into
+the report.
 A "technical error" finding is resolved only by changing what the statement asserts; rewording its attribution
 or adding a hedge leaves it wrong. Source passages may lose fraction bars, roots and exponents in extraction, so
 if the supplied material does not establish the correct formula or value, remove that formula or value and
@@ -622,6 +625,21 @@ def deterministic(plan, d, sources, analysis):
                     findings.append(_finding(
                         section, key, "source ranking", "major", preprint_issue, sentence,
                     ))
+                official_issue = unofficial_official_figure(sentence, sources)
+                if official_issue:
+                    findings.append(_finding(
+                        section, key, "source ranking", "major", official_issue, sentence,
+                    ))
+                national_issue = unverified_national_figure(sentence, sources)
+                if national_issue:
+                    findings.append(_finding(
+                        section, key, "source ranking", "major", national_issue, sentence,
+                    ))
+                figure_issue = cited_figure_conflict(sentence, sources)
+                if figure_issue:
+                    findings.append(_finding(
+                        section, key, "unsupported claim", "major", figure_issue, sentence,
+                    ))
 
     # Detect paragraphs that restate an earlier paragraph across several sentences.
     protected = protected_blocks(plan, analysis)
@@ -1018,7 +1036,7 @@ def _statement_index(section):
 _NO_CLAIM = "no claim was reviewed"
 
 
-def _scope_citations(section, block, missing, claims):
+def _scope_citations(section, block, missing, claims, sources=None):
     """Map unreviewed citation numbers to their sentences when every sentence carrying them was
     reviewed as the report's own scope. Returns {} unless all of ``missing`` is covered."""
     scope = [
@@ -1032,10 +1050,7 @@ def _scope_citations(section, block, missing, claims):
     for entry in _statement_index(section).values():
         if entry["block"] != block:
             continue
-        numbers = {
-            n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", entry["text"])
-            for n in re.findall(r"\d+", group)
-        } & set(missing)
+        numbers = set(citation_numbers(entry["text"], sources)) & set(missing)
         for n in numbers:
             carriers.setdefault(n, []).append(entry["text"])
     if set(carriers) != set(missing):
@@ -1292,6 +1307,15 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     )
                     record.update(citation=citation, quote=quote if isinstance(quote, str) else "", supported=valid)
                     if not valid:
+                        copied = (
+                            isinstance(quote, str) and len(quote.strip()) >= 12
+                            and _norm(quote) in _norm(content_text)
+                        )
+                        if copied:
+                            raise ValueError(
+                                "citation quote is copied from the report; copy an exact supporting "
+                                "passage from the cited source"
+                            )
                         findings.append(_finding(
                             section, block, "unsupported claim", "major",
                             "The cited source passage does not establish this published claim.", text,
@@ -1317,17 +1341,14 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     continue
                 from .quality_gate import mask_program_lists
 
-                cited = {
-                    n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", mask_program_lists(content))
-                    for n in re.findall(r"\d+", group)
-                }
+                cited = set(citation_numbers(content, sources))
                 reviewed = {
                     str(c.get("citation")) for c in checked_claims
                     if c["block"] == block and c.get("citation") and c["basis"] in ("published", "foundational")
                 }
                 flagged = any(f["block"] == block and f["severity"] in BLOCKING for f in findings)
                 if cited - reviewed and not flagged:
-                    misplaced = _scope_citations(section, block, cited - reviewed, checked_claims)
+                    misplaced = _scope_citations(section, block, cited - reviewed, checked_claims, sources)
                     if misplaced and set(misplaced) == cited - reviewed:
                         numbers = ", ".join(sorted(cited - reviewed, key=int))
                         findings.append(_finding(
@@ -1422,10 +1443,7 @@ async def review_sections(plan, d, call, selected=None):
                         if isinstance(content, str) and block not in section.get("codeBlocks", []):
                             from .quality_gate import mask_program_lists
 
-                            cited = list(dict.fromkeys(
-                                n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", mask_program_lists(content))
-                                for n in re.findall(r"\d+", group)
-                            ))
+                            cited = citation_numbers(content, sources)
                             if cited:
                                 required[block] = cited
                     review_input[sid] = dict(section, requiredCitations=required)
@@ -1764,6 +1782,143 @@ _PREPRINT_SOURCE = re.compile(
     re.I,
 )
 _OFFICIAL_SOURCE = re.compile(r"(?:^|\.)gov(?:\.|$)|gov\.in|\.nic\.in", re.I)
+
+
+def citation_numbers(text, sources=None):
+    """Numeric citations and author-year citations that resolve to a supplied source."""
+    from .quality_gate import mask_program_lists
+
+    masked = mask_program_lists(text)
+    found = [
+        n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", masked)
+        for n in re.findall(r"\d+", group)
+    ]
+    for sid in named_citations(masked, sources):
+        if sid not in found:
+            found.append(sid)
+    return found
+
+
+def named_citations(text, sources):
+    """Source numbers named by an author and year, such as 'Rao et al., 2021'."""
+    found = []
+    blob = str(text or "")
+    for sid, source in (sources or {}).items():
+        year = str(source.get("year") or "").strip()
+        authors = [str(author).strip() for author in (source.get("authors") or []) if str(author).strip()]
+        if not re.fullmatch(r"(?:19|20)\d{2}", year) or not authors:
+            continue
+        name = authors[0]
+        if len(name) < 3:
+            continue
+        pattern = (
+            rf"\b{re.escape(name)}(?:\s+et\s+al\.?)?,?\s*\(?{re.escape(year)}\)?"
+        )
+        if re.search(pattern, blob, re.I):
+            found.append(str(sid))
+    return found
+
+
+_OFFICIAL_ATTRIBUTION = re.compile(
+    r"\b(?:ministry|government of|official statistics|official statistical|department of)\b",
+    re.I,
+)
+_FIGURE_UNIT = re.compile(
+    r"(?<![\d.])(\d+(?:\.\d+)?)\s*"
+    r"(lakh tonnes|million tonnes|million hectares|million square metres|MT|Mt|Mha|hectares|tonnes)\b",
+    re.I,
+)
+
+
+def _unit_family(unit):
+    unit = str(unit or "").casefold()
+    if unit in {"mt", "million tonnes"}:
+        return "million tonnes"
+    if unit == "lakh tonnes":
+        return "lakh tonnes"
+    if unit in {"mha", "million hectares"}:
+        return "million hectares"
+    return unit
+
+
+def _scaled_figures(text):
+    figures = []
+    for raw, unit in _FIGURE_UNIT.findall(str(text or "")):
+        family = _unit_family(unit)
+        value = float(raw)
+        if family == "lakh tonnes":
+            family, value = "million tonnes", value / 10
+        figures.append((value, family))
+    return figures
+
+
+def unofficial_official_figure(sentence, sources):
+    """A figure attributed to a ministry or government must cite a retrieved official source."""
+    if not _OFFICIAL_ATTRIBUTION.search(sentence) or not _scaled_figures(sentence):
+        return ""
+    cited = citation_numbers(sentence, sources)
+    if any(
+        research_ledger_official((sources or {}).get(str(n), {}).get("url"))
+        for n in cited
+    ):
+        return ""
+    return (
+        "This figure is attributed to an official statistical authority, but no cited source is an "
+        "official statistical release. Cite the official source that reports the figure, or remove the figure."
+    )
+
+
+def research_ledger_official(url):
+    from .research_ledger import is_official_statistic
+
+    return is_official_statistic(url)
+
+
+def cited_figure_conflict(sentence, sources):
+    """A cited passage that states a different scaled figure does not support the sentence."""
+    stated = _scaled_figures(sentence)
+    if not stated:
+        return ""
+    for sid in citation_numbers(sentence, sources):
+        passage = str(((sources or {}).get(str(sid)) or {}).get("passage") or "")
+        available = _scaled_figures(passage)
+        if not available:
+            continue
+        for value, family in stated:
+            same = [other for other, other_family in available if other_family == family]
+            if same and not any(abs(value - other) <= STATISTIC_TOLERANCE * abs(other) for other in same):
+                return (
+                    f"The cited source [{sid}] states a different {family} figure from the "
+                    f"{value:g} written in this sentence. Cite a source that reports this figure, "
+                    "or correct the figure to the cited passage."
+                )
+    return ""
+
+
+def unverified_national_figure(sentence, sources):
+    """A dated national total must be stated in a retrieved official source passage."""
+    national = _NATIONAL_FIGURE.search(sentence) or re.search(
+        r"\b(?:India|official statistics|official statistical|irrigated area|"
+        r"food ?grains?|fertili[sz]er consumption)\b",
+        sentence, re.I,
+    )
+    if not _STATISTIC_YEAR.search(sentence) or not national:
+        return ""
+    stated = _scaled_figures(sentence)
+    if not stated:
+        return ""
+    available = []
+    for source in (sources or {}).values():
+        if research_ledger_official(source.get("url")):
+            available.extend(_scaled_figures(source.get("passage")))
+    for value, family in stated:
+        same = [other for other, other_family in available if other_family == family]
+        if not any(abs(value - other) <= STATISTIC_TOLERANCE * max(abs(other), 1e-9) for other in same):
+            return (
+                "This national or official figure is not stated in a retrieved official source passage. "
+                "Cite the official source that reports the figure, or remove the figure."
+            )
+    return ""
 
 
 def preprint_national_figure(sentence, sources):
