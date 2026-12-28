@@ -52,6 +52,24 @@ def test_first_person_measurement_still_fails_outright():
     assert "documented method, dataset and results" in str(error.value)
 
 
+NOTES = "Illustrative worked analysis: barrier width 0.50 mm and peak amplitude 3 mm."
+
+
+def test_measurement_word_without_a_figure_does_not_turn_illustrative_values_into_measurements():
+    text = (
+        "A worked analysis illustrates a 0.50 mm gap with a 3 mm peak amplitude. "
+        "These results reflect the site response observed in field records."
+    )
+    run(provenance.verify_claims, plan(text), NOTES, "")
+
+
+def test_illustrative_value_reported_as_observed_still_fails():
+    text = "Field surveys observed a peak amplitude of 3 mm at this depth."
+    with pytest.raises(ValueError) as error:
+        run(provenance.verify_claims, plan(text), NOTES, "")
+    assert "documented method, dataset and results" in str(error.value)
+
+
 def test_recovery_rewrites_the_unsourced_measurement():
     draft = plan(UNSOURCED)
     rewrite = (
