@@ -1900,6 +1900,9 @@ async def _render_impl(
                 )
                 if use_ai_here:
                     overflow_attempts[err_msg] = overflow_attempts.get(err_msg, 0) + 1
+                logging.getLogger(__name__).info(
+                    "Page-fit pass %d: %s ai=%s repaired=%s", attempt + 1, err_msg[:80], use_ai_here, bool(repaired),
+                )
                 if not repaired:
                     raise
         # V10 bounded density polish: if AI output already passed >=76% across all styles

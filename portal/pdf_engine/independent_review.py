@@ -160,6 +160,11 @@ For a table, replacement is {"rows":[[...]]} with the same number of columns.
 For a figure, replacement is {"caption":"...","data":...}; retain the existing figure type and data schema.
 For code, replacement is a string containing corrected executable code.
 If a dependent summary is affected, update it so it agrees with the corrected analysis.
+If previousRepairRejected is present, automatic validation rejected the previous repair for that reason; make a
+different correction that satisfies it (for example, state an undocumented formula in a paragraph instead of a
+display equation, or remove a number that no source or calculation supplies).
+Where a cited source reports a result that differs from the usual textbook account, present it as that source's
+finding under its stated model or conditions, with its citation, rather than as a general rule.
 """
 
 
@@ -1778,6 +1783,8 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None):
             protectedBlocks=sorted(protected),
             attempt=attempt + 1,
         )
+        if len(history) > 1 and history[-2].get("repairError"):
+            repair_payload["previousRepairRejected"] = history[-2]["repairError"]
         try:
             answer = await call(REPAIR_PROMPT, repair_payload)
             changes = answer.get("changes") if isinstance(answer, dict) else None
