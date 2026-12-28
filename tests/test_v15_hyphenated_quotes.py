@@ -26,6 +26,11 @@ def test_hyphenated_compound_matches_either_spelling():
     assert _quote_matches("a well-known remedy for short- term volatility", passage)
 
 
+def test_spaced_subscripts_in_an_extracted_abstract_match():
+    passage = "Three regimes were evaluated: EPK [reference evapotranspiration (ET o , corrected Penman)], ECC (ET 0 × a crop coefficient)."
+    assert _quote_matches("EPK [reference evapotranspiration (ETo, corrected Penman)], ECC (ET0 × a crop coefficient)", passage)
+
+
 def test_changed_wording_is_still_rejected():
     assert not _quote_matches("the price of credit varied within narrow limits", PASSAGE)
 

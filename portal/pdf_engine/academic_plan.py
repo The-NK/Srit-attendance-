@@ -224,10 +224,11 @@ def _norm(text):
 def quotation_text(text):
     """Normalize a source passage or a quotation from it for exact-excerpt matching.
 
-    Scanned passages break words across lines ("infla- tion"), so hyphens inside a word are
-    dropped on both sides, whichever way the quotation joins the word.
+    Scanned passages break words across lines ("infla- tion") and extracted abstracts space out
+    subscripts ("ET o , corrected"), so hyphens inside a word and all whitespace are dropped on
+    both sides; the remaining characters must still match in order.
     """
-    return re.sub(r"(?<=\w)[-\u00ad\u2010]\s*(?=\w)", "", _norm(text))
+    return re.sub(r"\s+", "", re.sub(r"(?<=\w)[-\u00ad\u2010]\s*(?=\w)", "", _norm(text)))
 
 
 def needs_truss(topic, disciplines):
