@@ -198,7 +198,7 @@ def _expand_fixture(payload):
 
 async def _mock_ai_provider(instruction, payload, search=False):
     if instruction.startswith(("TECHNICAL CORRECTNESS CHECK", "ABSOLUTE CLAIM CHECK", "PUBLISHED STATISTIC CHECK")):
-        return {"results": [dict(id=s["id"], correct=True) for s in payload["statements"]]}
+        return {"results": [dict(id=s["id"], correct=True, figures=[]) for s in payload["statements"]]}
     if instruction.startswith("ANALYSIS FORMULA CHECK"):
         return {"results": [dict(symbol=s["symbol"], correct=True) for s in payload["steps"]]}
     if instruction.startswith("ANALYSIS REALISM CHECK"):
