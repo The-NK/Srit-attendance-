@@ -133,7 +133,7 @@ def display_unit(label):
     if label.count("/") > 1:
         numerator, *denominator = label.split("/")
         label = numerator + "/(" + "·".join(denominator) + ")"
-    label = label.replace("*", "·")
+    label = re.sub(r"(?<![A-Za-z])([kMGmuµμ]?)(?:ohm|Ohm)s?(?![A-Za-z])", r"\1Ω", label.replace("*", "·"))
     return label.replace("^2", "²").replace("^3", "³").replace("^4", "⁴")
 
 
