@@ -12,7 +12,7 @@ CODE_LINES = 18
 CODE_CHARS = 1100
 CODE_WIDTH = 76
 # Raise when planning or screening rules change, so resumed jobs rebuild plans written under older rules.
-SCREENING = 2
+SCREENING = 3
 CODE_LIMIT_MESSAGE = f"Shorten the code example to at most {CODE_LINES} lines of fewer than {CODE_WIDTH} characters."
 
 
@@ -529,7 +529,9 @@ For each computed step, give the range of values that textbooks and practitioner
 quantity in the kind of system the topic and assumptions describe, in the unit shown with the step's value. Give
 a range only for an intrinsic characteristic of that kind of system that has a well-known typical range whatever
 its size, such as a natural period, frequency, efficiency, ratio, factor, speed, stress, strain, temperature,
-pressure or time constant. Return null bounds for a quantity that scales with the size, number or amount chosen
+pressure or time constant. A stress, strain, deflection-to-span ratio or utilisation has a typical range under the
+service loads that kind of system is designed to carry, set by its material and purpose; give that range even
+though the chosen load sets the value. Return null bounds for a quantity that scales with the size, number or amount chosen
 (for example a force, mass, flow, power, energy, capacity, cost, area, count, or the resistance of one particular
 installation), for money amounts, costs and prices, whose currency and price level vary, and for any quantity
 without a well-known typical range. Never judge the formula or recompute values.
