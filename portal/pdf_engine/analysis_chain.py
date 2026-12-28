@@ -2,6 +2,7 @@
 
 import ast
 import copy
+import itertools
 import keyword
 import math
 import re
@@ -453,6 +454,53 @@ def _decibel_level(expression, label_text, result, unit, label):
         return None
 
 
+_NUMBER_TEXT = re.compile(r"(?<![\w.])[-+]?\d+(?:,\d{3})*(?:\.\d+)?(?:[eE][-+]?\d+)?")
+_ASSUMPTION_WORDS = re.compile(
+    r"\b(?:assum\w*|neglect\w*|ignor\w*|ideal\w*|steady|constant|uniform\w*|linear\w*|independent\w*|"
+    r"negligible|approximat\w*|treated|treat\w*|lossless|frictionless|isotropic|homogeneous|equilibrium|"
+    r"without|no|only|per|each|average|typical|simplif\w*|lumped|incompressible|adiabatic|isothermal)\b",
+    re.I,
+)
+
+
+def _redundant_conversions(expression, values, unit, candidates):
+    """Conversion-factor inputs whose removal makes the step's units consistent."""
+    used = [s for s in candidates if re.search(rf"\b{re.escape(s)}\b", expression)]
+    one = registry().dimensionless
+    for size in (1, 2):
+        for group in itertools.combinations(used, size):
+            trial = {**values, **{s: 1 * one for s in group}}
+            try:
+                evaluate(expression, trial).to(unit)
+            except Exception:
+                continue
+            return list(group)
+    return []
+
+
+def _frequency_label(label, description):
+    """Write a cyclic frequency declared as 1/s in Hz; angular frequency is not measured in Hz."""
+    if label in ("1/s", "s^-1") and re.search(r"frequenc", description, re.I) and not re.search(
+        r"angular", description, re.I,
+    ):
+        return "Hz"
+    return label
+
+
+def _without_restated_inputs(assumptions, values):
+    """Drop assumption sentences that only list input values, which the Inputs list states next."""
+    stated = [float(v) for v in values if type(v) in (int, float) and math.isfinite(v)]
+    kept = []
+    for sentence in re.split(r"(?<=[.;])\s+", assumptions.strip()):
+        numbers = [float(n.replace(",", "")) for n in _NUMBER_TEXT.findall(sentence)]
+        if len(numbers) >= 2 and not _ASSUMPTION_WORDS.search(sentence) and all(
+            any(math.isclose(n, v, rel_tol=1e-9, abs_tol=1e-12) for v in stated) for n in numbers
+        ):
+            continue
+        kept.append(sentence)
+    return " ".join(kept).strip()
+
+
 def _symbol_error(role, symbol):
     shown = str(symbol)[:40]
     if symbol in _FUNCTIONS:
@@ -477,6 +525,7 @@ def solve_chain(spec):
     values, numeric, stated_values = {}, {}, {}
     input_rows = []
     conversions = []
+    conversion_inputs = []
     for symbol, row in inputs.items():
         if not isinstance(symbol, str) or not _SYMBOL.fullmatch(symbol) or symbol in _FUNCTIONS:
             raise ValueError(_symbol_error("input", symbol))
@@ -501,10 +550,15 @@ def solve_chain(spec):
             value = round(converted, 10)
             input_unit = "K"
         unit, label = _unit(input_unit)
+        label = _frequency_label(label, meaning)
         values[symbol] = value * unit
         stated_values[symbol] = (value, unit)
         numeric[symbol] = input_fmt(value)
         input_rows.append(dict(symbol=symbol, value=value, unit=label, meaning=meaning))
+        if re.search(r"conver|factor|scale", meaning, re.I) or (
+            value > 0 and math.isclose(math.log10(value), round(math.log10(value)), abs_tol=1e-12)
+        ):
+            conversion_inputs.append(symbol)
 
     results = []
     for step in steps:
@@ -519,6 +573,7 @@ def solve_chain(spec):
         expression = _text(step.get("expression"), 180, "expression")
         expression = re.sub(r"\blog\s*\(", "ln(", expression)
         unit, label = _unit(step.get("unit"))
+        label = _frequency_label(label, label_text)
         result = evaluate(expression, values)
         if _decibel_level(expression, label_text, result, unit, label) is not None:
             unit, label = registry().dimensionless, "dB"
@@ -530,13 +585,19 @@ def solve_chain(spec):
             value = float(result.to(unit).magnitude)
         except Exception as exc:
             produced = getattr(result, "units", None)
+            removable = _redundant_conversions(expression, values, unit, conversion_inputs)
+            gap = (
+                f" Remove {' and '.join(removable)} from the expression: declared units already convert "
+                "automatically (nm to m, kJ to J), so a separate conversion factor converts twice."
+                if removable else _dimension_gap(result, unit)
+            )
             raise ValueError(
                 f"Incompatible units for {symbol}: its expression gives {produced} "
                 f"({getattr(result, 'dimensionality', 'unknown dimension')}), which cannot be expressed "
-                f"in '{label}'.{_dimension_gap(result, unit)} Declare a unit of the same dimension; "
+                f"in '{label}'.{gap} Declare a unit of the same dimension; "
                 "compatible units convert automatically, so an energy in J may be declared directly in eV."
             ) from exc
-        if not math.isfinite(value) or abs(value) > 1e15:
+        if not math.isfinite(value):
             raise ValueError("Analysis result is outside the supported range")
         if value and _cancels(expression, values, unit, value):
             value = 0.0
@@ -546,10 +607,15 @@ def solve_chain(spec):
             raise ValueError(
                 f"Step {symbol} multiplies or divides by the bare number {fmt(max(factors, key=abs))} and is "
                 f"also declared in '{label}', so the unit conversion is applied twice: the stated "
-                f"numbers give {fmt(stated)} but the units turn the result into {fmt(value)}. Give "
-                "each conversion factor as an input with its units (for example secYear = 31536000 "
-                "s/a or kgPerT = 1000 kg/t), or drop the factor and let the declared unit convert "
-                f"automatically (the expression currently gives {result.units})."
+                f"numbers give {fmt(stated)} but the units turn the result into {fmt(value)}. Drop the "
+                "factor and let the declared units convert automatically (an input in nm is already "
+                "converted to m); only when no unit expresses the conversion, give the factor as an input "
+                "with its units (for example secYear = 31536000 s/a or kgPerT = 1000 kg/t). The "
+                f"expression currently gives {result.units}."
+            )
+        if abs(value) > 1e15:
+            raise ValueError(
+                f"Analysis result {symbol} = {fmt(value)} {display_unit(label)} is outside the supported range."
             )
         substituted = re.sub(
             r"\b[A-Za-z][A-Za-z0-9]*\b",
@@ -692,7 +758,13 @@ def solve_chain(spec):
         rows.append([r["label"], f"{r['symbol']} = {expression}", shown])
     if approximate:
         lines.append("Subsequent calculations use unrounded intermediate values; displayed results are rounded.")
-    intro = f"Illustrative assumptions only. {assumptions.rstrip('.')}. Inputs: {input_text}."
+    assumptions = _without_restated_inputs(
+        assumptions, [row.get("value") for row in inputs.values() if isinstance(row, dict)],
+    )
+    intro = (
+        f"Illustrative assumptions only. {assumptions.rstrip('.')}. Inputs: {input_text}."
+        if assumptions else f"Illustrative assumptions only. Inputs: {input_text}."
+    )
     if conversions:
         intro += " Temperature conversion: " + "; ".join(conversions) + "."
     ending = ""

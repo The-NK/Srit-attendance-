@@ -45,12 +45,26 @@ def test_base_unit_expansions_display_as_named_units():
     result = analysis_chain.solve(filter_spec())
     assert "R = 10000 Ω" in result["paragraphs"][0]
     assert "C = 1e-07 F" in result["paragraphs"][0]
-    assert "f = 1000 1/s" in result["paragraphs"][0]
+    assert "f = 1000 Hz" in result["paragraphs"][0]
     assert analysis_chain.display_unit("kg*m^2/s^3/A") == "V"
     assert analysis_chain.display_unit("kg*m/s^2") == "N"
     # Energy and torque share kg·m²/s², so that expansion is never renamed.
     assert analysis_chain.display_unit("kg*m^2/s^2") == "kg·m²/s²"
     assert analysis_chain.display_unit("m/s^2") == "m/s²"
+
+
+def test_cyclic_frequencies_declared_per_second_display_in_hertz():
+    spec = filter_spec()
+    spec["steps"].insert(1, {"symbol": "fc", "label": "cut-off frequency", "expression": "1 / (2 * pi * tau)", "unit": "1/s"})
+    spec["steps"].append({"symbol": "w", "label": "angular frequency", "expression": "2 * pi * f", "unit": "1/s"})
+    spec["steps"].append({"symbol": "k", "label": "decay rate", "expression": "1 / tau", "unit": "1/s"})
+    result = analysis_chain.solve(spec)
+    assert "signal frequency f = 1000 Hz" in result["paragraphs"][0]
+    units = {step["symbol"]: step["unit"] for step in result["steps"]}
+    assert units["fc"] == "Hz" and units["w"] == "1/s" and units["k"] == "1/s"
+    assert "= 159.15 Hz." in result["paragraphs"][1]
+    plan = {"abstract": [["p", "The illustrative signal at 1000 Hz lies above the 159.2 Hz cut-off."]], "body": []}
+    assert "159.2 Hz" in provenance._rounded_analysis_quantities(plan, result).splitlines()
 
 
 def test_rounded_decibel_level_in_prose_is_supported():
