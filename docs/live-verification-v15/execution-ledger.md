@@ -254,3 +254,53 @@ Independent checks of the new exports:
 - h07 (run60): the units table now matches the analysis. Page 10 is at 78.0–82.5% fill: review repairs shortened section 1.3 after page planning, and section 1.4 starts its own planned page. Minor and open: a 50 N load is unrealistic for an RC beam, a vacuous check label, and code without an assertion.
 - h08 (run55): borderline: "By examining administrative data alongside survey results, the methodology distinguishes…" can read as the student's own data work; the neighbouring sentences attribute the methods to source [3].
 - `pagecheck.py` on h01, h05, h06, h07 and h08: no clipping or font flags; cross-style word similarity 0.94–0.98.
+
+**Correction (audit after milestone 32).** The 10/10 above counted exports that still held major defects. An output with an unresolved major is not accepted, so the after-fix holdout was **7/10**: h01 (0.89 s isolated period, stiffness-dependent base-shear claim), h02 (an audit of the run54 export found "Compression ratio = 41.25" where 8000/4700 ≈ 1.70; the number was a space saving under the wrong name) and h03 (291 Mt of food grain from a Zenodo preprint against about 330 Mt in official statistics) were reopened. h07's 50 N load is reclassified from minor to major by the same standard as h01: σ = 3750 Pa is far below any service stress in an RC beam.
+
+### runs 62–65 — the reopened holdout cases
+
+Fixes (each with a regression test on a different subject; no threshold lowered, no topic answer hard-coded):
+
+- `94749d0`: a claim that a parameter changes a result is checked against the verified chain (h01 "softer isolators reduce base shear").
+- `c54d8b6`, `2369fa6`: an archive text that only scatters a compound topic's words is rejected, and saved research that holds an archive chosen under the older rule is rebuilt.
+- `9d75e09`, `3b00961`: dated real-world figures are checked against established records, and the server, not the model, compares the stated and established values (with "at least" and "at most" bounds).
+- `f86c855`, `968cda4`, `b2591ab`: an analysis whose values fall well outside the typical range for the system is rebuilt; money amounts are skipped; saved plans screened before this check are rebuilt. `b2591ab` also adds service stress, strain and utilisation to the realism prompt (its commit message omits this).
+- `b9ca34b`: the units table of the resumed plan that is rendered is aligned (the earlier call aligned a copy).
+- `69e4f5e`, `5b455b6`: a value equal to its limit within rounding satisfies `<=` and `>=` (12 000 000 N/m² against 12 000 000 Pa failed); the tolerance is relative only, so 4.97e-19 J still differs from 0.
+- `e59cf5f`, `7a45f98`, `64a3335`: the density polish is sized from the measured fill of every style, a nearly full page is asked for the words to add rather than a full rewrite, and styles too far apart for the 89% aim are lifted just past the 85% gate (86%).
+
+Why a preprint outranked official statistics for h03: it did not outrank them. Research searches only scholarly indexes, so no official statistic was among the candidates. In addition, an irrelevant 1902 archive text had displaced the relevant Five-Year Plans article, and source review checks only that a sentence is faithful to its passage, not that the passage is right. `c54d8b6`/`2369fa6` restore the relevant article, and `9d75e09`/`3b00961` make review compare dated national figures with established records whatever the source.
+
+| Run | Commit | Case | HTTP | Seconds | Result or failure reason | Fix |
+| --- | --- | --- | --- | --- | --- | --- |
+| run62 | `2369fa6` | h01-base-isolation | 200 | 91.4 | Exported but **not accepted**: T = 0.89 s again and a units table printed as "dimensionless" | `f86c855`, `b9ca34b` |
+| run62 | `2369fa6` | h02-huffman | 503 | 94.6 | Review: a Conclusion citation not supported by its passage | retry |
+| run62 | `2369fa6` | h03-green-revolution | 200 | 204.0 | Exported but **not accepted**: the statistic check let the model rationalise 291 Mt | `3b00961` |
+| run63 | `3b00961` | h01-base-isolation | 503 | 64.1 | Recoverable: a check compared Teff in s with a bare 10 (the error names the fix) | retry |
+| run63 | `3b00961` | h02-huffman | 503 | 48.2 | Recoverable: a citation outside the reference list | retry |
+| run63 | `3b00961` | h03-green-revolution | 503 | 80.1 | Recoverable: citation review missing for two blocks | retry |
+| run63 | `3b00961` | h07-rc-beam | 503 | 124.9 | Check "σ ≤ limit" failed at 12 000 000 N/m² against 12 000 000 Pa | `69e4f5e` |
+| run64 | `69e4f5e` | h07-rc-beam | 200 | 271.9 | **Accepted**: F = 40 kN, L = 5 m, b × h = 0.3 × 0.5 m; M = 50 kN·m, I = 0.003125 m⁴, σ = 4000 kPa; units table matches | — |
+| run64 | `69e4f5e` | h01-base-isolation | 503 | 343.6 | The realism check rejected T = 9.93 s and the plan was rebuilt; review then found a Conclusion citation not supported by its passage | retry |
+| run64 | `69e4f5e` | h02-huffman | 200 | 204.5 | **Accepted**: L = 4.8, B1 = 8000, B2 = 4800, R = 8000/4800 = 1.6667, named "compression ratio" | — |
+| run64 | `69e4f5e` | h03-green-revolution | 503 | 365.7 | Recoverable: citation review missing for one block | retry |
+| run65 | `5b455b6` | h01-base-isolation | 200 | 156.8 | Exported but **not accepted**: T = 3.97 s now, but section 4.3 says higher stiffness "increases the base shear force" while the model gives Vb = SDa × m × g | open |
+| run65 | `5b455b6` | h03-green-revolution | 503 | 198.4 | **False positive of the statistic check**: "72" (million tonnes) for 1965 was compared with 72 350 000 (tonnes) without normalising the unit | open |
+
+Results: run62 0/3 accepted (two exports with majors), run63 0/4, run64 2/4 (h07, h02), run65 0/2. API calls per key label are in `execution-ledger.json`. Live calls stopped here for the handoff.
+
+Independent checks of the new exports:
+
+- h07 (run64): M = 40 kN × 5 m / 4 = 50 kN·m, I = 0.3 × 0.5³/12 = 0.003125 m⁴, σ = M(h/2)/I = 4.0 MPa, as printed; the 50 N load is gone. Minor: the allowable limit of 50 MPa is high for concrete (the check is not binding). Page 10 fill is 88.0% (Modern), 84.8% (Classic) and 83.5% (Original).
+- h02 (run64): R = 8000/4800 = 1.6667, consistent with L = H + 0.3 ≥ H. Minor: the sizes 8000 and 4800 are printed without "bits". Original page 2 is at 79.0% (see below).
+- h01 (run65): T = 2π√(5×10⁶/1.25×10⁷) = 3.974 s, Vb = 0.12 × 5×10⁶ × 9.81 = 5.886 MN and ratio = 0.12, as printed; units table m, N, s, kg, N/m. **Major, open:** section 4.3 says increasing stiffness "increases the base shear force" and the abstract says the 0.12 ratio confirms "calibrating stiffness", but the ratio equals the input SDa. Minor: the ratio step is tautological. The effect-claim check (`94749d0`) did not catch the hedged "typically increases".
+
+Low-fill pages (below 85%) in the final exports:
+
+| Case and page | Modern | Classic | Original | Cause | Status |
+| --- | --- | --- | --- | --- | --- |
+| b02 page 2 | 92.0 | 91.3 | 83.3 | Original page 2 has no "Course details" heading or header band and a wider measure, so the same text fills about 8 points less | Systematic in the Original style. `64a3335` now targets 86% when the 89% aim is out of reach (1.032× needed, 1.033× allowed), not re-exported; the lasting fix needs a template decision |
+| h02 page 2 (run64) | 87.7 | 87.1 | 79.0 | Same as b02 | Open: even 86% needs 1.089× the words and Modern allows only 1.083×; needs the template decision |
+| b15 page 6 | 85.0 | 84.4 | 91.7 | One text serves three styles: lifting Classic to the 89% aim overfills Original past 95% | `64a3335` targets 86% (1.019× needed, 1.036× allowed); not re-exported |
+| h07 page 10 (run64) | 88.0 | 84.8 | 83.5 | The polish asked for 269–273 words from 253 and the model returned 390 and 316, both rejected | `7a45f98`: offline, the same page then gained 13 words and was accepted; not re-exported |
+| h05 last body page | 84.0 | 83.4 | 82.1 | The final body page is exempt from the fill gate by design (the report ends where its content ends) | Exempt |

@@ -3636,5 +3636,197 @@
   "status": 200,
   "seconds": 80.71,
   "exported": true
+ },
+ {
+  "run": "run62",
+  "case": "h01-base-isolation",
+  "commit": "968cda44741fee19938b8ccddff82ce586c22701",
+  "status": 200,
+  "seconds": 91.41,
+  "exported": true
+ },
+ {
+  "run": "run62",
+  "case": "h02-huffman",
+  "commit": "968cda44741fee19938b8ccddff82ce586c22701",
+  "status": 503,
+  "seconds": 94.57,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, 9. Conclusion: Source [1] discusses text compression using GPT-2 and Huffman coding, but does not mention min-heap priority queues or data streaming tasks. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, 9. Conclusion: Source [1] discusses text compression using GPT-2 and Huffman coding, but does not mention min-heap priority queues or data streaming tasks.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "bd2c005cf0e4"
+   }
+  }
+ },
+ {
+  "run": "run62",
+  "case": "h03-green-revolution",
+  "commit": "968cda44741fee19938b8ccddff82ce586c22701",
+  "status": 200,
+  "seconds": 203.98,
+  "exported": true
+ },
+ {
+  "run": "run63",
+  "case": "h01-base-isolation",
+  "commit": "3b0096134022e53279e7e00eea37f614ebe29b52",
+  "status": 503,
+  "seconds": 64.08,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Consistency check compares incompatible units: Teff is in s but 10 is a bare number, and numbers in checks are dimensionless. Add an input TeffLimit = 10 s and compare Teff with TeffLimit. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Consistency check compares incompatible units: Teff is in s but 10 is a bare number, and numbers in checks are dimensionless. Add an input TeffLimit = 10 s and compare Teff with TeffLimit.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "9dee11957d52"
+   }
+  }
+ },
+ {
+  "run": "run63",
+  "case": "h02-huffman",
+  "commit": "3b0096134022e53279e7e00eea37f614ebe29b52",
+  "status": 503,
+  "seconds": 48.22,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Citation outside the supplied reference list. Regenerate the affected section. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Citation outside the supplied reference list. Regenerate the affected section.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "9f0917f4fb8f"
+   }
+  }
+ },
+ {
+  "run": "run63",
+  "case": "h03-green-revolution",
+  "commit": "3b0096134022e53279e7e00eea37f614ebe29b52",
+  "status": 503,
+  "seconds": 80.13,
+  "exported": false,
+  "error": {
+   "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s2.0: citation review missing for block 2.2: 3; s3.0: citation review missing for block 3.2: 2 Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s2.0: citation review missing for block 2.2: 3; s3.0: citation review missing for block 3.2: 2",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "aed3607f4b0e"
+   }
+  }
+ },
+ {
+  "run": "run63",
+  "case": "h07-rc-beam",
+  "commit": "3b0096134022e53279e7e00eea37f614ebe29b52",
+  "status": 503,
+  "seconds": 124.91,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Analysis consistency check failed: Service flexural stress remains below allowable limit. Left side is 12000000 newton / meter ** 2; right side is 12000000 pascal; relation <=. Use = only for equal quantities, or specify an inequality relation for a limit. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Analysis consistency check failed: Service flexural stress remains below allowable limit. Left side is 12000000 newton / meter ** 2; right side is 12000000 pascal; relation <=. Use = only for equal quantities, or specify an inequality relation for a limit.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "505cd03ff1f0"
+   }
+  }
+ },
+ {
+  "run": "run64",
+  "case": "h01-base-isolation",
+  "commit": "69e4f5e8325dac7694c0cbeb9365273225587da6",
+  "status": 503,
+  "seconds": 343.57,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 13, Conclusion: The cited source passage does not establish this published claim.; Page 13, Conclusion: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 13, Conclusion: The cited source passage does not establish this published claim.; Page 13, Conclusion: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "b20d03ef56f8"
+   }
+  }
+ },
+ {
+  "run": "run64",
+  "case": "h02-huffman",
+  "commit": "69e4f5e8325dac7694c0cbeb9365273225587da6",
+  "status": 200,
+  "seconds": 204.53,
+  "exported": true
+ },
+ {
+  "run": "run64",
+  "case": "h03-green-revolution",
+  "commit": "69e4f5e8325dac7694c0cbeb9365273225587da6",
+  "status": 503,
+  "seconds": 365.65,
+  "exported": false,
+  "error": {
+   "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s5.0: citation review missing for block 5.2: 1 Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s5.0: citation review missing for block 5.2: 1",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "84bcf13f951b"
+   }
+  }
+ },
+ {
+  "run": "run64",
+  "case": "h07-rc-beam",
+  "commit": "69e4f5e8325dac7694c0cbeb9365273225587da6",
+  "status": 200,
+  "seconds": 271.86,
+  "exported": true
+ },
+ {
+  "run": "run65",
+  "case": "h01-base-isolation",
+  "commit": "5b455b6f0285181119487870ffd67e4ae0d24b35",
+  "status": 200,
+  "seconds": 156.78,
+  "exported": true
+ },
+ {
+  "run": "run65",
+  "case": "h03-green-revolution",
+  "commit": "5b455b6f0285181119487870ffd67e4ae0d24b35",
+  "status": 503,
+  "seconds": 198.36,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, Advantages: The figure conflicts with established records: India foodgrain production in 1965 is 72 in the report but 72350000 in Ministry of Agriculture, Government of India. Correct the figure from official statistics or remove it.; Page 6, Advantages: The figure conflicts with established records: Total national foodgrain production in India in 2022-23 is 291 in the report but 329680000 in Ministry of Agriculture and Farmers Welfare, Government of India. Correct the figure from official statistics or remove it.; Page 6, Advantages: The figure conflicts with established records: national wheat production in India in 1965 is 11 in the report but 12.3 in government statistical release; national rice production in India in 1965 is 35 in the report but 39 in government statistical release. Correct the figure from official statistics or remove it. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, Advantages: The figure conflicts with established records: India foodgrain production in 1965 is 72 in the report but 72350000 in Ministry of Agriculture, Government of India. Correct the figure from official statistics or remove it.; Page 6, Advantages: The figure conflicts with established records: Total national foodgrain production in India in 2022-23 is 291 in the report but 329680000 in Ministry of Agriculture and Farmers Welfare, Government of India. Correct the figure from official statistics or remove it.; Page 6, Advantages: The figure conflicts with established records: national wheat production in India in 1965 is 11 in the report but 12.3 in government statistical release; national rice production in India in 1965 is 35 in the report but 39 in government statistical release. Correct the figure from official statistics or remove it.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "7553998ca9ba"
+   }
+  }
  }
 ]

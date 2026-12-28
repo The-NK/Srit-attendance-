@@ -1,0 +1,284 @@
+{
+ "b01-rainwater": {
+  "kind": "mini",
+  "pages": 12,
+  "course": "Civil Engineering",
+  "mode": "title",
+  "topic": "Rooftop Rainwater Harvesting for a Rural School Building"
+ },
+ "b02-powerfactor": {
+  "kind": "caseStudy",
+  "pages": 6,
+  "course": "Electrical Engineering",
+  "mode": "title",
+  "topic": "Power Factor Correction with Capacitor Banks in Small Industries"
+ },
+ "b03-corrosion": {
+  "kind": "seminar",
+  "pages": 9,
+  "course": "Chemistry",
+  "mode": "topic",
+  "topic": "Corrosion of mild steel in seawater and cathodic protection",
+  "notes": "Explain the electrochemical cells involved, compare sacrificial-anode and impressed-current protection, and state practical limitations. No laboratory measurements were made."
+ },
+ "b04-inflation": {
+  "kind": "seminar",
+  "pages": 9,
+  "course": "Economics",
+  "mode": "title",
+  "topic": "Inflation Targeting by Central Banks"
+ },
+ "b05-memory": {
+  "kind": "caseStudy",
+  "pages": 8,
+  "course": "Psychology",
+  "mode": "topic",
+  "topic": "Working memory capacity and the serial position effect",
+  "notes": "Propose a classroom recall experiment with word lists. Describe controls, the expected primacy and recency pattern, and ethical safeguards. No participants have been tested."
+ },
+ "b06-microplastics": {
+  "kind": "caseStudy",
+  "pages": 10,
+  "course": "Environmental Science",
+  "mode": "title",
+  "topic": "Microplastics in Freshwater Rivers: Sources, Transport and Monitoring"
+ },
+ "b07-antibiotics": {
+  "kind": "seminar",
+  "pages": 9,
+  "course": "Pharmacology",
+  "mode": "title",
+  "topic": "Antibiotic Resistance and Stewardship in Hospitals"
+ },
+ "b08-spring": {
+  "kind": "mini",
+  "pages": 16,
+  "course": "Mechanical Engineering",
+  "mode": "topic",
+  "topic": "Design of a helical compression spring for a light vehicle suspension",
+  "notes": "Illustrative design inputs: axial load 2000 N, wire diameter 10 mm, mean coil diameter 80 mm, 8 active coils, shear modulus 79.3 GPa. Compute spring index, Wahl factor, maximum shear stress, deflection and stiffness. These are assumed values, not measurements."
+ },
+ "b09-hashing": {
+  "kind": "caseStudy",
+  "pages": 7,
+  "course": "Computer Science",
+  "mode": "title",
+  "topic": "Consistent Hashing for Distributed Caches"
+ },
+ "b10-photoelectric": {
+  "kind": "caseStudy",
+  "pages": 6,
+  "course": "Physics",
+  "mode": "topic",
+  "topic": "The photoelectric effect and the work function of metals",
+  "notes": "Use an illustrative example: light of wavelength 400 nm on a metal with work function 2.3 eV. Compute photon energy, maximum kinetic energy and stopping potential, and explain why intensity does not change the stopping potential."
+ },
+ "b11-irrigation": {
+  "kind": "mini",
+  "pages": 14,
+  "course": "Agricultural Engineering",
+  "mode": "topic",
+  "topic": "Drip irrigation scheduling for tomato crops",
+  "notes": "Assume reference evapotranspiration 5 mm per day, crop coefficient 1.1, a plot area of 500 m², and 90% emission efficiency. Estimate daily crop water requirement and gross irrigation volume. All inputs are illustrative."
+ },
+ "b12-narayan": {
+  "kind": "seminar",
+  "pages": 9,
+  "course": "English Literature",
+  "mode": "title",
+  "topic": "Narrative Voice and Small-Town Life in R. K. Narayan's Malgudi Days"
+ },
+ "b13-tunnelling": {
+  "kind": "caseStudy",
+  "pages": 9,
+  "course": "Physics",
+  "mode": "title",
+  "topic": "Schrödinger's Equation and Quantum Tunnelling in Scanning Tunnelling Microscopes"
+ },
+ "b14-rooftop-solar": {
+  "kind": "mini",
+  "pages": 12,
+  "course": "Electrical Engineering",
+  "mode": "title",
+  "topic": "A Comparative Assessment of Rooftop Solar Photovoltaic Systems and Grid Electricity Costs for Small Homes in Andhra Pradesh"
+ },
+ "b15-webster": {
+  "kind": "caseStudy",
+  "pages": 8,
+  "course": "Transportation Engineering",
+  "mode": "topic",
+  "topic": "Traffic signal timing at a four-arm junction using Webster's method",
+  "notes": "Illustrative inputs: two phases, critical flow ratios 0.30 and 0.25, total lost time 10 s. Compute the optimum cycle length and effective green times. These are assumed values."
+ },
+ "b16-overfitting": {
+  "kind": "caseStudy",
+  "pages": 6,
+  "course": "Data Science",
+  "mode": "title",
+  "topic": "Overfitting and Cross-Validation in Machine Learning Models"
+ },
+ "b17-crispr": {
+  "kind": "seminar",
+  "pages": 9,
+  "course": "Biotechnology",
+  "mode": "title",
+  "topic": "CRISPR-Cas9 Gene Editing: Mechanism and Ethical Limits"
+ },
+ "b18-rcfilter": {
+  "kind": "mini",
+  "pages": 12,
+  "course": "Electronics Engineering",
+  "mode": "topic",
+  "topic": "Design of an RC low-pass filter for sensor signal conditioning",
+  "notes": "Use R = 10 kΩ and C = 100 nF. Compute the cut-off frequency, the time constant and the attenuation at 1 kHz. Values are illustrative design choices."
+ },
+ "b19-eoq": {
+  "kind": "caseStudy",
+  "pages": 7,
+  "course": "Operations Management",
+  "mode": "topic",
+  "topic": "Inventory control using the economic order quantity model",
+  "notes": "Illustrative data: annual demand 12000 units, ordering cost ₹500 per order, holding cost ₹20 per unit per year. Compute the EOQ, number of orders per year and total annual cost. These figures are hypothetical."
+ },
+ "b20-monsoon": {
+  "kind": "seminar",
+  "pages": 9,
+  "course": "Geography",
+  "mode": "title",
+  "topic": "Monsoon Variability and Drought in Peninsular India"
+ },
+ "b21-newton": {
+  "kind": "caseStudy",
+  "pages": 18,
+  "course": "Mathematics",
+  "mode": "title",
+  "topic": "The Newton–Raphson Method for Solving Nonlinear Equations"
+ },
+ "b22-refrigeration": {
+  "kind": "mini",
+  "pages": 24,
+  "course": "Mechanical Engineering",
+  "mode": "title",
+  "topic": "Performance Analysis of a Vapour Compression Refrigeration Cycle"
+ },
+ "b23-privacy": {
+  "kind": "seminar",
+  "pages": 9,
+  "course": "Law",
+  "mode": "title",
+  "topic": "Data Protection and the Right to Privacy in India"
+ },
+ "m01-photo-paraphrase": {
+  "kind": "caseStudy",
+  "pages": 6,
+  "course": "Physics",
+  "mode": "topic",
+  "topic": "How light frees electrons from metal surfaces",
+  "notes": "Worked example with assumed values: a metal whose work function is 2.3 eV is lit by 400 nm light. Find the energy of each photon, the largest kinetic energy of the emitted electrons and the stopping potential, and explain why brighter light does not change the stopping potential."
+ },
+ "m02-photo-numeric": {
+  "kind": "caseStudy",
+  "pages": 6,
+  "course": "Physics",
+  "mode": "topic",
+  "topic": "The photoelectric effect and the work function of metals",
+  "notes": "Use an illustrative example: light of wavelength 300 nm on a metal with work function 2.3 eV. Compute photon energy, maximum kinetic energy and stopping potential, and explain why intensity does not change the stopping potential."
+ },
+ "m03-eoq-type": {
+  "kind": "mini",
+  "pages": 12,
+  "course": "Operations Management",
+  "mode": "topic",
+  "topic": "Inventory control using the economic order quantity model",
+  "notes": "Illustrative data: annual demand 12000 units, ordering cost ₹500 per order, holding cost ₹20 per unit per year. Compute the EOQ, number of orders per year and total annual cost. These figures are hypothetical."
+ },
+ "m04-eoq-pages": {
+  "kind": "caseStudy",
+  "pages": 12,
+  "course": "Operations Management",
+  "mode": "topic",
+  "topic": "Inventory control using the economic order quantity model",
+  "notes": "Illustrative data: annual demand 12000 units, ordering cost ₹500 per order, holding cost ₹20 per unit per year. Compute the EOQ, number of orders per year and total annual cost. These figures are hypothetical."
+ },
+ "m05-eoq-paraphrase": {
+  "kind": "caseStudy",
+  "pages": 7,
+  "course": "Operations Management",
+  "mode": "topic",
+  "topic": "Choosing how much stock to order with the EOQ model",
+  "notes": "Hypothetical figures: a shop sells 12000 units a year, each order costs ₹500 to place, and keeping one unit in stock for a year costs ₹20. Work out the economic order quantity, how many orders are placed each year and the total yearly cost."
+ },
+ "h01-base-isolation": {
+  "kind": "mini",
+  "pages": 13,
+  "course": "Civil Engineering",
+  "mode": "title",
+  "topic": "Seismic Base Isolation for Hospital Buildings"
+ },
+ "h02-huffman": {
+  "kind": "caseStudy",
+  "pages": 7,
+  "course": "Computer Science",
+  "mode": "title",
+  "topic": "Huffman Coding for Lossless Text Compression"
+ },
+ "h03-green-revolution": {
+  "kind": "seminar",
+  "pages": 9,
+  "course": "History",
+  "mode": "title",
+  "topic": "The Green Revolution in Punjab: Gains and Ecological Costs"
+ },
+ "h04-osmosis": {
+  "kind": "caseStudy",
+  "pages": 6,
+  "course": "Biology",
+  "mode": "topic",
+  "topic": "Osmosis in potato tissue",
+  "notes": "Propose an experiment with sucrose solutions of different concentrations. Explain controls, variables and sources of error. No measurements have been taken."
+ },
+ "h05-pendulum": {
+  "kind": "caseStudy",
+  "pages": 8,
+  "course": "Physics",
+  "mode": "topic",
+  "topic": "Simple pendulum period and the small-angle approximation",
+  "notes": "Illustrative inputs: pendulum length 1.2 m and g = 9.81 m/s². Compute the small-angle period and explain when the approximation fails."
+ },
+ "h06-consensus": {
+  "kind": "seminar",
+  "pages": 9,
+  "course": "Computer Science",
+  "mode": "title",
+  "topic": "Blockchain Consensus: Proof of Work versus Proof of Stake"
+ },
+ "h07-rc-beam": {
+  "kind": "mini",
+  "pages": 18,
+  "course": "Civil Engineering",
+  "mode": "title",
+  "topic": "Design of a Rectangular Reinforced Concrete Beam"
+ },
+ "h08-nudges": {
+  "kind": "caseStudy",
+  "pages": 9,
+  "course": "Economics",
+  "mode": "title",
+  "topic": "Behavioural Nudges and Retirement Savings"
+ },
+ "h09-resistors": {
+  "kind": "mini",
+  "pages": 12,
+  "course": "Electrical Engineering",
+  "mode": "topic",
+  "topic": "Ohm’s law and resistor networks",
+  "notes": "Illustrative circuit: a 12 V supply drives a 2.6 Ω resistor in series with 4 Ω and 6 Ω resistors in parallel. Compute the equivalent resistance, total current and each branch current."
+ },
+ "h10-bhakti": {
+  "kind": "seminar",
+  "pages": 9,
+  "course": "History",
+  "mode": "title",
+  "topic": "The Bhakti Movement and Vernacular Devotional Poetry"
+ }
+}

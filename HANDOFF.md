@@ -2,6 +2,80 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 33 — handoff: holdout 8/10 after fixes (h01 and h03 open); live calls stopped
+
+Branch head: the last application-code commit is `64a3335`. The commit that adds this milestone and the run62–65 evidence sits directly on top of it (`git log -1` on the branch). Nothing has been merged or deployed, and `main` is untouched. pytest on `64a3335`: 1009 passed. The full offline regression (`runner/regression.py`) last ran on `29612c9` (regression9, all green) and was not rerun before the handoff. Secret scan of `docs/`: 1,740 files, no key or signing-secret value. Full detail for every run is in `docs/live-verification-v15/execution-ledger.md` under "Correction" and "runs 62–65".
+
+### Counts (an output with an open major defect is not accepted)
+
+| Set | First attempt | After fixes | Not accepted |
+| --- | --- | --- | --- |
+| Benchmark | 7/23 (run42) | **23/23** | — |
+| Metamorphic | 2/5 (run50) | **5/5** | — |
+| Holdout | 5/10 (run54) | **8/10** | h01, h03 |
+
+Milestone 32's "holdout 10/10 after fixes" was wrong: h01, h02 and h03 still held majors, and h07's 50 N load is reclassified as major. Since then, h02 and h07 were fixed and accepted in run64. Retry results: run62 0/3 accepted (two exports with majors), run63 0/4 (all recoverable), run64 2/4 (h07, h02), run65 0/2. Calls per key label are in `execution-ledger.json` (runs 39–65).
+
+run63 (h01, h02, h03 and h07 on `3b00961`) finished: all four returned recoverable 503s (a unit-less check limit, a citation outside the list, missing citation reviews, and a `<=` check that failed on rounding, fixed in `69e4f5e`). Its cases were resumed in run64 and run65.
+
+### Commits since milestone 32 (each with a regression test on a different subject)
+
+`94749d0`, `c54d8b6`, `9d75e09`, `f86c855`, `2369fa6`, `968cda4`, `b9ca34b`, `b2591ab` (also adds service stress, strain and utilisation to the realism prompt; its message omits this), `3b00961`, `e59cf5f`, `69e4f5e`, `7a45f98`, `5b455b6` (fixes a regression from `69e4f5e`: its absolute tolerance made 4.97e-19 J equal 0), `64a3335`. No quality threshold was lowered, and no topic answer is hard-coded.
+
+### Open defects by case
+
+Major (not accepted):
+- h01 (run65 export): T = 3.97 s and the units table are now right, but section 4.3 says higher stiffness "increases the base shear force" and the abstract says the 0.12 ratio confirms "calibrating stiffness", while the model gives Vb = SDa × m × g. The effect-claim check (`94749d0`) misses the hedged "typically increases". Fix idea: make the chain's base shear depend on T (for example a spectral coefficient from T), or extend the effect check to hedged claims.
+- h03 (run54 export still prints 291 Mt from a Zenodo preprint; about 330 Mt officially). The resume in run65 was blocked by a **false positive in my statistic check**: the model read "72" (million tonnes) for 1965 and an established 72 350 000 (tonnes), and `statistic_verdict` compares bare numbers. Fix idea: ask for both values in one stated unit, or accept an exact power-of-1000 rescale before comparing; then resume h03.
+
+Minor:
+- h01: the ratio step is tautological (ratio = SDa).
+- h02 (run64): sizes 8000 and 4800 printed without "bits".
+- h07 (run64): allowable stress 50 MPa is high for concrete (not binding). The run60 minors (vacuous check label, code without an assertion) were not re-audited on run64.
+- h05: three references, a vacuous check (err > 0), one padding sentence.
+- h06: "probability per reference time" mislabel; H without a unit; e-notation results; "tenant" for "tenet"; two references.
+- h04 one reference; h08 one sentence that can read as the student's own data work; b16 z = 1.96 where t₂₄ = 2.064 applies; b18 π printed as 3.1415926535; b19 and m03 currency among the inputs.
+
+### Low-fill pages (below 85%)
+
+| Case and page | Modern | Classic | Original | Status |
+| --- | --- | --- | --- | --- |
+| b02 page 2 | 92.0 | 91.3 | 83.3 | The Original style's page 2 has no "Course details" heading or header band and a wider measure, so it runs about 8 points below the other styles. `64a3335` now aims for 86% when the 89% aim is out of reach; not re-exported |
+| h02 page 2 (run64) | 87.7 | 87.1 | 79.0 | Same cause; no common text fits all styles. Needs a decision on the Original template (for example adding the heading) |
+| b15 page 6 | 85.0 | 84.4 | 91.7 | `64a3335` makes it reachable (86% target); not re-exported |
+| h07 page 10 (run64) | 88.0 | 84.8 | 83.5 | `7a45f98` asks for the words to add; offline the same page gained 13 words and was accepted; not re-exported |
+| h05 last body page | 84.0 | 83.4 | 82.1 | Exempt: the final body page ends where the content ends |
+
+### Checkpoints to resume from
+
+`docs/live-verification-v15/checkpoints/<case>.json.gz` as of the end of run65: `h01-base-isolation`, `h03-green-revolution` (open majors), `h02-huffman`, `h07-rc-beam`, `b02-powerfactor`, `b15-webster` (low-fill re-exports). They are signed with the local verification session secret.
+
+### Resume on a fresh Windows VM
+
+```powershell
+# 1. Visual C++ 2015-2022 x64 runtime (PyMuPDF, lxml, cryptography and pypdfium2 load it); elevated
+Invoke-WebRequest https://aka.ms/vs/17/release/vc_redist.x64.exe -OutFile $env:TEMP\vc_redist.x64.exe
+Start-Process $env:TEMP\vc_redist.x64.exe -ArgumentList '/install','/quiet','/norestart' -Verb RunAs -Wait
+# 2. Python 3.12 and the requirements
+git clone https://github.com/The-NK/Srit-attendance-; cd Srit-attendance-; git checkout cursor/student-tools-reliability-895f
+python -m pip install -r requirements.txt pytest
+python -m pytest -q
+# 3. Runner and checkpoints (the runner reads C:\tmp\srit-v15)
+New-Item -ItemType Directory -Force C:\tmp\srit-v15\checkpoints, C:\tmp\srit-v15\run66 | Out-Null
+Copy-Item docs\live-verification-v15\runner\run.py C:\tmp\srit-v15\run.py
+Copy-Item docs\live-verification-v15\benchmark\custom.json C:\tmp\srit-v15\run66\custom.json  # all 38 V15 cases
+Get-ChildItem docs\live-verification-v15\checkpoints\*.json.gz | ForEach-Object { python -c "import gzip,shutil,sys; shutil.copyfileobj(gzip.open(sys.argv[1]), open(sys.argv[2],'wb'))" $_.FullName ("C:\tmp\srit-v15\checkpoints\" + $_.Name -replace '\.gz$','') }
+# 4. Signing secret: the checkpoints only verify with the same secret. Its value is in the user's
+#    agent store at /cursor/stores/user/srit-v15/verification-session-secret (never commit or print it).
+$env:PORTAL_SESSION_SECRET = (Get-Content C:\cursor\stores\user\srit-v15\verification-session-secret -Raw).Trim()
+# 5. Provider keys come from the environment only (GEMINI_API_KEY and/or GEMINI_API_KEY_<n>), set as Cloud Agent secrets.
+python C:\tmp\srit-v15\run.py (Get-Location).Path C:\tmp\srit-v15\run66 h03-green-revolution,h01-base-isolation
+```
+
+Without that secret, the saved stages fail verification and the cases start over; `run.py` then creates a new secret in the agent's own store. Afterwards: `runner/collect_evidence.py`, `runner/ledger.py`, `runner/scorecards.py` and `runner/secret_scan.py docs`, as in milestone 32's "Reproduce". The current case map for the scorecards is in the scorecards table (h01 run65, h02 and h07 run64).
+
+The flash-preview model's daily quota (20 requests per project) resets at 08:00 UTC; flash-lite serves the rest.
+
 ## Milestone 32 — scalable keys and router; benchmark 23/23, metamorphic 5/5, holdout 10/10 after fixes; open defects listed
 
 Final code commit: `d4007f2`. Every run, failure reason and fix is in `docs/live-verification-v15/execution-ledger.md`. Per-key call counts (labels only) are in `execution-ledger.json`. The scorecards are in `scorecards-final.md`. The final exports (PDF and DOCX, three styles) are under `docs/live-verification-v15/runNN/<case>/reports/` for the run named in the scorecard table.

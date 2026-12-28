@@ -1,0 +1,1665 @@
+{
+  "h02-huffman-modern": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 87.7,
+      "3": 93.3,
+      "4": 91.8,
+      "5": 93.9,
+      "6": 90.7
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 30.46,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 87.68,
+        "band_coverage_pct": 63.23,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 93.34,
+        "band_coverage_pct": 76.71,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.84,
+        "band_coverage_pct": 56.13,
+        "largest_internal_gap_pt": 25.8
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.91,
+        "band_coverage_pct": 77.7,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 90.7,
+        "band_coverage_pct": 63.93,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 179.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 4 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.5,
+          "status": "assessed",
+          "findings": [
+            "10 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.29,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 87.68,
+        "ordinary_body_avg_span_pct": 91.69,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "With uniform symbol distribution, Huffman coding produces codes of the same length as fixed-length representations, not increased bit lengths.",
+              "evidence": "When the symbol frequency distribution is uniform, the algorithm struggles to differentiate codes effectively, potentially leading to increased bit lengths compared to fixed-length representations."
+            },
+            {
+              "sectionId": "s2.2",
+              "page": 3,
+              "section": "3. Case study overview",
+              "block": "2.3",
+              "category": "inconsistent claims",
+              "severity": "major",
+              "message": "Source [3] addresses QR code optimization specifically, not general 'diverse datasets' or multi-layered hybrid architecture efficiency.",
+              "evidence": "The architecture is designed to handle diverse datasets, maintaining 100% data integrity throughout the transition from uncompressed to compressed states [3]."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Cited sources [1, 2] are abstracts discussing GPT-2 and Burrows-Wheeler; they do not substantiate Huffman's role as a secondary layer specifically in QR code systems.",
+              "evidence": "Huffman coding... often serving as a secondary layer in complex compression pipelines like those found in QR code optimizations or predictive modeling systems [1, 2]."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Symbols occurring with higher probability are assigned shorter binary sequences, while less frequent symbols are mapped to longer sequences, minimizing the total bit volume required for file representation [3]."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "As telecommunication demands continue to escalate, Huffman coding provides a robust architectural framework, often serving as a secondary layer in complex compression pipelines like those found in QR code optimizations or predictive modeling systems [1, 2]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "citation mismatch",
+              "severity": "major",
+              "message": "Cited abstracts do not discuss mathematical derivation or theoretical bounds of prefix-free codes.",
+              "evidence": "aims to maximize storage efficiency in digital systems [1, 2]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "By minimizing the expected code length relative to the source entropy, this approach aims to maximize storage efficiency in digital systems [1, 2]."
+            },
+            {
+              "sectionId": "s5.2",
+              "page": 6,
+              "section": "9. Conclusion",
+              "block": "5.3",
+              "category": "misleading claims",
+              "severity": "major",
+              "message": "Calculations are labeled 'Illustrative assumptions only' in the report; claiming them as a confirmed theoretical result for general Huffman coding is misleading.",
+              "evidence": "Theoretical calculations demonstrate a compression ratio of 1.6667, confirming that the technique maintains absolute data integrity"
+            },
+            {
+              "sectionId": "s5.2",
+              "page": 6,
+              "section": "9. Conclusion",
+              "block": "5.3",
+              "category": "source misuse",
+              "severity": "major",
+              "message": "Citations 1 and 2 discuss specific hybrid neural/BWT architectures, not the standard Huffman coding described in the report. Using them to support general Huffman utility is inappropriate.",
+              "evidence": "as a robust, mathematically grounded method for lossless compression [1, 2]."
+            },
+            {
+              "sectionId": "s5.2",
+              "page": 6,
+              "section": "9. Conclusion",
+              "block": "5.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This case study synthesizes the utility of Huffman coding as a robust, mathematically grounded method for lossless compression [1, 2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Case study overview integrates hybrid architecture citations appropriately.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "Research into hybrid architectures often utilizes transforms like the Burrows-Wheeler Transform, which reorders character sequences to improve run-length redundancy before Huffman encoding is applied [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This article proposes a Burrows\u2013Wheeler transform and pattern matching-based lossless text compression algorithm that uses Huffman coding in order to achieve an excellent compression ratio."
+            },
+            {
+              "block": "2.3",
+              "claim": "As reported in recent findings, these combinations demonstrate consistent gains in performance compared to isolated techniques [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Finally, we show that the proposed method demonstrates a gain in compression ratio compared to the other state-of-the-art methods."
+            },
+            {
+              "block": "2.3",
+              "claim": "As described in source [3], lossless compression techniques like Huffman coding can be applied to QR codes to store more information without losing accuracy, maintaining 100% data integrity after decoding.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study looks into how to use lossless compression techniques like Huffman Coding and Lempel-Ziv-Welch (LZW) to make QR codes store more information without losing any of their accuracy."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Calculations are transparent and self-consistent as illustrative examples.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Average codeword length: L = H + 0.3 = 4.5 + 0.3 = 4.8.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Algorithm correctly implements a Huffman tree builder.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The methodology employs a greedy algorithm that builds a binary tree by iteratively merging nodes with the lowest frequencies.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.4": {
+          "verdict": "pass",
+          "assessment": "Results section states data integrity accurately.",
+          "claims": [
+            {
+              "block": "4.5",
+              "claim": "The algorithm effectively compresses data while guaranteeing 100% data integrity, as confirmed by standard decoding tests [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding."
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "Benefits are logical deductions from the provided illustrative calculation.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "The derived compression ratio of 1.6667 demonstrates that Huffman coding provides substantial gains",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Identifies realistic implementation challenges and structured mitigations.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Huffman coding faces significant implementation challenges, primarily the overhead of storing the codebook or tree structure within the compressed file, which can diminish benefits for short strings.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately outlines Huffman coding and cites sources correctly.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Huffman coding functions as a fundamental lossless data compression technique essential for optimizing digital information storage and transmission bandwidth [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is a challenging issue to store them on a digital device or transmit it over the Internet, leading to the necessity for data compression."
+            },
+            {
+              "block": "1.0",
+              "claim": "Huffman coding functions as a fundamental lossless data compression technique essential for optimizing digital information storage and transmission bandwidth [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This article proposes a Burrows\u2013Wheeler transform and pattern matching-based lossless text compression algorithm that uses Huffman coding in order to achieve an excellent compression ratio."
+            },
+            {
+              "block": "1.0",
+              "claim": "As explored in recent literature, symbols occurring with higher probability are assigned shorter binary sequences, while less frequent symbols are mapped to longer sequences [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study looks into how to use lossless compression techniques like Huffman Coding and Lempel-Ziv-Welch (LZW) to make QR codes store more information without losing any of their accuracy."
+            },
+            {
+              "block": "1.1",
+              "claim": "This lossless property confirms that the original input text is reconstructed without error, meeting the rigorous standards for sensitive data integrity [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Standard theoretical principles of Huffman coding are correctly stated.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Huffman coding relies on the Shannon source coding theorem, which dictates that the average codeword length of an optimal prefix code approaches the source entropy, denoted by H, in bits per symbol.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "Entropy serves as the absolute lower bound for compression performance, representing the fundamental limit of information density for a given probability distribution of text characters.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives match planned scope and cite required literature.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The evaluation focuses on examining the effectiveness of prefix-free codes in reducing data footprint and maintaining data integrity in digital systems [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding."
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "Scope and limitations are clearly defined.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "Quantitative analysis relies on illustrative source entropy models, providing a baseline for assessing compression performance in environments where data integrity is paramount, such as compressed QR code applications [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study looks into how to use lossless compression techniques like Huffman Coding and Lempel-Ziv-Welch (LZW) to make QR codes store more information"
+            },
+            {
+              "block": "3.2",
+              "claim": "The investigation is restricted to static Huffman coding applied to stationary sources, assuming predefined character probability distributions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.2": {
+          "verdict": "pass",
+          "assessment": "Conclusion correctly ties together analytical results and source claims.",
+          "claims": [
+            {
+              "block": "5.3",
+              "claim": "This case study examines the utility of Huffman coding as a method for lossless compression [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In this article, we propose a text compression technique using GPT-2 language model and Huffman coding."
+            },
+            {
+              "block": "5.3",
+              "claim": "This case study examines the utility of Huffman coding as a method for lossless compression [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This article proposes a Burrows\u2013Wheeler transform and pattern matching-based lossless text compression algorithm that uses Huffman coding in order to achieve an excellent compression ratio."
+            },
+            {
+              "block": "5.3",
+              "claim": "Based on illustrative assumptions and calculations, the analysis demonstrates a compression ratio of 1.6667, while source studies indicate that Huffman coding can achieve notable compression ratios while maintaining absolute data integrity [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Lossless text compression using GPT-2 language model and Huffman coding",
+          "authors": [
+            "Rahman",
+            "Hamada"
+          ],
+          "year": 2021,
+          "doi": "10.1051/shsconf/202110204013",
+          "url": "https://doi.org/10.1051/shsconf/202110204013",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Modern daily life activities produced lots of information for the advancement of telecommunication. It is a challenging issue to store them on a digital device or transmit it over the Internet, leading to the necessity for data compression. Thus, research on data compression to solve the issue has become a topic of great interest to researchers. Moreover, the size of compressed data is generally smaller than its original. As a result, data compression saves storage and increases transmission speed. In this article, we propose a text compression technique using GPT-2 language model and Huffman coding. In this proposed method, Burrows-Wheeler transform and a list of keys are used to reduce the original text file\u2019s length. Finally, we apply GPT-2 language mode and then Huffman coding for encoding. This proposed method is compared with the state-of-the-art techniques used for text compression. Finally, we show that the proposed method demonstrates a gain in compression ratio compared to the other state-of-the-art methods.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Burrows\u2013Wheeler Transform Based Lossless Text Compression Using Keys and Huffman Coding",
+          "authors": [
+            "Rahman",
+            "Hamada"
+          ],
+          "year": 2020,
+          "doi": "10.3390/sym12101654",
+          "url": "https://doi.org/10.3390/sym12101654",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Text compression is one of the most significant research fields, and various algorithms for text compression have already been developed. This is a significant issue, as the use of internet bandwidth is considerably increasing. This article proposes a Burrows\u2013Wheeler transform and pattern matching-based lossless text compression algorithm that uses Huffman coding in order to achieve an excellent compression ratio. In this article, we introduce an algorithm with two keys that are used in order to reduce more frequently repeated characters after the Burrows\u2013Wheeler transform. We then find patterns of a certain length from the reduced text and apply Huffman encoding. We compare our proposed technique with state-of-the-art text compression algorithms. Finally, we conclude that the proposed technique demonstrates a gain in compression ratio when compared to other compression techniques. A small problem with our proposed method is that it does not work very well for symmetric communications like Brotli.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Analysis of Lossless Compression in Huffman Coding and Lempel-Ziv-Welch (LZW)",
+          "authors": [
+            "Md Sabri",
+            "Abas",
+            "Azzali"
+          ],
+          "year": 2025,
+          "doi": "10.37934/arca.39.1.110",
+          "url": "https://doi.org/10.37934/arca.39.1.110",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Two-dimensional barcodes called Quick Response codes (QR codes) are commonly used to store data, such as URLs, contact details, and product details. As a means of information sharing, they are growing in popularity due to their ability to store large amounts of data in a small footprint. However, the increasing demand for data storage necessitates larger QR code sizes, potentially impacting readability and scanning efficiency. This study looks into how to use lossless compression techniques like Huffman Coding and Lempel-Ziv-Welch (LZW) to make QR codes store more information without losing any of their accuracy. According to the tests, LZW had an average compression ratio of 35%, and Huffman coding had 40%. This demonstrated that both approaches could considerably compress QR code sizes. Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding. The results show that adding lossless compression to QR codes makes them work better, which means they can be used to store more data in smaller spaces. This research provides a foundation for further advancements in QR code optimisation, particularly in multi-layered and multicoloured QR code systems.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "060f4f512de81302ee147c1f225c716d1b1dfdfaf4bdcb0d1a9088464bfb5960",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h02-huffman-modern.docx",
+    "sha256": "8432c5225d06488b0c72d2993de6ff36615a4888845b3d965658be676bc3bb9d",
+    "bookmarks": 7,
+    "links": 3
+  },
+  "h02-huffman-classic": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 87.1,
+      "3": 92.7,
+      "4": 91.2,
+      "5": 93.2,
+      "6": 92.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 87.09,
+        "band_coverage_pct": 61.51,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.65,
+        "band_coverage_pct": 74.77,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.18,
+        "band_coverage_pct": 54.52,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.21,
+        "band_coverage_pct": 75.74,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 92.34,
+        "band_coverage_pct": 62.19,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 38.68,
+        "largest_internal_gap_pt": 195.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 4 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.5,
+          "status": "assessed",
+          "findings": [
+            "10 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.29,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 87.09,
+        "ordinary_body_avg_span_pct": 91.03,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "With uniform symbol distribution, Huffman coding produces codes of the same length as fixed-length representations, not increased bit lengths.",
+              "evidence": "When the symbol frequency distribution is uniform, the algorithm struggles to differentiate codes effectively, potentially leading to increased bit lengths compared to fixed-length representations."
+            },
+            {
+              "sectionId": "s2.2",
+              "page": 3,
+              "section": "3. Case study overview",
+              "block": "2.3",
+              "category": "inconsistent claims",
+              "severity": "major",
+              "message": "Source [3] addresses QR code optimization specifically, not general 'diverse datasets' or multi-layered hybrid architecture efficiency.",
+              "evidence": "The architecture is designed to handle diverse datasets, maintaining 100% data integrity throughout the transition from uncompressed to compressed states [3]."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Cited sources [1, 2] are abstracts discussing GPT-2 and Burrows-Wheeler; they do not substantiate Huffman's role as a secondary layer specifically in QR code systems.",
+              "evidence": "Huffman coding... often serving as a secondary layer in complex compression pipelines like those found in QR code optimizations or predictive modeling systems [1, 2]."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Symbols occurring with higher probability are assigned shorter binary sequences, while less frequent symbols are mapped to longer sequences, minimizing the total bit volume required for file representation [3]."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "As telecommunication demands continue to escalate, Huffman coding provides a robust architectural framework, often serving as a secondary layer in complex compression pipelines like those found in QR code optimizations or predictive modeling systems [1, 2]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "citation mismatch",
+              "severity": "major",
+              "message": "Cited abstracts do not discuss mathematical derivation or theoretical bounds of prefix-free codes.",
+              "evidence": "aims to maximize storage efficiency in digital systems [1, 2]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "By minimizing the expected code length relative to the source entropy, this approach aims to maximize storage efficiency in digital systems [1, 2]."
+            },
+            {
+              "sectionId": "s5.2",
+              "page": 6,
+              "section": "9. Conclusion",
+              "block": "5.3",
+              "category": "misleading claims",
+              "severity": "major",
+              "message": "Calculations are labeled 'Illustrative assumptions only' in the report; claiming them as a confirmed theoretical result for general Huffman coding is misleading.",
+              "evidence": "Theoretical calculations demonstrate a compression ratio of 1.6667, confirming that the technique maintains absolute data integrity"
+            },
+            {
+              "sectionId": "s5.2",
+              "page": 6,
+              "section": "9. Conclusion",
+              "block": "5.3",
+              "category": "source misuse",
+              "severity": "major",
+              "message": "Citations 1 and 2 discuss specific hybrid neural/BWT architectures, not the standard Huffman coding described in the report. Using them to support general Huffman utility is inappropriate.",
+              "evidence": "as a robust, mathematically grounded method for lossless compression [1, 2]."
+            },
+            {
+              "sectionId": "s5.2",
+              "page": 6,
+              "section": "9. Conclusion",
+              "block": "5.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This case study synthesizes the utility of Huffman coding as a robust, mathematically grounded method for lossless compression [1, 2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Case study overview integrates hybrid architecture citations appropriately.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "Research into hybrid architectures often utilizes transforms like the Burrows-Wheeler Transform, which reorders character sequences to improve run-length redundancy before Huffman encoding is applied [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This article proposes a Burrows\u2013Wheeler transform and pattern matching-based lossless text compression algorithm that uses Huffman coding in order to achieve an excellent compression ratio."
+            },
+            {
+              "block": "2.3",
+              "claim": "As reported in recent findings, these combinations demonstrate consistent gains in performance compared to isolated techniques [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Finally, we show that the proposed method demonstrates a gain in compression ratio compared to the other state-of-the-art methods."
+            },
+            {
+              "block": "2.3",
+              "claim": "As described in source [3], lossless compression techniques like Huffman coding can be applied to QR codes to store more information without losing accuracy, maintaining 100% data integrity after decoding.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study looks into how to use lossless compression techniques like Huffman Coding and Lempel-Ziv-Welch (LZW) to make QR codes store more information without losing any of their accuracy."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Calculations are transparent and self-consistent as illustrative examples.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Average codeword length: L = H + 0.3 = 4.5 + 0.3 = 4.8.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Algorithm correctly implements a Huffman tree builder.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The methodology employs a greedy algorithm that builds a binary tree by iteratively merging nodes with the lowest frequencies.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.4": {
+          "verdict": "pass",
+          "assessment": "Results section states data integrity accurately.",
+          "claims": [
+            {
+              "block": "4.5",
+              "claim": "The algorithm effectively compresses data while guaranteeing 100% data integrity, as confirmed by standard decoding tests [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding."
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "Benefits are logical deductions from the provided illustrative calculation.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "The derived compression ratio of 1.6667 demonstrates that Huffman coding provides substantial gains",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Identifies realistic implementation challenges and structured mitigations.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Huffman coding faces significant implementation challenges, primarily the overhead of storing the codebook or tree structure within the compressed file, which can diminish benefits for short strings.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately outlines Huffman coding and cites sources correctly.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Huffman coding functions as a fundamental lossless data compression technique essential for optimizing digital information storage and transmission bandwidth [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is a challenging issue to store them on a digital device or transmit it over the Internet, leading to the necessity for data compression."
+            },
+            {
+              "block": "1.0",
+              "claim": "Huffman coding functions as a fundamental lossless data compression technique essential for optimizing digital information storage and transmission bandwidth [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This article proposes a Burrows\u2013Wheeler transform and pattern matching-based lossless text compression algorithm that uses Huffman coding in order to achieve an excellent compression ratio."
+            },
+            {
+              "block": "1.0",
+              "claim": "As explored in recent literature, symbols occurring with higher probability are assigned shorter binary sequences, while less frequent symbols are mapped to longer sequences [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study looks into how to use lossless compression techniques like Huffman Coding and Lempel-Ziv-Welch (LZW) to make QR codes store more information without losing any of their accuracy."
+            },
+            {
+              "block": "1.1",
+              "claim": "This lossless property confirms that the original input text is reconstructed without error, meeting the rigorous standards for sensitive data integrity [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Standard theoretical principles of Huffman coding are correctly stated.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Huffman coding relies on the Shannon source coding theorem, which dictates that the average codeword length of an optimal prefix code approaches the source entropy, denoted by H, in bits per symbol.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "Entropy serves as the absolute lower bound for compression performance, representing the fundamental limit of information density for a given probability distribution of text characters.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives match planned scope and cite required literature.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The evaluation focuses on examining the effectiveness of prefix-free codes in reducing data footprint and maintaining data integrity in digital systems [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding."
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "Scope and limitations are clearly defined.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "Quantitative analysis relies on illustrative source entropy models, providing a baseline for assessing compression performance in environments where data integrity is paramount, such as compressed QR code applications [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study looks into how to use lossless compression techniques like Huffman Coding and Lempel-Ziv-Welch (LZW) to make QR codes store more information"
+            },
+            {
+              "block": "3.2",
+              "claim": "The investigation is restricted to static Huffman coding applied to stationary sources, assuming predefined character probability distributions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.2": {
+          "verdict": "pass",
+          "assessment": "Conclusion correctly ties together analytical results and source claims.",
+          "claims": [
+            {
+              "block": "5.3",
+              "claim": "This case study examines the utility of Huffman coding as a method for lossless compression [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In this article, we propose a text compression technique using GPT-2 language model and Huffman coding."
+            },
+            {
+              "block": "5.3",
+              "claim": "This case study examines the utility of Huffman coding as a method for lossless compression [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This article proposes a Burrows\u2013Wheeler transform and pattern matching-based lossless text compression algorithm that uses Huffman coding in order to achieve an excellent compression ratio."
+            },
+            {
+              "block": "5.3",
+              "claim": "Based on illustrative assumptions and calculations, the analysis demonstrates a compression ratio of 1.6667, while source studies indicate that Huffman coding can achieve notable compression ratios while maintaining absolute data integrity [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Lossless text compression using GPT-2 language model and Huffman coding",
+          "authors": [
+            "Rahman",
+            "Hamada"
+          ],
+          "year": 2021,
+          "doi": "10.1051/shsconf/202110204013",
+          "url": "https://doi.org/10.1051/shsconf/202110204013",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Modern daily life activities produced lots of information for the advancement of telecommunication. It is a challenging issue to store them on a digital device or transmit it over the Internet, leading to the necessity for data compression. Thus, research on data compression to solve the issue has become a topic of great interest to researchers. Moreover, the size of compressed data is generally smaller than its original. As a result, data compression saves storage and increases transmission speed. In this article, we propose a text compression technique using GPT-2 language model and Huffman coding. In this proposed method, Burrows-Wheeler transform and a list of keys are used to reduce the original text file\u2019s length. Finally, we apply GPT-2 language mode and then Huffman coding for encoding. This proposed method is compared with the state-of-the-art techniques used for text compression. Finally, we show that the proposed method demonstrates a gain in compression ratio compared to the other state-of-the-art methods.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Burrows\u2013Wheeler Transform Based Lossless Text Compression Using Keys and Huffman Coding",
+          "authors": [
+            "Rahman",
+            "Hamada"
+          ],
+          "year": 2020,
+          "doi": "10.3390/sym12101654",
+          "url": "https://doi.org/10.3390/sym12101654",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Text compression is one of the most significant research fields, and various algorithms for text compression have already been developed. This is a significant issue, as the use of internet bandwidth is considerably increasing. This article proposes a Burrows\u2013Wheeler transform and pattern matching-based lossless text compression algorithm that uses Huffman coding in order to achieve an excellent compression ratio. In this article, we introduce an algorithm with two keys that are used in order to reduce more frequently repeated characters after the Burrows\u2013Wheeler transform. We then find patterns of a certain length from the reduced text and apply Huffman encoding. We compare our proposed technique with state-of-the-art text compression algorithms. Finally, we conclude that the proposed technique demonstrates a gain in compression ratio when compared to other compression techniques. A small problem with our proposed method is that it does not work very well for symmetric communications like Brotli.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Analysis of Lossless Compression in Huffman Coding and Lempel-Ziv-Welch (LZW)",
+          "authors": [
+            "Md Sabri",
+            "Abas",
+            "Azzali"
+          ],
+          "year": 2025,
+          "doi": "10.37934/arca.39.1.110",
+          "url": "https://doi.org/10.37934/arca.39.1.110",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Two-dimensional barcodes called Quick Response codes (QR codes) are commonly used to store data, such as URLs, contact details, and product details. As a means of information sharing, they are growing in popularity due to their ability to store large amounts of data in a small footprint. However, the increasing demand for data storage necessitates larger QR code sizes, potentially impacting readability and scanning efficiency. This study looks into how to use lossless compression techniques like Huffman Coding and Lempel-Ziv-Welch (LZW) to make QR codes store more information without losing any of their accuracy. According to the tests, LZW had an average compression ratio of 35%, and Huffman coding had 40%. This demonstrated that both approaches could considerably compress QR code sizes. Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding. The results show that adding lossless compression to QR codes makes them work better, which means they can be used to store more data in smaller spaces. This research provides a foundation for further advancements in QR code optimisation, particularly in multi-layered and multicoloured QR code systems.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "060f4f512de81302ee147c1f225c716d1b1dfdfaf4bdcb0d1a9088464bfb5960",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h02-huffman-classic.docx",
+    "sha256": "e18891766cc1fad9ba1e692b392c9eb758bada24decd21f8181e834cf4dfce38",
+    "bookmarks": 7,
+    "links": 3
+  },
+  "h02-huffman-original": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 79.0,
+      "3": 91.3,
+      "4": 91.7,
+      "5": 91.9,
+      "6": 91.0
+    },
+    "underutilizedPages": [
+      2
+    ],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 21.89,
+        "largest_internal_gap_pt": 239.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 79.02,
+        "band_coverage_pct": 59.18,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.32,
+        "band_coverage_pct": 74.63,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.67,
+        "band_coverage_pct": 54.38,
+        "largest_internal_gap_pt": 27.3
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.88,
+        "band_coverage_pct": 75.6,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.01,
+        "band_coverage_pct": 62.05,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 211.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Pages with limited content: 2."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 4 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.5,
+          "status": "assessed",
+          "findings": [
+            "10 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.29,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 79.02,
+        "ordinary_body_avg_span_pct": 88.47,
+        "ordinary_body_below_85": [
+          2
+        ],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 9.3,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "With uniform symbol distribution, Huffman coding produces codes of the same length as fixed-length representations, not increased bit lengths.",
+              "evidence": "When the symbol frequency distribution is uniform, the algorithm struggles to differentiate codes effectively, potentially leading to increased bit lengths compared to fixed-length representations."
+            },
+            {
+              "sectionId": "s2.2",
+              "page": 3,
+              "section": "3. Case study overview",
+              "block": "2.3",
+              "category": "inconsistent claims",
+              "severity": "major",
+              "message": "Source [3] addresses QR code optimization specifically, not general 'diverse datasets' or multi-layered hybrid architecture efficiency.",
+              "evidence": "The architecture is designed to handle diverse datasets, maintaining 100% data integrity throughout the transition from uncompressed to compressed states [3]."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Cited sources [1, 2] are abstracts discussing GPT-2 and Burrows-Wheeler; they do not substantiate Huffman's role as a secondary layer specifically in QR code systems.",
+              "evidence": "Huffman coding... often serving as a secondary layer in complex compression pipelines like those found in QR code optimizations or predictive modeling systems [1, 2]."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Symbols occurring with higher probability are assigned shorter binary sequences, while less frequent symbols are mapped to longer sequences, minimizing the total bit volume required for file representation [3]."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "As telecommunication demands continue to escalate, Huffman coding provides a robust architectural framework, often serving as a secondary layer in complex compression pipelines like those found in QR code optimizations or predictive modeling systems [1, 2]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "citation mismatch",
+              "severity": "major",
+              "message": "Cited abstracts do not discuss mathematical derivation or theoretical bounds of prefix-free codes.",
+              "evidence": "aims to maximize storage efficiency in digital systems [1, 2]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "By minimizing the expected code length relative to the source entropy, this approach aims to maximize storage efficiency in digital systems [1, 2]."
+            },
+            {
+              "sectionId": "s5.2",
+              "page": 6,
+              "section": "9. Conclusion",
+              "block": "5.3",
+              "category": "misleading claims",
+              "severity": "major",
+              "message": "Calculations are labeled 'Illustrative assumptions only' in the report; claiming them as a confirmed theoretical result for general Huffman coding is misleading.",
+              "evidence": "Theoretical calculations demonstrate a compression ratio of 1.6667, confirming that the technique maintains absolute data integrity"
+            },
+            {
+              "sectionId": "s5.2",
+              "page": 6,
+              "section": "9. Conclusion",
+              "block": "5.3",
+              "category": "source misuse",
+              "severity": "major",
+              "message": "Citations 1 and 2 discuss specific hybrid neural/BWT architectures, not the standard Huffman coding described in the report. Using them to support general Huffman utility is inappropriate.",
+              "evidence": "as a robust, mathematically grounded method for lossless compression [1, 2]."
+            },
+            {
+              "sectionId": "s5.2",
+              "page": 6,
+              "section": "9. Conclusion",
+              "block": "5.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This case study synthesizes the utility of Huffman coding as a robust, mathematically grounded method for lossless compression [1, 2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Case study overview integrates hybrid architecture citations appropriately.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "Research into hybrid architectures often utilizes transforms like the Burrows-Wheeler Transform, which reorders character sequences to improve run-length redundancy before Huffman encoding is applied [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This article proposes a Burrows\u2013Wheeler transform and pattern matching-based lossless text compression algorithm that uses Huffman coding in order to achieve an excellent compression ratio."
+            },
+            {
+              "block": "2.3",
+              "claim": "As reported in recent findings, these combinations demonstrate consistent gains in performance compared to isolated techniques [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Finally, we show that the proposed method demonstrates a gain in compression ratio compared to the other state-of-the-art methods."
+            },
+            {
+              "block": "2.3",
+              "claim": "As described in source [3], lossless compression techniques like Huffman coding can be applied to QR codes to store more information without losing accuracy, maintaining 100% data integrity after decoding.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study looks into how to use lossless compression techniques like Huffman Coding and Lempel-Ziv-Welch (LZW) to make QR codes store more information without losing any of their accuracy."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Calculations are transparent and self-consistent as illustrative examples.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Average codeword length: L = H + 0.3 = 4.5 + 0.3 = 4.8.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Algorithm correctly implements a Huffman tree builder.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The methodology employs a greedy algorithm that builds a binary tree by iteratively merging nodes with the lowest frequencies.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.4": {
+          "verdict": "pass",
+          "assessment": "Results section states data integrity accurately.",
+          "claims": [
+            {
+              "block": "4.5",
+              "claim": "The algorithm effectively compresses data while guaranteeing 100% data integrity, as confirmed by standard decoding tests [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding."
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "Benefits are logical deductions from the provided illustrative calculation.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "The derived compression ratio of 1.6667 demonstrates that Huffman coding provides substantial gains",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Identifies realistic implementation challenges and structured mitigations.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Huffman coding faces significant implementation challenges, primarily the overhead of storing the codebook or tree structure within the compressed file, which can diminish benefits for short strings.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately outlines Huffman coding and cites sources correctly.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Huffman coding functions as a fundamental lossless data compression technique essential for optimizing digital information storage and transmission bandwidth [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is a challenging issue to store them on a digital device or transmit it over the Internet, leading to the necessity for data compression."
+            },
+            {
+              "block": "1.0",
+              "claim": "Huffman coding functions as a fundamental lossless data compression technique essential for optimizing digital information storage and transmission bandwidth [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This article proposes a Burrows\u2013Wheeler transform and pattern matching-based lossless text compression algorithm that uses Huffman coding in order to achieve an excellent compression ratio."
+            },
+            {
+              "block": "1.0",
+              "claim": "As explored in recent literature, symbols occurring with higher probability are assigned shorter binary sequences, while less frequent symbols are mapped to longer sequences [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study looks into how to use lossless compression techniques like Huffman Coding and Lempel-Ziv-Welch (LZW) to make QR codes store more information without losing any of their accuracy."
+            },
+            {
+              "block": "1.1",
+              "claim": "This lossless property confirms that the original input text is reconstructed without error, meeting the rigorous standards for sensitive data integrity [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Standard theoretical principles of Huffman coding are correctly stated.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Huffman coding relies on the Shannon source coding theorem, which dictates that the average codeword length of an optimal prefix code approaches the source entropy, denoted by H, in bits per symbol.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "Entropy serves as the absolute lower bound for compression performance, representing the fundamental limit of information density for a given probability distribution of text characters.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives match planned scope and cite required literature.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The evaluation focuses on examining the effectiveness of prefix-free codes in reducing data footprint and maintaining data integrity in digital systems [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding."
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "Scope and limitations are clearly defined.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "Quantitative analysis relies on illustrative source entropy models, providing a baseline for assessing compression performance in environments where data integrity is paramount, such as compressed QR code applications [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study looks into how to use lossless compression techniques like Huffman Coding and Lempel-Ziv-Welch (LZW) to make QR codes store more information"
+            },
+            {
+              "block": "3.2",
+              "claim": "The investigation is restricted to static Huffman coding applied to stationary sources, assuming predefined character probability distributions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.2": {
+          "verdict": "pass",
+          "assessment": "Conclusion correctly ties together analytical results and source claims.",
+          "claims": [
+            {
+              "block": "5.3",
+              "claim": "This case study examines the utility of Huffman coding as a method for lossless compression [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In this article, we propose a text compression technique using GPT-2 language model and Huffman coding."
+            },
+            {
+              "block": "5.3",
+              "claim": "This case study examines the utility of Huffman coding as a method for lossless compression [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This article proposes a Burrows\u2013Wheeler transform and pattern matching-based lossless text compression algorithm that uses Huffman coding in order to achieve an excellent compression ratio."
+            },
+            {
+              "block": "5.3",
+              "claim": "Based on illustrative assumptions and calculations, the analysis demonstrates a compression ratio of 1.6667, while source studies indicate that Huffman coding can achieve notable compression ratios while maintaining absolute data integrity [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Lossless text compression using GPT-2 language model and Huffman coding",
+          "authors": [
+            "Rahman",
+            "Hamada"
+          ],
+          "year": 2021,
+          "doi": "10.1051/shsconf/202110204013",
+          "url": "https://doi.org/10.1051/shsconf/202110204013",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Modern daily life activities produced lots of information for the advancement of telecommunication. It is a challenging issue to store them on a digital device or transmit it over the Internet, leading to the necessity for data compression. Thus, research on data compression to solve the issue has become a topic of great interest to researchers. Moreover, the size of compressed data is generally smaller than its original. As a result, data compression saves storage and increases transmission speed. In this article, we propose a text compression technique using GPT-2 language model and Huffman coding. In this proposed method, Burrows-Wheeler transform and a list of keys are used to reduce the original text file\u2019s length. Finally, we apply GPT-2 language mode and then Huffman coding for encoding. This proposed method is compared with the state-of-the-art techniques used for text compression. Finally, we show that the proposed method demonstrates a gain in compression ratio compared to the other state-of-the-art methods.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Burrows\u2013Wheeler Transform Based Lossless Text Compression Using Keys and Huffman Coding",
+          "authors": [
+            "Rahman",
+            "Hamada"
+          ],
+          "year": 2020,
+          "doi": "10.3390/sym12101654",
+          "url": "https://doi.org/10.3390/sym12101654",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Text compression is one of the most significant research fields, and various algorithms for text compression have already been developed. This is a significant issue, as the use of internet bandwidth is considerably increasing. This article proposes a Burrows\u2013Wheeler transform and pattern matching-based lossless text compression algorithm that uses Huffman coding in order to achieve an excellent compression ratio. In this article, we introduce an algorithm with two keys that are used in order to reduce more frequently repeated characters after the Burrows\u2013Wheeler transform. We then find patterns of a certain length from the reduced text and apply Huffman encoding. We compare our proposed technique with state-of-the-art text compression algorithms. Finally, we conclude that the proposed technique demonstrates a gain in compression ratio when compared to other compression techniques. A small problem with our proposed method is that it does not work very well for symmetric communications like Brotli.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Analysis of Lossless Compression in Huffman Coding and Lempel-Ziv-Welch (LZW)",
+          "authors": [
+            "Md Sabri",
+            "Abas",
+            "Azzali"
+          ],
+          "year": 2025,
+          "doi": "10.37934/arca.39.1.110",
+          "url": "https://doi.org/10.37934/arca.39.1.110",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Two-dimensional barcodes called Quick Response codes (QR codes) are commonly used to store data, such as URLs, contact details, and product details. As a means of information sharing, they are growing in popularity due to their ability to store large amounts of data in a small footprint. However, the increasing demand for data storage necessitates larger QR code sizes, potentially impacting readability and scanning efficiency. This study looks into how to use lossless compression techniques like Huffman Coding and Lempel-Ziv-Welch (LZW) to make QR codes store more information without losing any of their accuracy. According to the tests, LZW had an average compression ratio of 35%, and Huffman coding had 40%. This demonstrated that both approaches could considerably compress QR code sizes. Furthermore, both methods ensured reliability by maintaining 100% data integrity after decoding. The results show that adding lossless compression to QR codes makes them work better, which means they can be used to store more data in smaller spaces. This research provides a foundation for further advancements in QR code optimisation, particularly in multi-layered and multicoloured QR code systems.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "060f4f512de81302ee147c1f225c716d1b1dfdfaf4bdcb0d1a9088464bfb5960",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h02-huffman-original.docx",
+    "sha256": "d6ffa35583fda18dc1b984fe6b132e6b40a8e69ba67115cd9029e6e87fc94666",
+    "bookmarks": 7,
+    "links": 3
+  }
+}
