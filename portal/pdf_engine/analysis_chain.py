@@ -414,7 +414,22 @@ _NAMED_DIMENSIONS = (
 )
 
 
-def _dimension_gap(result, unit):
+def _reference_hint(expression, values, factor, symbol):
+    """Empirical and code formulas often take a dimensional input as a pure number of its unit."""
+    for name in dict.fromkeys(_SYMBOL.findall(expression or "")):
+        quantity = (values or {}).get(name)
+        if quantity is None or getattr(quantity, "dimensionality", None) != factor.dimensionality:
+            continue
+        ref = name[:7] + "Ref"
+        stated = f"{quantity.units:~P}" or symbol
+        return (
+            f" If the relation is an empirical or design-code formula that takes {name} as a number of "
+            f"{stated}, add an input {ref} = 1 {stated} and write ({name} / {ref}) in place of {name}."
+        )
+    return ""
+
+
+def _dimension_gap(result, unit, expression="", values=None):
     """Name the single extra or missing factor between a produced and a declared unit."""
     try:
         produced = result.units
@@ -424,11 +439,13 @@ def _dimension_gap(result, unit):
                 return (
                     f" The expression has an extra factor of {name}: divide by an input quantity in "
                     f"{symbol}, or declare a unit of the produced dimension."
+                    + _reference_hint(expression, values, factor, symbol)
                 )
             if (produced * factor / unit).dimensionless:
                 return (
                     f" The expression lacks a factor of {name}: multiply by an input quantity in "
                     f"{symbol}, or declare a unit of the produced dimension."
+                    + _reference_hint(expression, values, factor, symbol)
                 )
     except Exception:
         return ""
@@ -620,7 +637,7 @@ def solve_chain(spec):
             gap = (
                 f" Remove {' and '.join(removable)} from the expression: declared units already convert "
                 "automatically (nm to m, kJ to J), so a separate conversion factor converts twice."
-                if removable else _dimension_gap(result, unit)
+                if removable else _dimension_gap(result, unit, expression, values)
             )
             raise ValueError(
                 f"Incompatible units for {symbol}: its expression gives {produced} "
