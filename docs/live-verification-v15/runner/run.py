@@ -105,6 +105,23 @@ def traced_uq_init(self, missing):
         print("unsupported trace error", type(exc).__name__, exc, flush=True)
 provenance.UnsupportedQuantity.__init__ = traced_uq_init
 
+# Diagnostics only: keep each synthetic render that fails the page-balance audit.
+from portal import routes_assignments
+original_audit = routes_assignments.audit_pdf_bytes
+def traced_audit(pdf_bytes, *args, **kwargs):
+    out = original_audit(pdf_bytes, *args, **kwargs)
+    try:
+        errors = [e for e in out.get("errors") or [] if "sparse" in e]
+        if errors and active_case[0]:
+            n = len(list(root.glob(f"sparse-{active_case[0]}-*.pdf"))) + 1
+            stem = f"sparse-{active_case[0]}-{n}-{kwargs.get('style') or 'style'}"
+            (root / f"{stem}.pdf").write_bytes(pdf_bytes)
+            (root / f"{stem}.txt").write_text(redact("\n".join(errors)), encoding="utf8")
+    except Exception as exc:
+        print("audit trace error", type(exc).__name__, flush=True)
+    return out
+routes_assignments.audit_pdf_bytes = traced_audit
+
 shared = Path(r"C:\tmp\srit-v15\checkpoints")
 shared.mkdir(exist_ok=True)
 original_init = checkpoints.Job.__init__
