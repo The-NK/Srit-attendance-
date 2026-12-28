@@ -2087,10 +2087,19 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
     research_record = None
     if academic_plan.enabled():
         initial_kinds, _ = evidence_classify(raw, d)
-        research_record = await stage(
-            "verified-research-v15:" + digest((raw, src, facts)),
-            research_ledger.build, d, src, facts, initial_kinds,
-        )
+        research_key = "verified-research-v15:" + digest((raw, src, facts))
+        research_record = await stage(research_key, research_ledger.build, d, src, facts, initial_kinds)
+        stale_research = research_ledger.saved_research_issue(research_record)
+        if stale_research:
+            from . import checkpoints
+
+            logger.info("Rebuilding saved research ledger: %s", stale_research)
+            job = checkpoints.current.get()
+            if job is not None:
+                with job.lock:
+                    job.data.pop(research_key, None)
+                    job.save()
+            research_record = await stage(research_key, research_ledger.build, d, src, facts, initial_kinds)
         src = [tuple(s) for s in research_record["sources"]]
         facts = research_record["reading"]
         flags = list(flags) + list(research_record["limitations"])

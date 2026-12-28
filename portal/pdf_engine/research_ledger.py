@@ -286,6 +286,17 @@ def bibliography(entry):
     return _fit_citation("", title, year + ".", entry.get("url"))
 
 
+def saved_research_issue(record):
+    """Describe a saved research record whose formatted references no longer fit the printable width."""
+    from .quality_gate import REFERENCE_WIDTH
+
+    for citation, url in (record or {}).get("sources") or []:
+        reference = f"{citation}  {url}" if url else str(citation)
+        if len(reference) > REFERENCE_WIDTH:
+            return f"A saved reference has {len(reference)} characters; the printable width is {REFERENCE_WIDTH}."
+    return ""
+
+
 def _citation_budget(url):
     from .quality_gate import REFERENCE_WIDTH
 
