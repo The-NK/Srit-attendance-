@@ -429,6 +429,29 @@ def _reference_hint(expression, values, factor, symbol):
     return ""
 
 
+def _check_unit_hint(check, left, right, stated_values):
+    """Numbers in a check are dimensionless, so a limit with units must be a declared input."""
+    message = "Consistency check compares incompatible units"
+    for side, other, quantity in (("right", "left", left), ("left", "right", right)):
+        literal = check.get(side)
+        bare = type(literal) in (int, float) or (
+            isinstance(literal, str) and re.fullmatch(r"\s*[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?\s*", literal)
+        )
+        declared = stated_values.get(str(check.get(other)).strip())
+        try:
+            unit = f"{declared[1] if declared else quantity.to_base_units().units:~P}"
+        except Exception:
+            unit = ""
+        if bare and unit:
+            name = re.sub(r"\W", "", str(check.get(other)))[:7] or "check"
+            return (
+                f"{message}: {check.get(other)} is in {unit} but {str(literal).strip()} is a bare number, and "
+                f"numbers in checks are dimensionless. Add an input {name}Limit = {str(literal).strip()} {unit} "
+                f"and compare {check.get(other)} with {name}Limit."
+            )
+    return message
+
+
 def _dimension_gap(result, unit, expression="", values=None):
     """Name the single extra or missing factor between a produced and a declared unit."""
     try:
@@ -713,7 +736,7 @@ def solve_chain(spec):
                 a = float(left.to_base_units().magnitude)
                 b = float(right.to(left.units).to_base_units().magnitude)
         except Exception as exc:
-            raise ValueError("Consistency check compares incompatible units") from exc
+            raise ValueError(_check_unit_hint(check, left, right, stated_values)) from exc
         satisfied = {
             "=": math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-8),
             "<": a < b,
