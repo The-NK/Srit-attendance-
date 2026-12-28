@@ -469,7 +469,7 @@ class ReviewTests(unittest.TestCase):
 
         async def call(prompt, payload):
             self.assertNotIn("scorecard", payload)
-            if prompt != independent_review.TECHNICAL_PROMPT:
+            if prompt not in (independent_review.TECHNICAL_PROMPT, independent_review.ABSOLUTE_PROMPT):
                 self.assertIn("sources", payload)
             return passing_review(payload)
 
@@ -623,7 +623,7 @@ class ReviewTests(unittest.TestCase):
             if prompt.startswith("TARGETED ACADEMIC REPAIR"):
                 self.assertEqual(list(payload["blocks"]), ["2.1"])
                 return {"changes": {"2.1": original["body"][1][2][1][1]}}
-            if prompt != independent_review.TECHNICAL_PROMPT:
+            if prompt not in (independent_review.TECHNICAL_PROMPT, independent_review.ABSOLUTE_PROMPT):
                 reviewed.append(list(payload["sections"]))
             return passing_review(payload)
 
