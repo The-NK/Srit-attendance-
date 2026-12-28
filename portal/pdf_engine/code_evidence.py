@@ -314,7 +314,9 @@ class Interpreter:
         self.bound(value)
         if isinstance(target, ast.Name):
             if target.id.startswith("_"):
-                raise UnsupportedCode("Unsupported variable name.")
+                raise UnsupportedCode(
+                    f"Unsupported variable name {target.id}: names may not start with an underscore."
+                )
             env[target.id] = value
         elif isinstance(target, (ast.Tuple, ast.List)):
             if not isinstance(value, (list, tuple, range)) or len(value) != len(target.elts):
@@ -813,5 +815,6 @@ def diagnostic(code):
 SANDBOX_RULES = (
     "Use plain functions, lists, tuples, dictionaries, sets, comprehensions, lambda sort keys, f-strings and assertions. "
     "You may import only heapq, math and collections (deque, defaultdict, Counter). "
-    "Do not use classes, other imports, exceptions, with blocks, hash(), file access or random functions."
+    "Do not use classes, other imports, exceptions, with blocks, hash(), file access or random functions. "
+    "Names may not start with an underscore, so name every loop variable, including unused ones."
 )

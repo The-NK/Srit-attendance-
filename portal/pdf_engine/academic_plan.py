@@ -11,6 +11,7 @@ from .code_evidence import SANDBOX_RULES, check_code
 CODE_LINES = 18
 CODE_CHARS = 1100
 CODE_WIDTH = 76
+SCREENING = 1
 CODE_LIMIT_MESSAGE = f"Shorten the code example to at most {CODE_LINES} lines of fewer than {CODE_WIDTH} characters."
 
 
@@ -462,7 +463,10 @@ combination of earlier steps. The server has verified the arithmetic and units; 
 not judge the chosen input values. Mark a step incorrect when its formula computes a different quantity than its
 label states, adds or compares quantities of different kinds (for example a bias term added to a variance), omits
 a term the named quantity requires, or is not a recognised relation. A simplification that is correct under the
-stated assumptions is correct.
+stated assumptions is correct. Every input and step is a physical quantity that carries its unit, and the server
+converts each result to the unit the step declares: an energy computed in joules and declared in eV needs no
+division by e, and an energy in eV divided by an elementary charge in C is correctly a potential in V. Never
+require an explicit unit-conversion factor.
 Return {"results":[{"symbol":"...","correct":true or false,"reason":"why it is wrong and the correct relation or
 label, under 35 words, or empty"}]} with one result for every step."""
 
@@ -675,6 +679,13 @@ def saved_plan_issue(plan, topic, disciplines):
         and needs_comparison(topic, disciplines) and not analysis_chain.has_comparison(result)
     ):
         return COMPARISON_REQUIREMENT
+    return ""
+
+
+def screening_issue(plan):
+    """A saved plan must have passed the current analysis-formula and source-credibility checks."""
+    if not isinstance(plan, dict) or plan.get("screening") != SCREENING:
+        return "The saved plan predates the current analysis formula and source credibility checks."
     return ""
 
 

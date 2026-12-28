@@ -2200,18 +2200,6 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 plan_key, academic_plan.create, d, layout, subject_contract, research_record, provider_call,
                 MINI_TOPICS, seed[k].get("sections", []), planning_chapters,
             )
-        if prewriting.get("code"):
-            code_issue = academic_plan.code_issue(prewriting["code"]["source"], prewriting.get("analysis"))
-            if code_issue:
-                prewriting = await academic_plan.repair_saved_code(prewriting, d, provider_call, code_issue)
-                from . import checkpoints
-
-                job = checkpoints.current.get()
-                if job is not None:
-                    job.put(
-                        "academic-plan-v15:" + digest((raw, supplied_notes, k, total, research_record)),
-                        prewriting,
-                    )
         for rebuild in range(3):
             spec = prewriting.get("analysisSpec")
             if not (isinstance(spec, dict) and spec.get("type") == "chain"):
@@ -2240,6 +2228,15 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 plan_key, academic_plan.create, d, layout, subject_contract, research_record, provider_call,
                 MINI_TOPICS, seed[k].get("sections", []), planning_chapters, correction=issue,
             )
+        if prewriting.get("code"):
+            code_issue = academic_plan.code_issue(prewriting["code"]["source"], prewriting.get("analysis"))
+            if code_issue:
+                prewriting = await academic_plan.repair_saved_code(prewriting, d, provider_call, code_issue)
+                from . import checkpoints
+
+                job = checkpoints.current.get()
+                if job is not None:
+                    job.put(plan_key, prewriting)
         if k == "mini" and len(chapters) > 2 and planning_chapters[2] != chapters[2]:
             # Correct plans saved before the example report's chapter title was removed.
             prewriting = copy.deepcopy(prewriting)
@@ -2267,6 +2264,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                     **{str(c): "Not credible scholarship: " + (screen.get("reasons") or {}).get(str(c), "")
                        for c in doubtful},
                 }
+        prewriting = dict(prewriting, screening=academic_plan.SCREENING)
         if prewriting.get("rejectedSources"):
             research_record, prewriting = research_ledger.remove_rejected(
                 research_record, prewriting, k, d.get("userRefs")
@@ -3362,7 +3360,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             key: copy.deepcopy(prewriting[key])
             for key in (
                 "version", "researchQuestion", "objectives", "method", "disciplines",
-                "sections", "sourceUse", "rejectedSources", "limitations", "analysis", "code",
+                "sections", "sourceUse", "rejectedSources", "limitations", "analysis", "code", "screening",
             )
         }
     plan["quantityPolicy"] = 2

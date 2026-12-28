@@ -181,6 +181,9 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
     data = response.json()
     assert data["qa"]["academicReview"]["status"] == "passed"
     assert data["reportPlan"]["academicPlan"]["version"] == 15
+    from portal.pdf_engine.academic_plan import SCREENING
+
+    assert data["reportPlan"]["academicPlan"]["screening"] == SCREENING
     assert any(c.startswith("SOURCE CREDIBILITY CHECK") for c in calls), response.text
     assert data["pagination"]["totalPages"] == total
     for variant in data["variants"].values():
