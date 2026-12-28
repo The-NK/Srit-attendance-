@@ -1,10 +1,12 @@
-import gzip, os, shutil, sys
+import gzip, os, re, shutil, sys
 from pathlib import Path
 
 repo = Path(sys.argv[1])
 dest = repo / "docs" / "live-verification-v15" / "checkpoints"
-forbidden = [v for v in (
-    os.environ.get("GEMINI_API_KEY", ""),
+forbidden = [v.strip() for v in (
+    *(part for name, value in os.environ.items()
+      if re.fullmatch(r"(?:GEMINI|GOOGLE|OPENAI)_API_KEYS?(?:_\d+)?", name, re.I)
+      for part in re.split(r"[,;\n]+", value)),
     Path(r"C:\cursor\stores\self\srit-v15\verification-session-secret").read_text(encoding="utf8").strip(),
 ) if len(v) >= 16]
 for case in sys.argv[2].split(","):

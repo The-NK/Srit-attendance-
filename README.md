@@ -89,6 +89,7 @@ Copy `.env.example` to `.env` (or configure in Render Dashboard -> Environment):
 | `PORTAL_DB_PATH` | No | `./data/portal.db` | SQLite database path (mount a persistent disk in production if keeping drafts/notes across redeploys) |
 | `AI_PROVIDER` | No | `auto` | `auto`, `gemini`, or `openai` |
 | `GEMINI_API_KEY` | For AI drafting/chat | — | Google Gemini API key |
+| `GEMINI_API_KEY_<n>`, `GEMINI_API_KEYS`, `GOOGLE_API_KEY` | No | — | Extra Gemini keys for failover: any number of numbered variables (read in numeric order, any letter case), or a comma- or newline-separated list. Empty and duplicate values are skipped. Keys only add capacity when they belong to separate Google Cloud projects. |
 | `GEMINI_MODEL` | No | `gemini-helium` | Gemini model ID |
 | `OPENAI_API_KEY` | For AI drafting/chat | — | OpenAI API key |
 | `OPENAI_MODEL` | No | `gpt-4o-mini` | OpenAI model ID |

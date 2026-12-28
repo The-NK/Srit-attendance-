@@ -73,22 +73,63 @@ def _split_multi_keys(raw: str) -> list[str]:
     return [tok.strip() for tok in re.split(r"[,;\n]+", raw) if tok.strip()]
 
 
-def _get_gemini_api_keys() -> list[str]:
-    """Collect all configured Gemini keys from GEMINI_API_KEY, GOOGLE_API_KEY, GEMINI_API_KEYS, and GEMINI_API_KEY_1..10."""
-    ordered: list[str] = []
+_PROVIDER_KEY_FAMILIES = {
+    "gemini": (("GEMINI_API_KEY", "GOOGLE_API_KEY"), "GEMINI_API_KEYS", "GEMINI_API_KEY_"),
+    "openai": (("OPENAI_API_KEY",), "OPENAI_API_KEYS", "OPENAI_API_KEY_"),
+}
+_skipped_key_labels: set[str] = set()
+
+
+def is_provider_key_variable(name: str) -> bool:
+    """True for every environment name the provider reads a key from, in any letter case."""
+    upper = name.upper()
+    for singles, multi, prefix in _PROVIDER_KEY_FAMILIES.values():
+        if upper in singles or upper == multi or (upper.startswith(prefix) and upper[len(prefix):].isdigit()):
+            return True
+    return False
+
+
+def provider_key_sources(family: str = "gemini", environ: Optional[dict[str, str]] = None) -> list[tuple[str, str]]:
+    """(label, key) for each configured key, deduplicated by value.
+
+    Order: the single variables, then the list variable, then numbered variables
+    ascending (`_2` before `_10`). Names match in any letter case; numbered names
+    need a positive number without leading zeros, and other names are ignored.
+    Empty values and values with internal whitespace or control characters are skipped.
+    """
+    singles, multi, prefix = _PROVIDER_KEY_FAMILIES[family]
+    env = os.environ if environ is None else environ
+    entries: list[tuple[tuple[int, int, str], str, str]] = []
+    for name, value in env.items():
+        upper = name.upper()
+        if upper in singles:
+            entries.append(((0, singles.index(upper), name), upper, value))
+        elif upper == multi:
+            for i, part in enumerate(_split_multi_keys(value), 1):
+                entries.append(((1, i, name), f"{multi}[{i}]", part))
+        elif upper.startswith(prefix) and re.fullmatch(r"[1-9]\d{0,5}", upper[len(prefix):]):
+            entries.append(((2, int(upper[len(prefix):]), name), upper, value))
+    ordered: list[tuple[str, str]] = []
     seen: set[str] = set()
-    sources: list[str] = [
-        os.getenv("GEMINI_API_KEY", ""),
-        os.getenv("GOOGLE_API_KEY", ""),
-        *_split_multi_keys(os.getenv("GEMINI_API_KEYS", "")),
-        *[os.getenv(f"GEMINI_API_KEY_{i}", "") for i in range(1, 11)],
-    ]
-    for raw in sources:
-        k = raw.strip()
-        if k and k not in seen:
-            seen.add(k)
-            ordered.append(k)
+    for _, label, raw in sorted(entries, key=lambda e: e[0]):
+        key = str(raw or "").strip()
+        if len(key) >= 2 and key[0] == key[-1] and key[0] in "'\"":
+            key = key[1:-1].strip()
+        if not key or key in seen:
+            continue
+        if any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in key):
+            if label not in _skipped_key_labels:
+                _skipped_key_labels.add(label)
+                logger.warning("Ignoring %s: the value contains whitespace or control characters", label)
+            continue
+        seen.add(key)
+        ordered.append((label, key))
     return ordered
+
+
+def _get_gemini_api_keys() -> list[str]:
+    """Every configured Gemini key: GEMINI_API_KEY, GOOGLE_API_KEY, GEMINI_API_KEYS and GEMINI_API_KEY_<n>."""
+    return [key for _, key in provider_key_sources("gemini")]
 
 
 def _get_gemini_api_key() -> str:
@@ -97,20 +138,8 @@ def _get_gemini_api_key() -> str:
 
 
 def _get_openai_api_keys() -> list[str]:
-    """Collect all configured OpenAI / OpenAI-compatible keys from OPENAI_API_KEY, OPENAI_API_KEYS, and OPENAI_API_KEY_1..5."""
-    ordered: list[str] = []
-    seen: set[str] = set()
-    sources: list[str] = [
-        os.getenv("OPENAI_API_KEY", ""),
-        *_split_multi_keys(os.getenv("OPENAI_API_KEYS", "")),
-        *[os.getenv(f"OPENAI_API_KEY_{i}", "") for i in range(1, 6)],
-    ]
-    for raw in sources:
-        k = raw.strip()
-        if k and k not in seen:
-            seen.add(k)
-            ordered.append(k)
-    return ordered
+    """Every configured OpenAI-compatible key: OPENAI_API_KEY, OPENAI_API_KEYS and OPENAI_API_KEY_<n>."""
+    return [key for _, key in provider_key_sources("openai")]
 
 
 def _get_max_concurrent() -> int:

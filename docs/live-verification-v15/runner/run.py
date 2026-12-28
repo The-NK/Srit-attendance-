@@ -18,11 +18,8 @@ if not os.environ.get("PORTAL_SESSION_SECRET") and not os.environ.get("ADMIN_SEC
         _secret_file.write_text(secrets.token_hex(32), encoding="utf8")
     os.environ["PORTAL_SESSION_SECRET"] = _secret_file.read_text(encoding="utf8").strip()
 key = os.environ.get("GEMINI_API_KEY", "")
-KEY_LABELS = {}
-for _name in ("GEMINI_API_KEY", "GOOGLE_API_KEY", *(f"GEMINI_API_KEY_{i}" for i in range(1, 11))):
-    _value = os.environ.get(_name, "").strip()
-    if _value and _value not in KEY_LABELS:
-        KEY_LABELS[_value] = _name
+from portal.ai_provider import provider_key_sources
+KEY_LABELS = {value: label for label, value in provider_key_sources("gemini")}
 
 def redact(text):
     for secret in KEY_LABELS:

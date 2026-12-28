@@ -3,16 +3,21 @@
 Prints labels, lengths, SHA-256 fingerprints (8 hex) and sanitized outcomes only.
 """
 import hashlib, json, os, sys, time
+from pathlib import Path
 import httpx
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from portal.ai_provider import provider_key_sources
 
 MODEL = sys.argv[1] if len(sys.argv) > 1 else "gemini-3.5-flash-lite"
 OUT = sys.argv[2] if len(sys.argv) > 2 else None
-LABELS = ["GEMINI_API_KEY", *(f"GEMINI_API_KEY_{i}" for i in range(1, 8))]
+SOURCES = provider_key_sources("gemini")
+LABELS = [label for label, _ in SOURCES]
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 BODY = {"contents": [{"role": "user", "parts": [{"text": "Reply OK"}]}],
         "generationConfig": {"maxOutputTokens": 4}}
 
-secrets = [os.environ.get(l, "").strip() for l in LABELS]
+secrets = [key for _, key in SOURCES]
 
 
 def clean(text):

@@ -1,11 +1,11 @@
-import os, sys, subprocess, time, json
+import os, re, sys, subprocess, time, json
 from pathlib import Path
 
 repo = Path(sys.argv[1])
 out = Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 env = dict(os.environ)
-for k in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEYS", *(f"GEMINI_API_KEY_{i}" for i in range(1, 11))):
+for k in [n for n in env if re.fullmatch(r"(?:GEMINI|GOOGLE|OPENAI)_API_KEYS?(?:_\d+)?", n, re.I)]:
     env.pop(k, None)
 env["PYTHONIOENCODING"] = "utf-8"
 commands = [

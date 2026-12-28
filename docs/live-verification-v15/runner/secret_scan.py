@@ -1,10 +1,11 @@
-import gzip, os, sys
+import gzip, os, re, sys
 from pathlib import Path
 
 root = Path(sys.argv[1])
-forbidden = [v for v in (
-    *(os.environ.get(n, "") for n in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY", *(f"GEMINI_API_KEY_{i}" for i in range(1, 11)))),
-    *os.environ.get("GEMINI_API_KEYS", "").replace(";", ",").split(","),
+forbidden = [v.strip() for v in (
+    *(part for name, value in os.environ.items()
+      if re.fullmatch(r"(?:GEMINI|GOOGLE|OPENAI)_API_KEYS?(?:_\d+)?", name, re.I)
+      for part in re.split(r"[,;\n]+", value)),
     Path(r"C:\cursor\stores\self\srit-v15\verification-session-secret").read_text(encoding="utf8").strip(),
 ) if len(v) >= 16]
 hits, files, size = [], 0, 0

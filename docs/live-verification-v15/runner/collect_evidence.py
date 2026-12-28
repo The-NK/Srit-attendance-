@@ -3,15 +3,17 @@
 Usage: python collect_evidence.py <repo> <first-run> <last-run> <case=runNN,...>
 Reports (PDF/DOCX) are copied only for the final passing run named for each case.
 """
-import gzip, json, os, shutil, sys
+import gzip, json, os, re, shutil, sys
 from pathlib import Path
 
 repo, first, last = Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
 final = dict(x.split("=") for x in sys.argv[4].split(",")) if len(sys.argv) > 4 else {}
 scratch = Path(r"C:\tmp\srit-v15")
 dest_root = repo / "docs" / "live-verification-v15"
-forbidden = [v for v in (
-    *(os.environ.get(n, "") for n in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY", *(f"GEMINI_API_KEY_{i}" for i in range(1, 11)))),
+forbidden = [v.strip() for v in (
+    *(part for name, value in os.environ.items()
+      if re.fullmatch(r"(?:GEMINI|GOOGLE|OPENAI)_API_KEYS?(?:_\d+)?", name, re.I)
+      for part in re.split(r"[,;\n]+", value)),
     Path(r"C:\cursor\stores\self\srit-v15\verification-session-secret").read_text(encoding="utf8").strip()
     if Path(r"C:\cursor\stores\self\srit-v15\verification-session-secret").exists() else "",
 ) if len(v) >= 16]

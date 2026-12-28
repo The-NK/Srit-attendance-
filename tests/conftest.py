@@ -10,9 +10,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from portal.ai_provider import is_provider_key_variable  # noqa: E402
+
 PROVIDER_KEY_VARIABLES = (
-    "GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS", "OPENAI_API_KEY",
-    *(f"GEMINI_API_KEY_{i}" for i in range(1, 11)),
+    "GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS", "OPENAI_API_KEY", "OPENAI_API_KEYS",
+    *(f"GEMINI_API_KEY_{i}" for i in range(1, 21)),
+    *sorted(name for name in os.environ if is_provider_key_variable(name)),
 )
 # Tests must never reach a live provider, whichever key variables the machine defines.
 for _name in PROVIDER_KEY_VARIABLES:

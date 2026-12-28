@@ -1,0 +1,128 @@
+[
+ {
+  "label": "GEMINI_API_KEY",
+  "length": 53,
+  "sha256_8": "466175d3",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:28Z",
+  "http": 200,
+  "outcome": "ok"
+ },
+ {
+  "label": "GEMINI_API_KEY_1",
+  "length": 53,
+  "sha256_8": "05680534",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:29Z",
+  "http": 200,
+  "outcome": "ok"
+ },
+ {
+  "label": "GEMINI_API_KEY_2",
+  "length": 53,
+  "sha256_8": "5ee8d98a",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:29Z",
+  "http": 200,
+  "outcome": "ok"
+ },
+ {
+  "label": "GEMINI_API_KEY_3",
+  "length": 53,
+  "sha256_8": "044cc0f0",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:30Z",
+  "http": 200,
+  "outcome": "ok"
+ },
+ {
+  "label": "GEMINI_API_KEY_4",
+  "length": 53,
+  "sha256_8": "8384caac",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:35Z",
+  "http": 200,
+  "outcome": "ok"
+ },
+ {
+  "label": "GEMINI_API_KEY_5",
+  "length": 53,
+  "sha256_8": "54840101",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:37Z",
+  "http": 200,
+  "outcome": "ok"
+ },
+ {
+  "label": "GEMINI_API_KEY_6",
+  "length": 53,
+  "sha256_8": "3783a7f1",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:38Z",
+  "http": 200,
+  "outcome": "ok"
+ },
+ {
+  "label": "GEMINI_API_KEY_7",
+  "length": 53,
+  "sha256_8": "dcc3aa10",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:38Z",
+  "http": 200,
+  "outcome": "ok"
+ },
+ {
+  "label": "GEMINI_API_KEY_8",
+  "length": 53,
+  "sha256_8": "09161122",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:39Z",
+  "http": 200,
+  "outcome": "ok"
+ },
+ {
+  "label": "GEMINI_API_KEY_9",
+  "length": 53,
+  "sha256_8": "686771b9",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:41Z",
+  "http": 200,
+  "outcome": "ok"
+ },
+ {
+  "label": "GEMINI_API_KEY_10",
+  "length": 53,
+  "sha256_8": "e2dd7393",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:43Z",
+  "http": 200,
+  "outcome": "ok"
+ },
+ {
+  "label": "GEMINI_API_KEY_11",
+  "length": 53,
+  "sha256_8": "5b17f241",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:44Z",
+  "http": 200,
+  "outcome": "ok"
+ },
+ {
+  "label": "GEMINI_API_KEY_12",
+  "length": 53,
+  "sha256_8": "21841c72",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:45Z",
+  "http": 200,
+  "outcome": "ok"
+ },
+ {
+  "label": "GEMINI_API_KEY_13",
+  "length": 53,
+  "sha256_8": "c5f4a248",
+  "model": "gemini-3.5-flash-lite",
+  "at_utc": "2026-12-28T08:00:46Z",
+  "http": 200,
+  "outcome": "ok"
+ }
+]
