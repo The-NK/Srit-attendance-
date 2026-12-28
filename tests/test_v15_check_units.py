@@ -41,6 +41,27 @@ class CheckUnitTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, r"TIsoLimit = 2.0 s"):
             analysis_chain.solve(spec)
 
+    def test_a_value_equal_to_its_limit_within_rounding_satisfies_inclusive_relations(self):
+        spec = {
+            "type": "chain",
+            "assumptions": "Two load shares on one tie.",
+            "inputs": {
+                "a": {"value": 0.1, "unit": "MPa", "meaning": "first stress share"},
+                "b": {"value": 0.2, "unit": "MPa", "meaning": "second stress share"},
+                "lim": {"value": 300000, "unit": "Pa", "meaning": "allowable stress"},
+            },
+            "steps": [{"symbol": "s", "label": "Combined stress", "expression": "a + b", "unit": "MPa"}],
+            "checks": [{"label": "Stress within the allowable limit", "left": "s", "right": "lim", "relation": "<="}],
+        }
+        self.assertTrue(analysis_chain.solve(copy.deepcopy(spec))["steps"])
+        for relation in (">=", "="):
+            spec["checks"][0]["relation"] = relation
+            self.assertTrue(analysis_chain.solve(copy.deepcopy(spec))["steps"])
+        for relation in ("<", ">"):
+            spec["checks"][0]["relation"] = relation
+            with self.assertRaisesRegex(ValueError, "consistency check failed"):
+                analysis_chain.solve(copy.deepcopy(spec))
+
     def test_dimensionless_mismatch_keeps_plain_message(self):
         spec = copy.deepcopy(SPEC)
         spec["checks"][0].update(left="TIso", right="m")

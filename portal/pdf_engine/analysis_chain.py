@@ -737,12 +737,14 @@ def solve_chain(spec):
                 b = float(right.to(left.units).to_base_units().magnitude)
         except Exception as exc:
             raise ValueError(_check_unit_hint(check, left, right, stated_values)) from exc
+        # Unit conversion leaves rounding noise, so a value equal to its limit satisfies <= and >=.
+        equal = math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-8)
         satisfied = {
-            "=": math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-8),
-            "<": a < b,
-            "<=": a <= b,
-            ">": a > b,
-            ">=": a >= b,
+            "=": equal,
+            "<": a < b and not equal,
+            "<=": a <= b or equal,
+            ">": a > b and not equal,
+            ">=": a >= b or equal,
         }[relation]
         if not satisfied:
             raise ValueError(
