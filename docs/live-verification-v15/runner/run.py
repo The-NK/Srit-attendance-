@@ -12,7 +12,7 @@ tmp.mkdir(exist_ok=True)
 os.environ.update(PORTAL_DATA_DIR=str(tmp), PORTAL_DB_PATH=str(tmp/"fixture.db"), ENABLE_STUDENT_TOOLS="true", PYTHONIOENCODING="utf-8")
 # Keep signatures valid when separate verification processes resume saved checkpoints.
 import secrets
-_secret_file = Path(r"C:\tmp\srit-v15\verification-session-secret")
+_secret_file = Path(r"C:\cursor\stores\self\srit-v15\verification-session-secret")
 if not os.environ.get("PORTAL_SESSION_SECRET") and not os.environ.get("ADMIN_SECRET"):
     if not _secret_file.exists():
         _secret_file.write_text(secrets.token_hex(32), encoding="utf8")

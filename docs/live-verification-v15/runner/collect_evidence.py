@@ -12,8 +12,8 @@ scratch = Path(r"C:\tmp\srit-v15")
 dest_root = repo / "docs" / "live-verification-v15"
 forbidden = [v for v in (
     os.environ.get("GEMINI_API_KEY", ""),
-    (scratch / "verification-session-secret").read_text(encoding="utf8").strip()
-    if (scratch / "verification-session-secret").exists() else "",
+    Path(r"C:\cursor\stores\self\srit-v15\verification-session-secret").read_text(encoding="utf8").strip()
+    if Path(r"C:\cursor\stores\self\srit-v15\verification-session-secret").exists() else "",
 ) if len(v) >= 16]
 
 
