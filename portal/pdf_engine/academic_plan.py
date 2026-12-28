@@ -221,6 +221,15 @@ def _norm(text):
     return " ".join(str(text or "").split()).casefold()
 
 
+def quotation_text(text):
+    """Normalize a source passage or a quotation from it for exact-excerpt matching.
+
+    Scanned passages break words across lines ("infla- tion"), so hyphens inside a word are
+    dropped on both sides, whichever way the quotation joins the word.
+    """
+    return re.sub(r"(?<=\w)[-\u00ad\u2010]\s*(?=\w)", "", _norm(text))
+
+
 def needs_truss(topic, disciplines):
     return bool(
         re.search(r"\btruss(?:es)?\b", topic, re.I)
@@ -311,7 +320,7 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
         quote = use.get("quote") or ""
         if (
             citation in available and isinstance(quote, str) and len(quote.strip()) >= 15
-            and _norm(quote) in _norm(available[citation]["passage"])
+            and quotation_text(quote) in quotation_text(available[citation]["passage"])
         ):
             source_use.append(dict(
                 citation=citation, relevant=True, use=_short(use.get("use")), quote=quote.strip()

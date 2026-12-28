@@ -10,7 +10,7 @@ from portal.claim_checks import (
     _FILLER, claim_issues, concept_tokens, duplicate_label, sentences, similarity,
 )
 from . import analysis_chain, checkpoints, evidence
-from .academic_plan import RecoverableAcademicError
+from .academic_plan import RecoverableAcademicError, quotation_text
 
 logger = logging.getLogger(__name__)
 
@@ -198,7 +198,7 @@ def _norm(text):
 
 def _quote_matches(quote, passage):
     """Accept exact contiguous quotations or exact ordered fragments separated by ellipses."""
-    quote, passage = _norm(quote), _norm(passage)
+    quote, passage = quotation_text(quote), quotation_text(passage)
     if quote in passage:
         return True
     # A leading or trailing ellipsis only marks where the excerpt was cut.
