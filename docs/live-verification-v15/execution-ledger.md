@@ -19,9 +19,34 @@ Keys appear only by environment label and an 8-character SHA-256 fingerprint. No
 - Project grouping: the API exposes no project identifier on success, and the 429 carries none either. `GEMINI_API_KEY` is in a different project from keys 1–7, because they succeeded on the same per-project, per-model quota while it was exhausted. Whether keys 1–7 shared projects was unknown at inventory time; run42 later showed all eight keys are in different projects (see run42 below).
 - Remaining quota cannot be read from the API. Free-tier limits observed: 500 requests a day for `gemini-3.5-flash-lite`, and 20 a day for `gemini-3-flash-preview`, `gemini-3.8-flash` and `gemini-helium`, each per project and model.
 
+## Key inventory — 28 Dec 08:00 UTC, after the daily reset (14 keys, one minimal request each, `gemini-3.5-flash-lite`)
+
+Keys are discovered from `GEMINI_API_KEY`, `GOOGLE_API_KEY`, `GEMINI_API_KEYS` and any `GEMINI_API_KEY_<n>` (`ddc8b7c`). Details are in `key-inventory-2026-12-28T0800Z.json`.
+
+| Label | Length | SHA-256 (8) | HTTP |
+| --- | --- | --- | --- |
+| `GEMINI_API_KEY` | 53 | 466175d3 | 200 |
+| `GEMINI_API_KEY_1` | 53 | 05680534 | 200 |
+| `GEMINI_API_KEY_2` | 53 | 5ee8d98a | 200 |
+| `GEMINI_API_KEY_3` | 53 | 044cc0f0 | 200 |
+| `GEMINI_API_KEY_4` | 53 | 8384caac | 200 |
+| `GEMINI_API_KEY_5` | 53 | 54840101 | 200 |
+| `GEMINI_API_KEY_6` | 53 | 3783a7f1 | 200 |
+| `GEMINI_API_KEY_7` | 53 | dcc3aa10 | 200 |
+| `GEMINI_API_KEY_8` | 53 | 09161122 | 200 |
+| `GEMINI_API_KEY_9` | 53 | 686771b9 | 200 |
+| `GEMINI_API_KEY_10` | 53 | e2dd7393 | 200 |
+| `GEMINI_API_KEY_11` | 53 | 5b17f241 | 200 |
+| `GEMINI_API_KEY_12` | 53 | 21841c72 | 200 |
+| `GEMINI_API_KEY_13` | 53 | c5f4a248 | 200 |
+
+All 14 values are distinct. Whether keys 8–13 share projects with each other or with keys 0–7 is not established; the router treats a daily 429 as exhausting only that key's project for that model.
+
 ## Failover
 
-`portal/gemini_router.py` (`ac94e1e`):
+From `c3fd49e`, the router classifies each failure as a rate limit, daily quota, credential error, model unavailability or overload, and keeps separate health per key and per model. A daily 429 pauses that key for that model until the next 00:00 Pacific reset. A model 503 cools only that model (60, 120 and then 300 s) and defers it while another model is healthy. The model order is `gemini-helium`, `gemini-3.8-flash`, `gemini-3.5-flash-lite`, `gemini-3-flash-preview`, then the remaining flash models, so after a 503 from the first two most calls are served by `gemini-3.5-flash-lite`. At most four key switches are made per request.
+
+Earlier behaviour, `portal/gemini_router.py` (`ac94e1e`):
 - A 429, 401 or 403 pauses only that key for that model, for the retry delay the API gives (3600 s for 401 and 403).
 - The router moves to the next ready key, and cools the model only when every key is paused.
 - Logs name keys by fingerprint.
@@ -96,3 +121,52 @@ The run started at 22:57. Each case resumed from its saved stages. Fixes listed 
 | b21-newton | 503 | 114.5 | Gemini 503 and read timeouts in the last recovery step | rerun |
 
 API calls in run43 by key label: `GEMINI_API_KEY` 23, `_1` 48, `_2` 37, `_3` 42, `_4` 34, `_5` 30, `_6` 34, `_7` 34. `gemini-3-flash-preview` returned 429 (daily) on all eight keys. The other models served the run with many 503 "high demand" responses and read timeouts, retried with bounded backoff of 4–60 s.
+
+### runs 44–49 — the 14 open benchmark cases, resumed from saved stages (14 keys)
+
+Each run resumed every case from its saved checkpoints; a retry continues from the preserved review draft. Every listed fix has a regression test on a different subject. b16 (accepted in run42) was reopened because its illustrative analysis added a bias term to a variance (`cvvar = sigma2 / v + biasapprox`); the formula check from `5e8247f` rejects that step.
+
+| Run | Commit | Case | HTTP | Seconds | Failure reason | Fix |
+| --- | --- | --- | --- | --- | --- | --- |
+| run44 | `ddc8b7c` | b01-rainwater | 503 | 107.3 | Repeated derivation sentence (4.1); citation not supporting a methodology claim | `9626510`; rerun |
+| run44 | `ddc8b7c` | b02-powerfactor | 200 | 78.2 | Accepted | — |
+| run44 | `ddc8b7c` | b04-inflation | 503 | 72.1 | Review incomplete: citation verdict missing for block 1.2 | `6f9256e` |
+| run44 | `ddc8b7c` | b05-memory | 503 | 123.5 | Review: delay and recency direction; a methodology citation | rerun |
+| run44 | `ddc8b7c` | b06-microplastics | 200 | 57.8 | Accepted | — |
+| run44 | `ddc8b7c` | b07-antibiotics | 503 | 31.4 | Prose repeated the elimination-rate derivation | `9626510` |
+| run44 | `ddc8b7c` | b08-spring | 200 | 74.8 | Accepted | — |
+| run44 | `ddc8b7c` | b10-photoelectric | 503 | 5.3 | J/C against eV | `d4970e0` |
+| run44 | `ddc8b7c` | b11-irrigation | 200 | 18.7 | Accepted | — |
+| run44 | `ddc8b7c` | b12-narayan | 503 | 158.9 | Review: source [2] applied to Narayan, which it does not discuss | rerun |
+| run44 | `ddc8b7c` | b13-tunnelling | 503 | 12.8 | Measured-claim check applied to a whole block, not the sentence with the figure | `efd4b62` |
+| run44 | `ddc8b7c` | b18-rcfilter | 503 | 39.7 | Review: attenuation in dB and an inconsistent abstract | `6146c41` |
+| run44 | `ddc8b7c` | b20-monsoon | 200 | 64.3 | Accepted (IOD, El Niño and La Niña directions now correct) | — |
+| run44 | `ddc8b7c` | b21-newton | 200 | 235.5 | Accepted | — |
+| run45 | `9626510` | b04-inflation | 200 | 20.0 | Accepted | — |
+| run45 | `9626510` | b07-antibiotics | 503 | 109.3 | Review: source 1 reports antibiotic failure, not resistance | rerun |
+| run45 | `9626510` | b10-photoelectric | 503 | 13.6 | Physical-constant input rejected as over the input cap | `6b45126` |
+| run46 | `efd4b62` | b10-photoelectric | 503 | 54.4 | A wavelength conversion factor applied twice (Hz/nm/s) | `b0bfbc1` |
+| run46 | `efd4b62` | b13-tunnelling | 503 | 96.0 | Citations to fringe sources (a "divine axioms" theory and an "acoustic-fluidic vacuum") | `5e8247f`, `6ca1bf1` |
+| run46 | `efd4b62` | b18-rcfilter | 503 | 48.5 | Review: DC behaviour of the shunt capacitor; repair rejected for "1000 hz" | `b0bfbc1`; rerun |
+| run46 | `efd4b62` | b05-memory | 200 | 77.5 | Accepted | — |
+| run46 | `efd4b62` | b07-antibiotics | 503 | 33.7 | Review: an Objectives citation | rerun |
+| run46 | `efd4b62` | b12-narayan | 200 | 23.8 | Accepted | — |
+| run46 | `efd4b62` | b01-rainwater | 503 | 25.8 | Protected analysis restated the inputs | `b0bfbc1` |
+| run47 | `5e8247f` | b18-rcfilter | 200 | 105.1 | Accepted | — |
+| run47 | `5e8247f` | b01-rainwater | 503 | 144.0 | Formula check rebuilt a storage step (5% of harvest); review: an Abstract citation | rerun |
+| run47 | `5e8247f` | b13-tunnelling | 503 | 120.5 | Saved plan predated the credibility check, so the fringe sources stayed cited | `6ca1bf1` |
+| run47 | `5e8247f` | b10-photoelectric | 503 | 32.5 | Formula check treated values as bare numbers and rejected correct eV steps | `6ca1bf1` |
+| run47 | `5e8247f` | b07-antibiotics | 503 | 92.3 | Review: Summary citation; abstracts cited for DOT and DDD metrics | rerun |
+| run47 | `5e8247f` | b16-overfitting | 503 | 14.8 | Formula check rejected `cvvar`; the rebuilt code used `_`, rejected without naming it | `6ca1bf1` |
+| run48 | `6ca1bf1` | b10-photoelectric | 503 | 65.6 | Stale saved formula verdict; printed substitution `/ 400` for 400 nm | `38c335c` |
+| run48 | `6ca1bf1` | b16-overfitting | 503 | 82.1 | Formula check rejected a standard-error step (correct); review: a Conclusion citation | rerun |
+| run48 | `6ca1bf1` | b13-tunnelling | 200 | 187.0 | Accepted; sources [2] and [3] excluded as not credible | — |
+| run48 | `6ca1bf1` | b01-rainwater | 200 | 54.9 | Accepted | — |
+| run48 | `6ca1bf1` | b07-antibiotics | 503 | 234.8 | Review: Summary citation; a citation on the report's own future work | rerun |
+| run49 | `38c335c` | b10-photoelectric | 200 | 152.1 | Accepted | — |
+| run49 | `38c335c` | b16-overfitting | 503 | 22.0 | Review: a LOOCV claim joined to another model's "higher variance" result from source [3] | open |
+| run49 | `38c335c` | b07-antibiotics | 200 | 224.9 | Accepted | — |
+
+Results: run44 6/14, run45 1/3, run46 2/7, run47 1/6, run48 2/5, run49 2/3. Of the 14 cases open after run43 plus the reopened b16, 14/15 are accepted; with the eight accepted earlier, **22/23 benchmark cases are accepted**, and b16 is open.
+
+Most calls in runs 46–49 were served by `gemini-3.5-flash-lite` (500 requests a day per project) after 503 "high demand" responses from `gemini-helium` and `gemini-3.8-flash`, as the model order intends. After the 08:00 UTC reset, `gemini-3-flash-preview` returned a daily-quota 429 on all 14 keys between 00:56 and 01:14 VM time, after only 5–15 successful calls per key (156 in total). Either the free-tier preview limit is now below 20 a day, failed requests count toward it, or some of the new keys share projects; the logs cannot tell these apart. The router paused only that model on each key until the reset, and the other models continued. Per-minute 429s on `gemini-helium`, `gemini-3.8-flash` and `gemini-3.5-flash-lite` (five keys each) cleared after their retry delays. Per-key counts are in `execution-ledger.json`.
