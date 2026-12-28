@@ -738,7 +738,8 @@ def solve_chain(spec):
         except Exception as exc:
             raise ValueError(_check_unit_hint(check, left, right, stated_values)) from exc
         # Unit conversion leaves rounding noise, so a value equal to its limit satisfies <= and >=.
-        equal = math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-8)
+        # SI magnitudes can be tiny (1e-19 J), so the tolerance must stay relative.
+        equal = math.isclose(a, b, rel_tol=1e-6)
         satisfied = {
             "=": equal,
             "<": a < b and not equal,
