@@ -36,7 +36,7 @@ GLYPH_MAP = str.maketrans(
         "ᵣ": "r", "ₜ": "t", "ᵤ": "u", "ᵥ": "v", "ₕ": "h", "ₗ": "l", "ₚ": "p", "ₛ": "s", "ⁱ": "i",
         "₊": "+", "₋": "-", "₌": "=", "₍": "(", "₎": ")",
         "⁰": "0", "⁺": "+", "⁻": "-", "⁼": "=", "⁽": "(", "⁾": ")",
-        "∏": "Π", "∙": "·", "⋅": "·", "∗": "*", "⇒": "=>", "⇐": "<=",
+        "∏": "Π", "∙": "·", "⋅": "·", "∗": "*", "⇒": "=>", "⇐": "<=", "₹": "Rs. ",
         "↦": "→", "⟶": "→", "⟵": "←", "⟷": "↔", "⟹": "=>", "⟺": "<=>", "≅": "≈", "≃": "≈",
         "∀": "for all ", "∃": "exists ", "∄": "not exists ", "∅": "empty set",
         "∋": " contains ", "∌": " not contains ",
@@ -229,6 +229,8 @@ def normalize_math_and_prose(
     )
     s = re.sub(r"\b(arg\s*max|arg\s*min|max|min)_([A-Za-z0-9']+)\b", r"\1(\2)", s)
     s = _SUPERSCRIPT_RUN.sub(_superscripts, s)
+    # The bundled fonts have no rupee sign; the space keeps the amount visible to the number checks.
+    s = re.sub(r"₹\s*", "Rs. ", s)
     s = s.translate(GLYPH_MAP)
     if "://" not in s:
         # Typeset common unit powers without changing code or URLs.
