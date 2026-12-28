@@ -83,6 +83,34 @@ def test_incomplete_technical_answer_fails_closed():
         asyncio.run(independent_review.enforce(report_plan(), D, call))
 
 
+@pytest.mark.parametrize("row, expected", [
+    ({"correct": False}, False),
+    ({"correct": "false"}, False),
+    ({"correct": "True"}, True),
+    ({"evidence": "always faster", "reason": "Objects fall at the same rate in a vacuum."}, False),
+    ({"evidence": "", "reason": ""}, True),
+    ({"evidence": "always faster", "reason": ""}, None),
+    ({"correct": "maybe"}, None),
+])
+def test_verdicts_are_read_from_booleans_or_explanations(row, expected):
+    assert independent_review._technical_verdict(row) is expected
+
+
+def test_omitted_booleans_still_produce_findings():
+    plan = report_plan()
+    plan["body"][1][2][1][1] = WRONG
+
+    async def call(prompt, payload):
+        return {"results": [
+            dict(id=s["id"], evidence="", reason="") if "single impression" not in s["text"]
+            else dict(id=s["id"], evidence="wore out after a single impression", reason="Type was reused.")
+            for s in payload["statements"]
+        ]}
+
+    [finding] = asyncio.run(independent_review.technical_findings(plan, D, call))
+    assert (finding["block"], finding["message"]) == ("2.1", "Type was reused.")
+
+
 def test_server_verified_results_accompany_the_statements():
     payloads = []
 
