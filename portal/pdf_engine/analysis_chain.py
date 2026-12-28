@@ -12,7 +12,8 @@ _FUNCTIONS = {"exp", "ln", "log", "log2", "log10", "sqrt", "sin", "cos", "tan", 
 
 
 def fmt(value):
-    if abs(value) < 1e-10:
+    # Physical constants and SI results can be far below 1e-10 (1.602e-19 J); only exact zero prints as 0.
+    if value == 0:
         return "0"
     # Plain large integers are checked to the nearest whole number, so retain every integer digit.
     if 100000 <= abs(value) < 1e9:
@@ -320,6 +321,21 @@ def _stated_arithmetic(expression, stated, unit):
         return None
 
 
+def _cancels(expression, values, unit, value):
+    """A top-level sum or difference whose terms cancel to floating-point noise is exactly zero."""
+    try:
+        node = ast.parse(evaluate_text(expression), mode="eval").body
+        if not (isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub))):
+            return False
+        terms = [
+            abs(float(evaluate(ast.unparse(side), values).to(unit).magnitude))
+            for side in (node.left, node.right)
+        ]
+    except Exception:
+        return False
+    return abs(value) <= 1e-12 * max(terms)
+
+
 _NAMED_DIMENSIONS = (
     ("time", "s"), ("length", "m"), ("mass", "kg"), ("electric charge", "C"), ("area", "m^2"),
     ("volume", "m^3"), ("speed", "m/s"), ("force", "N"), ("energy", "J"), ("power", "W"),
@@ -427,6 +443,8 @@ def solve_chain(spec):
             ) from exc
         if not math.isfinite(value) or abs(value) > 1e15:
             raise ValueError("Analysis result is outside the supported range")
+        if value and _cancels(expression, values, unit, value):
+            value = 0.0
         factors = _bare_factors(expression)
         stated = _stated_arithmetic(expression, stated_values, unit) if factors else None
         if stated is not None and not math.isclose(stated, value, rel_tol=1e-6, abs_tol=1e-12):
@@ -707,6 +725,7 @@ def solve_truss(spec):
     )
     if residual > 1e-6:
         raise ValueError("Truss joint equilibrium verification failed")
+    solution = [0.0 if abs(x) < 1e-8 else x for x in solution]
 
     coordinates = ", ".join(f"{name} ({fmt(n['x'])}, {fmt(n['y'])})" for name, n in nodes.items())
     supports = ", ".join(

@@ -390,7 +390,10 @@ class _Skip(Exception):
     pass
 
 
-_RHS_RE = re.compile(r"(?:=|≈|~)\s*(?P<rhs>(?:[+\-−–]\s*)?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?P<tail>\s*[%°]?)")
+_RHS_RE = re.compile(
+    r"(?:=|≈|~)\s*(?P<rhs>(?:[+\-−–]\s*)?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][+-]?\d{1,3}(?![\w.]))?)"
+    r"(?P<tail>\s*[%°]?)"
+)
 _OPS = "+-−–×*/÷^"
 _SAFE_FUNCS = {"sin", "cos", "tan", "arctan", "atan", "sqrt", "ln", "log2", "log10", "exp", "deg"}
 
@@ -619,8 +622,10 @@ def check_inline_arithmetic(text: Any) -> list[str]:
                 errors.append(f'Arithmetic mismatch: "{lhs.strip()} = {rhs_s}" (calculated {dec_val}).')
         elif flt_val is not None:
             stated = float(rhs_norm)
-            decimals = len(rhs_norm.split(".")[1]) if "." in rhs_norm else 0
-            if abs(flt_val - stated) > 0.5 * 10 ** (-decimals) * (1 + 1e-9) + 1e-12:
+            # The last printed digit sets the tolerance, including for 1.602e-19.
+            exponent = Decimal(rhs_norm).as_tuple().exponent
+            decimals = -exponent if isinstance(exponent, int) else 0
+            if abs(flt_val - stated) > 0.5 * 10 ** (-decimals) * (1 + 1e-9) + min(1e-12, abs(stated) * 1e-12):
                 exact_str = f"{flt_val:.{max(decimals, 2)}f}" if abs(flt_val) >= 1e-3 else f"{flt_val:.{max(decimals, 3) + 1}g}"
                 errors.append(f'Arithmetic mismatch: "{lhs.strip()} = {rhs_s}" (exact value is {exact_str}).')
     return errors
