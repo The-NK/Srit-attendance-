@@ -19,6 +19,13 @@ def registry():
     reg.define("volt_ampere_reactive = volt_ampere = var = VAr = VAR")
     reg.define("volt_ampere_hour = volt_ampere * hour = VAh")
     reg.define("volt_ampere_reactive_hour = volt_ampere_reactive * hour = varh = VArh = VARh")
+    # Each currency is its own dimension, so amounts in different currencies never combine.
+    reg.define("rupee = [currency_inr] = INR = Rs")
+    reg.define("us_dollar = [currency_usd] = USD")
+    reg.define("euro = [currency_eur] = EUR")
+    reg.define("pound_sterling = [currency_gbp] = GBP")
+    # A counted unit of stock or output; without this, pint reads "unit" as micro-nit.
+    reg.define("unit = 1 = units")
     return reg
 
 
