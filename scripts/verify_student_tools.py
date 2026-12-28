@@ -31,10 +31,11 @@ def run(root, live):
     root.mkdir(parents=True, exist_ok=True)
     results = {}
 
+    from portal.ai_provider import _get_gemini_api_keys
+
     def save(name, value):
         text = json.dumps(value, ensure_ascii=False, indent=2)
-        for env in ("GEMINI_API_KEY", "OPENAI_API_KEY"):
-            secret = os.environ.get(env)
+        for secret in [*_get_gemini_api_keys(), os.environ.get("OPENAI_API_KEY", "").strip()]:
             if secret:
                 text = text.replace(secret, "[REDACTED]")
         (root / name).write_text(text, encoding="utf-8")

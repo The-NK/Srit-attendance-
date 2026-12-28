@@ -10,6 +10,14 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+PROVIDER_KEY_VARIABLES = (
+    "GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS", "OPENAI_API_KEY",
+    *(f"GEMINI_API_KEY_{i}" for i in range(1, 11)),
+)
+# Tests must never reach a live provider, whichever key variables the machine defines.
+for _name in PROVIDER_KEY_VARIABLES:
+    os.environ.pop(_name, None)
+
 
 @pytest.fixture(scope="session")
 def isolated_portal_env(tmp_path_factory):
@@ -20,8 +28,8 @@ def isolated_portal_env(tmp_path_factory):
     os.environ["ADMIN_SECRET"] = "test-author-secret-2026"
     os.environ["PORTAL_SESSION_SECRET"] = "test-portal-signing-secret-2026"
     os.environ["ENABLE_STUDENT_TOOLS"] = "true"
-    os.environ.pop("GEMINI_API_KEY", None)
-    os.environ.pop("OPENAI_API_KEY", None)
+    for name in PROVIDER_KEY_VARIABLES:
+        os.environ.pop(name, None)
 
     import portal.db as pdb
 

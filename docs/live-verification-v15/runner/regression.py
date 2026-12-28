@@ -5,7 +5,7 @@ repo = Path(sys.argv[1])
 out = Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 env = dict(os.environ)
-for k in ("GEMINI_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEYS"):
+for k in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEYS", *(f"GEMINI_API_KEY_{i}" for i in range(1, 11))):
     env.pop(k, None)
 env["PYTHONIOENCODING"] = "utf-8"
 commands = [
