@@ -17,11 +17,13 @@ from portal.pdf_engine.library_content import case_example, chapters, h, mini_ex
 from portal.pdf_engine.quality_gate import (
     DANGLING_ENDS as _QG_DANGLING_ENDS,
     GLYPH_MAP as _GLYPH_MAP,
+    LATEX_FRACTION,
     check_clean,
     check_complete_phrase,
     check_topic_relevance,
     code_markup_artifact,
     ensure_sentence,
+    latex_fraction,
     merge_citations,
     normalize_math_and_prose,
     strip_citations,
@@ -36,12 +38,21 @@ from .claim_recovery import verify_generated
 
 logger = logging.getLogger(__name__)
 
+# Raise when text normalization changes, so a resumed job rebuilds its saved plan from cached responses.
+TEXT_VERSION = 2
 
-_LATEX_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+
+def saved_text_issue(plan: Any) -> str:
+    if isinstance(plan, dict) and plan.get("textVersion") == TEXT_VERSION:
+        return ""
+    return "The saved plan was written with an earlier text normalization."
+
+
+_LATEX_REPLACEMENTS: tuple[tuple[str, Any], ...] = (
     (r"\\?sum_\{([^}]+)\}", r"Σ(\1)"),
     (r"\\?prod_\{([^}]+)\}", r"Π(\1)"),
     (r"\\?int_\{([^}]+)\}\^\{([^}]+)\}", r"∫(\1 to \2)"),
-    (r"\\?frac\{([^{}]+)\}\{([^{}]+)\}", r"(\1/\2)"),
+    (LATEX_FRACTION, latex_fraction),
     (r"\\?sqrt\{([^{}]+)\}", r"√(\1)"),
     (r"\\times\b", "×"),
     (r"\\div\b", "÷"),
@@ -3301,6 +3312,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             )
         }
     plan["quantityPolicy"] = 2
+    plan["textVersion"] = TEXT_VERSION
     plan["evidenceContract"] = evidence_contract.seal(subject_contract)
     plan["evidenceLedger"] = evidence_contract.build_ledger(plan, d, subject_contract)
     missing_evidence = [name for name, present in plan["evidenceLedger"]["coverage"].items() if not present]

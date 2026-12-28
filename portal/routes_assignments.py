@@ -1794,8 +1794,10 @@ async def _render_impl(
                         validate_plan_tables(saved_plan, saved_plan["academicPlan"].get("analysis"))
                         from .pdf_engine.academic_plan import saved_plan_issue, stale_analysis_issue
 
-                        from .pdf_engine.planner import repeated_chapter_title
+                        from .pdf_engine.planner import repeated_chapter_title, saved_text_issue
 
+                        if saved_text_issue(saved_plan):
+                            raise ValueError(saved_text_issue(saved_plan))
                         repeated_title = repeated_chapter_title(saved_plan.get("body"))
                         if repeated_title:
                             raise ValueError(f"Two chapters of the saved plan are titled {repeated_title}.")

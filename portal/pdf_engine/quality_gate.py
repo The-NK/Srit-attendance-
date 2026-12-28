@@ -149,6 +149,19 @@ def strip_citations(s: str) -> str:
     return re.sub(rf"\s*{_CIT_GROUP}", "", s)
 
 
+LATEX_FRACTION = r"\\?frac\{([^{}]+)\}\{([^{}]+)\}"
+
+
+def latex_fraction(match: re.Match[str]) -> str:
+    """Write \\frac{A}{B} inline, grouping a compound numerator or denominator: 1/(1 + jωRC)."""
+
+    def group(part: str) -> str:
+        part = part.strip()
+        return part if re.fullmatch(r"[\w.\\]+(?:\^[\w.]+)?|\([^()]*\)", part) else f"({part})"
+
+    return f"({group(match[1])}/{group(match[2])})"
+
+
 def normalize_math_and_prose(
     text: Any,
     *,
@@ -166,7 +179,7 @@ def normalize_math_and_prose(
     s = re.sub(r"\\?max_\{([^}]+)\}", r"max(\1)", s)
     s = re.sub(r"\\?min_\{([^}]+)\}", r"min(\1)", s)
     s = re.sub(r"\\?int_\{([^}]+)\}\^\{([^}]+)\}", r"∫(\1 to \2)", s)
-    s = re.sub(r"\\?frac\{([^{}]+)\}\{([^{}]+)\}", r"(\1/\2)", s)
+    s = re.sub(LATEX_FRACTION, latex_fraction, s)
     s = re.sub(r"\\?sqrt\{([^{}]+)\}", r"√(\1)", s)
     s = re.sub(r"\\(?:text|mathrm|mathbf|mathit)\{([^{}]+)\}", r"\1", s)
     for name, rep in _BACKSLASH_TOKENS:
