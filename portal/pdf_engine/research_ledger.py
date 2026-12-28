@@ -10,6 +10,8 @@ import httpx
 
 from .research import _centuries, _stem, clean_text, terms
 
+# Saved research holding an archival text from an older selection rule is rebuilt; raise when the rule changes.
+ARCHIVE_CHECK = 2
 
 def normalize(text):
     text = unicodedata.normalize("NFKC", clean_text(text)).casefold()
@@ -287,13 +289,17 @@ def bibliography(entry):
 
 
 def saved_research_issue(record):
-    """Describe a saved research record whose formatted references no longer fit the printable width."""
+    """Describe a saved research record that the current reference width or archive selection would reject."""
     from .quality_gate import REFERENCE_WIDTH
 
     for citation, url in (record or {}).get("sources") or []:
         reference = f"{citation}  {url}" if url else str(citation)
         if len(reference) > REFERENCE_WIDTH:
             return f"A saved reference has {len(reference)} characters; the printable width is {REFERENCE_WIDTH}."
+    if (record or {}).get("archiveCheck") != ARCHIVE_CHECK and any(
+        isinstance(e, dict) and e.get("type") == "archival text" for e in (record or {}).get("entries") or []
+    ):
+        return "The saved research includes an archival text selected before the current topic-phrase check."
     return ""
 
 
@@ -745,6 +751,7 @@ async def build(d, sources, reading, disciplines):
         entries=retained,
         excluded=excluded,
         limitations=limitations,
+        archiveCheck=ARCHIVE_CHECK,
     )
 
 

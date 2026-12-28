@@ -168,6 +168,14 @@ class ArchiveRelevanceTests(unittest.TestCase):
 
                 self.assertEqual(bool(asyncio.run(run())), accepted)
 
+    def test_saved_research_with_an_archive_from_an_older_rule_is_rebuilt(self):
+        archive = {"type": "archival text", "title": "Industrial towns of Lancashire"}
+        article = {"type": "article", "title": "Cotton mills of Lancashire"}
+        self.assertIn("archival text", research_ledger.saved_research_issue({"entries": [article, archive]}))
+        current = {"entries": [article, archive], "archiveCheck": research_ledger.ARCHIVE_CHECK}
+        self.assertEqual(research_ledger.saved_research_issue(current), "")
+        self.assertEqual(research_ledger.saved_research_issue({"entries": [article]}), "")
+
 
 class CalculationDisplayTests(unittest.TestCase):
     def test_correct_rounding_of_calculated_values(self):
