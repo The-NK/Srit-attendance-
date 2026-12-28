@@ -1,0 +1,2252 @@
+{
+  "b07-antibiotics-modern": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 93.2,
+      "3": 91.1,
+      "4": 91.4,
+      "5": 93.6,
+      "6": 93.1,
+      "7": 90.7,
+      "8": 91.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 32.13,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.23,
+        "band_coverage_pct": 76.04,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.05,
+        "band_coverage_pct": 57.49,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.37,
+        "band_coverage_pct": 54.87,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.57,
+        "band_coverage_pct": 75.4,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 93.11,
+        "band_coverage_pct": 61.56,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 59.89,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.01,
+        "band_coverage_pct": 55.15,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 3.06,
+        "band_coverage_pct": 3.06,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 38.19,
+        "largest_internal_gap_pt": 252.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "1 figures have captions and consistent structures."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 3 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: laws."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.5,
+          "status": "assessed",
+          "findings": [
+            "16 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.36,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 90.74,
+        "ordinary_body_avg_span_pct": 92.18,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 9,
+      "totalSections": 9,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Antibiotic resistance represents a significant global health threat, driven by the irrational use of antimicrobial agents and a widespread failure to adhere to standardized treatment guidelines [1, 2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The escalating prevalence of antibiotic-resistant organisms stems from a combination of natural selection and human factors, including over-prescription, incorrect diagnoses, and the widespread use of antibiotics in veterinary medicine [1, 2]."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "citation placement",
+              "severity": "major",
+              "message": "Citation [3] is attached to a statement about this report's own aims, synthesis, method or limitations, which no source can establish. Attach each citation to the sourced statement it supports, or remove it.",
+              "evidence": "Future validation will necessitate prospective multi-center clinical trials to assess how algorithmic stewardship models perform in diverse hospital environments with varying endemic pathogen profiles [3]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "structured stewardship interventions, which include leadership commitment, prospective audits, and rapid diagnostic testing, are critical for improving patient recovery and reducing healthcare costs"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The stewardship framework prioritizes the responsible use of antibiotics to achieve favorable clinical results"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Monitoring mechanisms such as clinical audits and adherence tracking are employed to evaluate prescribing trends"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is identified as a core element of stewardship"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The escalating prevalence of antibiotic-resistant organisms stems from a combination of natural selection and human factors, including over-prescription, incorrect diagnoses, and the widespread use of antibiotics in human and veterinary medicine"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "To address this, hospitals implement stewardship frameworks that aim to optimize infection treatment while minimizing adverse effects and resistance selection"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Effective stewardship requires a multidisciplinary approach involving leadership, designated pharmacists, and nursing staff to monitor and track drug administration"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a clear summary of the seminar report, its objectives, and the methodology employed, accurately reflecting the scope of the document.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Antibiotic resistance represents a significant global health threat, driven by factors such as the irrational use of antimicrobial agents and failure to adhere to standardized treatment guidelines [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Antibiotic resistance is rising at a high rate in all regions of the world, with the main cause of it being the irrational use of the antibiotics... The underlying factor is that standard treatment guidelines are not mostly followed to treat infections."
+            },
+            {
+              "block": "1.0",
+              "claim": "Antibiotic resistance represents a significant global health threat, driven by factors such as the irrational use of antimicrobial agents and failure to adhere to standardized treatment guidelines [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Antibiotic resistance poses a significant global health threat, with millions of deaths annually attributed to resistant infections."
+            },
+            {
+              "block": "1.1",
+              "claim": "The findings suggest that hospital-based antimicrobial stewardship programs, which may involve leadership commitment, auditing, and rapid diagnostic testing, are proposed strategies for addressing treatment outcomes and resource utilization [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking. Key strategies include... rapid diagnostic testing"
+            },
+            {
+              "block": "1.1",
+              "claim": "The findings suggest that hospital-based antimicrobial stewardship programs, which may involve leadership commitment, auditing, and rapid diagnostic testing, are proposed strategies for addressing treatment outcomes and resource utilization [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives section correctly outlines stewardship aims and references sources appropriately.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This section details the primary aims of hospital antibiotic stewardship programs, which are essential for addressing the rise in antimicrobial resistance.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "Stewardship efforts focus on optimizing the treatment of infections to improve patient outcomes, reduce resistance, and lower healthcare costs [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "These programs aim to optimize the treatment of infections, reduce resistance, and improve patient outcomes."
+            },
+            {
+              "block": "3.0",
+              "claim": "Stewardship efforts focus on optimizing the treatment of infections to improve patient outcomes, reduce resistance, and lower healthcare costs [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            },
+            {
+              "block": "3.0",
+              "claim": "While standardized treatment approaches are recognized as a strategy for curbing inappropriate broad-spectrum coverage, institutional protocols vary in implementation [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The underlying factor is that standard treatment guidelines are not mostly followed to treat infections."
+            },
+            {
+              "block": "3.0",
+              "claim": "While standardized treatment approaches are recognized as a strategy for curbing inappropriate broad-spectrum coverage, institutional protocols vary in implementation [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Key strategies include clinical guidelines, delayed prescribing, de-escalation therapy, rapid diagnostic testing, and antibiotic time-outs."
+            },
+            {
+              "block": "3.1",
+              "claim": "The stewardship framework encourages the use of antibiotics to achieve clinical results [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use."
+            },
+            {
+              "block": "3.1",
+              "claim": "Monitoring mechanisms such as clinical audits and adherence tracking are reported as approaches to evaluate prescribing trends [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking."
+            },
+            {
+              "block": "3.1",
+              "claim": "These activities provide institutional leaders with information regarding prescribing practices, which may inform educational initiatives intended to support antimicrobial stewardship [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            },
+            {
+              "block": "3.3",
+              "claim": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is noted as a element of stewardship [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking."
+            },
+            {
+              "block": "3.3",
+              "claim": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is noted as a element of stewardship [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            },
+            {
+              "block": "3.0",
+              "claim": "Stewardship efforts focus on optimizing the treatment of infections to improve patient outcomes, reduce resistance, and lower healthcare costs [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "These programs aim to optimize the treatment of infections, reduce resistance, and improve patient outcomes."
+            },
+            {
+              "block": "3.0",
+              "claim": "Stewardship efforts focus on optimizing the treatment of infections to improve patient outcomes, reduce resistance, and lower healthcare costs [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            },
+            {
+              "block": "3.0",
+              "claim": "While standardized treatment approaches are recognized as a strategy for curbing inappropriate broad-spectrum coverage, institutional protocols vary in implementation [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The underlying factor is that standard treatment guidelines are not mostly followed to treat infections."
+            },
+            {
+              "block": "3.0",
+              "claim": "While standardized treatment approaches are recognized as a strategy for curbing inappropriate broad-spectrum coverage, institutional protocols vary in implementation [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Key strategies include clinical guidelines"
+            },
+            {
+              "block": "3.1",
+              "claim": "The stewardship framework encourages the use of antibiotics to achieve clinical results [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use."
+            },
+            {
+              "block": "3.3",
+              "claim": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is noted as a element of stewardship [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking."
+            },
+            {
+              "block": "3.3",
+              "claim": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is noted as a element of stewardship [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The illustrative calculations are arithmetically correct based on the provided single-compartment parameters.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "Elimination rate constant: kElim = ln(2.0) / halfLife = ln(2.0) / 2 = 0.34657 1/h.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Initial peak concentration: peakConc = dose / vol = 1000 / 50 = 20 mg/L.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Time above MIC: effTime = ln(peakConc / targetMIC) / kElim = ln(20 / 4) / 0.34657 = 4.6439 h.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines the methodology and variables for the pharmacokinetic model, referencing the appropriate sources for stewardship frameworks.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The prevalence of antibiotic-resistant organisms is influenced by factors such as the use of antimicrobial agents in human and veterinary medicine, over-prescription, and diagnostic challenges [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Many studies have reinforced these findings and found that inappropriate prescription practices, frequent over-the-counter sale of antibiotics, widespread use of antibiotics in veterinary medicine, poorly functioning drug regulatory authority"
+            },
+            {
+              "block": "2.0",
+              "claim": "The prevalence of antibiotic-resistant organisms is influenced by factors such as the use of antimicrobial agents in human and veterinary medicine, over-prescription, and diagnostic challenges [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Antibiotic resistance poses a significant global health threat"
+            },
+            {
+              "block": "2.0",
+              "claim": "To address this, hospitals may implement stewardship frameworks that aim to optimize treatment [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use."
+            },
+            {
+              "block": "2.2",
+              "claim": "Stewardship frameworks often involve a multidisciplinary approach with leadership, pharmacists, and nursing staff to support monitoring [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach... Nurses play a pivotal role through education, monitoring, and infection control."
+            },
+            {
+              "block": "2.2",
+              "claim": "Stewardship frameworks often involve a multidisciplinary approach with leadership, pharmacists, and nursing staff to support monitoring [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Collaborative efforts among healthcare professionals from various disciplines are crucial for its successful implementation."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a necessary context for antibiotic resistance and introduces the illustrative model correctly, with all citations accurately supporting the text.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "Antibiotic resistance has evolved into one of the most pressing global health threats, driven largely by the irrational and excessive use of antimicrobial drugs in human medicine and veterinary practice [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Antibiotic resistance is rising at a high rate in all regions of the world, with the main cause of it being the irrational use of the antibiotics."
+            },
+            {
+              "block": "4.0",
+              "claim": "This clinical reality necessitates structured institutional interventions to ensure that available therapeutics are deployed judiciously without compromising patient recovery [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This escalating problem necessitates urgent and comprehensive strategies to ensure the judicious use of antibiotics, led by robust antibiotic stewardship programs (ASPs)."
+            },
+            {
+              "block": "4.0",
+              "claim": "This clinical reality necessitates structured institutional interventions to ensure that available therapeutics are deployed judiciously without compromising patient recovery [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Prioritizing and implementing comprehensive stewardship programs are necessary to combat antibiotic resistance and protect public health."
+            },
+            {
+              "block": "4.0",
+              "claim": "Antibiotic resistance has evolved into one of the most pressing global health threats, driven largely by the irrational and excessive use of antimicrobial drugs in human medicine and veterinary practice [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Antibiotic resistance is rising at a high rate in all regions of the world, with the main cause of it being the irrational use of the antibiotics... widespread use of antibiotics in veterinary medicine"
+            },
+            {
+              "block": "4.1",
+              "claim": "The resulting elimination rate constant of 0.34657 1/h yields an initial peak concentration of 20 mg/L, which maintains effective serum levels for approximately 4.6439 hours.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately synthesizes the report's findings, aligning with the described methodology.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "By coupling administrative oversight, prospective audit systems, and rapid diagnostic testing with mathematical dosing evaluations, healthcare institutions can systematically optimize therapeutic efficacy while suppressing the selective pressure driving resistance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis appropriately highlights the limitations of theoretical modeling in clinical practice and the need for future validation.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "Addressing operational barriers remains paramount for translating theoretical pharmacological principles into sustainable, routine bedside practices that safeguard public health and preserve the long-term clinical utility of essential antimicrobial therapies [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "These programs aim to optimize the treatment of infections, reduce resistance, and improve patient outcomes."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the clinical and economic advantages of ASPs, aligning with the provided sources.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Comprehensive hospital-based antibiotic stewardship programs (ASPs) provide a robust architecture for delivering substantial clinical and financial benefits by optimizing therapeutic efficacy and curbing the spread of resistant pathogens",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use. It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            },
+            {
+              "block": "5.1",
+              "claim": "In addition to direct patient recovery improvements, these programs generate significant economic advantages for healthcare systems by reducing waste and resource mismanagement",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            },
+            {
+              "block": "5.2",
+              "claim": "Furthermore, integrating rapid diagnostic testing into routine inpatient workflows accelerates the transition from empirical broad-spectrum therapy to targeted narrow-spectrum agents, a process known as de-escalation",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Key strategies include clinical guidelines, delayed prescribing, de-escalation therapy, rapid diagnostic testing, and antibiotic time-outs."
+            },
+            {
+              "block": "5.2",
+              "claim": "This proactive refinement minimizes selective pressure within hospital microbial ecosystems, thereby suppressing the emergence of multi-drug-resistant bacterial strains",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section appropriately analyzes institutional barriers and limitations of pharmacokinetic models in clinical settings.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "Despite proven clinical benefits, the implementation of hospital antibiotic stewardship programs encounters considerable institutional hurdles, resource constraints, and operational resistance",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "many studies have reinforced these findings and found that inappropriate prescription practices, frequent over-the-counter sale of antibiotics, widespread use of antibiotics in veterinary medicine, poorly functioning drug regulatory authority, and inefficient patient education system about antibiotic use are other causes of antimicrobial resistance in developing countries."
+            },
+            {
+              "block": "6.1",
+              "claim": "Institutional adoption is further impeded by inadequate financial investment, a shortage of dedicated clinical pharmacists, and poorly functioning drug regulatory authorities that fail to enforce quality standards",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Many studies have reinforced these findings and found that inappropriate prescription practices, frequent over-the-counter sale of antibiotics, widespread use of antibiotics in veterinary medicine, poorly functioning drug regulatory authority, and inefficient patient education system about antibiotic use are other causes of antimicrobial resistance in developing countries."
+            },
+            {
+              "block": "6.3",
+              "claim": "To overcome these barriers, institutions must pair administrative accountability with comprehensive educational outreach and robust tracking systems",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Antibiotic Stewardship in Pakistan: A solution to Antibiotic Resistance",
+          "authors": [],
+          "year": 2022,
+          "doi": "10.47883/jszmc.v13i2.224",
+          "url": "https://doi.org/10.47883/jszmc.v13i2.224",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Antibiotic resistance is rising at a high rate in all regions of the world, with the main cause of it being the irrational use of the antibiotics. Today it is one of the biggest health threats to the populations globally, and researchers have consistently raised their voices, which is based on sound evidence.1 As described, overuse of antibiotics is one of the causes of antibiotic resistance, however it can occur naturally occasionally. The underlying factor is that standard treatment guidelines are not mostly followed to treat infections. Additionally, incorrect diagnosis, wrong dose, lack of source control, poor qualities of the drugs, extended hospital stay, increasing prevalence of resistant organisms along with co-infections are other important causes of antibiotic failure.2 Many studies have reinforced these findings and found that inappropriate prescription practices, frequent over-the-counter sale of antibiotics, widespread use of antibiotics in veterinary medicine, poorly functioning drug regulatory authority, and inefficient patient education system about antibiotic use are other causes of antimicrobial resistance in developing countries.1,2 Considering this grave situation of the prevalence and factors associated with antibiotic resistance, stewardship regarding antibiotic use is an important strategy to overcome the bacterial resistance, irrational use of antibiotics, and prolonged hospital stay. Another important factor related to antibiotic resistance is that although the topic of antibiotics is usually taught in all medical colleges during undergraduate education in Pakistan, unfortunately components of antibiotic stewardship are missing in the curriculum of MBBS and allied health sciences. Whereas, in comparison with the developed countries like the United States and the United Kingdom, medical schools emphasize various components of antibiotic stewardship to their medical undergraduates. However even in their medical schools, the content of antibiotic stewardship is usually taught by lectures, and only a few medical schools teach antibiotic stewardship principles and make it part of the interprofessional curriculum. Antibiotic Stewardship practice is a very vast subject indeed and for undergraduate students, it needs to be tailored to the requirements of the community where it is going to be practiced. The core elements of antibiotic steward",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Antibiotic Stewardship: An Essential Approach to Combat Antibiotic Resistance",
+          "authors": [
+            "Dod",
+            "Singh"
+          ],
+          "year": 2024,
+          "doi": "10.47310/iarjhcp.2024.v0i401.006",
+          "url": "https://doi.org/10.47310/iarjhcp.2024.v0i401.006",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract: Antibiotic resistance poses a significant global health threat, with millions of deaths annually attributed to resistant infections. This escalating problem necessitates urgent and comprehensive strategies to ensure the judicious use of antibiotics, led by robust antibiotic stewardship programs (ASPs). These programs aim to optimize the treatment of infections, reduce resistance, and improve patient outcomes. ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking. Key strategies include clinical guidelines, delayed prescribing, de-escalation therapy, rapid diagnostic testing, and antibiotic time-outs. In primary care, ASPs emphasize education, decision support tools, and patient engagement. In ICUs, prospective audits, rapid diagnostics, and tailored therapy are critical. Nurses play a pivotal role through education, monitoring, and infection control. Future directions include the development of new antibiotics, global collaboration, enhanced surveillance, and integration of behavioral economics. Effective antibiotic stewardship is essential to preserving the efficacy of antibiotics and safeguarding public health.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Antibiotic Stewardship: A Key Strategy to Combat Antibiotic Resistance",
+          "authors": [
+            "Park"
+          ],
+          "year": 2023,
+          "doi": "10.3904/kjm.2023.98.4.151",
+          "url": "https://doi.org/10.3904/kjm.2023.98.4.151",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use. It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs. Collaborative efforts among healthcare professionals from various disciplines are crucial for its successful implementation. Recognizing value beyond immediate financial benefits is important. Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements. Prioritizing and implementing comprehensive stewardship programs are necessary to combat antibiotic resistance and protect public health.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "649aee9fbe0299b4eabd9bdc225edebdec92b4fbe9f88f51db059050fa3ad135",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b07-antibiotics-modern.docx",
+    "sha256": "19ccff30e8ed57a3c9203f2f65a07c5610de09d4a505570ed5dc4ce21f347541",
+    "bookmarks": 10,
+    "links": 3
+  },
+  "b07-antibiotics-classic": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 94.3,
+      "3": 92.6,
+      "4": 90.7,
+      "5": 92.9,
+      "6": 92.4,
+      "7": 93.0,
+      "8": 92.5
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 43.19,
+        "largest_internal_gap_pt": 172.2
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.33,
+        "band_coverage_pct": 75.89,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.63,
+        "band_coverage_pct": 55.86,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 90.72,
+        "band_coverage_pct": 53.29,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.88,
+        "band_coverage_pct": 73.48,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 92.43,
+        "band_coverage_pct": 59.86,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 92.98,
+        "band_coverage_pct": 58.22,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 92.55,
+        "band_coverage_pct": 53.56,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.33,
+        "band_coverage_pct": 2.33,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 37.04,
+        "largest_internal_gap_pt": 267.8
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "1 figures have captions and consistent structures."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 3 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: laws."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.5,
+          "status": "assessed",
+          "findings": [
+            "16 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.36,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 90.72,
+        "ordinary_body_avg_span_pct": 92.66,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 9,
+      "totalSections": 9,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Antibiotic resistance represents a significant global health threat, driven by the irrational use of antimicrobial agents and a widespread failure to adhere to standardized treatment guidelines [1, 2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The escalating prevalence of antibiotic-resistant organisms stems from a combination of natural selection and human factors, including over-prescription, incorrect diagnoses, and the widespread use of antibiotics in veterinary medicine [1, 2]."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "citation placement",
+              "severity": "major",
+              "message": "Citation [3] is attached to a statement about this report's own aims, synthesis, method or limitations, which no source can establish. Attach each citation to the sourced statement it supports, or remove it.",
+              "evidence": "Future validation will necessitate prospective multi-center clinical trials to assess how algorithmic stewardship models perform in diverse hospital environments with varying endemic pathogen profiles [3]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "structured stewardship interventions, which include leadership commitment, prospective audits, and rapid diagnostic testing, are critical for improving patient recovery and reducing healthcare costs"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The stewardship framework prioritizes the responsible use of antibiotics to achieve favorable clinical results"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Monitoring mechanisms such as clinical audits and adherence tracking are employed to evaluate prescribing trends"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is identified as a core element of stewardship"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The escalating prevalence of antibiotic-resistant organisms stems from a combination of natural selection and human factors, including over-prescription, incorrect diagnoses, and the widespread use of antibiotics in human and veterinary medicine"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "To address this, hospitals implement stewardship frameworks that aim to optimize infection treatment while minimizing adverse effects and resistance selection"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Effective stewardship requires a multidisciplinary approach involving leadership, designated pharmacists, and nursing staff to monitor and track drug administration"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a clear summary of the seminar report, its objectives, and the methodology employed, accurately reflecting the scope of the document.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Antibiotic resistance represents a significant global health threat, driven by factors such as the irrational use of antimicrobial agents and failure to adhere to standardized treatment guidelines [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Antibiotic resistance is rising at a high rate in all regions of the world, with the main cause of it being the irrational use of the antibiotics... The underlying factor is that standard treatment guidelines are not mostly followed to treat infections."
+            },
+            {
+              "block": "1.0",
+              "claim": "Antibiotic resistance represents a significant global health threat, driven by factors such as the irrational use of antimicrobial agents and failure to adhere to standardized treatment guidelines [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Antibiotic resistance poses a significant global health threat, with millions of deaths annually attributed to resistant infections."
+            },
+            {
+              "block": "1.1",
+              "claim": "The findings suggest that hospital-based antimicrobial stewardship programs, which may involve leadership commitment, auditing, and rapid diagnostic testing, are proposed strategies for addressing treatment outcomes and resource utilization [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking. Key strategies include... rapid diagnostic testing"
+            },
+            {
+              "block": "1.1",
+              "claim": "The findings suggest that hospital-based antimicrobial stewardship programs, which may involve leadership commitment, auditing, and rapid diagnostic testing, are proposed strategies for addressing treatment outcomes and resource utilization [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives section correctly outlines stewardship aims and references sources appropriately.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This section details the primary aims of hospital antibiotic stewardship programs, which are essential for addressing the rise in antimicrobial resistance.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "Stewardship efforts focus on optimizing the treatment of infections to improve patient outcomes, reduce resistance, and lower healthcare costs [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "These programs aim to optimize the treatment of infections, reduce resistance, and improve patient outcomes."
+            },
+            {
+              "block": "3.0",
+              "claim": "Stewardship efforts focus on optimizing the treatment of infections to improve patient outcomes, reduce resistance, and lower healthcare costs [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            },
+            {
+              "block": "3.0",
+              "claim": "While standardized treatment approaches are recognized as a strategy for curbing inappropriate broad-spectrum coverage, institutional protocols vary in implementation [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The underlying factor is that standard treatment guidelines are not mostly followed to treat infections."
+            },
+            {
+              "block": "3.0",
+              "claim": "While standardized treatment approaches are recognized as a strategy for curbing inappropriate broad-spectrum coverage, institutional protocols vary in implementation [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Key strategies include clinical guidelines, delayed prescribing, de-escalation therapy, rapid diagnostic testing, and antibiotic time-outs."
+            },
+            {
+              "block": "3.1",
+              "claim": "The stewardship framework encourages the use of antibiotics to achieve clinical results [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use."
+            },
+            {
+              "block": "3.1",
+              "claim": "Monitoring mechanisms such as clinical audits and adherence tracking are reported as approaches to evaluate prescribing trends [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking."
+            },
+            {
+              "block": "3.1",
+              "claim": "These activities provide institutional leaders with information regarding prescribing practices, which may inform educational initiatives intended to support antimicrobial stewardship [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            },
+            {
+              "block": "3.3",
+              "claim": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is noted as a element of stewardship [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking."
+            },
+            {
+              "block": "3.3",
+              "claim": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is noted as a element of stewardship [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            },
+            {
+              "block": "3.0",
+              "claim": "Stewardship efforts focus on optimizing the treatment of infections to improve patient outcomes, reduce resistance, and lower healthcare costs [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "These programs aim to optimize the treatment of infections, reduce resistance, and improve patient outcomes."
+            },
+            {
+              "block": "3.0",
+              "claim": "Stewardship efforts focus on optimizing the treatment of infections to improve patient outcomes, reduce resistance, and lower healthcare costs [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            },
+            {
+              "block": "3.0",
+              "claim": "While standardized treatment approaches are recognized as a strategy for curbing inappropriate broad-spectrum coverage, institutional protocols vary in implementation [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The underlying factor is that standard treatment guidelines are not mostly followed to treat infections."
+            },
+            {
+              "block": "3.0",
+              "claim": "While standardized treatment approaches are recognized as a strategy for curbing inappropriate broad-spectrum coverage, institutional protocols vary in implementation [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Key strategies include clinical guidelines"
+            },
+            {
+              "block": "3.1",
+              "claim": "The stewardship framework encourages the use of antibiotics to achieve clinical results [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use."
+            },
+            {
+              "block": "3.3",
+              "claim": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is noted as a element of stewardship [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking."
+            },
+            {
+              "block": "3.3",
+              "claim": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is noted as a element of stewardship [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The illustrative calculations are arithmetically correct based on the provided single-compartment parameters.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "Elimination rate constant: kElim = ln(2.0) / halfLife = ln(2.0) / 2 = 0.34657 1/h.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Initial peak concentration: peakConc = dose / vol = 1000 / 50 = 20 mg/L.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Time above MIC: effTime = ln(peakConc / targetMIC) / kElim = ln(20 / 4) / 0.34657 = 4.6439 h.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines the methodology and variables for the pharmacokinetic model, referencing the appropriate sources for stewardship frameworks.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The prevalence of antibiotic-resistant organisms is influenced by factors such as the use of antimicrobial agents in human and veterinary medicine, over-prescription, and diagnostic challenges [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Many studies have reinforced these findings and found that inappropriate prescription practices, frequent over-the-counter sale of antibiotics, widespread use of antibiotics in veterinary medicine, poorly functioning drug regulatory authority"
+            },
+            {
+              "block": "2.0",
+              "claim": "The prevalence of antibiotic-resistant organisms is influenced by factors such as the use of antimicrobial agents in human and veterinary medicine, over-prescription, and diagnostic challenges [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Antibiotic resistance poses a significant global health threat"
+            },
+            {
+              "block": "2.0",
+              "claim": "To address this, hospitals may implement stewardship frameworks that aim to optimize treatment [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use."
+            },
+            {
+              "block": "2.2",
+              "claim": "Stewardship frameworks often involve a multidisciplinary approach with leadership, pharmacists, and nursing staff to support monitoring [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach... Nurses play a pivotal role through education, monitoring, and infection control."
+            },
+            {
+              "block": "2.2",
+              "claim": "Stewardship frameworks often involve a multidisciplinary approach with leadership, pharmacists, and nursing staff to support monitoring [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Collaborative efforts among healthcare professionals from various disciplines are crucial for its successful implementation."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a necessary context for antibiotic resistance and introduces the illustrative model correctly, with all citations accurately supporting the text.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "Antibiotic resistance has evolved into one of the most pressing global health threats, driven largely by the irrational and excessive use of antimicrobial drugs in human medicine and veterinary practice [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Antibiotic resistance is rising at a high rate in all regions of the world, with the main cause of it being the irrational use of the antibiotics."
+            },
+            {
+              "block": "4.0",
+              "claim": "This clinical reality necessitates structured institutional interventions to ensure that available therapeutics are deployed judiciously without compromising patient recovery [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This escalating problem necessitates urgent and comprehensive strategies to ensure the judicious use of antibiotics, led by robust antibiotic stewardship programs (ASPs)."
+            },
+            {
+              "block": "4.0",
+              "claim": "This clinical reality necessitates structured institutional interventions to ensure that available therapeutics are deployed judiciously without compromising patient recovery [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Prioritizing and implementing comprehensive stewardship programs are necessary to combat antibiotic resistance and protect public health."
+            },
+            {
+              "block": "4.0",
+              "claim": "Antibiotic resistance has evolved into one of the most pressing global health threats, driven largely by the irrational and excessive use of antimicrobial drugs in human medicine and veterinary practice [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Antibiotic resistance is rising at a high rate in all regions of the world, with the main cause of it being the irrational use of the antibiotics... widespread use of antibiotics in veterinary medicine"
+            },
+            {
+              "block": "4.1",
+              "claim": "The resulting elimination rate constant of 0.34657 1/h yields an initial peak concentration of 20 mg/L, which maintains effective serum levels for approximately 4.6439 hours.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately synthesizes the report's findings, aligning with the described methodology.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "By coupling administrative oversight, prospective audit systems, and rapid diagnostic testing with mathematical dosing evaluations, healthcare institutions can systematically optimize therapeutic efficacy while suppressing the selective pressure driving resistance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis appropriately highlights the limitations of theoretical modeling in clinical practice and the need for future validation.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "Addressing operational barriers remains paramount for translating theoretical pharmacological principles into sustainable, routine bedside practices that safeguard public health and preserve the long-term clinical utility of essential antimicrobial therapies [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "These programs aim to optimize the treatment of infections, reduce resistance, and improve patient outcomes."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the clinical and economic advantages of ASPs, aligning with the provided sources.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Comprehensive hospital-based antibiotic stewardship programs (ASPs) provide a robust architecture for delivering substantial clinical and financial benefits by optimizing therapeutic efficacy and curbing the spread of resistant pathogens",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use. It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            },
+            {
+              "block": "5.1",
+              "claim": "In addition to direct patient recovery improvements, these programs generate significant economic advantages for healthcare systems by reducing waste and resource mismanagement",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            },
+            {
+              "block": "5.2",
+              "claim": "Furthermore, integrating rapid diagnostic testing into routine inpatient workflows accelerates the transition from empirical broad-spectrum therapy to targeted narrow-spectrum agents, a process known as de-escalation",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Key strategies include clinical guidelines, delayed prescribing, de-escalation therapy, rapid diagnostic testing, and antibiotic time-outs."
+            },
+            {
+              "block": "5.2",
+              "claim": "This proactive refinement minimizes selective pressure within hospital microbial ecosystems, thereby suppressing the emergence of multi-drug-resistant bacterial strains",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section appropriately analyzes institutional barriers and limitations of pharmacokinetic models in clinical settings.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "Despite proven clinical benefits, the implementation of hospital antibiotic stewardship programs encounters considerable institutional hurdles, resource constraints, and operational resistance",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "many studies have reinforced these findings and found that inappropriate prescription practices, frequent over-the-counter sale of antibiotics, widespread use of antibiotics in veterinary medicine, poorly functioning drug regulatory authority, and inefficient patient education system about antibiotic use are other causes of antimicrobial resistance in developing countries."
+            },
+            {
+              "block": "6.1",
+              "claim": "Institutional adoption is further impeded by inadequate financial investment, a shortage of dedicated clinical pharmacists, and poorly functioning drug regulatory authorities that fail to enforce quality standards",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Many studies have reinforced these findings and found that inappropriate prescription practices, frequent over-the-counter sale of antibiotics, widespread use of antibiotics in veterinary medicine, poorly functioning drug regulatory authority, and inefficient patient education system about antibiotic use are other causes of antimicrobial resistance in developing countries."
+            },
+            {
+              "block": "6.3",
+              "claim": "To overcome these barriers, institutions must pair administrative accountability with comprehensive educational outreach and robust tracking systems",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Antibiotic Stewardship in Pakistan: A solution to Antibiotic Resistance",
+          "authors": [],
+          "year": 2022,
+          "doi": "10.47883/jszmc.v13i2.224",
+          "url": "https://doi.org/10.47883/jszmc.v13i2.224",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Antibiotic resistance is rising at a high rate in all regions of the world, with the main cause of it being the irrational use of the antibiotics. Today it is one of the biggest health threats to the populations globally, and researchers have consistently raised their voices, which is based on sound evidence.1 As described, overuse of antibiotics is one of the causes of antibiotic resistance, however it can occur naturally occasionally. The underlying factor is that standard treatment guidelines are not mostly followed to treat infections. Additionally, incorrect diagnosis, wrong dose, lack of source control, poor qualities of the drugs, extended hospital stay, increasing prevalence of resistant organisms along with co-infections are other important causes of antibiotic failure.2 Many studies have reinforced these findings and found that inappropriate prescription practices, frequent over-the-counter sale of antibiotics, widespread use of antibiotics in veterinary medicine, poorly functioning drug regulatory authority, and inefficient patient education system about antibiotic use are other causes of antimicrobial resistance in developing countries.1,2 Considering this grave situation of the prevalence and factors associated with antibiotic resistance, stewardship regarding antibiotic use is an important strategy to overcome the bacterial resistance, irrational use of antibiotics, and prolonged hospital stay. Another important factor related to antibiotic resistance is that although the topic of antibiotics is usually taught in all medical colleges during undergraduate education in Pakistan, unfortunately components of antibiotic stewardship are missing in the curriculum of MBBS and allied health sciences. Whereas, in comparison with the developed countries like the United States and the United Kingdom, medical schools emphasize various components of antibiotic stewardship to their medical undergraduates. However even in their medical schools, the content of antibiotic stewardship is usually taught by lectures, and only a few medical schools teach antibiotic stewardship principles and make it part of the interprofessional curriculum. Antibiotic Stewardship practice is a very vast subject indeed and for undergraduate students, it needs to be tailored to the requirements of the community where it is going to be practiced. The core elements of antibiotic steward",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Antibiotic Stewardship: An Essential Approach to Combat Antibiotic Resistance",
+          "authors": [
+            "Dod",
+            "Singh"
+          ],
+          "year": 2024,
+          "doi": "10.47310/iarjhcp.2024.v0i401.006",
+          "url": "https://doi.org/10.47310/iarjhcp.2024.v0i401.006",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract: Antibiotic resistance poses a significant global health threat, with millions of deaths annually attributed to resistant infections. This escalating problem necessitates urgent and comprehensive strategies to ensure the judicious use of antibiotics, led by robust antibiotic stewardship programs (ASPs). These programs aim to optimize the treatment of infections, reduce resistance, and improve patient outcomes. ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking. Key strategies include clinical guidelines, delayed prescribing, de-escalation therapy, rapid diagnostic testing, and antibiotic time-outs. In primary care, ASPs emphasize education, decision support tools, and patient engagement. In ICUs, prospective audits, rapid diagnostics, and tailored therapy are critical. Nurses play a pivotal role through education, monitoring, and infection control. Future directions include the development of new antibiotics, global collaboration, enhanced surveillance, and integration of behavioral economics. Effective antibiotic stewardship is essential to preserving the efficacy of antibiotics and safeguarding public health.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Antibiotic Stewardship: A Key Strategy to Combat Antibiotic Resistance",
+          "authors": [
+            "Park"
+          ],
+          "year": 2023,
+          "doi": "10.3904/kjm.2023.98.4.151",
+          "url": "https://doi.org/10.3904/kjm.2023.98.4.151",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use. It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs. Collaborative efforts among healthcare professionals from various disciplines are crucial for its successful implementation. Recognizing value beyond immediate financial benefits is important. Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements. Prioritizing and implementing comprehensive stewardship programs are necessary to combat antibiotic resistance and protect public health.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "649aee9fbe0299b4eabd9bdc225edebdec92b4fbe9f88f51db059050fa3ad135",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b07-antibiotics-classic.docx",
+    "sha256": "79fb9cc215f1ea46bffe5a43c4fbf0a6107a94581f6cf6ec6a85b86f0b9a0f98",
+    "bookmarks": 10,
+    "links": 3
+  },
+  "b07-antibiotics-original": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 94.5,
+      "3": 91.3,
+      "4": 91.6,
+      "5": 91.5,
+      "6": 91.1,
+      "7": 91.6,
+      "8": 91.2
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 87.79,
+        "band_coverage_pct": 37.4,
+        "largest_internal_gap_pt": 140.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.5,
+        "band_coverage_pct": 76.3,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.29,
+        "band_coverage_pct": 55.73,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.64,
+        "band_coverage_pct": 53.15,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.54,
+        "band_coverage_pct": 73.34,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.09,
+        "band_coverage_pct": 59.73,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 91.64,
+        "band_coverage_pct": 58.08,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.21,
+        "band_coverage_pct": 53.42,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.19,
+        "band_coverage_pct": 2.19,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 36.93,
+        "largest_internal_gap_pt": 283.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "1 figures have captions and consistent structures."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 3 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: laws."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.5,
+          "status": "assessed",
+          "findings": [
+            "16 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.36,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 91.09,
+        "ordinary_body_avg_span_pct": 91.95,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 9,
+      "totalSections": 9,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Antibiotic resistance represents a significant global health threat, driven by the irrational use of antimicrobial agents and a widespread failure to adhere to standardized treatment guidelines [1, 2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The escalating prevalence of antibiotic-resistant organisms stems from a combination of natural selection and human factors, including over-prescription, incorrect diagnoses, and the widespread use of antibiotics in veterinary medicine [1, 2]."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "citation placement",
+              "severity": "major",
+              "message": "Citation [3] is attached to a statement about this report's own aims, synthesis, method or limitations, which no source can establish. Attach each citation to the sourced statement it supports, or remove it.",
+              "evidence": "Future validation will necessitate prospective multi-center clinical trials to assess how algorithmic stewardship models perform in diverse hospital environments with varying endemic pathogen profiles [3]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "structured stewardship interventions, which include leadership commitment, prospective audits, and rapid diagnostic testing, are critical for improving patient recovery and reducing healthcare costs"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The stewardship framework prioritizes the responsible use of antibiotics to achieve favorable clinical results"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Monitoring mechanisms such as clinical audits and adherence tracking are employed to evaluate prescribing trends"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is identified as a core element of stewardship"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The escalating prevalence of antibiotic-resistant organisms stems from a combination of natural selection and human factors, including over-prescription, incorrect diagnoses, and the widespread use of antibiotics in human and veterinary medicine"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "To address this, hospitals implement stewardship frameworks that aim to optimize infection treatment while minimizing adverse effects and resistance selection"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Effective stewardship requires a multidisciplinary approach involving leadership, designated pharmacists, and nursing staff to monitor and track drug administration"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a clear summary of the seminar report, its objectives, and the methodology employed, accurately reflecting the scope of the document.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Antibiotic resistance represents a significant global health threat, driven by factors such as the irrational use of antimicrobial agents and failure to adhere to standardized treatment guidelines [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Antibiotic resistance is rising at a high rate in all regions of the world, with the main cause of it being the irrational use of the antibiotics... The underlying factor is that standard treatment guidelines are not mostly followed to treat infections."
+            },
+            {
+              "block": "1.0",
+              "claim": "Antibiotic resistance represents a significant global health threat, driven by factors such as the irrational use of antimicrobial agents and failure to adhere to standardized treatment guidelines [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Antibiotic resistance poses a significant global health threat, with millions of deaths annually attributed to resistant infections."
+            },
+            {
+              "block": "1.1",
+              "claim": "The findings suggest that hospital-based antimicrobial stewardship programs, which may involve leadership commitment, auditing, and rapid diagnostic testing, are proposed strategies for addressing treatment outcomes and resource utilization [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking. Key strategies include... rapid diagnostic testing"
+            },
+            {
+              "block": "1.1",
+              "claim": "The findings suggest that hospital-based antimicrobial stewardship programs, which may involve leadership commitment, auditing, and rapid diagnostic testing, are proposed strategies for addressing treatment outcomes and resource utilization [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives section correctly outlines stewardship aims and references sources appropriately.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This section details the primary aims of hospital antibiotic stewardship programs, which are essential for addressing the rise in antimicrobial resistance.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "Stewardship efforts focus on optimizing the treatment of infections to improve patient outcomes, reduce resistance, and lower healthcare costs [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "These programs aim to optimize the treatment of infections, reduce resistance, and improve patient outcomes."
+            },
+            {
+              "block": "3.0",
+              "claim": "Stewardship efforts focus on optimizing the treatment of infections to improve patient outcomes, reduce resistance, and lower healthcare costs [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            },
+            {
+              "block": "3.0",
+              "claim": "While standardized treatment approaches are recognized as a strategy for curbing inappropriate broad-spectrum coverage, institutional protocols vary in implementation [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The underlying factor is that standard treatment guidelines are not mostly followed to treat infections."
+            },
+            {
+              "block": "3.0",
+              "claim": "While standardized treatment approaches are recognized as a strategy for curbing inappropriate broad-spectrum coverage, institutional protocols vary in implementation [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Key strategies include clinical guidelines, delayed prescribing, de-escalation therapy, rapid diagnostic testing, and antibiotic time-outs."
+            },
+            {
+              "block": "3.1",
+              "claim": "The stewardship framework encourages the use of antibiotics to achieve clinical results [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use."
+            },
+            {
+              "block": "3.1",
+              "claim": "Monitoring mechanisms such as clinical audits and adherence tracking are reported as approaches to evaluate prescribing trends [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking."
+            },
+            {
+              "block": "3.1",
+              "claim": "These activities provide institutional leaders with information regarding prescribing practices, which may inform educational initiatives intended to support antimicrobial stewardship [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            },
+            {
+              "block": "3.3",
+              "claim": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is noted as a element of stewardship [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking."
+            },
+            {
+              "block": "3.3",
+              "claim": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is noted as a element of stewardship [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            },
+            {
+              "block": "3.0",
+              "claim": "Stewardship efforts focus on optimizing the treatment of infections to improve patient outcomes, reduce resistance, and lower healthcare costs [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "These programs aim to optimize the treatment of infections, reduce resistance, and improve patient outcomes."
+            },
+            {
+              "block": "3.0",
+              "claim": "Stewardship efforts focus on optimizing the treatment of infections to improve patient outcomes, reduce resistance, and lower healthcare costs [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            },
+            {
+              "block": "3.0",
+              "claim": "While standardized treatment approaches are recognized as a strategy for curbing inappropriate broad-spectrum coverage, institutional protocols vary in implementation [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The underlying factor is that standard treatment guidelines are not mostly followed to treat infections."
+            },
+            {
+              "block": "3.0",
+              "claim": "While standardized treatment approaches are recognized as a strategy for curbing inappropriate broad-spectrum coverage, institutional protocols vary in implementation [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Key strategies include clinical guidelines"
+            },
+            {
+              "block": "3.1",
+              "claim": "The stewardship framework encourages the use of antibiotics to achieve clinical results [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use."
+            },
+            {
+              "block": "3.3",
+              "claim": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is noted as a element of stewardship [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking."
+            },
+            {
+              "block": "3.3",
+              "claim": "Leadership commitment, coupled with the involvement of pharmacists and other clinical staff, is noted as a element of stewardship [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The illustrative calculations are arithmetically correct based on the provided single-compartment parameters.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "Elimination rate constant: kElim = ln(2.0) / halfLife = ln(2.0) / 2 = 0.34657 1/h.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Initial peak concentration: peakConc = dose / vol = 1000 / 50 = 20 mg/L.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Time above MIC: effTime = ln(peakConc / targetMIC) / kElim = ln(20 / 4) / 0.34657 = 4.6439 h.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines the methodology and variables for the pharmacokinetic model, referencing the appropriate sources for stewardship frameworks.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The prevalence of antibiotic-resistant organisms is influenced by factors such as the use of antimicrobial agents in human and veterinary medicine, over-prescription, and diagnostic challenges [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Many studies have reinforced these findings and found that inappropriate prescription practices, frequent over-the-counter sale of antibiotics, widespread use of antibiotics in veterinary medicine, poorly functioning drug regulatory authority"
+            },
+            {
+              "block": "2.0",
+              "claim": "The prevalence of antibiotic-resistant organisms is influenced by factors such as the use of antimicrobial agents in human and veterinary medicine, over-prescription, and diagnostic challenges [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Antibiotic resistance poses a significant global health threat"
+            },
+            {
+              "block": "2.0",
+              "claim": "To address this, hospitals may implement stewardship frameworks that aim to optimize treatment [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use."
+            },
+            {
+              "block": "2.2",
+              "claim": "Stewardship frameworks often involve a multidisciplinary approach with leadership, pharmacists, and nursing staff to support monitoring [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach... Nurses play a pivotal role through education, monitoring, and infection control."
+            },
+            {
+              "block": "2.2",
+              "claim": "Stewardship frameworks often involve a multidisciplinary approach with leadership, pharmacists, and nursing staff to support monitoring [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Collaborative efforts among healthcare professionals from various disciplines are crucial for its successful implementation."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a necessary context for antibiotic resistance and introduces the illustrative model correctly, with all citations accurately supporting the text.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "Antibiotic resistance has evolved into one of the most pressing global health threats, driven largely by the irrational and excessive use of antimicrobial drugs in human medicine and veterinary practice [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Antibiotic resistance is rising at a high rate in all regions of the world, with the main cause of it being the irrational use of the antibiotics."
+            },
+            {
+              "block": "4.0",
+              "claim": "This clinical reality necessitates structured institutional interventions to ensure that available therapeutics are deployed judiciously without compromising patient recovery [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This escalating problem necessitates urgent and comprehensive strategies to ensure the judicious use of antibiotics, led by robust antibiotic stewardship programs (ASPs)."
+            },
+            {
+              "block": "4.0",
+              "claim": "This clinical reality necessitates structured institutional interventions to ensure that available therapeutics are deployed judiciously without compromising patient recovery [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Prioritizing and implementing comprehensive stewardship programs are necessary to combat antibiotic resistance and protect public health."
+            },
+            {
+              "block": "4.0",
+              "claim": "Antibiotic resistance has evolved into one of the most pressing global health threats, driven largely by the irrational and excessive use of antimicrobial drugs in human medicine and veterinary practice [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Antibiotic resistance is rising at a high rate in all regions of the world, with the main cause of it being the irrational use of the antibiotics... widespread use of antibiotics in veterinary medicine"
+            },
+            {
+              "block": "4.1",
+              "claim": "The resulting elimination rate constant of 0.34657 1/h yields an initial peak concentration of 20 mg/L, which maintains effective serum levels for approximately 4.6439 hours.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately synthesizes the report's findings, aligning with the described methodology.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "By coupling administrative oversight, prospective audit systems, and rapid diagnostic testing with mathematical dosing evaluations, healthcare institutions can systematically optimize therapeutic efficacy while suppressing the selective pressure driving resistance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis appropriately highlights the limitations of theoretical modeling in clinical practice and the need for future validation.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "Addressing operational barriers remains paramount for translating theoretical pharmacological principles into sustainable, routine bedside practices that safeguard public health and preserve the long-term clinical utility of essential antimicrobial therapies [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "These programs aim to optimize the treatment of infections, reduce resistance, and improve patient outcomes."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the clinical and economic advantages of ASPs, aligning with the provided sources.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Comprehensive hospital-based antibiotic stewardship programs (ASPs) provide a robust architecture for delivering substantial clinical and financial benefits by optimizing therapeutic efficacy and curbing the spread of resistant pathogens",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use. It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            },
+            {
+              "block": "5.1",
+              "claim": "In addition to direct patient recovery improvements, these programs generate significant economic advantages for healthcare systems by reducing waste and resource mismanagement",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            },
+            {
+              "block": "5.2",
+              "claim": "Furthermore, integrating rapid diagnostic testing into routine inpatient workflows accelerates the transition from empirical broad-spectrum therapy to targeted narrow-spectrum agents, a process known as de-escalation",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Key strategies include clinical guidelines, delayed prescribing, de-escalation therapy, rapid diagnostic testing, and antibiotic time-outs."
+            },
+            {
+              "block": "5.2",
+              "claim": "This proactive refinement minimizes selective pressure within hospital microbial ecosystems, thereby suppressing the emergence of multi-drug-resistant bacterial strains",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section appropriately analyzes institutional barriers and limitations of pharmacokinetic models in clinical settings.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "Despite proven clinical benefits, the implementation of hospital antibiotic stewardship programs encounters considerable institutional hurdles, resource constraints, and operational resistance",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "many studies have reinforced these findings and found that inappropriate prescription practices, frequent over-the-counter sale of antibiotics, widespread use of antibiotics in veterinary medicine, poorly functioning drug regulatory authority, and inefficient patient education system about antibiotic use are other causes of antimicrobial resistance in developing countries."
+            },
+            {
+              "block": "6.1",
+              "claim": "Institutional adoption is further impeded by inadequate financial investment, a shortage of dedicated clinical pharmacists, and poorly functioning drug regulatory authorities that fail to enforce quality standards",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Many studies have reinforced these findings and found that inappropriate prescription practices, frequent over-the-counter sale of antibiotics, widespread use of antibiotics in veterinary medicine, poorly functioning drug regulatory authority, and inefficient patient education system about antibiotic use are other causes of antimicrobial resistance in developing countries."
+            },
+            {
+              "block": "6.3",
+              "claim": "To overcome these barriers, institutions must pair administrative accountability with comprehensive educational outreach and robust tracking systems",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Antibiotic Stewardship in Pakistan: A solution to Antibiotic Resistance",
+          "authors": [],
+          "year": 2022,
+          "doi": "10.47883/jszmc.v13i2.224",
+          "url": "https://doi.org/10.47883/jszmc.v13i2.224",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Antibiotic resistance is rising at a high rate in all regions of the world, with the main cause of it being the irrational use of the antibiotics. Today it is one of the biggest health threats to the populations globally, and researchers have consistently raised their voices, which is based on sound evidence.1 As described, overuse of antibiotics is one of the causes of antibiotic resistance, however it can occur naturally occasionally. The underlying factor is that standard treatment guidelines are not mostly followed to treat infections. Additionally, incorrect diagnosis, wrong dose, lack of source control, poor qualities of the drugs, extended hospital stay, increasing prevalence of resistant organisms along with co-infections are other important causes of antibiotic failure.2 Many studies have reinforced these findings and found that inappropriate prescription practices, frequent over-the-counter sale of antibiotics, widespread use of antibiotics in veterinary medicine, poorly functioning drug regulatory authority, and inefficient patient education system about antibiotic use are other causes of antimicrobial resistance in developing countries.1,2 Considering this grave situation of the prevalence and factors associated with antibiotic resistance, stewardship regarding antibiotic use is an important strategy to overcome the bacterial resistance, irrational use of antibiotics, and prolonged hospital stay. Another important factor related to antibiotic resistance is that although the topic of antibiotics is usually taught in all medical colleges during undergraduate education in Pakistan, unfortunately components of antibiotic stewardship are missing in the curriculum of MBBS and allied health sciences. Whereas, in comparison with the developed countries like the United States and the United Kingdom, medical schools emphasize various components of antibiotic stewardship to their medical undergraduates. However even in their medical schools, the content of antibiotic stewardship is usually taught by lectures, and only a few medical schools teach antibiotic stewardship principles and make it part of the interprofessional curriculum. Antibiotic Stewardship practice is a very vast subject indeed and for undergraduate students, it needs to be tailored to the requirements of the community where it is going to be practiced. The core elements of antibiotic steward",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Antibiotic Stewardship: An Essential Approach to Combat Antibiotic Resistance",
+          "authors": [
+            "Dod",
+            "Singh"
+          ],
+          "year": 2024,
+          "doi": "10.47310/iarjhcp.2024.v0i401.006",
+          "url": "https://doi.org/10.47310/iarjhcp.2024.v0i401.006",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract: Antibiotic resistance poses a significant global health threat, with millions of deaths annually attributed to resistant infections. This escalating problem necessitates urgent and comprehensive strategies to ensure the judicious use of antibiotics, led by robust antibiotic stewardship programs (ASPs). These programs aim to optimize the treatment of infections, reduce resistance, and improve patient outcomes. ASPs involve a multidisciplinary approach, including leadership commitment, accountability, education, and tracking. Key strategies include clinical guidelines, delayed prescribing, de-escalation therapy, rapid diagnostic testing, and antibiotic time-outs. In primary care, ASPs emphasize education, decision support tools, and patient engagement. In ICUs, prospective audits, rapid diagnostics, and tailored therapy are critical. Nurses play a pivotal role through education, monitoring, and infection control. Future directions include the development of new antibiotics, global collaboration, enhanced surveillance, and integration of behavioral economics. Effective antibiotic stewardship is essential to preserving the efficacy of antibiotics and safeguarding public health.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Antibiotic Stewardship: A Key Strategy to Combat Antibiotic Resistance",
+          "authors": [
+            "Park"
+          ],
+          "year": 2023,
+          "doi": "10.3904/kjm.2023.98.4.151",
+          "url": "https://doi.org/10.3904/kjm.2023.98.4.151",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Antibiotic stewardship is a vital strategy to address antibiotic resistance by promoting responsible antibiotic use. It is aimed at improving patient outcomes, reducing resistance, minimizing adverse effects, and lowering healthcare costs. Collaborative efforts among healthcare professionals from various disciplines are crucial for its successful implementation. Recognizing value beyond immediate financial benefits is important. Committed leadership, designated pharmacists, action plans, tracking, reporting, and education are essential elements. Prioritizing and implementing comprehensive stewardship programs are necessary to combat antibiotic resistance and protect public health.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "649aee9fbe0299b4eabd9bdc225edebdec92b4fbe9f88f51db059050fa3ad135",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b07-antibiotics-original.docx",
+    "sha256": "92eaa37f4f986e018e3126f23bcf47537895b1a7dc692e51218e44aa6dd289a7",
+    "bookmarks": 10,
+    "links": 3
+  }
+}

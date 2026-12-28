@@ -1,0 +1,99 @@
+START b04-inflation 00:24:20
+2026-12-28 00:24:20,436 INFO srit-portal.db Imported SRIT_Template_Seed.json as published revision 5
+2026-12-28 00:24:20,467 INFO srit-attendance Mounted SRIT Student Portal routes (/tools/*, /api/tools/*).
+2026-12-28 00:24:20,561 INFO srit-attendance Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=123.8MB)
+RESUMED b04-inflation 155 checkpoints
+API 00:24:25 gemini-helium text 503 0.4s GEMINI_API_KEY
+2026-12-28 00:24:25,568 WARNING srit-portal.ai Gemini HTTP 503 key=466175d3 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 00:24:25 gemini-3.8-flash text 503 0.3s GEMINI_API_KEY_1
+2026-12-28 00:24:25,897 WARNING srit-portal.ai Gemini HTTP 503 key=05680534 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 00:24:27 gemini-3.5-flash-lite text 200 1.4s GEMINI_API_KEY_2
+API 00:24:33 gemini-3.5-flash-lite text 200 4.2s GEMINI_API_KEY_1
+API 00:24:36 gemini-3.5-flash-lite text 200 0.9s GEMINI_API_KEY_2
+2026-12-28 00:24:36,594 INFO portal.pdf_engine.independent_review Independent review retry: s7.1: no claim was reviewed
+API 00:24:37 gemini-3.5-flash-lite text 200 1.0s GEMINI_API_KEY_3
+API 00:24:39 gemini-3.5-flash-lite text 200 0.6s GEMINI_API_KEY_4
+RENDER b04-inflation 200 20.02
+b04-inflation-modern 10 pages passed, matching preview and download
+b04-inflation-classic 10 pages passed, matching preview and download
+b04-inflation-original 10 pages passed, matching preview and download
+2026-12-28 00:24:45,911 INFO srit-attendance Shutdown complete: all ECAP HTTP sessions closed.
+Cases passed: 1/1
+END b04-inflation 00:24:45
+START b07-antibiotics 00:24:45
+2026-12-28 00:24:45,911 INFO srit-attendance Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=220.6MB)
+RESUMED b07-antibiotics 11 checkpoints
+API 00:24:47 gemini-3.5-flash-lite text 200 1.3s GEMINI_API_KEY_5
+API 00:24:50 gemini-3.5-flash-lite text 200 2.7s GEMINI_API_KEY_6
+API 00:24:52 gemini-3.5-flash-lite text 200 1.5s GEMINI_API_KEY_10
+API 00:24:54 gemini-3.5-flash-lite text 503 3.5s GEMINI_API_KEY_7
+2026-12-28 00:24:54,427 WARNING srit-portal.ai Gemini HTTP 503 key=dcc3aa10 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 00:24:54 gemini-3.5-flash-lite text 200 3.6s GEMINI_API_KEY_9
+API 00:24:54 gemini-3.5-flash-lite text 200 3.9s GEMINI_API_KEY_8
+API 00:24:59 gemini-3-flash-preview text 200 5.0s GEMINI_API_KEY_8
+API 00:25:01 gemini-3.5-flash-lite text 200 1.4s GEMINI_API_KEY_13
+API 00:25:01 gemini-3.5-flash-lite text 200 2.1s GEMINI_API_KEY_12
+2026-12-28 00:25:01,913 WARNING srit-portal.ai Incomplete structured response from gemini-3.5-flash-lite
+API 00:25:01 gemini-3.5-flash-lite text 200 2.3s GEMINI_API_KEY_11
+API 00:25:08 gemini-3-flash-preview text 200 7.0s GEMINI_API_KEY_13
+API 00:25:13 gemini-3.5-flash-lite text 200 2.7s GEMINI_API_KEY
+2026-12-28 00:25:13,473 INFO portal.pdf_engine.independent_review Independent review retry: s1.0: citation review missing for block 1.0: 2; s2.0: citation review missing for block 2.0: 2; s3.0: citation review missing for block 3.0: 1; s4.0: claim excerpt is not present in the reviewed block 4.1; copy a contiguous exact excerpt without paraphrasing
+API 00:25:18 gemini-3.5-flash-lite text 503 4.9s GEMINI_API_KEY_1
+2026-12-28 00:25:18,570 WARNING srit-portal.ai Gemini HTTP 503 key=05680534 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 00:25:23 gemini-3-flash-preview text 200 4.9s GEMINI_API_KEY_2
+2026-12-28 00:25:23,577 INFO portal.pdf_engine.independent_review Independent review retry: s3.0: citation review missing for block 3.2: 3; s4.0: citation review missing for block 4.0: 3
+API 00:25:34 gemini-3-flash-preview text 200 11.1s GEMINI_API_KEY_2
+API 00:25:40 gemini-3-flash-preview text 200 5.8s GEMINI_API_KEY_3
+2026-12-28 00:25:41,088 INFO portal.pdf_engine.independent_review Independent review retry: s7.1: citation review missing for block 7.3: 1, 3
+API 00:25:44 gemini-3-flash-preview text 200 3.2s GEMINI_API_KEY_4
+API 00:25:45 gemini-3-flash-preview text 200 0.8s GEMINI_API_KEY_5
+API 00:25:47 gemini-3-flash-preview text 200 1.2s GEMINI_API_KEY_6
+API 00:25:48 gemini-3-flash-preview text 200 0.9s GEMINI_API_KEY_7
+API 00:25:49 gemini-3-flash-preview text 200 0.8s GEMINI_API_KEY_8
+API 00:25:50 gemini-3-flash-preview text 200 0.9s GEMINI_API_KEY_9
+API 00:25:52 gemini-3-flash-preview text 200 0.8s GEMINI_API_KEY_10
+API 00:25:53 gemini-3-flash-preview text 200 0.9s GEMINI_API_KEY_11
+API 00:25:56 gemini-3-flash-preview text 200 3.2s GEMINI_API_KEY_12
+API 00:26:04 gemini-3-flash-preview text 200 6.1s GEMINI_API_KEY_13
+2026-12-28 00:26:04,760 INFO portal.pdf_engine.independent_review Independent review retry: s3.0: citation review missing for block 3.0: 1; s7.1: claim excerpt is not present in the reviewed block 7.3; copy a contiguous exact excerpt without paraphrasing
+API 00:26:09 gemini-3-flash-preview text 200 4.1s GEMINI_API_KEY
+2026-12-28 00:26:09,089 INFO portal.pdf_engine.independent_review Independent review retry: s3.0: citation review missing for block 3.3: 3
+API 00:26:12 gemini-3-flash-preview text 200 3.6s GEMINI_API_KEY_1
+API 00:26:14 gemini-3-flash-preview text 200 1.1s GEMINI_API_KEY_2
+API 00:26:15 gemini-3-flash-preview text 200 0.9s GEMINI_API_KEY_3
+API 00:26:18 gemini-3-flash-preview text 200 2.4s GEMINI_API_KEY_4
+API 00:26:25 gemini-3-flash-preview text 200 5.7s GEMINI_API_KEY_5
+2026-12-28 00:26:26,011 INFO portal.pdf_engine.independent_review Independent review retry: s1.0: citation review missing for block 1.0: 2; s3.0: citation review missing for block 3.0: 1; s4.0: citation review missing for block 4.0: 2, 3; s7.1: citation review missing for block 7.3: 2
+API 00:26:32 gemini-3-flash-preview text 200 6.7s GEMINI_API_KEY_6
+API 00:26:34 gemini-3-flash-preview text 200 0.9s GEMINI_API_KEY_7
+RENDER b07-antibiotics 503 109.31
+b07-antibiotics FAILED HTTP 503: {"detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Introduction: Source 1 states extended hospital stay causes 'antibiotic failure', not necessarily the 'proliferation of resistant strains'. Distinguish between treatment failure and resistance selection. Retry to continue from your saved work.", "error": {"category": "recoverable", "code": "ACADEMIC_VERIFICATION_INCOMPLETE", "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Introduction: Source 1 states extended hospital stay causes 'antibiotic failure', not necessarily the 'proliferation of resistant strains'. Distinguish between treatment failure and resistance selection.", "nextAction": "Retry to continue from your saved work.", "retryable": true, "reference": "e3ed8249259f"}}
+2026-12-28 00:26:35,344 INFO srit-attendance Shutdown complete: all ECAP HTTP sessions closed.
+Cases passed: 0/1
+Traceback (most recent call last):
+  File "C:\tmp\srit-v15\run.py", line 205, in <module>
+    original_verify(out, True, [case])
+  File "C:\agent\repos\Srit-attendance-\scripts\verify_assignment_pdfs.py", line 517, in verify
+    raise SystemExit("Verification failed for: " + ", ".join(failures))
+SystemExit: Verification failed for: b07-antibiotics
+
+END b07-antibiotics 00:26:35
+START b10-photoelectric 00:26:35
+2026-12-28 00:26:35,344 INFO srit-attendance Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=189.8MB)
+RESUMED b10-photoelectric 2 checkpoints
+API 00:26:43 gemini-3-flash-preview text 200 7.9s GEMINI_API_KEY_8
+API 00:26:45 gemini-3-flash-preview text 200 2.3s GEMINI_API_KEY_9
+API 00:26:48 gemini-3-flash-preview text 200 2.9s GEMINI_API_KEY_10
+RENDER b10-photoelectric 503 13.6
+b10-photoelectric FAILED HTTP 503: {"detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Analysis inputs must be finite numbers Retry to continue from your saved work.", "error": {"category": "recoverable", "code": "ACADEMIC_VERIFICATION_INCOMPLETE", "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Analysis inputs must be finite numbers", "nextAction": "Retry to continue from your saved work.", "retryable": true, "reference": "693c9bde32bd"}}
+2026-12-28 00:26:48,989 INFO srit-attendance Shutdown complete: all ECAP HTTP sessions closed.
+Cases passed: 0/1
+Traceback (most recent call last):
+  File "C:\tmp\srit-v15\run.py", line 205, in <module>
+    original_verify(out, True, [case])
+  File "C:\agent\repos\Srit-attendance-\scripts\verify_assignment_pdfs.py", line 517, in verify
+    raise SystemExit("Verification failed for: " + ", ".join(failures))
+SystemExit: Verification failed for: b10-photoelectric
+
+END b10-photoelectric 00:26:49
+FAILED CASES: ['b07-antibiotics', 'b10-photoelectric']

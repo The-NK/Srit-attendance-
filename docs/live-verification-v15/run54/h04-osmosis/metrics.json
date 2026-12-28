@@ -1,0 +1,1010 @@
+{
+  "h04-osmosis-modern": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 92.8,
+      "3": 90.6,
+      "4": 92.1,
+      "5": 93.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 27.95,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.83,
+        "band_coverage_pct": 70.06,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 90.62,
+        "band_coverage_pct": 61.56,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.07,
+        "band_coverage_pct": 62.74,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.99,
+        "band_coverage_pct": 70.22,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 33.9,
+        "largest_internal_gap_pt": 245.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.0,
+        "research_and_references": 9.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "unassessed",
+          "findings": [
+            "No numerical calculations or equations were available to verify."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "The discussion contains few explanations of causes, contrasts or consequences."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "1 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.08,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 90.62,
+        "ordinary_body_avg_span_pct": 91.84,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "At the isotonic point, the external osmotic pressure equals the total cellular water potential, not just the turgor pressure component.",
+              "evidence": "This investigation seeks to quantify the isotonic concentration where external osmotic pressure matches the cellular turgor pressure potential of the tuber samples."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Provides a clear introduction to osmotic theory in plant tissues, though it remains theoretical in scope.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "In parenchyma cells of potato tubers, this process is influenced by both the external osmotic concentration and the internal vacuolar solute concentration.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Correctly summarizes structural variability using the cited source.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Research into this tissue has revealed that structural parameters, such as surface area and cellular elongation, vary significantly depending on the sampling site within the tuber [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The paper presents the results of the research of the size and shape of parenchyma tissue cells in potato tubers depending on the direction and site of sampling in tubers."
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Appropriately restates the study's intent to manage tissue heterogeneity.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "The proposed study employs an experimental design involving the immersion of uniform potato cylinders into a range of sucrose solutions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objective clearly states the study's aim to quantify the isotonic concentration in potato parenchyma through mass fluctuation analysis.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The study explores the osmotic potential of potato parenchyma through mass fluctuation analysis in varying sucrose molarities.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "The citation accurately supports the claim regarding the need for standardized sampling.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "As identified by Gancarz et al. [1], parenchyma cell size and shape exhibit significant variation depending on the internal or outer core position, which necessitates strict sampling standardization.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The paper presents the results of the research of the size and shape of parenchyma tissue cells in potato tubers depending on the direction and site of sampling in tubers."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Methodology is clearly proposed as a future experimental protocol.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The proposed protocol involves immersing standardized cylinders in sucrose solutions at specified concentration intervals.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly aligns with the stated objectives to identify the isotonic point via mass variation analysis.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Expected data outputs include a concentration-versus-mass-change gradient identifying the isotonic point where mass variation is zero.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Benefits are logically derived from the proposed method, and the comparison table appropriately lists experimental rigors and systematic limitations.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "This inflection point characterizes the physiological water potential of the parenchyma, providing a quantitative metric for cellular hydration.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The section identifies appropriate experimental confounders and proposes standard mitigation strategies (blotting, spatial consistency).",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "Potential confounders include surface moisture remaining on cylinders, which introduces systematic error in final mass measurements.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "The conclusion correctly summarizes the proposed protocol as a theoretical framework and acknowledges the lack of empirical measurements.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "Although no empirical measurements have been obtained, the systematic focus on identifying the isotonic point through precise mass change analysis ensures a robust mechanism for investigating plant water relations in diverse potato tuber cultivars.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cell orientation in potato tuber parenchyma tissue",
+          "authors": [
+            "Gancarz",
+            "Konstankiewicz",
+            "Zg\u00f3rska"
+          ],
+          "year": 2014,
+          "doi": "10.2478/intag-2013-0023",
+          "url": "https://doi.org/10.2478/intag-2013-0023",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract The paper presents the results of the research of the size and shape of parenchyma tissue cells in potato tubers depending on the direction and site of sampling in tubers. An optical confocal microscope was used to observe samples in their natural state. The investigation was carried out for 1 mm thick samples cut from cylindrical samples (10x10 mm)taken in two mutually perpendicular directions of the inner and outer core of each variety. The analysis was done ten times.The methods developed for the composition and image analysis ensure obtaining a sufficient number of cells to determine tissue structure parameters (surface, shape, elongation and number of cells per 1 mm2) and decays of these parameters were obtained. Statistical analysis was performed using the \u03bb-Kolmogorov-Smirnov compliance test.Arelationship between the direction of sampling and the size and shape of the inner core of cells was found. Greater surface area and elongation of the inner core cells for the longitudinal direction in the tuber (stolon - top) was demonstrated. There was no such a correlation for the outer core in the tubers of the cultivars examined.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "7001876c2a891ca6a4c1f3576383e9093773afdf0dfa04246f9b8052030a5ac8",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h04-osmosis-modern.docx",
+    "sha256": "a64d7ed0b975b88cd2624e445c8a5f275b2fd7ed2ec304c0a274f196c16ddeb9",
+    "bookmarks": 6,
+    "links": 1
+  },
+  "h04-osmosis-classic": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 93.5,
+      "3": 91.8,
+      "4": 91.4,
+      "5": 92.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 39.9,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.53,
+        "band_coverage_pct": 68.22,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.76,
+        "band_coverage_pct": 59.86,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.41,
+        "band_coverage_pct": 61.03,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.32,
+        "band_coverage_pct": 68.38,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 32.82,
+        "largest_internal_gap_pt": 261.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.0,
+        "research_and_references": 9.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "unassessed",
+          "findings": [
+            "No numerical calculations or equations were available to verify."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "The discussion contains few explanations of causes, contrasts or consequences."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "1 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.08,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 91.41,
+        "ordinary_body_avg_span_pct": 92.23,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "At the isotonic point, the external osmotic pressure equals the total cellular water potential, not just the turgor pressure component.",
+              "evidence": "This investigation seeks to quantify the isotonic concentration where external osmotic pressure matches the cellular turgor pressure potential of the tuber samples."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Provides a clear introduction to osmotic theory in plant tissues, though it remains theoretical in scope.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "In parenchyma cells of potato tubers, this process is influenced by both the external osmotic concentration and the internal vacuolar solute concentration.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Correctly summarizes structural variability using the cited source.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Research into this tissue has revealed that structural parameters, such as surface area and cellular elongation, vary significantly depending on the sampling site within the tuber [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The paper presents the results of the research of the size and shape of parenchyma tissue cells in potato tubers depending on the direction and site of sampling in tubers."
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Appropriately restates the study's intent to manage tissue heterogeneity.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "The proposed study employs an experimental design involving the immersion of uniform potato cylinders into a range of sucrose solutions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objective clearly states the study's aim to quantify the isotonic concentration in potato parenchyma through mass fluctuation analysis.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The study explores the osmotic potential of potato parenchyma through mass fluctuation analysis in varying sucrose molarities.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "The citation accurately supports the claim regarding the need for standardized sampling.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "As identified by Gancarz et al. [1], parenchyma cell size and shape exhibit significant variation depending on the internal or outer core position, which necessitates strict sampling standardization.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The paper presents the results of the research of the size and shape of parenchyma tissue cells in potato tubers depending on the direction and site of sampling in tubers."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Methodology is clearly proposed as a future experimental protocol.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The proposed protocol involves immersing standardized cylinders in sucrose solutions at specified concentration intervals.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly aligns with the stated objectives to identify the isotonic point via mass variation analysis.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Expected data outputs include a concentration-versus-mass-change gradient identifying the isotonic point where mass variation is zero.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Benefits are logically derived from the proposed method, and the comparison table appropriately lists experimental rigors and systematic limitations.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "This inflection point characterizes the physiological water potential of the parenchyma, providing a quantitative metric for cellular hydration.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The section identifies appropriate experimental confounders and proposes standard mitigation strategies (blotting, spatial consistency).",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "Potential confounders include surface moisture remaining on cylinders, which introduces systematic error in final mass measurements.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "The conclusion correctly summarizes the proposed protocol as a theoretical framework and acknowledges the lack of empirical measurements.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "Although no empirical measurements have been obtained, the systematic focus on identifying the isotonic point through precise mass change analysis ensures a robust mechanism for investigating plant water relations in diverse potato tuber cultivars.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cell orientation in potato tuber parenchyma tissue",
+          "authors": [
+            "Gancarz",
+            "Konstankiewicz",
+            "Zg\u00f3rska"
+          ],
+          "year": 2014,
+          "doi": "10.2478/intag-2013-0023",
+          "url": "https://doi.org/10.2478/intag-2013-0023",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract The paper presents the results of the research of the size and shape of parenchyma tissue cells in potato tubers depending on the direction and site of sampling in tubers. An optical confocal microscope was used to observe samples in their natural state. The investigation was carried out for 1 mm thick samples cut from cylindrical samples (10x10 mm)taken in two mutually perpendicular directions of the inner and outer core of each variety. The analysis was done ten times.The methods developed for the composition and image analysis ensure obtaining a sufficient number of cells to determine tissue structure parameters (surface, shape, elongation and number of cells per 1 mm2) and decays of these parameters were obtained. Statistical analysis was performed using the \u03bb-Kolmogorov-Smirnov compliance test.Arelationship between the direction of sampling and the size and shape of the inner core of cells was found. Greater surface area and elongation of the inner core cells for the longitudinal direction in the tuber (stolon - top) was demonstrated. There was no such a correlation for the outer core in the tubers of the cultivars examined.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "7001876c2a891ca6a4c1f3576383e9093773afdf0dfa04246f9b8052030a5ac8",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h04-osmosis-classic.docx",
+    "sha256": "45f983206ded9da7934db3b4eddbf9cf6a3c63ad5bfa81951e5bfec575c9aa2f",
+    "bookmarks": 6,
+    "links": 1
+  },
+  "h04-osmosis-original": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 88.2,
+      "3": 90.4,
+      "4": 92.7,
+      "5": 91.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 88.2,
+        "band_coverage_pct": 65.89,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 90.43,
+        "band_coverage_pct": 59.73,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.65,
+        "band_coverage_pct": 60.89,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.98,
+        "band_coverage_pct": 68.25,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 32.71,
+        "largest_internal_gap_pt": 277.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.0,
+        "research_and_references": 9.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "unassessed",
+          "findings": [
+            "No numerical calculations or equations were available to verify."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "The discussion contains few explanations of causes, contrasts or consequences."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "1 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.08,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 88.2,
+        "ordinary_body_avg_span_pct": 90.43,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "At the isotonic point, the external osmotic pressure equals the total cellular water potential, not just the turgor pressure component.",
+              "evidence": "This investigation seeks to quantify the isotonic concentration where external osmotic pressure matches the cellular turgor pressure potential of the tuber samples."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Provides a clear introduction to osmotic theory in plant tissues, though it remains theoretical in scope.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "In parenchyma cells of potato tubers, this process is influenced by both the external osmotic concentration and the internal vacuolar solute concentration.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Correctly summarizes structural variability using the cited source.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Research into this tissue has revealed that structural parameters, such as surface area and cellular elongation, vary significantly depending on the sampling site within the tuber [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The paper presents the results of the research of the size and shape of parenchyma tissue cells in potato tubers depending on the direction and site of sampling in tubers."
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Appropriately restates the study's intent to manage tissue heterogeneity.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "The proposed study employs an experimental design involving the immersion of uniform potato cylinders into a range of sucrose solutions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objective clearly states the study's aim to quantify the isotonic concentration in potato parenchyma through mass fluctuation analysis.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The study explores the osmotic potential of potato parenchyma through mass fluctuation analysis in varying sucrose molarities.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "The citation accurately supports the claim regarding the need for standardized sampling.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "As identified by Gancarz et al. [1], parenchyma cell size and shape exhibit significant variation depending on the internal or outer core position, which necessitates strict sampling standardization.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The paper presents the results of the research of the size and shape of parenchyma tissue cells in potato tubers depending on the direction and site of sampling in tubers."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Methodology is clearly proposed as a future experimental protocol.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The proposed protocol involves immersing standardized cylinders in sucrose solutions at specified concentration intervals.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly aligns with the stated objectives to identify the isotonic point via mass variation analysis.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Expected data outputs include a concentration-versus-mass-change gradient identifying the isotonic point where mass variation is zero.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Benefits are logically derived from the proposed method, and the comparison table appropriately lists experimental rigors and systematic limitations.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "This inflection point characterizes the physiological water potential of the parenchyma, providing a quantitative metric for cellular hydration.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The section identifies appropriate experimental confounders and proposes standard mitigation strategies (blotting, spatial consistency).",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "Potential confounders include surface moisture remaining on cylinders, which introduces systematic error in final mass measurements.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "The conclusion correctly summarizes the proposed protocol as a theoretical framework and acknowledges the lack of empirical measurements.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "Although no empirical measurements have been obtained, the systematic focus on identifying the isotonic point through precise mass change analysis ensures a robust mechanism for investigating plant water relations in diverse potato tuber cultivars.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cell orientation in potato tuber parenchyma tissue",
+          "authors": [
+            "Gancarz",
+            "Konstankiewicz",
+            "Zg\u00f3rska"
+          ],
+          "year": 2014,
+          "doi": "10.2478/intag-2013-0023",
+          "url": "https://doi.org/10.2478/intag-2013-0023",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract The paper presents the results of the research of the size and shape of parenchyma tissue cells in potato tubers depending on the direction and site of sampling in tubers. An optical confocal microscope was used to observe samples in their natural state. The investigation was carried out for 1 mm thick samples cut from cylindrical samples (10x10 mm)taken in two mutually perpendicular directions of the inner and outer core of each variety. The analysis was done ten times.The methods developed for the composition and image analysis ensure obtaining a sufficient number of cells to determine tissue structure parameters (surface, shape, elongation and number of cells per 1 mm2) and decays of these parameters were obtained. Statistical analysis was performed using the \u03bb-Kolmogorov-Smirnov compliance test.Arelationship between the direction of sampling and the size and shape of the inner core of cells was found. Greater surface area and elongation of the inner core cells for the longitudinal direction in the tuber (stolon - top) was demonstrated. There was no such a correlation for the outer core in the tubers of the cultivars examined.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "7001876c2a891ca6a4c1f3576383e9093773afdf0dfa04246f9b8052030a5ac8",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h04-osmosis-original.docx",
+    "sha256": "9c7c031643cc040f1c93151f543dc2fc825f330c851e14eeebdee2dfb02f133a",
+    "bookmarks": 6,
+    "links": 1
+  }
+}

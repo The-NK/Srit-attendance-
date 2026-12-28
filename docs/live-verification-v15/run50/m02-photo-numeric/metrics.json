@@ -1,0 +1,1202 @@
+{
+  "m02-photo-numeric-modern": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 92.8,
+      "3": 95.1,
+      "4": 93.1,
+      "5": 93.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 28.23,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.83,
+        "band_coverage_pct": 70.06,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 95.14,
+        "band_coverage_pct": 76.43,
+        "largest_internal_gap_pt": 23.3
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 93.11,
+        "band_coverage_pct": 67.55,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.05,
+        "band_coverage_pct": 65.71,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 42.84,
+        "largest_internal_gap_pt": 146.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "4 calculations or worked formulas were recomputed; 9 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "1 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.43,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 92.83,
+        "ordinary_body_avg_span_pct": 93.69,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The introduction accurately describes the history and definition of the photoelectric effect and work function.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Modern spectroscopic methods utilize the definition of the work function from the photoelectric effect to determine reliable values by analyzing the frequency-dependent photoelectric yield [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "The strategy of using the definition of work function from photoelectric effect to determine precise and reliable work function by the contribution of frequency to photoelectric yield is investigated theoretically in this paper."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background correctly explains the work function and cites appropriate sources regarding atmospheric influence on metal thresholds.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "For example, the formation of solid solutions with gases like oxygen, nitrogen, or hydrogen in metals such as zirconium and titanium can lower the photoelectric work function by shifting the threshold toward longer wavelengths [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper describes experiments which show a similar photoelectric threshold shift due to the interaction of oxygen, nitrogen or hydrogen with zirconium, titanium, etc. The results indicate that the lowering of the photoelectric work function is caused by the formation of a solid solution of the gas in the metal."
+            },
+            {
+              "block": "2.0",
+              "claim": "Conversely, oxygen treatment on silver or nickel may shift the threshold toward shorter wavelengths [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The overview correctly discusses how industrial stressors influence work function measurements, citing source 2 accurately.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Research on silver-based contacts illustrates that industrial treatments such as polishing, mechanical shocks, and electrical arcing in air significantly alter the electron work function [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The influence of industrial treatment (polishing, mechanical shocks, and electrical arcs in air) of pure metals and silver-metal alloys on their EWF is experimentally investigated."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly states the objective and benchmark parameters for the case study.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective is to demonstrate the quantum threshold requirements for electron emission, ensuring the photon energy exceeds the potential barrier of the material to facilitate photoelectric ejection [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "At the same time, the threshold frequency of light-dependent the work function is theoretically explained successfully via one equation so that the work function can be predicted precisely and reliably."
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the findings and future considerations.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "In conclusion, the photoelectric effect provides a precise framework for determining reliable work functions based on the frequency-dependent yield of metallic surfaces [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "The strategy of using the definition of work function from photoelectric effect to determine precise and reliable work function by the contribution of frequency to photoelectric yield is investigated theoretically in this paper."
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "This section defines the scope of the study accurately, focusing on single-photon interactions.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "The scope of this analysis is restricted to the primary one-to-one interaction between a single photon and a single bound electron.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "By assuming that energy transfer occurs instantaneously and without dissipative losses within the bulk lattice, the model isolates the fundamental transition from bound to free state.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The methodology and calculations are internally consistent with the defined objective and standard quantum physics.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The methodology utilizes the Einstein photoelectric relation to bridge electromagnetic properties with electronic responses.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.6",
+              "claim": "Max Kinetic Energy: Kmax = Eph - Phi = 4.1319 - 2.3 = 1.8319 eV.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The results correctly identify the threshold energy comparison.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The results demonstrate that for an incident wavelength of 300 nm, the photon energy reaches 4.1319 eV, significantly surpassing the 2.3 eV work function.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The benefits section accurately describes the relationship between surplus energy and photoemission.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "This energy surplus manifests as a maximum kinetic energy of 1.8319 eV in the emitted electrons.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Comparison of classical and quantum predictions for photoelectric emission.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "This section correctly explains the independence of kinetic energy from light intensity in the quantum model.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "This study illustrates that while intensity governs the quantity of emitted electrons, the stopping potential remains fixed at 1.8321 V for the 300 nm source.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Because each electron interacts only with a single photon, increasing the photon flux (intensity) does not augment the kinetic energy of individual particles, thereby preserving the energetic stability of the system regardless of total power variations.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Lowering of the Photoelectric Work Function of Zirconium, Titanium, Thorium and Similar Metals by Dissolved Gases",
+          "authors": [
+            "Rentschler",
+            "Henry"
+          ],
+          "year": 1945,
+          "doi": "10.1149/1.3071645",
+          "url": "https://doi.org/10.1149/1.3071645",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "It is well known that the photoelectric threshold of certain metals such as cesium, barium, thorium, etc., is shifted toward the longer wave length when the metal reacts with oxygen. This is generally attributed to the formation of a monomolecular layer of the active element on another metal or on an oxide. This paper describes experiments which show a similar photoelectric threshold shift due to the interaction of oxygen, nitrogen or hydrogen with zirconium, titanium, etc. The results indicate that the lowering of the photoelectric work function is caused by the formation of a solid solution of the gas in the metal.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Effect of Arcing in Air on the Photoelectric Work Function of Silver-Based Contacts",
+          "authors": [
+            "Akbi"
+          ],
+          "year": 2015,
+          "doi": "10.1109/tps.2014.2375636",
+          "url": "https://doi.org/10.1109/tps.2014.2375636",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "In this paper, we report new photoelectric measurements that throw light on the effect of arcing in air on the electron work function (EWF) of contact pastilles made of pure silver [Ag (99.999%)], silver-nickel alloy [Ag-Ni (60/40)], silver-tungsten alloy [Ag-W (50/50)], and silver-tungsten carbide [Ag-WC (50/50)]. The influence of industrial treatment (polishing, mechanical shocks, and electrical arcs in air) of pure metals and silver-metal alloys on their EWF is experimentally investigated. To study the effects of arcing on the EWF, the metallic samples were subjected to electrical arcs in air, at atmospheric pressure, and room temperature, after that, they have been introduced into the vacuum chamber of an experimental ultrahigh vacuum setup for EWF measurements.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Effect of Oxygen Upon the Photoelectric Thresholds of Metals",
+          "authors": [
+            "Rentschler",
+            "Henry"
+          ],
+          "year": 1936,
+          "doi": "10.1364/josa.26.000030",
+          "url": "https://doi.org/10.1364/josa.26.000030",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "When a small amount of oxygen is allowed to react with an active surface of certain metals such as thorium, uranium, calcium, barium and caesium the photoelectric threshold is shifted toward the longer wave-length. A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length, while oxygen produces no effect on gold. The photoelectric work functions for the oxygen treated surfaces of thorium, uranium and calcium obtained agree with the thermionic work functions of tungsten filaments containing oxides of these metals when activated.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Precise determination of reliable work function in according to the definition from photoelectric effect",
+          "authors": [
+            "Liu Changshi"
+          ],
+          "year": 2017,
+          "doi": "10.48550/arxiv.1706.02600",
+          "url": "https://doi.org/10.48550/arxiv.1706.02600",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The strategy of using the definition of work function from photoelectric effect to determine precise and reliable work function by the contribution of frequency to photoelectric yield is investigated theoretically in this paper. Based on the Fermi-Dirac distribution and the definition of work function proposed by Einstein in photoelectric effect, a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield. Supplementing applications to In14 cluster and three kinds of metals, the simulations agree well with the observed spectra (photoelectric yield-frequency). At the same time, the threshold frequency of light-dependent the work function is theoretically explained successfully via one equation so that the work function can be predicted precisely and reliably. These results suggest that the formalism pursed in this paper, which is straight forward and physical, may be of significant utility in metal cluster spectroscopy. It is hoped also that the results will encourage a comprehensive theoretical analysis of the applicability of bulk-derived models to cluster photo-ionization behavior, and of the transition from atomic and molecular-type to surface-type photoemission.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "800faa0014fcfe9f607a32dc12bf14c5a00b9e234704c23f9b4ab93b614f67e9",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "m02-photo-numeric-modern.docx",
+    "sha256": "6caaceb8783cf2625a3c55337726c3bbb60da200c936dae545944c7f3fd160bc",
+    "bookmarks": 6,
+    "links": 4
+  },
+  "m02-photo-numeric-classic": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 93.5,
+      "3": 94.4,
+      "4": 92.4,
+      "5": 92.4
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 40.18,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.53,
+        "band_coverage_pct": 68.22,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 94.43,
+        "band_coverage_pct": 74.49,
+        "largest_internal_gap_pt": 34.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.43,
+        "band_coverage_pct": 65.75,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.37,
+        "band_coverage_pct": 63.95,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 41.62,
+        "largest_internal_gap_pt": 162.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "4 calculations or worked formulas were recomputed; 9 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "1 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.43,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 92.43,
+        "ordinary_body_avg_span_pct": 93.46,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The introduction accurately describes the history and definition of the photoelectric effect and work function.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Modern spectroscopic methods utilize the definition of the work function from the photoelectric effect to determine reliable values by analyzing the frequency-dependent photoelectric yield [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "The strategy of using the definition of work function from photoelectric effect to determine precise and reliable work function by the contribution of frequency to photoelectric yield is investigated theoretically in this paper."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background correctly explains the work function and cites appropriate sources regarding atmospheric influence on metal thresholds.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "For example, the formation of solid solutions with gases like oxygen, nitrogen, or hydrogen in metals such as zirconium and titanium can lower the photoelectric work function by shifting the threshold toward longer wavelengths [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper describes experiments which show a similar photoelectric threshold shift due to the interaction of oxygen, nitrogen or hydrogen with zirconium, titanium, etc. The results indicate that the lowering of the photoelectric work function is caused by the formation of a solid solution of the gas in the metal."
+            },
+            {
+              "block": "2.0",
+              "claim": "Conversely, oxygen treatment on silver or nickel may shift the threshold toward shorter wavelengths [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The overview correctly discusses how industrial stressors influence work function measurements, citing source 2 accurately.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Research on silver-based contacts illustrates that industrial treatments such as polishing, mechanical shocks, and electrical arcing in air significantly alter the electron work function [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The influence of industrial treatment (polishing, mechanical shocks, and electrical arcs in air) of pure metals and silver-metal alloys on their EWF is experimentally investigated."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly states the objective and benchmark parameters for the case study.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective is to demonstrate the quantum threshold requirements for electron emission, ensuring the photon energy exceeds the potential barrier of the material to facilitate photoelectric ejection [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "At the same time, the threshold frequency of light-dependent the work function is theoretically explained successfully via one equation so that the work function can be predicted precisely and reliably."
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the findings and future considerations.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "In conclusion, the photoelectric effect provides a precise framework for determining reliable work functions based on the frequency-dependent yield of metallic surfaces [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "The strategy of using the definition of work function from photoelectric effect to determine precise and reliable work function by the contribution of frequency to photoelectric yield is investigated theoretically in this paper."
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "This section defines the scope of the study accurately, focusing on single-photon interactions.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "The scope of this analysis is restricted to the primary one-to-one interaction between a single photon and a single bound electron.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "By assuming that energy transfer occurs instantaneously and without dissipative losses within the bulk lattice, the model isolates the fundamental transition from bound to free state.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The methodology and calculations are internally consistent with the defined objective and standard quantum physics.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The methodology utilizes the Einstein photoelectric relation to bridge electromagnetic properties with electronic responses.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.6",
+              "claim": "Max Kinetic Energy: Kmax = Eph - Phi = 4.1319 - 2.3 = 1.8319 eV.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The results correctly identify the threshold energy comparison.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The results demonstrate that for an incident wavelength of 300 nm, the photon energy reaches 4.1319 eV, significantly surpassing the 2.3 eV work function.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The benefits section accurately describes the relationship between surplus energy and photoemission.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "This energy surplus manifests as a maximum kinetic energy of 1.8319 eV in the emitted electrons.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Comparison of classical and quantum predictions for photoelectric emission.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "This section correctly explains the independence of kinetic energy from light intensity in the quantum model.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "This study illustrates that while intensity governs the quantity of emitted electrons, the stopping potential remains fixed at 1.8321 V for the 300 nm source.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Because each electron interacts only with a single photon, increasing the photon flux (intensity) does not augment the kinetic energy of individual particles, thereby preserving the energetic stability of the system regardless of total power variations.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Lowering of the Photoelectric Work Function of Zirconium, Titanium, Thorium and Similar Metals by Dissolved Gases",
+          "authors": [
+            "Rentschler",
+            "Henry"
+          ],
+          "year": 1945,
+          "doi": "10.1149/1.3071645",
+          "url": "https://doi.org/10.1149/1.3071645",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "It is well known that the photoelectric threshold of certain metals such as cesium, barium, thorium, etc., is shifted toward the longer wave length when the metal reacts with oxygen. This is generally attributed to the formation of a monomolecular layer of the active element on another metal or on an oxide. This paper describes experiments which show a similar photoelectric threshold shift due to the interaction of oxygen, nitrogen or hydrogen with zirconium, titanium, etc. The results indicate that the lowering of the photoelectric work function is caused by the formation of a solid solution of the gas in the metal.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Effect of Arcing in Air on the Photoelectric Work Function of Silver-Based Contacts",
+          "authors": [
+            "Akbi"
+          ],
+          "year": 2015,
+          "doi": "10.1109/tps.2014.2375636",
+          "url": "https://doi.org/10.1109/tps.2014.2375636",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "In this paper, we report new photoelectric measurements that throw light on the effect of arcing in air on the electron work function (EWF) of contact pastilles made of pure silver [Ag (99.999%)], silver-nickel alloy [Ag-Ni (60/40)], silver-tungsten alloy [Ag-W (50/50)], and silver-tungsten carbide [Ag-WC (50/50)]. The influence of industrial treatment (polishing, mechanical shocks, and electrical arcs in air) of pure metals and silver-metal alloys on their EWF is experimentally investigated. To study the effects of arcing on the EWF, the metallic samples were subjected to electrical arcs in air, at atmospheric pressure, and room temperature, after that, they have been introduced into the vacuum chamber of an experimental ultrahigh vacuum setup for EWF measurements.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Effect of Oxygen Upon the Photoelectric Thresholds of Metals",
+          "authors": [
+            "Rentschler",
+            "Henry"
+          ],
+          "year": 1936,
+          "doi": "10.1364/josa.26.000030",
+          "url": "https://doi.org/10.1364/josa.26.000030",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "When a small amount of oxygen is allowed to react with an active surface of certain metals such as thorium, uranium, calcium, barium and caesium the photoelectric threshold is shifted toward the longer wave-length. A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length, while oxygen produces no effect on gold. The photoelectric work functions for the oxygen treated surfaces of thorium, uranium and calcium obtained agree with the thermionic work functions of tungsten filaments containing oxides of these metals when activated.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Precise determination of reliable work function in according to the definition from photoelectric effect",
+          "authors": [
+            "Liu Changshi"
+          ],
+          "year": 2017,
+          "doi": "10.48550/arxiv.1706.02600",
+          "url": "https://doi.org/10.48550/arxiv.1706.02600",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The strategy of using the definition of work function from photoelectric effect to determine precise and reliable work function by the contribution of frequency to photoelectric yield is investigated theoretically in this paper. Based on the Fermi-Dirac distribution and the definition of work function proposed by Einstein in photoelectric effect, a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield. Supplementing applications to In14 cluster and three kinds of metals, the simulations agree well with the observed spectra (photoelectric yield-frequency). At the same time, the threshold frequency of light-dependent the work function is theoretically explained successfully via one equation so that the work function can be predicted precisely and reliably. These results suggest that the formalism pursed in this paper, which is straight forward and physical, may be of significant utility in metal cluster spectroscopy. It is hoped also that the results will encourage a comprehensive theoretical analysis of the applicability of bulk-derived models to cluster photo-ionization behavior, and of the transition from atomic and molecular-type to surface-type photoemission.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "800faa0014fcfe9f607a32dc12bf14c5a00b9e234704c23f9b4ab93b614f67e9",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "m02-photo-numeric-classic.docx",
+    "sha256": "a50174271e88833404c4b87bfe347db75e57fe48d1aa73d254b8628176026ee6",
+    "bookmarks": 6,
+    "links": 4
+  },
+  "m02-photo-numeric-original": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 88.2,
+      "3": 97.2,
+      "4": 91.1,
+      "5": 91.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 88.2,
+        "band_coverage_pct": 65.89,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 97.21,
+        "band_coverage_pct": 77.71,
+        "largest_internal_gap_pt": 25.9
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.09,
+        "band_coverage_pct": 65.62,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.04,
+        "band_coverage_pct": 63.81,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 41.51,
+        "largest_internal_gap_pt": 178.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "4 calculations or worked formulas were recomputed; 9 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "1 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.43,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 88.2,
+        "ordinary_body_avg_span_pct": 92.17,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The introduction accurately describes the history and definition of the photoelectric effect and work function.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Modern spectroscopic methods utilize the definition of the work function from the photoelectric effect to determine reliable values by analyzing the frequency-dependent photoelectric yield [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "The strategy of using the definition of work function from photoelectric effect to determine precise and reliable work function by the contribution of frequency to photoelectric yield is investigated theoretically in this paper."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background correctly explains the work function and cites appropriate sources regarding atmospheric influence on metal thresholds.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "For example, the formation of solid solutions with gases like oxygen, nitrogen, or hydrogen in metals such as zirconium and titanium can lower the photoelectric work function by shifting the threshold toward longer wavelengths [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper describes experiments which show a similar photoelectric threshold shift due to the interaction of oxygen, nitrogen or hydrogen with zirconium, titanium, etc. The results indicate that the lowering of the photoelectric work function is caused by the formation of a solid solution of the gas in the metal."
+            },
+            {
+              "block": "2.0",
+              "claim": "Conversely, oxygen treatment on silver or nickel may shift the threshold toward shorter wavelengths [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The overview correctly discusses how industrial stressors influence work function measurements, citing source 2 accurately.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Research on silver-based contacts illustrates that industrial treatments such as polishing, mechanical shocks, and electrical arcing in air significantly alter the electron work function [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The influence of industrial treatment (polishing, mechanical shocks, and electrical arcs in air) of pure metals and silver-metal alloys on their EWF is experimentally investigated."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly states the objective and benchmark parameters for the case study.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective is to demonstrate the quantum threshold requirements for electron emission, ensuring the photon energy exceeds the potential barrier of the material to facilitate photoelectric ejection [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "At the same time, the threshold frequency of light-dependent the work function is theoretically explained successfully via one equation so that the work function can be predicted precisely and reliably."
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the findings and future considerations.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "In conclusion, the photoelectric effect provides a precise framework for determining reliable work functions based on the frequency-dependent yield of metallic surfaces [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "The strategy of using the definition of work function from photoelectric effect to determine precise and reliable work function by the contribution of frequency to photoelectric yield is investigated theoretically in this paper."
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "This section defines the scope of the study accurately, focusing on single-photon interactions.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "The scope of this analysis is restricted to the primary one-to-one interaction between a single photon and a single bound electron.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "By assuming that energy transfer occurs instantaneously and without dissipative losses within the bulk lattice, the model isolates the fundamental transition from bound to free state.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The methodology and calculations are internally consistent with the defined objective and standard quantum physics.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The methodology utilizes the Einstein photoelectric relation to bridge electromagnetic properties with electronic responses.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.6",
+              "claim": "Max Kinetic Energy: Kmax = Eph - Phi = 4.1319 - 2.3 = 1.8319 eV.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The results correctly identify the threshold energy comparison.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The results demonstrate that for an incident wavelength of 300 nm, the photon energy reaches 4.1319 eV, significantly surpassing the 2.3 eV work function.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The benefits section accurately describes the relationship between surplus energy and photoemission.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "This energy surplus manifests as a maximum kinetic energy of 1.8319 eV in the emitted electrons.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Comparison of classical and quantum predictions for photoelectric emission.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "This section correctly explains the independence of kinetic energy from light intensity in the quantum model.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "This study illustrates that while intensity governs the quantity of emitted electrons, the stopping potential remains fixed at 1.8321 V for the 300 nm source.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Because each electron interacts only with a single photon, increasing the photon flux (intensity) does not augment the kinetic energy of individual particles, thereby preserving the energetic stability of the system regardless of total power variations.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Lowering of the Photoelectric Work Function of Zirconium, Titanium, Thorium and Similar Metals by Dissolved Gases",
+          "authors": [
+            "Rentschler",
+            "Henry"
+          ],
+          "year": 1945,
+          "doi": "10.1149/1.3071645",
+          "url": "https://doi.org/10.1149/1.3071645",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "It is well known that the photoelectric threshold of certain metals such as cesium, barium, thorium, etc., is shifted toward the longer wave length when the metal reacts with oxygen. This is generally attributed to the formation of a monomolecular layer of the active element on another metal or on an oxide. This paper describes experiments which show a similar photoelectric threshold shift due to the interaction of oxygen, nitrogen or hydrogen with zirconium, titanium, etc. The results indicate that the lowering of the photoelectric work function is caused by the formation of a solid solution of the gas in the metal.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Effect of Arcing in Air on the Photoelectric Work Function of Silver-Based Contacts",
+          "authors": [
+            "Akbi"
+          ],
+          "year": 2015,
+          "doi": "10.1109/tps.2014.2375636",
+          "url": "https://doi.org/10.1109/tps.2014.2375636",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "In this paper, we report new photoelectric measurements that throw light on the effect of arcing in air on the electron work function (EWF) of contact pastilles made of pure silver [Ag (99.999%)], silver-nickel alloy [Ag-Ni (60/40)], silver-tungsten alloy [Ag-W (50/50)], and silver-tungsten carbide [Ag-WC (50/50)]. The influence of industrial treatment (polishing, mechanical shocks, and electrical arcs in air) of pure metals and silver-metal alloys on their EWF is experimentally investigated. To study the effects of arcing on the EWF, the metallic samples were subjected to electrical arcs in air, at atmospheric pressure, and room temperature, after that, they have been introduced into the vacuum chamber of an experimental ultrahigh vacuum setup for EWF measurements.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Effect of Oxygen Upon the Photoelectric Thresholds of Metals",
+          "authors": [
+            "Rentschler",
+            "Henry"
+          ],
+          "year": 1936,
+          "doi": "10.1364/josa.26.000030",
+          "url": "https://doi.org/10.1364/josa.26.000030",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "When a small amount of oxygen is allowed to react with an active surface of certain metals such as thorium, uranium, calcium, barium and caesium the photoelectric threshold is shifted toward the longer wave-length. A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length, while oxygen produces no effect on gold. The photoelectric work functions for the oxygen treated surfaces of thorium, uranium and calcium obtained agree with the thermionic work functions of tungsten filaments containing oxides of these metals when activated.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Precise determination of reliable work function in according to the definition from photoelectric effect",
+          "authors": [
+            "Liu Changshi"
+          ],
+          "year": 2017,
+          "doi": "10.48550/arxiv.1706.02600",
+          "url": "https://doi.org/10.48550/arxiv.1706.02600",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The strategy of using the definition of work function from photoelectric effect to determine precise and reliable work function by the contribution of frequency to photoelectric yield is investigated theoretically in this paper. Based on the Fermi-Dirac distribution and the definition of work function proposed by Einstein in photoelectric effect, a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield. Supplementing applications to In14 cluster and three kinds of metals, the simulations agree well with the observed spectra (photoelectric yield-frequency). At the same time, the threshold frequency of light-dependent the work function is theoretically explained successfully via one equation so that the work function can be predicted precisely and reliably. These results suggest that the formalism pursed in this paper, which is straight forward and physical, may be of significant utility in metal cluster spectroscopy. It is hoped also that the results will encourage a comprehensive theoretical analysis of the applicability of bulk-derived models to cluster photo-ionization behavior, and of the transition from atomic and molecular-type to surface-type photoemission.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "800faa0014fcfe9f607a32dc12bf14c5a00b9e234704c23f9b4ab93b614f67e9",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "m02-photo-numeric-original.docx",
+    "sha256": "34e6b0bae71ce0071eb7ba18505b06d062a85eb25012162e80fd0a82d3fd4eed",
+    "bookmarks": 6,
+    "links": 4
+  }
+}

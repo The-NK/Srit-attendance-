@@ -1,0 +1,19 @@
+MISSING [(Decimal('20'), 'units'), (Decimal('500'), 'units'), (Decimal('775'), 'units')]
+[abstract] [(Decimal('775'), 'units')] :: ["p", "A worked analysis demonstrates that for an annual demand of 12,000 units, with ordering and holding costs of 500 and 20 respectively, the EOQ model yields an optimal order size of 775 units. These results illustrate the potential for cost minimization, providing a quantitative mechanism for managers to reduce excessive stock accumulation and avoid frequent shortage risks."]
+[abstract] [(Decimal('20'), 'units'), (Decimal('500'), 'units')] :: ["table", [["Parameter", "Scope/Basis", "Result/Characteristic"], ["Annual Demand", "Input Assumption", "12,000 units"], ["Ordering Cost", "Fixed per event", "500 units"], ["Holding Cost", "Unit per year", "20 units"]], [0.24, 0.38, 0.38], "Inventory Control Comparison"]
+
+MISSING [(Decimal('45'), '%')]
+[Literature Review (part 1 of 1)] [(Decimal('45'), '%')] :: ["p", "Comparing manufacturing applications with MSME retail reveals consistent efficiency gains across diverse scales. While a manufacturing firm stabilizes its material flow using safety stock levels [1], smaller retailers achieve significant cost reductions—sometimes exceeding 45%—by simply refining their order quantities [3]."]
+
+MISSING [(Decimal('547.72'), 'units')]
+[Operation and Analysis (part 1 of 1)] [(Decimal('547.72'), 'units')] :: ["p", "Using the provided illustrative inputs of an annual demand of 12,000 units, an ordering cost of ₹500 per order, and a holding cost of ₹20 per unit per year, we calculate the optimal order quantity. The calculation yields an EOQ of 547.72 units, representing the most economical replenishment size under these assumptions. This quantity minimizes the combined costs."]
+
+MISSING [(Decimal('775'), 'units')]
+[Operation and Analysis] [(Decimal('775'), 'units')] :: ["fig", "compare", "The diagram presents the input variables used for the Economic Order Quantity framework and the corresponding calculated metrics for optimal inventory management.", {"leftTitle": "Input Parameters for EOQ", "leftPoints": ["Annual Demand: 12000 units", "Ordering Cost: 500 INR per order", "Holding Cost: 20 INR per unit per year"], "rightTitle": "Calculated Replenishment Metrics", "rightPoints": ["Economic Order Quantity: 775 units", "Orders per Year: 15.48", "Total Annual Cost: 15500 INR"]}]
+
+MISSING [(Decimal('774.6'), 'units')]
+[Operation and Analysis] [(Decimal('774.6'), 'units')] :: ["fig", "compare", "The diagram presents the input variables used for the Economic Order Quantity framework and the corresponding calculated metrics for optimal inventory management.", {"leftTitle": "Input Parameters for EOQ", "leftPoints": ["Annual Demand: 12000 units", "Ordering Cost: 500 INR per order", "Holding Cost: 20 INR per unit per year"], "rightTitle": "Calculated Replenishment Metrics", "rightPoints": ["Economic Order Quantity: 774.6 units", "Orders per Year: 15.49", "Total Annual Cost: 15493 INR"]}]
+
+MISSING [(Decimal('774.6'), 'units')]
+[Operation and Analysis] [(Decimal('774.6'), 'units')] :: ["fig", "compare", "The diagram presents the input variables used for the Economic Order Quantity framework and the corresponding calculated metrics for optimal inventory management.", {"leftTitle": "Input Parameters for EOQ", "leftPoints": ["Annual Demand: 12000 units", "Ordering Cost: 500 INR per order", "Holding Cost: 20 INR per unit per year"], "rightTitle": "Calculated Replenishment Metrics", "rightPoints": ["Economic Order Quantity: 774.6 units", "Orders per Year: 15.49", "Total Annual Cost: 15492.8 INR"]}]
+

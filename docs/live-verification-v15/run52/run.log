@@ -1,0 +1,100 @@
+START m03-eoq-type 02:16:58
+2026-12-28 02:16:59,246 INFO srit-portal.db Imported SRIT_Template_Seed.json as published revision 5
+2026-12-28 02:16:59,277 INFO srit-attendance Mounted SRIT Student Portal routes (/tools/*, /api/tools/*).
+2026-12-28 02:16:59,372 INFO srit-attendance Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=123.5MB)
+RESUMED m03-eoq-type 182 checkpoints
+API 02:17:25 gemini-helium text ReadTimeout 25.0s GEMINI_API_KEY
+2026-12-28 02:17:25,224 WARNING srit-portal.ai Network failure for gemini-helium
+API 02:17:31 gemini-3.8-flash text 503 5.9s GEMINI_API_KEY_1
+2026-12-28 02:17:31,121 WARNING srit-portal.ai Gemini HTTP 503 key=05680534 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 02:17:34 gemini-3.5-flash-lite text 503 3.2s GEMINI_API_KEY_2
+2026-12-28 02:17:34,337 WARNING srit-portal.ai Gemini HTTP 503 key=5ee8d98a status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 02:17:34 gemini-3-flash-preview text 429 0.1s GEMINI_API_KEY_3
+2026-12-28 02:17:34,415 WARNING srit-portal.ai Gemini HTTP 429 key=044cc0f0 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 21h42m25.598444003s.
+2026-12-28 02:17:34,415 WARNING srit-portal.ai Gemini key 044cc0f0 paused for gemini-3-flash-preview for 78146 s (daily_quota)
+API 02:17:43 gemini-3-flash-preview text 200 9.0s GEMINI_API_KEY_4
+API 02:17:43 gemini-3-flash-preview text 429 0.1s GEMINI_API_KEY_1
+2026-12-28 02:17:43,778 WARNING srit-portal.ai Gemini HTTP 429 key=05680534 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 21h42m16.226917555s.
+2026-12-28 02:17:43,778 WARNING srit-portal.ai Gemini key 05680534 paused for gemini-3-flash-preview for 78136 s (daily_quota)
+API 02:17:44 gemini-3-flash-preview text 200 0.8s GEMINI_API_KEY_2
+API 02:17:44 gemini-3-flash-preview text 429 0.1s GEMINI_API_KEY_2
+2026-12-28 02:17:44,907 WARNING srit-portal.ai Gemini HTTP 429 key=5ee8d98a status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 21h42m15.102300711s.
+2026-12-28 02:17:44,907 WARNING srit-portal.ai Gemini key 5ee8d98a paused for gemini-3-flash-preview for 78136 s (daily_quota)
+API 02:17:44 gemini-3-flash-preview text 429 0.1s GEMINI_API_KEY_4
+2026-12-28 02:17:44,986 WARNING srit-portal.ai Gemini HTTP 429 key=8384caac status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 21h42m15.02778101s.
+2026-12-28 02:17:44,986 WARNING srit-portal.ai Gemini key 8384caac paused for gemini-3-flash-preview for 78136 s (daily_quota)
+API 02:17:52 gemini-3-flash-preview text 200 7.2s GEMINI_API_KEY_5
+2026-12-28 02:17:52,169 INFO portal.pdf_engine.planner Step 2 outline validation failed (Unsupported quantity 6 %. No verified evidence supports this figure.); retrying once.
+API 02:17:58 gemini-3-flash-preview text 200 6.7s GEMINI_API_KEY_5
+API 02:17:59 gemini-3-flash-preview text 429 0.1s GEMINI_API_KEY_5
+2026-12-28 02:17:59,462 WARNING srit-portal.ai Gemini HTTP 429 key=54840101 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 21h42m0.542169268s.
+2026-12-28 02:17:59,462 WARNING srit-portal.ai Gemini key 54840101 paused for gemini-3-flash-preview for 78121 s (daily_quota)
+API 02:17:59 gemini-3-flash-preview text 429 0.1s GEMINI_API_KEY_6
+2026-12-28 02:17:59,603 WARNING srit-portal.ai Gemini HTTP 429 key=3783a7f1 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 21h42m0.41462127s.
+2026-12-28 02:17:59,603 WARNING srit-portal.ai Gemini key 3783a7f1 paused for gemini-3-flash-preview for 78120 s (daily_quota)
+API 02:17:59 gemini-3-flash-preview text 429 0.1s GEMINI_API_KEY_7
+2026-12-28 02:17:59,729 WARNING srit-portal.ai Gemini HTTP 429 key=dcc3aa10 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 21h42m0.281039189s.
+2026-12-28 02:17:59,729 WARNING srit-portal.ai Gemini key dcc3aa10 paused for gemini-3-flash-preview for 78120 s (daily_quota)
+API 02:18:01 gemini-3-flash-preview text 200 1.7s GEMINI_API_KEY_8
+API 02:18:01 gemini-3-flash-preview text 429 0.2s GEMINI_API_KEY_8
+2026-12-28 02:18:01,820 WARNING srit-portal.ai Gemini HTTP 429 key=09161122 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 21h41m58.194004633s.
+2026-12-28 02:18:01,820 WARNING srit-portal.ai Gemini key 09161122 paused for gemini-3-flash-preview for 78118 s (daily_quota)
+API 02:18:01 gemini-3-flash-preview text 429 0.1s GEMINI_API_KEY_9
+2026-12-28 02:18:01,945 WARNING srit-portal.ai Gemini HTTP 429 key=686771b9 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 21h41m58.062835954s.
+2026-12-28 02:18:01,945 WARNING srit-portal.ai Gemini key 686771b9 paused for gemini-3-flash-preview for 78118 s (daily_quota)
+API 02:18:02 gemini-3-flash-preview text 429 0.2s GEMINI_API_KEY_10
+2026-12-28 02:18:02,102 WARNING srit-portal.ai Gemini HTTP 429 key=e2dd7393 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 21h41m57.916094072s.
+2026-12-28 02:18:02,102 WARNING srit-portal.ai Gemini key e2dd7393 paused for gemini-3-flash-preview for 78118 s (daily_quota)
+API 02:18:03 gemini-3-flash-preview text 200 1.0s GEMINI_API_KEY_11
+API 02:18:08 gemini-3-flash-preview text 200 4.6s GEMINI_API_KEY_11
+API 02:18:10 gemini-3-flash-preview text 200 7.4s GEMINI_API_KEY_11
+API 02:18:17 gemini-3-flash-preview text 200 6.7s GEMINI_API_KEY_11
+API 02:18:22 gemini-3-flash-preview text 200 3.6s GEMINI_API_KEY_11
+2026-12-28 02:18:22,444 INFO portal.pdf_engine.planner Summary reconciliation unavailable; retaining the verified outline summary: Unsupported quantity 6 %. No verified evidence supports this figure.
+API 02:18:24 gemini-3-flash-preview text 200 1.9s GEMINI_API_KEY_11
+API 02:18:24 gemini-3-flash-preview text 429 0.2s GEMINI_API_KEY_11
+2026-12-28 02:18:24,922 WARNING srit-portal.ai Gemini HTTP 429 key=5b17f241 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 21h41m35.086593399s.
+2026-12-28 02:18:24,922 WARNING srit-portal.ai Gemini key 5b17f241 paused for gemini-3-flash-preview for 78096 s (daily_quota)
+API 02:18:25 gemini-3-flash-preview text 429 0.1s GEMINI_API_KEY_12
+2026-12-28 02:18:25,063 WARNING srit-portal.ai Gemini HTTP 429 key=21841c72 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 21h41m34.948109089s.
+2026-12-28 02:18:25,063 WARNING srit-portal.ai Gemini key 21841c72 paused for gemini-3-flash-preview for 78095 s (daily_quota)
+API 02:18:26 gemini-3-flash-preview text 200 1.5s GEMINI_API_KEY_13
+API 02:18:29 gemini-3-flash-preview text 200 2.1s GEMINI_API_KEY_13
+2026-12-28 02:18:30,097 INFO portal.routes_assignments Page-fit pass 1: Content on page 11 is too long. Shorten it and regenerate. ai=True repaired=True
+RENDER m03-eoq-type 503 93.0
+m03-eoq-type FAILED HTTP 503: {"detail": "The generated report did not pass verification. Your completed research is saved. Quality check failed (modern): List of Figures says Figure 1 is on page 8 but it is on page 7. Retry to continue from your saved work.", "error": {"category": "recoverable", "code": "ACADEMIC_VERIFICATION_INCOMPLETE", "message": "The generated report did not pass verification. Your completed research is saved. Quality check failed (modern): List of Figures says Figure 1 is on page 8 but it is on page 7.", "nextAction": "Retry to continue from your saved work.", "retryable": true, "reference": "8f81bac8417a"}}
+2026-12-28 02:18:32,626 INFO srit-attendance Shutdown complete: all ECAP HTTP sessions closed.
+Cases passed: 0/1
+Traceback (most recent call last):
+  File "C:\tmp\srit-v15\run.py", line 205, in <module>
+    original_verify(out, True, [case])
+  File "C:\agent\repos\Srit-attendance-\scripts\verify_assignment_pdfs.py", line 517, in verify
+    raise SystemExit("Verification failed for: " + ", ".join(failures))
+SystemExit: Verification failed for: m03-eoq-type
+
+END m03-eoq-type 02:18:32
+FAILED CASES: ['m03-eoq-type']

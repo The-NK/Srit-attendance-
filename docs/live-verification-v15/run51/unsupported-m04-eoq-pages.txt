@@ -1,0 +1,3 @@
+MISSING [(Decimal('45'), '%')]
+[Conclusion] [(Decimal('45'), '%')] :: ["p", "This case study has explored the utility of the Economic Order Quantity model as a foundational tool for inventory control. Through a quantitative analysis of cost variables, the study confirms that EOQ effectively establishes a baseline for minimizing the aggregate of procurement and holding expenditures. By shifting from subjective purchasing, as frequently practiced in MSMEs like Roti Bakar Bandung MIZAN, to a formalized methodology, enterprises can achieve substantial efficiency gains, with evidence suggesting potential cost reductions exceeding 45% [3]. The model provides a clear, actionable structure that removes bias from decision-making processes."]
+

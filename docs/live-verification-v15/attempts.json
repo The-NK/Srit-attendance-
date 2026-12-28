@@ -2531,5 +2531,1110 @@
     "reference": "e160a06d0c06"
    }
   }
+ },
+ {
+  "run": "run44",
+  "case": "b01-rainwater",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 503,
+  "seconds": 107.29,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 11, 4.1 Model Operation and Simulation: This sentence repeats content from 4.1 Model Operation and Simulation (4.2).; Page 9, 2.4 Methodological Review: The cited source passage does not establish this published claim.; Page 11, 4.4 Advantages and limitations: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 11, 4.1 Model Operation and Simulation: This sentence repeats content from 4.1 Model Operation and Simulation (4.2).; Page 9, 2.4 Methodological Review: The cited source passage does not establish this published claim.; Page 11, 4.4 Advantages and limitations: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "074e696a7470"
+   }
+  }
+ },
+ {
+  "run": "run44",
+  "case": "b02-powerfactor",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 200,
+  "seconds": 78.18,
+  "exported": true
+ },
+ {
+  "run": "run44",
+  "case": "b04-inflation",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 503,
+  "seconds": 72.09,
+  "exported": false,
+  "error": {
+   "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s1.0: citation review missing for block 1.2: 2 Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s1.0: citation review missing for block 1.2: 2",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "575545515aa4"
+   }
+  }
+ },
+ {
+  "run": "run44",
+  "case": "b05-memory",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 503,
+  "seconds": 123.54,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 7, 9. Conclusion: Extending the maintenance period (delay) typically impairs the recency effect while leaving the primacy effect relatively intact, rather than transitioning from primacy to recency.; Page 6, 6. Methodology: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 7, 9. Conclusion: Extending the maintenance period (delay) typically impairs the recency effect while leaving the primacy effect relatively intact, rather than transitioning from primacy to recency.; Page 6, 6. Methodology: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "ec3b429119e3"
+   }
+  }
+ },
+ {
+  "run": "run44",
+  "case": "b06-microplastics",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 200,
+  "seconds": 57.77,
+  "exported": true
+ },
+ {
+  "run": "run44",
+  "case": "b07-antibiotics",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 503,
+  "seconds": 31.36,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Quality check failed (modern): Duplicated sentence on pages 7 and 8: \"The elimination rate constant is calculated as kElim = ln(2.0) / halfL…\". Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Quality check failed (modern): Duplicated sentence on pages 7 and 8: \"The elimination rate constant is calculated as kElim = ln(2.0) / halfL…\".",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "285117551867"
+   }
+  }
+ },
+ {
+  "run": "run44",
+  "case": "b08-spring",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 200,
+  "seconds": 74.81,
+  "exported": true
+ },
+ {
+  "run": "run44",
+  "case": "b10-photoelectric",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 503,
+  "seconds": 5.34,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Incompatible units for EphEV: its expression gives joule / coulomb ([mass] * [length] ** 2 / [time] ** 3 / [current]), which cannot be expressed in 'eV'. The expression lacks a factor of electric charge: multiply by an input quantity in C, or declare a unit of the produced dimension. Declare a unit of the same dimension; compatible units convert automatically, so an energy in J may be declared directly in eV. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Incompatible units for EphEV: its expression gives joule / coulomb ([mass] * [length] ** 2 / [time] ** 3 / [current]), which cannot be expressed in 'eV'. The expression lacks a factor of electric charge: multiply by an input quantity in C, or declare a unit of the produced dimension. Declare a unit of the same dimension; compatible units convert automatically, so an energy in J may be declared directly in eV.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "5cb34ad8e27a"
+   }
+  }
+ },
+ {
+  "run": "run44",
+  "case": "b11-irrigation",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 200,
+  "seconds": 18.73,
+  "exported": true
+ },
+ {
+  "run": "run44",
+  "case": "b12-narayan",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 503,
+  "seconds": 158.86,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 8, Applications and Conclusion: Source [2] does not discuss R. K. Narayan or regional literature; it uses extracts from Donoghue, Brontë, Barthelme, and Roy. Apply the theory as a general framework only. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 8, Applications and Conclusion: Source [2] does not discuss R. K. Narayan or regional literature; it uses extracts from Donoghue, Brontë, Barthelme, and Roy. Apply the theory as a general framework only.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "afedf053caf8"
+   }
+  }
+ },
+ {
+  "run": "run44",
+  "case": "b13-tunnelling",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 503,
+  "seconds": 12.75,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Measured claims require a documented method, dataset and results. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Measured claims require a documented method, dataset and results.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "9c0d80f2a669"
+   }
+  }
+ },
+ {
+  "run": "run44",
+  "case": "b18-rcfilter",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 503,
+  "seconds": 39.72,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 11, 4.2 Illustrative Worked Analysis: The claim is incorrect because the attenuation was provided in the verified results as -16.072 dB, calculated via a standard formula.; Page 6, Abstract: Block 0.2 claims to determine attenuation, but block 4.7 explicitly states attenuation is excluded due to lack of analytical method. Resolve this contradiction.; Page 11, 4.2 Illustrative Worked Analysis: Block 4.3 and 4.5 clearly provide the analytical method and calculation for decibel attenuation (-16.072 dB). Correct the text to reflect the available data. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 11, 4.2 Illustrative Worked Analysis: The claim is incorrect because the attenuation was provided in the verified results as -16.072 dB, calculated via a standard formula.; Page 6, Abstract: Block 0.2 claims to determine attenuation, but block 4.7 explicitly states attenuation is excluded due to lack of analytical method. Resolve this contradiction.; Page 11, 4.2 Illustrative Worked Analysis: Block 4.3 and 4.5 clearly provide the analytical method and calculation for decibel attenuation (-16.072 dB). Correct the text to reflect the available data.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "0db62667f600"
+   }
+  }
+ },
+ {
+  "run": "run44",
+  "case": "b20-monsoon",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 200,
+  "seconds": 64.31,
+  "exported": true
+ },
+ {
+  "run": "run44",
+  "case": "b21-newton",
+  "commit": "ddc8b7cbf6d07b2bd81d6c4d3666b8ab98a64419",
+  "status": 200,
+  "seconds": 235.52,
+  "exported": true
+ },
+ {
+  "run": "run45",
+  "case": "b04-inflation",
+  "commit": "962651076b701d1f91627a4e0af3b0018e47c376",
+  "status": 200,
+  "seconds": 20.02,
+  "exported": true
+ },
+ {
+  "run": "run45",
+  "case": "b07-antibiotics",
+  "commit": "962651076b701d1f91627a4e0af3b0018e47c376",
+  "status": 503,
+  "seconds": 109.31,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Introduction: Source 1 states extended hospital stay causes 'antibiotic failure', not necessarily the 'proliferation of resistant strains'. Distinguish between treatment failure and resistance selection. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Introduction: Source 1 states extended hospital stay causes 'antibiotic failure', not necessarily the 'proliferation of resistant strains'. Distinguish between treatment failure and resistance selection.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "e3ed8249259f"
+   }
+  }
+ },
+ {
+  "run": "run45",
+  "case": "b10-photoelectric",
+  "commit": "962651076b701d1f91627a4e0af3b0018e47c376",
+  "status": 503,
+  "seconds": 13.6,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Analysis inputs must be finite numbers Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Analysis inputs must be finite numbers",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "693c9bde32bd"
+   }
+  }
+ },
+ {
+  "run": "run46",
+  "case": "b01-rainwater",
+  "commit": "efd4b624e5b5d7edfb35526233ee7ec031ecfe40",
+  "status": 503,
+  "seconds": 25.75,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 11, 4.1 Model Operation and Simulation: This sentence repeats content from 4.1 Model Operation and Simulation (4.2). Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 11, 4.1 Model Operation and Simulation: This sentence repeats content from 4.1 Model Operation and Simulation (4.2).",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "3aefa2e7f5a6"
+   }
+  }
+ },
+ {
+  "run": "run46",
+  "case": "b05-memory",
+  "commit": "efd4b624e5b5d7edfb35526233ee7ec031ecfe40",
+  "status": 200,
+  "seconds": 77.47,
+  "exported": true
+ },
+ {
+  "run": "run46",
+  "case": "b07-antibiotics",
+  "commit": "efd4b624e5b5d7edfb35526233ee7ec031ecfe40",
+  "status": 503,
+  "seconds": 33.72,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 4, Objectives: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 4, Objectives: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "84f6bdc6285b"
+   }
+  }
+ },
+ {
+  "run": "run46",
+  "case": "b10-photoelectric",
+  "commit": "efd4b624e5b5d7edfb35526233ee7ec031ecfe40",
+  "status": 503,
+  "seconds": 54.42,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Incompatible units for freq: its expression gives hertz / nanometer / second (1 / [time] ** 2 / [length]), which cannot be expressed in 'Hz'. Declare a unit of the same dimension; compatible units convert automatically, so an energy in J may be declared directly in eV. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Incompatible units for freq: its expression gives hertz / nanometer / second (1 / [time] ** 2 / [length]), which cannot be expressed in 'Hz'. Declare a unit of the same dimension; compatible units convert automatically, so an energy in J may be declared directly in eV.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "5e1c55330b27"
+   }
+  }
+ },
+ {
+  "run": "run46",
+  "case": "b12-narayan",
+  "commit": "efd4b624e5b5d7edfb35526233ee7ec031ecfe40",
+  "status": 200,
+  "seconds": 23.78,
+  "exported": true
+ },
+ {
+  "run": "run46",
+  "case": "b13-tunnelling",
+  "commit": "efd4b624e5b5d7edfb35526233ee7ec031ecfe40",
+  "status": 503,
+  "seconds": 95.99,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, 6. Methodology: Source 1 does not state the energy deficit calculation or values.; Page 6, 6. Methodology: Source 1 does not state this decay constant formula or numeric result.; Page 6, 6. Methodology: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, 6. Methodology: Source 1 does not state the energy deficit calculation or values.; Page 6, 6. Methodology: Source 1 does not state this decay constant formula or numeric result.; Page 6, 6. Methodology: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "a76c1fe6a0c1"
+   }
+  }
+ },
+ {
+  "run": "run46",
+  "case": "b18-rcfilter",
+  "commit": "efd4b624e5b5d7edfb35526233ee7ec031ecfe40",
+  "status": 503,
+  "seconds": 48.48,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 11, 4.1 Operation of the Model: At DC, a capacitor acts as an open circuit, but the shunt capacitor in an RC low-pass filter passes the signal voltage through the resistor to the output, not through the capacitor. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 11, 4.1 Operation of the Model: At DC, a capacitor acts as an open circuit, but the shunt capacitor in an RC low-pass filter passes the signal voltage through the resistor to the output, not through the capacitor.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "117b6fd971e9"
+   }
+  }
+ },
+ {
+  "run": "run47",
+  "case": "b01-rainwater",
+  "commit": "5e8247f923c287bd27219f561504be52c9674cd3",
+  "status": 503,
+  "seconds": 144.0,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, Abstract: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, Abstract: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "d2da6a5c041c"
+   }
+  }
+ },
+ {
+  "run": "run47",
+  "case": "b07-antibiotics",
+  "commit": "5e8247f923c287bd27219f561504be52c9674cd3",
+  "status": 503,
+  "seconds": 92.29,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 2, Summary of the Seminar: The cited source passage does not establish this published claim.; Page 4, Objectives: The cited sources (2, 3) are abstracts and do not mention DOT or DDD metrics. Remove these specific claims or find direct evidence.; Page 4, Objectives: The abstracts do not describe specific stratification methods or physiological confounders like renal clearance. Label as illustrative or proposed analysis. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 2, Summary of the Seminar: The cited source passage does not establish this published claim.; Page 4, Objectives: The cited sources (2, 3) are abstracts and do not mention DOT or DDD metrics. Remove these specific claims or find direct evidence.; Page 4, Objectives: The abstracts do not describe specific stratification methods or physiological confounders like renal clearance. Label as illustrative or proposed analysis.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "f3f60de39ca6"
+   }
+  }
+ },
+ {
+  "run": "run47",
+  "case": "b10-photoelectric",
+  "commit": "5e8247f923c287bd27219f561504be52c9674cd3",
+  "status": 503,
+  "seconds": 32.5,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Analysis step EphEV does not use an established formula for its quantity: Energy in eV requires dividing the value in Joules by the elementary charge qe.; Analysis step Vstop does not use an established formula for its quantity: Stopping potential in Volts is numerically equal to the maximum kinetic energy in eV; dividing by qe is redundant. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Analysis step EphEV does not use an established formula for its quantity: Energy in eV requires dividing the value in Joules by the elementary charge qe.; Analysis step Vstop does not use an established formula for its quantity: Stopping potential in Volts is numerically equal to the maximum kinetic energy in eV; dividing by qe is redundant.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "a5ff3bb4693c"
+   }
+  }
+ },
+ {
+  "run": "run47",
+  "case": "b13-tunnelling",
+  "commit": "5e8247f923c287bd27219f561504be52c9674cd3",
+  "status": 503,
+  "seconds": 120.5,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 4, 3. Case study overview: The cited source passage does not establish this published claim.; Page 7, 7.2 Benefits: Source 3 is a non-standard theory based on religious axioms. Presenting 'Phase-locked gate oxide' as a deterministic framework on par with Schrödinger models without sufficient disclaimer is misleading.; Page 7, 7.2 Benefits: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 4, 3. Case study overview: The cited source passage does not establish this published claim.; Page 7, 7.2 Benefits: Source 3 is a non-standard theory based on religious axioms. Presenting 'Phase-locked gate oxide' as a deterministic framework on par with Schrödinger models without sufficient disclaimer is misleading.; Page 7, 7.2 Benefits: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "eb55248d56c4"
+   }
+  }
+ },
+ {
+  "run": "run47",
+  "case": "b16-overfitting",
+  "commit": "5e8247f923c287bd27219f561504be52c9674cd3",
+  "status": 503,
+  "seconds": 14.82,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Shorten the code example to at most 18 lines of fewer than 76 characters. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Shorten the code example to at most 18 lines of fewer than 76 characters.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "763350e56d36"
+   }
+  }
+ },
+ {
+  "run": "run47",
+  "case": "b18-rcfilter",
+  "commit": "5e8247f923c287bd27219f561504be52c9674cd3",
+  "status": 200,
+  "seconds": 105.05,
+  "exported": true
+ },
+ {
+  "run": "run48",
+  "case": "b01-rainwater",
+  "commit": "6ca1bf19ca49946776f487f33dfc67ae8428a100",
+  "status": 200,
+  "seconds": 54.84,
+  "exported": true
+ },
+ {
+  "run": "run48",
+  "case": "b07-antibiotics",
+  "commit": "6ca1bf19ca49946776f487f33dfc67ae8428a100",
+  "status": 503,
+  "seconds": 234.78,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 2, Summary of the Seminar: The cited source passage does not establish this published claim.; Page 8, Synthesis and Conclusion: Citation [3] is attached to a statement about this report's own aims, synthesis, method or limitations, which no source can establish. Attach each citation to the sourced statement it supports, or remove it. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 2, Summary of the Seminar: The cited source passage does not establish this published claim.; Page 8, Synthesis and Conclusion: Citation [3] is attached to a statement about this report's own aims, synthesis, method or limitations, which no source can establish. Attach each citation to the sourced statement it supports, or remove it.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "37be65630f21"
+   }
+  }
+ },
+ {
+  "run": "run48",
+  "case": "b10-photoelectric",
+  "commit": "6ca1bf19ca49946776f487f33dfc67ae8428a100",
+  "status": 503,
+  "seconds": 65.63,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Worked calculation error detected: Arithmetic mismatch: \"(6.6261e-34 × 299792458) / 400 = 4.9661e-19\" (exact value is 4.9661370148845002186579e-28). Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Worked calculation error detected: Arithmetic mismatch: \"(6.6261e-34 × 299792458) / 400 = 4.9661e-19\" (exact value is 4.9661370148845002186579e-28).",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "06db36eb48cf"
+   }
+  }
+ },
+ {
+  "run": "run48",
+  "case": "b13-tunnelling",
+  "commit": "6ca1bf19ca49946776f487f33dfc67ae8428a100",
+  "status": 200,
+  "seconds": 187.02,
+  "exported": true
+ },
+ {
+  "run": "run48",
+  "case": "b16-overfitting",
+  "commit": "6ca1bf19ca49946776f487f33dfc67ae8428a100",
+  "status": 503,
+  "seconds": 82.1,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, 9. Conclusion: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, 9. Conclusion: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "54e781b8d101"
+   }
+  }
+ },
+ {
+  "run": "run49",
+  "case": "b07-antibiotics",
+  "commit": "38c335ccb2a2dd752232b928f7607954a759baad",
+  "status": 200,
+  "seconds": 224.85,
+  "exported": true
+ },
+ {
+  "run": "run49",
+  "case": "b10-photoelectric",
+  "commit": "38c335ccb2a2dd752232b928f7607954a759baad",
+  "status": 200,
+  "seconds": 152.05,
+  "exported": true
+ },
+ {
+  "run": "run49",
+  "case": "b16-overfitting",
+  "commit": "38c335ccb2a2dd752232b928f7607954a759baad",
+  "status": 503,
+  "seconds": 21.96,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, 8. Challenges & Solutions: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, 8. Challenges & Solutions: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "44eecc84dbb9"
+   }
+  }
+ },
+ {
+  "run": "run50",
+  "case": "b16-overfitting",
+  "commit": "2b334103b959f0f75b7d172971e23f017338df62",
+  "status": 200,
+  "seconds": 49.55,
+  "exported": true
+ },
+ {
+  "run": "run50",
+  "case": "m01-photo-paraphrase",
+  "commit": "2b334103b959f0f75b7d172971e23f017338df62",
+  "status": 200,
+  "seconds": 211.35,
+  "exported": true
+ },
+ {
+  "run": "run50",
+  "case": "m02-photo-numeric",
+  "commit": "2b334103b959f0f75b7d172971e23f017338df62",
+  "status": 200,
+  "seconds": 176.8,
+  "exported": true
+ },
+ {
+  "run": "run50",
+  "case": "m03-eoq-type",
+  "commit": "2b334103b959f0f75b7d172971e23f017338df62",
+  "status": 503,
+  "seconds": 113.02,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 12, Conclusion: The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.; Page 9, 2.4 Review of Methodological Approaches: Source 2 provides specific approximations for normally distributed lead-time demand, not a general survey of stochastic approximations.; Page 11, 4.1 Operational Analysis: The reported orders and total cost do not match the inputs. EOQ should be 774.6. Total cost is 15493. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 12, Conclusion: The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.; Page 9, 2.4 Review of Methodological Approaches: Source 2 provides specific approximations for normally distributed lead-time demand, not a general survey of stochastic approximations.; Page 11, 4.1 Operational Analysis: The reported orders and total cost do not match the inputs. EOQ should be 774.6. Total cost is 15493.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "4a9172940bd2"
+   }
+  }
+ },
+ {
+  "run": "run50",
+  "case": "m04-eoq-pages",
+  "commit": "2b334103b959f0f75b7d172971e23f017338df62",
+  "status": 503,
+  "seconds": 32.36,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Unsupported character U+20B9. Replace the character or select a compatible server font. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Unsupported character U+20B9. Replace the character or select a compatible server font.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "92f8e11368cd"
+   }
+  }
+ },
+ {
+  "run": "run50",
+  "case": "m05-eoq-paraphrase",
+  "commit": "2b334103b959f0f75b7d172971e23f017338df62",
+  "status": 503,
+  "seconds": 46.43,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Unsupported character U+20B9. Replace the character or select a compatible server font. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Unsupported character U+20B9. Replace the character or select a compatible server font.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "288acb6912a8"
+   }
+  }
+ },
+ {
+  "run": "run51",
+  "case": "b19-eoq",
+  "commit": "779bbfcb6bf2faa58f7ab5c5f401dcbfae84155a",
+  "status": 200,
+  "seconds": 165.25,
+  "exported": true
+ },
+ {
+  "run": "run51",
+  "case": "m03-eoq-type",
+  "commit": "779bbfcb6bf2faa58f7ab5c5f401dcbfae84155a",
+  "status": 200,
+  "seconds": 245.79,
+  "exported": true
+ },
+ {
+  "run": "run51",
+  "case": "m04-eoq-pages",
+  "commit": "779bbfcb6bf2faa58f7ab5c5f401dcbfae84155a",
+  "status": 200,
+  "seconds": 408.06,
+  "exported": true
+ },
+ {
+  "run": "run51",
+  "case": "m05-eoq-paraphrase",
+  "commit": "779bbfcb6bf2faa58f7ab5c5f401dcbfae84155a",
+  "status": 200,
+  "seconds": 293.74,
+  "exported": true
+ },
+ {
+  "run": "run52",
+  "case": "m03-eoq-type",
+  "commit": "e84b16560b0a5ab5b7b53cd455960c44e3be0c26",
+  "status": 503,
+  "seconds": 93.0,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Quality check failed (modern): List of Figures says Figure 1 is on page 8 but it is on page 7. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Quality check failed (modern): List of Figures says Figure 1 is on page 8 but it is on page 7.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "8f81bac8417a"
+   }
+  }
+ },
+ {
+  "run": "run53",
+  "case": "m03-eoq-type",
+  "commit": "e799014cd4ad3fb6f0edfa2a993eb906250e265c",
+  "status": 200,
+  "seconds": 206.85,
+  "exported": true
+ },
+ {
+  "run": "run54",
+  "case": "h01-base-isolation",
+  "commit": "20502e34074ede953d46ce0bd8ccb1d47aad76da",
+  "status": 503,
+  "seconds": 129.57,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Incompatible units for SaFix: its expression gives meter / second ** 3 ([length] / [time] ** 3), which cannot be expressed in 'm/s^2'. The expression lacks a factor of time: multiply by an input quantity in s, or declare a unit of the produced dimension. Declare a unit of the same dimension; compatible units convert automatically, so an energy in J may be declared directly in eV. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Incompatible units for SaFix: its expression gives meter / second ** 3 ([length] / [time] ** 3), which cannot be expressed in 'm/s^2'. The expression lacks a factor of time: multiply by an input quantity in s, or declare a unit of the produced dimension. Declare a unit of the same dimension; compatible units convert automatically, so an energy in J may be declared directly in eV.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "3ad09e666269"
+   }
+  }
+ },
+ {
+  "run": "run54",
+  "case": "h02-huffman",
+  "commit": "20502e34074ede953d46ce0bd8ccb1d47aad76da",
+  "status": 200,
+  "seconds": 187.69,
+  "exported": true
+ },
+ {
+  "run": "run54",
+  "case": "h03-green-revolution",
+  "commit": "20502e34074ede953d46ce0bd8ccb1d47aad76da",
+  "status": 200,
+  "seconds": 256.81,
+  "exported": true
+ },
+ {
+  "run": "run54",
+  "case": "h04-osmosis",
+  "commit": "20502e34074ede953d46ce0bd8ccb1d47aad76da",
+  "status": 200,
+  "seconds": 252.84,
+  "exported": true
+ },
+ {
+  "run": "run54",
+  "case": "h05-pendulum",
+  "commit": "20502e34074ede953d46ce0bd8ccb1d47aad76da",
+  "status": 503,
+  "seconds": 152.29,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 3, 2. Background: The formula T = 2π√(L/g) is the standard formula, not the one cited. The report inaccurately attributes the justification of large-angle corrections to this source.; Page 5, 5. Scope: The cited sources propose specific cosine-based formulas, whereas the report uses a power series expansion. The sources do not support the specific formula used in the report.; Page 5, 5. Scope: Source [2] explicitly argues for replacing this approximation with sin θ ≈ θ cos(θm/2), not just noting that the standard approximation introduces discrepancies. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 3, 2. Background: The formula T = 2π√(L/g) is the standard formula, not the one cited. The report inaccurately attributes the justification of large-angle corrections to this source.; Page 5, 5. Scope: The cited sources propose specific cosine-based formulas, whereas the report uses a power series expansion. The sources do not support the specific formula used in the report.; Page 5, 5. Scope: Source [2] explicitly argues for replacing this approximation with sin θ ≈ θ cos(θm/2), not just noting that the standard approximation introduces discrepancies.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "545f1b38b780"
+   }
+  }
+ },
+ {
+  "run": "run54",
+  "case": "h06-consensus",
+  "commit": "20502e34074ede953d46ce0bd8ccb1d47aad76da",
+  "status": 503,
+  "seconds": 35.67,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. The verified analysis table is missing. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. The verified analysis table is missing.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "84878c965686"
+   }
+  }
+ },
+ {
+  "run": "run54",
+  "case": "h07-rc-beam",
+  "commit": "20502e34074ede953d46ce0bd8ccb1d47aad76da",
+  "status": 503,
+  "seconds": 191.71,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 17, 4.3 Sensitivity Analysis: According to M = F × L / 4, doubling the span length L at a constant force F directly doubles the bending moment, which is mathematically correct. However, let's check the rest: wait, M = F*L/4 means doubling L doubles M. This is correct. Is there an error? The statement is actually technically correct. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 17, 4.3 Sensitivity Analysis: According to M = F × L / 4, doubling the span length L at a constant force F directly doubles the bending moment, which is mathematically correct. However, let's check the rest: wait, M = F*L/4 means doubling L doubles M. This is correct. Is there an error? The statement is actually technically correct.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "462eb53fdc94"
+   }
+  }
+ },
+ {
+  "run": "run54",
+  "case": "h08-nudges",
+  "commit": "20502e34074ede953d46ce0bd8ccb1d47aad76da",
+  "status": 503,
+  "seconds": 225.86,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, 6. Methodology: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, 6. Methodology: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "2ec2b055a0c3"
+   }
+  }
+ },
+ {
+  "run": "run54",
+  "case": "h09-resistors",
+  "commit": "20502e34074ede953d46ce0bd8ccb1d47aad76da",
+  "status": 200,
+  "seconds": 196.48,
+  "exported": true
+ },
+ {
+  "run": "run54",
+  "case": "h10-bhakti",
+  "commit": "20502e34074ede953d46ce0bd8ccb1d47aad76da",
+  "status": 200,
+  "seconds": 199.13,
+  "exported": true
+ },
+ {
+  "run": "run55",
+  "case": "h01-base-isolation",
+  "commit": "35f4494c6a11c68a66f27c4d80ea2de3ba8dca87",
+  "status": 503,
+  "seconds": 49.46,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Consistency check compares incompatible units Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Consistency check compares incompatible units",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "7cbc8382ec95"
+   }
+  }
+ },
+ {
+  "run": "run55",
+  "case": "h05-pendulum",
+  "commit": "35f4494c6a11c68a66f27c4d80ea2de3ba8dca87",
+  "status": 503,
+  "seconds": 60.96,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 3, 2. Background: The formula T = 2π√(L/g) / cos(θm/2) is mathematically incorrect for the period of a simple pendulum and does not represent standard textbook corrections for large-angle oscillations.; Page 3, 2. Background: The report introduces a square root into the denominator that is not present in the provided source quote, leading to a mathematically different formula. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 3, 2. Background: The formula T = 2π√(L/g) / cos(θm/2) is mathematically incorrect for the period of a simple pendulum and does not represent standard textbook corrections for large-angle oscillations.; Page 3, 2. Background: The report introduces a square root into the denominator that is not present in the provided source quote, leading to a mathematically different formula.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "b6783f95f5dc"
+   }
+  }
+ },
+ {
+  "run": "run55",
+  "case": "h06-consensus",
+  "commit": "35f4494c6a11c68a66f27c4d80ea2de3ba8dca87",
+  "status": 503,
+  "seconds": 40.22,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Shorten the code example to at most 18 lines of fewer than 76 characters. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Shorten the code example to at most 18 lines of fewer than 76 characters.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "28831ea33b26"
+   }
+  }
+ },
+ {
+  "run": "run55",
+  "case": "h07-rc-beam",
+  "commit": "35f4494c6a11c68a66f27c4d80ea2de3ba8dca87",
+  "status": 200,
+  "seconds": 62.16,
+  "exported": true
+ },
+ {
+  "run": "run55",
+  "case": "h08-nudges",
+  "commit": "35f4494c6a11c68a66f27c4d80ea2de3ba8dca87",
+  "status": 200,
+  "seconds": 26.38,
+  "exported": true
+ },
+ {
+  "run": "run56",
+  "case": "h01-base-isolation",
+  "commit": "fe2dea0828fc60b071594fdcbfa827279799adb8",
+  "status": 503,
+  "seconds": 171.26,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. The verified analysis table is missing. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. The verified analysis table is missing.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "f1a04de0b777"
+   }
+  }
+ },
+ {
+  "run": "run56",
+  "case": "h05-pendulum",
+  "commit": "fe2dea0828fc60b071594fdcbfa827279799adb8",
+  "status": 503,
+  "seconds": 30.4,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 3, 2. Background: The formula provided for the period is incorrect; the period of a simple pendulum increases with amplitude, whereas the provided formula would result in a decrease.; Page 3, 2. Background: The report claims Source [2] provides a specific formula, but the citation content is mathematically incomplete. Correct the report to reflect the actual content of the cited source. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 3, 2. Background: The formula provided for the period is incorrect; the period of a simple pendulum increases with amplitude, whereas the provided formula would result in a decrease.; Page 3, 2. Background: The report claims Source [2] provides a specific formula, but the citation content is mathematically incomplete. Correct the report to reflect the actual content of the cited source.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "b02383343a79"
+   }
+  }
+ },
+ {
+  "run": "run56",
+  "case": "h06-consensus",
+  "commit": "fe2dea0828fc60b071594fdcbfa827279799adb8",
+  "status": 503,
+  "seconds": 63.77,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Shorten the code example to at most 18 lines of fewer than 76 characters. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Shorten the code example to at most 18 lines of fewer than 76 characters.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "6612a8e56090"
+   }
+  }
+ },
+ {
+  "run": "run57",
+  "case": "h01-base-isolation",
+  "commit": "80fded1a2eac7a0c0aa08c310bfeed6c5dbed511",
+  "status": 503,
+  "seconds": 447.81,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 13, Conclusion: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 13, Conclusion: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "4a9eb550e4d5"
+   }
+  }
+ },
+ {
+  "run": "run57",
+  "case": "h06-consensus",
+  "commit": "80fded1a2eac7a0c0aa08c310bfeed6c5dbed511",
+  "status": 503,
+  "seconds": 77.74,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Worked calculation error detected: Arithmetic mismatch: \"1.0 / (100000000 × (600 / 1)) = 1.6667\" (calculated 1.666666666666666666666666666666666666667E-11). Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Worked calculation error detected: Arithmetic mismatch: \"1.0 / (100000000 × (600 / 1)) = 1.6667\" (calculated 1.666666666666666666666666666666666666667E-11).",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "946426232326"
+   }
+  }
+ },
+ {
+  "run": "run57",
+  "case": "h07-rc-beam",
+  "commit": "80fded1a2eac7a0c0aa08c310bfeed6c5dbed511",
+  "status": 200,
+  "seconds": 74.16,
+  "exported": true
+ },
+ {
+  "run": "run58",
+  "case": "h01-base-isolation",
+  "commit": "89271f7dcfab456349b63b4b19401bcc48b94902",
+  "status": 200,
+  "seconds": 29.46,
+  "exported": true
+ },
+ {
+  "run": "run58",
+  "case": "h06-consensus",
+  "commit": "89271f7dcfab456349b63b4b19401bcc48b94902",
+  "status": 200,
+  "seconds": 236.14,
+  "exported": true
+ },
+ {
+  "run": "run58",
+  "case": "h07-rc-beam",
+  "commit": "89271f7dcfab456349b63b4b19401bcc48b94902",
+  "status": 503,
+  "seconds": 42.25,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 17, 4.3 Sensitivity Analysis: According to M = F × L / 4, doubling the span length L at a constant force F directly doubles the bending moment, which is mathematically correct. However, let's check the rest: wait, M = F*L/4 means doubling L doubles M. This is correct. Is there an error? The statement is actually technically correct. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 17, 4.3 Sensitivity Analysis: According to M = F × L / 4, doubling the span length L at a constant force F directly doubles the bending moment, which is mathematically correct. However, let's check the rest: wait, M = F*L/4 means doubling L doubles M. This is correct. Is there an error? The statement is actually technically correct.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "46b279ec5876"
+   }
+  }
+ },
+ {
+  "run": "run59",
+  "case": "h01-base-isolation",
+  "commit": "a9f40fc1ac7415cf53a8c7af3bf8e0b8fb535db1",
+  "status": 503,
+  "seconds": 74.13,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 13, Conclusion: Base isolation systems dissipate energy within the isolation layer, not the foundation; the foundation is designed to remain stable while the isolation layer undergoes deformation.; Page 13, Conclusion: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 13, Conclusion: Base isolation systems dissipate energy within the isolation layer, not the foundation; the foundation is designed to remain stable while the isolation layer undergoes deformation.; Page 13, Conclusion: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "1dd6186956ae"
+   }
+  }
+ },
+ {
+  "run": "run59",
+  "case": "h07-rc-beam",
+  "commit": "a9f40fc1ac7415cf53a8c7af3bf8e0b8fb535db1",
+  "status": 200,
+  "seconds": 101.66,
+  "exported": true
+ },
+ {
+  "run": "run60",
+  "case": "h01-base-isolation",
+  "commit": "d4007f2f63c1357c267029f3dc098bd20ce6a128",
+  "status": 200,
+  "seconds": 162.23,
+  "exported": true
+ },
+ {
+  "run": "run60",
+  "case": "h07-rc-beam",
+  "commit": "d4007f2f63c1357c267029f3dc098bd20ce6a128",
+  "status": 200,
+  "seconds": 69.76,
+  "exported": true
+ },
+ {
+  "run": "run61",
+  "case": "h05-pendulum",
+  "commit": "d4007f2f63c1357c267029f3dc098bd20ce6a128",
+  "status": 200,
+  "seconds": 80.71,
+  "exported": true
  }
 ]

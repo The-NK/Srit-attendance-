@@ -1,0 +1,1697 @@
+{
+  "b10-photoelectric-modern": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 91.9,
+      "3": 91.9,
+      "4": 90.6,
+      "5": 95.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 28.79,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 68.38,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.94,
+        "band_coverage_pct": 72.84,
+        "largest_internal_gap_pt": 23.3
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 90.63,
+        "band_coverage_pct": 66.02,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 95.65,
+        "band_coverage_pct": 72.4,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 179.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "3 calculations or worked formulas were recomputed; 12 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "8 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.21,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 90.63,
+        "ordinary_body_avg_span_pct": 91.48,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Consequently, the work function is not merely a material constant but a surface-sensitive parameter that can shift based on local chemistry and external gaseous interactions, as documented in historical research [1, 2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "The exception contradicts the absolute claim in this sentence.",
+              "evidence": "Consequently, research indicates that the work function's associated photoelectric threshold is not always a fixed material constant but can shift toward longer or shorter wavelengths when a metal reacts with gases like oxygen or nitrogen [1, 2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Clearly defines the case study parameters and the physical principles applied for the subsequent energy calculations.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "We define an illustrative scenario involving monochromatic light with a wavelength lambda of 400 nm incident on a metallic surface characterized by a work function phi of 2.3 eV.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "The calculation process adheres to Einstein's energy conservation principle, represented by the equation Kmax = (h \u00d7 c / lambda) - phi",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "States the objective to calculate photon energy and stopping potential, aligning with the research question.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this quantitative analysis is to determine the energetic distribution of photoelectrons emitted from a metallic surface under specific irradiation conditions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "Appropriately restricts the scope to single-photon events in a vacuum and identifies the key assumptions of the model.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "The scope of this investigation is limited to single-photon absorption events within a vacuum environment, assuming that all energy from an incident photon is transferred to a single electron.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The results section correctly summarizes the values derived from the methodology and calculated analysis block.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Calculations for 400 nm incident light demonstrate a photon energy of 4.9661e-19 J, or approximately 3.1 eV.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.1",
+              "claim": "The maximum kinetic energy of ejected electrons is 1.2811e-19 J.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The benefits and comparison table accurately reflect the distinction between classical and quantum interpretations as well as the computed stopping potential.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "The resulting stopping potential of 0.7996 V represents the precise voltage required to halt the most energetic photoelectrons.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Comparison of classical and quantum predictions for the photoelectric effect.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The introduction accurately outlines the photoelectric effect and work function fundamentals while correctly citing literature regarding Einstein's model and surface effects.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "In contrast, Einstein's model successfully treats light as discrete packets of energy, providing a robust quantitative framework for understanding these phenomena [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Based on the Fermi-Dirac distribution and the definition of work function proposed by Einstein in photoelectric effect, a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield."
+            },
+            {
+              "block": "1.1",
+              "claim": "Central to this behavior is the Fermi-Dirac distribution of electrons within the metal, which dictates the probability of finding electrons at various energy states relative to the Fermi level.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Because the work function depends on surface conditions, research indicates that the associated photoelectric threshold can shift toward longer or shorter wavelengths when metals react with gases like oxygen or nitrogen [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is well known that the photoelectric threshold of certain metals such as cesium, barium, thorium, etc., is shifted toward the longer wave length when the metal reacts with oxygen."
+            },
+            {
+              "block": "1.1",
+              "claim": "Because the work function depends on surface conditions, research indicates that the associated photoelectric threshold can shift toward longer or shorter wavelengths when metals react with gases like oxygen or nitrogen [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length, while oxygen produces no effect on gold."
+            },
+            {
+              "block": "1.0",
+              "claim": "This process depends critically on the energy of individual photons exceeding the work function of the metal, defined as the minimum energy required to remove an electron from the solid's surface into the vacuum.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "The resulting yield of electrons, which describes the probability of emission per incident photon, is intrinsically linked to this energy-dependent process, allowing for precise surface characterization in spectroscopic studies.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "Einstein's model successfully treats light as discrete packets of energy, providing a robust quantitative framework for understanding these phenomena [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Based on the Fermi-Dirac distribution and the definition of work function proposed by Einstein in photoelectric effect, a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield."
+            },
+            {
+              "block": "1.1",
+              "claim": "Because the work function depends on surface conditions, research indicates that the associated photoelectric threshold can shift toward longer or shorter wavelengths when metals react with gases like oxygen or nitrogen [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper describes experiments which show a similar photoelectric threshold shift due to the interaction of oxygen, nitrogen or hydrogen with zirconium, titanium, etc."
+            },
+            {
+              "block": "1.1",
+              "claim": "The work function essentially serves as an energetic barrier; when a photon possesses energy higher than this threshold, it transfers its entire energy to an electron.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background section correctly defines the threshold frequency relationship and provides specific examples of metal-gas interactions from the provided source abstracts.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "This condition is physically sensitive to the surface state; research indicates that the adsorption of reactive gases can modify the effective work function by altering the atomic arrangement at the surface, thereby shifting the observed photoelectric threshold toward either longer or shorter wavelengths depending on the specific metal-gas interaction [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the photoelectric threshold of certain metals... is shifted toward the longer wave length when the metal reacts with oxygen."
+            },
+            {
+              "block": "2.0",
+              "claim": "This condition is physically sensitive to the surface state; research indicates that the adsorption of reactive gases can modify the effective work function by altering the atomic arrangement at the surface, thereby shifting the observed photoelectric threshold toward either longer or shorter wavelengths depending on the specific metal-gas interaction [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length"
+            },
+            {
+              "block": "2.1",
+              "claim": "Experimental observations show that gold remains unaffected by oxygen, whereas metals like zirconium and titanium exhibit measurable changes, confirming the material-dependent nature of these phenomena [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "oxygen produces no effect on gold. The photoelectric work functions for the oxygen treated surfaces of thorium, uranium and calcium obtained agree with the thermionic work functions"
+            },
+            {
+              "block": "2.0",
+              "claim": "The photoelectric threshold frequency is governed by the relation Eph = h\u03bd, where Eph denotes photon energy, h is Planck's constant, and \u03bd represents frequency.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.2",
+              "claim": "The architecture illustrates the transfer of photonic energy to a surface electron.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The methodology accurately details the quantitative steps for calculating electron dynamics, and all arithmetic results match the verified analysis and inputs.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Finally, the stopping potential is calculated by dividing the maximum kinetic energy by the elementary charge, ensuring all units are converted to SI before calculation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield."
+            },
+            {
+              "block": "3.4",
+              "claim": "The methodology follows Einstein's photoelectric equation to calculate electron dynamics.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.6",
+              "claim": "Photon energy: Eph = (h \u00d7 c) / lam = (6.6261e-34 \u00d7 299792458) / 4e-07 = 4.9661e-19 J.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.6",
+              "claim": "Stopping potential: Vstop = Kmax / qe = 1.2811e-19 / 1.6022e-19 = 0.7996 V.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.8",
+              "claim": "stopping potential | Vstop = Kmax / qe | 0.7996 V",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The section identifies experimental challenges and proposes solutions consistent with the provided sources regarding surface contaminants and vacuum requirements.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "While this model uses a constant 2.3 eV, real-world applications must account for how oxygen or other gases modify values by forming surface layers [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results indicate that the lowering of the photoelectric work function is caused by the formation of a solid solution of the gas in the metal."
+            },
+            {
+              "block": "4.7",
+              "claim": "While this model uses a constant 2.3 eV, real-world applications must account for how oxygen or other gases modify values by forming surface layers [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "When a small amount of oxygen is allowed to react with an active surface of certain metals such as thorium, uranium, calcium, barium and caesium the photoelectric threshold is shifted toward the longer wave-length."
+            },
+            {
+              "block": "4.6",
+              "claim": "A major challenge in classical physics was explaining why increasing light intensity does not increase stopping potential.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "In the quantum model, intensity represents photon count per unit area per unit time, not individual photon energy.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "To address experimental variations, one must recognize that work functions are sensitive to surface contaminants.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "Solutions involve using ultra-high vacuum environments to maintain surface purity, ensuring measured stopping potentials reflect intrinsic material properties.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "In the quantum model, intensity represents photon count per unit area per unit time, not individual photon energy.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "While this model uses a constant 2.3 eV, real-world applications must account for how oxygen or other gases modify values by forming surface layers [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "When a small amount of oxygen is allowed to react with an active surface of certain metals... the photoelectric threshold is shifted toward the longer wave-length. A similar reaction of oxygen with other metals... shifts the threshold toward shorter wave-length"
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "The conclusion summarizes the quantitative results correctly and references the cited modern frameworks for future cluster ionization research.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "These results support the quantized light model, demonstrating that the 0.7996 V stopping potential is independent of intensity and depends instead on wavelength and the specific work function [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "At the same time, the threshold frequency of light-dependent the work function is theoretically explained successfully via one equation so that the work function can be predicted precisely and reliably."
+            },
+            {
+              "block": "4.10",
+              "claim": "Future validation would benefit from high-resolution spectroscopy exploring the transition from bulk-type to cluster photo-ionization behavior, as suggested by modern frameworks [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is hoped also that the results will encourage a comprehensive theoretical analysis of the applicability of bulk-derived models to cluster photo-ionization behavior, and of the transition from atomic and molecular-type to surface-type photoemission."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Lowering of the Photoelectric Work Function of Zirconium, Titanium, Thorium and Similar Metals by Dissolved Gases",
+          "authors": [
+            "Rentschler",
+            "Henry"
+          ],
+          "year": 1945,
+          "doi": "10.1149/1.3071645",
+          "url": "https://doi.org/10.1149/1.3071645",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "It is well known that the photoelectric threshold of certain metals such as cesium, barium, thorium, etc., is shifted toward the longer wave length when the metal reacts with oxygen. This is generally attributed to the formation of a monomolecular layer of the active element on another metal or on an oxide. This paper describes experiments which show a similar photoelectric threshold shift due to the interaction of oxygen, nitrogen or hydrogen with zirconium, titanium, etc. The results indicate that the lowering of the photoelectric work function is caused by the formation of a solid solution of the gas in the metal.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Effect of Oxygen Upon the Photoelectric Thresholds of Metals",
+          "authors": [
+            "Rentschler",
+            "Henry"
+          ],
+          "year": 1936,
+          "doi": "10.1364/josa.26.000030",
+          "url": "https://doi.org/10.1364/josa.26.000030",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "When a small amount of oxygen is allowed to react with an active surface of certain metals such as thorium, uranium, calcium, barium and caesium the photoelectric threshold is shifted toward the longer wave-length. A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length, while oxygen produces no effect on gold. The photoelectric work functions for the oxygen treated surfaces of thorium, uranium and calcium obtained agree with the thermionic work functions of tungsten filaments containing oxides of these metals when activated.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Precise determination of reliable work function in according to the definition from photoelectric effect",
+          "authors": [
+            "Liu Changshi"
+          ],
+          "year": 2017,
+          "doi": "10.48550/arxiv.1706.02600",
+          "url": "https://doi.org/10.48550/arxiv.1706.02600",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The strategy of using the definition of work function from photoelectric effect to determine precise and reliable work function by the contribution of frequency to photoelectric yield is investigated theoretically in this paper. Based on the Fermi-Dirac distribution and the definition of work function proposed by Einstein in photoelectric effect, a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield. Supplementing applications to In14 cluster and three kinds of metals, the simulations agree well with the observed spectra (photoelectric yield-frequency). At the same time, the threshold frequency of light-dependent the work function is theoretically explained successfully via one equation so that the work function can be predicted precisely and reliably. These results suggest that the formalism pursed in this paper, which is straight forward and physical, may be of significant utility in metal cluster spectroscopy. It is hoped also that the results will encourage a comprehensive theoretical analysis of the applicability of bulk-derived models to cluster photo-ionization behavior, and of the transition from atomic and molecular-type to surface-type photoemission.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "b705566ff9f586fed68d79aa1d9f9d71d034f039d8d16f7c57840f7d82ad398f",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b10-photoelectric-modern.docx",
+    "sha256": "535611b830f22739edf179b8cf796693c8a2ba4c27a389584f1690d76fb88ea9",
+    "bookmarks": 6,
+    "links": 3
+  },
+  "b10-photoelectric-classic": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 93.8,
+      "3": 95.5,
+      "4": 93.1,
+      "5": 94.9
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 40.73,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.8,
+        "band_coverage_pct": 66.58,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 95.47,
+        "band_coverage_pct": 74.38,
+        "largest_internal_gap_pt": 34.6
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 93.09,
+        "band_coverage_pct": 64.25,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 94.93,
+        "band_coverage_pct": 70.52,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 38.68,
+        "largest_internal_gap_pt": 195.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "3 calculations or worked formulas were recomputed; 12 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "8 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.21,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 93.09,
+        "ordinary_body_avg_span_pct": 94.12,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Consequently, the work function is not merely a material constant but a surface-sensitive parameter that can shift based on local chemistry and external gaseous interactions, as documented in historical research [1, 2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "The exception contradicts the absolute claim in this sentence.",
+              "evidence": "Consequently, research indicates that the work function's associated photoelectric threshold is not always a fixed material constant but can shift toward longer or shorter wavelengths when a metal reacts with gases like oxygen or nitrogen [1, 2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Clearly defines the case study parameters and the physical principles applied for the subsequent energy calculations.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "We define an illustrative scenario involving monochromatic light with a wavelength lambda of 400 nm incident on a metallic surface characterized by a work function phi of 2.3 eV.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "The calculation process adheres to Einstein's energy conservation principle, represented by the equation Kmax = (h \u00d7 c / lambda) - phi",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "States the objective to calculate photon energy and stopping potential, aligning with the research question.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this quantitative analysis is to determine the energetic distribution of photoelectrons emitted from a metallic surface under specific irradiation conditions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "Appropriately restricts the scope to single-photon events in a vacuum and identifies the key assumptions of the model.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "The scope of this investigation is limited to single-photon absorption events within a vacuum environment, assuming that all energy from an incident photon is transferred to a single electron.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The results section correctly summarizes the values derived from the methodology and calculated analysis block.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Calculations for 400 nm incident light demonstrate a photon energy of 4.9661e-19 J, or approximately 3.1 eV.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.1",
+              "claim": "The maximum kinetic energy of ejected electrons is 1.2811e-19 J.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The benefits and comparison table accurately reflect the distinction between classical and quantum interpretations as well as the computed stopping potential.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "The resulting stopping potential of 0.7996 V represents the precise voltage required to halt the most energetic photoelectrons.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Comparison of classical and quantum predictions for the photoelectric effect.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The introduction accurately outlines the photoelectric effect and work function fundamentals while correctly citing literature regarding Einstein's model and surface effects.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "In contrast, Einstein's model successfully treats light as discrete packets of energy, providing a robust quantitative framework for understanding these phenomena [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Based on the Fermi-Dirac distribution and the definition of work function proposed by Einstein in photoelectric effect, a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield."
+            },
+            {
+              "block": "1.1",
+              "claim": "Central to this behavior is the Fermi-Dirac distribution of electrons within the metal, which dictates the probability of finding electrons at various energy states relative to the Fermi level.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Because the work function depends on surface conditions, research indicates that the associated photoelectric threshold can shift toward longer or shorter wavelengths when metals react with gases like oxygen or nitrogen [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is well known that the photoelectric threshold of certain metals such as cesium, barium, thorium, etc., is shifted toward the longer wave length when the metal reacts with oxygen."
+            },
+            {
+              "block": "1.1",
+              "claim": "Because the work function depends on surface conditions, research indicates that the associated photoelectric threshold can shift toward longer or shorter wavelengths when metals react with gases like oxygen or nitrogen [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length, while oxygen produces no effect on gold."
+            },
+            {
+              "block": "1.0",
+              "claim": "This process depends critically on the energy of individual photons exceeding the work function of the metal, defined as the minimum energy required to remove an electron from the solid's surface into the vacuum.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "The resulting yield of electrons, which describes the probability of emission per incident photon, is intrinsically linked to this energy-dependent process, allowing for precise surface characterization in spectroscopic studies.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "Einstein's model successfully treats light as discrete packets of energy, providing a robust quantitative framework for understanding these phenomena [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Based on the Fermi-Dirac distribution and the definition of work function proposed by Einstein in photoelectric effect, a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield."
+            },
+            {
+              "block": "1.1",
+              "claim": "Because the work function depends on surface conditions, research indicates that the associated photoelectric threshold can shift toward longer or shorter wavelengths when metals react with gases like oxygen or nitrogen [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper describes experiments which show a similar photoelectric threshold shift due to the interaction of oxygen, nitrogen or hydrogen with zirconium, titanium, etc."
+            },
+            {
+              "block": "1.1",
+              "claim": "The work function essentially serves as an energetic barrier; when a photon possesses energy higher than this threshold, it transfers its entire energy to an electron.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background section correctly defines the threshold frequency relationship and provides specific examples of metal-gas interactions from the provided source abstracts.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "This condition is physically sensitive to the surface state; research indicates that the adsorption of reactive gases can modify the effective work function by altering the atomic arrangement at the surface, thereby shifting the observed photoelectric threshold toward either longer or shorter wavelengths depending on the specific metal-gas interaction [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the photoelectric threshold of certain metals... is shifted toward the longer wave length when the metal reacts with oxygen."
+            },
+            {
+              "block": "2.0",
+              "claim": "This condition is physically sensitive to the surface state; research indicates that the adsorption of reactive gases can modify the effective work function by altering the atomic arrangement at the surface, thereby shifting the observed photoelectric threshold toward either longer or shorter wavelengths depending on the specific metal-gas interaction [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length"
+            },
+            {
+              "block": "2.1",
+              "claim": "Experimental observations show that gold remains unaffected by oxygen, whereas metals like zirconium and titanium exhibit measurable changes, confirming the material-dependent nature of these phenomena [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "oxygen produces no effect on gold. The photoelectric work functions for the oxygen treated surfaces of thorium, uranium and calcium obtained agree with the thermionic work functions"
+            },
+            {
+              "block": "2.0",
+              "claim": "The photoelectric threshold frequency is governed by the relation Eph = h\u03bd, where Eph denotes photon energy, h is Planck's constant, and \u03bd represents frequency.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.2",
+              "claim": "The architecture illustrates the transfer of photonic energy to a surface electron.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The methodology accurately details the quantitative steps for calculating electron dynamics, and all arithmetic results match the verified analysis and inputs.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Finally, the stopping potential is calculated by dividing the maximum kinetic energy by the elementary charge, ensuring all units are converted to SI before calculation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield."
+            },
+            {
+              "block": "3.4",
+              "claim": "The methodology follows Einstein's photoelectric equation to calculate electron dynamics.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.6",
+              "claim": "Photon energy: Eph = (h \u00d7 c) / lam = (6.6261e-34 \u00d7 299792458) / 4e-07 = 4.9661e-19 J.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.6",
+              "claim": "Stopping potential: Vstop = Kmax / qe = 1.2811e-19 / 1.6022e-19 = 0.7996 V.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.8",
+              "claim": "stopping potential | Vstop = Kmax / qe | 0.7996 V",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The section identifies experimental challenges and proposes solutions consistent with the provided sources regarding surface contaminants and vacuum requirements.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "While this model uses a constant 2.3 eV, real-world applications must account for how oxygen or other gases modify values by forming surface layers [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results indicate that the lowering of the photoelectric work function is caused by the formation of a solid solution of the gas in the metal."
+            },
+            {
+              "block": "4.7",
+              "claim": "While this model uses a constant 2.3 eV, real-world applications must account for how oxygen or other gases modify values by forming surface layers [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "When a small amount of oxygen is allowed to react with an active surface of certain metals such as thorium, uranium, calcium, barium and caesium the photoelectric threshold is shifted toward the longer wave-length."
+            },
+            {
+              "block": "4.6",
+              "claim": "A major challenge in classical physics was explaining why increasing light intensity does not increase stopping potential.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "In the quantum model, intensity represents photon count per unit area per unit time, not individual photon energy.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "To address experimental variations, one must recognize that work functions are sensitive to surface contaminants.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "Solutions involve using ultra-high vacuum environments to maintain surface purity, ensuring measured stopping potentials reflect intrinsic material properties.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "In the quantum model, intensity represents photon count per unit area per unit time, not individual photon energy.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "While this model uses a constant 2.3 eV, real-world applications must account for how oxygen or other gases modify values by forming surface layers [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "When a small amount of oxygen is allowed to react with an active surface of certain metals... the photoelectric threshold is shifted toward the longer wave-length. A similar reaction of oxygen with other metals... shifts the threshold toward shorter wave-length"
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "The conclusion summarizes the quantitative results correctly and references the cited modern frameworks for future cluster ionization research.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "These results support the quantized light model, demonstrating that the 0.7996 V stopping potential is independent of intensity and depends instead on wavelength and the specific work function [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "At the same time, the threshold frequency of light-dependent the work function is theoretically explained successfully via one equation so that the work function can be predicted precisely and reliably."
+            },
+            {
+              "block": "4.10",
+              "claim": "Future validation would benefit from high-resolution spectroscopy exploring the transition from bulk-type to cluster photo-ionization behavior, as suggested by modern frameworks [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is hoped also that the results will encourage a comprehensive theoretical analysis of the applicability of bulk-derived models to cluster photo-ionization behavior, and of the transition from atomic and molecular-type to surface-type photoemission."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Lowering of the Photoelectric Work Function of Zirconium, Titanium, Thorium and Similar Metals by Dissolved Gases",
+          "authors": [
+            "Rentschler",
+            "Henry"
+          ],
+          "year": 1945,
+          "doi": "10.1149/1.3071645",
+          "url": "https://doi.org/10.1149/1.3071645",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "It is well known that the photoelectric threshold of certain metals such as cesium, barium, thorium, etc., is shifted toward the longer wave length when the metal reacts with oxygen. This is generally attributed to the formation of a monomolecular layer of the active element on another metal or on an oxide. This paper describes experiments which show a similar photoelectric threshold shift due to the interaction of oxygen, nitrogen or hydrogen with zirconium, titanium, etc. The results indicate that the lowering of the photoelectric work function is caused by the formation of a solid solution of the gas in the metal.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Effect of Oxygen Upon the Photoelectric Thresholds of Metals",
+          "authors": [
+            "Rentschler",
+            "Henry"
+          ],
+          "year": 1936,
+          "doi": "10.1364/josa.26.000030",
+          "url": "https://doi.org/10.1364/josa.26.000030",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "When a small amount of oxygen is allowed to react with an active surface of certain metals such as thorium, uranium, calcium, barium and caesium the photoelectric threshold is shifted toward the longer wave-length. A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length, while oxygen produces no effect on gold. The photoelectric work functions for the oxygen treated surfaces of thorium, uranium and calcium obtained agree with the thermionic work functions of tungsten filaments containing oxides of these metals when activated.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Precise determination of reliable work function in according to the definition from photoelectric effect",
+          "authors": [
+            "Liu Changshi"
+          ],
+          "year": 2017,
+          "doi": "10.48550/arxiv.1706.02600",
+          "url": "https://doi.org/10.48550/arxiv.1706.02600",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The strategy of using the definition of work function from photoelectric effect to determine precise and reliable work function by the contribution of frequency to photoelectric yield is investigated theoretically in this paper. Based on the Fermi-Dirac distribution and the definition of work function proposed by Einstein in photoelectric effect, a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield. Supplementing applications to In14 cluster and three kinds of metals, the simulations agree well with the observed spectra (photoelectric yield-frequency). At the same time, the threshold frequency of light-dependent the work function is theoretically explained successfully via one equation so that the work function can be predicted precisely and reliably. These results suggest that the formalism pursed in this paper, which is straight forward and physical, may be of significant utility in metal cluster spectroscopy. It is hoped also that the results will encourage a comprehensive theoretical analysis of the applicability of bulk-derived models to cluster photo-ionization behavior, and of the transition from atomic and molecular-type to surface-type photoemission.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "b705566ff9f586fed68d79aa1d9f9d71d034f039d8d16f7c57840f7d82ad398f",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b10-photoelectric-classic.docx",
+    "sha256": "66e17934e2b8a842e03b776e8594074834a7ab2b4c1f763dfe49ac783cf96957",
+    "bookmarks": 6,
+    "links": 3
+  },
+  "b10-photoelectric-original": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 85.7,
+      "3": 98.1,
+      "4": 91.7,
+      "5": 93.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 64.25,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 98.06,
+        "band_coverage_pct": 77.81,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.75,
+        "band_coverage_pct": 64.11,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.59,
+        "band_coverage_pct": 70.38,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 211.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "3 calculations or worked formulas were recomputed; 12 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "8 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.21,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 85.73,
+        "ordinary_body_avg_span_pct": 91.85,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Consequently, the work function is not merely a material constant but a surface-sensitive parameter that can shift based on local chemistry and external gaseous interactions, as documented in historical research [1, 2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "The exception contradicts the absolute claim in this sentence.",
+              "evidence": "Consequently, research indicates that the work function's associated photoelectric threshold is not always a fixed material constant but can shift toward longer or shorter wavelengths when a metal reacts with gases like oxygen or nitrogen [1, 2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Clearly defines the case study parameters and the physical principles applied for the subsequent energy calculations.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "We define an illustrative scenario involving monochromatic light with a wavelength lambda of 400 nm incident on a metallic surface characterized by a work function phi of 2.3 eV.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "The calculation process adheres to Einstein's energy conservation principle, represented by the equation Kmax = (h \u00d7 c / lambda) - phi",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "States the objective to calculate photon energy and stopping potential, aligning with the research question.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this quantitative analysis is to determine the energetic distribution of photoelectrons emitted from a metallic surface under specific irradiation conditions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "Appropriately restricts the scope to single-photon events in a vacuum and identifies the key assumptions of the model.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "The scope of this investigation is limited to single-photon absorption events within a vacuum environment, assuming that all energy from an incident photon is transferred to a single electron.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The results section correctly summarizes the values derived from the methodology and calculated analysis block.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Calculations for 400 nm incident light demonstrate a photon energy of 4.9661e-19 J, or approximately 3.1 eV.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.1",
+              "claim": "The maximum kinetic energy of ejected electrons is 1.2811e-19 J.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The benefits and comparison table accurately reflect the distinction between classical and quantum interpretations as well as the computed stopping potential.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "The resulting stopping potential of 0.7996 V represents the precise voltage required to halt the most energetic photoelectrons.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Comparison of classical and quantum predictions for the photoelectric effect.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The introduction accurately outlines the photoelectric effect and work function fundamentals while correctly citing literature regarding Einstein's model and surface effects.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "In contrast, Einstein's model successfully treats light as discrete packets of energy, providing a robust quantitative framework for understanding these phenomena [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Based on the Fermi-Dirac distribution and the definition of work function proposed by Einstein in photoelectric effect, a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield."
+            },
+            {
+              "block": "1.1",
+              "claim": "Central to this behavior is the Fermi-Dirac distribution of electrons within the metal, which dictates the probability of finding electrons at various energy states relative to the Fermi level.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Because the work function depends on surface conditions, research indicates that the associated photoelectric threshold can shift toward longer or shorter wavelengths when metals react with gases like oxygen or nitrogen [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is well known that the photoelectric threshold of certain metals such as cesium, barium, thorium, etc., is shifted toward the longer wave length when the metal reacts with oxygen."
+            },
+            {
+              "block": "1.1",
+              "claim": "Because the work function depends on surface conditions, research indicates that the associated photoelectric threshold can shift toward longer or shorter wavelengths when metals react with gases like oxygen or nitrogen [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length, while oxygen produces no effect on gold."
+            },
+            {
+              "block": "1.0",
+              "claim": "This process depends critically on the energy of individual photons exceeding the work function of the metal, defined as the minimum energy required to remove an electron from the solid's surface into the vacuum.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "The resulting yield of electrons, which describes the probability of emission per incident photon, is intrinsically linked to this energy-dependent process, allowing for precise surface characterization in spectroscopic studies.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "Einstein's model successfully treats light as discrete packets of energy, providing a robust quantitative framework for understanding these phenomena [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Based on the Fermi-Dirac distribution and the definition of work function proposed by Einstein in photoelectric effect, a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield."
+            },
+            {
+              "block": "1.1",
+              "claim": "Because the work function depends on surface conditions, research indicates that the associated photoelectric threshold can shift toward longer or shorter wavelengths when metals react with gases like oxygen or nitrogen [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper describes experiments which show a similar photoelectric threshold shift due to the interaction of oxygen, nitrogen or hydrogen with zirconium, titanium, etc."
+            },
+            {
+              "block": "1.1",
+              "claim": "The work function essentially serves as an energetic barrier; when a photon possesses energy higher than this threshold, it transfers its entire energy to an electron.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background section correctly defines the threshold frequency relationship and provides specific examples of metal-gas interactions from the provided source abstracts.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "This condition is physically sensitive to the surface state; research indicates that the adsorption of reactive gases can modify the effective work function by altering the atomic arrangement at the surface, thereby shifting the observed photoelectric threshold toward either longer or shorter wavelengths depending on the specific metal-gas interaction [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the photoelectric threshold of certain metals... is shifted toward the longer wave length when the metal reacts with oxygen."
+            },
+            {
+              "block": "2.0",
+              "claim": "This condition is physically sensitive to the surface state; research indicates that the adsorption of reactive gases can modify the effective work function by altering the atomic arrangement at the surface, thereby shifting the observed photoelectric threshold toward either longer or shorter wavelengths depending on the specific metal-gas interaction [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length"
+            },
+            {
+              "block": "2.1",
+              "claim": "Experimental observations show that gold remains unaffected by oxygen, whereas metals like zirconium and titanium exhibit measurable changes, confirming the material-dependent nature of these phenomena [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "oxygen produces no effect on gold. The photoelectric work functions for the oxygen treated surfaces of thorium, uranium and calcium obtained agree with the thermionic work functions"
+            },
+            {
+              "block": "2.0",
+              "claim": "The photoelectric threshold frequency is governed by the relation Eph = h\u03bd, where Eph denotes photon energy, h is Planck's constant, and \u03bd represents frequency.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.2",
+              "claim": "The architecture illustrates the transfer of photonic energy to a surface electron.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The methodology accurately details the quantitative steps for calculating electron dynamics, and all arithmetic results match the verified analysis and inputs.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Finally, the stopping potential is calculated by dividing the maximum kinetic energy by the elementary charge, ensuring all units are converted to SI before calculation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield."
+            },
+            {
+              "block": "3.4",
+              "claim": "The methodology follows Einstein's photoelectric equation to calculate electron dynamics.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.6",
+              "claim": "Photon energy: Eph = (h \u00d7 c) / lam = (6.6261e-34 \u00d7 299792458) / 4e-07 = 4.9661e-19 J.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.6",
+              "claim": "Stopping potential: Vstop = Kmax / qe = 1.2811e-19 / 1.6022e-19 = 0.7996 V.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.8",
+              "claim": "stopping potential | Vstop = Kmax / qe | 0.7996 V",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The section identifies experimental challenges and proposes solutions consistent with the provided sources regarding surface contaminants and vacuum requirements.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "While this model uses a constant 2.3 eV, real-world applications must account for how oxygen or other gases modify values by forming surface layers [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results indicate that the lowering of the photoelectric work function is caused by the formation of a solid solution of the gas in the metal."
+            },
+            {
+              "block": "4.7",
+              "claim": "While this model uses a constant 2.3 eV, real-world applications must account for how oxygen or other gases modify values by forming surface layers [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "When a small amount of oxygen is allowed to react with an active surface of certain metals such as thorium, uranium, calcium, barium and caesium the photoelectric threshold is shifted toward the longer wave-length."
+            },
+            {
+              "block": "4.6",
+              "claim": "A major challenge in classical physics was explaining why increasing light intensity does not increase stopping potential.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "In the quantum model, intensity represents photon count per unit area per unit time, not individual photon energy.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "To address experimental variations, one must recognize that work functions are sensitive to surface contaminants.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "Solutions involve using ultra-high vacuum environments to maintain surface purity, ensuring measured stopping potentials reflect intrinsic material properties.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "In the quantum model, intensity represents photon count per unit area per unit time, not individual photon energy.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "While this model uses a constant 2.3 eV, real-world applications must account for how oxygen or other gases modify values by forming surface layers [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "When a small amount of oxygen is allowed to react with an active surface of certain metals... the photoelectric threshold is shifted toward the longer wave-length. A similar reaction of oxygen with other metals... shifts the threshold toward shorter wave-length"
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "The conclusion summarizes the quantitative results correctly and references the cited modern frameworks for future cluster ionization research.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "These results support the quantized light model, demonstrating that the 0.7996 V stopping potential is independent of intensity and depends instead on wavelength and the specific work function [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "At the same time, the threshold frequency of light-dependent the work function is theoretically explained successfully via one equation so that the work function can be predicted precisely and reliably."
+            },
+            {
+              "block": "4.10",
+              "claim": "Future validation would benefit from high-resolution spectroscopy exploring the transition from bulk-type to cluster photo-ionization behavior, as suggested by modern frameworks [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "It is hoped also that the results will encourage a comprehensive theoretical analysis of the applicability of bulk-derived models to cluster photo-ionization behavior, and of the transition from atomic and molecular-type to surface-type photoemission."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Lowering of the Photoelectric Work Function of Zirconium, Titanium, Thorium and Similar Metals by Dissolved Gases",
+          "authors": [
+            "Rentschler",
+            "Henry"
+          ],
+          "year": 1945,
+          "doi": "10.1149/1.3071645",
+          "url": "https://doi.org/10.1149/1.3071645",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "It is well known that the photoelectric threshold of certain metals such as cesium, barium, thorium, etc., is shifted toward the longer wave length when the metal reacts with oxygen. This is generally attributed to the formation of a monomolecular layer of the active element on another metal or on an oxide. This paper describes experiments which show a similar photoelectric threshold shift due to the interaction of oxygen, nitrogen or hydrogen with zirconium, titanium, etc. The results indicate that the lowering of the photoelectric work function is caused by the formation of a solid solution of the gas in the metal.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Effect of Oxygen Upon the Photoelectric Thresholds of Metals",
+          "authors": [
+            "Rentschler",
+            "Henry"
+          ],
+          "year": 1936,
+          "doi": "10.1364/josa.26.000030",
+          "url": "https://doi.org/10.1364/josa.26.000030",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "When a small amount of oxygen is allowed to react with an active surface of certain metals such as thorium, uranium, calcium, barium and caesium the photoelectric threshold is shifted toward the longer wave-length. A similar reaction of oxygen with other metals such as titanium, zirconium, silver, iron, nickel, etc., shifts the threshold toward shorter wave-length, while oxygen produces no effect on gold. The photoelectric work functions for the oxygen treated surfaces of thorium, uranium and calcium obtained agree with the thermionic work functions of tungsten filaments containing oxides of these metals when activated.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Precise determination of reliable work function in according to the definition from photoelectric effect",
+          "authors": [
+            "Liu Changshi"
+          ],
+          "year": 2017,
+          "doi": "10.48550/arxiv.1706.02600",
+          "url": "https://doi.org/10.48550/arxiv.1706.02600",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The strategy of using the definition of work function from photoelectric effect to determine precise and reliable work function by the contribution of frequency to photoelectric yield is investigated theoretically in this paper. Based on the Fermi-Dirac distribution and the definition of work function proposed by Einstein in photoelectric effect, a typical numerical method is pursed step by step to quantitatively analyze the frequency-dependent photoelectric yield. Supplementing applications to In14 cluster and three kinds of metals, the simulations agree well with the observed spectra (photoelectric yield-frequency). At the same time, the threshold frequency of light-dependent the work function is theoretically explained successfully via one equation so that the work function can be predicted precisely and reliably. These results suggest that the formalism pursed in this paper, which is straight forward and physical, may be of significant utility in metal cluster spectroscopy. It is hoped also that the results will encourage a comprehensive theoretical analysis of the applicability of bulk-derived models to cluster photo-ionization behavior, and of the transition from atomic and molecular-type to surface-type photoemission.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "b705566ff9f586fed68d79aa1d9f9d71d034f039d8d16f7c57840f7d82ad398f",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b10-photoelectric-original.docx",
+    "sha256": "465e850f28169aa51866ee8bbfeb1dc537142b59f39a592685166550b6376796",
+    "bookmarks": 6,
+    "links": 3
+  }
+}

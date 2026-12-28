@@ -1,0 +1,1425 @@
+{
+  "b02-powerfactor-modern": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 92.0,
+      "3": 94.8,
+      "4": 92.8,
+      "5": 95.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 30.18,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.0,
+        "band_coverage_pct": 66.71,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 94.81,
+        "band_coverage_pct": 77.97,
+        "largest_internal_gap_pt": 23.3
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.78,
+        "band_coverage_pct": 69.57,
+        "largest_internal_gap_pt": 23.4
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 95.1,
+        "band_coverage_pct": 73.93,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 36.88,
+        "largest_internal_gap_pt": 212.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.0,
+        "research_and_references": 8.8
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "4 calculations or worked formulas were recomputed; 6 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "The discussion contains few explanations of causes, contrasts or consequences."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.8,
+          "status": "assessed",
+          "findings": [
+            "9 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.11,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 92.0,
+        "ordinary_body_avg_span_pct": 93.2,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "7.2 Benefits",
+              "block": "4.3",
+              "category": "unsupported safety claim",
+              "severity": "critical",
+              "message": "Safety or compliance requires applicable criteria and supporting analysis.",
+              "evidence": "Maintaining a 0.92 power factor ensures the industrial system remains compliant and technically robust under varying load conditions."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "citation placement",
+              "severity": "major",
+              "message": "Citation [1] is attached to a statement about this report's own aims, synthesis, method or limitations, which no source can establish. Attach each citation to the sourced statement it supports, or remove it.",
+              "evidence": "The primary goal of this case study is to demonstrate the optimization of electrical efficiency in small industrial facilities by elevating the power factor from a baseline of 0.78 to a target of 0.92 [1]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Accurately introduces the problem of low power factor in industrial settings using provided source evidence regarding inductive loads and technical losses.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Maintaining a high power factor is critical for operational efficiency, as low values lead to excessive reactive power demand from the utility grid, resulting in increased current flow and higher technical losses across transmission and distribution infrastructure [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The increasing penetration of inductive loads in power systems often results in low power factor, excessive reactive power demand, and voltage instability, which degrade overall system efficiency."
+            },
+            {
+              "block": "1.1",
+              "claim": "Improving the power factor above established national standards, such as 0.85, is essential for ensuring voltage stability and avoiding financial penalties imposed by utilities for inefficient energy consumption [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Simulation results show that the existing system operated with a power factor as low as 0.78, below the national standard of 0.85."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies the role of induction motors and the basic architecture of shunt capacitor compensation as described in the sources.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "These motors are favored for their reliability and ease of maintenance but introduce a fundamental challenge: they operate as inductive loads requiring a magnetic field to function [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "three-phase induction motors are the main prime mover of pumping stations and considered the most widely used electrical motors due to their reliability, ease of maintenance."
+            },
+            {
+              "block": "2.1",
+              "claim": "High electric energy consumption and increased operational costs are directly linked to low power factor performance [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "its major problem is the low power factor which results in high electric energy consumption."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objective clearly defines the target metrics and aligns them with the case study scope and referenced substation performance levels.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary goal of this case study is to demonstrate the optimization of electrical efficiency in small industrial facilities by elevating the power factor from a baseline of 0.78 to a target of 0.92.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "By achieving these target metrics, which align with performance levels seen in similar substation studies [1], the facility can exceed national utility standards of 0.85",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Simulation results show that the existing system operated with a power factor as low as 0.78, below the national standard of 0.85. By integrating shunt capacitors, the power factor improved to above 0.92"
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The benefits analysis is consistent with the calculated loss reduction and standard electrical principles for capacity optimization.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Increasing the power factor to 0.92 provides a technical margin above standard utility requirements, which helps maintain system stability and improves the voltage profile under varying load conditions.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Maintaining 0.92 instead of the 0.85 minimum adds protection against voltage fluctuations.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Comparative analysis of system performance before and after correction.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "Challenges identified are technically accurate, and the mitigation strategy is linked to the specific 37.6 kVAR calculated requirement.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "Efficiencies as low as 20% in pumping stations impede optimization [2], often due to aged motors with high leakage reactance.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "studying the power factor improvement in El sadaa Pumping Station because of its low operating efficiency which goes from 20 % to 25 %"
+            },
+            {
+              "block": "4.9",
+              "claim": "This ensures 37.628 kVAR of compensation is fully active only during peak 100 kW loads, preventing damage to sensitive equipment.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section accurately utilizes metrics and technical architectures from cited sources to establish the case study parameters.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "For instance, simulation results from substation analyses have indicated instances where the existing system operated with a power factor as low as 0.78 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Simulation results show that the existing system operated with a power factor as low as 0.78"
+            },
+            {
+              "block": "2.5",
+              "claim": "The architecture of the compensation system allows for flexible installation points, including the motor starter, the switchboard, or the main distribution panel [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The correction is achieved by the addition of capacitor banks in parallel with the connected motor circuits and can be applied to the starter, applied at the switchboard or the distribution panel."
+            },
+            {
+              "block": "2.5",
+              "claim": "This case study evaluates the transition from a baseline state of 0.78 to a target state of 0.92, which is representative of high-performance industrial standards [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "By integrating shunt capacitors, the power factor improved to above 0.92"
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "The scope clearly defines physical and operational boundaries, correctly citing the installation flexibility identified in Source 2.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "These components can be integrated at various terminal points, including individual motor starters, the main switchboard, or centralized distribution panels to provide localized reactive compensation [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The correction is achieved by the addition of capacitor banks... and can be applied to the starter, applied at the switchboard or the distribution panel."
+            },
+            {
+              "block": "3.2",
+              "claim": "The scope is limited to steady-state operations where the real power load remains constant at 100 kW, allowing for a focused analysis of how capacitive leading current counteracts the lagging current inherent in inductive machinery.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The methodology appropriately links standard power triangle calculations to industrial methods cited in the source, with verified arithmetic.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "This approach mirrors industrial simulation standards, such as the Newton Raphson method, to evaluate the relationship between power factor and transmission efficiency [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A load flow analysis was conducted using ETAP 12.6 software with the Newton Raphson method"
+            },
+            {
+              "block": "3.6",
+              "claim": "Required Capacitive Power: Qc = P \u00d7 (tan(phi1) - tan(phi2)) = 100 \u00d7 (tan(0.67613) - tan(0.40272)) = 37.628 kVAR.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.8",
+              "claim": "Required Capacitive Power | Qc = P \u00d7 (tan(phi1) - tan(phi2)) | 37.628 kVAR",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The results section correctly attributes technical benefits of shunt capacitors and motor protection to the provided sources.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Shunt capacitor banks provide technical advantages, notably reducing reactive power demand [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "By integrating shunt capacitors, the power factor improved to above 0.92, reactive power demand decreased by approximately 25%"
+            },
+            {
+              "block": "4.1",
+              "claim": "Stabilizing bus voltages within limits extends inductive motor longevity by reducing thermal stress from low-voltage, high-current operations, lowering costs for pumping stations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "the fundamental problems affects the performance of pumping stations is its relative high operational cost... Energy will be saved when power factor is improved."
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the findings and limitations while referencing the quantitative results of the study.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "This case study confirms shunt capacitors are cost-effective for small industries [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "These findings highlight that shunt capacitor installation provides a reliable and cost effective solution"
+            },
+            {
+              "block": "4.11",
+              "claim": "While limited by steady-state assumptions and lacking harmonic analysis, the model provides a framework for efficiency in motor-driven environments [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "three-phase induction motors are the main prime mover of pumping stations... From the simulation results, the power factor enhancement of the pumping station is highlighted."
+            },
+            {
+              "block": "4.13",
+              "claim": "A calculated 37.6 kVAR compensation strategy for a 100 kW load provides immediate relief to electrical infrastructure.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Enhancing Power Quality through Power Factor Correction Using Shunt Capacitor Banks: A Case Study at 150 kV Pauh Limo Substation",
+          "authors": [
+            "Sepia Putri",
+            "Dewi",
+            "Putra",
+            "Erhaneli"
+          ],
+          "year": 2025,
+          "doi": "10.62447/seajaet.v2i2.70",
+          "url": "https://doi.org/10.62447/seajaet.v2i2.70",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The increasing penetration of inductive loads in power systems often results in low power factor, excessive reactive power demand, and voltage instability, which degrade overall system efficiency. This study focuses on improving the power factor at the 150 kV Pauh Limo Substation, Indonesia, through the application of shunt capacitor banks. A load flow analysis was conducted using ETAP 12.6 software with the Newton Raphson method under three operating conditions: normal, critical, and compensation scenarios. Simulation results show that the existing system operated with a power factor as low as 0.78, below the national standard of 0.85. By integrating shunt capacitors, the power factor improved to above 0.92, reactive power demand decreased by approximately 25%, and bus voltage deviations were maintained within permissible limits. Furthermore, transmission losses were reduced, enhancing both technical efficiency and power quality. These findings highlight that shunt capacitor installation provides a reliable and cost effective solution for reactive power compensation in high voltage substations, ensuring compliance with utility standards while improving system stability.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Power Factor Improvement for Pumping Stations using Capacitor Banks",
+          "authors": [
+            "Mohamad",
+            "Abd El-gawad",
+            "Ramadan"
+          ],
+          "year": 2016,
+          "doi": "10.1515/ijeeps-2016-0082",
+          "url": "https://doi.org/10.1515/ijeeps-2016-0082",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract One of the fundamental problems affects the performance of pumping stations is its relative high operational cost. As three-phase induction motors are the main prime mover of pumping stations and considered the most widely used electrical motors due to their reliability, ease of maintenance. However, its major problem is the low power factor which results in high electric energy consumption. Energy will be saved when power factor is improved. The main objective of this paper is studying the power factor improvement in El sadaa Pumping Station because of its low operating efficiency which goes from 20 % to 25 %and calculating penalty, ponus and savings in each cases. The correction is achieved by the addition of capacitor banks in parallel with the connected motor circuits and can be applied to the starter, applied at the switchboard or the distribution panel. A model of this station is created using Matlab TM Simulink. Then the determination of induction motor parameters is performed. The station model is discussed. From the simulation results, the power factor enhancement of the pumping station is highlighted.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "ba32faff9aae08c10960e31f2b5fa81f5927b91dda1d6fad878f26481599dc90",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b02-powerfactor-modern.docx",
+    "sha256": "425f0d605e7a0705f51949abd337b9a85a61e128809b1b10bd034a1de3bf3cae",
+    "bookmarks": 6,
+    "links": 2
+  },
+  "b02-powerfactor-classic": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 91.3,
+      "3": 96.3,
+      "4": 96.2,
+      "5": 94.4
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 91.33,
+        "band_coverage_pct": 64.93,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 96.32,
+        "band_coverage_pct": 76.0,
+        "largest_internal_gap_pt": 34.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 96.16,
+        "band_coverage_pct": 72.74,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 94.39,
+        "band_coverage_pct": 72.03,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 35.75,
+        "largest_internal_gap_pt": 228.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.0,
+        "research_and_references": 8.8
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "4 calculations or worked formulas were recomputed; 6 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "The discussion contains few explanations of causes, contrasts or consequences."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.8,
+          "status": "assessed",
+          "findings": [
+            "9 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.11,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 91.33,
+        "ordinary_body_avg_span_pct": 94.6,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "7.2 Benefits",
+              "block": "4.3",
+              "category": "unsupported safety claim",
+              "severity": "critical",
+              "message": "Safety or compliance requires applicable criteria and supporting analysis.",
+              "evidence": "Maintaining a 0.92 power factor ensures the industrial system remains compliant and technically robust under varying load conditions."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "citation placement",
+              "severity": "major",
+              "message": "Citation [1] is attached to a statement about this report's own aims, synthesis, method or limitations, which no source can establish. Attach each citation to the sourced statement it supports, or remove it.",
+              "evidence": "The primary goal of this case study is to demonstrate the optimization of electrical efficiency in small industrial facilities by elevating the power factor from a baseline of 0.78 to a target of 0.92 [1]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Accurately introduces the problem of low power factor in industrial settings using provided source evidence regarding inductive loads and technical losses.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Maintaining a high power factor is critical for operational efficiency, as low values lead to excessive reactive power demand from the utility grid, resulting in increased current flow and higher technical losses across transmission and distribution infrastructure [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The increasing penetration of inductive loads in power systems often results in low power factor, excessive reactive power demand, and voltage instability, which degrade overall system efficiency."
+            },
+            {
+              "block": "1.1",
+              "claim": "Improving the power factor above established national standards, such as 0.85, is essential for ensuring voltage stability and avoiding financial penalties imposed by utilities for inefficient energy consumption [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Simulation results show that the existing system operated with a power factor as low as 0.78, below the national standard of 0.85."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies the role of induction motors and the basic architecture of shunt capacitor compensation as described in the sources.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "These motors are favored for their reliability and ease of maintenance but introduce a fundamental challenge: they operate as inductive loads requiring a magnetic field to function [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "three-phase induction motors are the main prime mover of pumping stations and considered the most widely used electrical motors due to their reliability, ease of maintenance."
+            },
+            {
+              "block": "2.1",
+              "claim": "High electric energy consumption and increased operational costs are directly linked to low power factor performance [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "its major problem is the low power factor which results in high electric energy consumption."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objective clearly defines the target metrics and aligns them with the case study scope and referenced substation performance levels.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary goal of this case study is to demonstrate the optimization of electrical efficiency in small industrial facilities by elevating the power factor from a baseline of 0.78 to a target of 0.92.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "By achieving these target metrics, which align with performance levels seen in similar substation studies [1], the facility can exceed national utility standards of 0.85",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Simulation results show that the existing system operated with a power factor as low as 0.78, below the national standard of 0.85. By integrating shunt capacitors, the power factor improved to above 0.92"
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The benefits analysis is consistent with the calculated loss reduction and standard electrical principles for capacity optimization.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Increasing the power factor to 0.92 provides a technical margin above standard utility requirements, which helps maintain system stability and improves the voltage profile under varying load conditions.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Maintaining 0.92 instead of the 0.85 minimum adds protection against voltage fluctuations.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Comparative analysis of system performance before and after correction.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "Challenges identified are technically accurate, and the mitigation strategy is linked to the specific 37.6 kVAR calculated requirement.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "Efficiencies as low as 20% in pumping stations impede optimization [2], often due to aged motors with high leakage reactance.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "studying the power factor improvement in El sadaa Pumping Station because of its low operating efficiency which goes from 20 % to 25 %"
+            },
+            {
+              "block": "4.9",
+              "claim": "This ensures 37.628 kVAR of compensation is fully active only during peak 100 kW loads, preventing damage to sensitive equipment.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section accurately utilizes metrics and technical architectures from cited sources to establish the case study parameters.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "For instance, simulation results from substation analyses have indicated instances where the existing system operated with a power factor as low as 0.78 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Simulation results show that the existing system operated with a power factor as low as 0.78"
+            },
+            {
+              "block": "2.5",
+              "claim": "The architecture of the compensation system allows for flexible installation points, including the motor starter, the switchboard, or the main distribution panel [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The correction is achieved by the addition of capacitor banks in parallel with the connected motor circuits and can be applied to the starter, applied at the switchboard or the distribution panel."
+            },
+            {
+              "block": "2.5",
+              "claim": "This case study evaluates the transition from a baseline state of 0.78 to a target state of 0.92, which is representative of high-performance industrial standards [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "By integrating shunt capacitors, the power factor improved to above 0.92"
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "The scope clearly defines physical and operational boundaries, correctly citing the installation flexibility identified in Source 2.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "These components can be integrated at various terminal points, including individual motor starters, the main switchboard, or centralized distribution panels to provide localized reactive compensation [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The correction is achieved by the addition of capacitor banks... and can be applied to the starter, applied at the switchboard or the distribution panel."
+            },
+            {
+              "block": "3.2",
+              "claim": "The scope is limited to steady-state operations where the real power load remains constant at 100 kW, allowing for a focused analysis of how capacitive leading current counteracts the lagging current inherent in inductive machinery.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The methodology appropriately links standard power triangle calculations to industrial methods cited in the source, with verified arithmetic.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "This approach mirrors industrial simulation standards, such as the Newton Raphson method, to evaluate the relationship between power factor and transmission efficiency [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A load flow analysis was conducted using ETAP 12.6 software with the Newton Raphson method"
+            },
+            {
+              "block": "3.6",
+              "claim": "Required Capacitive Power: Qc = P \u00d7 (tan(phi1) - tan(phi2)) = 100 \u00d7 (tan(0.67613) - tan(0.40272)) = 37.628 kVAR.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.8",
+              "claim": "Required Capacitive Power | Qc = P \u00d7 (tan(phi1) - tan(phi2)) | 37.628 kVAR",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The results section correctly attributes technical benefits of shunt capacitors and motor protection to the provided sources.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Shunt capacitor banks provide technical advantages, notably reducing reactive power demand [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "By integrating shunt capacitors, the power factor improved to above 0.92, reactive power demand decreased by approximately 25%"
+            },
+            {
+              "block": "4.1",
+              "claim": "Stabilizing bus voltages within limits extends inductive motor longevity by reducing thermal stress from low-voltage, high-current operations, lowering costs for pumping stations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "the fundamental problems affects the performance of pumping stations is its relative high operational cost... Energy will be saved when power factor is improved."
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the findings and limitations while referencing the quantitative results of the study.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "This case study confirms shunt capacitors are cost-effective for small industries [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "These findings highlight that shunt capacitor installation provides a reliable and cost effective solution"
+            },
+            {
+              "block": "4.11",
+              "claim": "While limited by steady-state assumptions and lacking harmonic analysis, the model provides a framework for efficiency in motor-driven environments [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "three-phase induction motors are the main prime mover of pumping stations... From the simulation results, the power factor enhancement of the pumping station is highlighted."
+            },
+            {
+              "block": "4.13",
+              "claim": "A calculated 37.6 kVAR compensation strategy for a 100 kW load provides immediate relief to electrical infrastructure.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Enhancing Power Quality through Power Factor Correction Using Shunt Capacitor Banks: A Case Study at 150 kV Pauh Limo Substation",
+          "authors": [
+            "Sepia Putri",
+            "Dewi",
+            "Putra",
+            "Erhaneli"
+          ],
+          "year": 2025,
+          "doi": "10.62447/seajaet.v2i2.70",
+          "url": "https://doi.org/10.62447/seajaet.v2i2.70",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The increasing penetration of inductive loads in power systems often results in low power factor, excessive reactive power demand, and voltage instability, which degrade overall system efficiency. This study focuses on improving the power factor at the 150 kV Pauh Limo Substation, Indonesia, through the application of shunt capacitor banks. A load flow analysis was conducted using ETAP 12.6 software with the Newton Raphson method under three operating conditions: normal, critical, and compensation scenarios. Simulation results show that the existing system operated with a power factor as low as 0.78, below the national standard of 0.85. By integrating shunt capacitors, the power factor improved to above 0.92, reactive power demand decreased by approximately 25%, and bus voltage deviations were maintained within permissible limits. Furthermore, transmission losses were reduced, enhancing both technical efficiency and power quality. These findings highlight that shunt capacitor installation provides a reliable and cost effective solution for reactive power compensation in high voltage substations, ensuring compliance with utility standards while improving system stability.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Power Factor Improvement for Pumping Stations using Capacitor Banks",
+          "authors": [
+            "Mohamad",
+            "Abd El-gawad",
+            "Ramadan"
+          ],
+          "year": 2016,
+          "doi": "10.1515/ijeeps-2016-0082",
+          "url": "https://doi.org/10.1515/ijeeps-2016-0082",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract One of the fundamental problems affects the performance of pumping stations is its relative high operational cost. As three-phase induction motors are the main prime mover of pumping stations and considered the most widely used electrical motors due to their reliability, ease of maintenance. However, its major problem is the low power factor which results in high electric energy consumption. Energy will be saved when power factor is improved. The main objective of this paper is studying the power factor improvement in El sadaa Pumping Station because of its low operating efficiency which goes from 20 % to 25 %and calculating penalty, ponus and savings in each cases. The correction is achieved by the addition of capacitor banks in parallel with the connected motor circuits and can be applied to the starter, applied at the switchboard or the distribution panel. A model of this station is created using Matlab TM Simulink. Then the determination of induction motor parameters is performed. The station model is discussed. From the simulation results, the power factor enhancement of the pumping station is highlighted.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "ba32faff9aae08c10960e31f2b5fa81f5927b91dda1d6fad878f26481599dc90",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b02-powerfactor-classic.docx",
+    "sha256": "c9108d207b5e6ee2a24124297fefb8874da9adf562173c6c7f0e74d7f7718ab9",
+    "bookmarks": 6,
+    "links": 2
+  },
+  "b02-powerfactor-original": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 83.3,
+      "3": 95.0,
+      "4": 94.8,
+      "5": 97.7
+    },
+    "underutilizedPages": [
+      2
+    ],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 83.27,
+        "band_coverage_pct": 62.6,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 94.98,
+        "band_coverage_pct": 75.86,
+        "largest_internal_gap_pt": 25.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 94.82,
+        "band_coverage_pct": 72.6,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 97.74,
+        "band_coverage_pct": 71.89,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 35.64,
+        "largest_internal_gap_pt": 244.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.0,
+        "research_and_references": 8.8
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Pages with limited content: 2."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "4 calculations or worked formulas were recomputed; 6 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "The discussion contains few explanations of causes, contrasts or consequences."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.8,
+          "status": "assessed",
+          "findings": [
+            "9 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.11,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 83.27,
+        "ordinary_body_avg_span_pct": 91.02,
+        "ordinary_body_below_85": [
+          2
+        ],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 9.3,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "7.2 Benefits",
+              "block": "4.3",
+              "category": "unsupported safety claim",
+              "severity": "critical",
+              "message": "Safety or compliance requires applicable criteria and supporting analysis.",
+              "evidence": "Maintaining a 0.92 power factor ensures the industrial system remains compliant and technically robust under varying load conditions."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "citation placement",
+              "severity": "major",
+              "message": "Citation [1] is attached to a statement about this report's own aims, synthesis, method or limitations, which no source can establish. Attach each citation to the sourced statement it supports, or remove it.",
+              "evidence": "The primary goal of this case study is to demonstrate the optimization of electrical efficiency in small industrial facilities by elevating the power factor from a baseline of 0.78 to a target of 0.92 [1]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Accurately introduces the problem of low power factor in industrial settings using provided source evidence regarding inductive loads and technical losses.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Maintaining a high power factor is critical for operational efficiency, as low values lead to excessive reactive power demand from the utility grid, resulting in increased current flow and higher technical losses across transmission and distribution infrastructure [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The increasing penetration of inductive loads in power systems often results in low power factor, excessive reactive power demand, and voltage instability, which degrade overall system efficiency."
+            },
+            {
+              "block": "1.1",
+              "claim": "Improving the power factor above established national standards, such as 0.85, is essential for ensuring voltage stability and avoiding financial penalties imposed by utilities for inefficient energy consumption [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Simulation results show that the existing system operated with a power factor as low as 0.78, below the national standard of 0.85."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies the role of induction motors and the basic architecture of shunt capacitor compensation as described in the sources.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "These motors are favored for their reliability and ease of maintenance but introduce a fundamental challenge: they operate as inductive loads requiring a magnetic field to function [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "three-phase induction motors are the main prime mover of pumping stations and considered the most widely used electrical motors due to their reliability, ease of maintenance."
+            },
+            {
+              "block": "2.1",
+              "claim": "High electric energy consumption and increased operational costs are directly linked to low power factor performance [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "its major problem is the low power factor which results in high electric energy consumption."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objective clearly defines the target metrics and aligns them with the case study scope and referenced substation performance levels.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary goal of this case study is to demonstrate the optimization of electrical efficiency in small industrial facilities by elevating the power factor from a baseline of 0.78 to a target of 0.92.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "By achieving these target metrics, which align with performance levels seen in similar substation studies [1], the facility can exceed national utility standards of 0.85",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Simulation results show that the existing system operated with a power factor as low as 0.78, below the national standard of 0.85. By integrating shunt capacitors, the power factor improved to above 0.92"
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The benefits analysis is consistent with the calculated loss reduction and standard electrical principles for capacity optimization.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Increasing the power factor to 0.92 provides a technical margin above standard utility requirements, which helps maintain system stability and improves the voltage profile under varying load conditions.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Maintaining 0.92 instead of the 0.85 minimum adds protection against voltage fluctuations.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Comparative analysis of system performance before and after correction.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "Challenges identified are technically accurate, and the mitigation strategy is linked to the specific 37.6 kVAR calculated requirement.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "Efficiencies as low as 20% in pumping stations impede optimization [2], often due to aged motors with high leakage reactance.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "studying the power factor improvement in El sadaa Pumping Station because of its low operating efficiency which goes from 20 % to 25 %"
+            },
+            {
+              "block": "4.9",
+              "claim": "This ensures 37.628 kVAR of compensation is fully active only during peak 100 kW loads, preventing damage to sensitive equipment.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section accurately utilizes metrics and technical architectures from cited sources to establish the case study parameters.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "For instance, simulation results from substation analyses have indicated instances where the existing system operated with a power factor as low as 0.78 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Simulation results show that the existing system operated with a power factor as low as 0.78"
+            },
+            {
+              "block": "2.5",
+              "claim": "The architecture of the compensation system allows for flexible installation points, including the motor starter, the switchboard, or the main distribution panel [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The correction is achieved by the addition of capacitor banks in parallel with the connected motor circuits and can be applied to the starter, applied at the switchboard or the distribution panel."
+            },
+            {
+              "block": "2.5",
+              "claim": "This case study evaluates the transition from a baseline state of 0.78 to a target state of 0.92, which is representative of high-performance industrial standards [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "By integrating shunt capacitors, the power factor improved to above 0.92"
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "The scope clearly defines physical and operational boundaries, correctly citing the installation flexibility identified in Source 2.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "These components can be integrated at various terminal points, including individual motor starters, the main switchboard, or centralized distribution panels to provide localized reactive compensation [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The correction is achieved by the addition of capacitor banks... and can be applied to the starter, applied at the switchboard or the distribution panel."
+            },
+            {
+              "block": "3.2",
+              "claim": "The scope is limited to steady-state operations where the real power load remains constant at 100 kW, allowing for a focused analysis of how capacitive leading current counteracts the lagging current inherent in inductive machinery.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The methodology appropriately links standard power triangle calculations to industrial methods cited in the source, with verified arithmetic.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "This approach mirrors industrial simulation standards, such as the Newton Raphson method, to evaluate the relationship between power factor and transmission efficiency [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A load flow analysis was conducted using ETAP 12.6 software with the Newton Raphson method"
+            },
+            {
+              "block": "3.6",
+              "claim": "Required Capacitive Power: Qc = P \u00d7 (tan(phi1) - tan(phi2)) = 100 \u00d7 (tan(0.67613) - tan(0.40272)) = 37.628 kVAR.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.8",
+              "claim": "Required Capacitive Power | Qc = P \u00d7 (tan(phi1) - tan(phi2)) | 37.628 kVAR",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The results section correctly attributes technical benefits of shunt capacitors and motor protection to the provided sources.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Shunt capacitor banks provide technical advantages, notably reducing reactive power demand [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "By integrating shunt capacitors, the power factor improved to above 0.92, reactive power demand decreased by approximately 25%"
+            },
+            {
+              "block": "4.1",
+              "claim": "Stabilizing bus voltages within limits extends inductive motor longevity by reducing thermal stress from low-voltage, high-current operations, lowering costs for pumping stations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "the fundamental problems affects the performance of pumping stations is its relative high operational cost... Energy will be saved when power factor is improved."
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the findings and limitations while referencing the quantitative results of the study.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "This case study confirms shunt capacitors are cost-effective for small industries [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "These findings highlight that shunt capacitor installation provides a reliable and cost effective solution"
+            },
+            {
+              "block": "4.11",
+              "claim": "While limited by steady-state assumptions and lacking harmonic analysis, the model provides a framework for efficiency in motor-driven environments [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "three-phase induction motors are the main prime mover of pumping stations... From the simulation results, the power factor enhancement of the pumping station is highlighted."
+            },
+            {
+              "block": "4.13",
+              "claim": "A calculated 37.6 kVAR compensation strategy for a 100 kW load provides immediate relief to electrical infrastructure.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Enhancing Power Quality through Power Factor Correction Using Shunt Capacitor Banks: A Case Study at 150 kV Pauh Limo Substation",
+          "authors": [
+            "Sepia Putri",
+            "Dewi",
+            "Putra",
+            "Erhaneli"
+          ],
+          "year": 2025,
+          "doi": "10.62447/seajaet.v2i2.70",
+          "url": "https://doi.org/10.62447/seajaet.v2i2.70",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The increasing penetration of inductive loads in power systems often results in low power factor, excessive reactive power demand, and voltage instability, which degrade overall system efficiency. This study focuses on improving the power factor at the 150 kV Pauh Limo Substation, Indonesia, through the application of shunt capacitor banks. A load flow analysis was conducted using ETAP 12.6 software with the Newton Raphson method under three operating conditions: normal, critical, and compensation scenarios. Simulation results show that the existing system operated with a power factor as low as 0.78, below the national standard of 0.85. By integrating shunt capacitors, the power factor improved to above 0.92, reactive power demand decreased by approximately 25%, and bus voltage deviations were maintained within permissible limits. Furthermore, transmission losses were reduced, enhancing both technical efficiency and power quality. These findings highlight that shunt capacitor installation provides a reliable and cost effective solution for reactive power compensation in high voltage substations, ensuring compliance with utility standards while improving system stability.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Power Factor Improvement for Pumping Stations using Capacitor Banks",
+          "authors": [
+            "Mohamad",
+            "Abd El-gawad",
+            "Ramadan"
+          ],
+          "year": 2016,
+          "doi": "10.1515/ijeeps-2016-0082",
+          "url": "https://doi.org/10.1515/ijeeps-2016-0082",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract One of the fundamental problems affects the performance of pumping stations is its relative high operational cost. As three-phase induction motors are the main prime mover of pumping stations and considered the most widely used electrical motors due to their reliability, ease of maintenance. However, its major problem is the low power factor which results in high electric energy consumption. Energy will be saved when power factor is improved. The main objective of this paper is studying the power factor improvement in El sadaa Pumping Station because of its low operating efficiency which goes from 20 % to 25 %and calculating penalty, ponus and savings in each cases. The correction is achieved by the addition of capacitor banks in parallel with the connected motor circuits and can be applied to the starter, applied at the switchboard or the distribution panel. A model of this station is created using Matlab TM Simulink. Then the determination of induction motor parameters is performed. The station model is discussed. From the simulation results, the power factor enhancement of the pumping station is highlighted.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "ba32faff9aae08c10960e31f2b5fa81f5927b91dda1d6fad878f26481599dc90",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b02-powerfactor-original.docx",
+    "sha256": "95fd00ed889a8d26c8d2c1e23a26108edde619f7c43bcb1a9c7086445fd70647",
+    "bookmarks": 6,
+    "links": 2
+  }
+}

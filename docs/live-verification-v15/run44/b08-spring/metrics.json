@@ -1,0 +1,2531 @@
+{
+  "b08-spring-modern": {
+    "ok": true,
+    "pages": 16,
+    "warnings": [
+      "Reference(s) [2] are never cited in the text."
+    ],
+    "fill": {
+      "9": 90.7,
+      "10": 92.8,
+      "11": 96.6,
+      "12": 93.7,
+      "13": 91.3,
+      "14": 93.0,
+      "15": 96.2,
+      "16": 92.7
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 36.17,
+        "largest_internal_gap_pt": 131.6
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 74.43,
+        "band_coverage_pct": 46.91,
+        "largest_internal_gap_pt": 20.4
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 91.3,
+        "band_coverage_pct": 23.9,
+        "largest_internal_gap_pt": 176.2
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 21.33,
+        "largest_internal_gap_pt": 189.7
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 39.68,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 79.34,
+        "band_coverage_pct": 46.94,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.64,
+        "band_coverage_pct": 67.31,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 83.5,
+        "band_coverage_pct": 53.04,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 90.73,
+        "band_coverage_pct": 68.25,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 92.75,
+        "band_coverage_pct": 67.41,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 96.64,
+        "band_coverage_pct": 73.58,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 93.69,
+        "band_coverage_pct": 73.47,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 91.27,
+        "band_coverage_pct": 68.87,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 93.02,
+        "band_coverage_pct": 66.02,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 96.18,
+        "band_coverage_pct": 77.12,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 92.7,
+        "band_coverage_pct": 50.26,
+        "largest_internal_gap_pt": 29.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 7.8
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 7 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 9 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 7.8,
+          "status": "assessed",
+          "findings": [
+            "References not cited in the prose: 2.",
+            "3 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.19,
+      "metrics": {
+        "pages": 16,
+        "ordinary_body_min_span_pct": 90.73,
+        "ordinary_body_avg_span_pct": 93.47,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 25.1,
+        "errors": 0,
+        "warnings": 1
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 9.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s8.0",
+              "page": 16,
+              "section": "Conclusion",
+              "block": "8.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "Sensitivity analysis indicates that mechanical behavior is highly dependent on wire diameter and coil dimensions, where minor geometric variations produce substantial shifts in stress concentrations and deflection rates."
+            },
+            {
+              "sectionId": "s1.4",
+              "page": 9,
+              "section": "1.2 Underlying Concepts of Torsion and Shear",
+              "block": "1.5",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Maximum shear stress from torsion and direct shear occurs at the inner surface, not the outer surface. The curvature induces direct shear and torsional stress concentrations, not tensile stresses.",
+              "evidence": "maximum intensity occurring at the outer surface. The curvature of the helical wire induces secondary shear stresses and direct tensile stresses"
+            },
+            {
+              "sectionId": "s1.4",
+              "page": 9,
+              "section": "1.2 Underlying Concepts of Torsion and Shear",
+              "block": "1.6",
+              "category": "technical error",
+              "severity": "major",
+              "message": "In a helical spring, the inner fibers experience higher stress concentrations than the outer fibers due to the combined effects of direct shear, torsion, and wire curvature.",
+              "evidence": "the outer fibers experience higher stress concentrations than the inner fibers"
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 9,
+              "section": "1.1 Overview",
+              "block": "1.1",
+              "category": "citation misuse",
+              "severity": "major",
+              "message": "Source [1] is a finite element study abstract and does not establish general suspension design principles or operational contexts beyond its specific FEA scope.",
+              "evidence": "Automobile open coil suspension systems serve the primary purpose of isolating the vehicle chassis and its passengers from shocks and vibrations generated by surface irregularities on roads [1]."
+            },
+            {
+              "sectionId": "s2.5",
+              "page": 10,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "2.6",
+              "category": "citation misuse",
+              "severity": "major",
+              "message": "Source [1] does not discuss MacPherson struts or double-wishbone assemblies; citation is misused to support unverified structural details.",
+              "evidence": "Helical compression springs are integral to light vehicle suspension layouts, functioning primarily within MacPherson struts and double-wishbone suspension assemblies. Their primary role is to isolate the vehicle chassis and passengers from vibrations and impacts caused by road surface irregularities [1]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "2.1 Literature survey",
+              "block": "3.1",
+              "category": "citation misuse",
+              "severity": "major",
+              "message": "Source [1] is an abstract that only compares stress and deflection across three steel alloys via FEA; it does not support broader optimization claims.",
+              "evidence": "Recent investigations into automobile suspension systems emphasize the optimization of open coil helical springs to isolate vehicle chassis and passengers from severe road irregularities and dynamic shocks [1]."
+            },
+            {
+              "sectionId": "s3.3",
+              "page": 11,
+              "section": "2.2 Need for the study",
+              "block": "3.4",
+              "category": "citation misuse",
+              "severity": "major",
+              "message": "Source [2] studies composite spring replacement via FEA and experimental deflection; it does not discuss mathematical modeling of fatigue resistance.",
+              "evidence": "Balancing vehicle weight reduction against structural fatigue resistance remains a central challenge in suspension engineering, necessitating precise mathematical modeling of stress concentrations and deflection behavior [2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s8.0",
+              "page": 16,
+              "section": "Conclusion",
+              "block": "8.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "Sensitivity analysis indicates that mechanical behavior is dependent on wire diameter and coil dimensions, where geometric variations influence stress concentrations and deflection rates."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly outlines the purpose of helical compression springs in vehicle suspensions and frames the analytical approach.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Open coil suspension systems serve the primary purpose of isolating the vehicle chassis and its passengers from shocks and vibrations generated by surface irregularities on roads.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "This mini project examines the fundamental mechanical behavior, stress states, and overall performance metrics of these vital suspension components under operational loads.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "Understanding the operational context requires recognizing that suspension springs operate under dynamic cyclic loading conditions throughout their service life.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Types and material components of suspension springs are correctly categorized and supported by literature.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "In contrast, barrel-shaped or progressive helical springs vary their outer diameter along the axial length, resulting in a variable stiffness characteristic [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this work is to reveal the cause of the failure of the motor vehicle rear suspension barrel-shaped spring with the progressive elasticity characteristic"
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "The section appropriately describes the role of suspension springs and independent suspension configurations in vehicle stability and ride quality.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Helical compression springs are integral to light vehicle suspension layouts, functioning as resilient elements in various suspension configurations.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.6",
+              "claim": "By sustaining the static weight of the vehicle while absorbing transient dynamic loads, these springs ensure continuous tire contact with the road surface.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.7",
+              "claim": "In independent suspension configurations, each wheel is allowed to move vertically independent of the opposite wheel, placing localized demands on the corresponding spring.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Literature survey references and compares alloy steels and composites accurately.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "Researchers have extensively evaluated various alloy compositions, heat treatments, and composite material replacements to enhance mechanical performance, durability, and vehicle fuel efficiency (Patil et al., 2016).",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. This has led to more research in light weight materials with same mechanical properties as that of conventional materials. The composite materials are serving this need."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Identifies the need for balancing weight reduction and structural fatigue resistance.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Balancing vehicle weight reduction against structural fatigue resistance remains a central challenge in suspension engineering, necessitating precise mathematical modeling of stress concentrations and deflection behavior (Patil et al., 2016).",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. This has led to more research in light weight materials with same mechanical properties as that of conventional materials."
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Comparative material results from literature are accurately cited and reported from source 1.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "Comparative material studies indicate that Chrome-Silicon alloy steel springs achieve a maximum shear stress of 753.65 MPa with a deflection of 212.83 mm, whereas Chrome-Vanadium springs exhibit 757.21 MPa and 217.47 mm respectively under equivalent finite element boundary conditions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "From the ANSYS results, it is observed that the maximum deflection in the Chrome Vanadium spring is 217.47 mm and in Chrome Silicon and Hard drawn steel springs are 212.83 mm and 212.36 mm respectively. From the ANSYS results, it also seen that the shear stress in the Chrome Vanadium spring is 757.21 MPa and in Chrome Silicon and Hard drawn steel springs are 753.65 MPa and 761.32 MPa respectively."
+            }
+          ],
+          "findings": []
+        },
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract provides a concise summary of the analytical and numerical investigation.",
+          "claims": [
+            {
+              "block": "0.0",
+              "claim": "Vehicle suspension systems play a critical role in isolating the chassis and passengers from road irregularities and impact shocks.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "This mini project presents a comprehensive analytical and numerical investigation of a light vehicle suspension spring subjected to static and dynamic loading conditions.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Using an illustrative axial load of 2000 Newtons, a wire diameter of 10 millimeters, a mean coil diameter of 80 millimeters, eight active coils, and a shear modulus of 79.3 Gigapascals, the calculation chain determines an illustrative spring index of 8, an illustrative Wahl factor of 1.184, an illustrative maximum shear stress of 482.4 Megapascals, an illustrative total deflection of 82.6 millimeters, and an illustrative resulting spring stiffness of 24.2 Kilonewtons per meter.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.4": {
+          "verdict": "pass",
+          "assessment": "The mechanics of torsion, shear, and curvature in helical spring wire are correctly described using standard strength of materials principles.",
+          "claims": [
+            {
+              "block": "1.5",
+              "claim": "The mechanical behavior of a helical compression spring is governed by the principles of elasticity and torsion within curved bars.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.5",
+              "claim": "When an axial compressive force is applied to the spring, the wire is subjected primarily to torsional moments rather than direct tension or compression.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.6",
+              "claim": "To quantify these internal phenomena, strength of materials formulations relate the applied axial load to the resulting angular twist of the wire.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Section properly details wire cross-section and surface coating requirements for helical compression springs.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "The wire cross-section is predominantly circular, ensuring uniform torsional resistance.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "Protective coatings are applied during manufacturing to prevent environmental degradation and premature fatigue failure.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.7": {
+          "verdict": "pass",
+          "assessment": "The literature review section correctly integrates cited sources on failure analysis and solid modeling.",
+          "claims": [
+            {
+              "block": "3.8",
+              "claim": "Evaluative methodologies combine three-dimensional solid modeling in CAD software with finite element packages such as ANSYS alongside metallographic failure analysis to examine protective coating exfoliation and corrosion pitting",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In FEA 3D modeling is done in SOLIDWORKS and analysis is in ANSYS software."
+            },
+            {
+              "block": "3.8",
+              "claim": "Evaluative methodologies combine three-dimensional solid modeling in CAD software with finite element packages such as ANSYS alongside metallographic failure analysis to examine protective coating exfoliation and corrosion pitting",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The metallographic analysis revealed selective corrosion in the form of pitting damage in places of exfoliation of the protective coating."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Principles and mathematical analysis clearly define core spring equations and geometric relationships.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The spring index C is defined as the ratio of the mean coil diameter D to the wire diameter d, establishing the geometric baseline for stress correction factors.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "To account for transverse shear and wire curvature effects, the Wahl factor W is incorporated into the maximum shear stress equations.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "W = (4 \u00d7 C - 1) / (4 \u00d7 C - 4) + 0.615 / C",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "Principal suspension spring components and their interactions are accurately described.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "The physical architecture of the suspension spring comprises specific geometric parameters including the axial load F, wire diameter d, mean coil diameter D, and the total number of active coils n.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "The shear modulus G characterizes the elastic rigidity of the selected spring steel alloy during torsional loading.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Interactions and design verification constraints are correctly outlined.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "When an axial load is applied to the spring, the wire experiences a primary twisting moment that induces internal shear stresses across its circular cross-section.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "The design procedure outlines a sound analytical workflow from geometry to stiffness.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "The design workflow begins by defining the core geometric parameters, including the wire diameter, mean coil diameter, and active coil count.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.5": {
+          "verdict": "pass",
+          "assessment": "Operational constraints and consistency checks are appropriately defined.",
+          "claims": [
+            {
+              "block": "5.6",
+              "claim": "The primary constraint dictates that the maximum shear stress experienced by the wire must remain safely below the allowable shear yield strength of the spring material to prevent permanent plastic deformation or yielding.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Operation of the model correctly executes illustrative calculations matching student notes.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "When a light vehicle encounters road irregularities, the suspension spring compresses to absorb kinetic energy and isolate the vehicle chassis from shocks",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The main purposes of automobile open coil suspension systems are to isolate the chassis of the vehicle and the passenger from shocks and vibrations caused by irregularities of the road surface."
+            },
+            {
+              "block": "6.3",
+              "claim": "Spring index: C = D / d = 0.08 / 0.01 = 8.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "Wahl factor: W = (4 \u00d7 C - 1) / (4 \u00d7 C - 4) + 0.615 / C = (4 \u00d7 8 - 1) / (4 \u00d7 8 - 4) + 0.615 / 8 = 1.184.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "Maximum shear stress: tau = W \u00d7 8 \u00d7 F \u00d7 D / (3.141592653589793 \u00d7 d ^ 3) = 1.184017857 \u00d7 8 \u00d7 2000 \u00d7 0.08 / (3.141592653589793 \u00d7 0.01 ^ 3) = 482412274 Pa.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "Deflection: \u03b4 = 8 \u00d7 F \u00d7 D ^ 3 \u00d7 n / (G \u00d7 d ^ 4) = 8 \u00d7 2000 \u00d7 0.08 ^ 3 \u00d7 8 / (7.93e+10 \u00d7 0.01 ^ 4) = 0.082643 m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "Stiffness: k = F / \u03b4 = 2000 / 0.082643 = 24200 N/m.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.6": {
+          "verdict": "pass",
+          "assessment": "Illustrative worked analysis clearly summarizes computational inputs and results.",
+          "claims": [
+            {
+              "block": "6.7",
+              "claim": "To demonstrate the analytical procedure, illustrative calculations are executed using an axial load of 2000 N, a wire diameter of 0.01 m, a mean coil diameter of 0.08 m, 8 active coils, and a shear modulus of 79.3 GPa.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.4": {
+          "verdict": "pass",
+          "assessment": "Advantages and limitations section accurately discusses alloy steel properties and protective coating concerns.",
+          "claims": [
+            {
+              "block": "7.5",
+              "claim": "Such surface flaws act as stress concentrators that nucleate fatigue cracks and lead to unexpected service failure.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Their local exfoliation causes subsequent corrosion damage to the spring, which stimulates its fatigue fracture."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Section 7.0 clearly explains sensitivity analysis and compares traditional steel with composite alternatives appropriately.",
+          "claims": [
+            {
+              "block": "7.1",
+              "claim": "This mini project evaluates the sensitivity of helical compression spring behavior to dimensional variations, noting that mechanical properties depend heavily on the wire diameter parameter.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "When wire diameter d decreases slightly, the spring index C = D / d increases, which amplifies the Wahl correction factor and raises the maximum shear stress tau.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "Conversely, an increase in wire diameter drastically reduces the total deflection delta due to the fourth-power inverse relationship in the denominator.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "Such parametric sensitivity indicates that manufacturing tolerances must be tightly controlled during industrial coiling operations to prevent premature yielding or excessive ride softness.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Design optimization must balance these competing sensitivities against packaging constraints imposed by the vehicle suspension geometry.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "For instance, altering the mean coil diameter D produces cubic effects on deflection and linear effects on shear stress, requiring careful trade-off analysis during preliminary sizing.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "These illustrative calculations demonstrate that geometrical fluctuations can shift operational stresses closer to the fatigue limit of the alloy material.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Therefore, sensitivity analysis serves as an essential tool for establishing safe operating margins before committing to physical prototyping and dynamic testing regimes.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "Comparison of traditional alloy steel compression springs and composite alternatives highlighting their respective advantages and limitations for vehicle suspension systems.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "Conclusion accurately summarizes the analytical model's performance, geometric dependencies, literature findings on protective coatings, and recognized limitations.",
+          "claims": [
+            {
+              "block": "8.0",
+              "claim": "The evaluation demonstrates that analytical modeling successfully captures the mechanical response of helical compression springs under representative suspension loads (Tilahun and Velmurugan, 2020).",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The main objective of this work is to concentration on the stress and deflection of open coil helical spring used in light vehicle suspension spring with different materials. Finite Element Analysis of open coil helical spring has been carried out."
+            },
+            {
+              "block": "8.1",
+              "claim": "While traditional steel configurations offer dependable elasticity, trade-offs remain evident regarding overall vehicle weight and susceptibility to environmental degradation (Patil et al., 2016).",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. This has led to more research in light weight materials with same mechanical properties as that of conventional materials."
+            },
+            {
+              "block": "8.1",
+              "claim": "Protective coating integrity is therefore paramount, as localized exfoliation can initiate pitting corrosion and accelerate fatigue failure (Bohun et al., 2020).",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Instead, extensive areas of exfoliation of the protective coating were found. The metallographic analysis revealed selective corrosion in the form of pitting damage in places of exfoliation of the protective coating. The fatigue crack propagates from the certain deep pit with the reorientation of the crack plane along the spiral surface to the central axis of the coil wire."
+            },
+            {
+              "block": "8.2",
+              "claim": "Future validation would require comprehensive physical fatigue testing and finite element simulations across diverse alloy compositions (Tilahun and Velmurugan, 2020).",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "From the ANSYS results, it is observed that the maximum deflection in the Chrome Vanadium spring is 217.47 mm and in Chrome Silicon and Hard drawn steel springs are 212.83 mm and 212.36 mm respectively."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "An Numerical Investigation of Open Coil Helical Compression Spring Using Different Alloys Materials for Light Duty Vehicle",
+          "authors": [
+            "Tilahun",
+            "Velmurugan"
+          ],
+          "year": 2020,
+          "doi": "10.1088/1757-899x/988/1/012085",
+          "url": "https://doi.org/10.1088/1757-899x/988/1/012085",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract The main purposes of automobile open coil suspension systems are to isolate the chassis of the vehicle and the passenger from shocks and vibrations caused by irregularities of the road surface. The main objective of this work is to concentration on the stress and deflection of open coil helical spring used in light vehicle suspension spring with different materials. Finite Element Analysis of open coil helical spring has been carried out. In FEA 3D modeling is done in SOLIDWORKS and analysis is in ANSYS software. From the ANSYS results, it is observed that the maximum deflection in the Chrome Vanadium spring is 217.47 mm and in Chrome Silicon and Hard drawn steel springs are 212.83 mm and 212.36 mm respectively. From the ANSYS results, it also seen that the shear stress in the Chrome Vanadium spring is 757.21 MPa and in Chrome Silicon and Hard drawn steel springs are 753.65 MPa and 761.32 MPa respectively. From ANSYS results the maximum shear stress of Chrome Silicon alloy steel spring is less compared to Chrome Vanadium and Hard Drawn alloy steel spring.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Comparative Study of Helical Compression Suspension Spring for Different Materials",
+          "authors": [
+            "Patil",
+            "Karunasagar",
+            "Shah"
+          ],
+          "year": 2016,
+          "doi": "10.51983/ajeat-2016.5.2.803",
+          "url": "https://doi.org/10.51983/ajeat-2016.5.2.803",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. This has led to more research in light weight materials with same mechanical properties as that of conventional materials. The composite materials are serving this need. In this study the helical compression steel springs are replaced with that of composite materials. The composite materials used are E-glass/Epoxy and Carbon fiber/Epoxy. Spring analysis is done with FEA and results are compared with steel spring. The springs are manufactured and the experimental deflections are also measured. The study shows that the weight reduction achieved with composite spring. Thus, indicating that the composite material springs can be effectively used as replacement for heavy steel springs.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Failure analysis of a motor vehicle suspension helical spring",
+          "authors": [
+            "Lidia Bohun",
+            "\u0415\u0434\u0443\u0430\u0440\u0434 \u041f\u043b\u0435\u0448\u0430\u043a\u043e\u0432",
+            "S. G. Shvachko"
+          ],
+          "year": 2020,
+          "doi": "10.23939/ujmems2020.01.072",
+          "url": "https://doi.org/10.23939/ujmems2020.01.072",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The purpose of this work is to reveal the cause of the failure of the motor vehicle rear suspension barrel-shaped spring with the progressive elasticity characteristic and predict measures to increase the lifetime of springs of this type. The fracture of the spring occurred on the middle coil, which operates under conditions of more severe stress in comparison with other coils. The chemical composition of the spring material, determined by X-ray fluorescence spectral and microstructural analyzes, corresponded to chromium-silicon steel 54SiCr6. In terms of structure and mechanical properties, the spring material met the standards. No traces of decarburization were detected, and no crack initiation, caused by non-metallic inclusions, was found in the material of the fractured spring. Macroscopic examination of the spring surface did not reveal any cracks, scratches, dents, traces of blows with stones and marks of spring coiling tool. Instead, extensive areas of exfoliation of the protective coating were found. The metallographic analysis revealed selective corrosion in the form of pitting damage in places of exfoliation of the protective coating. The fatigue crack propagates from the certain deep pit with the reorientation of the crack plane along the spiral surface to the central axis of the coil wire. After depletion of the safety margin, the spring broke down quickly. The fast fracture zone contains steps of the river pattern formed due to the spiral reorientation of the fracture surface. The research can be used to understand the importance of adhesive strength and wear resistance of protective coatings on the spring surface. Their local exfoliation causes subsequent corrosion damage to the spring, which stimulates its fatigue fracture.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "b3099c138b7547133922410d76ccfa35deb89a16d7bf39a9f30fff38a0ccc847",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b08-spring-modern.docx",
+    "sha256": "a1c350ae012f2139b913c0f95463934ed2d879c027149db0f73002dc9295fe79",
+    "bookmarks": 16,
+    "links": 39
+  },
+  "b08-spring-classic": {
+    "ok": true,
+    "pages": 16,
+    "warnings": [
+      "Reference(s) [2] are never cited in the text."
+    ],
+    "fill": {
+      "9": 93.7,
+      "10": 92.3,
+      "11": 95.0,
+      "12": 92.5,
+      "13": 95.6,
+      "14": 92.3,
+      "15": 97.5,
+      "16": 92.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 96.11,
+        "band_coverage_pct": 40.85,
+        "largest_internal_gap_pt": 166.2
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 82.02,
+        "band_coverage_pct": 49.38,
+        "largest_internal_gap_pt": 33.3
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 92.84,
+        "band_coverage_pct": 23.15,
+        "largest_internal_gap_pt": 175.4
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 92.29,
+        "band_coverage_pct": 20.63,
+        "largest_internal_gap_pt": 189.7
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.4,
+        "band_coverage_pct": 38.51,
+        "largest_internal_gap_pt": 121.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 80.67,
+        "band_coverage_pct": 47.26,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 97.52,
+        "band_coverage_pct": 66.39,
+        "largest_internal_gap_pt": 38.9
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 82.98,
+        "band_coverage_pct": 51.48,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 93.7,
+        "band_coverage_pct": 70.27,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 92.26,
+        "band_coverage_pct": 64.38,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 94.97,
+        "band_coverage_pct": 71.96,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 92.48,
+        "band_coverage_pct": 66.51,
+        "largest_internal_gap_pt": 35.5
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 95.64,
+        "band_coverage_pct": 72.47,
+        "largest_internal_gap_pt": 34.0
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 92.26,
+        "band_coverage_pct": 63.01,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 97.55,
+        "band_coverage_pct": 75.71,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 92.05,
+        "band_coverage_pct": 48.94,
+        "largest_internal_gap_pt": 34.7
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 7.8
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 7 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 9 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 7.8,
+          "status": "assessed",
+          "findings": [
+            "References not cited in the prose: 2.",
+            "3 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.19,
+      "metrics": {
+        "pages": 16,
+        "ordinary_body_min_span_pct": 92.26,
+        "ordinary_body_avg_span_pct": 94.12,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 36.3,
+        "errors": 0,
+        "warnings": 1
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 9.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s8.0",
+              "page": 16,
+              "section": "Conclusion",
+              "block": "8.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "Sensitivity analysis indicates that mechanical behavior is highly dependent on wire diameter and coil dimensions, where minor geometric variations produce substantial shifts in stress concentrations and deflection rates."
+            },
+            {
+              "sectionId": "s1.4",
+              "page": 9,
+              "section": "1.2 Underlying Concepts of Torsion and Shear",
+              "block": "1.5",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Maximum shear stress from torsion and direct shear occurs at the inner surface, not the outer surface. The curvature induces direct shear and torsional stress concentrations, not tensile stresses.",
+              "evidence": "maximum intensity occurring at the outer surface. The curvature of the helical wire induces secondary shear stresses and direct tensile stresses"
+            },
+            {
+              "sectionId": "s1.4",
+              "page": 9,
+              "section": "1.2 Underlying Concepts of Torsion and Shear",
+              "block": "1.6",
+              "category": "technical error",
+              "severity": "major",
+              "message": "In a helical spring, the inner fibers experience higher stress concentrations than the outer fibers due to the combined effects of direct shear, torsion, and wire curvature.",
+              "evidence": "the outer fibers experience higher stress concentrations than the inner fibers"
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 9,
+              "section": "1.1 Overview",
+              "block": "1.1",
+              "category": "citation misuse",
+              "severity": "major",
+              "message": "Source [1] is a finite element study abstract and does not establish general suspension design principles or operational contexts beyond its specific FEA scope.",
+              "evidence": "Automobile open coil suspension systems serve the primary purpose of isolating the vehicle chassis and its passengers from shocks and vibrations generated by surface irregularities on roads [1]."
+            },
+            {
+              "sectionId": "s2.5",
+              "page": 10,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "2.6",
+              "category": "citation misuse",
+              "severity": "major",
+              "message": "Source [1] does not discuss MacPherson struts or double-wishbone assemblies; citation is misused to support unverified structural details.",
+              "evidence": "Helical compression springs are integral to light vehicle suspension layouts, functioning primarily within MacPherson struts and double-wishbone suspension assemblies. Their primary role is to isolate the vehicle chassis and passengers from vibrations and impacts caused by road surface irregularities [1]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "2.1 Literature survey",
+              "block": "3.1",
+              "category": "citation misuse",
+              "severity": "major",
+              "message": "Source [1] is an abstract that only compares stress and deflection across three steel alloys via FEA; it does not support broader optimization claims.",
+              "evidence": "Recent investigations into automobile suspension systems emphasize the optimization of open coil helical springs to isolate vehicle chassis and passengers from severe road irregularities and dynamic shocks [1]."
+            },
+            {
+              "sectionId": "s3.3",
+              "page": 11,
+              "section": "2.2 Need for the study",
+              "block": "3.4",
+              "category": "citation misuse",
+              "severity": "major",
+              "message": "Source [2] studies composite spring replacement via FEA and experimental deflection; it does not discuss mathematical modeling of fatigue resistance.",
+              "evidence": "Balancing vehicle weight reduction against structural fatigue resistance remains a central challenge in suspension engineering, necessitating precise mathematical modeling of stress concentrations and deflection behavior [2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s8.0",
+              "page": 16,
+              "section": "Conclusion",
+              "block": "8.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "Sensitivity analysis indicates that mechanical behavior is dependent on wire diameter and coil dimensions, where geometric variations influence stress concentrations and deflection rates."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly outlines the purpose of helical compression springs in vehicle suspensions and frames the analytical approach.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Open coil suspension systems serve the primary purpose of isolating the vehicle chassis and its passengers from shocks and vibrations generated by surface irregularities on roads.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "This mini project examines the fundamental mechanical behavior, stress states, and overall performance metrics of these vital suspension components under operational loads.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "Understanding the operational context requires recognizing that suspension springs operate under dynamic cyclic loading conditions throughout their service life.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Types and material components of suspension springs are correctly categorized and supported by literature.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "In contrast, barrel-shaped or progressive helical springs vary their outer diameter along the axial length, resulting in a variable stiffness characteristic [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this work is to reveal the cause of the failure of the motor vehicle rear suspension barrel-shaped spring with the progressive elasticity characteristic"
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "The section appropriately describes the role of suspension springs and independent suspension configurations in vehicle stability and ride quality.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Helical compression springs are integral to light vehicle suspension layouts, functioning as resilient elements in various suspension configurations.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.6",
+              "claim": "By sustaining the static weight of the vehicle while absorbing transient dynamic loads, these springs ensure continuous tire contact with the road surface.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.7",
+              "claim": "In independent suspension configurations, each wheel is allowed to move vertically independent of the opposite wheel, placing localized demands on the corresponding spring.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Literature survey references and compares alloy steels and composites accurately.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "Researchers have extensively evaluated various alloy compositions, heat treatments, and composite material replacements to enhance mechanical performance, durability, and vehicle fuel efficiency (Patil et al., 2016).",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. This has led to more research in light weight materials with same mechanical properties as that of conventional materials. The composite materials are serving this need."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Identifies the need for balancing weight reduction and structural fatigue resistance.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Balancing vehicle weight reduction against structural fatigue resistance remains a central challenge in suspension engineering, necessitating precise mathematical modeling of stress concentrations and deflection behavior (Patil et al., 2016).",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. This has led to more research in light weight materials with same mechanical properties as that of conventional materials."
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Comparative material results from literature are accurately cited and reported from source 1.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "Comparative material studies indicate that Chrome-Silicon alloy steel springs achieve a maximum shear stress of 753.65 MPa with a deflection of 212.83 mm, whereas Chrome-Vanadium springs exhibit 757.21 MPa and 217.47 mm respectively under equivalent finite element boundary conditions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "From the ANSYS results, it is observed that the maximum deflection in the Chrome Vanadium spring is 217.47 mm and in Chrome Silicon and Hard drawn steel springs are 212.83 mm and 212.36 mm respectively. From the ANSYS results, it also seen that the shear stress in the Chrome Vanadium spring is 757.21 MPa and in Chrome Silicon and Hard drawn steel springs are 753.65 MPa and 761.32 MPa respectively."
+            }
+          ],
+          "findings": []
+        },
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract provides a concise summary of the analytical and numerical investigation.",
+          "claims": [
+            {
+              "block": "0.0",
+              "claim": "Vehicle suspension systems play a critical role in isolating the chassis and passengers from road irregularities and impact shocks.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "This mini project presents a comprehensive analytical and numerical investigation of a light vehicle suspension spring subjected to static and dynamic loading conditions.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Using an illustrative axial load of 2000 Newtons, a wire diameter of 10 millimeters, a mean coil diameter of 80 millimeters, eight active coils, and a shear modulus of 79.3 Gigapascals, the calculation chain determines an illustrative spring index of 8, an illustrative Wahl factor of 1.184, an illustrative maximum shear stress of 482.4 Megapascals, an illustrative total deflection of 82.6 millimeters, and an illustrative resulting spring stiffness of 24.2 Kilonewtons per meter.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.4": {
+          "verdict": "pass",
+          "assessment": "The mechanics of torsion, shear, and curvature in helical spring wire are correctly described using standard strength of materials principles.",
+          "claims": [
+            {
+              "block": "1.5",
+              "claim": "The mechanical behavior of a helical compression spring is governed by the principles of elasticity and torsion within curved bars.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.5",
+              "claim": "When an axial compressive force is applied to the spring, the wire is subjected primarily to torsional moments rather than direct tension or compression.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.6",
+              "claim": "To quantify these internal phenomena, strength of materials formulations relate the applied axial load to the resulting angular twist of the wire.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Section properly details wire cross-section and surface coating requirements for helical compression springs.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "The wire cross-section is predominantly circular, ensuring uniform torsional resistance.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "Protective coatings are applied during manufacturing to prevent environmental degradation and premature fatigue failure.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.7": {
+          "verdict": "pass",
+          "assessment": "The literature review section correctly integrates cited sources on failure analysis and solid modeling.",
+          "claims": [
+            {
+              "block": "3.8",
+              "claim": "Evaluative methodologies combine three-dimensional solid modeling in CAD software with finite element packages such as ANSYS alongside metallographic failure analysis to examine protective coating exfoliation and corrosion pitting",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In FEA 3D modeling is done in SOLIDWORKS and analysis is in ANSYS software."
+            },
+            {
+              "block": "3.8",
+              "claim": "Evaluative methodologies combine three-dimensional solid modeling in CAD software with finite element packages such as ANSYS alongside metallographic failure analysis to examine protective coating exfoliation and corrosion pitting",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The metallographic analysis revealed selective corrosion in the form of pitting damage in places of exfoliation of the protective coating."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Principles and mathematical analysis clearly define core spring equations and geometric relationships.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The spring index C is defined as the ratio of the mean coil diameter D to the wire diameter d, establishing the geometric baseline for stress correction factors.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "To account for transverse shear and wire curvature effects, the Wahl factor W is incorporated into the maximum shear stress equations.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "W = (4 \u00d7 C - 1) / (4 \u00d7 C - 4) + 0.615 / C",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "Principal suspension spring components and their interactions are accurately described.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "The physical architecture of the suspension spring comprises specific geometric parameters including the axial load F, wire diameter d, mean coil diameter D, and the total number of active coils n.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "The shear modulus G characterizes the elastic rigidity of the selected spring steel alloy during torsional loading.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Interactions and design verification constraints are correctly outlined.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "When an axial load is applied to the spring, the wire experiences a primary twisting moment that induces internal shear stresses across its circular cross-section.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "The design procedure outlines a sound analytical workflow from geometry to stiffness.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "The design workflow begins by defining the core geometric parameters, including the wire diameter, mean coil diameter, and active coil count.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.5": {
+          "verdict": "pass",
+          "assessment": "Operational constraints and consistency checks are appropriately defined.",
+          "claims": [
+            {
+              "block": "5.6",
+              "claim": "The primary constraint dictates that the maximum shear stress experienced by the wire must remain safely below the allowable shear yield strength of the spring material to prevent permanent plastic deformation or yielding.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Operation of the model correctly executes illustrative calculations matching student notes.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "When a light vehicle encounters road irregularities, the suspension spring compresses to absorb kinetic energy and isolate the vehicle chassis from shocks",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The main purposes of automobile open coil suspension systems are to isolate the chassis of the vehicle and the passenger from shocks and vibrations caused by irregularities of the road surface."
+            },
+            {
+              "block": "6.3",
+              "claim": "Spring index: C = D / d = 0.08 / 0.01 = 8.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "Wahl factor: W = (4 \u00d7 C - 1) / (4 \u00d7 C - 4) + 0.615 / C = (4 \u00d7 8 - 1) / (4 \u00d7 8 - 4) + 0.615 / 8 = 1.184.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "Maximum shear stress: tau = W \u00d7 8 \u00d7 F \u00d7 D / (3.141592653589793 \u00d7 d ^ 3) = 1.184017857 \u00d7 8 \u00d7 2000 \u00d7 0.08 / (3.141592653589793 \u00d7 0.01 ^ 3) = 482412274 Pa.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "Deflection: \u03b4 = 8 \u00d7 F \u00d7 D ^ 3 \u00d7 n / (G \u00d7 d ^ 4) = 8 \u00d7 2000 \u00d7 0.08 ^ 3 \u00d7 8 / (7.93e+10 \u00d7 0.01 ^ 4) = 0.082643 m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "Stiffness: k = F / \u03b4 = 2000 / 0.082643 = 24200 N/m.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.6": {
+          "verdict": "pass",
+          "assessment": "Illustrative worked analysis clearly summarizes computational inputs and results.",
+          "claims": [
+            {
+              "block": "6.7",
+              "claim": "To demonstrate the analytical procedure, illustrative calculations are executed using an axial load of 2000 N, a wire diameter of 0.01 m, a mean coil diameter of 0.08 m, 8 active coils, and a shear modulus of 79.3 GPa.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.4": {
+          "verdict": "pass",
+          "assessment": "Advantages and limitations section accurately discusses alloy steel properties and protective coating concerns.",
+          "claims": [
+            {
+              "block": "7.5",
+              "claim": "Such surface flaws act as stress concentrators that nucleate fatigue cracks and lead to unexpected service failure.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Their local exfoliation causes subsequent corrosion damage to the spring, which stimulates its fatigue fracture."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Section 7.0 clearly explains sensitivity analysis and compares traditional steel with composite alternatives appropriately.",
+          "claims": [
+            {
+              "block": "7.1",
+              "claim": "This mini project evaluates the sensitivity of helical compression spring behavior to dimensional variations, noting that mechanical properties depend heavily on the wire diameter parameter.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "When wire diameter d decreases slightly, the spring index C = D / d increases, which amplifies the Wahl correction factor and raises the maximum shear stress tau.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "Conversely, an increase in wire diameter drastically reduces the total deflection delta due to the fourth-power inverse relationship in the denominator.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "Such parametric sensitivity indicates that manufacturing tolerances must be tightly controlled during industrial coiling operations to prevent premature yielding or excessive ride softness.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Design optimization must balance these competing sensitivities against packaging constraints imposed by the vehicle suspension geometry.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "For instance, altering the mean coil diameter D produces cubic effects on deflection and linear effects on shear stress, requiring careful trade-off analysis during preliminary sizing.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "These illustrative calculations demonstrate that geometrical fluctuations can shift operational stresses closer to the fatigue limit of the alloy material.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Therefore, sensitivity analysis serves as an essential tool for establishing safe operating margins before committing to physical prototyping and dynamic testing regimes.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "Comparison of traditional alloy steel compression springs and composite alternatives highlighting their respective advantages and limitations for vehicle suspension systems.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "Conclusion accurately summarizes the analytical model's performance, geometric dependencies, literature findings on protective coatings, and recognized limitations.",
+          "claims": [
+            {
+              "block": "8.0",
+              "claim": "The evaluation demonstrates that analytical modeling successfully captures the mechanical response of helical compression springs under representative suspension loads (Tilahun and Velmurugan, 2020).",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The main objective of this work is to concentration on the stress and deflection of open coil helical spring used in light vehicle suspension spring with different materials. Finite Element Analysis of open coil helical spring has been carried out."
+            },
+            {
+              "block": "8.1",
+              "claim": "While traditional steel configurations offer dependable elasticity, trade-offs remain evident regarding overall vehicle weight and susceptibility to environmental degradation (Patil et al., 2016).",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. This has led to more research in light weight materials with same mechanical properties as that of conventional materials."
+            },
+            {
+              "block": "8.1",
+              "claim": "Protective coating integrity is therefore paramount, as localized exfoliation can initiate pitting corrosion and accelerate fatigue failure (Bohun et al., 2020).",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Instead, extensive areas of exfoliation of the protective coating were found. The metallographic analysis revealed selective corrosion in the form of pitting damage in places of exfoliation of the protective coating. The fatigue crack propagates from the certain deep pit with the reorientation of the crack plane along the spiral surface to the central axis of the coil wire."
+            },
+            {
+              "block": "8.2",
+              "claim": "Future validation would require comprehensive physical fatigue testing and finite element simulations across diverse alloy compositions (Tilahun and Velmurugan, 2020).",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "From the ANSYS results, it is observed that the maximum deflection in the Chrome Vanadium spring is 217.47 mm and in Chrome Silicon and Hard drawn steel springs are 212.83 mm and 212.36 mm respectively."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "An Numerical Investigation of Open Coil Helical Compression Spring Using Different Alloys Materials for Light Duty Vehicle",
+          "authors": [
+            "Tilahun",
+            "Velmurugan"
+          ],
+          "year": 2020,
+          "doi": "10.1088/1757-899x/988/1/012085",
+          "url": "https://doi.org/10.1088/1757-899x/988/1/012085",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract The main purposes of automobile open coil suspension systems are to isolate the chassis of the vehicle and the passenger from shocks and vibrations caused by irregularities of the road surface. The main objective of this work is to concentration on the stress and deflection of open coil helical spring used in light vehicle suspension spring with different materials. Finite Element Analysis of open coil helical spring has been carried out. In FEA 3D modeling is done in SOLIDWORKS and analysis is in ANSYS software. From the ANSYS results, it is observed that the maximum deflection in the Chrome Vanadium spring is 217.47 mm and in Chrome Silicon and Hard drawn steel springs are 212.83 mm and 212.36 mm respectively. From the ANSYS results, it also seen that the shear stress in the Chrome Vanadium spring is 757.21 MPa and in Chrome Silicon and Hard drawn steel springs are 753.65 MPa and 761.32 MPa respectively. From ANSYS results the maximum shear stress of Chrome Silicon alloy steel spring is less compared to Chrome Vanadium and Hard Drawn alloy steel spring.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Comparative Study of Helical Compression Suspension Spring for Different Materials",
+          "authors": [
+            "Patil",
+            "Karunasagar",
+            "Shah"
+          ],
+          "year": 2016,
+          "doi": "10.51983/ajeat-2016.5.2.803",
+          "url": "https://doi.org/10.51983/ajeat-2016.5.2.803",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. This has led to more research in light weight materials with same mechanical properties as that of conventional materials. The composite materials are serving this need. In this study the helical compression steel springs are replaced with that of composite materials. The composite materials used are E-glass/Epoxy and Carbon fiber/Epoxy. Spring analysis is done with FEA and results are compared with steel spring. The springs are manufactured and the experimental deflections are also measured. The study shows that the weight reduction achieved with composite spring. Thus, indicating that the composite material springs can be effectively used as replacement for heavy steel springs.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Failure analysis of a motor vehicle suspension helical spring",
+          "authors": [
+            "Lidia Bohun",
+            "\u0415\u0434\u0443\u0430\u0440\u0434 \u041f\u043b\u0435\u0448\u0430\u043a\u043e\u0432",
+            "S. G. Shvachko"
+          ],
+          "year": 2020,
+          "doi": "10.23939/ujmems2020.01.072",
+          "url": "https://doi.org/10.23939/ujmems2020.01.072",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The purpose of this work is to reveal the cause of the failure of the motor vehicle rear suspension barrel-shaped spring with the progressive elasticity characteristic and predict measures to increase the lifetime of springs of this type. The fracture of the spring occurred on the middle coil, which operates under conditions of more severe stress in comparison with other coils. The chemical composition of the spring material, determined by X-ray fluorescence spectral and microstructural analyzes, corresponded to chromium-silicon steel 54SiCr6. In terms of structure and mechanical properties, the spring material met the standards. No traces of decarburization were detected, and no crack initiation, caused by non-metallic inclusions, was found in the material of the fractured spring. Macroscopic examination of the spring surface did not reveal any cracks, scratches, dents, traces of blows with stones and marks of spring coiling tool. Instead, extensive areas of exfoliation of the protective coating were found. The metallographic analysis revealed selective corrosion in the form of pitting damage in places of exfoliation of the protective coating. The fatigue crack propagates from the certain deep pit with the reorientation of the crack plane along the spiral surface to the central axis of the coil wire. After depletion of the safety margin, the spring broke down quickly. The fast fracture zone contains steps of the river pattern formed due to the spiral reorientation of the fracture surface. The research can be used to understand the importance of adhesive strength and wear resistance of protective coatings on the spring surface. Their local exfoliation causes subsequent corrosion damage to the spring, which stimulates its fatigue fracture.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "b3099c138b7547133922410d76ccfa35deb89a16d7bf39a9f30fff38a0ccc847",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b08-spring-classic.docx",
+    "sha256": "387e9a48ef6fd0bcea148827eef580044f23ea476928f76cad9f1b1ced973c55",
+    "bookmarks": 16,
+    "links": 39
+  },
+  "b08-spring-original": {
+    "ok": true,
+    "pages": 16,
+    "warnings": [
+      "Reference(s) [2] are never cited in the text."
+    ],
+    "fill": {
+      "9": 96.4,
+      "10": 90.9,
+      "11": 93.6,
+      "12": 91.4,
+      "13": 92.0,
+      "14": 90.9,
+      "15": 96.2,
+      "16": 90.7
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 41.88,
+        "largest_internal_gap_pt": 144.4
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 80.68,
+        "band_coverage_pct": 49.24,
+        "largest_internal_gap_pt": 24.5
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 25.35,
+        "largest_internal_gap_pt": 191.6
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 51.52,
+        "band_coverage_pct": 14.3,
+        "largest_internal_gap_pt": 103.5
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.99,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 132.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 79.33,
+        "band_coverage_pct": 47.12,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.51,
+        "band_coverage_pct": 48.08,
+        "largest_internal_gap_pt": 13.5
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 81.64,
+        "band_coverage_pct": 51.34,
+        "largest_internal_gap_pt": 33.1
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 96.43,
+        "band_coverage_pct": 73.84,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 90.92,
+        "band_coverage_pct": 64.25,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 93.64,
+        "band_coverage_pct": 71.82,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 91.38,
+        "band_coverage_pct": 66.51,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 92.03,
+        "band_coverage_pct": 70.52,
+        "largest_internal_gap_pt": 25.8
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 90.92,
+        "band_coverage_pct": 62.88,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 96.21,
+        "band_coverage_pct": 75.58,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 90.71,
+        "band_coverage_pct": 48.82,
+        "largest_internal_gap_pt": 29.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 7.8
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 7 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 9 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 7.8,
+          "status": "assessed",
+          "findings": [
+            "References not cited in the prose: 2.",
+            "3 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.19,
+      "metrics": {
+        "pages": 16,
+        "ordinary_body_min_span_pct": 90.92,
+        "ordinary_body_avg_span_pct": 93.08,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 27.5,
+        "errors": 0,
+        "warnings": 1
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 9.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s8.0",
+              "page": 16,
+              "section": "Conclusion",
+              "block": "8.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "Sensitivity analysis indicates that mechanical behavior is highly dependent on wire diameter and coil dimensions, where minor geometric variations produce substantial shifts in stress concentrations and deflection rates."
+            },
+            {
+              "sectionId": "s1.4",
+              "page": 9,
+              "section": "1.2 Underlying Concepts of Torsion and Shear",
+              "block": "1.5",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Maximum shear stress from torsion and direct shear occurs at the inner surface, not the outer surface. The curvature induces direct shear and torsional stress concentrations, not tensile stresses.",
+              "evidence": "maximum intensity occurring at the outer surface. The curvature of the helical wire induces secondary shear stresses and direct tensile stresses"
+            },
+            {
+              "sectionId": "s1.4",
+              "page": 9,
+              "section": "1.2 Underlying Concepts of Torsion and Shear",
+              "block": "1.6",
+              "category": "technical error",
+              "severity": "major",
+              "message": "In a helical spring, the inner fibers experience higher stress concentrations than the outer fibers due to the combined effects of direct shear, torsion, and wire curvature.",
+              "evidence": "the outer fibers experience higher stress concentrations than the inner fibers"
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 9,
+              "section": "1.1 Overview",
+              "block": "1.1",
+              "category": "citation misuse",
+              "severity": "major",
+              "message": "Source [1] is a finite element study abstract and does not establish general suspension design principles or operational contexts beyond its specific FEA scope.",
+              "evidence": "Automobile open coil suspension systems serve the primary purpose of isolating the vehicle chassis and its passengers from shocks and vibrations generated by surface irregularities on roads [1]."
+            },
+            {
+              "sectionId": "s2.5",
+              "page": 10,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "2.6",
+              "category": "citation misuse",
+              "severity": "major",
+              "message": "Source [1] does not discuss MacPherson struts or double-wishbone assemblies; citation is misused to support unverified structural details.",
+              "evidence": "Helical compression springs are integral to light vehicle suspension layouts, functioning primarily within MacPherson struts and double-wishbone suspension assemblies. Their primary role is to isolate the vehicle chassis and passengers from vibrations and impacts caused by road surface irregularities [1]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "2.1 Literature survey",
+              "block": "3.1",
+              "category": "citation misuse",
+              "severity": "major",
+              "message": "Source [1] is an abstract that only compares stress and deflection across three steel alloys via FEA; it does not support broader optimization claims.",
+              "evidence": "Recent investigations into automobile suspension systems emphasize the optimization of open coil helical springs to isolate vehicle chassis and passengers from severe road irregularities and dynamic shocks [1]."
+            },
+            {
+              "sectionId": "s3.3",
+              "page": 11,
+              "section": "2.2 Need for the study",
+              "block": "3.4",
+              "category": "citation misuse",
+              "severity": "major",
+              "message": "Source [2] studies composite spring replacement via FEA and experimental deflection; it does not discuss mathematical modeling of fatigue resistance.",
+              "evidence": "Balancing vehicle weight reduction against structural fatigue resistance remains a central challenge in suspension engineering, necessitating precise mathematical modeling of stress concentrations and deflection behavior [2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s8.0",
+              "page": 16,
+              "section": "Conclusion",
+              "block": "8.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "Sensitivity analysis indicates that mechanical behavior is dependent on wire diameter and coil dimensions, where geometric variations influence stress concentrations and deflection rates."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly outlines the purpose of helical compression springs in vehicle suspensions and frames the analytical approach.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Open coil suspension systems serve the primary purpose of isolating the vehicle chassis and its passengers from shocks and vibrations generated by surface irregularities on roads.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "This mini project examines the fundamental mechanical behavior, stress states, and overall performance metrics of these vital suspension components under operational loads.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "Understanding the operational context requires recognizing that suspension springs operate under dynamic cyclic loading conditions throughout their service life.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Types and material components of suspension springs are correctly categorized and supported by literature.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "In contrast, barrel-shaped or progressive helical springs vary their outer diameter along the axial length, resulting in a variable stiffness characteristic [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this work is to reveal the cause of the failure of the motor vehicle rear suspension barrel-shaped spring with the progressive elasticity characteristic"
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "The section appropriately describes the role of suspension springs and independent suspension configurations in vehicle stability and ride quality.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Helical compression springs are integral to light vehicle suspension layouts, functioning as resilient elements in various suspension configurations.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.6",
+              "claim": "By sustaining the static weight of the vehicle while absorbing transient dynamic loads, these springs ensure continuous tire contact with the road surface.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.7",
+              "claim": "In independent suspension configurations, each wheel is allowed to move vertically independent of the opposite wheel, placing localized demands on the corresponding spring.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Literature survey references and compares alloy steels and composites accurately.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "Researchers have extensively evaluated various alloy compositions, heat treatments, and composite material replacements to enhance mechanical performance, durability, and vehicle fuel efficiency (Patil et al., 2016).",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. This has led to more research in light weight materials with same mechanical properties as that of conventional materials. The composite materials are serving this need."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Identifies the need for balancing weight reduction and structural fatigue resistance.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Balancing vehicle weight reduction against structural fatigue resistance remains a central challenge in suspension engineering, necessitating precise mathematical modeling of stress concentrations and deflection behavior (Patil et al., 2016).",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. This has led to more research in light weight materials with same mechanical properties as that of conventional materials."
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Comparative material results from literature are accurately cited and reported from source 1.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "Comparative material studies indicate that Chrome-Silicon alloy steel springs achieve a maximum shear stress of 753.65 MPa with a deflection of 212.83 mm, whereas Chrome-Vanadium springs exhibit 757.21 MPa and 217.47 mm respectively under equivalent finite element boundary conditions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "From the ANSYS results, it is observed that the maximum deflection in the Chrome Vanadium spring is 217.47 mm and in Chrome Silicon and Hard drawn steel springs are 212.83 mm and 212.36 mm respectively. From the ANSYS results, it also seen that the shear stress in the Chrome Vanadium spring is 757.21 MPa and in Chrome Silicon and Hard drawn steel springs are 753.65 MPa and 761.32 MPa respectively."
+            }
+          ],
+          "findings": []
+        },
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract provides a concise summary of the analytical and numerical investigation.",
+          "claims": [
+            {
+              "block": "0.0",
+              "claim": "Vehicle suspension systems play a critical role in isolating the chassis and passengers from road irregularities and impact shocks.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "This mini project presents a comprehensive analytical and numerical investigation of a light vehicle suspension spring subjected to static and dynamic loading conditions.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Using an illustrative axial load of 2000 Newtons, a wire diameter of 10 millimeters, a mean coil diameter of 80 millimeters, eight active coils, and a shear modulus of 79.3 Gigapascals, the calculation chain determines an illustrative spring index of 8, an illustrative Wahl factor of 1.184, an illustrative maximum shear stress of 482.4 Megapascals, an illustrative total deflection of 82.6 millimeters, and an illustrative resulting spring stiffness of 24.2 Kilonewtons per meter.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.4": {
+          "verdict": "pass",
+          "assessment": "The mechanics of torsion, shear, and curvature in helical spring wire are correctly described using standard strength of materials principles.",
+          "claims": [
+            {
+              "block": "1.5",
+              "claim": "The mechanical behavior of a helical compression spring is governed by the principles of elasticity and torsion within curved bars.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.5",
+              "claim": "When an axial compressive force is applied to the spring, the wire is subjected primarily to torsional moments rather than direct tension or compression.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.6",
+              "claim": "To quantify these internal phenomena, strength of materials formulations relate the applied axial load to the resulting angular twist of the wire.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Section properly details wire cross-section and surface coating requirements for helical compression springs.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "The wire cross-section is predominantly circular, ensuring uniform torsional resistance.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "Protective coatings are applied during manufacturing to prevent environmental degradation and premature fatigue failure.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.7": {
+          "verdict": "pass",
+          "assessment": "The literature review section correctly integrates cited sources on failure analysis and solid modeling.",
+          "claims": [
+            {
+              "block": "3.8",
+              "claim": "Evaluative methodologies combine three-dimensional solid modeling in CAD software with finite element packages such as ANSYS alongside metallographic failure analysis to examine protective coating exfoliation and corrosion pitting",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In FEA 3D modeling is done in SOLIDWORKS and analysis is in ANSYS software."
+            },
+            {
+              "block": "3.8",
+              "claim": "Evaluative methodologies combine three-dimensional solid modeling in CAD software with finite element packages such as ANSYS alongside metallographic failure analysis to examine protective coating exfoliation and corrosion pitting",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The metallographic analysis revealed selective corrosion in the form of pitting damage in places of exfoliation of the protective coating."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Principles and mathematical analysis clearly define core spring equations and geometric relationships.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The spring index C is defined as the ratio of the mean coil diameter D to the wire diameter d, establishing the geometric baseline for stress correction factors.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "To account for transverse shear and wire curvature effects, the Wahl factor W is incorporated into the maximum shear stress equations.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "W = (4 \u00d7 C - 1) / (4 \u00d7 C - 4) + 0.615 / C",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "Principal suspension spring components and their interactions are accurately described.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "The physical architecture of the suspension spring comprises specific geometric parameters including the axial load F, wire diameter d, mean coil diameter D, and the total number of active coils n.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "The shear modulus G characterizes the elastic rigidity of the selected spring steel alloy during torsional loading.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Interactions and design verification constraints are correctly outlined.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "When an axial load is applied to the spring, the wire experiences a primary twisting moment that induces internal shear stresses across its circular cross-section.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "The design procedure outlines a sound analytical workflow from geometry to stiffness.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "The design workflow begins by defining the core geometric parameters, including the wire diameter, mean coil diameter, and active coil count.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.5": {
+          "verdict": "pass",
+          "assessment": "Operational constraints and consistency checks are appropriately defined.",
+          "claims": [
+            {
+              "block": "5.6",
+              "claim": "The primary constraint dictates that the maximum shear stress experienced by the wire must remain safely below the allowable shear yield strength of the spring material to prevent permanent plastic deformation or yielding.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Operation of the model correctly executes illustrative calculations matching student notes.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "When a light vehicle encounters road irregularities, the suspension spring compresses to absorb kinetic energy and isolate the vehicle chassis from shocks",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The main purposes of automobile open coil suspension systems are to isolate the chassis of the vehicle and the passenger from shocks and vibrations caused by irregularities of the road surface."
+            },
+            {
+              "block": "6.3",
+              "claim": "Spring index: C = D / d = 0.08 / 0.01 = 8.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "Wahl factor: W = (4 \u00d7 C - 1) / (4 \u00d7 C - 4) + 0.615 / C = (4 \u00d7 8 - 1) / (4 \u00d7 8 - 4) + 0.615 / 8 = 1.184.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "Maximum shear stress: tau = W \u00d7 8 \u00d7 F \u00d7 D / (3.141592653589793 \u00d7 d ^ 3) = 1.184017857 \u00d7 8 \u00d7 2000 \u00d7 0.08 / (3.141592653589793 \u00d7 0.01 ^ 3) = 482412274 Pa.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "Deflection: \u03b4 = 8 \u00d7 F \u00d7 D ^ 3 \u00d7 n / (G \u00d7 d ^ 4) = 8 \u00d7 2000 \u00d7 0.08 ^ 3 \u00d7 8 / (7.93e+10 \u00d7 0.01 ^ 4) = 0.082643 m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "Stiffness: k = F / \u03b4 = 2000 / 0.082643 = 24200 N/m.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.6": {
+          "verdict": "pass",
+          "assessment": "Illustrative worked analysis clearly summarizes computational inputs and results.",
+          "claims": [
+            {
+              "block": "6.7",
+              "claim": "To demonstrate the analytical procedure, illustrative calculations are executed using an axial load of 2000 N, a wire diameter of 0.01 m, a mean coil diameter of 0.08 m, 8 active coils, and a shear modulus of 79.3 GPa.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.4": {
+          "verdict": "pass",
+          "assessment": "Advantages and limitations section accurately discusses alloy steel properties and protective coating concerns.",
+          "claims": [
+            {
+              "block": "7.5",
+              "claim": "Such surface flaws act as stress concentrators that nucleate fatigue cracks and lead to unexpected service failure.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Their local exfoliation causes subsequent corrosion damage to the spring, which stimulates its fatigue fracture."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Section 7.0 clearly explains sensitivity analysis and compares traditional steel with composite alternatives appropriately.",
+          "claims": [
+            {
+              "block": "7.1",
+              "claim": "This mini project evaluates the sensitivity of helical compression spring behavior to dimensional variations, noting that mechanical properties depend heavily on the wire diameter parameter.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "When wire diameter d decreases slightly, the spring index C = D / d increases, which amplifies the Wahl correction factor and raises the maximum shear stress tau.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "Conversely, an increase in wire diameter drastically reduces the total deflection delta due to the fourth-power inverse relationship in the denominator.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "Such parametric sensitivity indicates that manufacturing tolerances must be tightly controlled during industrial coiling operations to prevent premature yielding or excessive ride softness.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Design optimization must balance these competing sensitivities against packaging constraints imposed by the vehicle suspension geometry.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "For instance, altering the mean coil diameter D produces cubic effects on deflection and linear effects on shear stress, requiring careful trade-off analysis during preliminary sizing.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "These illustrative calculations demonstrate that geometrical fluctuations can shift operational stresses closer to the fatigue limit of the alloy material.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Therefore, sensitivity analysis serves as an essential tool for establishing safe operating margins before committing to physical prototyping and dynamic testing regimes.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "Comparison of traditional alloy steel compression springs and composite alternatives highlighting their respective advantages and limitations for vehicle suspension systems.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "Conclusion accurately summarizes the analytical model's performance, geometric dependencies, literature findings on protective coatings, and recognized limitations.",
+          "claims": [
+            {
+              "block": "8.0",
+              "claim": "The evaluation demonstrates that analytical modeling successfully captures the mechanical response of helical compression springs under representative suspension loads (Tilahun and Velmurugan, 2020).",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The main objective of this work is to concentration on the stress and deflection of open coil helical spring used in light vehicle suspension spring with different materials. Finite Element Analysis of open coil helical spring has been carried out."
+            },
+            {
+              "block": "8.1",
+              "claim": "While traditional steel configurations offer dependable elasticity, trade-offs remain evident regarding overall vehicle weight and susceptibility to environmental degradation (Patil et al., 2016).",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. This has led to more research in light weight materials with same mechanical properties as that of conventional materials."
+            },
+            {
+              "block": "8.1",
+              "claim": "Protective coating integrity is therefore paramount, as localized exfoliation can initiate pitting corrosion and accelerate fatigue failure (Bohun et al., 2020).",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Instead, extensive areas of exfoliation of the protective coating were found. The metallographic analysis revealed selective corrosion in the form of pitting damage in places of exfoliation of the protective coating. The fatigue crack propagates from the certain deep pit with the reorientation of the crack plane along the spiral surface to the central axis of the coil wire."
+            },
+            {
+              "block": "8.2",
+              "claim": "Future validation would require comprehensive physical fatigue testing and finite element simulations across diverse alloy compositions (Tilahun and Velmurugan, 2020).",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "From the ANSYS results, it is observed that the maximum deflection in the Chrome Vanadium spring is 217.47 mm and in Chrome Silicon and Hard drawn steel springs are 212.83 mm and 212.36 mm respectively."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "An Numerical Investigation of Open Coil Helical Compression Spring Using Different Alloys Materials for Light Duty Vehicle",
+          "authors": [
+            "Tilahun",
+            "Velmurugan"
+          ],
+          "year": 2020,
+          "doi": "10.1088/1757-899x/988/1/012085",
+          "url": "https://doi.org/10.1088/1757-899x/988/1/012085",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract The main purposes of automobile open coil suspension systems are to isolate the chassis of the vehicle and the passenger from shocks and vibrations caused by irregularities of the road surface. The main objective of this work is to concentration on the stress and deflection of open coil helical spring used in light vehicle suspension spring with different materials. Finite Element Analysis of open coil helical spring has been carried out. In FEA 3D modeling is done in SOLIDWORKS and analysis is in ANSYS software. From the ANSYS results, it is observed that the maximum deflection in the Chrome Vanadium spring is 217.47 mm and in Chrome Silicon and Hard drawn steel springs are 212.83 mm and 212.36 mm respectively. From the ANSYS results, it also seen that the shear stress in the Chrome Vanadium spring is 757.21 MPa and in Chrome Silicon and Hard drawn steel springs are 753.65 MPa and 761.32 MPa respectively. From ANSYS results the maximum shear stress of Chrome Silicon alloy steel spring is less compared to Chrome Vanadium and Hard Drawn alloy steel spring.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Comparative Study of Helical Compression Suspension Spring for Different Materials",
+          "authors": [
+            "Patil",
+            "Karunasagar",
+            "Shah"
+          ],
+          "year": 2016,
+          "doi": "10.51983/ajeat-2016.5.2.803",
+          "url": "https://doi.org/10.51983/ajeat-2016.5.2.803",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. This has led to more research in light weight materials with same mechanical properties as that of conventional materials. The composite materials are serving this need. In this study the helical compression steel springs are replaced with that of composite materials. The composite materials used are E-glass/Epoxy and Carbon fiber/Epoxy. Spring analysis is done with FEA and results are compared with steel spring. The springs are manufactured and the experimental deflections are also measured. The study shows that the weight reduction achieved with composite spring. Thus, indicating that the composite material springs can be effectively used as replacement for heavy steel springs.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Failure analysis of a motor vehicle suspension helical spring",
+          "authors": [
+            "Lidia Bohun",
+            "\u0415\u0434\u0443\u0430\u0440\u0434 \u041f\u043b\u0435\u0448\u0430\u043a\u043e\u0432",
+            "S. G. Shvachko"
+          ],
+          "year": 2020,
+          "doi": "10.23939/ujmems2020.01.072",
+          "url": "https://doi.org/10.23939/ujmems2020.01.072",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The purpose of this work is to reveal the cause of the failure of the motor vehicle rear suspension barrel-shaped spring with the progressive elasticity characteristic and predict measures to increase the lifetime of springs of this type. The fracture of the spring occurred on the middle coil, which operates under conditions of more severe stress in comparison with other coils. The chemical composition of the spring material, determined by X-ray fluorescence spectral and microstructural analyzes, corresponded to chromium-silicon steel 54SiCr6. In terms of structure and mechanical properties, the spring material met the standards. No traces of decarburization were detected, and no crack initiation, caused by non-metallic inclusions, was found in the material of the fractured spring. Macroscopic examination of the spring surface did not reveal any cracks, scratches, dents, traces of blows with stones and marks of spring coiling tool. Instead, extensive areas of exfoliation of the protective coating were found. The metallographic analysis revealed selective corrosion in the form of pitting damage in places of exfoliation of the protective coating. The fatigue crack propagates from the certain deep pit with the reorientation of the crack plane along the spiral surface to the central axis of the coil wire. After depletion of the safety margin, the spring broke down quickly. The fast fracture zone contains steps of the river pattern formed due to the spiral reorientation of the fracture surface. The research can be used to understand the importance of adhesive strength and wear resistance of protective coatings on the spring surface. Their local exfoliation causes subsequent corrosion damage to the spring, which stimulates its fatigue fracture.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "b3099c138b7547133922410d76ccfa35deb89a16d7bf39a9f30fff38a0ccc847",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b08-spring-original.docx",
+    "sha256": "3b0e9d0d0deb66d7830751460cec20b1abf427f661ca2d1bf6dbca5039892148",
+    "bookmarks": 16,
+    "links": 39
+  }
+}

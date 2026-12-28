@@ -1,0 +1,3 @@
+MISSING [(Decimal('1'), 'm'), (Decimal('50'), 'm')]
+[Operation and Analysis] [(Decimal('1'), 'm'), (Decimal('50'), 'm')] :: ["table", [["Analysis Aspect", "Model Findings & Operation Metrics"], ["Operational Mechanism", "LRB uncouples ground motion via cyclic shear deformation"], ["Worked Example Calculations", "Mass 1M kg, stiffness 50M N/m yields T=0.88858s and Fs=4.9MN"], ["Performance & Safety Margin", "Displacement of 0.098 m is safely within the 0.5 m limit"], ["System Advantages & Constraints", "Protects assets but requires clearance and higher initial costs"]], [0.36, 0.64], "Base Isolation Model Analysis"]
+

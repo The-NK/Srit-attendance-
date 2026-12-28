@@ -1,0 +1,3 @@
+{
+  "h01-base-isolation": "HTTP 503: {\"detail\": \"The generated report did not pass verification. Your completed research is saved. The verified analysis table is missing. Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"The generated report did not pass verification. Your completed research is saved. The verified analysis table is missing.\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"f1a04de0b777\"}}"
+}

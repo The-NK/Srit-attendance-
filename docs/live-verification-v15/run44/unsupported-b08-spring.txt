@@ -1,0 +1,3 @@
+MISSING [(Decimal('761.32'), 'mpa')]
+[Literature Review] [(Decimal('761.32'), 'mpa')] :: ["p", "Comparative material studies indicate that Chrome-Silicon alloy steel springs achieve a maximum shear stress of 753.65 MPa with a deflection of 212.83 mm, whereas Chrome-Vanadium springs exhibit 757.21 MPa and 217.47 mm respectively under equivalent finite element boundary conditions [1]. Hard-drawn steel springs display even higher maximum shear stress levels reaching 761.32 MPa, demonstrating the superior performance characteristics of alloyed spring steels in resisting high torsional loads."]
+

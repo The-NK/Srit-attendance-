@@ -1,0 +1,1373 @@
+{
+  "b19-eoq-modern": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 94.4,
+      "3": 95.1,
+      "4": 96.1,
+      "5": 90.7,
+      "6": 91.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 28.79,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.36,
+        "band_coverage_pct": 73.4,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 95.14,
+        "band_coverage_pct": 76.43,
+        "largest_internal_gap_pt": 23.3
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 96.05,
+        "band_coverage_pct": 73.54,
+        "largest_internal_gap_pt": 23.3
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.7,
+        "band_coverage_pct": 56.13,
+        "largest_internal_gap_pt": 25.8
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.28,
+        "band_coverage_pct": 58.91,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 179.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.3,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 4, 5. Scope: Use a specific explanation instead of a general phrase."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 6 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 4, 5. Scope: Use a specific explanation instead of a general phrase."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "7 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.16,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 90.7,
+        "ordinary_body_avg_span_pct": 94.06,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [
+        {
+          "sectionId": "s3.1",
+          "page": 4,
+          "section": "5. Scope",
+          "block": "3.2",
+          "category": "filler",
+          "severity": "minor",
+          "message": "Use a specific explanation instead of a general phrase.",
+          "evidence": "It is important to note that these figures assume total cost is strictly a function of demand, order frequency, and storage rates."
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.1",
+              "page": 4,
+              "section": "5. Scope",
+              "block": "3.2",
+              "category": "filler",
+              "severity": "minor",
+              "message": "Use a specific explanation instead of a general phrase.",
+              "evidence": "It is important to note that these figures assume total cost is strictly a function of demand, order frequency, and storage rates."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "In EOQ, total cost is minimized where annual ordering cost equals annual holding cost, not their marginal costs.",
+              "evidence": "marginal cost of ordering equals the marginal cost of holding"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "6. Methodology",
+              "block": "4.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "EOQ is the optimal order quantity, not the replenishment trigger point (reorder point), which accounts for lead time.",
+              "evidence": "which acts as the static replenishment trigger point"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Rising ordering costs increase the optimal order quantity, leading to larger and less frequent orders, but they do not stabilize total annual expenditures.",
+              "evidence": "rising ordering costs necessitate larger, less frequent shipments to stabilize total annual expenditures"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "This section introduces the EOQ model effectively, establishing the context of MSME inventory management and referencing valid source material.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Recent studies, such as those analyzing Roti Bakar Bandung MIZAN, highlight that transitioning to structured inventory control models allows enterprises to achieve significant cost reductions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12)."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section clearly defines the hypothetical industrial scenario and correctly contextualizes the use of the EOQ framework.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "This hypothetical context mirrors practical concerns faced by manufacturing entities such as the Ramli collection, which must precisely calibrate material acquisition to avoid the pitfalls of improper order sizes [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objective is well-defined and appropriately supported by a reference to empirical application in industrial settings.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This mathematical model provides a quantitative framework to balance the trade-off between the costs of placing orders and the costs of holding stock, as evidenced by successful applications in firms like PT Firdaus Kurnia Indah for managing seasonal spice stocks [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production. The method used is the EOQ (Economic Order Quantity) method."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The mathematical calculations are correct based on the inputs provided.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Total Annual Cost: TC = (D / EOQ) \u00d7 S + (EOQ / 2) \u00d7 H = (12000 / 774.6) \u00d7 500 + (774.6 / 2) \u00d7 20 = 15492.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Correct application of the EOQ formula for the provided variables.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "For this illustrative scenario, we apply the variables D = 12000, S = 500, and H = 20, yielding an optimal order size of 774.6 units.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Results are consistent with the calculations performed in the methodology and student notes.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "The calculated annual cost reaches a steady state of 15,492 currency units based on these parameters.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Section provides standard, accurate definitions of EOQ theory.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The fundamental economic problem in inventory control involves balancing two conflicting cost vectors: fixed ordering expenses and variable holding overheads.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the constraints and assumptions of the EOQ model in the context of the report.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "The analysis operates under the assumption of constant annual demand and static ordering and holding costs, which are essential for maintaining a deterministic calculation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "These constraints ensure that the inventory control process at firms remains predictable, though they may simplify the complexities inherent in managing seasonal or volatile raw materials [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production."
+            },
+            {
+              "block": "3.2",
+              "claim": "The analysis operates under the assumption of constant annual demand and static ordering and holding costs, which are essential for maintaining a deterministic calculation.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear synthesis of the benefits of EOQ models for MSMEs, accurately referencing empirical cost-efficiency percentages from the cited study.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "consistent with observed industry benchmarks where cost savings in MSME environments have been measured as high as 45.6% following structured implementation [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Accurately reflects literature regarding model limitations and alternatives.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Reliance on static input parameters such as constant holding and ordering costs makes the model sensitive to market volatility, which can lead to suboptimal procurement decisions if costs shift [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            }
+          ],
+          "findings": []
+        },
+        "s5.2": {
+          "verdict": "pass",
+          "assessment": "Conclusions are supported by the provided literature and consistent with study objectives.",
+          "claims": [
+            {
+              "block": "5.3",
+              "claim": "Empirical evidence from diverse industries, including textile and herbal medicine production, confirms that transitioning from intuitive, habit-based purchasing to structured lot-sizing can yield substantial efficiency gains [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency."
+            },
+            {
+              "block": "5.3",
+              "claim": "Empirical evidence from diverse industries, including textile and herbal medicine production, confirms that transitioning from intuitive, habit-based purchasing to structured lot-sizing can yield substantial efficiency gains [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The total inventory cost using the EOQ method is Rp 159,756, this saves inventory costs by 87,55% compared to the existing method of PT Firdaus Kurnia Indah."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cost Efficiency Strategy Through Economic Order Quantity-based Inventory Control",
+          "authors": [
+            "Widajanti"
+          ],
+          "year": 2026,
+          "doi": "10.18502/kss.v11i5.21492",
+          "url": "https://doi.org/10.18502/kss.v11i5.21492",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Raw material inventory is an important factor in the production process. The inventory of raw materials in large companies is generally well managed; however, for micro, small, and medium enterprises (MSMEs), it is often not properly handled. MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency. Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method. This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar. The study was carried out by calculating the total raw material inventory costs incurred by the owner during 2024 and comparing them with the total raw material inventory costs according to the EOQ method. The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%. The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency. Moreover, the findings can serve as a reference for future research.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Analysis Of Fabric Inventory Control In Koko Clothing Busines With Economic Order Quantity and Economic Production Quantity Methods",
+          "authors": [
+            "Diharto",
+            "Andesta"
+          ],
+          "year": 2022,
+          "doi": "10.35891/jkie.v9i1.3031",
+          "url": "https://doi.org/10.35891/jkie.v9i1.3031",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Ramli collection is an industry that is engaged in garments in producing special men's peddles, especially in koko clothes who want a good and fitting basic material arrangement. The product that will be researched is koko clothes. One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods. The research was conducted from January 2021 to December 2021. This study uses the EOQ and EPQ methods to determine the optimal calculation on raw materials of koko clothes, minimize inventory costs, determining Re-Order Points and fabric ordering costs. From the results of calculations with the EOQ method to get the optimal amount of raw materials for Catton Venus 184 roll and cattonferrari fabric 159 rolls. Calculation of the minimum inventory cost using the EOQ method on Catton Venus fabric Rp.55.877.600 and Catton Ferrari fabric Rp.42.445.640, calculation by EPQ method on Catton Venus fabric Rp.55.634.980 and Catton Ferrari Fabric Rp.42.220.070. The supply point (Re-Order Point) again occurs when the Catton Venus fabric is 20 rolls and the Catton Ferrari 16 roll fabric.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "The Inventory Control Of Madurese Herbal Medicine Raw Materials Using Economic Order Quantity (EOQ) Methods",
+          "authors": [
+            "Asfa",
+            "Maflahah",
+            "Ghooniyah"
+          ],
+          "year": 2025,
+          "doi": "10.24843/jrma.2025.v13.i01.p10",
+          "url": "https://doi.org/10.24843/jrma.2025.v13.i01.p10",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The raw material control process is a very important activity that must be considered by every industry in order to meet consumer needs. The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production. The method used is the EOQ (Economic Order Quantity) method. The results of data analysis using the EOQ method obtained an economical order quantity for raw materials for Madura herbal medicine at PT Firdaus Kurnia Indah, namely 312 kg of manjakani, 200 kg of kunci pepet, 184 kg of young pinang, 68 kg of turmeric, 130 kg of pomegranate and 226 kg of kayu rapet, with an order frequency of once a year. The total inventory cost using the EOQ method is Rp 159,756, this saves inventory costs by 87,55% compared to the existing method of PT Firdaus Kurnia Indah. Thus, it can be concluded that the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "98fc502338c0ffad1b19730f95f8868ac3cdd734dc0fbe24f1fee880dc0f260d",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b19-eoq-modern.docx",
+    "sha256": "0231b9f4cf307b3eba89e9420886ae7484b3d6d0be9896b87ee240075a22d573",
+    "bookmarks": 7,
+    "links": 3
+  },
+  "b19-eoq-classic": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 93.7,
+      "3": 96.6,
+      "4": 95.3,
+      "5": 91.7,
+      "6": 90.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.0,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.66,
+        "band_coverage_pct": 71.51,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 96.57,
+        "band_coverage_pct": 76.27,
+        "largest_internal_gap_pt": 34.6
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 95.33,
+        "band_coverage_pct": 71.64,
+        "largest_internal_gap_pt": 34.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.71,
+        "band_coverage_pct": 54.52,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 90.63,
+        "band_coverage_pct": 57.26,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 38.68,
+        "largest_internal_gap_pt": 195.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.3,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 4, 5. Scope: Use a specific explanation instead of a general phrase."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 6 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 4, 5. Scope: Use a specific explanation instead of a general phrase."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "7 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.16,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 91.71,
+        "ordinary_body_avg_span_pct": 94.32,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [
+        {
+          "sectionId": "s3.1",
+          "page": 4,
+          "section": "5. Scope",
+          "block": "3.2",
+          "category": "filler",
+          "severity": "minor",
+          "message": "Use a specific explanation instead of a general phrase.",
+          "evidence": "It is important to note that these figures assume total cost is strictly a function of demand, order frequency, and storage rates."
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.1",
+              "page": 4,
+              "section": "5. Scope",
+              "block": "3.2",
+              "category": "filler",
+              "severity": "minor",
+              "message": "Use a specific explanation instead of a general phrase.",
+              "evidence": "It is important to note that these figures assume total cost is strictly a function of demand, order frequency, and storage rates."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "In EOQ, total cost is minimized where annual ordering cost equals annual holding cost, not their marginal costs.",
+              "evidence": "marginal cost of ordering equals the marginal cost of holding"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "6. Methodology",
+              "block": "4.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "EOQ is the optimal order quantity, not the replenishment trigger point (reorder point), which accounts for lead time.",
+              "evidence": "which acts as the static replenishment trigger point"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Rising ordering costs increase the optimal order quantity, leading to larger and less frequent orders, but they do not stabilize total annual expenditures.",
+              "evidence": "rising ordering costs necessitate larger, less frequent shipments to stabilize total annual expenditures"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "This section introduces the EOQ model effectively, establishing the context of MSME inventory management and referencing valid source material.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Recent studies, such as those analyzing Roti Bakar Bandung MIZAN, highlight that transitioning to structured inventory control models allows enterprises to achieve significant cost reductions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12)."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section clearly defines the hypothetical industrial scenario and correctly contextualizes the use of the EOQ framework.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "This hypothetical context mirrors practical concerns faced by manufacturing entities such as the Ramli collection, which must precisely calibrate material acquisition to avoid the pitfalls of improper order sizes [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objective is well-defined and appropriately supported by a reference to empirical application in industrial settings.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This mathematical model provides a quantitative framework to balance the trade-off between the costs of placing orders and the costs of holding stock, as evidenced by successful applications in firms like PT Firdaus Kurnia Indah for managing seasonal spice stocks [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production. The method used is the EOQ (Economic Order Quantity) method."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The mathematical calculations are correct based on the inputs provided.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Total Annual Cost: TC = (D / EOQ) \u00d7 S + (EOQ / 2) \u00d7 H = (12000 / 774.6) \u00d7 500 + (774.6 / 2) \u00d7 20 = 15492.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Correct application of the EOQ formula for the provided variables.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "For this illustrative scenario, we apply the variables D = 12000, S = 500, and H = 20, yielding an optimal order size of 774.6 units.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Results are consistent with the calculations performed in the methodology and student notes.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "The calculated annual cost reaches a steady state of 15,492 currency units based on these parameters.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Section provides standard, accurate definitions of EOQ theory.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The fundamental economic problem in inventory control involves balancing two conflicting cost vectors: fixed ordering expenses and variable holding overheads.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the constraints and assumptions of the EOQ model in the context of the report.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "The analysis operates under the assumption of constant annual demand and static ordering and holding costs, which are essential for maintaining a deterministic calculation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "These constraints ensure that the inventory control process at firms remains predictable, though they may simplify the complexities inherent in managing seasonal or volatile raw materials [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production."
+            },
+            {
+              "block": "3.2",
+              "claim": "The analysis operates under the assumption of constant annual demand and static ordering and holding costs, which are essential for maintaining a deterministic calculation.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear synthesis of the benefits of EOQ models for MSMEs, accurately referencing empirical cost-efficiency percentages from the cited study.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "consistent with observed industry benchmarks where cost savings in MSME environments have been measured as high as 45.6% following structured implementation [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Accurately reflects literature regarding model limitations and alternatives.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Reliance on static input parameters such as constant holding and ordering costs makes the model sensitive to market volatility, which can lead to suboptimal procurement decisions if costs shift [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            }
+          ],
+          "findings": []
+        },
+        "s5.2": {
+          "verdict": "pass",
+          "assessment": "Conclusions are supported by the provided literature and consistent with study objectives.",
+          "claims": [
+            {
+              "block": "5.3",
+              "claim": "Empirical evidence from diverse industries, including textile and herbal medicine production, confirms that transitioning from intuitive, habit-based purchasing to structured lot-sizing can yield substantial efficiency gains [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency."
+            },
+            {
+              "block": "5.3",
+              "claim": "Empirical evidence from diverse industries, including textile and herbal medicine production, confirms that transitioning from intuitive, habit-based purchasing to structured lot-sizing can yield substantial efficiency gains [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The total inventory cost using the EOQ method is Rp 159,756, this saves inventory costs by 87,55% compared to the existing method of PT Firdaus Kurnia Indah."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cost Efficiency Strategy Through Economic Order Quantity-based Inventory Control",
+          "authors": [
+            "Widajanti"
+          ],
+          "year": 2026,
+          "doi": "10.18502/kss.v11i5.21492",
+          "url": "https://doi.org/10.18502/kss.v11i5.21492",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Raw material inventory is an important factor in the production process. The inventory of raw materials in large companies is generally well managed; however, for micro, small, and medium enterprises (MSMEs), it is often not properly handled. MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency. Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method. This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar. The study was carried out by calculating the total raw material inventory costs incurred by the owner during 2024 and comparing them with the total raw material inventory costs according to the EOQ method. The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%. The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency. Moreover, the findings can serve as a reference for future research.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Analysis Of Fabric Inventory Control In Koko Clothing Busines With Economic Order Quantity and Economic Production Quantity Methods",
+          "authors": [
+            "Diharto",
+            "Andesta"
+          ],
+          "year": 2022,
+          "doi": "10.35891/jkie.v9i1.3031",
+          "url": "https://doi.org/10.35891/jkie.v9i1.3031",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Ramli collection is an industry that is engaged in garments in producing special men's peddles, especially in koko clothes who want a good and fitting basic material arrangement. The product that will be researched is koko clothes. One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods. The research was conducted from January 2021 to December 2021. This study uses the EOQ and EPQ methods to determine the optimal calculation on raw materials of koko clothes, minimize inventory costs, determining Re-Order Points and fabric ordering costs. From the results of calculations with the EOQ method to get the optimal amount of raw materials for Catton Venus 184 roll and cattonferrari fabric 159 rolls. Calculation of the minimum inventory cost using the EOQ method on Catton Venus fabric Rp.55.877.600 and Catton Ferrari fabric Rp.42.445.640, calculation by EPQ method on Catton Venus fabric Rp.55.634.980 and Catton Ferrari Fabric Rp.42.220.070. The supply point (Re-Order Point) again occurs when the Catton Venus fabric is 20 rolls and the Catton Ferrari 16 roll fabric.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "The Inventory Control Of Madurese Herbal Medicine Raw Materials Using Economic Order Quantity (EOQ) Methods",
+          "authors": [
+            "Asfa",
+            "Maflahah",
+            "Ghooniyah"
+          ],
+          "year": 2025,
+          "doi": "10.24843/jrma.2025.v13.i01.p10",
+          "url": "https://doi.org/10.24843/jrma.2025.v13.i01.p10",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The raw material control process is a very important activity that must be considered by every industry in order to meet consumer needs. The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production. The method used is the EOQ (Economic Order Quantity) method. The results of data analysis using the EOQ method obtained an economical order quantity for raw materials for Madura herbal medicine at PT Firdaus Kurnia Indah, namely 312 kg of manjakani, 200 kg of kunci pepet, 184 kg of young pinang, 68 kg of turmeric, 130 kg of pomegranate and 226 kg of kayu rapet, with an order frequency of once a year. The total inventory cost using the EOQ method is Rp 159,756, this saves inventory costs by 87,55% compared to the existing method of PT Firdaus Kurnia Indah. Thus, it can be concluded that the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "98fc502338c0ffad1b19730f95f8868ac3cdd734dc0fbe24f1fee880dc0f260d",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b19-eoq-classic.docx",
+    "sha256": "67f8bf4f35bad21d19c340e7addc008484dfecba0cc3929aab74b47eec89e06d",
+    "bookmarks": 7,
+    "links": 3
+  },
+  "b19-eoq-original": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 93.1,
+      "3": 95.2,
+      "4": 94.0,
+      "5": 90.4,
+      "6": 90.9
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.13,
+        "band_coverage_pct": 69.18,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 95.23,
+        "band_coverage_pct": 76.14,
+        "largest_internal_gap_pt": 25.9
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 93.99,
+        "band_coverage_pct": 71.51,
+        "largest_internal_gap_pt": 25.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.37,
+        "band_coverage_pct": 54.38,
+        "largest_internal_gap_pt": 27.3
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 90.88,
+        "band_coverage_pct": 57.12,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 211.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.3,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 4, 5. Scope: Use a specific explanation instead of a general phrase."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 6 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 4, 5. Scope: Use a specific explanation instead of a general phrase."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "7 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.16,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 90.37,
+        "ordinary_body_avg_span_pct": 93.18,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [
+        {
+          "sectionId": "s3.1",
+          "page": 4,
+          "section": "5. Scope",
+          "block": "3.2",
+          "category": "filler",
+          "severity": "minor",
+          "message": "Use a specific explanation instead of a general phrase.",
+          "evidence": "It is important to note that these figures assume total cost is strictly a function of demand, order frequency, and storage rates."
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.1",
+              "page": 4,
+              "section": "5. Scope",
+              "block": "3.2",
+              "category": "filler",
+              "severity": "minor",
+              "message": "Use a specific explanation instead of a general phrase.",
+              "evidence": "It is important to note that these figures assume total cost is strictly a function of demand, order frequency, and storage rates."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "In EOQ, total cost is minimized where annual ordering cost equals annual holding cost, not their marginal costs.",
+              "evidence": "marginal cost of ordering equals the marginal cost of holding"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "6. Methodology",
+              "block": "4.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "EOQ is the optimal order quantity, not the replenishment trigger point (reorder point), which accounts for lead time.",
+              "evidence": "which acts as the static replenishment trigger point"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Rising ordering costs increase the optimal order quantity, leading to larger and less frequent orders, but they do not stabilize total annual expenditures.",
+              "evidence": "rising ordering costs necessitate larger, less frequent shipments to stabilize total annual expenditures"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "This section introduces the EOQ model effectively, establishing the context of MSME inventory management and referencing valid source material.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Recent studies, such as those analyzing Roti Bakar Bandung MIZAN, highlight that transitioning to structured inventory control models allows enterprises to achieve significant cost reductions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12)."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section clearly defines the hypothetical industrial scenario and correctly contextualizes the use of the EOQ framework.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "This hypothetical context mirrors practical concerns faced by manufacturing entities such as the Ramli collection, which must precisely calibrate material acquisition to avoid the pitfalls of improper order sizes [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objective is well-defined and appropriately supported by a reference to empirical application in industrial settings.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This mathematical model provides a quantitative framework to balance the trade-off between the costs of placing orders and the costs of holding stock, as evidenced by successful applications in firms like PT Firdaus Kurnia Indah for managing seasonal spice stocks [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production. The method used is the EOQ (Economic Order Quantity) method."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The mathematical calculations are correct based on the inputs provided.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Total Annual Cost: TC = (D / EOQ) \u00d7 S + (EOQ / 2) \u00d7 H = (12000 / 774.6) \u00d7 500 + (774.6 / 2) \u00d7 20 = 15492.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Correct application of the EOQ formula for the provided variables.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "For this illustrative scenario, we apply the variables D = 12000, S = 500, and H = 20, yielding an optimal order size of 774.6 units.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Results are consistent with the calculations performed in the methodology and student notes.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "The calculated annual cost reaches a steady state of 15,492 currency units based on these parameters.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Section provides standard, accurate definitions of EOQ theory.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The fundamental economic problem in inventory control involves balancing two conflicting cost vectors: fixed ordering expenses and variable holding overheads.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the constraints and assumptions of the EOQ model in the context of the report.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "The analysis operates under the assumption of constant annual demand and static ordering and holding costs, which are essential for maintaining a deterministic calculation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "These constraints ensure that the inventory control process at firms remains predictable, though they may simplify the complexities inherent in managing seasonal or volatile raw materials [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production."
+            },
+            {
+              "block": "3.2",
+              "claim": "The analysis operates under the assumption of constant annual demand and static ordering and holding costs, which are essential for maintaining a deterministic calculation.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear synthesis of the benefits of EOQ models for MSMEs, accurately referencing empirical cost-efficiency percentages from the cited study.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "consistent with observed industry benchmarks where cost savings in MSME environments have been measured as high as 45.6% following structured implementation [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Accurately reflects literature regarding model limitations and alternatives.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Reliance on static input parameters such as constant holding and ordering costs makes the model sensitive to market volatility, which can lead to suboptimal procurement decisions if costs shift [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            }
+          ],
+          "findings": []
+        },
+        "s5.2": {
+          "verdict": "pass",
+          "assessment": "Conclusions are supported by the provided literature and consistent with study objectives.",
+          "claims": [
+            {
+              "block": "5.3",
+              "claim": "Empirical evidence from diverse industries, including textile and herbal medicine production, confirms that transitioning from intuitive, habit-based purchasing to structured lot-sizing can yield substantial efficiency gains [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency."
+            },
+            {
+              "block": "5.3",
+              "claim": "Empirical evidence from diverse industries, including textile and herbal medicine production, confirms that transitioning from intuitive, habit-based purchasing to structured lot-sizing can yield substantial efficiency gains [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The total inventory cost using the EOQ method is Rp 159,756, this saves inventory costs by 87,55% compared to the existing method of PT Firdaus Kurnia Indah."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cost Efficiency Strategy Through Economic Order Quantity-based Inventory Control",
+          "authors": [
+            "Widajanti"
+          ],
+          "year": 2026,
+          "doi": "10.18502/kss.v11i5.21492",
+          "url": "https://doi.org/10.18502/kss.v11i5.21492",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Raw material inventory is an important factor in the production process. The inventory of raw materials in large companies is generally well managed; however, for micro, small, and medium enterprises (MSMEs), it is often not properly handled. MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency. Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method. This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar. The study was carried out by calculating the total raw material inventory costs incurred by the owner during 2024 and comparing them with the total raw material inventory costs according to the EOQ method. The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%. The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency. Moreover, the findings can serve as a reference for future research.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Analysis Of Fabric Inventory Control In Koko Clothing Busines With Economic Order Quantity and Economic Production Quantity Methods",
+          "authors": [
+            "Diharto",
+            "Andesta"
+          ],
+          "year": 2022,
+          "doi": "10.35891/jkie.v9i1.3031",
+          "url": "https://doi.org/10.35891/jkie.v9i1.3031",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Ramli collection is an industry that is engaged in garments in producing special men's peddles, especially in koko clothes who want a good and fitting basic material arrangement. The product that will be researched is koko clothes. One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods. The research was conducted from January 2021 to December 2021. This study uses the EOQ and EPQ methods to determine the optimal calculation on raw materials of koko clothes, minimize inventory costs, determining Re-Order Points and fabric ordering costs. From the results of calculations with the EOQ method to get the optimal amount of raw materials for Catton Venus 184 roll and cattonferrari fabric 159 rolls. Calculation of the minimum inventory cost using the EOQ method on Catton Venus fabric Rp.55.877.600 and Catton Ferrari fabric Rp.42.445.640, calculation by EPQ method on Catton Venus fabric Rp.55.634.980 and Catton Ferrari Fabric Rp.42.220.070. The supply point (Re-Order Point) again occurs when the Catton Venus fabric is 20 rolls and the Catton Ferrari 16 roll fabric.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "The Inventory Control Of Madurese Herbal Medicine Raw Materials Using Economic Order Quantity (EOQ) Methods",
+          "authors": [
+            "Asfa",
+            "Maflahah",
+            "Ghooniyah"
+          ],
+          "year": 2025,
+          "doi": "10.24843/jrma.2025.v13.i01.p10",
+          "url": "https://doi.org/10.24843/jrma.2025.v13.i01.p10",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The raw material control process is a very important activity that must be considered by every industry in order to meet consumer needs. The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production. The method used is the EOQ (Economic Order Quantity) method. The results of data analysis using the EOQ method obtained an economical order quantity for raw materials for Madura herbal medicine at PT Firdaus Kurnia Indah, namely 312 kg of manjakani, 200 kg of kunci pepet, 184 kg of young pinang, 68 kg of turmeric, 130 kg of pomegranate and 226 kg of kayu rapet, with an order frequency of once a year. The total inventory cost using the EOQ method is Rp 159,756, this saves inventory costs by 87,55% compared to the existing method of PT Firdaus Kurnia Indah. Thus, it can be concluded that the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "98fc502338c0ffad1b19730f95f8868ac3cdd734dc0fbe24f1fee880dc0f260d",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b19-eoq-original.docx",
+    "sha256": "685527788c3ee2c3902e45bc6eb8f79118b826a0a88d892324b6d9210d05dece",
+    "bookmarks": 7,
+    "links": 3
+  }
+}

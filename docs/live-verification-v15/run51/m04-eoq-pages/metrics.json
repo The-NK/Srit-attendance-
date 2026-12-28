@@ -1,0 +1,1979 @@
+{
+  "m04-eoq-pages-modern": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "2": 91.9,
+      "3": 90.0,
+      "4": 90.4,
+      "5": 91.4,
+      "6": 91.9,
+      "7": 95.5,
+      "8": 92.1,
+      "9": 91.0,
+      "10": 91.3,
+      "11": 90.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 29.9,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 68.38,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 90.02,
+        "band_coverage_pct": 59.4,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 90.35,
+        "band_coverage_pct": 51.53,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.4,
+        "band_coverage_pct": 74.71,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.91,
+        "band_coverage_pct": 73.15,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 95.46,
+        "band_coverage_pct": 74.23,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 92.13,
+        "band_coverage_pct": 67.03,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 90.98,
+        "band_coverage_pct": 66.62,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 91.35,
+        "band_coverage_pct": 56.96,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 90.83,
+        "band_coverage_pct": 53.2,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 12,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 179.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 9 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "3 figures have captions and consistent structures."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "7 calculations or worked formulas were recomputed; 16 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "14 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.34,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 90.02,
+        "ordinary_body_avg_span_pct": 91.72,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 12,
+      "totalSections": 12,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "2. Background (continued)",
+              "block": "3.0",
+              "category": "unsupported absolute claim",
+              "severity": "major",
+              "message": "Remove or qualify this absolute claim unless supplied evidence establishes it.",
+              "evidence": "The Economic Order Quantity (EOQ) model is established on the assumption of a deterministic environment where demand is perfectly predictable and replenishment occurs instantaneously."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "4. Objective",
+              "block": "5.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "Sensitivity analysis indicates that the model is notably robust near the minimum point of the total cost curve, meaning minor deviations from the theoretical EOQ do not disproportionately inflate aggregate expenditures."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "2. Background (continued)",
+              "block": "3.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Standard EOQ typically results in larger-than-optimal orders under stochastic conditions if service levels are not maintained, as it lacks safety stock, often leading to increased rather than decreased ordering quantities.",
+              "evidence": "often leads to order quantities that are smaller than the truly optimal levels"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "4. Objective",
+              "block": "5.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "According to the EOQ formula (sqrt(2DS/H)), increasing the ordering cost S increases the numerator, which mathematically increases the EOQ; however, the claim states the order quantity must rise to compensate for frequency-related expense.",
+              "evidence": "If the ordering cost S were to increase while demand D remains stable, the optimal order quantity must rise"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "2. Background (continued)",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "When applying the model to real-world scenarios, it is critical to recognize these constraints as illustrative; they do not account for the complexities of supply chain disruptions or sudden market shifts that affect replenishment cycles [2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "4. Objective",
+              "block": "5.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "An increase in ordering cost S actually increases the numerator in the EOQ formula, resulting in a larger optimal order quantity, but the statement says 'increase to maintain the balance', which contradicts the formula's square root relationship.",
+              "evidence": "If the ordering cost S were to increase while demand D remains stable, the EOQ formula suggests the optimal order quantity would increase"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "2. Background (continued)",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "When applying the model to real-world scenarios, it is critical to recognize these assumptions as part of an idealized framework; they do not account for the complexities of supply chain disruptions or sudden market shifts"
+            },
+            {
+              "sectionId": "s8.2",
+              "page": 9,
+              "section": "7.2 Benefits",
+              "block": "8.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "To maximize utility, organizations should pair these calculations with safety stock provisions as recommended by contemporary inventory heuristics"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Mathematical derivation is standard and correctly stated. Section correctly references the case study application.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "CV. AK INDOPRIMA transitioned from subjective estimation to an EOQ-based policy to harmonize raw material availability with production cycles [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed... the integrated EOQ-based policy can provide a more structured inventory control system... at CV. AK INDOPRIMA."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Calculations are consistent with the provided illustrative parameters and verify accurately against the code execution results.",
+          "claims": [
+            {
+              "block": "4.2",
+              "claim": "These quantitative results confirm that balancing storage requirements against the costs of processing orders leads to a total annual cost (TC) of exactly 15,492 currency units.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides an adequate introduction. Citations are used appropriately to support the context of inventory management practices in small enterprises.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Many small-to-medium enterprises and manufacturing facilities rely on subjective estimations or habitual purchasing schedules to determine order sizes [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "CV. AK INDOPRIMA, a thinner manufacturing company, still determines the quantity and timing of Toluene raw material orders based on estimation."
+            },
+            {
+              "block": "1.0",
+              "claim": "Many small-to-medium enterprises and manufacturing facilities rely on subjective estimations or habitual purchasing schedules to determine order sizes [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            },
+            {
+              "block": "1.1",
+              "claim": "Establishing an optimal order quantity minimizes total annual expenditure while stabilizing raw material availability [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed that... the integrated EOQ-based policy can provide a more structured inventory control system by determining order quantity, safety inventory, reorder timing, and annual inventory cost."
+            },
+            {
+              "block": "1.1",
+              "claim": "This case study examines the analytical framework of the EOQ model, evaluating its mathematical properties, illustrative quantitative metrics, and real-world operational trade-offs across deterministic and stochastic inventory environments [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A number of authors have suggested exact procedures for determining the optimal order quantity (and order level)... This paper presents an alternative approximation... for teaching and training purposes, the adaptations help understand why the EOQ is suboptimal."
+            },
+            {
+              "block": "1.0",
+              "claim": "Many small-to-medium enterprises and manufacturing facilities rely on subjective estimations or habitual purchasing schedules to determine order sizes [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "CV. AK INDOPRIMA... still determines the quantity and timing of Toluene raw material orders based on estimation."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "This section provides relevant background on the EOQ model and its limitations.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "When applying the model to real-world scenarios, it is critical to recognize these assumptions as part of an idealized framework [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "For the traditional EOQ formula, the cost error is considerable, going up to 6% in some cases, and so it is worthwhile in many real-life situations to use our newly proposed formulas. Moreover, for teaching and training purposes, the adaptations help understand why the EOQ is suboptimal."
+            },
+            {
+              "block": "3.1",
+              "claim": "Under stochastic conditions, relying solely on the standard EOQ often leads to order quantities that differ from optimal levels, creating vulnerability to stockouts [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller."
+            },
+            {
+              "block": "3.1",
+              "claim": "For small-to-medium enterprises, applying the model without addressing these variables can result in inventory fluctuations, where overstocking occurs in some periods while shortage risks persist in others [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This condition causes inventory fluctuations, including overstock in several periods and shortage risk in other periods."
+            },
+            {
+              "block": "3.2",
+              "claim": "By explicitly acknowledging the limitations of the deterministic approach, organizations can improve their fiscal control and avoid the pitfalls of applying simplistic heuristics to complex, non-linear supply chain environments [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency."
+            },
+            {
+              "block": "3.3",
+              "claim": "By layering the model with dynamic variables, the procurement process becomes more structured and measurable, thereby reducing the reliance on subjective estimations and historical habits that often plague inventory management in small enterprises [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "From a managerial perspective, the proposed policy can help managers reduce subjective purchasing decisions..."
+            },
+            {
+              "block": "3.3",
+              "claim": "By layering the model with dynamic variables, the procurement process becomes more structured and measurable, thereby reducing the reliance on subjective estimations and historical habits that often plague inventory management in small enterprises [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section defines the mathematical basis, parameters, and illustrative calculation correctly for the EOQ model.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The Economic Order Quantity model defines the optimal procurement batch size by minimizing the sum of annual ordering costs and annual holding costs.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Given an illustrative constant annual demand D of 12000 units, an ordering cost S of 500 per transaction, and a holding cost H of 20 per unit per year, the total annual cost function is expressed as TC = (D/Q)S + (Q/2)H, where Q represents the order quantity.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Setting the first derivative of this cost function with respect to Q equal to zero yields the classic EOQ formula.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Mathematically, this optimal point occurs when the incremental cost of placing an additional order exactly offsets the marginal expense of carrying extra stock.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "For these parameters, the square root of (2 \u00d7 12000 \u00d7 500) divided by 20 results in an optimal quantity of 774.6 units per cycle.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.4",
+              "claim": "EOQ = sqrt((2 \u00d7 D \u00d7 S) / H)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section interprets the EOQ results, correctly identifies limitations related to stochastic environments, and discusses the shift from reactive to predictive scheduling.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "As noted in recent literature [2], the EOQ often proves suboptimal in stochastic environments where demand patterns are volatile, as the model typically underestimates the required order levels necessary to hedge against uncertainty.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller."
+            },
+            {
+              "block": "6.1",
+              "claim": "Practitioners should view these metrics as foundational targets rather than rigid mandates, frequently supplementing them with safety stock provisions to address real-world discrepancies [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study aims to analyze the company\u2019s current inventory control system and determine an optimal inventory policy using the Economic Order Quantity (EOQ) method, supported by Safety Stock, Reorder Point (ROP), and Total Inventory Cost (TIC) calculations."
+            },
+            {
+              "block": "6.1",
+              "claim": "Furthermore, empirical studies [3] confirm that moving from subjective, habit-based purchasing to this structured EOQ framework can yield substantial cost reductions, achieving efficiency gains of up to 45.6% in practical MSME applications.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%."
+            }
+          ],
+          "findings": []
+        },
+        "s6.3": {
+          "verdict": "pass",
+          "assessment": "The worked analysis aligns with the reported parameters and calculations.",
+          "claims": [
+            {
+              "block": "6.5",
+              "claim": "Economic Order Quantity: EOQ = sqrt((2 \u00d7 D \u00d7 S) / H) = sqrt((2 \u00d7 12000 \u00d7 500) / 20) = 774.6.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The methodology section correctly states the mathematical framework and assumptions.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "The optimal quantity is found by differentiating the cost function with respect to Q and setting the result to zero, yielding the formula for the Economic Order Quantity: EOQ = \u221a((2 \u00d7 D \u00d7 S) / H).",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly applies the computed EOQ to derive ordering frequency and annual cost.",
+          "claims": [
+            {
+              "block": "8.1",
+              "claim": "Applying the Economic Order Quantity method to the provided illustrative parameters results in an optimal order quantity of 774.6 units per order.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.2": {
+          "verdict": "pass",
+          "assessment": "Benefits are consistent with the cited literature, correctly summarizing the impact on MSMEs.",
+          "claims": [
+            {
+              "block": "8.3",
+              "claim": "Research into MSME applications corroborates these efficiency gains, as empirical studies show that transitioning from subjective replenishment to the EOQ method can yield significant cost reductions, such as the 45.6% efficiency increase reported for Roti Bakar Bandung MIZAN [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%."
+            },
+            {
+              "block": "8.3",
+              "claim": "For the manufacturing entity CV. AK INDOPRIMA, applying the model enabled a more structured inventory control system, successfully reducing the reliance on intuitive purchasing and mitigating the risks of excessive stock accumulation [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "These results indicate that the integrated EOQ-based policy can provide a more structured inventory control system... the proposed policy can help managers reduce subjective purchasing decisions, establish a measurable ordering schedule, prevent excessive stock accumulation"
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly identifies the limitations of the deterministic EOQ in stochastic environments and proposes relevant engineering solutions.",
+          "claims": [
+            {
+              "block": "9.0",
+              "claim": "When demand is stochastic rather than deterministic, reliance on standard EOQ values can result in systemic under-ordering, leaving firms vulnerable to stockouts [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller."
+            }
+          ],
+          "findings": []
+        },
+        "s10.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion section accurately summarizes the model's role, utility, and limitations as developed throughout the report.",
+          "claims": [
+            {
+              "block": "10.1",
+              "claim": "the standard EOQ formula often proves suboptimal in environments characterized by volatile demand or uncertain lead times [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller."
+            },
+            {
+              "block": "10.1",
+              "claim": "The documented efficiency gains in specific industrial contexts demonstrate the value of this structured approach, provided that the underlying assumptions are acknowledged and adjusted for local operational realities [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Optimizing Toluene Inventory Control Using Economic Order Quantity",
+          "authors": [
+            "Nabil Arijuddin",
+            "Rahayu",
+            "Riandani"
+          ],
+          "year": 2026,
+          "doi": "10.51747/energy.v16i1.16112",
+          "url": "https://doi.org/10.51747/energy.v16i1.16112",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Raw material inventory control plays an important role in maintaining production continuity and reducing inventory costs. CV. AK INDOPRIMA, a thinner manufacturing company, still determines the quantity and timing of Toluene raw material orders based on estimation. This condition causes inventory fluctuations, including overstock in several periods and shortage risk in other periods. This study aims to analyze the company\u2019s current inventory control system and determine an optimal inventory policy using the Economic Order Quantity (EOQ) method, supported by Safety Stock, Reorder Point (ROP), and Total Inventory Cost (TIC) calculations. This study used a quantitative descriptive method. Data were collected through observation, interviews, and company documentation for the January to December 2025 period. The results showed that the annual demand for Toluene was 183,600 liters. The EOQ calculation produced an optimal order quantity of 5,777.70 liters per order, with an ordering frequency of 32 times per year or every 9 days. The Safety Stock was 2,799 liters, while the Reorder Point was 5,859 liters. The Total Inventory Cost based on the EOQ policy was IDR 63,554,796 per year. These results indicate that the integrated EOQ-based policy can provide a more structured inventory control system by determining order quantity, safety inventory, reorder timing, and annual inventory cost. From a managerial perspective, the proposed policy can help managers reduce subjective purchasing decisions, establish a measurable ordering schedule, prevent excessive stock accumulation, reduce shortage risk, and maintain the availability of Toluene raw material to support production continuity at CV. AK INDOPRIMA.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Simple Economic Order Quantity heuristics for stochastic inventory control",
+          "authors": [
+            "Teunter",
+            "Zied Babai",
+            "Syntetos"
+          ],
+          "year": 2025,
+          "doi": "10.1093/imaman/dpaf035",
+          "url": "https://doi.org/10.1093/imaman/dpaf035",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Accepted by: Phil Scarf Derived for deterministic demand, the Economic Order Quantity (EOQ) formula remains a popular method for stochastic demand, typically in combination with an order level. Textbooks split the inventory cost into the \u2018cycle inventory\u2019 cost (the cost of holding half the order quantity) and the cost of safety stock (order level minus expected lead time demand), showing that the EOQ minimizes the total cost of ordering and the cycle-inventory cost. However, under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller. A number of authors have suggested exact procedures for determining the optimal order quantity (and order level), but the derivations (and resulting procedures) are complicated, in contrast with the intuitively appealing nature of EOQ and its simplicity. This paper presents an alternative approximation, leading to closed-form order quantity formulas under both a cost and service objective for normally distributed lead-time demand. It splits inventory costs, but (i) uses that the average cycle stock is less than half of the order quantity due to backorders, and (ii) considers inventory left-over at the end of a cycle instead of safety stock. A numerical investigation shows that the approximation is very accurate, with a cost error of &lt;0.02% on average. For the traditional EOQ formula, the cost error is considerable, going up to 6% in some cases, and so it is worthwhile in many real-life situations to use our newly proposed formulas. Moreover, for teaching and training purposes, the adaptations help understand why the EOQ is suboptimal.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Cost Efficiency Strategy Through Economic Order Quantity-based Inventory Control",
+          "authors": [
+            "Widajanti"
+          ],
+          "year": 2026,
+          "doi": "10.18502/kss.v11i5.21492",
+          "url": "https://doi.org/10.18502/kss.v11i5.21492",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Raw material inventory is an important factor in the production process. The inventory of raw materials in large companies is generally well managed; however, for micro, small, and medium enterprises (MSMEs), it is often not properly handled. MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency. Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method. This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar. The study was carried out by calculating the total raw material inventory costs incurred by the owner during 2024 and comparing them with the total raw material inventory costs according to the EOQ method. The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%. The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency. Moreover, the findings can serve as a reference for future research.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "2842c1f62c2514118649e11e19bb1c7c76294baa3725b087b73125861213df47",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "m04-eoq-pages-modern.docx",
+    "sha256": "e7ac87a28e9a3abe92fb2098fa4bf459d7e8760d12341e73a66a6f22fce39025",
+    "bookmarks": 12,
+    "links": 3
+  },
+  "m04-eoq-pages-classic": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "2": 93.8,
+      "3": 89.4,
+      "4": 92.4,
+      "5": 90.8,
+      "6": 91.2,
+      "7": 94.7,
+      "8": 91.5,
+      "9": 92.6,
+      "10": 93.0,
+      "11": 90.2
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.8,
+        "band_coverage_pct": 66.58,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 89.39,
+        "band_coverage_pct": 57.74,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.43,
+        "band_coverage_pct": 50.0,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.75,
+        "band_coverage_pct": 72.79,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.25,
+        "band_coverage_pct": 67.56,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 94.74,
+        "band_coverage_pct": 72.33,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.46,
+        "band_coverage_pct": 61.55,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 92.62,
+        "band_coverage_pct": 64.84,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 93.0,
+        "band_coverage_pct": 55.34,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 90.18,
+        "band_coverage_pct": 51.64,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 12,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 38.68,
+        "largest_internal_gap_pt": 195.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 9 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "3 figures have captions and consistent structures."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "7 calculations or worked formulas were recomputed; 16 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "14 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.34,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 89.39,
+        "ordinary_body_avg_span_pct": 92.16,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 12,
+      "totalSections": 12,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "2. Background (continued)",
+              "block": "3.0",
+              "category": "unsupported absolute claim",
+              "severity": "major",
+              "message": "Remove or qualify this absolute claim unless supplied evidence establishes it.",
+              "evidence": "The Economic Order Quantity (EOQ) model is established on the assumption of a deterministic environment where demand is perfectly predictable and replenishment occurs instantaneously."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "4. Objective",
+              "block": "5.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "Sensitivity analysis indicates that the model is notably robust near the minimum point of the total cost curve, meaning minor deviations from the theoretical EOQ do not disproportionately inflate aggregate expenditures."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "2. Background (continued)",
+              "block": "3.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Standard EOQ typically results in larger-than-optimal orders under stochastic conditions if service levels are not maintained, as it lacks safety stock, often leading to increased rather than decreased ordering quantities.",
+              "evidence": "often leads to order quantities that are smaller than the truly optimal levels"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "4. Objective",
+              "block": "5.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "According to the EOQ formula (sqrt(2DS/H)), increasing the ordering cost S increases the numerator, which mathematically increases the EOQ; however, the claim states the order quantity must rise to compensate for frequency-related expense.",
+              "evidence": "If the ordering cost S were to increase while demand D remains stable, the optimal order quantity must rise"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "2. Background (continued)",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "When applying the model to real-world scenarios, it is critical to recognize these constraints as illustrative; they do not account for the complexities of supply chain disruptions or sudden market shifts that affect replenishment cycles [2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "4. Objective",
+              "block": "5.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "An increase in ordering cost S actually increases the numerator in the EOQ formula, resulting in a larger optimal order quantity, but the statement says 'increase to maintain the balance', which contradicts the formula's square root relationship.",
+              "evidence": "If the ordering cost S were to increase while demand D remains stable, the EOQ formula suggests the optimal order quantity would increase"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "2. Background (continued)",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "When applying the model to real-world scenarios, it is critical to recognize these assumptions as part of an idealized framework; they do not account for the complexities of supply chain disruptions or sudden market shifts"
+            },
+            {
+              "sectionId": "s8.2",
+              "page": 9,
+              "section": "7.2 Benefits",
+              "block": "8.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "To maximize utility, organizations should pair these calculations with safety stock provisions as recommended by contemporary inventory heuristics"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Mathematical derivation is standard and correctly stated. Section correctly references the case study application.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "CV. AK INDOPRIMA transitioned from subjective estimation to an EOQ-based policy to harmonize raw material availability with production cycles [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed... the integrated EOQ-based policy can provide a more structured inventory control system... at CV. AK INDOPRIMA."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Calculations are consistent with the provided illustrative parameters and verify accurately against the code execution results.",
+          "claims": [
+            {
+              "block": "4.2",
+              "claim": "These quantitative results confirm that balancing storage requirements against the costs of processing orders leads to a total annual cost (TC) of exactly 15,492 currency units.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides an adequate introduction. Citations are used appropriately to support the context of inventory management practices in small enterprises.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Many small-to-medium enterprises and manufacturing facilities rely on subjective estimations or habitual purchasing schedules to determine order sizes [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "CV. AK INDOPRIMA, a thinner manufacturing company, still determines the quantity and timing of Toluene raw material orders based on estimation."
+            },
+            {
+              "block": "1.0",
+              "claim": "Many small-to-medium enterprises and manufacturing facilities rely on subjective estimations or habitual purchasing schedules to determine order sizes [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            },
+            {
+              "block": "1.1",
+              "claim": "Establishing an optimal order quantity minimizes total annual expenditure while stabilizing raw material availability [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed that... the integrated EOQ-based policy can provide a more structured inventory control system by determining order quantity, safety inventory, reorder timing, and annual inventory cost."
+            },
+            {
+              "block": "1.1",
+              "claim": "This case study examines the analytical framework of the EOQ model, evaluating its mathematical properties, illustrative quantitative metrics, and real-world operational trade-offs across deterministic and stochastic inventory environments [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A number of authors have suggested exact procedures for determining the optimal order quantity (and order level)... This paper presents an alternative approximation... for teaching and training purposes, the adaptations help understand why the EOQ is suboptimal."
+            },
+            {
+              "block": "1.0",
+              "claim": "Many small-to-medium enterprises and manufacturing facilities rely on subjective estimations or habitual purchasing schedules to determine order sizes [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "CV. AK INDOPRIMA... still determines the quantity and timing of Toluene raw material orders based on estimation."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "This section provides relevant background on the EOQ model and its limitations.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "When applying the model to real-world scenarios, it is critical to recognize these assumptions as part of an idealized framework [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "For the traditional EOQ formula, the cost error is considerable, going up to 6% in some cases, and so it is worthwhile in many real-life situations to use our newly proposed formulas. Moreover, for teaching and training purposes, the adaptations help understand why the EOQ is suboptimal."
+            },
+            {
+              "block": "3.1",
+              "claim": "Under stochastic conditions, relying solely on the standard EOQ often leads to order quantities that differ from optimal levels, creating vulnerability to stockouts [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller."
+            },
+            {
+              "block": "3.1",
+              "claim": "For small-to-medium enterprises, applying the model without addressing these variables can result in inventory fluctuations, where overstocking occurs in some periods while shortage risks persist in others [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This condition causes inventory fluctuations, including overstock in several periods and shortage risk in other periods."
+            },
+            {
+              "block": "3.2",
+              "claim": "By explicitly acknowledging the limitations of the deterministic approach, organizations can improve their fiscal control and avoid the pitfalls of applying simplistic heuristics to complex, non-linear supply chain environments [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency."
+            },
+            {
+              "block": "3.3",
+              "claim": "By layering the model with dynamic variables, the procurement process becomes more structured and measurable, thereby reducing the reliance on subjective estimations and historical habits that often plague inventory management in small enterprises [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "From a managerial perspective, the proposed policy can help managers reduce subjective purchasing decisions..."
+            },
+            {
+              "block": "3.3",
+              "claim": "By layering the model with dynamic variables, the procurement process becomes more structured and measurable, thereby reducing the reliance on subjective estimations and historical habits that often plague inventory management in small enterprises [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section defines the mathematical basis, parameters, and illustrative calculation correctly for the EOQ model.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The Economic Order Quantity model defines the optimal procurement batch size by minimizing the sum of annual ordering costs and annual holding costs.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Given an illustrative constant annual demand D of 12000 units, an ordering cost S of 500 per transaction, and a holding cost H of 20 per unit per year, the total annual cost function is expressed as TC = (D/Q)S + (Q/2)H, where Q represents the order quantity.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Setting the first derivative of this cost function with respect to Q equal to zero yields the classic EOQ formula.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Mathematically, this optimal point occurs when the incremental cost of placing an additional order exactly offsets the marginal expense of carrying extra stock.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "For these parameters, the square root of (2 \u00d7 12000 \u00d7 500) divided by 20 results in an optimal quantity of 774.6 units per cycle.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.4",
+              "claim": "EOQ = sqrt((2 \u00d7 D \u00d7 S) / H)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section interprets the EOQ results, correctly identifies limitations related to stochastic environments, and discusses the shift from reactive to predictive scheduling.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "As noted in recent literature [2], the EOQ often proves suboptimal in stochastic environments where demand patterns are volatile, as the model typically underestimates the required order levels necessary to hedge against uncertainty.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller."
+            },
+            {
+              "block": "6.1",
+              "claim": "Practitioners should view these metrics as foundational targets rather than rigid mandates, frequently supplementing them with safety stock provisions to address real-world discrepancies [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study aims to analyze the company\u2019s current inventory control system and determine an optimal inventory policy using the Economic Order Quantity (EOQ) method, supported by Safety Stock, Reorder Point (ROP), and Total Inventory Cost (TIC) calculations."
+            },
+            {
+              "block": "6.1",
+              "claim": "Furthermore, empirical studies [3] confirm that moving from subjective, habit-based purchasing to this structured EOQ framework can yield substantial cost reductions, achieving efficiency gains of up to 45.6% in practical MSME applications.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%."
+            }
+          ],
+          "findings": []
+        },
+        "s6.3": {
+          "verdict": "pass",
+          "assessment": "The worked analysis aligns with the reported parameters and calculations.",
+          "claims": [
+            {
+              "block": "6.5",
+              "claim": "Economic Order Quantity: EOQ = sqrt((2 \u00d7 D \u00d7 S) / H) = sqrt((2 \u00d7 12000 \u00d7 500) / 20) = 774.6.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The methodology section correctly states the mathematical framework and assumptions.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "The optimal quantity is found by differentiating the cost function with respect to Q and setting the result to zero, yielding the formula for the Economic Order Quantity: EOQ = \u221a((2 \u00d7 D \u00d7 S) / H).",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly applies the computed EOQ to derive ordering frequency and annual cost.",
+          "claims": [
+            {
+              "block": "8.1",
+              "claim": "Applying the Economic Order Quantity method to the provided illustrative parameters results in an optimal order quantity of 774.6 units per order.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.2": {
+          "verdict": "pass",
+          "assessment": "Benefits are consistent with the cited literature, correctly summarizing the impact on MSMEs.",
+          "claims": [
+            {
+              "block": "8.3",
+              "claim": "Research into MSME applications corroborates these efficiency gains, as empirical studies show that transitioning from subjective replenishment to the EOQ method can yield significant cost reductions, such as the 45.6% efficiency increase reported for Roti Bakar Bandung MIZAN [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%."
+            },
+            {
+              "block": "8.3",
+              "claim": "For the manufacturing entity CV. AK INDOPRIMA, applying the model enabled a more structured inventory control system, successfully reducing the reliance on intuitive purchasing and mitigating the risks of excessive stock accumulation [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "These results indicate that the integrated EOQ-based policy can provide a more structured inventory control system... the proposed policy can help managers reduce subjective purchasing decisions, establish a measurable ordering schedule, prevent excessive stock accumulation"
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly identifies the limitations of the deterministic EOQ in stochastic environments and proposes relevant engineering solutions.",
+          "claims": [
+            {
+              "block": "9.0",
+              "claim": "When demand is stochastic rather than deterministic, reliance on standard EOQ values can result in systemic under-ordering, leaving firms vulnerable to stockouts [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller."
+            }
+          ],
+          "findings": []
+        },
+        "s10.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion section accurately summarizes the model's role, utility, and limitations as developed throughout the report.",
+          "claims": [
+            {
+              "block": "10.1",
+              "claim": "the standard EOQ formula often proves suboptimal in environments characterized by volatile demand or uncertain lead times [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller."
+            },
+            {
+              "block": "10.1",
+              "claim": "The documented efficiency gains in specific industrial contexts demonstrate the value of this structured approach, provided that the underlying assumptions are acknowledged and adjusted for local operational realities [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Optimizing Toluene Inventory Control Using Economic Order Quantity",
+          "authors": [
+            "Nabil Arijuddin",
+            "Rahayu",
+            "Riandani"
+          ],
+          "year": 2026,
+          "doi": "10.51747/energy.v16i1.16112",
+          "url": "https://doi.org/10.51747/energy.v16i1.16112",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Raw material inventory control plays an important role in maintaining production continuity and reducing inventory costs. CV. AK INDOPRIMA, a thinner manufacturing company, still determines the quantity and timing of Toluene raw material orders based on estimation. This condition causes inventory fluctuations, including overstock in several periods and shortage risk in other periods. This study aims to analyze the company\u2019s current inventory control system and determine an optimal inventory policy using the Economic Order Quantity (EOQ) method, supported by Safety Stock, Reorder Point (ROP), and Total Inventory Cost (TIC) calculations. This study used a quantitative descriptive method. Data were collected through observation, interviews, and company documentation for the January to December 2025 period. The results showed that the annual demand for Toluene was 183,600 liters. The EOQ calculation produced an optimal order quantity of 5,777.70 liters per order, with an ordering frequency of 32 times per year or every 9 days. The Safety Stock was 2,799 liters, while the Reorder Point was 5,859 liters. The Total Inventory Cost based on the EOQ policy was IDR 63,554,796 per year. These results indicate that the integrated EOQ-based policy can provide a more structured inventory control system by determining order quantity, safety inventory, reorder timing, and annual inventory cost. From a managerial perspective, the proposed policy can help managers reduce subjective purchasing decisions, establish a measurable ordering schedule, prevent excessive stock accumulation, reduce shortage risk, and maintain the availability of Toluene raw material to support production continuity at CV. AK INDOPRIMA.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Simple Economic Order Quantity heuristics for stochastic inventory control",
+          "authors": [
+            "Teunter",
+            "Zied Babai",
+            "Syntetos"
+          ],
+          "year": 2025,
+          "doi": "10.1093/imaman/dpaf035",
+          "url": "https://doi.org/10.1093/imaman/dpaf035",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Accepted by: Phil Scarf Derived for deterministic demand, the Economic Order Quantity (EOQ) formula remains a popular method for stochastic demand, typically in combination with an order level. Textbooks split the inventory cost into the \u2018cycle inventory\u2019 cost (the cost of holding half the order quantity) and the cost of safety stock (order level minus expected lead time demand), showing that the EOQ minimizes the total cost of ordering and the cycle-inventory cost. However, under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller. A number of authors have suggested exact procedures for determining the optimal order quantity (and order level), but the derivations (and resulting procedures) are complicated, in contrast with the intuitively appealing nature of EOQ and its simplicity. This paper presents an alternative approximation, leading to closed-form order quantity formulas under both a cost and service objective for normally distributed lead-time demand. It splits inventory costs, but (i) uses that the average cycle stock is less than half of the order quantity due to backorders, and (ii) considers inventory left-over at the end of a cycle instead of safety stock. A numerical investigation shows that the approximation is very accurate, with a cost error of &lt;0.02% on average. For the traditional EOQ formula, the cost error is considerable, going up to 6% in some cases, and so it is worthwhile in many real-life situations to use our newly proposed formulas. Moreover, for teaching and training purposes, the adaptations help understand why the EOQ is suboptimal.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Cost Efficiency Strategy Through Economic Order Quantity-based Inventory Control",
+          "authors": [
+            "Widajanti"
+          ],
+          "year": 2026,
+          "doi": "10.18502/kss.v11i5.21492",
+          "url": "https://doi.org/10.18502/kss.v11i5.21492",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Raw material inventory is an important factor in the production process. The inventory of raw materials in large companies is generally well managed; however, for micro, small, and medium enterprises (MSMEs), it is often not properly handled. MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency. Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method. This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar. The study was carried out by calculating the total raw material inventory costs incurred by the owner during 2024 and comparing them with the total raw material inventory costs according to the EOQ method. The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%. The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency. Moreover, the findings can serve as a reference for future research.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "2842c1f62c2514118649e11e19bb1c7c76294baa3725b087b73125861213df47",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "m04-eoq-pages-classic.docx",
+    "sha256": "68134b53c7df6a4f4d4645d466a34289d55028556b791c0dc601673b364ee53d",
+    "bookmarks": 12,
+    "links": 3
+  },
+  "m04-eoq-pages-original": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "2": 85.7,
+      "3": 88.1,
+      "4": 91.1,
+      "5": 91.9,
+      "6": 93.1,
+      "7": 93.4,
+      "8": 92.5,
+      "9": 91.3,
+      "10": 91.7,
+      "11": 91.5
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 64.25,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 88.06,
+        "band_coverage_pct": 57.6,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.09,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.94,
+        "band_coverage_pct": 72.66,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 93.06,
+        "band_coverage_pct": 67.42,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 93.41,
+        "band_coverage_pct": 72.19,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 92.46,
+        "band_coverage_pct": 61.41,
+        "largest_internal_gap_pt": 29.5
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 91.28,
+        "band_coverage_pct": 64.7,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 91.66,
+        "band_coverage_pct": 55.21,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 91.5,
+        "band_coverage_pct": 51.51,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 12,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 211.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 9 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "3 figures have captions and consistent structures."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "7 calculations or worked formulas were recomputed; 16 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "14 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.34,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 85.73,
+        "ordinary_body_avg_span_pct": 90.97,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 29.5,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 12,
+      "totalSections": 12,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "2. Background (continued)",
+              "block": "3.0",
+              "category": "unsupported absolute claim",
+              "severity": "major",
+              "message": "Remove or qualify this absolute claim unless supplied evidence establishes it.",
+              "evidence": "The Economic Order Quantity (EOQ) model is established on the assumption of a deterministic environment where demand is perfectly predictable and replenishment occurs instantaneously."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "4. Objective",
+              "block": "5.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "Sensitivity analysis indicates that the model is notably robust near the minimum point of the total cost curve, meaning minor deviations from the theoretical EOQ do not disproportionately inflate aggregate expenditures."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "2. Background (continued)",
+              "block": "3.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Standard EOQ typically results in larger-than-optimal orders under stochastic conditions if service levels are not maintained, as it lacks safety stock, often leading to increased rather than decreased ordering quantities.",
+              "evidence": "often leads to order quantities that are smaller than the truly optimal levels"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "4. Objective",
+              "block": "5.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "According to the EOQ formula (sqrt(2DS/H)), increasing the ordering cost S increases the numerator, which mathematically increases the EOQ; however, the claim states the order quantity must rise to compensate for frequency-related expense.",
+              "evidence": "If the ordering cost S were to increase while demand D remains stable, the optimal order quantity must rise"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "2. Background (continued)",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "When applying the model to real-world scenarios, it is critical to recognize these constraints as illustrative; they do not account for the complexities of supply chain disruptions or sudden market shifts that affect replenishment cycles [2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "4. Objective",
+              "block": "5.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "An increase in ordering cost S actually increases the numerator in the EOQ formula, resulting in a larger optimal order quantity, but the statement says 'increase to maintain the balance', which contradicts the formula's square root relationship.",
+              "evidence": "If the ordering cost S were to increase while demand D remains stable, the EOQ formula suggests the optimal order quantity would increase"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "2. Background (continued)",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "When applying the model to real-world scenarios, it is critical to recognize these assumptions as part of an idealized framework; they do not account for the complexities of supply chain disruptions or sudden market shifts"
+            },
+            {
+              "sectionId": "s8.2",
+              "page": 9,
+              "section": "7.2 Benefits",
+              "block": "8.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "To maximize utility, organizations should pair these calculations with safety stock provisions as recommended by contemporary inventory heuristics"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Mathematical derivation is standard and correctly stated. Section correctly references the case study application.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "CV. AK INDOPRIMA transitioned from subjective estimation to an EOQ-based policy to harmonize raw material availability with production cycles [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed... the integrated EOQ-based policy can provide a more structured inventory control system... at CV. AK INDOPRIMA."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Calculations are consistent with the provided illustrative parameters and verify accurately against the code execution results.",
+          "claims": [
+            {
+              "block": "4.2",
+              "claim": "These quantitative results confirm that balancing storage requirements against the costs of processing orders leads to a total annual cost (TC) of exactly 15,492 currency units.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides an adequate introduction. Citations are used appropriately to support the context of inventory management practices in small enterprises.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Many small-to-medium enterprises and manufacturing facilities rely on subjective estimations or habitual purchasing schedules to determine order sizes [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "CV. AK INDOPRIMA, a thinner manufacturing company, still determines the quantity and timing of Toluene raw material orders based on estimation."
+            },
+            {
+              "block": "1.0",
+              "claim": "Many small-to-medium enterprises and manufacturing facilities rely on subjective estimations or habitual purchasing schedules to determine order sizes [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            },
+            {
+              "block": "1.1",
+              "claim": "Establishing an optimal order quantity minimizes total annual expenditure while stabilizing raw material availability [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed that... the integrated EOQ-based policy can provide a more structured inventory control system by determining order quantity, safety inventory, reorder timing, and annual inventory cost."
+            },
+            {
+              "block": "1.1",
+              "claim": "This case study examines the analytical framework of the EOQ model, evaluating its mathematical properties, illustrative quantitative metrics, and real-world operational trade-offs across deterministic and stochastic inventory environments [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A number of authors have suggested exact procedures for determining the optimal order quantity (and order level)... This paper presents an alternative approximation... for teaching and training purposes, the adaptations help understand why the EOQ is suboptimal."
+            },
+            {
+              "block": "1.0",
+              "claim": "Many small-to-medium enterprises and manufacturing facilities rely on subjective estimations or habitual purchasing schedules to determine order sizes [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "CV. AK INDOPRIMA... still determines the quantity and timing of Toluene raw material orders based on estimation."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "This section provides relevant background on the EOQ model and its limitations.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "When applying the model to real-world scenarios, it is critical to recognize these assumptions as part of an idealized framework [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "For the traditional EOQ formula, the cost error is considerable, going up to 6% in some cases, and so it is worthwhile in many real-life situations to use our newly proposed formulas. Moreover, for teaching and training purposes, the adaptations help understand why the EOQ is suboptimal."
+            },
+            {
+              "block": "3.1",
+              "claim": "Under stochastic conditions, relying solely on the standard EOQ often leads to order quantities that differ from optimal levels, creating vulnerability to stockouts [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller."
+            },
+            {
+              "block": "3.1",
+              "claim": "For small-to-medium enterprises, applying the model without addressing these variables can result in inventory fluctuations, where overstocking occurs in some periods while shortage risks persist in others [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This condition causes inventory fluctuations, including overstock in several periods and shortage risk in other periods."
+            },
+            {
+              "block": "3.2",
+              "claim": "By explicitly acknowledging the limitations of the deterministic approach, organizations can improve their fiscal control and avoid the pitfalls of applying simplistic heuristics to complex, non-linear supply chain environments [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency."
+            },
+            {
+              "block": "3.3",
+              "claim": "By layering the model with dynamic variables, the procurement process becomes more structured and measurable, thereby reducing the reliance on subjective estimations and historical habits that often plague inventory management in small enterprises [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "From a managerial perspective, the proposed policy can help managers reduce subjective purchasing decisions..."
+            },
+            {
+              "block": "3.3",
+              "claim": "By layering the model with dynamic variables, the procurement process becomes more structured and measurable, thereby reducing the reliance on subjective estimations and historical habits that often plague inventory management in small enterprises [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section defines the mathematical basis, parameters, and illustrative calculation correctly for the EOQ model.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The Economic Order Quantity model defines the optimal procurement batch size by minimizing the sum of annual ordering costs and annual holding costs.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Given an illustrative constant annual demand D of 12000 units, an ordering cost S of 500 per transaction, and a holding cost H of 20 per unit per year, the total annual cost function is expressed as TC = (D/Q)S + (Q/2)H, where Q represents the order quantity.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Setting the first derivative of this cost function with respect to Q equal to zero yields the classic EOQ formula.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Mathematically, this optimal point occurs when the incremental cost of placing an additional order exactly offsets the marginal expense of carrying extra stock.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "For these parameters, the square root of (2 \u00d7 12000 \u00d7 500) divided by 20 results in an optimal quantity of 774.6 units per cycle.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.4",
+              "claim": "EOQ = sqrt((2 \u00d7 D \u00d7 S) / H)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section interprets the EOQ results, correctly identifies limitations related to stochastic environments, and discusses the shift from reactive to predictive scheduling.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "As noted in recent literature [2], the EOQ often proves suboptimal in stochastic environments where demand patterns are volatile, as the model typically underestimates the required order levels necessary to hedge against uncertainty.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller."
+            },
+            {
+              "block": "6.1",
+              "claim": "Practitioners should view these metrics as foundational targets rather than rigid mandates, frequently supplementing them with safety stock provisions to address real-world discrepancies [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study aims to analyze the company\u2019s current inventory control system and determine an optimal inventory policy using the Economic Order Quantity (EOQ) method, supported by Safety Stock, Reorder Point (ROP), and Total Inventory Cost (TIC) calculations."
+            },
+            {
+              "block": "6.1",
+              "claim": "Furthermore, empirical studies [3] confirm that moving from subjective, habit-based purchasing to this structured EOQ framework can yield substantial cost reductions, achieving efficiency gains of up to 45.6% in practical MSME applications.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%."
+            }
+          ],
+          "findings": []
+        },
+        "s6.3": {
+          "verdict": "pass",
+          "assessment": "The worked analysis aligns with the reported parameters and calculations.",
+          "claims": [
+            {
+              "block": "6.5",
+              "claim": "Economic Order Quantity: EOQ = sqrt((2 \u00d7 D \u00d7 S) / H) = sqrt((2 \u00d7 12000 \u00d7 500) / 20) = 774.6.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The methodology section correctly states the mathematical framework and assumptions.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "The optimal quantity is found by differentiating the cost function with respect to Q and setting the result to zero, yielding the formula for the Economic Order Quantity: EOQ = \u221a((2 \u00d7 D \u00d7 S) / H).",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly applies the computed EOQ to derive ordering frequency and annual cost.",
+          "claims": [
+            {
+              "block": "8.1",
+              "claim": "Applying the Economic Order Quantity method to the provided illustrative parameters results in an optimal order quantity of 774.6 units per order.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.2": {
+          "verdict": "pass",
+          "assessment": "Benefits are consistent with the cited literature, correctly summarizing the impact on MSMEs.",
+          "claims": [
+            {
+              "block": "8.3",
+              "claim": "Research into MSME applications corroborates these efficiency gains, as empirical studies show that transitioning from subjective replenishment to the EOQ method can yield significant cost reductions, such as the 45.6% efficiency increase reported for Roti Bakar Bandung MIZAN [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%."
+            },
+            {
+              "block": "8.3",
+              "claim": "For the manufacturing entity CV. AK INDOPRIMA, applying the model enabled a more structured inventory control system, successfully reducing the reliance on intuitive purchasing and mitigating the risks of excessive stock accumulation [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "These results indicate that the integrated EOQ-based policy can provide a more structured inventory control system... the proposed policy can help managers reduce subjective purchasing decisions, establish a measurable ordering schedule, prevent excessive stock accumulation"
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly identifies the limitations of the deterministic EOQ in stochastic environments and proposes relevant engineering solutions.",
+          "claims": [
+            {
+              "block": "9.0",
+              "claim": "When demand is stochastic rather than deterministic, reliance on standard EOQ values can result in systemic under-ordering, leaving firms vulnerable to stockouts [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller."
+            }
+          ],
+          "findings": []
+        },
+        "s10.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion section accurately summarizes the model's role, utility, and limitations as developed throughout the report.",
+          "claims": [
+            {
+              "block": "10.1",
+              "claim": "the standard EOQ formula often proves suboptimal in environments characterized by volatile demand or uncertain lead times [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller."
+            },
+            {
+              "block": "10.1",
+              "claim": "The documented efficiency gains in specific industrial contexts demonstrate the value of this structured approach, provided that the underlying assumptions are acknowledged and adjusted for local operational realities [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Optimizing Toluene Inventory Control Using Economic Order Quantity",
+          "authors": [
+            "Nabil Arijuddin",
+            "Rahayu",
+            "Riandani"
+          ],
+          "year": 2026,
+          "doi": "10.51747/energy.v16i1.16112",
+          "url": "https://doi.org/10.51747/energy.v16i1.16112",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Raw material inventory control plays an important role in maintaining production continuity and reducing inventory costs. CV. AK INDOPRIMA, a thinner manufacturing company, still determines the quantity and timing of Toluene raw material orders based on estimation. This condition causes inventory fluctuations, including overstock in several periods and shortage risk in other periods. This study aims to analyze the company\u2019s current inventory control system and determine an optimal inventory policy using the Economic Order Quantity (EOQ) method, supported by Safety Stock, Reorder Point (ROP), and Total Inventory Cost (TIC) calculations. This study used a quantitative descriptive method. Data were collected through observation, interviews, and company documentation for the January to December 2025 period. The results showed that the annual demand for Toluene was 183,600 liters. The EOQ calculation produced an optimal order quantity of 5,777.70 liters per order, with an ordering frequency of 32 times per year or every 9 days. The Safety Stock was 2,799 liters, while the Reorder Point was 5,859 liters. The Total Inventory Cost based on the EOQ policy was IDR 63,554,796 per year. These results indicate that the integrated EOQ-based policy can provide a more structured inventory control system by determining order quantity, safety inventory, reorder timing, and annual inventory cost. From a managerial perspective, the proposed policy can help managers reduce subjective purchasing decisions, establish a measurable ordering schedule, prevent excessive stock accumulation, reduce shortage risk, and maintain the availability of Toluene raw material to support production continuity at CV. AK INDOPRIMA.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Simple Economic Order Quantity heuristics for stochastic inventory control",
+          "authors": [
+            "Teunter",
+            "Zied Babai",
+            "Syntetos"
+          ],
+          "year": 2025,
+          "doi": "10.1093/imaman/dpaf035",
+          "url": "https://doi.org/10.1093/imaman/dpaf035",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Accepted by: Phil Scarf Derived for deterministic demand, the Economic Order Quantity (EOQ) formula remains a popular method for stochastic demand, typically in combination with an order level. Textbooks split the inventory cost into the \u2018cycle inventory\u2019 cost (the cost of holding half the order quantity) and the cost of safety stock (order level minus expected lead time demand), showing that the EOQ minimizes the total cost of ordering and the cycle-inventory cost. However, under stochastic demand, the EOQ is smaller than the optimal order quantity and often much smaller. A number of authors have suggested exact procedures for determining the optimal order quantity (and order level), but the derivations (and resulting procedures) are complicated, in contrast with the intuitively appealing nature of EOQ and its simplicity. This paper presents an alternative approximation, leading to closed-form order quantity formulas under both a cost and service objective for normally distributed lead-time demand. It splits inventory costs, but (i) uses that the average cycle stock is less than half of the order quantity due to backorders, and (ii) considers inventory left-over at the end of a cycle instead of safety stock. A numerical investigation shows that the approximation is very accurate, with a cost error of &lt;0.02% on average. For the traditional EOQ formula, the cost error is considerable, going up to 6% in some cases, and so it is worthwhile in many real-life situations to use our newly proposed formulas. Moreover, for teaching and training purposes, the adaptations help understand why the EOQ is suboptimal.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Cost Efficiency Strategy Through Economic Order Quantity-based Inventory Control",
+          "authors": [
+            "Widajanti"
+          ],
+          "year": 2026,
+          "doi": "10.18502/kss.v11i5.21492",
+          "url": "https://doi.org/10.18502/kss.v11i5.21492",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Raw material inventory is an important factor in the production process. The inventory of raw materials in large companies is generally well managed; however, for micro, small, and medium enterprises (MSMEs), it is often not properly handled. MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency. Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method. This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar. The study was carried out by calculating the total raw material inventory costs incurred by the owner during 2024 and comparing them with the total raw material inventory costs according to the EOQ method. The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%. The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency. Moreover, the findings can serve as a reference for future research.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "2842c1f62c2514118649e11e19bb1c7c76294baa3725b087b73125861213df47",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "m04-eoq-pages-original.docx",
+    "sha256": "197633410c671cf7f60487038b8de300b7dba83e9a92a2c20c0b2e09bd44a57c",
+    "bookmarks": 12,
+    "links": 3
+  }
+}

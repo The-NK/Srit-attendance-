@@ -1,0 +1,3 @@
+{
+  "b04-inflation": "HTTP 503: {\"detail\": \"Independent academic review is incomplete. Your work is saved; retry to continue. s1.0: citation review missing for block 1.2: 2 Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"Independent academic review is incomplete. Your work is saved; retry to continue. s1.0: citation review missing for block 1.2: 2\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"575545515aa4\"}}"
+}
