@@ -1,10 +1,13 @@
 """Dated real-world figures are checked against established records, not only against the cited passage."""
 
 import asyncio
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 
-from portal.pdf_engine import academic_plan, independent_review
+from portal.pdf_engine import academic_plan, checkpoints, independent_review
 from tests.test_v15_academic import D, passing_review, report_plan
 
 WRONG = "Kerala recorded a population of 12 million in the 2011 census, making it one of India's smaller states [1]."
@@ -110,6 +113,51 @@ def test_matching_or_unknown_figures_pass(sentence, established):
     sent = []
     assert asyncio.run(independent_review.technical_findings(_plan_with(sentence), D, _caller(established, sent))) == []
     assert len(sent) == 1
+
+
+def test_review_retries_when_a_repair_keeps_the_rejected_census_figure():
+    repairs = []
+
+    async def call(prompt, payload):
+        if prompt == independent_review.STATISTIC_PROMPT:
+            return {"results": [
+                dict(id=s["id"], figures=[dict(
+                    quantity="Kerala population, 2011 census",
+                    stated=12 if "12 million" in s["text"] else 33.4,
+                    established=33.4, source="the 2011 census",
+                )])
+                for s in payload["statements"]
+            ]}
+        if "statements" in payload:
+            return {"results": [dict(id=s["id"], correct=True) for s in payload["statements"]]}
+        if prompt == independent_review.REPAIR_PROMPT:
+            repairs.append(payload)
+            block = payload["findings"][0]["block"]
+            if len(repairs) == 1:
+                return {"changes": {block: WRONG.replace("smaller states", "smaller Indian states")}}
+            return {"changes": {block: DATED}}
+        return passing_review(payload)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        with patch("portal.db.get_db_path", return_value=str(Path(tmp) / "fixture.db")):
+            with checkpoints.scope("test-rejected-figure", {"topic": "census"}):
+                plan, result = asyncio.run(independent_review.enforce(_plan_with(WRONG), D, call))
+    assert result["status"] == "passed"
+    assert DATED in plan["body"][1][2][1][1]
+    assert "still states the rejected figure" in repairs[1]["previousRepairRejected"]
+
+
+def test_a_repair_that_keeps_a_rejected_figure_is_not_accepted():
+    tokens = independent_review.rejected_figure_tokens([
+        dict(stated=8.4, sentence="Brazil harvested 8.4 million tonnes of coffee in 2019 [1]."),
+    ])
+    assert tokens == ["8.4"]
+    assert independent_review.repair_keeps_rejected_figure(
+        "Brazil harvested 8.4 million tonnes of coffee in 2019 [1].", tokens,
+    ) == ["8.4"]
+    assert independent_review.repair_keeps_rejected_figure(
+        "Brazil harvested 2.99 million tonnes of coffee in 2019 [1].", tokens,
+    ) == []
 
 
 def test_repair_prompt_prefers_the_established_figure_over_a_conflicting_passage():

@@ -1811,11 +1811,48 @@ def statistic_verdict(row, sentence=""):
         else:
             conflict = abs(stated - established) > margin
         if established and conflict:
-            conflicts.append(
-                f"{str(figure.get('quantity') or 'the figure')[:160]} is {analysis_chain.fmt(stated)} in the report "
-                f"but {analysis_chain.fmt(established)} in {str(figure.get('source') or 'established records')[:100]}"
-            )
-    return dict(correct=not conflicts, evidence="", reason="; ".join(conflicts))
+            conflicts.append(dict(
+                reason=(
+                    f"{str(figure.get('quantity') or 'the figure')[:160]} is {analysis_chain.fmt(stated)} in the report "
+                    f"but {analysis_chain.fmt(established)} in {str(figure.get('source') or 'established records')[:100]}"
+                ),
+                stated=figure.get("stated"),
+                sentence=str(sentence or ""),
+            ))
+    return dict(
+        correct=not conflicts,
+        evidence="",
+        reason="; ".join(item["reason"] for item in conflicts),
+        rejectedFigures=conflicts,
+    )
+
+
+def rejected_figure_tokens(conflicts):
+    """Written numbers a repair must not leave in place after an established-record conflict."""
+    tokens = []
+    for item in conflicts or []:
+        sentence = str(item.get("sentence") or "")
+        stated = item.get("stated")
+        written = None
+        if stated is not None:
+            raw = str(stated).strip()
+            if raw and re.search(rf"(?<![\d.]){re.escape(raw)}(?![\d])", sentence):
+                written = raw
+        if written is None:
+            numbers = re.findall(r"\d+(?:\.\d+)?", sentence)
+            # Prefer the number the sentence actually writes, not a later year.
+            written = next((n for n in numbers if not re.fullmatch(r"(?:1[5-9]\d\d|20\d\d)", n)), None)
+        if written and written not in tokens:
+            tokens.append(written)
+    return tokens
+
+
+def repair_keeps_rejected_figure(text, tokens):
+    blob = text if isinstance(text, str) else json.dumps(text, ensure_ascii=False)
+    return [
+        token for token in tokens
+        if re.search(rf"(?<![\d.]){re.escape(str(token))}(?![\d])", blob)
+    ]
 
 
 async def statistic_findings(plan, call, statements, owner, job):
@@ -1829,7 +1866,7 @@ async def statistic_findings(plan, call, statements, owner, job):
         return []
 
     def saved_key(item):
-        return "statistic-check-v15:" + checkpoints.digest(dict(
+        return "statistic-check-v16:" + checkpoints.digest(dict(
             title=plan.get("title"), text=candidates[item], criteria=STATISTIC_PROMPT,
         ))
 
@@ -1852,12 +1889,14 @@ async def statistic_findings(plan, call, statements, owner, job):
         if verdict.get("correct") is not False:
             continue
         block = item.split("#", 1)[0]
-        findings.append(_finding(
+        finding = _finding(
             owner[block], block, "technical error", "major",
             "The figure conflicts with established records: " + verdict["reason"]
             + ". Correct the figure from official statistics or remove it.",
             candidates[item],
-        ))
+        )
+        finding["rejectedFigures"] = rejected_figure_tokens(verdict.get("rejectedFigures"))
+        findings.append(finding)
     return findings
 
 
@@ -1908,6 +1947,8 @@ async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None):
                 evidence=str(row.get("evidence") or "")[:700],
                 reason=str(row.get("reason") or "")[:400],
             )
+            if row.get("rejectedFigures"):
+                verdicts[item]["rejectedFigures"] = row["rejectedFigures"]
             if job is not None:
                 job.put(saved_key(item), verdicts[item])
     return verdicts
@@ -2189,14 +2230,36 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None):
                     raise ValueError("The repair attempted to change unrelated or protected content.")
             candidate = copy.deepcopy(working)
             changed = set()
+            rejected_blocks = []
             for key, value in changes.items():
                 group, index = _locate(candidate, key)
-                replacement = _replace(group[index], value, d["kind"], abstract=key.startswith("0."))
+                try:
+                    replacement = _replace(group[index], value, d["kind"], abstract=key.startswith("0."))
+                except ValueError as exc:
+                    # Keep every valid block repair; the invalid block is reviewed again.
+                    rejected_blocks.append(f"{key}: {exc}")
+                    continue
+                tokens = [
+                    token
+                    for finding in blocking
+                    if finding.get("block") == key
+                    for token in finding.get("rejectedFigures") or []
+                ]
+                kept = repair_keeps_rejected_figure(value, tokens)
+                if kept:
+                    rejected_blocks.append(
+                        f"{key}: the repair still states the rejected figure {', '.join(kept)}"
+                    )
+                    continue
                 if list(replacement) != list(group[index]):
                     group[index] = replacement
                     changed.add(key)
+            if rejected_blocks:
+                history[-1]["repairError"] = "; ".join(rejected_blocks)[:700]
             if not changed:
-                raise ValueError("The repair did not change the affected content.")
+                raise ValueError(
+                    history[-1].get("repairError") or "The repair did not change the affected content."
+                )
             candidate = validate_content(candidate, d)
             if rerender is not None:
                 candidate = await rerender(candidate)
