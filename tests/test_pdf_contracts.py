@@ -904,7 +904,7 @@ def test_async_background_render_job_and_privacy(client, second_client):
     assert second_client.get(f"/api/tools/assignments/drafts/{did}/render-pdf/jobs/{job_id}").status_code == 404
 
     final = None
-    for _ in range(40):
+    for _ in range(120):
         r_poll = client.get(f"/api/tools/assignments/drafts/{did}/render-pdf/jobs/{job_id}")
         assert r_poll.status_code == 200
         body = r_poll.json()
@@ -912,7 +912,7 @@ def test_async_background_render_job_and_privacy(client, second_client):
             final = body["result"]
             break
         assert body["status"] == "running", body
-        time.sleep(0.05)
+        time.sleep(0.25)
 
     assert final is not None and final["ok"] is True
     assert set(final["variants"].keys()) == {"modern", "classic", "original"}

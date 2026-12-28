@@ -69,12 +69,53 @@ def test_retry_that_covers_only_the_missing_citation_completes_the_review():
     assert all(r["verdict"] == "pass" for r in reviews.values())
 
 
-def test_a_review_that_never_covers_a_citation_stays_incomplete():
+def test_a_review_that_omits_a_supported_citation_uses_the_passage():
     call, calls = reviewer([{1}, {1}, {1}])
-    with pytest.raises(independent_review.RecoverableAcademicError) as exc:
-        asyncio.run(independent_review.review_sections(glacier_plan(), D, call))
-    assert "citation review missing" in str(exc.value)
+    reviews = asyncio.run(independent_review.review_sections(glacier_plan(), D, call))
+    cited = sorted(c.get("citation") for r in reviews.values() for c in r["claims"] if c.get("citation"))
+    assert "2" in cited
+    assert all(r["verdict"] == "pass" for r in reviews.values())
     assert len(calls) == 2
+
+
+def test_an_omitted_canal_citation_fails_when_the_passage_does_not_support_it():
+    sentence = "Canal lining raised the monsoon discharge at the head regulator [1]."
+    plan = {
+        "title": "Seepage on a lined irrigation canal",
+        "abstract": [],
+        "body": [
+            ["Discharge", "", [["h", "Discharge"], ["p", sentence]]],
+            ["Conclusion", "", [["h", "Conclusion"], ["p", "The lining changed the measured seepage."]]],
+        ],
+        "refs": ["Iyer (2018). Canal seepage on a lined distributary. https://doi.org/10.1234/canal"],
+    }
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15, "disciplines": ["quantitative"],
+        "researchLedger": [{
+            "citation": 1, "title": "Canal seepage on a lined distributary",
+            "url": "https://doi.org/10.1234/canal", "authors": ["Iyer"], "year": 2018,
+            "passage": "The lined canal reduced measured seepage on the sampled distributary.",
+            "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }],
+    })
+    data = {"kind": "caseStudy", "input": "Seepage on a lined irrigation canal", "notes": ""}
+
+    async def call(prompt, payload):
+        reviews = {}
+        for sid, section in payload["sections"].items():
+            claims = []
+            for block, content in section["blocks"].items():
+                claims.append(dict(block=block, claim=content, basis="foundational"))
+            reviews[sid] = dict(
+                verdict="pass", assessment="The section addresses its heading.",
+                claims=claims, findings=[],
+            )
+        return {"reviews": reviews}
+
+    reviews = asyncio.run(independent_review.review_sections(plan, data, call))
+    failed = [review for review in reviews.values() if review["verdict"] == "fail"]
+    assert failed
+    assert any("does not establish" in item["message"] for review in failed for item in review["findings"])
 
 
 def test_partial_claims_are_added_once():

@@ -1146,6 +1146,44 @@ def _with_partial_claims(answer, partial):
     return answer
 
 
+def _recover_omitted_citations(answer, remaining, sources, d, analysis, interpretive=False):
+    """After retries, judge an omitted citation from the cited passage instead of stalling."""
+    if not isinstance(answer, dict) or not isinstance(answer.get("reviews"), dict):
+        return {}
+    patched = {"reviews": {}}
+    for sid, section in remaining.items():
+        row = answer["reviews"].get(sid)
+        if not isinstance(row, dict):
+            return {}
+        claims = [dict(claim) for claim in row.get("claims") or [] if isinstance(claim, dict)]
+        reviewed = {
+            (str(claim.get("block")), str(claim.get("citation")))
+            for claim in claims if claim.get("citation")
+        }
+        for block, content in section["blocks"].items():
+            if not isinstance(content, str) or block in section.get("codeBlocks", []):
+                continue
+            for number in citation_numbers(content, sources):
+                if (str(block), str(number)) in reviewed:
+                    continue
+                claim_text = next(
+                    (
+                        sentence for sentence in sentences(content)
+                        if str(number) in citation_numbers(sentence, sources)
+                    ),
+                    content,
+                )
+                source = sources.get(str(number))
+                quote = supporting_passage_quote(claim_text, source, d.get("input", ""))
+                claims.append(dict(
+                    block=block, claim=claim_text, basis="published", citation=str(number),
+                    quote=quote, supported=bool(quote),
+                ))
+        patched["reviews"][sid] = dict(row, claims=claims)
+    accepted, errors = _validate_reviews(patched, remaining, sources, d, analysis, interpretive)
+    return accepted if not errors else {}
+
+
 def _validate_reviews(answer, requested, sources, d, analysis, interpretive=False):
     reviews = answer.get("reviews") if isinstance(answer, dict) else None
     if not isinstance(reviews, dict):
@@ -1545,6 +1583,15 @@ async def review_sections(plan, d, call, selected=None):
                 logger.info("Independent review retry: %s", error[:1200])
                 if attempt >= 1 and not valid and not grew:
                     break
+            recovered = _recover_omitted_citations(answer, remaining, sources, d, analysis, interpretive)
+            if recovered:
+                accepted.update(recovered)
+                if job is not None:
+                    for sid, reviewed in recovered.items():
+                        job.put(section_key(sid), reviewed)
+                remaining = {sid: s for sid, s in remaining.items() if sid not in accepted}
+                if not remaining:
+                    return accepted
             raise RecoverableAcademicError(
                 "Independent academic review is incomplete. Your work is saved; retry to continue. "
                 + error[:700]
