@@ -225,6 +225,52 @@ def validate_units_rows(units: list[list[str]]) -> None:
 # An asterisk between two operands is multiplication; "A* search", "int *p" and list bullets are not.
 _ASTERISK_PRODUCT = re.compile(r"(?<=[\w)²³])(?: \* |\*)(?=[\w(])")
 
+_DIGIT_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+_SMALL_WORDS = {w: i for i, w in enumerate(_DIGIT_WORDS + [
+    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen",
+])}
+_TENS_WORDS = {w: 10 * i for i, w in enumerate(
+    ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"], 2,
+)}
+_NUMBER_WORD = "|".join(sorted([*_SMALL_WORDS, *_TENS_WORDS, "hundred", "thousand"], key=len, reverse=True))
+_DIGIT_WORD = "|".join(_DIGIT_WORDS)
+# "At one point two teams merged" is narrative, not a decimal.
+_SPELLED_DECIMAL = re.compile(
+    rf"(?<!\bat )\b((?:{_NUMBER_WORD})(?:[\s-]+(?:{_NUMBER_WORD}))*)\s+point((?:\s+(?:{_DIGIT_WORD}))+)\b",
+    re.I,
+)
+
+
+def _spelled_integer(words: list[str]) -> Optional[int]:
+    values = [w.casefold() for w in words]
+    if len(values) > 1 and all(w in _DIGIT_WORDS for w in values):
+        return int("".join(str(_SMALL_WORDS[w]) for w in values))
+    total = current = 0
+    for w in values:
+        if w in _SMALL_WORDS:
+            current += _SMALL_WORDS[w]
+        elif w in _TENS_WORDS:
+            current += _TENS_WORDS[w]
+        elif w == "hundred":
+            current = (current or 1) * 100
+        elif w == "thousand":
+            total, current = total + (current or 1) * 1000, 0
+        else:
+            return None
+    return total + current
+
+
+def _spelled_decimals_as_digits(text: str) -> str:
+    """Write decimals such as "six point nine two" as 6.92 so prose numbers can be checked."""
+    def digits(match: re.Match[str]) -> str:
+        whole = _spelled_integer(re.split(r"[\s-]+", match[1].strip()))
+        if whole is None:
+            return match[0]
+        fraction = "".join(str(_SMALL_WORDS[w.casefold()]) for w in match[2].split())
+        return f"{whole}.{fraction}"
+
+    return _SPELLED_DECIMAL.sub(digits, text)
+
 
 def _sanitize_text(s: Any, is_equation: bool = False, *, kind: Optional[str] = None, strip_abstract_cits: bool = False) -> str:
     raw = str(s if s is not None else "")
@@ -239,6 +285,7 @@ def _sanitize_text(s: Any, is_equation: bool = False, *, kind: Optional[str] = N
     t = t.replace("**", "").replace("__", "").replace("`", "")
     t = re.sub(r"#{2,}", "", t)
     t = _ASTERISK_PRODUCT.sub(" × ", t)
+    t = _spelled_decimals_as_digits(t)
     return _proofread_prose(t)
 
 
