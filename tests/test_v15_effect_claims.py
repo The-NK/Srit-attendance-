@@ -91,6 +91,95 @@ def test_attributed_results_follow_the_verified_chain(sentence, expected):
         assert expected in message
 
 
+@pytest.mark.parametrize("sentence, expected", [
+    ("The isolation period is 0.40 s with a transmitted force of 157 N, confirming that calibrated mount stiffness shifts the response.",
+     "does not depend"),
+    ("The isolation period is 0.40 s, confirming that calibrated mount stiffness changes the isolation period.",
+     None),
+    ("The calculation establishes the relationship between longer isolation periods and reduced transmitted force.",
+     "independently"),
+    ("The calculation establishes the relationship between platform mass and transmitted force.",
+     None),
+])
+def test_confirmed_relationships_follow_the_verified_chain(sentence, expected):
+    solved = analysis_chain.solve(SHAKER)
+    message = (
+        analysis_chain.unsupported_confirmation(sentence, solved)
+        or analysis_chain.unsupported_relation(sentence, solved)
+    )
+    if expected is None:
+        assert message is None
+    else:
+        assert expected in message
+
+
+def test_unsupported_confirmation_is_a_major_review_finding():
+    plan, _ = analysis_plan()
+    plan["body"].append(("Conclusion", "", [("p", (
+        "The acceleration is 5 m/s^2, confirming that the travel time changes the cart motion."
+    ))]))
+    analysis = analysis_chain.solve({
+        "type": "chain",
+        "assumptions": "Constant force on a straight track.",
+        "inputs": {
+            "F": {"value": 20, "unit": "N", "meaning": "applied force"},
+            "m": {"value": 4, "unit": "kg", "meaning": "cart mass"},
+            "t": {"value": 5, "unit": "s", "meaning": "travel time"},
+        },
+        "steps": [
+            {"symbol": "a", "label": "acceleration", "expression": "F / m", "unit": "m/s^2"},
+            {"symbol": "d", "label": "travelled distance", "expression": "0.5 * a * t * t", "unit": "m"},
+        ],
+    })
+    review = dict(input="Cart motion", kind="caseStudy", notes="")
+    found = independent_review.deterministic(plan, review, {}, analysis)
+    assert any(
+        f["category"] == "unsupported calculation" and f["severity"] == "major" and "does not depend" in f["message"]
+        for f in found
+    )
+    plan["body"][-1][2][0] = ("p", (
+        "The calculation establishes the relationship between acceleration and travelled distance."
+    ))
+    related = independent_review.deterministic(plan, review, {}, analysis)
+    assert not any("calculated independently" in f["message"] for f in related)
+    plan["body"][-1][2][0] = ("p", (
+        "The calculation establishes the relationship between acceleration and cart mass."
+    ))
+    # Cart mass is an input, not a second calculated result, so the relation check stays silent.
+    assert not any("calculated independently" in f["message"] for f in independent_review.deterministic(
+        plan, review, {}, analysis,
+    ))
+
+
+def test_independent_results_are_a_major_review_finding():
+    plan, _ = analysis_plan()
+    plan["body"].append(("Conclusion", "", [("p", (
+        "The calculation establishes the relationship between acceleration and the stopping distance."
+    ))]))
+    analysis = analysis_chain.solve({
+        "type": "chain",
+        "assumptions": "Separate illustrative measures on one track.",
+        "inputs": {
+            "F": {"value": 20, "unit": "N", "meaning": "applied force"},
+            "m": {"value": 4, "unit": "kg", "meaning": "cart mass"},
+            "v": {"value": 6, "unit": "m/s", "meaning": "approach speed"},
+            "aBrake": {"value": 3, "unit": "m/s^2", "meaning": "braking deceleration"},
+        },
+        "steps": [
+            {"symbol": "a", "label": "acceleration", "expression": "F / m", "unit": "m/s^2"},
+            {"symbol": "s", "label": "stopping distance", "expression": "v * v / (2 * aBrake)", "unit": "m"},
+        ],
+    })
+    found = independent_review.deterministic(
+        plan, dict(input="Cart motion", kind="caseStudy", notes=""), {}, analysis,
+    )
+    assert any(
+        f["category"] == "unsupported calculation" and f["severity"] == "major"
+        and "calculated independently" in f["message"]
+        for f in found
+    )
+
+
 def test_unsupported_attribution_is_a_major_review_finding():
     plan, _ = analysis_plan()
     plan["body"].append(("Conclusion", "", [("p", (

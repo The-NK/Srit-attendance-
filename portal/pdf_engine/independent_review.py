@@ -168,6 +168,10 @@ different correction that satisfies it (for example, state an undocumented formu
 display equation, or remove a number that no source or calculation supplies).
 Where a cited source reports a result that differs from the usual textbook account, present it as that source's
 finding under its stated model or conditions, with its citation, rather than as a general rule.
+When a finding says a figure conflicts with established records, the established value named in that finding
+overrides any cited passage that repeats the rejected figure. Correct the figure to that established value,
+keeping the same year, geographical scope, unit and metric definition, or remove the figure. Do not restore the
+rejected figure, and do not cite a passage that supports only the rejected figure.
 A "technical error" finding is resolved only by changing what the statement asserts; rewording its attribution
 or adding a hedge leaves it wrong. Source passages may lose fraction bars, roots and exponents in extraction, so
 if the supplied material does not establish the correct formula or value, remove that formula or value and
@@ -568,6 +572,16 @@ def deterministic(plan, d, sources, analysis):
                 if attribution:
                     findings.append(_finding(
                         section, key, "unsupported calculation", "major", attribution, sentence,
+                    ))
+                confirmation = analysis_chain.unsupported_confirmation(sentence, analysis)
+                if confirmation:
+                    findings.append(_finding(
+                        section, key, "unsupported calculation", "major", confirmation, sentence,
+                    ))
+                relation = analysis_chain.unsupported_relation(sentence, analysis)
+                if relation:
+                    findings.append(_finding(
+                        section, key, "unsupported calculation", "major", relation, sentence,
                     ))
                 if len(sentence.split()) < 9:
                     continue

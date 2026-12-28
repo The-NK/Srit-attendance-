@@ -112,6 +112,13 @@ def test_matching_or_unknown_figures_pass(sentence, established):
     assert len(sent) == 1
 
 
+def test_repair_prompt_prefers_the_established_figure_over_a_conflicting_passage():
+    prompt = " ".join(independent_review.REPAIR_PROMPT.split())
+    assert "conflicts with established records" in prompt
+    assert "overrides any cited passage that repeats the rejected figure" in prompt
+    assert "Do not restore the rejected figure" in prompt
+
+
 def test_missing_figures_fail_closed():
     async def call(prompt, payload):
         if prompt == independent_review.STATISTIC_PROMPT:

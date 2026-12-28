@@ -1547,6 +1547,89 @@ def unsupported_attribution(sentence, result):
     return None
 
 
+_CONFIRMING_THAT = re.compile(
+    r"\b(?:confirm(?:s|ing|ed)?|establish(?:es|ing|ed)?)\s+that\s+(?P<claim>.+)",
+    re.I,
+)
+_RELATION = re.compile(
+    r"\b(?:calculation|analysis|model|result)s?\b.{0,48}"
+    r"\b(?:establish(?:es)?|shows?|demonstrates?|confirms?)\b.{0,48}"
+    r"\brelationship between\b(?P<left>.+?)\band\b(?P<right>.+)",
+    re.I,
+)
+
+
+def _step_depends_on(result, step_symbol, upstream):
+    """Whether a step uses an input or an earlier step, directly or through the chain."""
+    steps = {step["symbol"]: step for step in result.get("steps") or [] if isinstance(step, dict)}
+    inputs = {row["symbol"] for row in result.get("inputs") or [] if isinstance(row, dict)}
+    seen = set()
+    stack = [step_symbol]
+    while stack:
+        symbol = stack.pop()
+        if symbol in seen or symbol not in steps:
+            continue
+        seen.add(symbol)
+        names = set(re.findall(r"\b[A-Za-z][A-Za-z0-9]*\b", str(steps[symbol].get("expression") or "")))
+        if upstream in names:
+            return True
+        stack.extend(name for name in names if name in steps or name in inputs)
+    return False
+
+
+def unsupported_confirmation(sentence, result):
+    """Reject a confirmation that credits an input using a result the chain does not derive from it."""
+    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence):
+        return None
+    flat = " ".join(str(sentence).split())
+    match = _CONFIRMING_THAT.search(flat)
+    if not match:
+        return None
+    inputs = [r for r in result.get("inputs") or [] if isinstance(r, dict) and r.get("symbol")]
+    steps = [s for s in result.get("steps") or [] if isinstance(s, dict) and s.get("symbol")]
+    causes = _rows_in_text(match.group("claim"), inputs, "meaning")
+    # The confirming results are the evidence named before the confirmation verb.
+    targets = _rows_in_text(flat[:match.start()], steps, "label")
+    if not causes or not targets:
+        return None
+    for row in causes:
+        for step in targets:
+            try:
+                depends = _step_depends_on(result, step["symbol"], row["symbol"])
+            except Exception:
+                continue
+            if not depends:
+                name = f"{step['label']} ({step['symbol']} = {_display_expression(step['expression'])})"
+                return (
+                    f"In the verified analysis, {name} does not depend on {row['meaning']} ({row['symbol']}), "
+                    f"so that result cannot confirm a claim about {row['meaning']}. "
+                    "Correct or remove the claim, or state that the simplified model does not capture this effect."
+                )
+    return None
+
+
+def unsupported_relation(sentence, result):
+    """Reject a claimed relationship between two results when neither calculation uses the other."""
+    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence):
+        return None
+    match = _RELATION.search(" ".join(str(sentence).split()))
+    if not match:
+        return None
+    steps = [s for s in result.get("steps") or [] if isinstance(s, dict) and s.get("symbol")]
+    left = _rows_in_text(match.group("left"), steps, "label")
+    right = _rows_in_text(match.group("right"), steps, "label")
+    if len(left) != 1 or len(right) != 1 or left[0]["symbol"] == right[0]["symbol"]:
+        return None
+    a, b = left[0], right[0]
+    if _step_depends_on(result, a["symbol"], b["symbol"]) or _step_depends_on(result, b["symbol"], a["symbol"]):
+        return None
+    return (
+        f"In the verified analysis, {a['label']} ({a['symbol']}) and {b['label']} ({b['symbol']}) "
+        "are calculated independently, so the report's own model does not establish a relationship between them. "
+        "Correct or remove the claim, or state that the simplified model does not capture this effect."
+    )
+
+
 _DECIMAL = re.compile(r"(?<![\w.,])(\d+\.\d+)(?![\w]|\.\d)(\s*%)?")
 
 
