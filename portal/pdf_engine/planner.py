@@ -1128,17 +1128,11 @@ async def provider_call(instruction: str, payload: Any, search: bool = False, ti
                 delay = float(2 ** (attempt + 1))
                 if ai_provider.get_ai_provider_status().get("provider") == "gemini":
                     r = ai_provider.router
-                    now = time.monotonic()
-                    remaining = [
-                        max(0.0, r.health[m].cooldown_until - now)
-                        for m in r.allowed
-                    ]
-                    if remaining:
-                        earliest = min(remaining)
-                        if earliest > 0:
-                            delay = max(delay, earliest + 0.25)
-                    elif not remaining:
+                    if not r.allowed:
                         raise
+                    earliest = r.wait_seconds(ai_provider._get_gemini_api_keys())
+                    if earliest > 0:
+                        delay = max(delay, earliest + 0.25)
                 # Daily quotas and permission problems should fail promptly.
                 if waited + delay > 240:
                     raise

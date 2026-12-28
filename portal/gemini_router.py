@@ -1,4 +1,4 @@
-import asyncio, copy, hashlib, logging, math, re, time
+import asyncio, calendar, copy, hashlib, logging, math, re, time
 from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
 import httpx
@@ -59,10 +59,74 @@ def fingerprint(key):
     return hashlib.sha256(key.encode("utf-8")).hexdigest()[:8]
 
 
+RATE_LIMIT = "rate_limit"
+DAILY_QUOTA = "daily_quota"
+CREDENTIAL = "credential"
+MODEL_UNAVAILABLE = "model_unavailable"
+OVERLOAD = "overload"
+# Upper bound on switching keys for one model within a single request.
+MAX_KEY_SWITCHES = 4
+
+
+def _error_details(response):
+    try:
+        err = response.json().get("error", {})
+        return err, [d for d in err.get("details", []) or [] if isinstance(d, dict)]
+    except (ValueError, TypeError, AttributeError):
+        return {}, []
+
+
+def failure_kind(response):
+    """Classify a failed Gemini response so the router pauses the right thing."""
+    code = response.status_code
+    text = response.text.lower()
+    if code == 429:
+        err, details = _error_details(response)
+        ids = " ".join(
+            f"{v.get('quotaId', '')} {v.get('quotaMetric', '')}"
+            for d in details
+            for v in d.get("violations", []) or []
+            if isinstance(v, dict)
+        ).lower()
+        message = str(err.get("message", "")).lower()
+        daily = "perday" in ids or "per_day" in ids or "per day" in message or "daily" in message
+        return DAILY_QUOTA if daily else RATE_LIMIT
+    if code in (401, 403) or (code == 400 and ("api key not valid" in text or "api_key_invalid" in text)):
+        return CREDENTIAL
+    if code == 404:
+        return MODEL_UNAVAILABLE
+    if code >= 500:
+        return OVERLOAD
+    return None
+
+
 def key_specific(response):
     """Quota and credential rejections belong to one key's project, not the model."""
-    code = response.status_code
-    return code in (401, 403, 429) or (code == 400 and "api key not valid" in response.text.lower())
+    return failure_kind(response) in (RATE_LIMIT, DAILY_QUOTA, CREDENTIAL)
+
+
+def project_of(response):
+    """The consumer project Google names in an error, as a fingerprint, when it names one."""
+    for detail in _error_details(response)[1]:
+        consumer = (detail.get("metadata") or {}).get("consumer") if isinstance(detail.get("metadata"), dict) else None
+        if consumer:
+            return fingerprint(str(consumer))
+    return None
+
+
+def _nth_sunday(year, month, n):
+    return 1 + (6 - calendar.weekday(year, month, 1)) % 7 + 7 * (n - 1)
+
+
+def seconds_until_quota_reset(now=None):
+    """Seconds until the next midnight in US Pacific time, when Gemini daily quotas reset."""
+    now = time.time() if now is None else now
+    year = time.gmtime(now).tm_year
+    dst_start = calendar.timegm((year, 3, _nth_sunday(year, 3, 2), 10, 0, 0))
+    dst_end = calendar.timegm((year, 11, _nth_sunday(year, 11, 1), 9, 0, 0))
+    offset = 7 * 3600 if dst_start <= now < dst_end else 8 * 3600
+    local = now - offset
+    return 86400 - (local % 86400)
 
 
 def error(response, key):
@@ -104,11 +168,109 @@ class Router:
         self.expires = 0
         self.gateway = None
         self.recent_failures = {}
-        # (model, key fingerprint) -> monotonic time when that key may be used again.
+        # (model or "*" for every model, key fingerprint) -> monotonic time when that key may be used again.
         self.key_cooldown = {}
+        self.key_reason = {}
+        # key fingerprint -> fingerprint of the Google Cloud project an error named for it.
+        self.key_project = {}
+
+    def key_ready_at(self, model, key):
+        fp = fingerprint(key)
+        return max(self.key_cooldown.get((model, fp), 0), self.key_cooldown.get(("*", fp), 0))
 
     def ready_keys(self, model, keys, now):
-        return [k for k in keys if self.key_cooldown.get((model, fingerprint(k)), 0) <= now]
+        return [k for k in keys if self.key_ready_at(model, k) <= now]
+
+    def pause_key(self, model, key, response, single_gateway=True):
+        """Pause a key after a quota or credential rejection; return the pause in seconds.
+
+        A daily quota pauses the key for that model until the Pacific-midnight reset, so an
+        exhausted project is not retried. A rejected key (401, invalid key) is paused for every model
+        when there is no other gateway to try it on.
+        Keys that an error showed to share a project share its quota pauses.
+        """
+        kind = failure_kind(response)
+        fp = fingerprint(key)
+        project = project_of(response)
+        if project:
+            self.key_project[fp] = project
+        if kind == CREDENTIAL:
+            # 403 can deny a single model to a project, and a key rejected by one gateway may be
+            # valid on the other; otherwise a rejected key holds for every model.
+            key_wide = single_gateway and response.status_code != 403
+            scope, wait = ("*" if key_wide else model), 3600.0
+        elif kind == DAILY_QUOTA:
+            scope, wait = model, max(rate_limit_delay(response), seconds_until_quota_reset())
+        else:
+            scope, wait = model, rate_limit_delay(response)
+        targets = {fp}
+        if kind in (RATE_LIMIT, DAILY_QUOTA) and self.key_project.get(fp):
+            targets |= {k for k, p in self.key_project.items() if p == self.key_project[fp]}
+        until = time.monotonic() + wait
+        for target in targets:
+            if until >= self.key_cooldown.get((scope, target), 0):
+                self.key_cooldown[(scope, target)] = until
+                self.key_reason[(scope, target)] = kind
+        log.warning(
+            "Gemini key %s paused for %s for %.0f s (%s)",
+            fp, "all-models" if scope == "*" else model, wait, kind,
+        )
+        if len(targets) > 1:
+            log.warning("Gemini key %s shares its project with %d paused key(s)", fp, len(targets) - 1)
+        return wait
+
+    def _daily_blocked(self, model, key, now):
+        fp = fingerprint(key)
+        return any(
+            self.key_cooldown.get((scope, fp), 0) > now
+            and self.key_reason.get((scope, fp)) in (DAILY_QUOTA, CREDENTIAL)
+            for scope in (model, "*")
+        )
+
+    def daily_exhausted(self, keys):
+        """True when every key is out of daily quota (or rejected) for every available model."""
+        now = time.monotonic()
+        return bool(keys and self.allowed) and all(
+            self._daily_blocked(m, k, now) for m in self.allowed for k in keys
+        )
+
+    def wait_seconds(self, keys=None):
+        """Seconds until some available model has a usable key; 0 when one is ready now."""
+        now = time.monotonic()
+        if not self.allowed:
+            return 0.0
+        ready = [
+            max(self.health[m].cooldown_until, min((self.key_ready_at(m, k) for k in keys), default=0))
+            if keys
+            else self.health[m].cooldown_until
+            for m in self.allowed
+        ]
+        return max(0.0, min(ready) - now)
+
+    def capacity(self, keys):
+        """Counts only: keys ready on some model, and keys paused on every model by reason."""
+        now = time.monotonic()
+        paused = {}
+        ready = 0
+        for key in keys:
+            if not self.allowed or any(self.key_ready_at(m, key) <= now for m in self.allowed):
+                ready += 1
+                continue
+            fp = fingerprint(key)
+            reasons = {
+                self.key_reason.get((scope, fp))
+                for m in self.allowed
+                for scope in (m, "*")
+                if self.key_cooldown.get((scope, fp), 0) > now
+            }
+            reason = next((r for r in (CREDENTIAL, DAILY_QUOTA, RATE_LIMIT) if r in reasons), RATE_LIMIT)
+            paused[reason] = paused.get(reason, 0) + 1
+        return {
+            "readyKeys": ready,
+            "pausedKeys": paused,
+            "models": len(self.allowed),
+            "coolingModels": sum(1 for m in self.allowed if self.health[m].cooldown_until > now),
+        }
 
     async def discover(self, base, key):
         if time.monotonic() < self.expires:
@@ -144,14 +306,18 @@ class Router:
         ):
             log.warning("Model discovery unavailable, retaining last allowlist")
 
-    def availability_message(self):
-        now = time.monotonic()
+    def availability_message(self, keys=None):
         if not self.allowed:
             return "No supported Gemini model is available. The portal administrator needs to check model access."
         choices = [self.health[m] for m in self.allowed]
         if any(h.probing for h in choices):
             return "Gemini is checking model availability. Please retry shortly."
-        wait = math.ceil(min(h.cooldown_until for h in choices) - now)
+        wait = math.ceil(self.wait_seconds(keys))
+        if wait > 0 and keys and self.daily_exhausted(keys):
+            return (
+                "Every configured Gemini key has used its daily quota. Quotas reset at midnight Pacific time, "
+                f"in about {math.ceil(wait / 60)} minutes. Your saved work is kept; retry after the reset."
+            )
         if wait > 0:
             return f"Gemini models are temporarily unavailable. The next retry window opens in {wait} seconds."
         return "Gemini did not complete this request. Please retry to resume generation."
@@ -223,6 +389,7 @@ class Router:
             delay = None
             try:
                 attempt = 0
+                switches = 0
                 while attempt < 2:
                     attempt += 1
                     r = await post(base, model, key, payload)
@@ -265,18 +432,16 @@ class Router:
                     if code == 403:
                         log.error("Check API key and billing permissions for %s", model)
                     if key_specific(r):
-                        wait = rate_limit_delay(r) if code == 429 else 3600
-                        self.key_cooldown[(model, fingerprint(key))] = time.monotonic() + wait
-                        log.warning("Gemini key %s paused for %s for %.0f s", fingerprint(key), model, wait)
+                        self.pause_key(model, key, r, single_gateway=len(gateways) == 1)
+                        switches += 1
                         remaining = self.ready_keys(model, ready, time.monotonic())
-                        if remaining:
+                        if remaining and switches <= MAX_KEY_SWITCHES:
                             key = remaining[0]
                             attempt = 0
                             continue
                         delay = max(
                             0.0,
-                            min(self.key_cooldown.get((model, fingerprint(k)), 0) for k in keys)
-                            - time.monotonic(),
+                            min(self.key_ready_at(model, k) for k in keys) - time.monotonic(),
                         )
                     elif code == 404:
                         # A listed model may still be unavailable to this account.

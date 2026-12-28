@@ -292,6 +292,7 @@ def get_ai_provider_status() -> dict[str, Any]:
             else None
         ),
         "activeModel": active_model,
+        "geminiCapacity": router.capacity(gemini_keys) if has_gemini else None,
     }
 
 
@@ -911,10 +912,11 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                             )
                             continue
                     if resp is None:
+                        keys = _get_gemini_api_keys()
                         last_error = AIProviderError(
-                            router.availability_message(),
-                            "AI_HIGH_DEMAND",
-                            503,
+                            router.availability_message(keys),
+                            "AI_RATE_LIMIT" if router.daily_exhausted(keys) else "AI_HIGH_DEMAND",
+                            429 if router.daily_exhausted(keys) else 503,
                         )
                         continue
                     detail = _extract_upstream_error_detail(resp, used_key)
@@ -926,7 +928,7 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                         detail or "no detail",
                     )
                     if resp.status_code == 429:
-                        last_error = AIProviderError("Gemini rate limit reached. " + router.availability_message(),
+                        last_error = AIProviderError("Gemini rate limit reached. " + router.availability_message(_get_gemini_api_keys()),
                                                      "AI_RATE_LIMIT", 429)
                     elif resp.status_code == 403:
                         last_error = AIProviderError("Gemini denied access. The portal administrator needs to check permissions and billing.",
@@ -935,7 +937,7 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                         last_error = AIProviderError("Gemini rejected the request format. The portal administrator needs to check model settings.",
                                                      "AI_BAD_REQUEST", 502)
                     else:
-                        last_error = AIProviderError(router.availability_message(), "AI_UNAVAILABLE", 503)
+                        last_error = AIProviderError(router.availability_message(_get_gemini_api_keys()), "AI_UNAVAILABLE", 503)
                     continue
                 else:
                     resp, used_key = await _call_openai_resilient(
