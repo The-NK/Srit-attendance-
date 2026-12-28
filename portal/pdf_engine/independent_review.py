@@ -1667,6 +1667,12 @@ an empty list when it has no such figure."""
 # A stated figure further than this from the established value conflicts with the records.
 STATISTIC_TOLERANCE = 0.05
 _STATISTIC_YEAR = re.compile(r"\b(?:1[5-9]\d\d|20\d\d)(?:\s*[-–]\s*\d{2,4})?\b")
+_STATISTIC_PERIOD = re.compile(
+    _STATISTIC_YEAR.pattern
+    + r"|\b(?:early|mid|late)[- ]?(?:1[5-9]\d0|20\d0)s\b"
+    + r"|\b(?:1[5-9]\d0|20\d0)s\b",
+    re.I,
+)
 _ILLUSTRATIVE = re.compile(r"\b(?:illustrative|assum\w*|hypothetical|suppose|for example|e\.g\.)", re.I)
 
 
@@ -1945,7 +1951,7 @@ def unverified_national_figure(sentence, sources):
         r"food ?grains?|fertili[sz]er consumption)\b",
         sentence, re.I,
     )
-    if not _STATISTIC_YEAR.search(sentence) or not national:
+    if not _STATISTIC_PERIOD.search(sentence) or not national:
         return ""
     stated = _scaled_figures(sentence)
     if not stated:

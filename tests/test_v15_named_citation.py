@@ -159,6 +159,71 @@ def test_national_total_needs_an_official_passage():
     assert not any("not stated in a retrieved official source passage" in item["message"] for item in findings)
 
 
+def test_decade_national_total_needs_an_official_passage():
+    sentence = "India produced 12 million tonnes of tea in the mid-1980s [1]."
+    plan = {
+        "title": "Tea output in the hill districts",
+        "abstract": [],
+        "body": [
+            ["Output", "", [["h", "Output"], ["p", sentence]]],
+            ["Conclusion", "", [["h", "Conclusion"], ["p", "Tea output follows the recorded harvest."]]],
+        ],
+        "refs": [
+            "Menon (1988). Hill-district tea. https://doi.org/10.1234/tea",
+            "National Statistics Office (1988). Tea estimates. https://statistics.gov.in/tea",
+        ],
+    }
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["quantitative"],
+        "researchLedger": [
+            {
+                "citation": 1, "title": "Hill-district tea",
+                "url": "https://doi.org/10.1234/tea", "authors": ["Menon"], "year": 1988,
+                "passage": "Hill-district estates reported a smaller processed-tea harvest.",
+                "metadataStatus": "verified", "evidenceScope": "abstract only",
+            },
+            {
+                "citation": 2, "title": "Tea estimates",
+                "url": "https://statistics.gov.in/tea", "authors": ["National Statistics Office"],
+                "year": 1988, "passage": "The statistical note describes the tea districts and omits the harvest total.",
+                "metadataStatus": "verified", "evidenceScope": "abstract only",
+            },
+        ],
+    })
+    data = {"kind": "caseStudy", "input": "Tea output in the hill districts", "notes": ""}
+    _, sources, analysis = independent_review.source_evidence(plan, data)
+    findings = independent_review.deterministic(plan, data, sources, analysis)
+    assert any("not stated in a retrieved official source passage" in item["message"] for item in findings)
+
+    confirmed = dict(plan)
+    confirmed["body"] = [
+        ["Output", "", [["h", "Output"], ["p", "India produced 12 million tonnes of tea in the mid-1980s [2]."]]],
+        ["Conclusion", "", [["h", "Conclusion"], ["p", "Tea output follows the recorded harvest."]]],
+    ]
+    confirmed["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["quantitative"],
+        "researchLedger": [
+            {
+                "citation": 1, "title": "Hill-district tea",
+                "url": "https://doi.org/10.1234/tea", "authors": ["Menon"], "year": 1988,
+                "passage": "Hill-district estates reported a smaller processed-tea harvest.",
+                "metadataStatus": "verified", "evidenceScope": "abstract only",
+            },
+            {
+                "citation": 2, "title": "Tea estimates",
+                "url": "https://statistics.gov.in/tea", "authors": ["National Statistics Office"],
+                "year": 1988, "passage": "Official tea production was 12 million tonnes in the mid-1980s.",
+                "metadataStatus": "verified", "evidenceScope": "abstract only",
+            },
+        ],
+    })
+    _, sources, analysis = independent_review.source_evidence(confirmed, data)
+    findings = independent_review.deterministic(confirmed, data, sources, analysis)
+    assert not any("not stated in a retrieved official source passage" in item["message"] for item in findings)
+
+
 def test_ministry_figure_needs_an_official_citation():
     sentence = (
         "According to the Ministry of Agriculture, regional coffee yield was 21 million tonnes in 2019 [1]."
