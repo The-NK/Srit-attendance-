@@ -656,9 +656,7 @@ def deterministic(plan, d, sources, analysis):
             for p in analysis["paragraphs"]
         )
         table_missing = not any(
-            [[canonical(c) for c in row] for row in table]
-            == [[canonical(c) for c in row] for row in analysis["table"]["rows"]]
-            for table in tables
+            analysis_chain.matches_verified_table(table, analysis["table"]["rows"], kind) for table in tables
         )
         if (missing or table_missing) and inventory:
             section = next(iter(inventory.values()))
@@ -1573,11 +1571,7 @@ def protected_blocks(plan, analysis):
         for j, b in enumerate(blocks):
             if b[0] == "p" and display_notation(str(b[1])) in paragraphs:
                 protected.add(f"{group}.{j}")
-            elif b[0] == "table" and [
-                [display_notation(str(c)) for c in row] for row in b[1]
-            ] == [
-                [display_notation(str(c)) for c in row] for row in analysis["table"]["rows"]
-            ]:
+            elif b[0] == "table" and analysis_chain.matches_verified_table(b[1], analysis["table"]["rows"]):
                 protected.add(f"{group}.{j}")
             elif b[0] == "fig" and b[1] == "truss":
                 protected.add(f"{group}.{j}")

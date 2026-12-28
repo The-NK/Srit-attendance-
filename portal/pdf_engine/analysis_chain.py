@@ -903,6 +903,23 @@ def normalized_rows(rows):
     ]
 
 
+def matches_verified_table(rows, verified, kind=None):
+    """Accept the verified rows as solved or as the polisher typesets them (delta = ... as δ = ...)."""
+    from .quality_gate import check_clean
+
+    shown = normalized_rows(rows)
+    if shown == normalized_rows(verified):
+        return True
+
+    def polished(cell):
+        try:
+            return check_clean(cell, kind=kind)
+        except ValueError:
+            return cell
+
+    return shown == normalized_rows([[polished(cell) for cell in row] for row in verified])
+
+
 def validate_plan_tables(plan, result):
     """Reject malformed tables and missing or altered server-computed results."""
     from .report import Report
@@ -915,7 +932,7 @@ def validate_plan_tables(plan, result):
                 continue
             Report.table_widths(block[1], block[2] if len(block) > 2 else None)
             if result and len(block) > 3 and block[3] == result["table"]["title"]:
-                if normalized_rows(block[1]) != normalized_rows(result["table"]["rows"]):
+                if not matches_verified_table(block[1], result["table"]["rows"], plan.get("kind")):
                     raise ValueError("The verified analysis table was altered.")
                 found = True
     if result and not found:
