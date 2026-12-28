@@ -8,7 +8,7 @@ import re
 from .subject_review import registry, units
 
 _SYMBOL = re.compile(r"[A-Za-z][A-Za-z0-9]{0,9}")
-_FUNCTIONS = {"exp", "ln", "log", "log2", "log10", "sqrt", "sin", "cos", "tan", "abs"}
+_FUNCTIONS = {"exp", "ln", "log", "log2", "log10", "sqrt", "sin", "cos", "tan", "asin", "acos", "atan", "abs"}
 
 
 def fmt(value):
@@ -193,12 +193,17 @@ def evaluate(expression, values):
                 angle = a.to("rad").magnitude if a.dimensionality else dimensionless(a)
                 return getattr(math, name)(angle) * q.dimensionless
             x = dimensionless(a)
+            if name in ("asin", "acos", "atan"):
+                if name != "atan" and not -1 <= x <= 1:
+                    raise ValueError(f"{name} needs a dimensionless value between -1 and 1")
+                return getattr(math, name)(x) * q.radian
             return {
                 "exp": math.exp, "ln": math.log, "log": math.log,
                 "log2": math.log2, "log10": math.log10,
             }[name](x) * q.dimensionless
         raise ValueError(
-            "Unsupported operation in analysis. Use arithmetic and exp, ln, log2, log10, sqrt, sin, cos, tan or abs."
+            "Unsupported operation in analysis. Use arithmetic and exp, ln, log2, log10, sqrt, sin, cos, tan, "
+            "asin, acos, atan or abs."
         )
 
     try:
@@ -398,7 +403,7 @@ def solve_chain(spec):
         stated = _stated_arithmetic(expression, stated_values, unit) if factors else None
         if stated is not None and not math.isclose(stated, value, rel_tol=1e-6, abs_tol=1e-12):
             raise ValueError(
-                f"Step {symbol} multiplies or divides by the bare number {fmt(factors[0])} and is "
+                f"Step {symbol} multiplies or divides by the bare number {fmt(max(factors, key=abs))} and is "
                 f"also declared in '{label}', so the unit conversion is applied twice: the stated "
                 f"numbers give {fmt(stated)} but the units turn the result into {fmt(value)}. Give "
                 "each conversion factor as an input with its units (for example secYear = 31536000 "
@@ -486,6 +491,11 @@ def solve_chain(spec):
     from .quality_gate import check_inline_arithmetic
 
     exact = {r["symbol"]: r["value"] for r in input_rows + results}
+    # Degree-valued symbols keep their mark so a printed tan(18.2°) is not read as radians.
+    degrees = {
+        r["symbol"] for r in input_rows + results
+        if str(r["unit"]).strip().lower() in ("deg", "degree", "degrees", "°")
+    }
     # Once a value is printed with extra precision, every later substitution prints it the same way.
     raised = {}
 
@@ -502,6 +512,8 @@ def solve_chain(spec):
                 if "e" in value and 1e-4 <= abs(exact[name]) < 1e9:
                     from decimal import Decimal
                     value = format(Decimal(value), "f")
+            if name in degrees:
+                value += "°"
             return f"({value})" if value.startswith("-") else value
 
         return re.sub(r"\b[A-Za-z][A-Za-z0-9]*\b", value_text, expression)

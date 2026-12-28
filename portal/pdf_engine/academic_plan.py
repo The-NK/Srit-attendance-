@@ -156,7 +156,7 @@ Choose analysis according to the subject:
   Use only letters and digits in variable symbols, starting with a letter, at most ten characters (kDecay, not
   decayConstant). Use SI units; use "1" for dimensionless. Give conversion factors as inputs with units, never as
   bare numbers in a step whose declared unit converts (P * t declared in kWh, not P * t / 3600).
-  Expressions support + - * / ** parentheses and exp, ln, log2, log10, sqrt, sin, cos, tan, abs. Use at most five calculation steps.
+  Expressions support + - * / ** parentheses and exp, ln, log2, log10, sqrt, sin, cos, tan, asin, acos, atan (in rad), abs. Use at most five calculation steps.
   Later steps may refer to earlier step symbols. Use correct established formulas and realistic illustrative inputs.
   Preserve numerical values supplied by the student.   Optional checks are {"label":"...","left":"expression","right":"expression","relation":"="}
   for exact equalities such as conservation. For a limit, set relation to <, <=, > or >=.
@@ -564,6 +564,12 @@ def saved_plan_issue(plan, topic, disciplines):
     result = plan.get("analysis")
     if primary == "quantitative" and not proof and not result:
         return "The saved plan has no quantitative analysis."
+    spec = plan.get("analysisSpec")
+    if isinstance(spec, dict) and result:
+        try:
+            analysis_chain.solve(spec)
+        except ValueError as exc:
+            return "The saved analysis no longer passes the current checks: " + str(exc)
     if (
         isinstance(result, dict) and result.get("type") == "chain" and not proof
         and needs_comparison(topic, disciplines) and not analysis_chain.has_comparison(result)
