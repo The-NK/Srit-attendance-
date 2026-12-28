@@ -206,7 +206,22 @@ def _matches(text):
     return scores
 
 
+_CALCULATION_REQUEST = re.compile(r"\b(?:compute|calculate|work out|determine)\b", re.I)
+
+
 def classify(topic, course="", branch="", notes=""):
+    """Classify from the subject; notes that ask for a calculation from supplied figures add quantitative work."""
+    disciplines, basis = _classify(topic, course, branch, notes)
+    if (
+        _CALCULATION_REQUEST.search(notes or "")
+        and len(re.findall(r"\d+(?:\.\d+)?", notes or "")) >= 2
+        and disciplines[:1] in ([], ["interpretive"])
+    ):
+        return ["quantitative"] + disciplines[:1], basis if disciplines else "notes"
+    return disciplines, basis
+
+
+def _classify(topic, course="", branch="", notes=""):
     """Classify from the subject first; course and department resolve unfamiliar titles."""
     topic = topic or ""
     scores = _matches(topic)

@@ -1792,7 +1792,9 @@ async def _render_impl(
                         if not saved_contract:
                             raise ValueError("The saved evidence signature is no longer valid.")
                         validate_plan_tables(saved_plan, saved_plan["academicPlan"].get("analysis"))
-                        from .pdf_engine.academic_plan import saved_plan_issue, screening_issue, stale_analysis_issue
+                        from .pdf_engine.academic_plan import (
+                            classification_issue, saved_plan_issue, screening_issue, stale_analysis_issue,
+                        )
 
                         from .pdf_engine.planner import repeated_chapter_title, saved_text_issue
 
@@ -1804,7 +1806,13 @@ async def _render_impl(
                         stale_issue = stale_analysis_issue(saved_plan["academicPlan"], saved_contract) or saved_plan_issue(
                             saved_plan["academicPlan"], d["input"],
                             saved_plan["academicPlan"].get("disciplines") or [],
-                        ) or screening_issue(saved_plan["academicPlan"])
+                        ) or screening_issue(saved_plan["academicPlan"]) or classification_issue(
+                            saved_plan["academicPlan"],
+                            saved_evidence.classify(
+                                d["input"], str(d.get("course") or ""), str(d.get("branch") or ""),
+                                str(d.get("notes") or ""),
+                            )[0],
+                        )
                         if stale_issue:
                             raise ValueError(stale_issue)
                         saved_code = saved_plan["academicPlan"].get("code")

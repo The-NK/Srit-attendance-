@@ -689,6 +689,17 @@ def screening_issue(plan):
     return ""
 
 
+def classification_issue(plan, current):
+    """A saved plan must have been written for the subject's current classification."""
+    saved = list((plan or {}).get("disciplines") or []) if isinstance(plan, dict) else []
+    if current and list(current) != saved:
+        return (
+            f"The saved plan was written as {', '.join(saved) or 'unclassified'} work; the subject is now "
+            f"classified as {', '.join(current)}."
+        )
+    return ""
+
+
 def stale_analysis_issue(plan, contract):
     """A saved plan must print the analysis exactly as the current solver writes its signed specification."""
     spec = (contract or {}).get("analysisSpec")
