@@ -67,6 +67,22 @@ def test_range_is_converted_to_the_step_unit_and_judged_with_a_margin(low, high,
     assert bool(issue) is flagged
 
 
+def test_money_ranges_are_not_compared_because_chain_units_may_omit_the_currency():
+    spec = {
+        "type": "chain",
+        "assumptions": "A small rooftop photovoltaic system with no degradation.",
+        "inputs": {
+            "C": {"value": 150000, "unit": "1", "meaning": "installed cost"},
+            "E": {"value": 4380, "unit": "kWh/year", "meaning": "annual generation"},
+            "Y": {"value": 25, "unit": "year", "meaning": "service life"},
+        },
+        "steps": [{"symbol": "L", "label": "levelised cost of electricity", "expression": "C / (E * Y)",
+                   "unit": "1/kWh"}],
+    }
+    call, _ = scripted(ranged(0.03, 0.15, "1/kWh", symbol="L"))
+    assert asyncio.run(academic_plan.realism_issue(spec, "Rooftop solar economics", call)) == ""
+
+
 def test_formula_errors_are_reported_before_realism_is_asked():
     calls = []
 

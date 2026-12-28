@@ -531,13 +531,16 @@ a range only for an intrinsic characteristic of that kind of system that has a w
 its size, such as a natural period, frequency, efficiency, ratio, factor, speed, stress, strain, temperature,
 pressure or time constant. Return null bounds for a quantity that scales with the size, number or amount chosen
 (for example a force, mass, flow, power, energy, capacity, cost, area, count, or the resistance of one particular
-installation) and for any quantity without a well-known typical range. Never judge the formula or recompute values.
+installation), for money amounts, costs and prices, whose currency and price level vary, and for any quantity
+without a well-known typical range. Never judge the formula or recompute values.
 Return {"results":[{"symbol":"...","low":number or null,"high":number or null,"unit":"the unit of low and
 high","input":"the input that sets this value","reason":"the typical range and why, under 30 words"}]} with one
 result for every step."""
 
 # Only a value well outside the stated typical range is treated as an implausible input choice.
 REALISM_MARGIN = 1.5
+# Chain units may omit the currency, so a typical money range cannot be compared with the computed value.
+_MONETARY = re.compile(r"\b(?:costs?|prices?|tariffs?|fees?|revenues?|profits?|lcoe|npv|payback|budgets?)\b", re.I)
 
 
 async def realism_issue(spec, topic, call):
@@ -556,6 +559,7 @@ async def realism_issue(spec, topic, call):
         for s in spec.get("steps") or [] if isinstance(s, dict) and s.get("symbol") in values
     ]
     symbols = {s["symbol"] for s in steps}
+    monetary = {s["symbol"] for s in steps if _MONETARY.search(f"{s['symbol']} {s['label']}")}
 
     def bound(row, name):
         value = row.get(name)
@@ -587,7 +591,7 @@ async def realism_issue(spec, topic, call):
         issues = []
         for r in rows:
             symbol, low, high = r.get("symbol"), r.get("low"), r.get("high")
-            if symbol not in symbols or (low is None and high is None):
+            if symbol not in symbols or symbol in monetary or (low is None and high is None):
                 continue
             factor = scale(r)
             if not factor:
