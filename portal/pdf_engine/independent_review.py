@@ -1042,6 +1042,11 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                 block = str(claim.get("block") or "")
                 text = claim.get("claim")
                 basis = claim.get("basis")
+                basis = basis.strip().lower() if isinstance(basis, str) else basis
+                if basis in (None, "") and claim.get("citation") not in (None, ""):
+                    # The prompt defines every cited statement as published; that basis carries
+                    # the strictest source and quotation checks.
+                    basis = "published"
                 # Accept a prefixed identifier only when its exact identifier exists in this section.
                 def statement_id(value):
                     if not isinstance(value, str):
