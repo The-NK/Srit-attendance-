@@ -1494,7 +1494,7 @@ async def technical_findings(plan, d, call, protected=frozenset(), analysis=None
     )
     findings = []
     for block, verdict in verdicts.items():
-        if verdict.get("correct") is not False:
+        if verdict.get("correct") is not False or _retracted(str(verdict.get("reason") or "")):
             continue
         excerpt = verdict.get("evidence") or ""
         if not excerpt or _norm(excerpt) not in _norm(statements[block]):
@@ -1536,7 +1536,7 @@ async def absolute_claim_findings(plan, d, call, statements, owner, job):
             ABSOLUTE_PROMPT, candidates, call, saved_key, job, extra=dict(title=plan.get("title")),
         )
         for item, verdict in verdicts.items():
-            if verdict.get("correct") is False:
+            if verdict.get("correct") is False and not _retracted(str(verdict.get("reason") or "")):
                 flagged.setdefault(item, verdict)
     findings = []
     for item, verdict in flagged.items():

@@ -33,6 +33,29 @@ def test_review_with_a_retracted_finding_is_sent_back():
     assert any("concludes that the statement is correct" in e for e in errors)
 
 
+def test_technical_verdict_that_retracts_itself_is_not_a_finding():
+    import asyncio
+
+    from portal.pdf_engine import independent_review
+    from tests.test_v15_academic import D, report_plan
+
+    plan = report_plan()
+
+    async def call(prompt, payload):
+        reason = (
+            "Doubling L doubles M, which is mathematically correct. Is there an error? "
+            "The statement is actually technically correct."
+        )
+        return {"results": [
+            dict(id=s["id"], correct=False, evidence=s["text"], reason=reason if i == 0 else "The rate is wrong.")
+            for i, s in enumerate(payload["statements"])
+        ]}
+
+    findings = asyncio.run(independent_review.technical_findings(plan, D, call))
+    assert len(findings) == 2
+    assert all(f["message"] == "The rate is wrong." for f in findings)
+
+
 @pytest.mark.parametrize("message", [
     "The small-angle formula is valid only below about 10 degrees, so the claim is overstated.",
     "The derivation is correct, but the cited source does not report this value.",
