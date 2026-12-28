@@ -1229,6 +1229,41 @@ def validate_plan_tables(plan, result):
         raise ValueError("The verified analysis table is missing.")
 
 
+def align_unit_rows(plan, result):
+    """State the verified analysis's unit in the units table when the writer gave the same quantity
+    another scale (F in kN for a calculation in N); rows for other quantities are left unchanged."""
+    from .display_consistency import display_notation
+    from .quality_gate import _BACKSLASH_TOKENS
+
+    if not isinstance(result, dict) or result.get("type") != "chain" or not isinstance(plan.get("units"), list):
+        return
+    greek = {name: glyph for name, glyph in _BACKSLASH_TOKENS if name.isalpha() and len(glyph) == 1 and glyph.isalpha()}
+    declared = {}
+    for row in list(result.get("inputs") or []) + list(result.get("steps") or []):
+        try:
+            unit, label = _unit(row["unit"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        symbol = str(row["symbol"])
+        declared.setdefault(display_notation(greek.get(symbol, symbol)).strip(), (unit, display_unit(label)))
+    for i, row in enumerate(plan["units"]):
+        if not isinstance(row, (list, tuple)) or len(row) != 3 or not isinstance(row[1], str):
+            continue
+        match = declared.get(display_notation(str(row[0])).strip())
+        if not match or match[1] == row[1].strip():
+            continue
+        stated = row[1].replace("⁻¹", "^-1").replace("⁻²", "^-2")
+        stated = stated.replace("⁴", "^4").replace("⁵", "^5").replace("⁶", "^6")
+        try:
+            stated, _ = _unit(stated)
+        except ValueError:
+            continue
+        if stated != match[0] and stated.dimensionality == match[0].dimensionality:
+            updated = list(row)
+            updated[1] = match[1]
+            plan["units"][i] = tuple(updated) if isinstance(row, tuple) else updated
+
+
 _COMPARISON_LABEL = re.compile(
     r"\b(?:sensitivity|compar\w*|ratio|relative|reduction|saving|improvement|alternative|baseline|"
     r"revised|doubled|halved|thicker|thinner|versus|vs)\b",
