@@ -1471,7 +1471,8 @@ _ATTRIBUTION_CAUSE = re.compile(
     r"|(?:through|by)\s+(?:the\s+)?(?:selection|calibration|choice|tuning|adjustment)\s+of\s+"
     r"(?:appropriate\s+|suitable\s+)?(?P<cause2>[^,.;:]{3,60})"
     r"|(?:depends on|determined by|controlled by|set by|governed by)\s+(?P<cause3>[^,.;:]{3,60})"
-    r"|(?:calibrating|selecting|choosing|tuning)\s+(?P<cause4>[^,.;:]{3,40})",
+    r"|(?:calibrating|selecting|choosing|tuning)\s+(?P<cause4>[^,.;:]{3,40})"
+    r"|(?P<cause5>.{3,140}?)\s+(?:in turn\s+)?informs\b",
     re.I,
 )
 
@@ -1521,11 +1522,18 @@ def unsupported_attribution(sentence, result):
         return None
     causes = []
     for match in _ATTRIBUTION_CAUSE.finditer(sentence):
-        phrase = next((match.group(name) for name in ("cause1", "cause2", "cause3", "cause4") if match.group(name)), "")
-        phrase = re.split(r"\b(?:to|for|and|so|which|that)\b", phrase, maxsplit=1)[0]
+        phrase = next((match.group(name) for name in ("cause1", "cause2", "cause3", "cause4", "cause5") if match.group(name)), "")
+        # An "informs" clause can name every input that precedes the verb, including after "which".
+        if match.group("cause5"):
+            phrase = re.split(r"[.;:]", match.group("cause5"))[-1]
+        else:
+            phrase = re.split(r"\b(?:to|for|and|so|which|that)\b", phrase, maxsplit=1)[0]
         matched = _matched_rows(re.findall(r"[A-Za-z]+", phrase), inputs, "meaning")
-        if len(matched) == 1 and matched[0] not in causes:
-            causes.append(matched[0])
+        if not matched and match.group("cause5"):
+            matched = _rows_in_text(phrase, inputs, "meaning")
+        for row in matched:
+            if row not in causes:
+                causes.append(row)
     if not causes:
         return None
     targets = _rows_in_text(sentence, steps, "label")

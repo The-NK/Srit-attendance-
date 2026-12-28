@@ -82,6 +82,9 @@ def test_hedged_parameter_claims_follow_the_verified_chain(sentence, expected):
     ("The isolation period confirms the effectiveness of calibrating the mount stiffness.", None),
     ("The transmitted force depends on the platform mass.", None),
     ("The transmitted force does not depend on the mount stiffness.", None),
+    ("The isolation period is calculated from mount stiffness and platform mass, which in turn informs the transmitted force.",
+     "does not depend"),
+    ("The platform mass informs the transmitted force.", None),
 ])
 def test_attributed_results_follow_the_verified_chain(sentence, expected):
     message = analysis_chain.unsupported_attribution(sentence, analysis_chain.solve(SHAKER))
