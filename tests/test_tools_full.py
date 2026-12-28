@@ -603,8 +603,10 @@ def test_gemini_three_keys_429_falls_back_to_next_model(monkeypatch):
     monkeypatch.setattr(ai_mod, "_post_gemini_generate", fake_post)
     out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
     assert out == {"fallbackModel": "gemini-3.8-flash"}
-    # 429 opens the model breaker regardless of available sibling keys.
-    assert [m for _,m in attempts] == ["gemini-helium", "gemini-3.8-flash"]
+    # Each key is tried once on the exhausted model, then the model's breaker opens.
+    assert [m for _,m in attempts] == ["gemini-helium"] * 3 + ["gemini-3.8-flash"]
+    assert len({k for k, m in attempts if m == "gemini-helium"}) == 3
+    assert not ai_mod.router.health["gemini-helium"].healthy
 
 
 def test_cross_provider_failover_gemini_503_to_openai(monkeypatch):

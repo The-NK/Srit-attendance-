@@ -1,4 +1,4 @@
-import asyncio, copy, logging, math, re, time
+import asyncio, copy, hashlib, logging, math, re, time
 from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
 import httpx
@@ -55,6 +55,16 @@ def rate_limit_delay(response):
     return 45
 
 
+def fingerprint(key):
+    return hashlib.sha256(key.encode("utf-8")).hexdigest()[:8]
+
+
+def key_specific(response):
+    """Quota and credential rejections belong to one key's project, not the model."""
+    code = response.status_code
+    return code in (401, 403, 429) or (code == 400 and "api key not valid" in response.text.lower())
+
+
 def error(response, key):
     try:
         obj = response.json()["error"]
@@ -62,8 +72,9 @@ def error(response, key):
     except (ValueError, KeyError, TypeError, AttributeError):
         status, message = "unknown", "missing JSON error"
     log.warning(
-        "Gemini HTTP %s status=%s message=%s",
+        "Gemini HTTP %s key=%s status=%s message=%s",
         response.status_code,
+        fingerprint(key),
         str(status).replace(key, "***"),
         str(message).replace(key, "***"),
     )
@@ -93,6 +104,11 @@ class Router:
         self.expires = 0
         self.gateway = None
         self.recent_failures = {}
+        # (model, key fingerprint) -> monotonic time when that key may be used again.
+        self.key_cooldown = {}
+
+    def ready_keys(self, model, keys, now):
+        return [k for k in keys if self.key_cooldown.get((model, fingerprint(k)), 0) <= now]
 
     async def discover(self, base, key):
         if time.monotonic() < self.expires:
@@ -189,9 +205,14 @@ class Router:
             h = self.health[model]
             if h.probing or h.cooldown_until > time.monotonic():
                 continue
+            ready = self.ready_keys(model, keys, time.monotonic())
+            if not ready:
+                continue
             if count >= 3:
                 break
-            key = keys[attempts % len(keys)]
+            start = attempts % len(ready)
+            ready = ready[start:] + ready[:start]
+            key = ready[0]
             attempts += 1
             gw, base = route
             count += 1
@@ -201,7 +222,9 @@ class Router:
             continue_to_next = False
             delay = None
             try:
-                for attempt in range(2):
+                attempt = 0
+                while attempt < 2:
+                    attempt += 1
                     r = await post(base, model, key, payload)
                     last = (r, gw, model, key)
                     code = r.status_code
@@ -231,7 +254,7 @@ class Router:
                             if fixed == payload:
                                 fixed = sanitize(model, payload)
                         if (
-                            not attempt
+                            attempt == 1
                             and fixed != payload
                             and not probe
                             and "api key not valid" not in r.text.lower()
@@ -241,9 +264,20 @@ class Router:
                         log.warning("Check payload configuration for %s", model)
                     if code == 403:
                         log.error("Check API key and billing permissions for %s", model)
-                        delay = 3600
-                    elif code == 429:
-                        delay = rate_limit_delay(r)
+                    if key_specific(r):
+                        wait = rate_limit_delay(r) if code == 429 else 3600
+                        self.key_cooldown[(model, fingerprint(key))] = time.monotonic() + wait
+                        log.warning("Gemini key %s paused for %s for %.0f s", fingerprint(key), model, wait)
+                        remaining = self.ready_keys(model, ready, time.monotonic())
+                        if remaining:
+                            key = remaining[0]
+                            attempt = 0
+                            continue
+                        delay = max(
+                            0.0,
+                            min(self.key_cooldown.get((model, fingerprint(k)), 0) for k in keys)
+                            - time.monotonic(),
+                        )
                     elif code == 404:
                         # A listed model may still be unavailable to this account.
                         self.allowed.discard(model)
