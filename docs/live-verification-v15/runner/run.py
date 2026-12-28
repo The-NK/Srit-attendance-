@@ -18,12 +18,21 @@ if not os.environ.get("PORTAL_SESSION_SECRET") and not os.environ.get("ADMIN_SEC
         _secret_file.write_text(secrets.token_hex(32), encoding="utf8")
     os.environ["PORTAL_SESSION_SECRET"] = _secret_file.read_text(encoding="utf8").strip()
 key = os.environ.get("GEMINI_API_KEY", "")
+KEY_LABELS = {}
+for _name in ("GEMINI_API_KEY", "GOOGLE_API_KEY", *(f"GEMINI_API_KEY_{i}" for i in range(1, 11))):
+    _value = os.environ.get(_name, "").strip()
+    if _value and _value not in KEY_LABELS:
+        KEY_LABELS[_value] = _name
+
+def redact(text):
+    for secret in KEY_LABELS:
+        text = text.replace(secret, "[REDACTED]")
+    return text
 
 class Redact(logging.Filter):
     def filter(self, record):
-        if key:
-            record.msg = record.getMessage().replace(key, "[REDACTED]")
-            record.args = ()
+        record.msg = redact(record.getMessage())
+        record.args = ()
         return True
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s",
@@ -41,7 +50,7 @@ async def traced_gemini(client, base_url, model, api_key, body):
     kind = "search" if body.get("tools") else "text"
     try:
         r = await original_post_gemini(client, base_url, model, api_key, body)
-        print(f"API {time.strftime('%H:%M:%S')} {model} {kind} {r.status_code} {time.time()-started:.1f}s", flush=True)
+        print(f"API {time.strftime('%H:%M:%S')} {model} {kind} {r.status_code} {time.time()-started:.1f}s {KEY_LABELS.get(api_key, 'unlabelled')}", flush=True)
         if r.status_code == 200 and kind == "text":
             try:
                 system = body.get("systemInstruction") or body.get("system_instruction") or {}
@@ -49,7 +58,7 @@ async def traced_gemini(client, base_url, model, api_key, body):
                 text = ai_provider._extract_gemini_text(r.json())
                 record = dict(time=time.strftime("%H:%M:%S"), model=model, seconds=round(time.time()-started,2), prompt=prompt, response=text)
                 line=json.dumps(record,ensure_ascii=False)
-                if key: line=line.replace(key,"[REDACTED]")
+                line=redact(line)
                 with (root/"model-responses.jsonl").open("a",encoding="utf8") as f: f.write(line+"\n")
             except Exception as exc:
                 print("trace error",type(exc).__name__,flush=True)
@@ -59,12 +68,12 @@ async def traced_gemini(client, base_url, model, api_key, body):
                 if not ai_provider._valid_gemini_object(r):
                     text = ai_provider._extract_gemini_text(r.json())
                     with (root / "invalid-responses.txt").open("a", encoding="utf-8") as f:
-                        f.write(f"\n=== {model} {c.get('finishReason')} ===\n" + text.replace(key, "[REDACTED]") + "\n")
+                        f.write(f"\n=== {model} {c.get('finishReason')} ===\n" + redact(text) + "\n")
             except Exception:
                 pass
         return r
     except BaseException as e:
-        print(f"API {time.strftime('%H:%M:%S')} {model} {kind} {type(e).__name__} {time.time()-started:.1f}s", flush=True)
+        print(f"API {time.strftime('%H:%M:%S')} {model} {kind} {type(e).__name__} {time.time()-started:.1f}s {KEY_LABELS.get(api_key, 'unlabelled')}", flush=True)
         raise
 ai_provider._post_gemini_generate = traced_gemini
 
@@ -161,8 +170,7 @@ def post(self, url, *args, **kwargs):
         except Exception:
             data = {"text": r.text}
         text = json.dumps({"status": r.status_code, "seconds": round(time.time()-started,2), "response": data}, indent=2, ensure_ascii=False)
-        if key:
-            text = text.replace(key, "[REDACTED]")
+        text = redact(text)
         (root / f"{name}-response.json").write_text(text, encoding="utf-8")
         print("RENDER", name, r.status_code, round(time.time()-started,2), flush=True)
     return r
@@ -184,8 +192,7 @@ for case in cases:
     except BaseException as e:
         failed.append(case)
         msg = traceback.format_exc()
-        if key:
-            msg = msg.replace(key, "[REDACTED]")
+        msg = redact(msg)
         print(msg, flush=True)
         (out/"error.txt").write_text(msg, encoding="utf-8")
     finally:
