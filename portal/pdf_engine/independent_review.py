@@ -184,6 +184,22 @@ _UNSUPPORTED_REVIEW = re.compile(
     r"(?:presented|provided|shown|given)\b",
     re.I,
 )
+# A finding whose closing sentence concludes that the statement is correct reports no defect.
+_RETRACTED_FINDING = re.compile(
+    r"^(?!.*\b(?:not|but|however|although|only|partly|partially|except|unless|while|whereas|"
+    r"incorrect|inaccurate|unsupported|misleading)\b).*"
+    r"(?:\b(?:is|are|was|remains)\s+(?:actually\s+|therefore\s+|thus\s+|indeed\s+|in fact\s+)?"
+    r"(?:technically\s+|mathematically\s+|factually\s+|physically\s+)?(?:correct|accurate|valid)"
+    r"|\bthere is no (?:error|defect|issue)|\bno (?:error|defect|issue) (?:exists|here))[.!]?\s*$",
+    re.I,
+)
+
+
+def _retracted(message):
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+", message.strip()) if s]
+    return bool(sentences) and bool(_RETRACTED_FINDING.search(sentences[-1]))
+
+
 _COMPARATIVE_CLAIM = re.compile(
     r"\b(?:sensitivity|parametric)\s+(?:analysis|study|studies|calculations?|results?)\s+"
     r"(?:indicates?|shows?|demonstrates?|reveals?|confirms?|establish(?:es)?|suggests?)\b"
@@ -1081,6 +1097,11 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     raise ValueError("finding has no explanation")
                 if not isinstance(proof, str) or not proof.strip():
                     raise ValueError("finding has no evidence")
+                if _retracted(message):
+                    raise ValueError(
+                        f"the finding for {block} concludes that the statement is correct; "
+                        "report only defects and omit findings you conclude are correct"
+                    )
                 severity = f["severity"]
                 category = str(f.get("category") or "academic content")
                 if severity == "minor" and _UNSUPPORTED_REVIEW.search(message):
@@ -1724,8 +1745,12 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None):
 
     for attempt in range(max_repairs + 1):
         local = deterministic(working, d, sources, analysis)
-        # Apply the same severity rule to reviews saved before this check was added.
+        # Apply the same severity and retraction rules to reviews saved before these checks were added.
         for reviewed in reviews.values():
+            kept = [f for f in reviewed["findings"] if not _retracted(f["message"])]
+            if len(kept) != len(reviewed["findings"]):
+                reviewed["findings"] = kept
+                reviewed["verdict"] = "fail" if any(f["severity"] in BLOCKING for f in kept) else "pass"
             for finding in reviewed["findings"]:
                 if finding["severity"] == "minor" and _UNSUPPORTED_REVIEW.search(finding["message"]):
                     finding["severity"] = "major"
