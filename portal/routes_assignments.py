@@ -1929,8 +1929,15 @@ async def _render_impl(
             if under_85:
                 plan_snapshot = copy.deepcopy(plan)
                 batch_u85 = sorted(under_85)[:4]
+                style_fills: dict[int, list[float]] = {}
+                for st_qa in qa_by_style.values():
+                    for pg_key, pct in (st_qa.get("fill") or {}).items():
+                        style_fills.setdefault(int(pg_key), []).append(float(pct) / 100)
                 _emit("Step 4/4: Polishing body pages toward 88–95% utilization…", 94)
-                repaired_u85 = await repair_density_async(d["kind"], plan, batch_u85, d["pages"])
+                repaired_u85 = await repair_density_async(
+                    d["kind"], plan, batch_u85, d["pages"],
+                    fills={pg: (min(v), max(v)) for pg, v in style_fills.items() if pg in batch_u85},
+                )
                 density_repairs += 1
                 if repaired_u85:
                     try:

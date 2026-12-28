@@ -46,6 +46,32 @@ def test_page_is_left_unchanged_when_the_correction_also_fails():
     assert draft == plan()
 
 
+def test_target_is_sized_from_the_fill_of_every_style():
+    draft = plan()
+    calls = AsyncMock(return_value=reply(ORIGINAL + " The gauge is read daily."))
+    with patch("portal.pdf_engine.planner.provider_call", new=calls):
+        assert asyncio.run(repair_density_async("caseStudy", draft, [2], 9, fills={2: (0.84, 0.86)}))
+    words = len(ORIGINAL.split())
+    assert calls.await_args.args[1]["pages"][0]["targetWords"] == f"{int(words * 0.89 / 0.84)}-{int(words * 0.95 / 0.86)}"
+    assert draft["body"][0][2][0][1].endswith("The gauge is read daily.")
+
+
+def test_near_threshold_expansion_that_would_overfill_another_style_is_rejected():
+    draft = plan()
+    calls = AsyncMock(return_value=reply(ORIGINAL + ADDITION))
+    with patch("portal.pdf_engine.planner.provider_call", new=calls):
+        assert not asyncio.run(repair_density_async("caseStudy", draft, [2], 9, fills={2: (0.84, 0.86)}))
+    assert calls.await_count == 2 and draft == plan()
+
+
+def test_page_that_no_common_text_can_fit_is_not_sent():
+    draft = plan()
+    calls = AsyncMock(return_value=reply(ORIGINAL + ADDITION))
+    with patch("portal.pdf_engine.planner.provider_call", new=calls):
+        assert not asyncio.run(repair_density_async("caseStudy", draft, [2], 9, fills={2: (0.833, 0.92)}))
+    assert calls.await_count == 0 and draft == plan()
+
+
 def test_accepted_first_expansion_makes_one_call():
     draft = plan()
     calls = AsyncMock(return_value=reply(ORIGINAL + ADDITION))
