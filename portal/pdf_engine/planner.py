@@ -452,7 +452,7 @@ def _parse_optional_table(tbl):
             raise ValueError("Empty table cell object.")
         return str(cell if cell is not None else "")
 
-    title_clean = check_complete_phrase(clean(tbl["title"]), "table title")
+    title_clean = check_complete_phrase(clean(_unnumbered(tbl["title"])), "table title")
     cleaned_rows = [
         [check_complete_phrase(clean(_cell_text(c)), "table header" if r_i == 0 else "table cell") for c in row]
         for r_i, row in enumerate(rows)
@@ -493,6 +493,14 @@ def _resolve_named_or_zero_based(raw_ep: Any, items: list[dict[str, Any]], role:
     raise ValueError(f"Invalid {kind_name.lower()} endpoint {raw_ep!r} on edge {idx} ({role}).")
 
 
+_SELF_NUMBER = re.compile(r"^\s*(?:Figure|Fig\.?|Table|Chart|Diagram)\s*\d+[A-Za-z]?\s*[.:)\u2013\u2014-]\s*", re.I)
+
+
+def _unnumbered(text):
+    """The renderer numbers captions and table titles, so a number the writer supplied is dropped."""
+    return _SELF_NUMBER.sub("", text, count=1) if isinstance(text, str) else text
+
+
 def _parse_diagram_unchecked(page, expected_type, k, group_z, fallback_labels=None):
     """Normalize structured input without deleting malformed rows or inventing labels."""
 
@@ -514,7 +522,7 @@ def _parse_diagram_unchecked(page, expected_type, k, group_z, fallback_labels=No
         raise ValueError(f"Figure contract requires {expected_type}.")
     diag = dict(diag)
     title = label(diag.get("title"))
-    caption = label(page.get("caption"), diag.get("caption"), page.get("figureCaption"), title)
+    caption = _unnumbered(label(page.get("caption"), diag.get("caption"), page.get("figureCaption"), title))
     if not caption:
         raise ValueError("Missing figure caption. Supply a sentence explaining the diagram.")
     caption = ensure_sentence(phrase(caption))
