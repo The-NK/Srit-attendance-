@@ -197,6 +197,8 @@ def _expand_fixture(payload):
 
 
 async def _mock_ai_provider(instruction, payload, search=False):
+    if instruction.startswith("TECHNICAL CORRECTNESS CHECK"):
+        return {"results": [dict(id=s["id"], correct=True) for s in payload["statements"]]}
     if isinstance(payload, dict) and payload.get("pages") and "page" in payload["pages"][0]:
         return _expand_fixture(payload)
     assert "TEST01" not in json.dumps(payload)

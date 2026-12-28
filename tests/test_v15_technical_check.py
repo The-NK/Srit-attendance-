@@ -1,0 +1,116 @@
+"""A dedicated technical-correctness check feeds incorrect claims into the targeted repair loop."""
+
+import asyncio
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+
+from portal.pdf_engine import academic_plan, checkpoints, independent_review
+from tests.test_v15_academic import D, passing_review, report_plan
+
+WRONG = "Because movable metal type wore out after a single impression, every printed page required newly cast letters."
+FIXED = "Movable metal type could be reused for many impressions, and printers recast only worn or damaged letters."
+
+
+def checker(flag=lambda text: "single impression" in text, sent=None):
+    def answer(payload):
+        if sent is not None:
+            sent.append([s["id"] for s in payload["statements"]])
+        return {"results": [
+            dict(id=s["id"], correct=not flag(s["text"]),
+                 evidence="wore out after a single impression" if flag(s["text"]) else "",
+                 reason="Metal type was reused for many impressions." if flag(s["text"]) else "")
+            for s in payload["statements"]
+        ]}
+    return answer
+
+
+def test_prompt_leaves_numbers_to_the_server_checks():
+    prompt = " ".join(independent_review.TECHNICAL_PROMPT.split())
+    assert "treat stated numerical values and arithmetic as correct and never recompute them" in prompt
+    assert "Do not judge citations" in prompt
+
+
+def test_incorrect_claim_becomes_major_finding_and_is_repaired():
+    plan = report_plan()
+    plan["body"][1][2][1][1] = WRONG
+    repairs = []
+    technical = checker()
+
+    async def call(prompt, payload):
+        if prompt == independent_review.TECHNICAL_PROMPT:
+            return technical(payload)
+        if prompt == independent_review.REPAIR_PROMPT:
+            repairs.append(payload)
+            return {"changes": {"2.1": FIXED}}
+        return passing_review(payload)
+
+    with patch.object(independent_review, "validate_content", side_effect=lambda p, d: p):
+        result, review = asyncio.run(independent_review.enforce(plan, D, call))
+    assert review["status"] == "passed"
+    assert result["body"][1][2][1][1] == FIXED
+    [finding] = repairs[0]["findings"]
+    assert (finding["block"], finding["category"], finding["severity"]) == ("2.1", "technical error", "major")
+    assert finding["evidence"] == "wore out after a single impression"
+    assert review["history"][0]["findings"][0]["message"] == "Metal type was reused for many impressions."
+
+
+def test_unrepaired_technical_error_is_never_accepted():
+    plan = report_plan()
+    plan["body"][1][2][1][1] = WRONG
+    technical = checker()
+
+    async def call(prompt, payload):
+        if prompt == independent_review.TECHNICAL_PROMPT:
+            return technical(payload)
+        if prompt == independent_review.REPAIR_PROMPT:
+            return {"changes": {}}
+        return passing_review(payload)
+
+    with pytest.raises(academic_plan.RecoverableAcademicError):
+        asyncio.run(independent_review.enforce(plan, D, call))
+
+
+def test_incomplete_technical_answer_fails_closed():
+    async def call(prompt, payload):
+        if prompt == independent_review.TECHNICAL_PROMPT:
+            return {"results": [dict(id=payload["statements"][0]["id"], correct=True)]}
+        return passing_review(payload)
+
+    with pytest.raises(academic_plan.RecoverableAcademicError):
+        asyncio.run(independent_review.enforce(report_plan(), D, call))
+
+
+def test_server_verified_results_accompany_the_statements():
+    payloads = []
+
+    async def call(prompt, payload):
+        payloads.append(payload)
+        return passing_review(payload)
+
+    rows = [["Quantity", "Result"], ["Member force AB", "45 kN (tension)"]]
+    asyncio.run(independent_review.technical_findings(
+        report_plan(), D, call, analysis={"table": {"rows": rows}},
+    ))
+    assert payloads and all(p["verifiedResults"] == rows for p in payloads)
+
+
+def test_saved_verdicts_are_reused_and_short_statements_skipped():
+    plan = report_plan()
+    plan["body"][2][2][1][1] = "Evidence remains limited."
+    sent = []
+    technical = checker(sent=sent)
+
+    async def call(prompt, payload):
+        if prompt == independent_review.TECHNICAL_PROMPT:
+            return technical(payload)
+        return passing_review(payload)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        with patch("portal.db.get_db_path", return_value=str(Path(tmp) / "fixture.db")):
+            with checkpoints.scope("test-technical", {"topic": "printing"}):
+                asyncio.run(independent_review.enforce(plan, D, call))
+                asyncio.run(independent_review.enforce(plan, D, call))
+    assert sent == [["1.1", "2.1"]]

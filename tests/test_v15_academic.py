@@ -441,6 +441,8 @@ D = {"kind": "caseStudy", "input": "Printing and readership", "notes": ""}
 
 
 def passing_review(payload):
+    if "statements" in payload:
+        return {"results": [dict(id=s["id"], correct=True) for s in payload["statements"]]}
     reviews = {}
     for sid, section in payload["sections"].items():
         claims = []
@@ -467,7 +469,8 @@ class ReviewTests(unittest.TestCase):
 
         async def call(prompt, payload):
             self.assertNotIn("scorecard", payload)
-            self.assertIn("sources", payload)
+            if prompt != independent_review.TECHNICAL_PROMPT:
+                self.assertIn("sources", payload)
             return passing_review(payload)
 
         result, review = asyncio.run(independent_review.enforce(plan, D, call))
@@ -620,7 +623,8 @@ class ReviewTests(unittest.TestCase):
             if prompt.startswith("TARGETED ACADEMIC REPAIR"):
                 self.assertEqual(list(payload["blocks"]), ["2.1"])
                 return {"changes": {"2.1": original["body"][1][2][1][1]}}
-            reviewed.append(list(payload["sections"]))
+            if prompt != independent_review.TECHNICAL_PROMPT:
+                reviewed.append(list(payload["sections"]))
             return passing_review(payload)
 
         async def rerender(candidate):
