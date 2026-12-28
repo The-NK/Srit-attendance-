@@ -1,0 +1,2120 @@
+{
+  "b14-rooftop-solar-modern": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "8": 93.1,
+      "9": 90.9,
+      "10": 95.5,
+      "11": 96.6,
+      "12": 91.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 31.99,
+        "largest_internal_gap_pt": 131.6
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 74.43,
+        "band_coverage_pct": 46.91,
+        "largest_internal_gap_pt": 20.4
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 91.3,
+        "band_coverage_pct": 25.71,
+        "largest_internal_gap_pt": 153.2
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 25.65,
+        "largest_internal_gap_pt": 143.7
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 39.68,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 91.66,
+        "band_coverage_pct": 57.1,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 88.31,
+        "band_coverage_pct": 64.93,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 93.1,
+        "band_coverage_pct": 63.16,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 90.86,
+        "band_coverage_pct": 65.29,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 95.47,
+        "band_coverage_pct": 76.18,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 96.57,
+        "band_coverage_pct": 74.09,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 91.09,
+        "band_coverage_pct": 51.93,
+        "largest_internal_gap_pt": 25.8
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.0,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 11, 4.1 Operation: Model Operation: The unit 's' (seconds) is incorrect; Y=25 represents years. Correct to 25 years."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 13 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: laws.",
+            "Page 11, 4.1 Operation: Model Operation: The unit 's' (seconds) is incorrect; Y=25 represents years. Correct to 25 years."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "5 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.11,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 90.86,
+        "ordinary_body_avg_span_pct": 94.0,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 25.1,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [
+        {
+          "sectionId": "s4.0",
+          "page": 11,
+          "section": "4.1 Operation: Model Operation",
+          "block": "4.2",
+          "category": "notation error",
+          "severity": "minor",
+          "message": "The unit 's' (seconds) is incorrect; Y=25 represents years. Correct to 25 years.",
+          "evidence": "System lifespan converted to seconds reference 788400000s Y = 25 s"
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s2.7",
+              "page": 9,
+              "section": "2.4 Literature Review: Review of Methods",
+              "block": "2.8",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Kozlovas et al. [3] demonstrate that LiDAR-based GIS analysis provides precise technical potential estimates, offering a substantial improvement over average-profile estimations"
+            },
+            {
+              "sectionId": "s3.11",
+              "page": 10,
+              "section": "3.5 Analysis: Constraints and Checks",
+              "block": "3.12",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Source 2 studies SHP-PV hybrid systems in Ghana and does not support the specific operational constraint statement cited here.",
+              "evidence": "Operational constraints include seasonal solar availability and tariff stability, which can alter return on investment [2]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 11,
+              "section": "4.1 Operation: Model Operation",
+              "block": "4.2",
+              "category": "incorrect unit",
+              "severity": "major",
+              "message": "The variable Y represents years, but is labeled as seconds. 25 years is 788,400,000 seconds; assigning this unit incorrectly to a scalar variable is erroneous.",
+              "evidence": "System lifespan converted to seconds reference 788400000s Y = 25 s"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 11,
+              "section": "4.1 Operation: Model Operation",
+              "block": "4.3",
+              "category": "arithmetic error",
+              "severity": "critical",
+              "message": "The arithmetic 150000 / 109500 equals 1.36986...; however, the equation is missing the denominator component for discounting (Present Value), which is standard for LCOE calculation.",
+              "evidence": "LCOE = CapEx / (Eann \u00d7 25) = 150000 / (4380 \u00d7 25) = 1.3699 1/kWh"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 11,
+              "section": "4.1 Operation: Model Operation",
+              "block": "4.5",
+              "category": "repeated content",
+              "severity": "major",
+              "message": "The table provides no new information and is redundant.",
+              "evidence": "The entire table contents match block 4.3 calculations exactly."
+            }
+          ],
+          "ignoredRepairBlocks": [
+            "4.2",
+            "4.3",
+            "4.5"
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Overview is consistent with report objectives.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Rooftop solar photovoltaic (PV) systems represent a vital technological shift for small homes in Andhra Pradesh, offering a sustainable alternative to conventional grid electricity.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Definitions are standard.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "The Levelized Cost of Electricity (LCOE) serves as the primary metric for economic comparison, calculating the average net present cost of electricity generation over a system's lifespan.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Definitions are standard.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Essential components include photovoltaic modules, power inverters for DC-to-AC conversion, mounting structures for roof installation, and safety grid-interface equipment.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Applications are consistent with typical residential PV models.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Residential systems typically function via self-consumption models, where generated power offsets domestic demand directly.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Citation 2 is used as context for SDG 7; report text does not claim results from the source.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "Aligning with SDG 7, solar adoption promotes affordable and clean energy by reducing household electricity expenditures.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Attaining Sustainable Development Goal 7 (SDG7) requires reliable and affordable electricity"
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Literature survey is contextually relevant.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Current academic literature underscores the critical role of LCOE as a benchmark for assessing solar energy economic performance against thermal or central grid alternatives [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the levelized cost of electricity (LCOE) was calculated as 0.065 $/kWh"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Justification for study is clearly stated.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Broad regional studies often mask specific geographic variables critical to Andhra Pradesh.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Citations are correctly referenced.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Caglayan [1] reports an LCOE of 0.065 /kWh, establishing a high benchmark for economic efficiency.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the levelized cost of electricity (LCOE) was calculated as 0.065 $/kWh"
+            },
+            {
+              "block": "2.6",
+              "claim": "Salifu et al. [2] highlight that standalone solar is superior until specific tariff thresholds are reached, proving that policy-driven cost settings dictate adoption levels.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The central finding is that at the current bulk-supply tariff of GHS 0.921/kWh, standalone rooftop PV is the superior investment"
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Accurately represents the utility of LiDAR-based GIS analysis mentioned in the source.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Kozlovas et al. [3] discuss how LiDAR-based GIS analysis can be utilized to evaluate rooftop solar potential, which serves as a detailed alternative to average-profile estimations by accounting for building-specific topologies.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "LiDAR and photogrammetry data of building topologies, geographical information systems (GIS), digital maps for rooftop measurements, factual solar photovoltaic (PV) performance modeling, average profiles of solar PV systems"
+            }
+          ],
+          "findings": []
+        },
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a clear summary of the project scope, methodology, and results.",
+          "claims": [
+            {
+              "block": "0.4",
+              "claim": "System Capacity",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Annual Yield",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Efficiency",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Cost Metric",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Section defines the model architecture adequately. Claims and diagram semantics are logically consistent.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The structural model of a rooftop photovoltaic installation centers on the energy flow from solar irradiance to electrical output, integrated with economic amortization of capital expenditures. This architecture defines the transformation of raw environmental potential into usable grid-connected electricity.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Section describes the principal components of the architectural model accurately.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The system architecture identifies three principal components: the photovoltaic array, the grid interface, and the economic assessment module. These nodes represent hardware conversion, distribution management, and financial evaluation, respectively, forming a complete technical and fiscal feedback loop.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Formula and relationships are accurately stated according to analytical design.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "The system utilizes a directed data relationship where Cap represents the installed capacity in kW, PSH represents peak sun hours in h per day, and PR is the dimensionless performance ratio. These components determine annual energy production, which directly offsets grid-dependent expenditures.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.7",
+              "claim": "Eday = Cap \u00d7 PSH \u00d7 PR",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "Implementation steps for annual energy generation and LCOE are correctly established.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Implementation begins with calculating daily energy output, followed by annual aggregation over the project lifespan. By applying the capital expenditure (CapEx) against the lifetime cumulative energy output, the levelized cost of electricity (LCOE) provides a standardized metric for project viability.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.10",
+              "claim": "Eann = Eday \u00d7 365",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.11": {
+          "verdict": "pass",
+          "assessment": "This section provides a reasonable overview of operational constraints, although it is generic. The claims are consistent with the report's scope and model.",
+          "claims": [
+            {
+              "block": "3.12",
+              "claim": "Operational constraints include seasonal solar availability, which can impact generation performance and return on investment.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.12",
+              "claim": "Sensitivity to capital cost fluctuations remains a primary constraint, requiring rigorous modeling of fiscal scenarios to ensure the system remains competitive against existing grid-based electrical supply infrastructure.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "The concrete example accurately summarizes the numerical results from the mathematical model.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "For an illustrative 3 kW system, we define capacity as 3 kW and peak sun hours as 5 h with a performance ratio of 0.8. The model calculates a daily generation of 12 kWh, resulting in an annual total of 4,380 kWh. At a 25-year lifespan, this output results in an LCOE of 1.3699 per kWh.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Sensitivity analysis qualitatively describes tariff impact on payback periods correctly.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Sensitivity analysis indicates that variations in grid tariffs directly influence project savings. If the grid cost exceeds the LCOE, the installation provides immediate economic relief. When grid rates shift, the payback period must be recalibrated, demonstrating that system viability depends heavily on external utility price volatility and long-term infrastructure maintenance costs.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "Advantages and model limitations are clearly stated and consistent with project assumptions.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "The primary advantage is the decoupling of residential energy costs from utility price hikes through localized generation. However, the model is limited by its reliance on idealized average irradiance and does not account for micro-climatic shading or inverter degradation over time. Future validation should integrate high-resolution, time-variant irradiance measurements for greater accuracy.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the report's methodology and findings while acknowledging the inherent limitations of the proposed analytical framework.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This mini project demonstrates that rooftop solar PV systems represent a viable economic alternative to grid-based electricity for small residential homes in Andhra Pradesh.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "By providing a clear mathematical baseline for LCOE and energy output, the study quantifies the potential for cost savings for individual consumers.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Findings indicate that when the levelized cost remains below retail tariffs, the economic incentive for deployment is significant, supporting broader efforts to promote decentralized renewable energy generation across the state.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "Sensitivity assessments highlight the trade-offs between initial capital investment and long-term operational savings.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Practical limitations of this analysis reside in its reliance on generalized averages rather than empirical micro-site measurements.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Despite these limitations, the proposed framework offers a robust starting point for policymakers to evaluate the transition toward solar-integrated residential infrastructure.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Calculations are mathematically sound based on the defined inputs, although the lifespan variable unit is confusing (seconds vs years).",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Eday = Cap \u00d7 PSH \u00d7 PR = 3 \u00d7 5 \u00d7 0.8 = 12 kWh.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Eann = Eday \u00d7 365 = 12 \u00d7 365 = 4380 kWh.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "LCOE = CapEx / (Eann \u00d7 25) = 150000 / (4380 \u00d7 25) = 1.3699 1/kWh.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Savings = GridCost - LCOE = 7.5 - 1.3699 = 6.1301 1/kWh.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 11,
+              "section": "4.1 Operation: Model Operation",
+              "block": "4.2",
+              "category": "notation error",
+              "severity": "minor",
+              "message": "The unit 's' (seconds) is incorrect; Y=25 represents years. Correct to 25 years.",
+              "evidence": "System lifespan converted to seconds reference 788400000s Y = 25 s"
+            }
+          ]
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "The Technical and Economic Assessment of a Solar Rooftop Grid-Connected Photovoltaic System for a Dairy Farm",
+          "authors": [
+            "Caglayan"
+          ],
+          "year": 2023,
+          "doi": "10.3390/en16207043",
+          "url": "https://doi.org/10.3390/en16207043",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This study covers the technical and economic analysis of a grid-connected rooftop 216 kWp photovoltaic (PV) system to meet the average annual energy demand of 45,327 kWh of a dairy farm. According to the results of the analysis, an average of 326,819 kWh/year is received at the output of the panel arrays, while 294,838 kWh/year is supplied to the grid. The amount of energy to be received from the grid was found to be 25,013 kWh/year, and the performance ratio of the system was 0.808. The net present value (NPV) of the system was calculated as $36,463.39, and the levelized cost of electricity (LCOE) was calculated as 0.065 $/kWh. Considering that the annual electricity generation amount of the rooftop PV system evaluated within the scope of the study is 315,152 kWh, it is estimated that 127.419 tCO2 per year of emission release will be prevented annually with the installation of the system.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Techno-economic Assessment and Investment Conditions for a Hybrid Small Hydropower\u2013rooftop Solar Photovoltaic System in Ghana",
+          "authors": [
+            "salifu",
+            "Gyamfi",
+            "Peprah"
+          ],
+          "year": 2026,
+          "doi": "10.2139/ssrn.6988651",
+          "url": "https://doi.org/10.2139/ssrn.6988651",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Attaining Sustainable Development Goal 7 (SDG7) requires reliable and affordable electricity, yet Sub-Saharan Africa continues to face persistent challenges of access, cost and supply reliability. In Ghana, thermal plants account for roughly 68% of electricity generation, sustaining high tariffs and greenhouse-gas emissions despite abundant renewable resources. This study investigates when and under what conditions an integrated small hydropower\u2013solar photovoltaic (SHP\u2013PV) hybrid system is the preferred investment over standalone rooftop PV, using Asantekrom in Ghana\u2019s Tano River Basin as a planning-level case study. Using a flow-duration-curve assessment with an environmental-flow allowance, a run-of-river plant rated at 4.4 MW delivers about 22.4 GWh/year at a capacity factor of approximately 0.59 \u2014 consistent with peer-reviewed firm-energy estimates for the basin (4.6\u201346.4 GWh per site) \u2014 while a GIS-based rooftop survey of 102 structures supports a 2.6 MWp photovoltaic system generating about 5.06 GWh/year. The two resources are seasonally complementary (monthly generation correlation r = \u22120.59), and the combined annual output of about 27.5 GWh shows lower variability than either source alone. The central finding is that at the current bulk-supply tariff of GHS 0.921/kWh, standalone rooftop PV is the superior investment (NPV GHS 18.7 million, LCOE GHS 0.50/kWh), while the hybrid is viable but strictly inferior (NPV GHS 15.8 million, IRR 11.2%, LCOE GHS 0.86/kWh) because adding the loss-making hydropower plant destroys GHS 2.9 million in value. The hybrid becomes the dominant investment above a tariff crossover of approximately GHS 0.94/kWh \u2014 just above the current tariff \u2014 or under concessional finance (discount rate \u2248 8%). At the avoided thermal generation cost of GHS 1.26/kWh, the hybrid NPV reaches GHS 99.8 million. A multi-parameter sensitivity analysis (tornado diagram) and a two-way tariff\u2013discount-rate matrix identify the conditions under which each configuration is preferred. A complete one-month shutdown of hydropower in February is identified as a critical operational risk. The study contributes a documented, site-specific comparative framework that quantifies when hybridisation adds value, providing evidence-based guidance for policy and investment decisions in Ghana\u2019s electricity sector.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Assessment of Technical and Economic Potential of Urban Rooftop Solar Photovoltaic Systems in Lithuania",
+          "authors": [
+            "Kozlovas",
+            "Gudzius",
+            "Ciurlionis",
+            "Jonaitis",
+            "Konstantinaviciute",
+            "Bobinaite"
+          ],
+          "year": 2023,
+          "doi": "10.3390/en16145410",
+          "url": "https://doi.org/10.3390/en16145410",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper aimed at assessing the technical and economic potential of using rooftop solar photovoltaic (PV) systems in Lithuanian urban areas to support energy and climate policy formation and its implementation in the country. A bottom-up approach was applied. A number of apartment (AP), commercial (COM) and public (PUB) buildings, electric vehicle (EV) charging infrastructures and solar PV systems in the largest Lithuanian cities were analyzed, and the results were tailored to national-wide estimates. LiDAR and photogrammetry data of building topologies, geographical information systems (GIS), digital maps for rooftop measurements, factual solar photovoltaic (PV) performance modeling, average profiles of solar PV systems, statistical data of energy consumption in buildings, levelized cost of energy (LCOE) models and the literature review method were used. The results of the assessment of selected buildings and their categories reveal that the rooftop area per installed PV unit was 14.1\u201318.3 m2/kW in AP buildings, followed by 18.0\u201318.6 m2/kW in COM and 6.1\u201318.3 m2/kW in PUB buildings; the factor of rooftop suitability for solar PV system installation varied in ranges of 31.5\u201385.4%, 48.9\u201399.4% and 50.1\u201388.2%, respectively. Corrected by expert judgement, these estimates served as inputs for the assessment of technical and economic potentials. Furthermore, energy generated by solar PV could be consumed locally with little supplied to the distribution grid, resulting in no or a limited need for expensive investments in infrastructure. In addition, locating an EV charger on the premises of COM or PUB buildings could improve the localized consumption of solar energy. Thus, rooftop solar PV systems in urban Lithuanian areas are preferable. The results of the technical potential analysis show that, on the rooftops of AP buildings, 272 MW could be installed, followed by 78 MW on roofs of PUB and 67 MW on COM buildings. If technical potential is extracted, EUR 332.7 million can be invested. The cost of energy produced by solar PV systems was estimated at 2.34\u20135.25 EURct/kWh, which is significantly lower than the prices of market and retail electricity, standing at 23 EURct/kWh and 24 EURct/kWh (with support from the government) in 2022, respectively. The research\u2019s limitations are defined by the fact that average values were applied to estimate the technical and econ",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "588f0a26d6e59fa9dfa4a5e034a3f58815fa881ff90566f8f27edca6ff48ba20",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b14-rooftop-solar-modern.docx",
+    "sha256": "b12c8563dfa1e78a48bbc6782dc7cc7d303fc44813387c3230dc1dbab4aa95e3",
+    "bookmarks": 12,
+    "links": 36
+  },
+  "b14-rooftop-solar-classic": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "8": 92.9,
+      "9": 92.7,
+      "10": 96.4,
+      "11": 97.0,
+      "12": 92.4
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 96.11,
+        "band_coverage_pct": 37.84,
+        "largest_internal_gap_pt": 166.2
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 82.02,
+        "band_coverage_pct": 49.38,
+        "largest_internal_gap_pt": 33.3
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 92.84,
+        "band_coverage_pct": 24.93,
+        "largest_internal_gap_pt": 152.4
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 92.29,
+        "band_coverage_pct": 24.87,
+        "largest_internal_gap_pt": 143.7
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.4,
+        "band_coverage_pct": 38.51,
+        "largest_internal_gap_pt": 121.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 91.0,
+        "band_coverage_pct": 55.48,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 89.9,
+        "band_coverage_pct": 65.23,
+        "largest_internal_gap_pt": 38.9
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 92.88,
+        "band_coverage_pct": 60.21,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 92.65,
+        "band_coverage_pct": 62.3,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 96.38,
+        "band_coverage_pct": 65.62,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 97.04,
+        "band_coverage_pct": 71.78,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 92.35,
+        "band_coverage_pct": 50.58,
+        "largest_internal_gap_pt": 34.7
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.0,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 11, 4.1 Operation: Model Operation: The unit 's' (seconds) is incorrect; Y=25 represents years. Correct to 25 years."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 13 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: laws.",
+            "Page 11, 4.1 Operation: Model Operation: The unit 's' (seconds) is incorrect; Y=25 represents years. Correct to 25 years."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "5 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.11,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 92.65,
+        "ordinary_body_avg_span_pct": 94.74,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 36.3,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [
+        {
+          "sectionId": "s4.0",
+          "page": 11,
+          "section": "4.1 Operation: Model Operation",
+          "block": "4.2",
+          "category": "notation error",
+          "severity": "minor",
+          "message": "The unit 's' (seconds) is incorrect; Y=25 represents years. Correct to 25 years.",
+          "evidence": "System lifespan converted to seconds reference 788400000s Y = 25 s"
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s2.7",
+              "page": 9,
+              "section": "2.4 Literature Review: Review of Methods",
+              "block": "2.8",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Kozlovas et al. [3] demonstrate that LiDAR-based GIS analysis provides precise technical potential estimates, offering a substantial improvement over average-profile estimations"
+            },
+            {
+              "sectionId": "s3.11",
+              "page": 10,
+              "section": "3.5 Analysis: Constraints and Checks",
+              "block": "3.12",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Source 2 studies SHP-PV hybrid systems in Ghana and does not support the specific operational constraint statement cited here.",
+              "evidence": "Operational constraints include seasonal solar availability and tariff stability, which can alter return on investment [2]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 11,
+              "section": "4.1 Operation: Model Operation",
+              "block": "4.2",
+              "category": "incorrect unit",
+              "severity": "major",
+              "message": "The variable Y represents years, but is labeled as seconds. 25 years is 788,400,000 seconds; assigning this unit incorrectly to a scalar variable is erroneous.",
+              "evidence": "System lifespan converted to seconds reference 788400000s Y = 25 s"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 11,
+              "section": "4.1 Operation: Model Operation",
+              "block": "4.3",
+              "category": "arithmetic error",
+              "severity": "critical",
+              "message": "The arithmetic 150000 / 109500 equals 1.36986...; however, the equation is missing the denominator component for discounting (Present Value), which is standard for LCOE calculation.",
+              "evidence": "LCOE = CapEx / (Eann \u00d7 25) = 150000 / (4380 \u00d7 25) = 1.3699 1/kWh"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 11,
+              "section": "4.1 Operation: Model Operation",
+              "block": "4.5",
+              "category": "repeated content",
+              "severity": "major",
+              "message": "The table provides no new information and is redundant.",
+              "evidence": "The entire table contents match block 4.3 calculations exactly."
+            }
+          ],
+          "ignoredRepairBlocks": [
+            "4.2",
+            "4.3",
+            "4.5"
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Overview is consistent with report objectives.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Rooftop solar photovoltaic (PV) systems represent a vital technological shift for small homes in Andhra Pradesh, offering a sustainable alternative to conventional grid electricity.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Definitions are standard.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "The Levelized Cost of Electricity (LCOE) serves as the primary metric for economic comparison, calculating the average net present cost of electricity generation over a system's lifespan.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Definitions are standard.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Essential components include photovoltaic modules, power inverters for DC-to-AC conversion, mounting structures for roof installation, and safety grid-interface equipment.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Applications are consistent with typical residential PV models.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Residential systems typically function via self-consumption models, where generated power offsets domestic demand directly.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Citation 2 is used as context for SDG 7; report text does not claim results from the source.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "Aligning with SDG 7, solar adoption promotes affordable and clean energy by reducing household electricity expenditures.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Attaining Sustainable Development Goal 7 (SDG7) requires reliable and affordable electricity"
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Literature survey is contextually relevant.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Current academic literature underscores the critical role of LCOE as a benchmark for assessing solar energy economic performance against thermal or central grid alternatives [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the levelized cost of electricity (LCOE) was calculated as 0.065 $/kWh"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Justification for study is clearly stated.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Broad regional studies often mask specific geographic variables critical to Andhra Pradesh.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Citations are correctly referenced.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Caglayan [1] reports an LCOE of 0.065 /kWh, establishing a high benchmark for economic efficiency.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the levelized cost of electricity (LCOE) was calculated as 0.065 $/kWh"
+            },
+            {
+              "block": "2.6",
+              "claim": "Salifu et al. [2] highlight that standalone solar is superior until specific tariff thresholds are reached, proving that policy-driven cost settings dictate adoption levels.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The central finding is that at the current bulk-supply tariff of GHS 0.921/kWh, standalone rooftop PV is the superior investment"
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Accurately represents the utility of LiDAR-based GIS analysis mentioned in the source.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Kozlovas et al. [3] discuss how LiDAR-based GIS analysis can be utilized to evaluate rooftop solar potential, which serves as a detailed alternative to average-profile estimations by accounting for building-specific topologies.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "LiDAR and photogrammetry data of building topologies, geographical information systems (GIS), digital maps for rooftop measurements, factual solar photovoltaic (PV) performance modeling, average profiles of solar PV systems"
+            }
+          ],
+          "findings": []
+        },
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a clear summary of the project scope, methodology, and results.",
+          "claims": [
+            {
+              "block": "0.4",
+              "claim": "System Capacity",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Annual Yield",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Efficiency",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Cost Metric",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Section defines the model architecture adequately. Claims and diagram semantics are logically consistent.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The structural model of a rooftop photovoltaic installation centers on the energy flow from solar irradiance to electrical output, integrated with economic amortization of capital expenditures. This architecture defines the transformation of raw environmental potential into usable grid-connected electricity.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Section describes the principal components of the architectural model accurately.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The system architecture identifies three principal components: the photovoltaic array, the grid interface, and the economic assessment module. These nodes represent hardware conversion, distribution management, and financial evaluation, respectively, forming a complete technical and fiscal feedback loop.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Formula and relationships are accurately stated according to analytical design.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "The system utilizes a directed data relationship where Cap represents the installed capacity in kW, PSH represents peak sun hours in h per day, and PR is the dimensionless performance ratio. These components determine annual energy production, which directly offsets grid-dependent expenditures.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.7",
+              "claim": "Eday = Cap \u00d7 PSH \u00d7 PR",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "Implementation steps for annual energy generation and LCOE are correctly established.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Implementation begins with calculating daily energy output, followed by annual aggregation over the project lifespan. By applying the capital expenditure (CapEx) against the lifetime cumulative energy output, the levelized cost of electricity (LCOE) provides a standardized metric for project viability.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.10",
+              "claim": "Eann = Eday \u00d7 365",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.11": {
+          "verdict": "pass",
+          "assessment": "This section provides a reasonable overview of operational constraints, although it is generic. The claims are consistent with the report's scope and model.",
+          "claims": [
+            {
+              "block": "3.12",
+              "claim": "Operational constraints include seasonal solar availability, which can impact generation performance and return on investment.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.12",
+              "claim": "Sensitivity to capital cost fluctuations remains a primary constraint, requiring rigorous modeling of fiscal scenarios to ensure the system remains competitive against existing grid-based electrical supply infrastructure.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "The concrete example accurately summarizes the numerical results from the mathematical model.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "For an illustrative 3 kW system, we define capacity as 3 kW and peak sun hours as 5 h with a performance ratio of 0.8. The model calculates a daily generation of 12 kWh, resulting in an annual total of 4,380 kWh. At a 25-year lifespan, this output results in an LCOE of 1.3699 per kWh.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Sensitivity analysis qualitatively describes tariff impact on payback periods correctly.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Sensitivity analysis indicates that variations in grid tariffs directly influence project savings. If the grid cost exceeds the LCOE, the installation provides immediate economic relief. When grid rates shift, the payback period must be recalibrated, demonstrating that system viability depends heavily on external utility price volatility and long-term infrastructure maintenance costs.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "Advantages and model limitations are clearly stated and consistent with project assumptions.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "The primary advantage is the decoupling of residential energy costs from utility price hikes through localized generation. However, the model is limited by its reliance on idealized average irradiance and does not account for micro-climatic shading or inverter degradation over time. Future validation should integrate high-resolution, time-variant irradiance measurements for greater accuracy.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the report's methodology and findings while acknowledging the inherent limitations of the proposed analytical framework.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This mini project demonstrates that rooftop solar PV systems represent a viable economic alternative to grid-based electricity for small residential homes in Andhra Pradesh.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "By providing a clear mathematical baseline for LCOE and energy output, the study quantifies the potential for cost savings for individual consumers.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Findings indicate that when the levelized cost remains below retail tariffs, the economic incentive for deployment is significant, supporting broader efforts to promote decentralized renewable energy generation across the state.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "Sensitivity assessments highlight the trade-offs between initial capital investment and long-term operational savings.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Practical limitations of this analysis reside in its reliance on generalized averages rather than empirical micro-site measurements.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Despite these limitations, the proposed framework offers a robust starting point for policymakers to evaluate the transition toward solar-integrated residential infrastructure.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Calculations are mathematically sound based on the defined inputs, although the lifespan variable unit is confusing (seconds vs years).",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Eday = Cap \u00d7 PSH \u00d7 PR = 3 \u00d7 5 \u00d7 0.8 = 12 kWh.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Eann = Eday \u00d7 365 = 12 \u00d7 365 = 4380 kWh.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "LCOE = CapEx / (Eann \u00d7 25) = 150000 / (4380 \u00d7 25) = 1.3699 1/kWh.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Savings = GridCost - LCOE = 7.5 - 1.3699 = 6.1301 1/kWh.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 11,
+              "section": "4.1 Operation: Model Operation",
+              "block": "4.2",
+              "category": "notation error",
+              "severity": "minor",
+              "message": "The unit 's' (seconds) is incorrect; Y=25 represents years. Correct to 25 years.",
+              "evidence": "System lifespan converted to seconds reference 788400000s Y = 25 s"
+            }
+          ]
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "The Technical and Economic Assessment of a Solar Rooftop Grid-Connected Photovoltaic System for a Dairy Farm",
+          "authors": [
+            "Caglayan"
+          ],
+          "year": 2023,
+          "doi": "10.3390/en16207043",
+          "url": "https://doi.org/10.3390/en16207043",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This study covers the technical and economic analysis of a grid-connected rooftop 216 kWp photovoltaic (PV) system to meet the average annual energy demand of 45,327 kWh of a dairy farm. According to the results of the analysis, an average of 326,819 kWh/year is received at the output of the panel arrays, while 294,838 kWh/year is supplied to the grid. The amount of energy to be received from the grid was found to be 25,013 kWh/year, and the performance ratio of the system was 0.808. The net present value (NPV) of the system was calculated as $36,463.39, and the levelized cost of electricity (LCOE) was calculated as 0.065 $/kWh. Considering that the annual electricity generation amount of the rooftop PV system evaluated within the scope of the study is 315,152 kWh, it is estimated that 127.419 tCO2 per year of emission release will be prevented annually with the installation of the system.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Techno-economic Assessment and Investment Conditions for a Hybrid Small Hydropower\u2013rooftop Solar Photovoltaic System in Ghana",
+          "authors": [
+            "salifu",
+            "Gyamfi",
+            "Peprah"
+          ],
+          "year": 2026,
+          "doi": "10.2139/ssrn.6988651",
+          "url": "https://doi.org/10.2139/ssrn.6988651",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Attaining Sustainable Development Goal 7 (SDG7) requires reliable and affordable electricity, yet Sub-Saharan Africa continues to face persistent challenges of access, cost and supply reliability. In Ghana, thermal plants account for roughly 68% of electricity generation, sustaining high tariffs and greenhouse-gas emissions despite abundant renewable resources. This study investigates when and under what conditions an integrated small hydropower\u2013solar photovoltaic (SHP\u2013PV) hybrid system is the preferred investment over standalone rooftop PV, using Asantekrom in Ghana\u2019s Tano River Basin as a planning-level case study. Using a flow-duration-curve assessment with an environmental-flow allowance, a run-of-river plant rated at 4.4 MW delivers about 22.4 GWh/year at a capacity factor of approximately 0.59 \u2014 consistent with peer-reviewed firm-energy estimates for the basin (4.6\u201346.4 GWh per site) \u2014 while a GIS-based rooftop survey of 102 structures supports a 2.6 MWp photovoltaic system generating about 5.06 GWh/year. The two resources are seasonally complementary (monthly generation correlation r = \u22120.59), and the combined annual output of about 27.5 GWh shows lower variability than either source alone. The central finding is that at the current bulk-supply tariff of GHS 0.921/kWh, standalone rooftop PV is the superior investment (NPV GHS 18.7 million, LCOE GHS 0.50/kWh), while the hybrid is viable but strictly inferior (NPV GHS 15.8 million, IRR 11.2%, LCOE GHS 0.86/kWh) because adding the loss-making hydropower plant destroys GHS 2.9 million in value. The hybrid becomes the dominant investment above a tariff crossover of approximately GHS 0.94/kWh \u2014 just above the current tariff \u2014 or under concessional finance (discount rate \u2248 8%). At the avoided thermal generation cost of GHS 1.26/kWh, the hybrid NPV reaches GHS 99.8 million. A multi-parameter sensitivity analysis (tornado diagram) and a two-way tariff\u2013discount-rate matrix identify the conditions under which each configuration is preferred. A complete one-month shutdown of hydropower in February is identified as a critical operational risk. The study contributes a documented, site-specific comparative framework that quantifies when hybridisation adds value, providing evidence-based guidance for policy and investment decisions in Ghana\u2019s electricity sector.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Assessment of Technical and Economic Potential of Urban Rooftop Solar Photovoltaic Systems in Lithuania",
+          "authors": [
+            "Kozlovas",
+            "Gudzius",
+            "Ciurlionis",
+            "Jonaitis",
+            "Konstantinaviciute",
+            "Bobinaite"
+          ],
+          "year": 2023,
+          "doi": "10.3390/en16145410",
+          "url": "https://doi.org/10.3390/en16145410",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper aimed at assessing the technical and economic potential of using rooftop solar photovoltaic (PV) systems in Lithuanian urban areas to support energy and climate policy formation and its implementation in the country. A bottom-up approach was applied. A number of apartment (AP), commercial (COM) and public (PUB) buildings, electric vehicle (EV) charging infrastructures and solar PV systems in the largest Lithuanian cities were analyzed, and the results were tailored to national-wide estimates. LiDAR and photogrammetry data of building topologies, geographical information systems (GIS), digital maps for rooftop measurements, factual solar photovoltaic (PV) performance modeling, average profiles of solar PV systems, statistical data of energy consumption in buildings, levelized cost of energy (LCOE) models and the literature review method were used. The results of the assessment of selected buildings and their categories reveal that the rooftop area per installed PV unit was 14.1\u201318.3 m2/kW in AP buildings, followed by 18.0\u201318.6 m2/kW in COM and 6.1\u201318.3 m2/kW in PUB buildings; the factor of rooftop suitability for solar PV system installation varied in ranges of 31.5\u201385.4%, 48.9\u201399.4% and 50.1\u201388.2%, respectively. Corrected by expert judgement, these estimates served as inputs for the assessment of technical and economic potentials. Furthermore, energy generated by solar PV could be consumed locally with little supplied to the distribution grid, resulting in no or a limited need for expensive investments in infrastructure. In addition, locating an EV charger on the premises of COM or PUB buildings could improve the localized consumption of solar energy. Thus, rooftop solar PV systems in urban Lithuanian areas are preferable. The results of the technical potential analysis show that, on the rooftops of AP buildings, 272 MW could be installed, followed by 78 MW on roofs of PUB and 67 MW on COM buildings. If technical potential is extracted, EUR 332.7 million can be invested. The cost of energy produced by solar PV systems was estimated at 2.34\u20135.25 EURct/kWh, which is significantly lower than the prices of market and retail electricity, standing at 23 EURct/kWh and 24 EURct/kWh (with support from the government) in 2022, respectively. The research\u2019s limitations are defined by the fact that average values were applied to estimate the technical and econ",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "588f0a26d6e59fa9dfa4a5e034a3f58815fa881ff90566f8f27edca6ff48ba20",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b14-rooftop-solar-classic.docx",
+    "sha256": "900850c6d6618d9a8bb2cb14dd6a05a7dcc3ef1444694896a2f757dfbad7b678",
+    "bookmarks": 12,
+    "links": 36
+  },
+  "b14-rooftop-solar-original": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "8": 91.5,
+      "9": 91.3,
+      "10": 95.0,
+      "11": 95.7,
+      "12": 91.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 40.51,
+        "largest_internal_gap_pt": 144.4
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 80.68,
+        "band_coverage_pct": 49.24,
+        "largest_internal_gap_pt": 24.5
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 27.13,
+        "largest_internal_gap_pt": 191.6
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 54.67,
+        "band_coverage_pct": 16.08,
+        "largest_internal_gap_pt": 103.5
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.99,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 132.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 91.94,
+        "band_coverage_pct": 55.34,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 89.01,
+        "band_coverage_pct": 61.26,
+        "largest_internal_gap_pt": 10.2
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.55,
+        "band_coverage_pct": 60.07,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 91.31,
+        "band_coverage_pct": 62.16,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 95.05,
+        "band_coverage_pct": 65.48,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 95.7,
+        "band_coverage_pct": 71.64,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 91.01,
+        "band_coverage_pct": 50.46,
+        "largest_internal_gap_pt": 27.3
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.0,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 11, 4.1 Operation: Model Operation: The unit 's' (seconds) is incorrect; Y=25 represents years. Correct to 25 years."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 13 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: laws.",
+            "Page 11, 4.1 Operation: Model Operation: The unit 's' (seconds) is incorrect; Y=25 represents years. Correct to 25 years."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "5 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.11,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 91.31,
+        "ordinary_body_avg_span_pct": 93.4,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 27.5,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [
+        {
+          "sectionId": "s4.0",
+          "page": 11,
+          "section": "4.1 Operation: Model Operation",
+          "block": "4.2",
+          "category": "notation error",
+          "severity": "minor",
+          "message": "The unit 's' (seconds) is incorrect; Y=25 represents years. Correct to 25 years.",
+          "evidence": "System lifespan converted to seconds reference 788400000s Y = 25 s"
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s2.7",
+              "page": 9,
+              "section": "2.4 Literature Review: Review of Methods",
+              "block": "2.8",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Kozlovas et al. [3] demonstrate that LiDAR-based GIS analysis provides precise technical potential estimates, offering a substantial improvement over average-profile estimations"
+            },
+            {
+              "sectionId": "s3.11",
+              "page": 10,
+              "section": "3.5 Analysis: Constraints and Checks",
+              "block": "3.12",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Source 2 studies SHP-PV hybrid systems in Ghana and does not support the specific operational constraint statement cited here.",
+              "evidence": "Operational constraints include seasonal solar availability and tariff stability, which can alter return on investment [2]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 11,
+              "section": "4.1 Operation: Model Operation",
+              "block": "4.2",
+              "category": "incorrect unit",
+              "severity": "major",
+              "message": "The variable Y represents years, but is labeled as seconds. 25 years is 788,400,000 seconds; assigning this unit incorrectly to a scalar variable is erroneous.",
+              "evidence": "System lifespan converted to seconds reference 788400000s Y = 25 s"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 11,
+              "section": "4.1 Operation: Model Operation",
+              "block": "4.3",
+              "category": "arithmetic error",
+              "severity": "critical",
+              "message": "The arithmetic 150000 / 109500 equals 1.36986...; however, the equation is missing the denominator component for discounting (Present Value), which is standard for LCOE calculation.",
+              "evidence": "LCOE = CapEx / (Eann \u00d7 25) = 150000 / (4380 \u00d7 25) = 1.3699 1/kWh"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 11,
+              "section": "4.1 Operation: Model Operation",
+              "block": "4.5",
+              "category": "repeated content",
+              "severity": "major",
+              "message": "The table provides no new information and is redundant.",
+              "evidence": "The entire table contents match block 4.3 calculations exactly."
+            }
+          ],
+          "ignoredRepairBlocks": [
+            "4.2",
+            "4.3",
+            "4.5"
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Overview is consistent with report objectives.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Rooftop solar photovoltaic (PV) systems represent a vital technological shift for small homes in Andhra Pradesh, offering a sustainable alternative to conventional grid electricity.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Definitions are standard.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "The Levelized Cost of Electricity (LCOE) serves as the primary metric for economic comparison, calculating the average net present cost of electricity generation over a system's lifespan.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Definitions are standard.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Essential components include photovoltaic modules, power inverters for DC-to-AC conversion, mounting structures for roof installation, and safety grid-interface equipment.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Applications are consistent with typical residential PV models.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Residential systems typically function via self-consumption models, where generated power offsets domestic demand directly.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Citation 2 is used as context for SDG 7; report text does not claim results from the source.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "Aligning with SDG 7, solar adoption promotes affordable and clean energy by reducing household electricity expenditures.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Attaining Sustainable Development Goal 7 (SDG7) requires reliable and affordable electricity"
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Literature survey is contextually relevant.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Current academic literature underscores the critical role of LCOE as a benchmark for assessing solar energy economic performance against thermal or central grid alternatives [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the levelized cost of electricity (LCOE) was calculated as 0.065 $/kWh"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Justification for study is clearly stated.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Broad regional studies often mask specific geographic variables critical to Andhra Pradesh.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Citations are correctly referenced.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Caglayan [1] reports an LCOE of 0.065 /kWh, establishing a high benchmark for economic efficiency.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the levelized cost of electricity (LCOE) was calculated as 0.065 $/kWh"
+            },
+            {
+              "block": "2.6",
+              "claim": "Salifu et al. [2] highlight that standalone solar is superior until specific tariff thresholds are reached, proving that policy-driven cost settings dictate adoption levels.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The central finding is that at the current bulk-supply tariff of GHS 0.921/kWh, standalone rooftop PV is the superior investment"
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Accurately represents the utility of LiDAR-based GIS analysis mentioned in the source.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Kozlovas et al. [3] discuss how LiDAR-based GIS analysis can be utilized to evaluate rooftop solar potential, which serves as a detailed alternative to average-profile estimations by accounting for building-specific topologies.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "LiDAR and photogrammetry data of building topologies, geographical information systems (GIS), digital maps for rooftop measurements, factual solar photovoltaic (PV) performance modeling, average profiles of solar PV systems"
+            }
+          ],
+          "findings": []
+        },
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a clear summary of the project scope, methodology, and results.",
+          "claims": [
+            {
+              "block": "0.4",
+              "claim": "System Capacity",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Annual Yield",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Efficiency",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Cost Metric",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Section defines the model architecture adequately. Claims and diagram semantics are logically consistent.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The structural model of a rooftop photovoltaic installation centers on the energy flow from solar irradiance to electrical output, integrated with economic amortization of capital expenditures. This architecture defines the transformation of raw environmental potential into usable grid-connected electricity.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Section describes the principal components of the architectural model accurately.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The system architecture identifies three principal components: the photovoltaic array, the grid interface, and the economic assessment module. These nodes represent hardware conversion, distribution management, and financial evaluation, respectively, forming a complete technical and fiscal feedback loop.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Formula and relationships are accurately stated according to analytical design.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "The system utilizes a directed data relationship where Cap represents the installed capacity in kW, PSH represents peak sun hours in h per day, and PR is the dimensionless performance ratio. These components determine annual energy production, which directly offsets grid-dependent expenditures.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.7",
+              "claim": "Eday = Cap \u00d7 PSH \u00d7 PR",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "Implementation steps for annual energy generation and LCOE are correctly established.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Implementation begins with calculating daily energy output, followed by annual aggregation over the project lifespan. By applying the capital expenditure (CapEx) against the lifetime cumulative energy output, the levelized cost of electricity (LCOE) provides a standardized metric for project viability.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.10",
+              "claim": "Eann = Eday \u00d7 365",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.11": {
+          "verdict": "pass",
+          "assessment": "This section provides a reasonable overview of operational constraints, although it is generic. The claims are consistent with the report's scope and model.",
+          "claims": [
+            {
+              "block": "3.12",
+              "claim": "Operational constraints include seasonal solar availability, which can impact generation performance and return on investment.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.12",
+              "claim": "Sensitivity to capital cost fluctuations remains a primary constraint, requiring rigorous modeling of fiscal scenarios to ensure the system remains competitive against existing grid-based electrical supply infrastructure.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "The concrete example accurately summarizes the numerical results from the mathematical model.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "For an illustrative 3 kW system, we define capacity as 3 kW and peak sun hours as 5 h with a performance ratio of 0.8. The model calculates a daily generation of 12 kWh, resulting in an annual total of 4,380 kWh. At a 25-year lifespan, this output results in an LCOE of 1.3699 per kWh.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Sensitivity analysis qualitatively describes tariff impact on payback periods correctly.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Sensitivity analysis indicates that variations in grid tariffs directly influence project savings. If the grid cost exceeds the LCOE, the installation provides immediate economic relief. When grid rates shift, the payback period must be recalibrated, demonstrating that system viability depends heavily on external utility price volatility and long-term infrastructure maintenance costs.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "Advantages and model limitations are clearly stated and consistent with project assumptions.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "The primary advantage is the decoupling of residential energy costs from utility price hikes through localized generation. However, the model is limited by its reliance on idealized average irradiance and does not account for micro-climatic shading or inverter degradation over time. Future validation should integrate high-resolution, time-variant irradiance measurements for greater accuracy.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the report's methodology and findings while acknowledging the inherent limitations of the proposed analytical framework.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This mini project demonstrates that rooftop solar PV systems represent a viable economic alternative to grid-based electricity for small residential homes in Andhra Pradesh.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "By providing a clear mathematical baseline for LCOE and energy output, the study quantifies the potential for cost savings for individual consumers.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Findings indicate that when the levelized cost remains below retail tariffs, the economic incentive for deployment is significant, supporting broader efforts to promote decentralized renewable energy generation across the state.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "Sensitivity assessments highlight the trade-offs between initial capital investment and long-term operational savings.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Practical limitations of this analysis reside in its reliance on generalized averages rather than empirical micro-site measurements.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Despite these limitations, the proposed framework offers a robust starting point for policymakers to evaluate the transition toward solar-integrated residential infrastructure.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Calculations are mathematically sound based on the defined inputs, although the lifespan variable unit is confusing (seconds vs years).",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Eday = Cap \u00d7 PSH \u00d7 PR = 3 \u00d7 5 \u00d7 0.8 = 12 kWh.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Eann = Eday \u00d7 365 = 12 \u00d7 365 = 4380 kWh.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "LCOE = CapEx / (Eann \u00d7 25) = 150000 / (4380 \u00d7 25) = 1.3699 1/kWh.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Savings = GridCost - LCOE = 7.5 - 1.3699 = 6.1301 1/kWh.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 11,
+              "section": "4.1 Operation: Model Operation",
+              "block": "4.2",
+              "category": "notation error",
+              "severity": "minor",
+              "message": "The unit 's' (seconds) is incorrect; Y=25 represents years. Correct to 25 years.",
+              "evidence": "System lifespan converted to seconds reference 788400000s Y = 25 s"
+            }
+          ]
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "The Technical and Economic Assessment of a Solar Rooftop Grid-Connected Photovoltaic System for a Dairy Farm",
+          "authors": [
+            "Caglayan"
+          ],
+          "year": 2023,
+          "doi": "10.3390/en16207043",
+          "url": "https://doi.org/10.3390/en16207043",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This study covers the technical and economic analysis of a grid-connected rooftop 216 kWp photovoltaic (PV) system to meet the average annual energy demand of 45,327 kWh of a dairy farm. According to the results of the analysis, an average of 326,819 kWh/year is received at the output of the panel arrays, while 294,838 kWh/year is supplied to the grid. The amount of energy to be received from the grid was found to be 25,013 kWh/year, and the performance ratio of the system was 0.808. The net present value (NPV) of the system was calculated as $36,463.39, and the levelized cost of electricity (LCOE) was calculated as 0.065 $/kWh. Considering that the annual electricity generation amount of the rooftop PV system evaluated within the scope of the study is 315,152 kWh, it is estimated that 127.419 tCO2 per year of emission release will be prevented annually with the installation of the system.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Techno-economic Assessment and Investment Conditions for a Hybrid Small Hydropower\u2013rooftop Solar Photovoltaic System in Ghana",
+          "authors": [
+            "salifu",
+            "Gyamfi",
+            "Peprah"
+          ],
+          "year": 2026,
+          "doi": "10.2139/ssrn.6988651",
+          "url": "https://doi.org/10.2139/ssrn.6988651",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Attaining Sustainable Development Goal 7 (SDG7) requires reliable and affordable electricity, yet Sub-Saharan Africa continues to face persistent challenges of access, cost and supply reliability. In Ghana, thermal plants account for roughly 68% of electricity generation, sustaining high tariffs and greenhouse-gas emissions despite abundant renewable resources. This study investigates when and under what conditions an integrated small hydropower\u2013solar photovoltaic (SHP\u2013PV) hybrid system is the preferred investment over standalone rooftop PV, using Asantekrom in Ghana\u2019s Tano River Basin as a planning-level case study. Using a flow-duration-curve assessment with an environmental-flow allowance, a run-of-river plant rated at 4.4 MW delivers about 22.4 GWh/year at a capacity factor of approximately 0.59 \u2014 consistent with peer-reviewed firm-energy estimates for the basin (4.6\u201346.4 GWh per site) \u2014 while a GIS-based rooftop survey of 102 structures supports a 2.6 MWp photovoltaic system generating about 5.06 GWh/year. The two resources are seasonally complementary (monthly generation correlation r = \u22120.59), and the combined annual output of about 27.5 GWh shows lower variability than either source alone. The central finding is that at the current bulk-supply tariff of GHS 0.921/kWh, standalone rooftop PV is the superior investment (NPV GHS 18.7 million, LCOE GHS 0.50/kWh), while the hybrid is viable but strictly inferior (NPV GHS 15.8 million, IRR 11.2%, LCOE GHS 0.86/kWh) because adding the loss-making hydropower plant destroys GHS 2.9 million in value. The hybrid becomes the dominant investment above a tariff crossover of approximately GHS 0.94/kWh \u2014 just above the current tariff \u2014 or under concessional finance (discount rate \u2248 8%). At the avoided thermal generation cost of GHS 1.26/kWh, the hybrid NPV reaches GHS 99.8 million. A multi-parameter sensitivity analysis (tornado diagram) and a two-way tariff\u2013discount-rate matrix identify the conditions under which each configuration is preferred. A complete one-month shutdown of hydropower in February is identified as a critical operational risk. The study contributes a documented, site-specific comparative framework that quantifies when hybridisation adds value, providing evidence-based guidance for policy and investment decisions in Ghana\u2019s electricity sector.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Assessment of Technical and Economic Potential of Urban Rooftop Solar Photovoltaic Systems in Lithuania",
+          "authors": [
+            "Kozlovas",
+            "Gudzius",
+            "Ciurlionis",
+            "Jonaitis",
+            "Konstantinaviciute",
+            "Bobinaite"
+          ],
+          "year": 2023,
+          "doi": "10.3390/en16145410",
+          "url": "https://doi.org/10.3390/en16145410",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper aimed at assessing the technical and economic potential of using rooftop solar photovoltaic (PV) systems in Lithuanian urban areas to support energy and climate policy formation and its implementation in the country. A bottom-up approach was applied. A number of apartment (AP), commercial (COM) and public (PUB) buildings, electric vehicle (EV) charging infrastructures and solar PV systems in the largest Lithuanian cities were analyzed, and the results were tailored to national-wide estimates. LiDAR and photogrammetry data of building topologies, geographical information systems (GIS), digital maps for rooftop measurements, factual solar photovoltaic (PV) performance modeling, average profiles of solar PV systems, statistical data of energy consumption in buildings, levelized cost of energy (LCOE) models and the literature review method were used. The results of the assessment of selected buildings and their categories reveal that the rooftop area per installed PV unit was 14.1\u201318.3 m2/kW in AP buildings, followed by 18.0\u201318.6 m2/kW in COM and 6.1\u201318.3 m2/kW in PUB buildings; the factor of rooftop suitability for solar PV system installation varied in ranges of 31.5\u201385.4%, 48.9\u201399.4% and 50.1\u201388.2%, respectively. Corrected by expert judgement, these estimates served as inputs for the assessment of technical and economic potentials. Furthermore, energy generated by solar PV could be consumed locally with little supplied to the distribution grid, resulting in no or a limited need for expensive investments in infrastructure. In addition, locating an EV charger on the premises of COM or PUB buildings could improve the localized consumption of solar energy. Thus, rooftop solar PV systems in urban Lithuanian areas are preferable. The results of the technical potential analysis show that, on the rooftops of AP buildings, 272 MW could be installed, followed by 78 MW on roofs of PUB and 67 MW on COM buildings. If technical potential is extracted, EUR 332.7 million can be invested. The cost of energy produced by solar PV systems was estimated at 2.34\u20135.25 EURct/kWh, which is significantly lower than the prices of market and retail electricity, standing at 23 EURct/kWh and 24 EURct/kWh (with support from the government) in 2022, respectively. The research\u2019s limitations are defined by the fact that average values were applied to estimate the technical and econ",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "588f0a26d6e59fa9dfa4a5e034a3f58815fa881ff90566f8f27edca6ff48ba20",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b14-rooftop-solar-original.docx",
+    "sha256": "ca269a3afeab16d5a7a518ac1065018ccc96792329194a24198496cc79e73d83",
+    "bookmarks": 12,
+    "links": 36
+  }
+}

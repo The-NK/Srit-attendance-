@@ -1,0 +1,3 @@
+{
+  "b21-newton": "HTTP 503: {\"detail\": \"The generated report did not pass verification. Your completed research is saved. The revised claim changed evidence or citation markers. Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"The generated report did not pass verification. Your completed research is saved. The revised claim changed evidence or citation markers.\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"9ff282d33195\"}}"
+}

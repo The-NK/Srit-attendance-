@@ -1,0 +1,1721 @@
+{
+  "b19-eoq-modern": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 94.4,
+      "3": 91.9,
+      "4": 93.5,
+      "5": 90.8,
+      "6": 96.2
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 29.62,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.39,
+        "band_coverage_pct": 75.14,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.94,
+        "band_coverage_pct": 68.04,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 93.52,
+        "band_coverage_pct": 66.85,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.78,
+        "band_coverage_pct": 58.01,
+        "largest_internal_gap_pt": 23.6
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 96.15,
+        "band_coverage_pct": 76.18,
+        "largest_internal_gap_pt": 23.3
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 179.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.3
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.3,
+          "status": "assessed",
+          "findings": [
+            "22 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.22,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 90.78,
+        "ordinary_body_avg_span_pct": 92.66,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Provides a conceptual introduction to the EOQ model and its application in small enterprises.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "The Economic Order Quantity (EOQ) model provides a quantitative framework to address the classic trade-off between ordering costs, which rise with the frequency of procurement, and holding costs, which escalate with higher inventory levels.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies operational risks in MSMEs with appropriate support.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Unlike larger corporations with dedicated logistics systems, these smaller entities frequently base procurement on subjective habits, leading to over-ordering and increased storage requirements [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Accurately summarizes the case study subject and scope.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "This case study examines the operational context of Roti Bakar Bandung MIZAN, an MSME located in Karanganyar [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Methodology describes the logical sequence for EOQ application.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "Micro, small, and medium enterprise managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding actual needs [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Results are supported by the abstract of source [1].",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "The results showed that the total raw material inventory cost using the Economic Order Quantity method was significantly more efficient compared to the cost calculated based on current purchasing policies [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12)."
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "This section provides a concise overview of the benefits identified in the study.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "Beyond immediate cost reductions, the implementation of disciplined inventory targets improves operational stability and resource allocation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Organizations that adopt these standardized replenishment strategies successfully mitigate stockout risks while avoiding excessive warehouse accumulation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "These financial and operational benefits underscore the practical value of quantitative inventory control in resource-constrained commercial settings.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly defines the study objectives and links them to the cited literature.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this case study is to analyze cost efficiency through structured raw material inventory management in micro, small, and medium enterprises [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method."
+            },
+            {
+              "block": "3.1",
+              "claim": "Evaluating these competing pressures requires a transparent methodological framework that balances holding costs against the administrative burden of frequent small orders [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "3.1",
+              "claim": "The limitations of relying exclusively on intuitive purchasing must be critically examined against empirical benchmarks to substantiate the financial benefits of quantitative control [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The total inventory cost using the EOQ method is Rp 159,756, this saves inventory costs by 87,55% compared to the existing method of PT Firdaus Kurnia Indah."
+            },
+            {
+              "block": "3.2",
+              "claim": "A rigorous evaluation of available accounts reveals that while qualitative operational insights are valuable, subjective procurement estimates consistently inflate annual inventory expenditures [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste"
+            },
+            {
+              "block": "3.2",
+              "claim": "Consequently, establishing a formal economic order quantity objective provides a reliable standard for measuring procurement performance and identifying cost-saving potentials across diverse commercial sectors [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "3.2",
+              "claim": "Consequently, establishing a formal economic order quantity objective provides a reliable standard for measuring procurement performance and identifying cost-saving potentials across diverse commercial sectors [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The section accurately identifies the study boundaries, aligning with the provided source abstracts.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The analytical scope of this case study encompasses the evaluation of raw material procurement costs, inventory holding charges, and order processing expenditures incurred during annual operational cycles [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The study was carried out by calculating the total raw material inventory costs incurred by the owner during 2024 and comparing them with the total raw material inventory costs according to the EOQ method."
+            },
+            {
+              "block": "3.4",
+              "claim": "The investigation specifically focuses on material categories that exhibit stable annual demand patterns, allowing for the reliable estimation of optimal batch sizes and replenishment frequencies [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The product that will be researched is koko clothes."
+            },
+            {
+              "block": "3.4",
+              "claim": "Non-linear demand variations and sudden supply chain disruptions fall outside the immediate scope of standard deterministic models and require specialized supplementary safety stock policies [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production."
+            },
+            {
+              "block": "3.5",
+              "claim": "Geographical and sector-specific boundaries are established by concentrating on small-scale manufacturing enterprises, including traditional food processing and garment production units [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar."
+            },
+            {
+              "block": "3.5",
+              "claim": "Geographical and sector-specific boundaries are established by concentrating on small-scale manufacturing enterprises, including traditional food processing and garment production units [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Ramli collection is an industry that is engaged in garments in producing special men's peddles, especially in koko clothes"
+            },
+            {
+              "block": "3.5",
+              "claim": "This boundary ensures that the comparative analysis between traditional purchasing habits and mathematically derived optimums remains rigorous and verifiable [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah."
+            },
+            {
+              "block": "3.6",
+              "claim": "The analytical framework deliberately excludes long-term capital investments in warehousing infrastructure, focusing instead on variable holding costs and direct ordering expenses [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The study was carried out by calculating the total raw material inventory costs"
+            },
+            {
+              "block": "3.6",
+              "claim": "By confining the scope to controllable operational variables, the study isolates the direct financial impact of inventory optimization strategies on enterprise profitability [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study uses the EOQ and EPQ methods to determine the optimal calculation on raw materials of koko clothes, minimize inventory costs"
+            },
+            {
+              "block": "3.6",
+              "claim": "By confining the scope to controllable operational variables, the study isolates the direct financial impact of inventory optimization strategies on enterprise profitability [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah"
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Section identifies operational challenges in small enterprises and suggests technical mitigations. Content is consistent with the scope and objectives.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "A primary challenge involves reliance on intuitive purchasing, leading to erratic raw material acquisition and excessive capital tie-up [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste"
+            },
+            {
+              "block": "5.0",
+              "claim": "To mitigate this inertia, enterprises must introduce procurement training and standardized reorder protocols that replace arbitrary ordering with verified quantitative thresholds [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "5.0",
+              "claim": "Another critical obstacle is demand volatility, where market fluctuations render static order quantities suboptimal and increase stockout risks [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production."
+            },
+            {
+              "block": "5.1",
+              "claim": "Without reliable internal accounting, calculated optimal batch sizes may diverge from actual operational requirements [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            },
+            {
+              "block": "5.1",
+              "claim": "Additionally, space constraints in small warehouses can impede the storage of full economic order batches, forcing compromises between holding cost minimization and physical capacity [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "5.1",
+              "claim": "Systematically coupling each structural challenge with a targeted administrative safeguard ensures that quantitative inventory models deliver sustainable financial efficiency [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Thus, it can be concluded that the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah."
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "Section 5.3 successfully summarizes the study findings and addresses limitations. All required citations are correctly utilized, and the content is consistent with the methodology and objectives.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "By replacing intuitive habits with systematic mathematical optimization, organizations successfully balance conflicting holding and ordering expenditures to achieve substantial cost reductions [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency. Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method."
+            },
+            {
+              "block": "5.4",
+              "claim": "By replacing intuitive habits with systematic mathematical optimization, organizations successfully balance conflicting holding and ordering expenditures to achieve substantial cost reductions [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "5.4",
+              "claim": "Evaluated empirical cases demonstrate that structured procurement policies consistently minimize resource waste and enhance supply chain resilience across diverse commercial sectors [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Thus, it can be concluded that the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah."
+            },
+            {
+              "block": "5.4",
+              "claim": "This case study examined the operational mechanics and financial advantages of integrating the Economic Order Quantity framework into inventory management.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.4",
+              "claim": "Furthermore, illustrative calculations substantiate the theoretical framework, confirming that disciplined batch sizing secures measurable economic efficiency regardless of enterprise scale.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "Future operational developments should refine these quantitative baselines by incorporating advanced categorization techniques and flexible replenishment schedules to support sustainable commercial growth [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production."
+            },
+            {
+              "block": "5.5",
+              "claim": "Nevertheless, realizing these long-term benefits requires navigating constraints including demand volatility, supplier unreliability, and data estimation inaccuracies.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "Addressing these challenges through safety stock reserves, digital tracking, and phased delivery agreements ensures that theoretical models remain adaptable to dynamic market conditions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cost Efficiency Strategy Through Economic Order Quantity-based Inventory Control",
+          "authors": [
+            "Widajanti"
+          ],
+          "year": 2026,
+          "doi": "10.18502/kss.v11i5.21492",
+          "url": "https://doi.org/10.18502/kss.v11i5.21492",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Raw material inventory is an important factor in the production process. The inventory of raw materials in large companies is generally well managed; however, for micro, small, and medium enterprises (MSMEs), it is often not properly handled. MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency. Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method. This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar. The study was carried out by calculating the total raw material inventory costs incurred by the owner during 2024 and comparing them with the total raw material inventory costs according to the EOQ method. The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%. The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency. Moreover, the findings can serve as a reference for future research.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Analysis Of Fabric Inventory Control In Koko Clothing Busines With Economic Order Quantity and Economic Production Quantity Methods",
+          "authors": [
+            "Diharto",
+            "Andesta"
+          ],
+          "year": 2022,
+          "doi": "10.35891/jkie.v9i1.3031",
+          "url": "https://doi.org/10.35891/jkie.v9i1.3031",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Ramli collection is an industry that is engaged in garments in producing special men's peddles, especially in koko clothes who want a good and fitting basic material arrangement. The product that will be researched is koko clothes. One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods. The research was conducted from January 2021 to December 2021. This study uses the EOQ and EPQ methods to determine the optimal calculation on raw materials of koko clothes, minimize inventory costs, determining Re-Order Points and fabric ordering costs. From the results of calculations with the EOQ method to get the optimal amount of raw materials for Catton Venus 184 roll and cattonferrari fabric 159 rolls. Calculation of the minimum inventory cost using the EOQ method on Catton Venus fabric Rp.55.877.600 and Catton Ferrari fabric Rp.42.445.640, calculation by EPQ method on Catton Venus fabric Rp.55.634.980 and Catton Ferrari Fabric Rp.42.220.070. The supply point (Re-Order Point) again occurs when the Catton Venus fabric is 20 rolls and the Catton Ferrari 16 roll fabric.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "The Inventory Control Of Madurese Herbal Medicine Raw Materials Using Economic Order Quantity (EOQ) Methods",
+          "authors": [
+            "Asfa",
+            "Maflahah",
+            "Ghooniyah"
+          ],
+          "year": 2025,
+          "doi": "10.24843/jrma.2025.v13.i01.p10",
+          "url": "https://doi.org/10.24843/jrma.2025.v13.i01.p10",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The raw material control process is a very important activity that must be considered by every industry in order to meet consumer needs. The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production. The method used is the EOQ (Economic Order Quantity) method. The results of data analysis using the EOQ method obtained an economical order quantity for raw materials for Madura herbal medicine at PT Firdaus Kurnia Indah, namely 312 kg of manjakani, 200 kg of kunci pepet, 184 kg of young pinang, 68 kg of turmeric, 130 kg of pomegranate and 226 kg of kayu rapet, with an order frequency of once a year. The total inventory cost using the EOQ method is Rp 159,756, this saves inventory costs by 87,55% compared to the existing method of PT Firdaus Kurnia Indah. Thus, it can be concluded that the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "f87875b4a0df58bab44e2c18ae3883574f2fb010060217f5c44be00b373d1199",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b19-eoq-modern.docx",
+    "sha256": "284ef8f85f264b85079deeff6ff14a7093c59d653276df499f39519cc5900ae3",
+    "bookmarks": 7,
+    "links": 3
+  },
+  "b19-eoq-classic": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 93.7,
+      "3": 91.3,
+      "4": 92.8,
+      "5": 91.8,
+      "6": 95.4
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.69,
+        "band_coverage_pct": 73.22,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.28,
+        "band_coverage_pct": 66.23,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.83,
+        "band_coverage_pct": 65.07,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.8,
+        "band_coverage_pct": 56.37,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 95.42,
+        "band_coverage_pct": 74.25,
+        "largest_internal_gap_pt": 34.5
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 38.68,
+        "largest_internal_gap_pt": 195.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.3
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.3,
+          "status": "assessed",
+          "findings": [
+            "22 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.22,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 91.28,
+        "ordinary_body_avg_span_pct": 92.4,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Provides a conceptual introduction to the EOQ model and its application in small enterprises.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "The Economic Order Quantity (EOQ) model provides a quantitative framework to address the classic trade-off between ordering costs, which rise with the frequency of procurement, and holding costs, which escalate with higher inventory levels.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies operational risks in MSMEs with appropriate support.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Unlike larger corporations with dedicated logistics systems, these smaller entities frequently base procurement on subjective habits, leading to over-ordering and increased storage requirements [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Accurately summarizes the case study subject and scope.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "This case study examines the operational context of Roti Bakar Bandung MIZAN, an MSME located in Karanganyar [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Methodology describes the logical sequence for EOQ application.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "Micro, small, and medium enterprise managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding actual needs [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Results are supported by the abstract of source [1].",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "The results showed that the total raw material inventory cost using the Economic Order Quantity method was significantly more efficient compared to the cost calculated based on current purchasing policies [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12)."
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "This section provides a concise overview of the benefits identified in the study.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "Beyond immediate cost reductions, the implementation of disciplined inventory targets improves operational stability and resource allocation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Organizations that adopt these standardized replenishment strategies successfully mitigate stockout risks while avoiding excessive warehouse accumulation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "These financial and operational benefits underscore the practical value of quantitative inventory control in resource-constrained commercial settings.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly defines the study objectives and links them to the cited literature.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this case study is to analyze cost efficiency through structured raw material inventory management in micro, small, and medium enterprises [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method."
+            },
+            {
+              "block": "3.1",
+              "claim": "Evaluating these competing pressures requires a transparent methodological framework that balances holding costs against the administrative burden of frequent small orders [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "3.1",
+              "claim": "The limitations of relying exclusively on intuitive purchasing must be critically examined against empirical benchmarks to substantiate the financial benefits of quantitative control [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The total inventory cost using the EOQ method is Rp 159,756, this saves inventory costs by 87,55% compared to the existing method of PT Firdaus Kurnia Indah."
+            },
+            {
+              "block": "3.2",
+              "claim": "A rigorous evaluation of available accounts reveals that while qualitative operational insights are valuable, subjective procurement estimates consistently inflate annual inventory expenditures [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste"
+            },
+            {
+              "block": "3.2",
+              "claim": "Consequently, establishing a formal economic order quantity objective provides a reliable standard for measuring procurement performance and identifying cost-saving potentials across diverse commercial sectors [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "3.2",
+              "claim": "Consequently, establishing a formal economic order quantity objective provides a reliable standard for measuring procurement performance and identifying cost-saving potentials across diverse commercial sectors [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The section accurately identifies the study boundaries, aligning with the provided source abstracts.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The analytical scope of this case study encompasses the evaluation of raw material procurement costs, inventory holding charges, and order processing expenditures incurred during annual operational cycles [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The study was carried out by calculating the total raw material inventory costs incurred by the owner during 2024 and comparing them with the total raw material inventory costs according to the EOQ method."
+            },
+            {
+              "block": "3.4",
+              "claim": "The investigation specifically focuses on material categories that exhibit stable annual demand patterns, allowing for the reliable estimation of optimal batch sizes and replenishment frequencies [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The product that will be researched is koko clothes."
+            },
+            {
+              "block": "3.4",
+              "claim": "Non-linear demand variations and sudden supply chain disruptions fall outside the immediate scope of standard deterministic models and require specialized supplementary safety stock policies [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production."
+            },
+            {
+              "block": "3.5",
+              "claim": "Geographical and sector-specific boundaries are established by concentrating on small-scale manufacturing enterprises, including traditional food processing and garment production units [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar."
+            },
+            {
+              "block": "3.5",
+              "claim": "Geographical and sector-specific boundaries are established by concentrating on small-scale manufacturing enterprises, including traditional food processing and garment production units [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Ramli collection is an industry that is engaged in garments in producing special men's peddles, especially in koko clothes"
+            },
+            {
+              "block": "3.5",
+              "claim": "This boundary ensures that the comparative analysis between traditional purchasing habits and mathematically derived optimums remains rigorous and verifiable [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah."
+            },
+            {
+              "block": "3.6",
+              "claim": "The analytical framework deliberately excludes long-term capital investments in warehousing infrastructure, focusing instead on variable holding costs and direct ordering expenses [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The study was carried out by calculating the total raw material inventory costs"
+            },
+            {
+              "block": "3.6",
+              "claim": "By confining the scope to controllable operational variables, the study isolates the direct financial impact of inventory optimization strategies on enterprise profitability [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study uses the EOQ and EPQ methods to determine the optimal calculation on raw materials of koko clothes, minimize inventory costs"
+            },
+            {
+              "block": "3.6",
+              "claim": "By confining the scope to controllable operational variables, the study isolates the direct financial impact of inventory optimization strategies on enterprise profitability [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah"
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Section identifies operational challenges in small enterprises and suggests technical mitigations. Content is consistent with the scope and objectives.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "A primary challenge involves reliance on intuitive purchasing, leading to erratic raw material acquisition and excessive capital tie-up [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste"
+            },
+            {
+              "block": "5.0",
+              "claim": "To mitigate this inertia, enterprises must introduce procurement training and standardized reorder protocols that replace arbitrary ordering with verified quantitative thresholds [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "5.0",
+              "claim": "Another critical obstacle is demand volatility, where market fluctuations render static order quantities suboptimal and increase stockout risks [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production."
+            },
+            {
+              "block": "5.1",
+              "claim": "Without reliable internal accounting, calculated optimal batch sizes may diverge from actual operational requirements [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            },
+            {
+              "block": "5.1",
+              "claim": "Additionally, space constraints in small warehouses can impede the storage of full economic order batches, forcing compromises between holding cost minimization and physical capacity [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "5.1",
+              "claim": "Systematically coupling each structural challenge with a targeted administrative safeguard ensures that quantitative inventory models deliver sustainable financial efficiency [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Thus, it can be concluded that the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah."
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "Section 5.3 successfully summarizes the study findings and addresses limitations. All required citations are correctly utilized, and the content is consistent with the methodology and objectives.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "By replacing intuitive habits with systematic mathematical optimization, organizations successfully balance conflicting holding and ordering expenditures to achieve substantial cost reductions [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency. Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method."
+            },
+            {
+              "block": "5.4",
+              "claim": "By replacing intuitive habits with systematic mathematical optimization, organizations successfully balance conflicting holding and ordering expenditures to achieve substantial cost reductions [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "5.4",
+              "claim": "Evaluated empirical cases demonstrate that structured procurement policies consistently minimize resource waste and enhance supply chain resilience across diverse commercial sectors [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Thus, it can be concluded that the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah."
+            },
+            {
+              "block": "5.4",
+              "claim": "This case study examined the operational mechanics and financial advantages of integrating the Economic Order Quantity framework into inventory management.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.4",
+              "claim": "Furthermore, illustrative calculations substantiate the theoretical framework, confirming that disciplined batch sizing secures measurable economic efficiency regardless of enterprise scale.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "Future operational developments should refine these quantitative baselines by incorporating advanced categorization techniques and flexible replenishment schedules to support sustainable commercial growth [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production."
+            },
+            {
+              "block": "5.5",
+              "claim": "Nevertheless, realizing these long-term benefits requires navigating constraints including demand volatility, supplier unreliability, and data estimation inaccuracies.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "Addressing these challenges through safety stock reserves, digital tracking, and phased delivery agreements ensures that theoretical models remain adaptable to dynamic market conditions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cost Efficiency Strategy Through Economic Order Quantity-based Inventory Control",
+          "authors": [
+            "Widajanti"
+          ],
+          "year": 2026,
+          "doi": "10.18502/kss.v11i5.21492",
+          "url": "https://doi.org/10.18502/kss.v11i5.21492",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Raw material inventory is an important factor in the production process. The inventory of raw materials in large companies is generally well managed; however, for micro, small, and medium enterprises (MSMEs), it is often not properly handled. MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency. Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method. This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar. The study was carried out by calculating the total raw material inventory costs incurred by the owner during 2024 and comparing them with the total raw material inventory costs according to the EOQ method. The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%. The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency. Moreover, the findings can serve as a reference for future research.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Analysis Of Fabric Inventory Control In Koko Clothing Busines With Economic Order Quantity and Economic Production Quantity Methods",
+          "authors": [
+            "Diharto",
+            "Andesta"
+          ],
+          "year": 2022,
+          "doi": "10.35891/jkie.v9i1.3031",
+          "url": "https://doi.org/10.35891/jkie.v9i1.3031",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Ramli collection is an industry that is engaged in garments in producing special men's peddles, especially in koko clothes who want a good and fitting basic material arrangement. The product that will be researched is koko clothes. One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods. The research was conducted from January 2021 to December 2021. This study uses the EOQ and EPQ methods to determine the optimal calculation on raw materials of koko clothes, minimize inventory costs, determining Re-Order Points and fabric ordering costs. From the results of calculations with the EOQ method to get the optimal amount of raw materials for Catton Venus 184 roll and cattonferrari fabric 159 rolls. Calculation of the minimum inventory cost using the EOQ method on Catton Venus fabric Rp.55.877.600 and Catton Ferrari fabric Rp.42.445.640, calculation by EPQ method on Catton Venus fabric Rp.55.634.980 and Catton Ferrari Fabric Rp.42.220.070. The supply point (Re-Order Point) again occurs when the Catton Venus fabric is 20 rolls and the Catton Ferrari 16 roll fabric.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "The Inventory Control Of Madurese Herbal Medicine Raw Materials Using Economic Order Quantity (EOQ) Methods",
+          "authors": [
+            "Asfa",
+            "Maflahah",
+            "Ghooniyah"
+          ],
+          "year": 2025,
+          "doi": "10.24843/jrma.2025.v13.i01.p10",
+          "url": "https://doi.org/10.24843/jrma.2025.v13.i01.p10",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The raw material control process is a very important activity that must be considered by every industry in order to meet consumer needs. The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production. The method used is the EOQ (Economic Order Quantity) method. The results of data analysis using the EOQ method obtained an economical order quantity for raw materials for Madura herbal medicine at PT Firdaus Kurnia Indah, namely 312 kg of manjakani, 200 kg of kunci pepet, 184 kg of young pinang, 68 kg of turmeric, 130 kg of pomegranate and 226 kg of kayu rapet, with an order frequency of once a year. The total inventory cost using the EOQ method is Rp 159,756, this saves inventory costs by 87,55% compared to the existing method of PT Firdaus Kurnia Indah. Thus, it can be concluded that the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "f87875b4a0df58bab44e2c18ae3883574f2fb010060217f5c44be00b373d1199",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b19-eoq-classic.docx",
+    "sha256": "2417b9d3e6cb18e31cb10cec8e4f46c4e2d4f71a695e65001fe0cc945d2afadd",
+    "bookmarks": 7,
+    "links": 3
+  },
+  "b19-eoq-original": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 94.3,
+      "3": 91.9,
+      "4": 91.5,
+      "5": 92.1,
+      "6": 96.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.29,
+        "band_coverage_pct": 74.11,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.88,
+        "band_coverage_pct": 66.1,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.49,
+        "band_coverage_pct": 64.93,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.12,
+        "band_coverage_pct": 56.23,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 96.85,
+        "band_coverage_pct": 76.51,
+        "largest_internal_gap_pt": 25.9
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 211.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.3
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.3,
+          "status": "assessed",
+          "findings": [
+            "22 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.22,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 91.49,
+        "ordinary_body_avg_span_pct": 92.44,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Provides a conceptual introduction to the EOQ model and its application in small enterprises.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "The Economic Order Quantity (EOQ) model provides a quantitative framework to address the classic trade-off between ordering costs, which rise with the frequency of procurement, and holding costs, which escalate with higher inventory levels.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies operational risks in MSMEs with appropriate support.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Unlike larger corporations with dedicated logistics systems, these smaller entities frequently base procurement on subjective habits, leading to over-ordering and increased storage requirements [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Accurately summarizes the case study subject and scope.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "This case study examines the operational context of Roti Bakar Bandung MIZAN, an MSME located in Karanganyar [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Methodology describes the logical sequence for EOQ application.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "Micro, small, and medium enterprise managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding actual needs [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Results are supported by the abstract of source [1].",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "The results showed that the total raw material inventory cost using the Economic Order Quantity method was significantly more efficient compared to the cost calculated based on current purchasing policies [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12)."
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "This section provides a concise overview of the benefits identified in the study.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "Beyond immediate cost reductions, the implementation of disciplined inventory targets improves operational stability and resource allocation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Organizations that adopt these standardized replenishment strategies successfully mitigate stockout risks while avoiding excessive warehouse accumulation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "These financial and operational benefits underscore the practical value of quantitative inventory control in resource-constrained commercial settings.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly defines the study objectives and links them to the cited literature.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this case study is to analyze cost efficiency through structured raw material inventory management in micro, small, and medium enterprises [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method."
+            },
+            {
+              "block": "3.1",
+              "claim": "Evaluating these competing pressures requires a transparent methodological framework that balances holding costs against the administrative burden of frequent small orders [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "3.1",
+              "claim": "The limitations of relying exclusively on intuitive purchasing must be critically examined against empirical benchmarks to substantiate the financial benefits of quantitative control [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The total inventory cost using the EOQ method is Rp 159,756, this saves inventory costs by 87,55% compared to the existing method of PT Firdaus Kurnia Indah."
+            },
+            {
+              "block": "3.2",
+              "claim": "A rigorous evaluation of available accounts reveals that while qualitative operational insights are valuable, subjective procurement estimates consistently inflate annual inventory expenditures [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste"
+            },
+            {
+              "block": "3.2",
+              "claim": "Consequently, establishing a formal economic order quantity objective provides a reliable standard for measuring procurement performance and identifying cost-saving potentials across diverse commercial sectors [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "3.2",
+              "claim": "Consequently, establishing a formal economic order quantity objective provides a reliable standard for measuring procurement performance and identifying cost-saving potentials across diverse commercial sectors [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "The section accurately identifies the study boundaries, aligning with the provided source abstracts.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The analytical scope of this case study encompasses the evaluation of raw material procurement costs, inventory holding charges, and order processing expenditures incurred during annual operational cycles [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The study was carried out by calculating the total raw material inventory costs incurred by the owner during 2024 and comparing them with the total raw material inventory costs according to the EOQ method."
+            },
+            {
+              "block": "3.4",
+              "claim": "The investigation specifically focuses on material categories that exhibit stable annual demand patterns, allowing for the reliable estimation of optimal batch sizes and replenishment frequencies [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The product that will be researched is koko clothes."
+            },
+            {
+              "block": "3.4",
+              "claim": "Non-linear demand variations and sudden supply chain disruptions fall outside the immediate scope of standard deterministic models and require specialized supplementary safety stock policies [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production."
+            },
+            {
+              "block": "3.5",
+              "claim": "Geographical and sector-specific boundaries are established by concentrating on small-scale manufacturing enterprises, including traditional food processing and garment production units [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar."
+            },
+            {
+              "block": "3.5",
+              "claim": "Geographical and sector-specific boundaries are established by concentrating on small-scale manufacturing enterprises, including traditional food processing and garment production units [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Ramli collection is an industry that is engaged in garments in producing special men's peddles, especially in koko clothes"
+            },
+            {
+              "block": "3.5",
+              "claim": "This boundary ensures that the comparative analysis between traditional purchasing habits and mathematically derived optimums remains rigorous and verifiable [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah."
+            },
+            {
+              "block": "3.6",
+              "claim": "The analytical framework deliberately excludes long-term capital investments in warehousing infrastructure, focusing instead on variable holding costs and direct ordering expenses [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The study was carried out by calculating the total raw material inventory costs"
+            },
+            {
+              "block": "3.6",
+              "claim": "By confining the scope to controllable operational variables, the study isolates the direct financial impact of inventory optimization strategies on enterprise profitability [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study uses the EOQ and EPQ methods to determine the optimal calculation on raw materials of koko clothes, minimize inventory costs"
+            },
+            {
+              "block": "3.6",
+              "claim": "By confining the scope to controllable operational variables, the study isolates the direct financial impact of inventory optimization strategies on enterprise profitability [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah"
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Section identifies operational challenges in small enterprises and suggests technical mitigations. Content is consistent with the scope and objectives.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "A primary challenge involves reliance on intuitive purchasing, leading to erratic raw material acquisition and excessive capital tie-up [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste"
+            },
+            {
+              "block": "5.0",
+              "claim": "To mitigate this inertia, enterprises must introduce procurement training and standardized reorder protocols that replace arbitrary ordering with verified quantitative thresholds [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "5.0",
+              "claim": "Another critical obstacle is demand volatility, where market fluctuations render static order quantities suboptimal and increase stockout risks [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production."
+            },
+            {
+              "block": "5.1",
+              "claim": "Without reliable internal accounting, calculated optimal batch sizes may diverge from actual operational requirements [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs."
+            },
+            {
+              "block": "5.1",
+              "claim": "Additionally, space constraints in small warehouses can impede the storage of full economic order batches, forcing compromises between holding cost minimization and physical capacity [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "5.1",
+              "claim": "Systematically coupling each structural challenge with a targeted administrative safeguard ensures that quantitative inventory models deliver sustainable financial efficiency [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Thus, it can be concluded that the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah."
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "Section 5.3 successfully summarizes the study findings and addresses limitations. All required citations are correctly utilized, and the content is consistent with the methodology and objectives.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "By replacing intuitive habits with systematic mathematical optimization, organizations successfully balance conflicting holding and ordering expenditures to achieve substantial cost reductions [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency. Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method."
+            },
+            {
+              "block": "5.4",
+              "claim": "By replacing intuitive habits with systematic mathematical optimization, organizations successfully balance conflicting holding and ordering expenditures to achieve substantial cost reductions [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods."
+            },
+            {
+              "block": "5.4",
+              "claim": "Evaluated empirical cases demonstrate that structured procurement policies consistently minimize resource waste and enhance supply chain resilience across diverse commercial sectors [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Thus, it can be concluded that the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah."
+            },
+            {
+              "block": "5.4",
+              "claim": "This case study examined the operational mechanics and financial advantages of integrating the Economic Order Quantity framework into inventory management.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.4",
+              "claim": "Furthermore, illustrative calculations substantiate the theoretical framework, confirming that disciplined batch sizing secures measurable economic efficiency regardless of enterprise scale.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "Future operational developments should refine these quantitative baselines by incorporating advanced categorization techniques and flexible replenishment schedules to support sustainable commercial growth [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production."
+            },
+            {
+              "block": "5.5",
+              "claim": "Nevertheless, realizing these long-term benefits requires navigating constraints including demand volatility, supplier unreliability, and data estimation inaccuracies.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "Addressing these challenges through safety stock reserves, digital tracking, and phased delivery agreements ensures that theoretical models remain adaptable to dynamic market conditions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cost Efficiency Strategy Through Economic Order Quantity-based Inventory Control",
+          "authors": [
+            "Widajanti"
+          ],
+          "year": 2026,
+          "doi": "10.18502/kss.v11i5.21492",
+          "url": "https://doi.org/10.18502/kss.v11i5.21492",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Raw material inventory is an important factor in the production process. The inventory of raw materials in large companies is generally well managed; however, for micro, small, and medium enterprises (MSMEs), it is often not properly handled. MSME owners or managers usually order raw materials based only on habits, resulting in the quantity ordered exceeding the actual needs. This leads to waste, so inventory control activities are needed to improve inventory cost efficiency. Therefore, the purpose of this study is to analyze cost efficiency through raw material inventory control using the Economic Order Quantity (EOQ) method. This research was conducted at the MSME Roti Bakar Bandung MIZAN in Karanganyar. The study was carried out by calculating the total raw material inventory costs incurred by the owner during 2024 and comparing them with the total raw material inventory costs according to the EOQ method. The results showed that the total raw material inventory cost using the EOQ method (IDR 559,444.98) was more efficient compared to the cost calculated based on the current policy (IDR 1,029,214.12). This also means that using the EOQ method can achieve an inventory cost efficiency level of 45.6%. The results of this study are beneficial for MSME owners, especially Roti Bakar Bandung MIZAN, in their efforts to improve raw material inventory cost efficiency. Moreover, the findings can serve as a reference for future research.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Analysis Of Fabric Inventory Control In Koko Clothing Busines With Economic Order Quantity and Economic Production Quantity Methods",
+          "authors": [
+            "Diharto",
+            "Andesta"
+          ],
+          "year": 2022,
+          "doi": "10.35891/jkie.v9i1.3031",
+          "url": "https://doi.org/10.35891/jkie.v9i1.3031",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Ramli collection is an industry that is engaged in garments in producing special men's peddles, especially in koko clothes who want a good and fitting basic material arrangement. The product that will be researched is koko clothes. One of the problems in Ramli collection is the purchase of raw materials that are not good and appropriate. This study determines the optimal amount using the EOQ and EPQ methods. The research was conducted from January 2021 to December 2021. This study uses the EOQ and EPQ methods to determine the optimal calculation on raw materials of koko clothes, minimize inventory costs, determining Re-Order Points and fabric ordering costs. From the results of calculations with the EOQ method to get the optimal amount of raw materials for Catton Venus 184 roll and cattonferrari fabric 159 rolls. Calculation of the minimum inventory cost using the EOQ method on Catton Venus fabric Rp.55.877.600 and Catton Ferrari fabric Rp.42.445.640, calculation by EPQ method on Catton Venus fabric Rp.55.634.980 and Catton Ferrari Fabric Rp.42.220.070. The supply point (Re-Order Point) again occurs when the Catton Venus fabric is 20 rolls and the Catton Ferrari 16 roll fabric.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "The Inventory Control Of Madurese Herbal Medicine Raw Materials Using Economic Order Quantity (EOQ) Methods",
+          "authors": [
+            "Asfa",
+            "Maflahah",
+            "Ghooniyah"
+          ],
+          "year": 2025,
+          "doi": "10.24843/jrma.2025.v13.i01.p10",
+          "url": "https://doi.org/10.24843/jrma.2025.v13.i01.p10",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The raw material control process is a very important activity that must be considered by every industry in order to meet consumer needs. The purpose of this study is to control the inventory of raw materials at PT Firdaus Kurnia Indah which produces Madura herbal medicine because of the seasonal nature of the spice raw materials and the shortage of raw materials for production. The method used is the EOQ (Economic Order Quantity) method. The results of data analysis using the EOQ method obtained an economical order quantity for raw materials for Madura herbal medicine at PT Firdaus Kurnia Indah, namely 312 kg of manjakani, 200 kg of kunci pepet, 184 kg of young pinang, 68 kg of turmeric, 130 kg of pomegranate and 226 kg of kayu rapet, with an order frequency of once a year. The total inventory cost using the EOQ method is Rp 159,756, this saves inventory costs by 87,55% compared to the existing method of PT Firdaus Kurnia Indah. Thus, it can be concluded that the application of the ABC and EOQ methods is the best solution for the company PT Firdaus Kurnia Indah.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "f87875b4a0df58bab44e2c18ae3883574f2fb010060217f5c44be00b373d1199",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b19-eoq-original.docx",
+    "sha256": "30a1221128c34a308a79c1c028e570c32d55161cbf91211439bf4b89a94eebd8",
+    "bookmarks": 7,
+    "links": 3
+  }
+}

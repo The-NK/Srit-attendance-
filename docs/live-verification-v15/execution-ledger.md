@@ -71,3 +71,28 @@ Key pauses in runs 39–40: `466175d3` (`GEMINI_API_KEY`) for `gemini-helium` an
 | b23-privacy | 200 | 133.8 | Accepted | — |
 
 API calls in run42 by key label: `GEMINI_API_KEY` 35, `_1` 102, `_2` 85, `_3` 80, `_4` 82, `_5` 87, `_6` 81, `_7` 92. Daily `gemini-3-flash-preview` quota (20 per project) was exhausted on all eight keys between 21:56 and 22:27. For each of the 28 key pairs, one key kept succeeding after the other's daily 429 (`runner/project_pairs.py gemini-3-flash-preview run39 run40 run41 run42`), so the eight keys are in eight different projects. Later cases were served by `gemini-helium`, `gemini-3.8-flash`, `gemini-3.5-flash` and the flash-lite models, with 45 s per-minute pauses. The daily quota resets at 00:00 VM time (08:00 UTC).
+
+### run43 — benchmark rerun of the 16 failures (`f332b39`): 2/16 accepted
+
+The run started at 22:57. Each case resumed from its saved stages. Fixes listed below were committed after this run started.
+
+| Case | HTTP | Seconds | Failure reason | Fix |
+| --- | --- | --- | --- | --- |
+| b01-rainwater | 503 | 113.1 | Page 12 sparse after density repair (span 81.6%, bands 43.6%); the repair had overshot 175 to 386 words and was rejected | `b31c0af` |
+| b02-powerfactor | 503 | 14.5 | `acos` unsupported in the analysis | `e234f3c` |
+| b04-inflation | 503 | 92.1 | Review: an archival quotation broken by hyphenation did not match its passage | `0aee98c`, `70539b9` |
+| b05-memory | 503 | 61.3 | Review: the technical check disputed a cited study's own finding on recency | `78e398a` |
+| b06-microplastics | 503 | 63.1 | Saved plan predated the double-conversion check | `e234f3c` |
+| b07-antibiotics | 503 | 46.0 | Page 6 imbalanced (bands 44.8%) | open; `6900238` saves the PDF |
+| b08-spring | 503 | 82.3 | Polished `δ=` read as an altered analysis table | `31822a8` |
+| b10-photoelectric | 503 | 8.7 | J/C against eV; the error did not name the extra charge factor | `fc76b41` |
+| b11-irrigation | 503 | 702.5 | Review: source [1] cited for drip components it does not describe; a quotation with subscript spacing | `70539b9` (quotation); citation open |
+| b12-narayan | 503 | 47.9 | Saved research held a 290-character reference | `61adaa7` |
+| b13-tunnelling | 503 | 140.9 | Review: a small energy printed as 0 J; a source value with prefactor against the verified value | `3d03cc3` (0 J); source value open |
+| b14-rooftop-solar | 200 | 104.0 | Accepted | — |
+| b15-webster | 200 | 180.1 | Accepted | — |
+| b18-rcfilter | 503 | 7.7 | Review: `\frac{1}{1 + jωRC}` was stored as `(1/1 + jω RC)`, so the corrected equation was undocumented; an EMI immunity claim | `0400751` (fraction); claim open |
+| b20-monsoon | 503 | 297.9 | Review: IOD and La Niña rainfall directions reversed; example reused from Objectives | open |
+| b21-newton | 503 | 114.5 | Gemini 503 and read timeouts in the last recovery step | rerun |
+
+API calls in run43 by key label: `GEMINI_API_KEY` 23, `_1` 48, `_2` 37, `_3` 42, `_4` 34, `_5` 30, `_6` 34, `_7` 34. `gemini-3-flash-preview` returned 429 (daily) on all eight keys. The other models served the run with many 503 "high demand" responses and read timeouts, retried with bounded backoff of 4–60 s.

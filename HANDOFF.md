@@ -2,6 +2,49 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 31 — benchmark rerun (run43) 2/16; eleven more general fixes; 9/23 accepted so far
+
+run43 reran the 16 failed benchmark cases on `f332b39`, which already included the eight fixes from milestone 30: **2/16 accepted** (b14-rooftop-solar, b15-webster). With run42's 7, **9/23 benchmark cases are accepted**, and 14 are still open. run43 ran before the fixes below, which address its failures. Each case and its reason is in `docs/live-verification-v15/execution-ledger.md`.
+
+### Fixes (each with a regression test not tied to a benchmark topic)
+
+| Commit | Defect (case) | Test |
+| --- | --- | --- |
+| `e234f3c` | `asin`, `acos` and `atan` were unsupported analysis operations (b02). Saved plans are re-checked against the current analysis rules on resume and rebuilt when they fail (b06's saved plan predated the double-conversion check). | `test_v15_saved_plan_recheck.py` |
+| `fc76b41` | Incompatible-unit errors name the extra or missing physical factor, for example "an extra factor of electric charge", so the planning repair can correct it (b10). | `test_v15_dimension_gap.py` |
+| `31822a8` | The polisher writes `delta=` as `δ=`, and the gate then reported the verified analysis table as altered (b08). | `test_v15_polished_analysis_table.py` |
+| `b31c0af` | Density repair expanded a 175-word page to 386 words and was rejected, and its cached retry was identical (b01). It now gets a word target per page and one corrective retry that is told why the first attempt was rejected. Acceptance bounds are unchanged. | `test_v15_density_retry.py` |
+| `6900238` | The runner keeps renders that fail the page-balance audit, so a sparse page can be inspected (b07). | runner only |
+| `78e398a` | The technical check marked a sentence reporting a cited study's finding as incorrect because other evidence disagreed (b05). Such sentences are left to source review; presenting the finding as general fact is still incorrect. | `test_v15_technical_check.py` |
+| `0aee98c`, `70539b9` | A quotation from a line-broken scanned page did not match because of hyphenation and spacing (b04, b11). | `test_v15_hyphenated_quotes.py` |
+| `61adaa7` | b12's saved research held a 290-character reference from before `4a7a3cc`. Saved research is now re-checked against the printable width and rebuilt. | `test_v15_saved_research_width.py` |
+| `3d03cc3` | A tunnelling energy printed as "0 J" because of fixed-precision formatting, and the gate rejected scientific notation (b13). | `test_v15_small_quantities.py` |
+| `0400751` | `\frac{1}{1 + j\omega RC}` became `(1/1 + jω RC)`, a different equation. b18's contract stored that form, so the reviewer's correct equation was rejected as undocumented. Compound numerators and denominators are now grouped, `(1/(1 + jω RC))`. Saved plans carry a text version and are rebuilt from cached responses when it is older. | `test_v15_latex_fraction.py` |
+
+Full pytest on `0400751`: 832 passed.
+
+### Still open after run43 (content, not yet fixed)
+
+- b07: page 6 of the Modern export was imbalanced (bands 44.8%) after two accepted density expansions. The cause is not yet known; the runner now saves the PDF for inspection.
+- b11: a citation of source [1] for drip-system components that source does not describe.
+- b13: source [2] gives T ≈ 2.38 × 10⁻² (with prefactor) against the verified 5.94 × 10⁻³, and the report states a thermal-oscillation claim.
+- b18: a claim that a first-order RC filter gives high immunity to electromagnetic interference.
+- b20: two direction errors (positive IOD and La Niña against northeast-monsoon rainfall) and an example reused from Objectives.
+- b21: Gemini returned 503 and timeouts for the final recovery step; no content verdict yet.
+
+### Audit of the 9 accepted benchmark exports (27 PDFs)
+
+- Fill (`runner/fill_report.py`): 186 body pages; 150 in the 88–95% band, 26 above 95%, 2 below 85%. Both low pages are b15-webster page 6, at 84.4% (Classic) and 85.0% (Modern). The page ends chapter 7, and chapter 8's heading and first paragraph, which are kept together, need more space than is left. This is a keep-with-next break, not missing content.
+- No clipping or font flags (`pagecheck.py`). Cross-style word similarity is 0.95–0.99.
+- `student_scan.py`: the b23 hits are the synthetic cover fields ("Name of the Student"). b16's Results opens "The experimental results demonstrate…", which refers to the cited comparison in [2] in the next sentence; the wording is borderline.
+- b16's illustrative analysis adds a bias term to a variance (`cvvar = sigma2 / v + biasapprox`). It is labelled illustrative, but the formula is questionable. This is open for the final independent review.
+- `secret_scan.py`: 1066 files and 9 secret values checked; no hits.
+
+### Resume
+
+1. After 00:00 VM time (08:00 UTC), rerun the 14 open benchmark cases on `0400751` or later. Report that rerun separately from 7/23 (first attempt) and 2/16 (run43).
+2. Then run the metamorphic set, then the holdout last, then `runner/regression.py`.
+
 ## Milestone 30 — benchmark first attempt 7/23; eight general fixes; rerun pending
 
 run42 ran the 23 benchmark cases once on `e062fa5`: **7/23 accepted on the first attempt** (b03, b09, b16, b17, b19, b22, b23). Each failure and its fix is listed in `docs/live-verification-v15/execution-ledger.md`. None of the fixes uses a benchmark topic, and each has a regression test on another subject.

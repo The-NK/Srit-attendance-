@@ -1,0 +1,3 @@
+{
+  "b13-tunnelling": "HTTP 503: {\"detail\": \"The generated report did not pass verification. Your completed research is saved. Measured claims require a documented method, dataset and results. Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"The generated report did not pass verification. Your completed research is saved. Measured claims require a documented method, dataset and results.\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"7e066e54b7d0\"}}"
+}

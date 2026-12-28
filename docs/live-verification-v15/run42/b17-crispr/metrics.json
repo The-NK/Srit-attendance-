@@ -1,0 +1,2183 @@
+{
+  "b17-crispr-modern": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 95.2,
+      "3": 91.5,
+      "4": 92.1,
+      "5": 91.9,
+      "6": 93.1,
+      "7": 90.4,
+      "8": 89.7
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 32.13,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 95.24,
+        "band_coverage_pct": 76.74,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.5,
+        "band_coverage_pct": 57.49,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.14,
+        "band_coverage_pct": 58.22,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.93,
+        "band_coverage_pct": 59.89,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 93.11,
+        "band_coverage_pct": 61.56,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.35,
+        "band_coverage_pct": 51.53,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 89.69,
+        "band_coverage_pct": 50.14,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 3.06,
+        "band_coverage_pct": 3.06,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 41.17,
+        "largest_internal_gap_pt": 219.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 8.4,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "4 paragraphs do not end with sentence punctuation."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "28 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.05,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 90.35,
+        "ordinary_body_avg_span_pct": 92.38,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "Disadvantages",
+              "block": "6.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The delivery of CRISPR components to specific internal tissues remains a formidable barrier, particularly in systemic or prenatal administrations where targeting efficiency is constrained by anatomical and physiological barriers [1, 2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section summarizes the scope accurately based on contemporary literature.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This report examines mechanisms, therapeutic opportunities, vulnerabilities, and ethical boundaries of CRISPR-Cas9 genome editing based on contemporary literature",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This narrative review explores the current preclinical landscape of in utero CRISPR-Cas9-mediated genome editing."
+            },
+            {
+              "block": "1.0",
+              "claim": "The clustered regularly interspaced short palindromic repeats and associated protein 9 architecture provides high precision for correcting pathogenic mutations at specific genomic loci.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The revolutionary genome-editing technique CRISPR-Cas9 (Clustered Regularly Interspaced Short Palindromic Repeats-associated protein 9) shows great promise for treating human diseases."
+            },
+            {
+              "block": "1.1",
+              "claim": "The framework relies on a qualitative synthesis of peer-reviewed literature addressing molecular mechanisms, preclinical models, and clinical translation hurdles",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A literature search was conducted using PubMed/MEDLINE and Google Scholar databases to identify relevant studies, focusing primarily on delivery strategies, temporal considerations, therapeutic efficacy, and safety outcomes."
+            },
+            {
+              "block": "1.1",
+              "claim": "The analysis evaluates how guide ribonucleic acid directs the endonuclease to targeted sequences, inducing double-stranded breaks that initiate cellular repair",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence, where it creates a targeted DNA break that can be repaired to disrupt, modify or possibly repair disease-associated genes."
+            },
+            {
+              "block": "1.2",
+              "claim": "Evidence indicates somatic editing achieves phenotypic rescue, but technical hurdles such as unintended cleavage, mosaicism, and immune responses complicate translation",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Preclinical evidence demonstrates that prenatal delivery of CRISPR-Cas9 components in animal models can achieve durable genome editing in multiple fetal tissues, leading to phenotypic improvements in metabolic and early-onset lethal disorders. However, significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "1.2",
+              "claim": "The investigation contrasts corrective efficacy in monogenic blood disorders and oncology models with persistent safety vulnerabilities",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "with major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia. However, there are many barriers that limit their use in the clinic, including non-perfect editing, immune response, off-target editing"
+            },
+            {
+              "block": "1.2",
+              "claim": "The investigation contrasts corrective efficacy in monogenic blood disorders and oncology models with persistent safety vulnerabilities",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "CRISPR-Cas9-mediated genome editing technology brings a great promise for inhibiting migration, invasion, and even treatment of tumor. However, the potential off-target effect limits its clinical application"
+            },
+            {
+              "block": "1.3",
+              "claim": "Realizing the clinical potential of CRISPR-Cas9 requires optimization of delivery systems and off-target minimization strategies",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "rigorous safety evaluation, delivery optimization, and resolution of ethical and regulatory dilemmas are strictly required before clinical translation can be considered."
+            },
+            {
+              "block": "1.3",
+              "claim": "Regulatory frameworks must adapt to address moral questions surrounding prenatal and germline interventions.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Ethical and regulatory issues, in particular for germline editing, make clinical translation difficult."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a clear technical overview of CRISPR-Cas9 mechanics supported by valid citations.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The CRISPR-Cas9 system represents a major advancement in molecular biology, adapting natural bacterial defense mechanisms to achieve precise genomic alterations [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "CRISPR-Cas9 gene editing, leveraging bacterial defense mechanisms, offers precise DNA modifications, holding promise in curing genetic diseases."
+            },
+            {
+              "block": "2.0",
+              "claim": "At its core, the technology utilizes a custom guide ribonucleic acid sequence that recognizes and binds to a complementary target deoxyribonucleic acid site within the host genome [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence"
+            },
+            {
+              "block": "2.1",
+              "claim": "Once the double-stranded break is established, endogenous cellular repair machinery processes the lesion through non-homologous end joining or homology-directed repair pathways [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "where it creates a targeted DNA break that can be repaired to disrupt, modify or possibly repair disease-associated genes."
+            },
+            {
+              "block": "2.2",
+              "claim": "Preclinical and clinical investigations have demonstrated substantial progress in applying this machinery to diverse human diseases, including monogenic blood disorders like sickle cell disease and beta-thalassemia [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is being investigated for the use in cancer, inherited retinal disorders, metabolic diseases and infectious diseases with major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia."
+            },
+            {
+              "block": "2.3",
+              "claim": "The sequence of events from design to genomic modification follows a structured procedural pathway that ensures target specificity [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The basic mechanism of CRISPR-Cas9, its therapeutic uses, delivery methods, significant opportunities and difficulties, ethical and legal issues, and potential future developments in the treatment of human diseases are all covered in this review."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The introduction contextualizes the topic thoroughly and references supporting literature correctly.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "CRISPR-Cas9 gene editing has emerged as a revolutionary molecular technology, fundamentally transforming the landscape of biomedical research and therapeutic intervention by adapting natural bacterial defense mechanisms for precise DNA modification [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "CRISPR-Cas9 gene editing, leveraging bacterial defense mechanisms, offers precise DNA modifications, holding promise in curing genetic diseases."
+            },
+            {
+              "block": "4.1",
+              "claim": "The core architecture relies on two primary components: a single guide ribonucleic acid that recognizes the specific DNA target sequence through complementary base pairing, and a Cas9 endonuclease that acts as molecular scissors to induce targeted double-stranded breaks [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence, where it creates a targeted DNA break"
+            },
+            {
+              "block": "4.1",
+              "claim": "[3]",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "CRISPR/Cas9 has emerged as a powerful method for making changes to the genome, which has extensively been applied in various cell lines."
+            },
+            {
+              "block": "4.2",
+              "claim": "While scholarly accounts emphasize the unprecedented precision of guide RNA-directed nucleases, they also highlight persistent vulnerabilities such as off-target mutations and variable delivery efficiencies across different tissue types [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, there are many barriers that limit their use in the clinic, including non-perfect editing, immune response, off-target editing, delivery of CRISPR components to certain tissues"
+            },
+            {
+              "block": "4.2",
+              "claim": "[1]",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Ultimately, while in utero CRISPR-Cas9 gene therapy holds substantial therapeutic potential for severe congenital pathologies, rigorous safety evaluation, delivery optimization, and resolution of ethical and regulatory dilemmas are strictly required before clinical translation can be considered."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives are clearly articulated and appropriately supported by cited abstracts.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "A central objective is to analyze the preclinical landscape of in utero gene therapies, evaluating how prenatal delivery strategies target fetal tissues to mitigate early-onset congenital disorders before irreversible damage manifests.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Recently, increasing interest has been directed toward in utero gene therapy, which offers a unique therapeutic window to prevent irreversible pathological changes before birth. This narrative review explores the current preclinical landscape of in utero CRISPR-Cas9-mediated genome editing."
+            },
+            {
+              "block": "3.1",
+              "claim": "By reviewing documented successes in treating monogenic blood disorders and oncological conditions, the study evaluates the precise molecular pathways through which guide ribonucleic acid directs Cas9 endonuclease activity",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence, where it creates a targeted DNA break that can be repaired to disrupt, modify or possibly repair disease-associated genes."
+            },
+            {
+              "block": "3.1",
+              "claim": "Furthermore, the research investigates how malignant tumor progression and metastasis can be inhibited through targeted genomic modifications in experimental cell lines, shedding light on the broader implications of targeted mutagenesis for complex pathological pathways",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "CRISPR/Cas9 has emerged as a powerful method for making changes to the genome, which has extensively been applied in various cell lines... CRISPR-Cas9-mediated genome editing technology brings a great promise for inhibiting migration, invasion, and even treatment of tumor."
+            },
+            {
+              "block": "3.2",
+              "claim": "The analysis investigates the persistent challenges of off-target cleavage events, cellular mosaicism, maternal-fetal immune interactions, and the complex regulatory dilemmas surrounding germline modifications.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "3.2",
+              "claim": "Through qualitative synthesis, this seminar report aims to provide a comprehensive understanding of the prerequisites necessary for safe, responsible, and equitable clinical implementation of CRISPR-Cas9 therapies across diverse patient populations.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "All things considered, CRISPR-Cas9 is a promising strategy for precision medicine, but further study and long-term clinical assessment are necessary for its safe and successful application."
+            },
+            {
+              "block": "3.2",
+              "claim": "Such an evaluation necessitates establishing rigorous standardized assays for detecting unintended chromosomal translocations, evaluating long-term vector persistence, and ensuring transparent public discourse regarding the societal implications of heritable human genome editing.",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Acknowledging its transformative impact, a systematic review is crucial for informed decision-making, responsible utilization, and guiding future research to unlock CRISPR-Cas9's full potential in realizing the cure for genetic diseases."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately identifies therapeutic advantages and the debate between somatic and prenatal applications using the provided abstracts.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The therapeutic utility of CRISPR-Cas9 genome editing stems from its ability to address pathogenic mutations directly at the molecular level rather than merely palliating clinical symptoms [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Traditional medicines generally aim to treat symptoms of disease, while CRISPR-based techniques attack genetic defects on a molecular scale."
+            },
+            {
+              "block": "5.1",
+              "claim": "Clinical investigations have demonstrated notable success in applying this technology to inherited monogenic conditions, most prominently sickle cell disease and beta-thalassemia [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia"
+            },
+            {
+              "block": "5.1",
+              "claim": "Beyond monogenic blood disorders, the platform has exhibited substantial promise in oncology research by establishing sophisticated cellular and animal models that elucidate the genetic drivers of tumorigenesis [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Establishing the cell and animal models by CRISPR/Cas9 laid the foundation for the clinical trials which possibly treated the tumor."
+            },
+            {
+              "block": "5.2",
+              "claim": "In addition to somatic applications in adult tissues, contemporary preclinical research has expanded toward in utero gene therapy, which provides a unique therapeutic window to intervene before the onset of irreversible pathological changes [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "in utero gene therapy, which offers a unique therapeutic window to prevent irreversible pathological changes before birth."
+            },
+            {
+              "block": "5.3",
+              "claim": "One viewpoint emphasizes the immediate safety and established protocols of postnatal somatic cell editing, whereas an alternative perspective contends that early prenatal intervention prevents irreversible damage that somatic therapies cannot reverse [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "in utero gene therapy, which offers a unique therapeutic window to prevent irreversible pathological changes before birth."
+            },
+            {
+              "block": "5.3",
+              "claim": "One viewpoint emphasizes the immediate safety and established protocols of postnatal somatic cell editing, whereas an alternative perspective contends that early prenatal intervention prevents irreversible damage that somatic therapies cannot reverse [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The basic mechanism of CRISPR-Cas9, its therapeutic uses, delivery methods, significant opportunities and difficulties... are all covered in this review."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Disadvantages and technical limitations are thoroughly discussed with appropriate citations.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "Despite its transformative therapeutic potential, the clinical translation of CRISPR-Cas9 technology is encumbered by substantial technical and safety disadvantages",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "However, significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "6.0",
+              "claim": "Despite its transformative therapeutic potential, the clinical translation of CRISPR-Cas9 technology is encumbered by substantial technical and safety disadvantages",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, there are many barriers that limit their use in the clinic, including non-perfect editing, immune response, off-target editing, delivery of CRISPR components to certain tissues, genomic instability, expensive treatment cost and uncertainty about long-term safety."
+            },
+            {
+              "block": "6.0",
+              "claim": "In oncology and genetic disease applications alike, the mitigation of off-target mutagenesis remains a critical engineering and biological challenge that must be resolved prior to widespread clinical adoption",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "However, the potential off-target effect limits its clinical application, and the effective ethical review is necessary."
+            },
+            {
+              "block": "6.1",
+              "claim": "Another prominent obstacle in prenatal and somatic applications is the occurrence of mosaicism, wherein only a fraction of targeted cells successfully incorporates the desired genetic modification",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions"
+            },
+            {
+              "block": "6.1",
+              "claim": "Furthermore, the introduction of foreign bacterial-derived Cas9 proteins and associated vectors into the biological system triggers complex maternal-fetal and patient immune responses",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "immune response"
+            },
+            {
+              "block": "6.2",
+              "claim": "The delivery of CRISPR components to certain tissues remains a barrier, alongside issues such as non-perfect editing, immune responses, genomic instability, expensive treatment costs, and uncertainty about long-term safety",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "6.2",
+              "claim": "The delivery of CRISPR components to certain tissues remains a barrier, alongside issues such as non-perfect editing, immune responses, genomic instability, expensive treatment costs, and uncertainty about long-term safety",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "non-perfect editing, immune response, off-target editing, delivery of CRISPR components to certain tissues, genomic instability, expensive treatment cost and uncertainty about long-term safety."
+            },
+            {
+              "block": "6.3",
+              "claim": "The high cost associated with manufacturing custom gene-editing treatments, combined with stringent regulatory requirements for clinical trials, creates substantial financial and administrative hurdles.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "expensive treatment cost and uncertainty about long-term safety. Ethical and regulatory issues, in particular for germline editing, make clinical translation difficult."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Applications are accurately summarized based on the referenced sources.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Recent scientific literature highlights diverse applications of CRISPR-Cas9 genome editing, extending from the correction of monogenic blood disorders to innovative oncology models and experimental prenatal interventions",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Preclinical evidence demonstrates that prenatal delivery of CRISPR-Cas9 components in animal models can achieve durable genome editing in multiple fetal tissues, leading to phenotypic improvements in metabolic and early-onset lethal disorders."
+            },
+            {
+              "block": "7.0",
+              "claim": "Recent scientific literature highlights diverse applications of CRISPR-Cas9 genome editing, extending from the correction of monogenic blood disorders to innovative oncology models and experimental prenatal interventions",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is being investigated for the use in cancer, inherited retinal disorders, metabolic diseases and infectious diseases with major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia."
+            },
+            {
+              "block": "7.0",
+              "claim": "Recent scientific literature highlights diverse applications of CRISPR-Cas9 genome editing, extending from the correction of monogenic blood disorders to innovative oncology models and experimental prenatal interventions",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Establishing the cell and animal models by CRISPR/Cas9 laid the foundation for the clinical trials which possibly treated the tumor. CRISPR-Cas9-mediated genome editing technology brings a great promise for inhibiting migration, invasion, and even treatment of tumor."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Synthesis and conclusion effectively summarize the report findings without overstepping source limitations.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "Despite these promising therapeutic developments, clinical translation is heavily constrained by biological vulnerabilities, technical delivery barriers, and profound ethical dilemmas",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "However, significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "7.2",
+              "claim": "Despite these promising therapeutic developments, clinical translation is heavily constrained by biological vulnerabilities, technical delivery barriers, and profound ethical dilemmas",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Ethical and regulatory issues, in particular for germline editing, make clinical translation difficult."
+            },
+            {
+              "block": "7.2",
+              "claim": "Despite these promising therapeutic developments, clinical translation is heavily constrained by biological vulnerabilities, technical delivery barriers, and profound ethical dilemmas",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "However, the potential off-target effect limits its clinical application, and the effective ethical review is necessary."
+            },
+            {
+              "block": "7.3",
+              "claim": "Ultimately, the scope of this investigation is limited by its reliance on peer-reviewed review literature rather than empirical clinical datasets, underscoring the necessity for ongoing empirical research to fully establish the long-term safety and efficacy of human gene editing",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "rigorous safety evaluation, delivery optimization, and resolution of ethical and regulatory dilemmas are strictly required before clinical translation can be considered."
+            },
+            {
+              "block": "7.3",
+              "claim": "Ultimately, the scope of this investigation is limited by its reliance on peer-reviewed review literature rather than empirical clinical datasets, underscoring the necessity for ongoing empirical research to fully establish the long-term safety and efficacy of human gene editing",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "All things considered, CRISPR-Cas9 is a promising strategy for precision medicine, but further study and long-term clinical assessment are necessary for its safe and successful application."
+            },
+            {
+              "block": "7.3",
+              "claim": "Ultimately, the scope of this investigation is limited by its reliance on peer-reviewed review literature rather than empirical clinical datasets, underscoring the necessity for ongoing empirical research to fully establish the long-term safety and efficacy of human gene editing",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The article reviews the molecular mechanisms of CRISPR/Cas9 and discusses the research and the limitation related to cancer clinical trials."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "In Utero Gene Therapies Using CRISPR-Cas9 Technology: A Narrative Review of Current Research and Translational Perspectives",
+          "authors": [
+            "Oczkowska",
+            "Pelczar",
+            "G\u0142odek",
+            "Kimber-Trojnar"
+          ],
+          "year": 2026,
+          "doi": "10.3390/ijms272210388",
+          "url": "https://doi.org/10.3390/ijms272210388",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Gene therapy has emerged as a promising approach for the treatment and prevention of genetic disorders through targeted modification of cellular DNA. The clustered regularly interspaced short palindromic repeats-CRISPR-associated protein 9 (CRISPR-Cas9) system, in particular, has enabled precise correction of disease-causing mutations. Recently, increasing interest has been directed toward in utero gene therapy, which offers a unique therapeutic window to prevent irreversible pathological changes before birth. This narrative review explores the current preclinical landscape of in utero CRISPR-Cas9-mediated genome editing. A literature search was conducted using PubMed/MEDLINE and Google Scholar databases to identify relevant studies, focusing primarily on delivery strategies, temporal considerations, therapeutic efficacy, and safety outcomes. Preclinical evidence demonstrates that prenatal delivery of CRISPR-Cas9 components in animal models can achieve durable genome editing in multiple fetal tissues, leading to phenotypic improvements in metabolic and early-onset lethal disorders. However, significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission. Ultimately, while in utero CRISPR-Cas9 gene therapy holds substantial therapeutic potential for severe congenital pathologies, rigorous safety evaluation, delivery optimization, and resolution of ethical and regulatory dilemmas are strictly required before clinical translation can be considered.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "CRISPR-Cas9 Gene Editing in Human Disease Treatment: Opportunities and Challenge",
+          "authors": [
+            "Dipali S. Patil",
+            "Manasvi Mahadev Patil"
+          ],
+          "year": 2026,
+          "doi": "10.5281/zenodo.23503589",
+          "url": "https://doi.org/10.5281/zenodo.23503589",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The revolutionary genome-editing technique CRISPR-Cas9 (Clustered Regularly Interspaced Short Palindromic Repeats-associated protein 9) shows great promise for treating human diseases. The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence, where it creates a targeted DNA break that can be repaired to disrupt, modify or possibly repair disease-associated genes. Traditional medicines generally aim to treat symptoms of disease, while CRISPR-based techniques attack genetic defects on a molecular scale. It is being investigated for the use in cancer, inherited retinal disorders, metabolic diseases and infectious diseases with major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia. However, there are many barriers that limit their use in the clinic, including non-perfect editing, immune response, off-target editing, delivery of CRISPR components to certain tissues, genomic instability, expensive treatment cost and uncertainty about long-term safety. Ethical and regulatory issues, in particular for germline editing, make clinical translation difficult. New technologies, including base editing, prime editing, improved delivery systems, and artificial intelligence-guided guide RNA design, may improve the precision and safety of genome editing. The basic mechanism of CRISPR-Cas9, its therapeutic uses, delivery methods, significant opportunities and difficulties, ethical and legal issues, and potential future developments in the treatment of human diseases are all covered in this review. All things considered, CRISPR-Cas9 is a promising strategy for precision medicine, but further study and long-term clinical assessment are necessary for its safe and successful application.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "A Novel Anti-Cancer Therapy: CRISPR/Cas9 Gene Editing",
+          "authors": [
+            "Chen",
+            "Guo",
+            "Zhao",
+            "Xu",
+            "Song",
+            "Yu",
+            "Pilarsky",
+            "Nainu",
+            "Li",
+            "Zhou",
+            "Zhang"
+          ],
+          "year": 2022,
+          "doi": "10.3389/fphar.2022.939090",
+          "url": "https://doi.org/10.3389/fphar.2022.939090",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Cancer becomes one of the main causes of human deaths in the world due to the high incidence and mortality rate and produces serious economic burdens. With more and more attention is paid on cancer, its therapies are getting more of a concern. Previous research has shown that the occurrence, progression, and treatment prognosis of malignant tumors are closely related to genetic and gene mutation. CRISPR/Cas9 has emerged as a powerful method for making changes to the genome, which has extensively been applied in various cell lines. Establishing the cell and animal models by CRISPR/Cas9 laid the foundation for the clinical trials which possibly treated the tumor. CRISPR-Cas9-mediated genome editing technology brings a great promise for inhibiting migration, invasion, and even treatment of tumor. However, the potential off-target effect limits its clinical application, and the effective ethical review is necessary. The article reviews the molecular mechanisms of CRISPR/Cas9 and discusses the research and the limitation related to cancer clinical trials.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "CRISPR\u2013Cas9 Gene Editing: Curing Genetic Diseases by Inherited Epigenetic Modifications",
+          "authors": [
+            "Kolanu"
+          ],
+          "year": 2024,
+          "doi": "10.1055/s-0044-1785234",
+          "url": "https://doi.org/10.1055/s-0044-1785234",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Introduction CRISPR-Cas9 gene editing, leveraging bacterial defense mechanisms, offers precise DNA modifications, holding promise in curing genetic diseases. This review critically assesses its potential, analyzing evidence on therapeutic applications, challenges, and future prospects. Examining diverse genetic disorders, it evaluates efficacy, safety, and limitations, emphasizing the need for a thorough understanding among medical professionals and researchers. Acknowledging its transformative impact, a systematic review is crucial for informed decision-making, responsible utilization, and guiding future research to unlock CRISPR-Cas9's full potential in realizing the cure for genetic diseases.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "607d19d558f8b7648f35bb1f83afcaa65cccfa384f460b6851a54be5241a4f20",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b17-crispr-modern.docx",
+    "sha256": "a27359a7eb70d864f8d1335e01bfea0ef39556feee05dd312dd52b3003430b3b",
+    "bookmarks": 10,
+    "links": 4
+  },
+  "b17-crispr-classic": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 97.6,
+      "3": 92.6,
+      "4": 91.5,
+      "5": 91.3,
+      "6": 92.4,
+      "7": 92.4,
+      "8": 89.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 43.19,
+        "largest_internal_gap_pt": 172.2
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 97.62,
+        "band_coverage_pct": 77.67,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.6,
+        "band_coverage_pct": 55.86,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.47,
+        "band_coverage_pct": 56.58,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.27,
+        "band_coverage_pct": 58.22,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 92.43,
+        "band_coverage_pct": 59.86,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 92.43,
+        "band_coverage_pct": 50.0,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 89.06,
+        "band_coverage_pct": 48.63,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.33,
+        "band_coverage_pct": 2.33,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 39.97,
+        "largest_internal_gap_pt": 234.8
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 8.4,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "4 paragraphs do not end with sentence punctuation."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "28 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.05,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 91.27,
+        "ordinary_body_avg_span_pct": 92.97,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "Disadvantages",
+              "block": "6.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The delivery of CRISPR components to specific internal tissues remains a formidable barrier, particularly in systemic or prenatal administrations where targeting efficiency is constrained by anatomical and physiological barriers [1, 2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section summarizes the scope accurately based on contemporary literature.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This report examines mechanisms, therapeutic opportunities, vulnerabilities, and ethical boundaries of CRISPR-Cas9 genome editing based on contemporary literature",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This narrative review explores the current preclinical landscape of in utero CRISPR-Cas9-mediated genome editing."
+            },
+            {
+              "block": "1.0",
+              "claim": "The clustered regularly interspaced short palindromic repeats and associated protein 9 architecture provides high precision for correcting pathogenic mutations at specific genomic loci.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The revolutionary genome-editing technique CRISPR-Cas9 (Clustered Regularly Interspaced Short Palindromic Repeats-associated protein 9) shows great promise for treating human diseases."
+            },
+            {
+              "block": "1.1",
+              "claim": "The framework relies on a qualitative synthesis of peer-reviewed literature addressing molecular mechanisms, preclinical models, and clinical translation hurdles",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A literature search was conducted using PubMed/MEDLINE and Google Scholar databases to identify relevant studies, focusing primarily on delivery strategies, temporal considerations, therapeutic efficacy, and safety outcomes."
+            },
+            {
+              "block": "1.1",
+              "claim": "The analysis evaluates how guide ribonucleic acid directs the endonuclease to targeted sequences, inducing double-stranded breaks that initiate cellular repair",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence, where it creates a targeted DNA break that can be repaired to disrupt, modify or possibly repair disease-associated genes."
+            },
+            {
+              "block": "1.2",
+              "claim": "Evidence indicates somatic editing achieves phenotypic rescue, but technical hurdles such as unintended cleavage, mosaicism, and immune responses complicate translation",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Preclinical evidence demonstrates that prenatal delivery of CRISPR-Cas9 components in animal models can achieve durable genome editing in multiple fetal tissues, leading to phenotypic improvements in metabolic and early-onset lethal disorders. However, significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "1.2",
+              "claim": "The investigation contrasts corrective efficacy in monogenic blood disorders and oncology models with persistent safety vulnerabilities",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "with major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia. However, there are many barriers that limit their use in the clinic, including non-perfect editing, immune response, off-target editing"
+            },
+            {
+              "block": "1.2",
+              "claim": "The investigation contrasts corrective efficacy in monogenic blood disorders and oncology models with persistent safety vulnerabilities",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "CRISPR-Cas9-mediated genome editing technology brings a great promise for inhibiting migration, invasion, and even treatment of tumor. However, the potential off-target effect limits its clinical application"
+            },
+            {
+              "block": "1.3",
+              "claim": "Realizing the clinical potential of CRISPR-Cas9 requires optimization of delivery systems and off-target minimization strategies",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "rigorous safety evaluation, delivery optimization, and resolution of ethical and regulatory dilemmas are strictly required before clinical translation can be considered."
+            },
+            {
+              "block": "1.3",
+              "claim": "Regulatory frameworks must adapt to address moral questions surrounding prenatal and germline interventions.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Ethical and regulatory issues, in particular for germline editing, make clinical translation difficult."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a clear technical overview of CRISPR-Cas9 mechanics supported by valid citations.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The CRISPR-Cas9 system represents a major advancement in molecular biology, adapting natural bacterial defense mechanisms to achieve precise genomic alterations [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "CRISPR-Cas9 gene editing, leveraging bacterial defense mechanisms, offers precise DNA modifications, holding promise in curing genetic diseases."
+            },
+            {
+              "block": "2.0",
+              "claim": "At its core, the technology utilizes a custom guide ribonucleic acid sequence that recognizes and binds to a complementary target deoxyribonucleic acid site within the host genome [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence"
+            },
+            {
+              "block": "2.1",
+              "claim": "Once the double-stranded break is established, endogenous cellular repair machinery processes the lesion through non-homologous end joining or homology-directed repair pathways [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "where it creates a targeted DNA break that can be repaired to disrupt, modify or possibly repair disease-associated genes."
+            },
+            {
+              "block": "2.2",
+              "claim": "Preclinical and clinical investigations have demonstrated substantial progress in applying this machinery to diverse human diseases, including monogenic blood disorders like sickle cell disease and beta-thalassemia [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is being investigated for the use in cancer, inherited retinal disorders, metabolic diseases and infectious diseases with major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia."
+            },
+            {
+              "block": "2.3",
+              "claim": "The sequence of events from design to genomic modification follows a structured procedural pathway that ensures target specificity [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The basic mechanism of CRISPR-Cas9, its therapeutic uses, delivery methods, significant opportunities and difficulties, ethical and legal issues, and potential future developments in the treatment of human diseases are all covered in this review."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The introduction contextualizes the topic thoroughly and references supporting literature correctly.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "CRISPR-Cas9 gene editing has emerged as a revolutionary molecular technology, fundamentally transforming the landscape of biomedical research and therapeutic intervention by adapting natural bacterial defense mechanisms for precise DNA modification [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "CRISPR-Cas9 gene editing, leveraging bacterial defense mechanisms, offers precise DNA modifications, holding promise in curing genetic diseases."
+            },
+            {
+              "block": "4.1",
+              "claim": "The core architecture relies on two primary components: a single guide ribonucleic acid that recognizes the specific DNA target sequence through complementary base pairing, and a Cas9 endonuclease that acts as molecular scissors to induce targeted double-stranded breaks [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence, where it creates a targeted DNA break"
+            },
+            {
+              "block": "4.1",
+              "claim": "[3]",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "CRISPR/Cas9 has emerged as a powerful method for making changes to the genome, which has extensively been applied in various cell lines."
+            },
+            {
+              "block": "4.2",
+              "claim": "While scholarly accounts emphasize the unprecedented precision of guide RNA-directed nucleases, they also highlight persistent vulnerabilities such as off-target mutations and variable delivery efficiencies across different tissue types [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, there are many barriers that limit their use in the clinic, including non-perfect editing, immune response, off-target editing, delivery of CRISPR components to certain tissues"
+            },
+            {
+              "block": "4.2",
+              "claim": "[1]",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Ultimately, while in utero CRISPR-Cas9 gene therapy holds substantial therapeutic potential for severe congenital pathologies, rigorous safety evaluation, delivery optimization, and resolution of ethical and regulatory dilemmas are strictly required before clinical translation can be considered."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives are clearly articulated and appropriately supported by cited abstracts.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "A central objective is to analyze the preclinical landscape of in utero gene therapies, evaluating how prenatal delivery strategies target fetal tissues to mitigate early-onset congenital disorders before irreversible damage manifests.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Recently, increasing interest has been directed toward in utero gene therapy, which offers a unique therapeutic window to prevent irreversible pathological changes before birth. This narrative review explores the current preclinical landscape of in utero CRISPR-Cas9-mediated genome editing."
+            },
+            {
+              "block": "3.1",
+              "claim": "By reviewing documented successes in treating monogenic blood disorders and oncological conditions, the study evaluates the precise molecular pathways through which guide ribonucleic acid directs Cas9 endonuclease activity",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence, where it creates a targeted DNA break that can be repaired to disrupt, modify or possibly repair disease-associated genes."
+            },
+            {
+              "block": "3.1",
+              "claim": "Furthermore, the research investigates how malignant tumor progression and metastasis can be inhibited through targeted genomic modifications in experimental cell lines, shedding light on the broader implications of targeted mutagenesis for complex pathological pathways",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "CRISPR/Cas9 has emerged as a powerful method for making changes to the genome, which has extensively been applied in various cell lines... CRISPR-Cas9-mediated genome editing technology brings a great promise for inhibiting migration, invasion, and even treatment of tumor."
+            },
+            {
+              "block": "3.2",
+              "claim": "The analysis investigates the persistent challenges of off-target cleavage events, cellular mosaicism, maternal-fetal immune interactions, and the complex regulatory dilemmas surrounding germline modifications.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "3.2",
+              "claim": "Through qualitative synthesis, this seminar report aims to provide a comprehensive understanding of the prerequisites necessary for safe, responsible, and equitable clinical implementation of CRISPR-Cas9 therapies across diverse patient populations.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "All things considered, CRISPR-Cas9 is a promising strategy for precision medicine, but further study and long-term clinical assessment are necessary for its safe and successful application."
+            },
+            {
+              "block": "3.2",
+              "claim": "Such an evaluation necessitates establishing rigorous standardized assays for detecting unintended chromosomal translocations, evaluating long-term vector persistence, and ensuring transparent public discourse regarding the societal implications of heritable human genome editing.",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Acknowledging its transformative impact, a systematic review is crucial for informed decision-making, responsible utilization, and guiding future research to unlock CRISPR-Cas9's full potential in realizing the cure for genetic diseases."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately identifies therapeutic advantages and the debate between somatic and prenatal applications using the provided abstracts.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The therapeutic utility of CRISPR-Cas9 genome editing stems from its ability to address pathogenic mutations directly at the molecular level rather than merely palliating clinical symptoms [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Traditional medicines generally aim to treat symptoms of disease, while CRISPR-based techniques attack genetic defects on a molecular scale."
+            },
+            {
+              "block": "5.1",
+              "claim": "Clinical investigations have demonstrated notable success in applying this technology to inherited monogenic conditions, most prominently sickle cell disease and beta-thalassemia [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia"
+            },
+            {
+              "block": "5.1",
+              "claim": "Beyond monogenic blood disorders, the platform has exhibited substantial promise in oncology research by establishing sophisticated cellular and animal models that elucidate the genetic drivers of tumorigenesis [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Establishing the cell and animal models by CRISPR/Cas9 laid the foundation for the clinical trials which possibly treated the tumor."
+            },
+            {
+              "block": "5.2",
+              "claim": "In addition to somatic applications in adult tissues, contemporary preclinical research has expanded toward in utero gene therapy, which provides a unique therapeutic window to intervene before the onset of irreversible pathological changes [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "in utero gene therapy, which offers a unique therapeutic window to prevent irreversible pathological changes before birth."
+            },
+            {
+              "block": "5.3",
+              "claim": "One viewpoint emphasizes the immediate safety and established protocols of postnatal somatic cell editing, whereas an alternative perspective contends that early prenatal intervention prevents irreversible damage that somatic therapies cannot reverse [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "in utero gene therapy, which offers a unique therapeutic window to prevent irreversible pathological changes before birth."
+            },
+            {
+              "block": "5.3",
+              "claim": "One viewpoint emphasizes the immediate safety and established protocols of postnatal somatic cell editing, whereas an alternative perspective contends that early prenatal intervention prevents irreversible damage that somatic therapies cannot reverse [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The basic mechanism of CRISPR-Cas9, its therapeutic uses, delivery methods, significant opportunities and difficulties... are all covered in this review."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Disadvantages and technical limitations are thoroughly discussed with appropriate citations.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "Despite its transformative therapeutic potential, the clinical translation of CRISPR-Cas9 technology is encumbered by substantial technical and safety disadvantages",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "However, significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "6.0",
+              "claim": "Despite its transformative therapeutic potential, the clinical translation of CRISPR-Cas9 technology is encumbered by substantial technical and safety disadvantages",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, there are many barriers that limit their use in the clinic, including non-perfect editing, immune response, off-target editing, delivery of CRISPR components to certain tissues, genomic instability, expensive treatment cost and uncertainty about long-term safety."
+            },
+            {
+              "block": "6.0",
+              "claim": "In oncology and genetic disease applications alike, the mitigation of off-target mutagenesis remains a critical engineering and biological challenge that must be resolved prior to widespread clinical adoption",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "However, the potential off-target effect limits its clinical application, and the effective ethical review is necessary."
+            },
+            {
+              "block": "6.1",
+              "claim": "Another prominent obstacle in prenatal and somatic applications is the occurrence of mosaicism, wherein only a fraction of targeted cells successfully incorporates the desired genetic modification",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions"
+            },
+            {
+              "block": "6.1",
+              "claim": "Furthermore, the introduction of foreign bacterial-derived Cas9 proteins and associated vectors into the biological system triggers complex maternal-fetal and patient immune responses",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "immune response"
+            },
+            {
+              "block": "6.2",
+              "claim": "The delivery of CRISPR components to certain tissues remains a barrier, alongside issues such as non-perfect editing, immune responses, genomic instability, expensive treatment costs, and uncertainty about long-term safety",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "6.2",
+              "claim": "The delivery of CRISPR components to certain tissues remains a barrier, alongside issues such as non-perfect editing, immune responses, genomic instability, expensive treatment costs, and uncertainty about long-term safety",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "non-perfect editing, immune response, off-target editing, delivery of CRISPR components to certain tissues, genomic instability, expensive treatment cost and uncertainty about long-term safety."
+            },
+            {
+              "block": "6.3",
+              "claim": "The high cost associated with manufacturing custom gene-editing treatments, combined with stringent regulatory requirements for clinical trials, creates substantial financial and administrative hurdles.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "expensive treatment cost and uncertainty about long-term safety. Ethical and regulatory issues, in particular for germline editing, make clinical translation difficult."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Applications are accurately summarized based on the referenced sources.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Recent scientific literature highlights diverse applications of CRISPR-Cas9 genome editing, extending from the correction of monogenic blood disorders to innovative oncology models and experimental prenatal interventions",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Preclinical evidence demonstrates that prenatal delivery of CRISPR-Cas9 components in animal models can achieve durable genome editing in multiple fetal tissues, leading to phenotypic improvements in metabolic and early-onset lethal disorders."
+            },
+            {
+              "block": "7.0",
+              "claim": "Recent scientific literature highlights diverse applications of CRISPR-Cas9 genome editing, extending from the correction of monogenic blood disorders to innovative oncology models and experimental prenatal interventions",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is being investigated for the use in cancer, inherited retinal disorders, metabolic diseases and infectious diseases with major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia."
+            },
+            {
+              "block": "7.0",
+              "claim": "Recent scientific literature highlights diverse applications of CRISPR-Cas9 genome editing, extending from the correction of monogenic blood disorders to innovative oncology models and experimental prenatal interventions",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Establishing the cell and animal models by CRISPR/Cas9 laid the foundation for the clinical trials which possibly treated the tumor. CRISPR-Cas9-mediated genome editing technology brings a great promise for inhibiting migration, invasion, and even treatment of tumor."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Synthesis and conclusion effectively summarize the report findings without overstepping source limitations.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "Despite these promising therapeutic developments, clinical translation is heavily constrained by biological vulnerabilities, technical delivery barriers, and profound ethical dilemmas",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "However, significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "7.2",
+              "claim": "Despite these promising therapeutic developments, clinical translation is heavily constrained by biological vulnerabilities, technical delivery barriers, and profound ethical dilemmas",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Ethical and regulatory issues, in particular for germline editing, make clinical translation difficult."
+            },
+            {
+              "block": "7.2",
+              "claim": "Despite these promising therapeutic developments, clinical translation is heavily constrained by biological vulnerabilities, technical delivery barriers, and profound ethical dilemmas",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "However, the potential off-target effect limits its clinical application, and the effective ethical review is necessary."
+            },
+            {
+              "block": "7.3",
+              "claim": "Ultimately, the scope of this investigation is limited by its reliance on peer-reviewed review literature rather than empirical clinical datasets, underscoring the necessity for ongoing empirical research to fully establish the long-term safety and efficacy of human gene editing",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "rigorous safety evaluation, delivery optimization, and resolution of ethical and regulatory dilemmas are strictly required before clinical translation can be considered."
+            },
+            {
+              "block": "7.3",
+              "claim": "Ultimately, the scope of this investigation is limited by its reliance on peer-reviewed review literature rather than empirical clinical datasets, underscoring the necessity for ongoing empirical research to fully establish the long-term safety and efficacy of human gene editing",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "All things considered, CRISPR-Cas9 is a promising strategy for precision medicine, but further study and long-term clinical assessment are necessary for its safe and successful application."
+            },
+            {
+              "block": "7.3",
+              "claim": "Ultimately, the scope of this investigation is limited by its reliance on peer-reviewed review literature rather than empirical clinical datasets, underscoring the necessity for ongoing empirical research to fully establish the long-term safety and efficacy of human gene editing",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The article reviews the molecular mechanisms of CRISPR/Cas9 and discusses the research and the limitation related to cancer clinical trials."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "In Utero Gene Therapies Using CRISPR-Cas9 Technology: A Narrative Review of Current Research and Translational Perspectives",
+          "authors": [
+            "Oczkowska",
+            "Pelczar",
+            "G\u0142odek",
+            "Kimber-Trojnar"
+          ],
+          "year": 2026,
+          "doi": "10.3390/ijms272210388",
+          "url": "https://doi.org/10.3390/ijms272210388",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Gene therapy has emerged as a promising approach for the treatment and prevention of genetic disorders through targeted modification of cellular DNA. The clustered regularly interspaced short palindromic repeats-CRISPR-associated protein 9 (CRISPR-Cas9) system, in particular, has enabled precise correction of disease-causing mutations. Recently, increasing interest has been directed toward in utero gene therapy, which offers a unique therapeutic window to prevent irreversible pathological changes before birth. This narrative review explores the current preclinical landscape of in utero CRISPR-Cas9-mediated genome editing. A literature search was conducted using PubMed/MEDLINE and Google Scholar databases to identify relevant studies, focusing primarily on delivery strategies, temporal considerations, therapeutic efficacy, and safety outcomes. Preclinical evidence demonstrates that prenatal delivery of CRISPR-Cas9 components in animal models can achieve durable genome editing in multiple fetal tissues, leading to phenotypic improvements in metabolic and early-onset lethal disorders. However, significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission. Ultimately, while in utero CRISPR-Cas9 gene therapy holds substantial therapeutic potential for severe congenital pathologies, rigorous safety evaluation, delivery optimization, and resolution of ethical and regulatory dilemmas are strictly required before clinical translation can be considered.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "CRISPR-Cas9 Gene Editing in Human Disease Treatment: Opportunities and Challenge",
+          "authors": [
+            "Dipali S. Patil",
+            "Manasvi Mahadev Patil"
+          ],
+          "year": 2026,
+          "doi": "10.5281/zenodo.23503589",
+          "url": "https://doi.org/10.5281/zenodo.23503589",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The revolutionary genome-editing technique CRISPR-Cas9 (Clustered Regularly Interspaced Short Palindromic Repeats-associated protein 9) shows great promise for treating human diseases. The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence, where it creates a targeted DNA break that can be repaired to disrupt, modify or possibly repair disease-associated genes. Traditional medicines generally aim to treat symptoms of disease, while CRISPR-based techniques attack genetic defects on a molecular scale. It is being investigated for the use in cancer, inherited retinal disorders, metabolic diseases and infectious diseases with major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia. However, there are many barriers that limit their use in the clinic, including non-perfect editing, immune response, off-target editing, delivery of CRISPR components to certain tissues, genomic instability, expensive treatment cost and uncertainty about long-term safety. Ethical and regulatory issues, in particular for germline editing, make clinical translation difficult. New technologies, including base editing, prime editing, improved delivery systems, and artificial intelligence-guided guide RNA design, may improve the precision and safety of genome editing. The basic mechanism of CRISPR-Cas9, its therapeutic uses, delivery methods, significant opportunities and difficulties, ethical and legal issues, and potential future developments in the treatment of human diseases are all covered in this review. All things considered, CRISPR-Cas9 is a promising strategy for precision medicine, but further study and long-term clinical assessment are necessary for its safe and successful application.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "A Novel Anti-Cancer Therapy: CRISPR/Cas9 Gene Editing",
+          "authors": [
+            "Chen",
+            "Guo",
+            "Zhao",
+            "Xu",
+            "Song",
+            "Yu",
+            "Pilarsky",
+            "Nainu",
+            "Li",
+            "Zhou",
+            "Zhang"
+          ],
+          "year": 2022,
+          "doi": "10.3389/fphar.2022.939090",
+          "url": "https://doi.org/10.3389/fphar.2022.939090",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Cancer becomes one of the main causes of human deaths in the world due to the high incidence and mortality rate and produces serious economic burdens. With more and more attention is paid on cancer, its therapies are getting more of a concern. Previous research has shown that the occurrence, progression, and treatment prognosis of malignant tumors are closely related to genetic and gene mutation. CRISPR/Cas9 has emerged as a powerful method for making changes to the genome, which has extensively been applied in various cell lines. Establishing the cell and animal models by CRISPR/Cas9 laid the foundation for the clinical trials which possibly treated the tumor. CRISPR-Cas9-mediated genome editing technology brings a great promise for inhibiting migration, invasion, and even treatment of tumor. However, the potential off-target effect limits its clinical application, and the effective ethical review is necessary. The article reviews the molecular mechanisms of CRISPR/Cas9 and discusses the research and the limitation related to cancer clinical trials.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "CRISPR\u2013Cas9 Gene Editing: Curing Genetic Diseases by Inherited Epigenetic Modifications",
+          "authors": [
+            "Kolanu"
+          ],
+          "year": 2024,
+          "doi": "10.1055/s-0044-1785234",
+          "url": "https://doi.org/10.1055/s-0044-1785234",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Introduction CRISPR-Cas9 gene editing, leveraging bacterial defense mechanisms, offers precise DNA modifications, holding promise in curing genetic diseases. This review critically assesses its potential, analyzing evidence on therapeutic applications, challenges, and future prospects. Examining diverse genetic disorders, it evaluates efficacy, safety, and limitations, emphasizing the need for a thorough understanding among medical professionals and researchers. Acknowledging its transformative impact, a systematic review is crucial for informed decision-making, responsible utilization, and guiding future research to unlock CRISPR-Cas9's full potential in realizing the cure for genetic diseases.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "607d19d558f8b7648f35bb1f83afcaa65cccfa384f460b6851a54be5241a4f20",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b17-crispr-classic.docx",
+    "sha256": "c92a72e02ddf3928325ba08f6aadbff65da5b94b87eec15b705eb70176d30c60",
+    "bookmarks": 10,
+    "links": 4
+  },
+  "b17-crispr-original": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 95.0,
+      "3": 91.3,
+      "4": 92.5,
+      "5": 92.6,
+      "6": 91.1,
+      "7": 91.1,
+      "8": 87.7
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 87.79,
+        "band_coverage_pct": 37.4,
+        "largest_internal_gap_pt": 140.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.98,
+        "band_coverage_pct": 76.44,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.26,
+        "band_coverage_pct": 55.73,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.46,
+        "band_coverage_pct": 56.44,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.6,
+        "band_coverage_pct": 58.08,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.09,
+        "band_coverage_pct": 59.73,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 91.09,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 87.73,
+        "band_coverage_pct": 48.49,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.19,
+        "band_coverage_pct": 2.19,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 250.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 8.4,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "4 paragraphs do not end with sentence punctuation."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "28 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.05,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 91.09,
+        "ordinary_body_avg_span_pct": 92.25,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "Disadvantages",
+              "block": "6.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The delivery of CRISPR components to specific internal tissues remains a formidable barrier, particularly in systemic or prenatal administrations where targeting efficiency is constrained by anatomical and physiological barriers [1, 2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section summarizes the scope accurately based on contemporary literature.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This report examines mechanisms, therapeutic opportunities, vulnerabilities, and ethical boundaries of CRISPR-Cas9 genome editing based on contemporary literature",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This narrative review explores the current preclinical landscape of in utero CRISPR-Cas9-mediated genome editing."
+            },
+            {
+              "block": "1.0",
+              "claim": "The clustered regularly interspaced short palindromic repeats and associated protein 9 architecture provides high precision for correcting pathogenic mutations at specific genomic loci.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The revolutionary genome-editing technique CRISPR-Cas9 (Clustered Regularly Interspaced Short Palindromic Repeats-associated protein 9) shows great promise for treating human diseases."
+            },
+            {
+              "block": "1.1",
+              "claim": "The framework relies on a qualitative synthesis of peer-reviewed literature addressing molecular mechanisms, preclinical models, and clinical translation hurdles",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A literature search was conducted using PubMed/MEDLINE and Google Scholar databases to identify relevant studies, focusing primarily on delivery strategies, temporal considerations, therapeutic efficacy, and safety outcomes."
+            },
+            {
+              "block": "1.1",
+              "claim": "The analysis evaluates how guide ribonucleic acid directs the endonuclease to targeted sequences, inducing double-stranded breaks that initiate cellular repair",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence, where it creates a targeted DNA break that can be repaired to disrupt, modify or possibly repair disease-associated genes."
+            },
+            {
+              "block": "1.2",
+              "claim": "Evidence indicates somatic editing achieves phenotypic rescue, but technical hurdles such as unintended cleavage, mosaicism, and immune responses complicate translation",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Preclinical evidence demonstrates that prenatal delivery of CRISPR-Cas9 components in animal models can achieve durable genome editing in multiple fetal tissues, leading to phenotypic improvements in metabolic and early-onset lethal disorders. However, significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "1.2",
+              "claim": "The investigation contrasts corrective efficacy in monogenic blood disorders and oncology models with persistent safety vulnerabilities",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "with major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia. However, there are many barriers that limit their use in the clinic, including non-perfect editing, immune response, off-target editing"
+            },
+            {
+              "block": "1.2",
+              "claim": "The investigation contrasts corrective efficacy in monogenic blood disorders and oncology models with persistent safety vulnerabilities",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "CRISPR-Cas9-mediated genome editing technology brings a great promise for inhibiting migration, invasion, and even treatment of tumor. However, the potential off-target effect limits its clinical application"
+            },
+            {
+              "block": "1.3",
+              "claim": "Realizing the clinical potential of CRISPR-Cas9 requires optimization of delivery systems and off-target minimization strategies",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "rigorous safety evaluation, delivery optimization, and resolution of ethical and regulatory dilemmas are strictly required before clinical translation can be considered."
+            },
+            {
+              "block": "1.3",
+              "claim": "Regulatory frameworks must adapt to address moral questions surrounding prenatal and germline interventions.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Ethical and regulatory issues, in particular for germline editing, make clinical translation difficult."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a clear technical overview of CRISPR-Cas9 mechanics supported by valid citations.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The CRISPR-Cas9 system represents a major advancement in molecular biology, adapting natural bacterial defense mechanisms to achieve precise genomic alterations [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "CRISPR-Cas9 gene editing, leveraging bacterial defense mechanisms, offers precise DNA modifications, holding promise in curing genetic diseases."
+            },
+            {
+              "block": "2.0",
+              "claim": "At its core, the technology utilizes a custom guide ribonucleic acid sequence that recognizes and binds to a complementary target deoxyribonucleic acid site within the host genome [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence"
+            },
+            {
+              "block": "2.1",
+              "claim": "Once the double-stranded break is established, endogenous cellular repair machinery processes the lesion through non-homologous end joining or homology-directed repair pathways [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "where it creates a targeted DNA break that can be repaired to disrupt, modify or possibly repair disease-associated genes."
+            },
+            {
+              "block": "2.2",
+              "claim": "Preclinical and clinical investigations have demonstrated substantial progress in applying this machinery to diverse human diseases, including monogenic blood disorders like sickle cell disease and beta-thalassemia [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is being investigated for the use in cancer, inherited retinal disorders, metabolic diseases and infectious diseases with major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia."
+            },
+            {
+              "block": "2.3",
+              "claim": "The sequence of events from design to genomic modification follows a structured procedural pathway that ensures target specificity [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The basic mechanism of CRISPR-Cas9, its therapeutic uses, delivery methods, significant opportunities and difficulties, ethical and legal issues, and potential future developments in the treatment of human diseases are all covered in this review."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The introduction contextualizes the topic thoroughly and references supporting literature correctly.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "CRISPR-Cas9 gene editing has emerged as a revolutionary molecular technology, fundamentally transforming the landscape of biomedical research and therapeutic intervention by adapting natural bacterial defense mechanisms for precise DNA modification [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "CRISPR-Cas9 gene editing, leveraging bacterial defense mechanisms, offers precise DNA modifications, holding promise in curing genetic diseases."
+            },
+            {
+              "block": "4.1",
+              "claim": "The core architecture relies on two primary components: a single guide ribonucleic acid that recognizes the specific DNA target sequence through complementary base pairing, and a Cas9 endonuclease that acts as molecular scissors to induce targeted double-stranded breaks [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence, where it creates a targeted DNA break"
+            },
+            {
+              "block": "4.1",
+              "claim": "[3]",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "CRISPR/Cas9 has emerged as a powerful method for making changes to the genome, which has extensively been applied in various cell lines."
+            },
+            {
+              "block": "4.2",
+              "claim": "While scholarly accounts emphasize the unprecedented precision of guide RNA-directed nucleases, they also highlight persistent vulnerabilities such as off-target mutations and variable delivery efficiencies across different tissue types [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, there are many barriers that limit their use in the clinic, including non-perfect editing, immune response, off-target editing, delivery of CRISPR components to certain tissues"
+            },
+            {
+              "block": "4.2",
+              "claim": "[1]",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Ultimately, while in utero CRISPR-Cas9 gene therapy holds substantial therapeutic potential for severe congenital pathologies, rigorous safety evaluation, delivery optimization, and resolution of ethical and regulatory dilemmas are strictly required before clinical translation can be considered."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives are clearly articulated and appropriately supported by cited abstracts.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "A central objective is to analyze the preclinical landscape of in utero gene therapies, evaluating how prenatal delivery strategies target fetal tissues to mitigate early-onset congenital disorders before irreversible damage manifests.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Recently, increasing interest has been directed toward in utero gene therapy, which offers a unique therapeutic window to prevent irreversible pathological changes before birth. This narrative review explores the current preclinical landscape of in utero CRISPR-Cas9-mediated genome editing."
+            },
+            {
+              "block": "3.1",
+              "claim": "By reviewing documented successes in treating monogenic blood disorders and oncological conditions, the study evaluates the precise molecular pathways through which guide ribonucleic acid directs Cas9 endonuclease activity",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence, where it creates a targeted DNA break that can be repaired to disrupt, modify or possibly repair disease-associated genes."
+            },
+            {
+              "block": "3.1",
+              "claim": "Furthermore, the research investigates how malignant tumor progression and metastasis can be inhibited through targeted genomic modifications in experimental cell lines, shedding light on the broader implications of targeted mutagenesis for complex pathological pathways",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "CRISPR/Cas9 has emerged as a powerful method for making changes to the genome, which has extensively been applied in various cell lines... CRISPR-Cas9-mediated genome editing technology brings a great promise for inhibiting migration, invasion, and even treatment of tumor."
+            },
+            {
+              "block": "3.2",
+              "claim": "The analysis investigates the persistent challenges of off-target cleavage events, cellular mosaicism, maternal-fetal immune interactions, and the complex regulatory dilemmas surrounding germline modifications.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "3.2",
+              "claim": "Through qualitative synthesis, this seminar report aims to provide a comprehensive understanding of the prerequisites necessary for safe, responsible, and equitable clinical implementation of CRISPR-Cas9 therapies across diverse patient populations.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "All things considered, CRISPR-Cas9 is a promising strategy for precision medicine, but further study and long-term clinical assessment are necessary for its safe and successful application."
+            },
+            {
+              "block": "3.2",
+              "claim": "Such an evaluation necessitates establishing rigorous standardized assays for detecting unintended chromosomal translocations, evaluating long-term vector persistence, and ensuring transparent public discourse regarding the societal implications of heritable human genome editing.",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Acknowledging its transformative impact, a systematic review is crucial for informed decision-making, responsible utilization, and guiding future research to unlock CRISPR-Cas9's full potential in realizing the cure for genetic diseases."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately identifies therapeutic advantages and the debate between somatic and prenatal applications using the provided abstracts.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The therapeutic utility of CRISPR-Cas9 genome editing stems from its ability to address pathogenic mutations directly at the molecular level rather than merely palliating clinical symptoms [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Traditional medicines generally aim to treat symptoms of disease, while CRISPR-based techniques attack genetic defects on a molecular scale."
+            },
+            {
+              "block": "5.1",
+              "claim": "Clinical investigations have demonstrated notable success in applying this technology to inherited monogenic conditions, most prominently sickle cell disease and beta-thalassemia [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia"
+            },
+            {
+              "block": "5.1",
+              "claim": "Beyond monogenic blood disorders, the platform has exhibited substantial promise in oncology research by establishing sophisticated cellular and animal models that elucidate the genetic drivers of tumorigenesis [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Establishing the cell and animal models by CRISPR/Cas9 laid the foundation for the clinical trials which possibly treated the tumor."
+            },
+            {
+              "block": "5.2",
+              "claim": "In addition to somatic applications in adult tissues, contemporary preclinical research has expanded toward in utero gene therapy, which provides a unique therapeutic window to intervene before the onset of irreversible pathological changes [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "in utero gene therapy, which offers a unique therapeutic window to prevent irreversible pathological changes before birth."
+            },
+            {
+              "block": "5.3",
+              "claim": "One viewpoint emphasizes the immediate safety and established protocols of postnatal somatic cell editing, whereas an alternative perspective contends that early prenatal intervention prevents irreversible damage that somatic therapies cannot reverse [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "in utero gene therapy, which offers a unique therapeutic window to prevent irreversible pathological changes before birth."
+            },
+            {
+              "block": "5.3",
+              "claim": "One viewpoint emphasizes the immediate safety and established protocols of postnatal somatic cell editing, whereas an alternative perspective contends that early prenatal intervention prevents irreversible damage that somatic therapies cannot reverse [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The basic mechanism of CRISPR-Cas9, its therapeutic uses, delivery methods, significant opportunities and difficulties... are all covered in this review."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Disadvantages and technical limitations are thoroughly discussed with appropriate citations.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "Despite its transformative therapeutic potential, the clinical translation of CRISPR-Cas9 technology is encumbered by substantial technical and safety disadvantages",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "However, significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "6.0",
+              "claim": "Despite its transformative therapeutic potential, the clinical translation of CRISPR-Cas9 technology is encumbered by substantial technical and safety disadvantages",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "However, there are many barriers that limit their use in the clinic, including non-perfect editing, immune response, off-target editing, delivery of CRISPR components to certain tissues, genomic instability, expensive treatment cost and uncertainty about long-term safety."
+            },
+            {
+              "block": "6.0",
+              "claim": "In oncology and genetic disease applications alike, the mitigation of off-target mutagenesis remains a critical engineering and biological challenge that must be resolved prior to widespread clinical adoption",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "However, the potential off-target effect limits its clinical application, and the effective ethical review is necessary."
+            },
+            {
+              "block": "6.1",
+              "claim": "Another prominent obstacle in prenatal and somatic applications is the occurrence of mosaicism, wherein only a fraction of targeted cells successfully incorporates the desired genetic modification",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions"
+            },
+            {
+              "block": "6.1",
+              "claim": "Furthermore, the introduction of foreign bacterial-derived Cas9 proteins and associated vectors into the biological system triggers complex maternal-fetal and patient immune responses",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "immune response"
+            },
+            {
+              "block": "6.2",
+              "claim": "The delivery of CRISPR components to certain tissues remains a barrier, alongside issues such as non-perfect editing, immune responses, genomic instability, expensive treatment costs, and uncertainty about long-term safety",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "6.2",
+              "claim": "The delivery of CRISPR components to certain tissues remains a barrier, alongside issues such as non-perfect editing, immune responses, genomic instability, expensive treatment costs, and uncertainty about long-term safety",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "non-perfect editing, immune response, off-target editing, delivery of CRISPR components to certain tissues, genomic instability, expensive treatment cost and uncertainty about long-term safety."
+            },
+            {
+              "block": "6.3",
+              "claim": "The high cost associated with manufacturing custom gene-editing treatments, combined with stringent regulatory requirements for clinical trials, creates substantial financial and administrative hurdles.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "expensive treatment cost and uncertainty about long-term safety. Ethical and regulatory issues, in particular for germline editing, make clinical translation difficult."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Applications are accurately summarized based on the referenced sources.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Recent scientific literature highlights diverse applications of CRISPR-Cas9 genome editing, extending from the correction of monogenic blood disorders to innovative oncology models and experimental prenatal interventions",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Preclinical evidence demonstrates that prenatal delivery of CRISPR-Cas9 components in animal models can achieve durable genome editing in multiple fetal tissues, leading to phenotypic improvements in metabolic and early-onset lethal disorders."
+            },
+            {
+              "block": "7.0",
+              "claim": "Recent scientific literature highlights diverse applications of CRISPR-Cas9 genome editing, extending from the correction of monogenic blood disorders to innovative oncology models and experimental prenatal interventions",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is being investigated for the use in cancer, inherited retinal disorders, metabolic diseases and infectious diseases with major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia."
+            },
+            {
+              "block": "7.0",
+              "claim": "Recent scientific literature highlights diverse applications of CRISPR-Cas9 genome editing, extending from the correction of monogenic blood disorders to innovative oncology models and experimental prenatal interventions",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Establishing the cell and animal models by CRISPR/Cas9 laid the foundation for the clinical trials which possibly treated the tumor. CRISPR-Cas9-mediated genome editing technology brings a great promise for inhibiting migration, invasion, and even treatment of tumor."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Synthesis and conclusion effectively summarize the report findings without overstepping source limitations.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "Despite these promising therapeutic developments, clinical translation is heavily constrained by biological vulnerabilities, technical delivery barriers, and profound ethical dilemmas",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "However, significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission."
+            },
+            {
+              "block": "7.2",
+              "claim": "Despite these promising therapeutic developments, clinical translation is heavily constrained by biological vulnerabilities, technical delivery barriers, and profound ethical dilemmas",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Ethical and regulatory issues, in particular for germline editing, make clinical translation difficult."
+            },
+            {
+              "block": "7.2",
+              "claim": "Despite these promising therapeutic developments, clinical translation is heavily constrained by biological vulnerabilities, technical delivery barriers, and profound ethical dilemmas",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "However, the potential off-target effect limits its clinical application, and the effective ethical review is necessary."
+            },
+            {
+              "block": "7.3",
+              "claim": "Ultimately, the scope of this investigation is limited by its reliance on peer-reviewed review literature rather than empirical clinical datasets, underscoring the necessity for ongoing empirical research to fully establish the long-term safety and efficacy of human gene editing",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "rigorous safety evaluation, delivery optimization, and resolution of ethical and regulatory dilemmas are strictly required before clinical translation can be considered."
+            },
+            {
+              "block": "7.3",
+              "claim": "Ultimately, the scope of this investigation is limited by its reliance on peer-reviewed review literature rather than empirical clinical datasets, underscoring the necessity for ongoing empirical research to fully establish the long-term safety and efficacy of human gene editing",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "All things considered, CRISPR-Cas9 is a promising strategy for precision medicine, but further study and long-term clinical assessment are necessary for its safe and successful application."
+            },
+            {
+              "block": "7.3",
+              "claim": "Ultimately, the scope of this investigation is limited by its reliance on peer-reviewed review literature rather than empirical clinical datasets, underscoring the necessity for ongoing empirical research to fully establish the long-term safety and efficacy of human gene editing",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The article reviews the molecular mechanisms of CRISPR/Cas9 and discusses the research and the limitation related to cancer clinical trials."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "In Utero Gene Therapies Using CRISPR-Cas9 Technology: A Narrative Review of Current Research and Translational Perspectives",
+          "authors": [
+            "Oczkowska",
+            "Pelczar",
+            "G\u0142odek",
+            "Kimber-Trojnar"
+          ],
+          "year": 2026,
+          "doi": "10.3390/ijms272210388",
+          "url": "https://doi.org/10.3390/ijms272210388",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Gene therapy has emerged as a promising approach for the treatment and prevention of genetic disorders through targeted modification of cellular DNA. The clustered regularly interspaced short palindromic repeats-CRISPR-associated protein 9 (CRISPR-Cas9) system, in particular, has enabled precise correction of disease-causing mutations. Recently, increasing interest has been directed toward in utero gene therapy, which offers a unique therapeutic window to prevent irreversible pathological changes before birth. This narrative review explores the current preclinical landscape of in utero CRISPR-Cas9-mediated genome editing. A literature search was conducted using PubMed/MEDLINE and Google Scholar databases to identify relevant studies, focusing primarily on delivery strategies, temporal considerations, therapeutic efficacy, and safety outcomes. Preclinical evidence demonstrates that prenatal delivery of CRISPR-Cas9 components in animal models can achieve durable genome editing in multiple fetal tissues, leading to phenotypic improvements in metabolic and early-onset lethal disorders. However, significant challenges remain, including off-target effects, mosaicism, maternal\u2013fetal immune interactions, and the risk of unintended germline transmission. Ultimately, while in utero CRISPR-Cas9 gene therapy holds substantial therapeutic potential for severe congenital pathologies, rigorous safety evaluation, delivery optimization, and resolution of ethical and regulatory dilemmas are strictly required before clinical translation can be considered.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "CRISPR-Cas9 Gene Editing in Human Disease Treatment: Opportunities and Challenge",
+          "authors": [
+            "Dipali S. Patil",
+            "Manasvi Mahadev Patil"
+          ],
+          "year": 2026,
+          "doi": "10.5281/zenodo.23503589",
+          "url": "https://doi.org/10.5281/zenodo.23503589",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The revolutionary genome-editing technique CRISPR-Cas9 (Clustered Regularly Interspaced Short Palindromic Repeats-associated protein 9) shows great promise for treating human diseases. The system uses a guide RNA to direct the Cas9 nuclease to a specific DNA sequence, where it creates a targeted DNA break that can be repaired to disrupt, modify or possibly repair disease-associated genes. Traditional medicines generally aim to treat symptoms of disease, while CRISPR-based techniques attack genetic defects on a molecular scale. It is being investigated for the use in cancer, inherited retinal disorders, metabolic diseases and infectious diseases with major success reported for the treatment of inherited disorders most notably sickle cell disease and \u03b2-thalassemia. However, there are many barriers that limit their use in the clinic, including non-perfect editing, immune response, off-target editing, delivery of CRISPR components to certain tissues, genomic instability, expensive treatment cost and uncertainty about long-term safety. Ethical and regulatory issues, in particular for germline editing, make clinical translation difficult. New technologies, including base editing, prime editing, improved delivery systems, and artificial intelligence-guided guide RNA design, may improve the precision and safety of genome editing. The basic mechanism of CRISPR-Cas9, its therapeutic uses, delivery methods, significant opportunities and difficulties, ethical and legal issues, and potential future developments in the treatment of human diseases are all covered in this review. All things considered, CRISPR-Cas9 is a promising strategy for precision medicine, but further study and long-term clinical assessment are necessary for its safe and successful application.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "A Novel Anti-Cancer Therapy: CRISPR/Cas9 Gene Editing",
+          "authors": [
+            "Chen",
+            "Guo",
+            "Zhao",
+            "Xu",
+            "Song",
+            "Yu",
+            "Pilarsky",
+            "Nainu",
+            "Li",
+            "Zhou",
+            "Zhang"
+          ],
+          "year": 2022,
+          "doi": "10.3389/fphar.2022.939090",
+          "url": "https://doi.org/10.3389/fphar.2022.939090",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Cancer becomes one of the main causes of human deaths in the world due to the high incidence and mortality rate and produces serious economic burdens. With more and more attention is paid on cancer, its therapies are getting more of a concern. Previous research has shown that the occurrence, progression, and treatment prognosis of malignant tumors are closely related to genetic and gene mutation. CRISPR/Cas9 has emerged as a powerful method for making changes to the genome, which has extensively been applied in various cell lines. Establishing the cell and animal models by CRISPR/Cas9 laid the foundation for the clinical trials which possibly treated the tumor. CRISPR-Cas9-mediated genome editing technology brings a great promise for inhibiting migration, invasion, and even treatment of tumor. However, the potential off-target effect limits its clinical application, and the effective ethical review is necessary. The article reviews the molecular mechanisms of CRISPR/Cas9 and discusses the research and the limitation related to cancer clinical trials.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "CRISPR\u2013Cas9 Gene Editing: Curing Genetic Diseases by Inherited Epigenetic Modifications",
+          "authors": [
+            "Kolanu"
+          ],
+          "year": 2024,
+          "doi": "10.1055/s-0044-1785234",
+          "url": "https://doi.org/10.1055/s-0044-1785234",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Introduction CRISPR-Cas9 gene editing, leveraging bacterial defense mechanisms, offers precise DNA modifications, holding promise in curing genetic diseases. This review critically assesses its potential, analyzing evidence on therapeutic applications, challenges, and future prospects. Examining diverse genetic disorders, it evaluates efficacy, safety, and limitations, emphasizing the need for a thorough understanding among medical professionals and researchers. Acknowledging its transformative impact, a systematic review is crucial for informed decision-making, responsible utilization, and guiding future research to unlock CRISPR-Cas9's full potential in realizing the cure for genetic diseases.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "607d19d558f8b7648f35bb1f83afcaa65cccfa384f460b6851a54be5241a4f20",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b17-crispr-original.docx",
+    "sha256": "83226c2392297e4f13b898e171f304c99b593b26b741f4eb83ae747cbc5bb3ae",
+    "bookmarks": 10,
+    "links": 4
+  }
+}

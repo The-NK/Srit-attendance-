@@ -1,0 +1,9 @@
+MISSING [(Decimal('40'), '%')]
+[Introduction (part 1 of 1)] [(Decimal('40'), '%')] :: ["p", "By optimizing water-use efficiency, this technology supports SDG 6: Clean Water and Sanitation. Reducing agricultural runoff and nutrient leaching by up to 40% preserves local water quality and promotes sustainable farming [2]."]
+
+MISSING [(Decimal('40'), '%'), (Decimal('50'), '%')]
+[Literature Review (part 1 of 1)] [(Decimal('40'), '%'), (Decimal('50'), '%')] :: ["p", "There is a critical need to improve nutrient use efficiency, which can reach 90% in fertigation systems compared to only 40% in traditional methods. Minimizing the 50% fertilizer loss seen in conventional systems is vital for economic viability [2]."]
+
+MISSING [(Decimal('10'), '%')]
+[abstract] [(Decimal('10'), '%')] :: ["p", "A quantitative evaluation was performed using an illustrative worked result. With a reference evapotranspiration of 0.005 m/day, a crop coefficient of 1.1, a 500 square meter plot, and an emission efficiency of 0.9, the procedure yields an illustrative gross daily irrigation volume of 3.0556 m³. This calculation ensures the net requirement of 2.75 m³/day is met while accounting for a 10% delivery loss across the irrigation infrastructure."]
+

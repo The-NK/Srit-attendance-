@@ -1889,5 +1889,647 @@
   "status": 200,
   "seconds": 51.66,
   "exported": true
+ },
+ {
+  "run": "run42",
+  "case": "b01-rainwater",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 109.85,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Semantic quality gate: Near-duplicate prose in body sections 4 and 4: Inputs: catchment roof area A = 36.25 m²; annual rainfall depth P = 1.918 m; runoff coeffi Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Semantic quality gate: Near-duplicate prose in body sections 4 and 4: Inputs: catchment roof area A = 36.25 m²; annual rainfall depth P = 1.918 m; runoff coeffi",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "1d48b5ff5c3b"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b02-powerfactor",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 19.09,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Unknown analysis unit 'kVAR'. Use SI units, or '1' for dimensionless quantities. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Unknown analysis unit 'kVAR'. Use SI units, or '1' for dimensionless quantities.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "2baf41e31b97"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b03-corrosion",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 200,
+  "seconds": 228.89,
+  "exported": true
+ },
+ {
+  "run": "run42",
+  "case": "b04-inflation",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 142.91,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Introduction: In many hyperinflationary cases, discount rates were kept artificially low, but market rates often trailed inflation, resulting in negative real rates rather than exceeding it as a risk premium. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Introduction: In many hyperinflationary cases, discount rates were kept artificially low, but market rates often trailed inflation, resulting in negative real rates rather than exceeding it as a risk premium.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "08c23a37330f"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b05-memory",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 154.5,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 4, 4. Objective: Source 2 explicitly states the transition is from primacy to recency as the maintenance period extends, contradicting the claim that recency diminishes over time.; Page 4, 4. Objective: Citation [2, 3] is attached to a statement about this report's own aims, synthesis, method or limitations, which no source can establish. Attach each citation to the sourced statement it supports, or remove it.; Page 5, 5. Scope: This contradicts Source 2, which states that extended maintenance periods favor the recency effect over the primacy effect. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 4, 4. Objective: Source 2 explicitly states the transition is from primacy to recency as the maintenance period extends, contradicting the claim that recency diminishes over time.; Page 4, 4. Objective: Citation [2, 3] is attached to a statement about this report's own aims, synthesis, method or limitations, which no source can establish. Attach each citation to the sourced statement it supports, or remove it.; Page 5, 5. Scope: This contradicts Source 2, which states that extended maintenance periods favor the recency effect over the primacy effect.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "d2bd7bcc86fd"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b06-microplastics",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 73.42,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Worked calculation error detected: Arithmetic mismatch: \"0.003 × 31536000 / 1000 = 2985601\" (calculated 94.608). Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Worked calculation error detected: Arithmetic mismatch: \"0.003 × 31536000 / 1000 = 2985601\" (calculated 94.608).",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "6cc74022f793"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b07-antibiotics",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 45.79,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Invalid analysis input symbol Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Invalid analysis input symbol",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "1958d8d75b50"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b08-spring",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 33.05,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. The revised claim changed evidence or citation markers. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. The revised claim changed evidence or citation markers.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "6cdae0dc26e9"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b09-hashing",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 200,
+  "seconds": 94.24,
+  "exported": true
+ },
+ {
+  "run": "run42",
+  "case": "b10-photoelectric",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 24.97,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Incompatible units for EphEV Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Incompatible units for EphEV",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "133d12f7cece"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b11-irrigation",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 90.85,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Content on page 12 is too long. Shorten it and regenerate. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Content on page 12 is too long. Shorten it and regenerate.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "417ad75cd143"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b12-narayan",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 77.03,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. A reference exceeds the printable width and would be cut off. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. A reference exceeds the printable width and would be cut off.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "740b543b4423"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b13-tunnelling",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 40.57,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Measured claims require a documented method, dataset and results. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Measured claims require a documented method, dataset and results.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "7e066e54b7d0"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b14-rooftop-solar",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 33.91,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Invalid analysis input symbol Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Invalid analysis input symbol",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "86bd74a11345"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b15-webster",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 71.12,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Unsupported character U+2097. Replace the character or select a compatible server font. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Unsupported character U+2097. Replace the character or select a compatible server font.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "0fdc6cc79988"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b16-overfitting",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 200,
+  "seconds": 39.51,
+  "exported": true
+ },
+ {
+  "run": "run42",
+  "case": "b17-crispr",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 200,
+  "seconds": 172.65,
+  "exported": true
+ },
+ {
+  "run": "run42",
+  "case": "b18-rcfilter",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 360.44,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 9, 2.3 Comparison of Existing Approaches: Passive RC filters do not provide high immunity to electromagnetic interference; they are passive components that generally lack shielding or active rejection capabilities.; Page 10, 3.1 Model and Architecture: The denominator is missing parentheses; it should be 1/(1 + jωRC) to represent the correct transfer function of a first-order low-pass filter.; Page 11, 4.2 Illustrative Worked Analysis: The attenuation value is explicitly calculated and provided in the verifiedResults table as -16.072 dB. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 9, 2.3 Comparison of Existing Approaches: Passive RC filters do not provide high immunity to electromagnetic interference; they are passive components that generally lack shielding or active rejection capabilities.; Page 10, 3.1 Model and Architecture: The denominator is missing parentheses; it should be 1/(1 + jωRC) to represent the correct transfer function of a first-order low-pass filter.; Page 11, 4.2 Illustrative Worked Analysis: The attenuation value is explicitly calculated and provided in the verifiedResults table as -16.072 dB.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "4d993bf1e793"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b19-eoq",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 200,
+  "seconds": 167.67,
+  "exported": true
+ },
+ {
+  "run": "run42",
+  "case": "b20-monsoon",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 97.81,
+  "exported": false,
+  "error": {
+   "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s5.0: citation review missing for block 5.1: 2 Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s5.0: citation review missing for block 5.1: 2",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "fab4de33ce74"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b21-newton",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 503,
+  "seconds": 201.44,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. The revised claim changed evidence or citation markers. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. The revised claim changed evidence or citation markers.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "9ff282d33195"
+   }
+  }
+ },
+ {
+  "run": "run42",
+  "case": "b22-refrigeration",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 200,
+  "seconds": 255.45,
+  "exported": true
+ },
+ {
+  "run": "run42",
+  "case": "b23-privacy",
+  "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+  "status": 200,
+  "seconds": 133.8,
+  "exported": true
+ },
+ {
+  "run": "run43",
+  "case": "b01-rainwater",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 113.06,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Quality check failed (modern): Page 12: sparse or imbalanced body (span 81.6%, bands 43.6%, internal gap 29 pt). Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Quality check failed (modern): Page 12: sparse or imbalanced body (span 81.6%, bands 43.6%, internal gap 29 pt).",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "293feb82fd61"
+   }
+  }
+ },
+ {
+  "run": "run43",
+  "case": "b02-powerfactor",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 14.51,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Unsupported operation in analysis. Use arithmetic and exp, ln, log2, log10, sqrt, sin, cos, tan or abs. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Unsupported operation in analysis. Use arithmetic and exp, ln, log2, log10, sqrt, sin, cos, tan or abs.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "98d74f0018b3"
+   }
+  }
+ },
+ {
+  "run": "run43",
+  "case": "b04-inflation",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 92.08,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Introduction: The cited source passage does not establish this published claim.; Page 8, Synthesis and Conclusion: The cited source passage does not establish this published claim.; Page 7, Disadvantages: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Introduction: The cited source passage does not establish this published claim.; Page 8, Synthesis and Conclusion: The cited source passage does not establish this published claim.; Page 7, Disadvantages: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "069d970ae895"
+   }
+  }
+ },
+ {
+  "run": "run43",
+  "case": "b05-memory",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 61.33,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 3, 2. Background: Extended maintenance (retention) periods typically diminish the recency effect, causing primacy dominance to emerge, rather than shifting from primacy to recency.; Page 4, 4. Objective: Extending the delay before recall typically causes the recency effect to decay, leaving primacy items more dominant, contradicting the claim that recency becomes more prominent.; Page 5, 5. Scope: Extended maintenance intervals generally degrade recency effects due to interference and decay, shifting recall dominance toward early (primacy) items, not recency. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 3, 2. Background: Extended maintenance (retention) periods typically diminish the recency effect, causing primacy dominance to emerge, rather than shifting from primacy to recency.; Page 4, 4. Objective: Extending the delay before recall typically causes the recency effect to decay, leaving primacy items more dominant, contradicting the claim that recency becomes more prominent.; Page 5, 5. Scope: Extended maintenance intervals generally degrade recency effects due to interference and decay, shifting recall dominance toward early (primacy) items, not recency.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "bf1c361e1c32"
+   }
+  }
+ },
+ {
+  "run": "run43",
+  "case": "b06-microplastics",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 63.05,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Step Lyear multiplies or divides by the bare number 1000 and is also declared in 't/a', so the unit conversion is applied twice: the stated numbers give 94.608 but the units turn the result into 2985601. Give each conversion factor as an input with its units (for example secYear = 31536000 s/a or kgPerT = 1000 kg/t), or drop the factor and let the declared unit convert automatically (the expression currently gives kilogram / second). Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Step Lyear multiplies or divides by the bare number 1000 and is also declared in 't/a', so the unit conversion is applied twice: the stated numbers give 94.608 but the units turn the result into 2985601. Give each conversion factor as an input with its units (for example secYear = 31536000 s/a or kgPerT = 1000 kg/t), or drop the factor and let the declared unit convert automatically (the expression currently gives kilogram / second).",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "368f4df73e69"
+   }
+  }
+ },
+ {
+  "run": "run43",
+  "case": "b07-antibiotics",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 46.04,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Quality check failed (modern): Page 6: sparse or imbalanced body (span 79.6%, bands 44.8%, internal gap 25 pt). Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Quality check failed (modern): Page 6: sparse or imbalanced body (span 79.6%, bands 44.8%, internal gap 25 pt).",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "69492edc1a65"
+   }
+  }
+ },
+ {
+  "run": "run43",
+  "case": "b08-spring",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 82.26,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. The verified analysis table was altered. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. The verified analysis table was altered.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "96ea30199a96"
+   }
+  }
+ },
+ {
+  "run": "run43",
+  "case": "b10-photoelectric",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 8.67,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. Incompatible units for Vs: its expression gives electron_volt ([mass] * [length] ** 2 / [time] ** 2), which cannot be expressed in 'V'. Declare a unit of the same dimension; compatible units convert automatically, so an energy in J may be declared directly in eV. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. Incompatible units for Vs: its expression gives electron_volt ([mass] * [length] ** 2 / [time] ** 2), which cannot be expressed in 'V'. Declare a unit of the same dimension; compatible units convert automatically, so an energy in J may be declared directly in eV.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "c3d7c6e6f15e"
+   }
+  }
+ },
+ {
+  "run": "run43",
+  "case": "b11-irrigation",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 702.46,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 9, 1.3 Types and Components: Source [1] focuses on comparing irrigation scheduling regimes, not the physical components of drip systems. Remove citation.; Page 14, Conclusion: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 9, 1.3 Types and Components: Source [1] focuses on comparing irrigation scheduling regimes, not the physical components of drip systems. Remove citation.; Page 14, Conclusion: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "5b7f0b60d40a"
+   }
+  }
+ },
+ {
+  "run": "run43",
+  "case": "b12-narayan",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 47.89,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. A reference exceeds the printable width and would be cut off. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. A reference exceeds the printable width and would be cut off.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "2966df0c413d"
+   }
+  }
+ },
+ {
+  "run": "run43",
+  "case": "b13-tunnelling",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 140.94,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 3, 2. Background: Quantum tunneling through a vacuum gap in STM is modeled by evanescent wave decay, not by thermal-oscillation models of a continuous substrate.; Page 6, 6. Methodology: Given V0 = 2.0 eV and E = 1.0 eV, the potential difference dU = 1.0 eV. Converting to Joules, 1.0 eV equals 1.602 × 10^(-19) J, making the calculation consistent but the naming ambiguous.; Page 7, 7.1 Results: The stated probability T ≈ 2.38 × 10^(-2) contradicts the verified result of T ≈ 5.94 × 10^(-3) (0.59%) provided in the prompt's verifiedResults. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 3, 2. Background: Quantum tunneling through a vacuum gap in STM is modeled by evanescent wave decay, not by thermal-oscillation models of a continuous substrate.; Page 6, 6. Methodology: Given V0 = 2.0 eV and E = 1.0 eV, the potential difference dU = 1.0 eV. Converting to Joules, 1.0 eV equals 1.602 × 10^(-19) J, making the calculation consistent but the naming ambiguous.; Page 7, 7.1 Results: The stated probability T ≈ 2.38 × 10^(-2) contradicts the verified result of T ≈ 5.94 × 10^(-3) (0.59%) provided in the prompt's verifiedResults.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "11d58b4d311e"
+   }
+  }
+ },
+ {
+  "run": "run43",
+  "case": "b14-rooftop-solar",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 200,
+  "seconds": 104.01,
+  "exported": true
+ },
+ {
+  "run": "run43",
+  "case": "b15-webster",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 200,
+  "seconds": 180.13,
+  "exported": true
+ },
+ {
+  "run": "run43",
+  "case": "b18-rcfilter",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 7.7,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 9, 2.3 Comparison of Existing Approaches: Passive RC filters do not provide high immunity to electromagnetic interference; they are passive components that generally lack shielding or active rejection capabilities.; Page 10, 3.1 Model and Architecture: The denominator is missing parentheses; it should be 1/(1 + jωRC) to represent the correct transfer function of a first-order low-pass filter.; Page 11, 4.2 Illustrative Worked Analysis: The attenuation value is explicitly calculated and provided in the verifiedResults table as -16.072 dB. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 9, 2.3 Comparison of Existing Approaches: Passive RC filters do not provide high immunity to electromagnetic interference; they are passive components that generally lack shielding or active rejection capabilities.; Page 10, 3.1 Model and Architecture: The denominator is missing parentheses; it should be 1/(1 + jωRC) to represent the correct transfer function of a first-order low-pass filter.; Page 11, 4.2 Illustrative Worked Analysis: The attenuation value is explicitly calculated and provided in the verifiedResults table as -16.072 dB.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "c21bd9465c8c"
+   }
+  }
+ },
+ {
+  "run": "run43",
+  "case": "b20-monsoon",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 297.91,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, Advantages: This passage reuses the named example from Objectives (bay of bengal, indian ocean). Use a different documented example or develop a distinct analysis that answers this section's heading.; Page 6, Advantages: Positive IOD phases typically suppress rainfall in the Indian region; the description incorrectly attributes enhanced northeast monsoon activity to positive IOD phases.; Page 7, Disadvantages: La Nina is positively correlated with increased (not negative) northeast monsoon rainfall in South Peninsular India. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, Advantages: This passage reuses the named example from Objectives (bay of bengal, indian ocean). Use a different documented example or develop a distinct analysis that answers this section's heading.; Page 6, Advantages: Positive IOD phases typically suppress rainfall in the Indian region; the description incorrectly attributes enhanced northeast monsoon activity to positive IOD phases.; Page 7, Disadvantages: La Nina is positively correlated with increased (not negative) northeast monsoon rainfall in South Peninsular India.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "ee92e510eb90"
+   }
+  }
+ },
+ {
+  "run": "run43",
+  "case": "b21-newton",
+  "commit": "f332b392e91520e87fd4615ef800bdb98c650a46",
+  "status": 503,
+  "seconds": 114.48,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Gemini models are temporarily unavailable. The next retry window opens in 49 seconds. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Gemini models are temporarily unavailable. The next retry window opens in 49 seconds.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "e160a06d0c06"
+   }
+  }
  }
 ]

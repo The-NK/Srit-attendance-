@@ -1,0 +1,3 @@
+{
+  "b06-microplastics": "HTTP 503: {\"detail\": \"The generated report did not pass verification. Your completed research is saved. Worked calculation error detected: Arithmetic mismatch: \\\"0.003 \u00d7 31536000 / 1000 = 2985601\\\" (calculated 94.608). Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"The generated report did not pass verification. Your completed research is saved. Worked calculation error detected: Arithmetic mismatch: \\\"0.003 \u00d7 31536000 / 1000 = 2985601\\\" (calculated 94.608).\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"6cc74022f793\"}}"
+}
