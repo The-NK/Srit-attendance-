@@ -2,6 +2,7 @@
 
 import ast
 import copy
+import keyword
 import math
 import re
 
@@ -146,6 +147,18 @@ def _finite(value):
     return float(value)
 
 
+# Physical constants such as the Avogadro constant (6.022e23 1/mol) are legitimate inputs.
+_INPUT_LIMIT = 1e30
+
+
+def _input_value(symbol, value):
+    if type(value) not in (int, float) or not math.isfinite(value):
+        raise ValueError(f"Analysis input {symbol} must be a finite number")
+    if abs(value) > _INPUT_LIMIT:
+        raise ValueError(f"Analysis input {symbol} exceeds the supported magnitude of 1e30")
+    return float(value)
+
+
 def _text(value, limit, name):
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"Missing analysis {name}")
@@ -272,6 +285,13 @@ def _normalize_symbols(spec):
         if isinstance(name, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,30}", name) and "_" in name:
             mapping[name] = name.replace("_", "")[:10]
         candidate = mapping.get(name, name) if isinstance(name, str) else name
+        # Python keywords such as lambda (a wavelength) cannot be parsed as variable names.
+        if isinstance(candidate, str) and keyword.iskeyword(candidate):
+            replacement = candidate + "Val"
+            if replacement in names or replacement in mapping.values():
+                raise ValueError(f"Analysis symbol '{candidate}' is reserved; choose another symbol.")
+            mapping[name] = replacement
+            candidate = replacement
         # Distinguish indexed variables such as m2 from square and cubic units.
         if isinstance(candidate, str) and re.fullmatch(r"(?:mm|cm|km|m|s)[234]", candidate):
             unit_name, digit = candidate[:-1], candidate[-1]
@@ -462,7 +482,7 @@ def solve_chain(spec):
             raise ValueError(_symbol_error("input", symbol))
         if not isinstance(row, dict):
             raise ValueError("Invalid analysis input")
-        value = _finite(row.get("value"))
+        value = _input_value(symbol, row.get("value"))
         meaning = _text(row.get("meaning"), 80, "input meaning")
         input_unit = row.get("unit")
         if isinstance(input_unit, str) and input_unit.strip().casefold() in (

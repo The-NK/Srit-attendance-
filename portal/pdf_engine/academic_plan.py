@@ -156,6 +156,8 @@ Choose analysis according to the subject:
   Use only letters and digits in variable symbols, starting with a letter, at most ten characters (kDecay, not
   decayConstant). Use SI unit symbols, with the named unit where one exists (ohm, F, H, Hz, N, Pa, J, W, V)
   rather than its base-unit expansion; use "1" for dimensionless and "dB" for a level such as 20 * log10(ratio).
+  Declared units convert automatically: an energy in J may be declared directly in eV, and an energy divided by
+  the elementary charge (an input in C) is a potential in V.
   Give conversion factors as inputs with units, never as
   bare numbers in a step whose declared unit converts (P * t declared in kWh, not P * t / 3600).
   Expressions support + - * / ** parentheses and exp, ln, log2, log10, sqrt, sin, cos, tan, asin, acos, atan (in rad), abs. Use at most five calculation steps.
