@@ -981,8 +981,23 @@ def _drop_analysis_echo(page: Any, analysis: Optional[dict[str, Any]]) -> Any:
         for sentence in _SENT.split(" ".join(str(paragraph).split()))
         if len((key := sentence_key(sentence)).split()) >= 6
     ]
-    if not inserted:
+    # A sentence that restates a step's full derivation repeats the inserted analysis,
+    # however it is worded around the equation.
+    chains = [
+        re.sub(r"\s+", "", f"{step['symbol']}={step['expression']}={step['substitution']}").casefold()
+        for step in analysis.get("steps") or []
+        if isinstance(step, dict) and step.get("symbol") and step.get("expression") and step.get("substitution")
+        and str(step["expression"]).strip() != str(step["substitution"]).strip()
+    ]
+    if not inserted and not chains:
         return page
+
+    def echoes(sentence: str) -> bool:
+        compact = re.sub(r"\s+", "", sentence).casefold()
+        return any(chain in compact for chain in chains) or any(
+            similarity(sentence_key(sentence), key) >= 0.9 for key in inserted
+        )
+
     sections = []
     for sec in page["sections"]:
         if isinstance(sec, dict) and isinstance(sec.get("paragraphs"), list):
@@ -990,7 +1005,7 @@ def _drop_analysis_echo(page: Any, analysis: Optional[dict[str, Any]]) -> Any:
             for para in sec["paragraphs"]:
                 kept = [
                     sentence for sentence in _SENT.split(" ".join(str(para).split()))
-                    if not any(similarity(sentence_key(sentence), key) >= 0.9 for key in inserted)
+                    if not echoes(sentence)
                 ]
                 if kept:
                     paragraphs.append(" ".join(kept))

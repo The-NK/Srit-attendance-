@@ -47,6 +47,18 @@ def test_assembled_page_no_longer_fails_the_repetition_gate():
     assert semantic_v9.repetition_issues({"body": unfiltered})
 
 
+def test_reworded_sentence_with_the_full_derivation_is_dropped():
+    steps = dict(ANALYSIS, steps=[
+        {"symbol": "V", "expression": "C * P * A", "substitution": "0.8 * 0.85 * 120", "value": 81.6},
+        {"symbol": "N", "expression": "V - D", "substitution": "81.6 - 70", "value": 11.6},
+    ])
+    own = "Storage matters most in the dry months, when the school relies on the tank alone [2]."
+    reworded = "The harvestable volume is therefore computed as V = C * P * A = 0.8 * 0.85 * 120 = 81.6 m³ [example]."
+    mention = "The resulting volume V of 81.6 m³ exceeds the 70 m³ demand."
+    result = planner._drop_analysis_echo(page([own + " " + reworded, mention]), steps)
+    assert result["sections"][0]["paragraphs"] == [own, mention]
+
+
 def test_without_analysis_pages_are_unchanged():
     original = page(["Any paragraph at all."])
     assert planner._drop_analysis_echo(original, None) is original
