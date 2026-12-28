@@ -1024,6 +1024,24 @@ def review_retry_prompt(error=""):
     return prompt
 
 
+def _with_partial_claims(answer, partial):
+    """Add claims saved from an earlier attempt to the same section's new review."""
+    if not partial or not isinstance(answer, dict) or not isinstance(answer.get("reviews"), dict):
+        return answer
+    answer = copy.deepcopy(answer)
+    for sid, claims in partial.items():
+        review = answer["reviews"].get(sid)
+        if not isinstance(review, dict) or not isinstance(review.get("claims"), list):
+            continue
+        seen = {json.dumps(c, sort_keys=True, ensure_ascii=False, default=str) for c in review["claims"]}
+        for claim in claims:
+            mark = json.dumps(claim, sort_keys=True, ensure_ascii=False, default=str)
+            if mark not in seen:
+                seen.add(mark)
+                review["claims"].append(copy.deepcopy(claim))
+    return answer
+
+
 def _validate_reviews(answer, requested, sources, d, analysis, interpretive=False):
     reviews = answer.get("reviews") if isinstance(answer, dict) else None
     if not isinstance(reviews, dict):
@@ -1339,6 +1357,9 @@ async def review_sections(plan, d, call, selected=None):
                         remaining.pop(sid)
                 if not remaining:
                     return accepted
+            # Claims from an attempt whose only problem was a missing citation review are valid
+            # and are carried forward, so a retry need only add the missing citations.
+            partial = {}
             for attempt in range(3):
                 review_input = {}
                 for sid, section in remaining.items():
@@ -1386,10 +1407,18 @@ async def review_sections(plan, d, call, selected=None):
                 )
                 prompt = review_retry_prompt(error)
                 try:
-                    answer = await call(prompt, payload)
+                    answer = _with_partial_claims(await call(prompt, payload), partial)
                     valid, errors = _validate_reviews(answer, remaining, sources, d, analysis, interpretive)
                 except (ValueError, asyncio.TimeoutError) as exc:
-                    valid, errors = {}, [str(exc) or type(exc).__name__]
+                    answer, valid, errors = None, {}, [str(exc) or type(exc).__name__]
+                grew = False
+                for message in errors:
+                    sid, _, reason = message.partition(": ")
+                    review = ((answer or {}).get("reviews") or {}).get(sid) if isinstance(answer, dict) else None
+                    if reason.startswith("citation review missing") and isinstance(review, dict):
+                        claims = list(review.get("claims") or [])
+                        grew = grew or len(claims) > len(partial.get(sid, []))
+                        partial[sid] = claims
                 accepted.update(valid)
                 if job is not None:
                     for sid, reviewed in valid.items():
@@ -1399,7 +1428,7 @@ async def review_sections(plan, d, call, selected=None):
                     return accepted
                 error = "; ".join(errors)
                 logger.info("Independent review retry: %s", error[:1200])
-                if attempt >= 1 and not valid:
+                if attempt >= 1 and not valid and not grew:
                     break
             raise RecoverableAcademicError(
                 "Independent academic review is incomplete. Your work is saved; retry to continue. "
