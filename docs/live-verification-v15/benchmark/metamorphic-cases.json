@@ -1,0 +1,25 @@
+{
+  "_relations": {
+    "m01-photo-paraphrase": "Same inputs as b10-photoelectric in different words: photon energy 3.10 eV, maximum kinetic energy 0.80 eV and stopping potential 0.80 V must match b10.",
+    "m02-photo-numeric": "b10 with wavelength 300 nm: photon energy must rise to 4.13 eV and maximum kinetic energy to 1.83 eV.",
+    "m03-eoq-type": "b19-eoq as a Mini Project: EOQ 774.6 units, 15.49 orders per year and total annual cost of about ₹15492 must match b19.",
+    "m04-eoq-pages": "b19-eoq at 12 pages instead of 7: same results, and body pages must stay within the fill band.",
+    "m05-eoq-paraphrase": "b19-eoq in different words: same results.",
+    "style": "Every run renders Modern, SRIT Classic and SRIT Original from one plan; text, numbers and page count must agree across the three."
+  },
+  "m01-photo-paraphrase": {"kind": "caseStudy", "pages": 6, "course": "Physics", "mode": "topic",
+    "topic": "How light frees electrons from metal surfaces",
+    "notes": "Worked example with assumed values: a metal whose work function is 2.3 eV is lit by 400 nm light. Find the energy of each photon, the largest kinetic energy of the emitted electrons and the stopping potential, and explain why brighter light does not change the stopping potential."},
+  "m02-photo-numeric": {"kind": "caseStudy", "pages": 6, "course": "Physics", "mode": "topic",
+    "topic": "The photoelectric effect and the work function of metals",
+    "notes": "Use an illustrative example: light of wavelength 300 nm on a metal with work function 2.3 eV. Compute photon energy, maximum kinetic energy and stopping potential, and explain why intensity does not change the stopping potential."},
+  "m03-eoq-type": {"kind": "mini", "pages": 12, "course": "Operations Management", "mode": "topic",
+    "topic": "Inventory control using the economic order quantity model",
+    "notes": "Illustrative data: annual demand 12000 units, ordering cost ₹500 per order, holding cost ₹20 per unit per year. Compute the EOQ, number of orders per year and total annual cost. These figures are hypothetical."},
+  "m04-eoq-pages": {"kind": "caseStudy", "pages": 12, "course": "Operations Management", "mode": "topic",
+    "topic": "Inventory control using the economic order quantity model",
+    "notes": "Illustrative data: annual demand 12000 units, ordering cost ₹500 per order, holding cost ₹20 per unit per year. Compute the EOQ, number of orders per year and total annual cost. These figures are hypothetical."},
+  "m05-eoq-paraphrase": {"kind": "caseStudy", "pages": 7, "course": "Operations Management", "mode": "topic",
+    "topic": "Choosing how much stock to order with the EOQ model",
+    "notes": "Hypothetical figures: a shop sells 12000 units a year, each order costs ₹500 to place, and keeping one unit in stock for a year costs ₹20. Work out the economic order quantity, how many orders are placed each year and the total yearly cost."}
+}
