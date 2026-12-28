@@ -502,7 +502,11 @@ def verify_claims(plan, notes, teaching=""):
                     text, re.I,
                 )
                 # Published measurements may be reported only with the citation that records them.
-                if first_person or not published or not block_quantities <= (published | user_values | teaching_values):
+                # Attributed figures no source records stay unsupported and go to claim recovery.
+                unsourced = block_quantities - published - user_values - teaching_values - supplied
+                if first_person or (not unsourced and (
+                    not published or not block_quantities <= (published | user_values | teaching_values)
+                )):
                     raise ValueError(
                         "Measured claims require a documented method, dataset and results."
                     )
