@@ -1725,5 +1725,91 @@
     "reference": "7e382527e0a1"
    }
   }
+ },
+ {
+  "run": "run37",
+  "case": "bloom",
+  "commit": "b2da3dd37b84af6775c428d4506e69bc76ca7713",
+  "status": 200,
+  "seconds": 80.79,
+  "exported": true
+ },
+ {
+  "run": "run38",
+  "case": "bloom",
+  "commit": "b92fc7a5f02512e9e65da2c9de60f3b7ec63c19b",
+  "status": 200,
+  "seconds": 38.2,
+  "exported": true
+ },
+ {
+  "run": "run38",
+  "case": "dijkstra",
+  "commit": "b92fc7a5f02512e9e65da2c9de60f3b7ec63c19b",
+  "status": 503,
+  "seconds": 31.2,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 7, 9. Conclusion: Source 2 discusses approximate all-pairs shortest paths under deletions and weight-increases, not exact single-source path maintenance trade-offs. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 7, 9. Conclusion: Source 2 discusses approximate all-pairs shortest paths under deletions and weight-increases, not exact single-source path maintenance trade-offs.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "2c4eeae7139b"
+   }
+  }
+ },
+ {
+  "run": "run38",
+  "case": "heat",
+  "commit": "b92fc7a5f02512e9e65da2c9de60f3b7ec63c19b",
+  "status": 200,
+  "seconds": 98.12,
+  "exported": true
+ },
+ {
+  "run": "run38",
+  "case": "lichen",
+  "commit": "b92fc7a5f02512e9e65da2c9de60f3b7ec63c19b",
+  "status": 200,
+  "seconds": 24.67,
+  "exported": true
+ },
+ {
+  "run": "run38",
+  "case": "printing",
+  "commit": "b92fc7a5f02512e9e65da2c9de60f3b7ec63c19b",
+  "status": 503,
+  "seconds": 50.22,
+  "exported": false,
+  "error": {
+   "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s3.0: citation review missing for block 3.3: 1, 2, 3; s7.0: citation review missing for block 7.0: 2, 3; s7.1: citation review missing for block 7.3: 1, 2, 3 Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s3.0: citation review missing for block 3.3: 1, 2, 3; s7.0: citation review missing for block 7.0: 2, 3; s7.1: citation review missing for block 7.3: 1, 2, 3",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "fadbe5a55c1e"
+   }
+  }
+ },
+ {
+  "run": "run38",
+  "case": "salt",
+  "commit": "b92fc7a5f02512e9e65da2c9de60f3b7ec63c19b",
+  "status": 200,
+  "seconds": 34.37,
+  "exported": true
+ },
+ {
+  "run": "run38",
+  "case": "tidal",
+  "commit": "b92fc7a5f02512e9e65da2c9de60f3b7ec63c19b",
+  "status": 200,
+  "seconds": 11.48,
+  "exported": true
  }
 ]

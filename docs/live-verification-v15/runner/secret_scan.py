@@ -3,7 +3,8 @@ from pathlib import Path
 
 root = Path(sys.argv[1])
 forbidden = [v for v in (
-    os.environ.get("GEMINI_API_KEY", ""),
+    *(os.environ.get(n, "") for n in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY", *(f"GEMINI_API_KEY_{i}" for i in range(1, 11)))),
+    *os.environ.get("GEMINI_API_KEYS", "").replace(";", ",").split(","),
     Path(r"C:\cursor\stores\self\srit-v15\verification-session-secret").read_text(encoding="utf8").strip(),
 ) if len(v) >= 16]
 hits, files, size = [], 0, 0

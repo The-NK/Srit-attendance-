@@ -2,6 +2,48 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 28 — Bloom reviewer fix, fill-band layout fix; waiting for the quota reset
+
+A single minimal `generateContent` request at 20:51 VM time on 27 Dec returned HTTP 200 (`gemini-3.5-flash-lite`, key length 53). The VM defines `GEMINI_API_KEY` and `GEMINI_API_KEY_1`, `_2` and `_3`, four distinct 53-character values. At 21:14:47 `gemini-3.5-flash-lite` returned 429: "Generate content requests per day limit exceeded on Free Tier", limit 500, "retry in 2h45m12s". Live calls stopped at 21:16 (run38 was stopped during bayes). **The quota resets at 00:00 VM time (UTC−8) on 28 Dec, which is 08:00 UTC.** One key check is scheduled for about 00:10 VM time (08:10 UTC). Application code: `b92fc7a`.
+
+### Fixes (each with a regression test not tied to the sample topics)
+
+- `b2da3dd`, focused absolute-claim check. Sentences that pair an absolute claim (never, always, guarantees, cannot, every) with an exception (may, can, occasionally, sometimes) get a narrow prompt. It names the outcome the claim rules out, the event the exception allows, what the system then does, and whether that is the same outcome. Each candidate is judged in two independent passes, and any incorrect verdict is a major finding for the repair loop. There are at most one or two candidates per report.
+  - Live probes: the earlier reason-first prompt scored 21/24 on mixed sentences and missed the Bloom sentence in 3/3 rounds. The final prompt scored 23/24 (`runner/absolute_probe.py`). On the real plans the Bloom contradiction was flagged in 3/3 trials, while the enzyme and truss candidates were never flagged (`runner/absolute_cases_probe.py`).
+  - Tests: `tests/test_v15_absolute_claims.py` (write-back cache and sorting examples).
+- `b92fc7a`, fill band.
+  - The layout chose the spacing whose last line landed nearest y = 754. On the audited frame that is about 94% for Modern but 95–96% for Classic and Original, because their content starts higher, so most overfull pages were Original. Each style now records where its content starts, and the layout aims the last line at 92% of the frame from there, never below the earlier target. Line spacing only gets tighter, so nothing is stretched to fill.
+  - Offline 14-case matrix, 321 body pages (`fill-offline-matrix/`): above 95% fell from 53 to 10, in band rose from 182 to 225, below 85% unchanged at 53 (sparse offline fixtures).
+  - Saved PDF renders were keyed by style and plan only, so resumed jobs kept layouts from older code. The key now includes a fingerprint of the PDF engine source.
+  - Tests: `tests/test_v15_render_fill.py`.
+
+### Live runs
+
+| Run | Commit | Case | Result |
+| --- | --- | --- | --- |
+| run37 | `b2da3dd` | Bloom | 200 (80.8 s). Now reads "While this design avoids false negatives—ensuring that every visited URL is identified as such—false positives can occur, leading a crawler to skip unvisited resources" |
+| run37 | — | Dijkstra | Stopped before it rendered: the uncommitted layout change was entering the working tree |
+| run38 | `b92fc7a` | salt, Bloom, tidal, heat, lichen | 200 each (34.4 s, 38.2 s, 11.5 s, 98.1 s, 24.7 s) |
+| run38 | `b92fc7a` | Dijkstra | 503: "9. Conclusion: Source 2 discusses approximate all-pairs shortest paths … not exact single-source path maintenance" (a real citation mismatch, not repaired within one request) |
+| run38 | `b92fc7a` | printing | 503: the reviewer omitted required citation reviews (provider compliance) |
+| run38 | `b92fc7a` | bayes | Stopped by the quota rule; enzyme and truss not run |
+
+run38 completed 5/7 attempts. Fill on its exports: 78 body pages, 69 in the 88–95% band, 9 above, 0 below 85%. No clipping or font flags; style similarity 0.94–0.98. No student-data credit (heat's only match is the disclaimer). Scorecard: all seven categories pass with no audit errors (`run38/audit.json`).
+
+### Acceptance status
+
+8/10 matrix cases accepted:
+- Fresh on `b92fc7a`: salt, Bloom, tidal, heat, lichen.
+- Accepted on earlier commits whose content checks are unchanged: Bayes (`1db2a17`), enzyme (`ab4ee78`) and truss (`ab4ee78`). They are not yet re-exported with the new layout. Bayes has no absolute-claim candidate, and the enzyme and truss candidates passed 3/3 live trials.
+
+Pending: Dijkstra and printing retries; Bayes, enzyme and truss re-exports on the final commit; then the benchmark, the metamorphic set and the holdout.
+
+### Resume (after 00:00 VM time / 08:00 UTC)
+
+1. `python C:\tmp\srit-v15\key_check.py` (one request).
+2. `python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\run39 dijkstra,printing,bayes,enzyme,truss`.
+3. Benchmark: copy `docs/live-verification-v15/benchmark/benchmark-cases.json` to `C:\tmp\srit-v15\bench1\custom.json` and run its case IDs with the same runner; then `metamorphic-cases.json`; `holdout-cases.json` last.
+
 ## Milestone 27 — updated key; stopped again by the shared daily quota
 
 The updated `GEMINI_API_KEY` passed a single minimal `generateContent` check at 19:56 VM time on 27 Dec: HTTP 200 from `gemini-3.5-flash-lite`, key length 53. It shares its Google project's free-tier daily quota with the earlier key. From 20:03 `gemini-3.5-flash-lite` returned 429 again: "Generate content requests per day limit exceeded on Free Tier", limit 500. `gemini-3-flash`, `gemini-3.6-flash`, `gemini-3.8-flash` and `gemini-helium` returned 429 at their limit of 20. Only `gemini-3.1-flash-lite` still answered, and about one call in five timed out after 25 s. The provider's retry delays (for example "retry in 3h53m14s" at about 20:06) point to a **reset at 00:00 VM time (UTC−8) on 28 Dec 2026, which is 08:00 UTC**. All live requests stopped at 20:42; no live process is running. Application code is unchanged since `145fb9b`. `1db2a17` changed only tests and scripts.
