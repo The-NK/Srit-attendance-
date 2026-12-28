@@ -126,15 +126,18 @@ def _text(value, limit, name):
     return value
 
 
-def evaluate(expression, values):
-    """Evaluate a restricted expression while preserving physical dimensions."""
+def evaluate_text(expression):
     if not isinstance(expression, str) or not expression or len(expression) > 180:
         raise ValueError("Invalid analysis expression")
-    expression = (
+    return (
         expression.replace("×", "*").replace("÷", "/").replace("−", "-")
-        .replace("²", "**2").replace("³", "**3")
+        .replace("²", "**2").replace("³", "**3").replace("^", "**")
     )
-    expression = expression.replace("^", "**")
+
+
+def evaluate(expression, values):
+    """Evaluate a restricted expression while preserving physical dimensions."""
+    expression = evaluate_text(expression)
     try:
         tree = ast.parse(expression, mode="eval")
     except SyntaxError as exc:
@@ -275,6 +278,53 @@ def _normalize_symbols(spec):
     return spec
 
 
+def _scaled_dimensionless(quantity):
+    try:
+        one = 1 * quantity
+        return not one.dimensionality and not math.isclose(float(one.to("").magnitude), 1.0)
+    except Exception:
+        return True
+
+
+def _bare_factors(expression):
+    """Bare numeric literals sized like unit conversion factors, ignoring exponents."""
+    try:
+        tree = ast.parse(evaluate_text(expression), mode="eval")
+    except (SyntaxError, ValueError):
+        return []
+    exponents = {id(n.right) for n in ast.walk(tree) if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Pow)}
+    found = []
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Constant) and type(n.value) in (int, float) and id(n) not in exponents:
+            if abs(n.value) >= 10 or 0 < abs(n.value) <= 0.1:
+                found.append(float(n.value))
+    return found
+
+
+def _stated_arithmetic(expression, stated, unit):
+    """Value of the expression from the printed magnitudes alone, or None when angles,
+    percentages or other scaled dimensionless units legitimately change the magnitude."""
+    names = set(re.findall(r"\b[A-Za-z][A-Za-z0-9]*\b", expression)) & set(stated)
+    if _scaled_dimensionless(unit) or any(_scaled_dimensionless(stated[n][1]) for n in names):
+        return None
+    q = registry()
+    plain = {n: stated[n][0] * q.dimensionless for n in names}
+    try:
+        return float(evaluate(expression, plain).to("").magnitude)
+    except Exception:
+        return None
+
+
+def _symbol_error(role, symbol):
+    shown = str(symbol)[:40]
+    if symbol in _FUNCTIONS:
+        return f"Analysis {role} symbol '{shown}' is a function name; choose another symbol."
+    return (
+        f"Invalid analysis {role} symbol '{shown}': use a letter followed by at most nine letters "
+        "or digits, with no spaces, underscores or Greek letters (for example kComp or Rbase)."
+    )
+
+
 def solve_chain(spec):
     if not isinstance(spec, dict):
         raise ValueError("Missing multi-step analysis")
@@ -286,12 +336,12 @@ def solve_chain(spec):
         raise ValueError("Supply between one and ten analysis inputs")
     if not isinstance(steps, list) or not 1 <= len(steps) <= 8:
         raise ValueError("Supply between one and eight analysis steps")
-    values, numeric = {}, {}
+    values, numeric, stated_values = {}, {}, {}
     input_rows = []
     conversions = []
     for symbol, row in inputs.items():
         if not isinstance(symbol, str) or not _SYMBOL.fullmatch(symbol) or symbol in _FUNCTIONS:
-            raise ValueError("Invalid analysis input symbol")
+            raise ValueError(_symbol_error("input", symbol))
         if not isinstance(row, dict):
             raise ValueError("Invalid analysis input")
         value = _finite(row.get("value"))
@@ -314,6 +364,7 @@ def solve_chain(spec):
             input_unit = "K"
         unit, label = _unit(input_unit)
         values[symbol] = value * unit
+        stated_values[symbol] = (value, unit)
         numeric[symbol] = input_fmt(value)
         input_rows.append(dict(symbol=symbol, value=value, unit=label, meaning=meaning))
 
@@ -322,11 +373,10 @@ def solve_chain(spec):
         if not isinstance(step, dict):
             raise ValueError("Invalid analysis step")
         symbol = step.get("symbol")
-        if (
-            not isinstance(symbol, str) or not _SYMBOL.fullmatch(symbol)
-            or symbol in values or symbol in _FUNCTIONS
-        ):
-            raise ValueError("Analysis step symbols must be unique")
+        if not isinstance(symbol, str) or not _SYMBOL.fullmatch(symbol) or symbol in _FUNCTIONS:
+            raise ValueError(_symbol_error("step", symbol))
+        if symbol in values:
+            raise ValueError(f"Analysis step symbol '{symbol}' is already used; step symbols must be unique")
         label_text = _text(step.get("label"), 48, "step label")
         expression = _text(step.get("expression"), 180, "expression")
         expression = re.sub(r"\blog\s*\(", "ln(", expression)
@@ -335,9 +385,26 @@ def solve_chain(spec):
         try:
             value = float(result.to(unit).magnitude)
         except Exception as exc:
-            raise ValueError(f"Incompatible units for {symbol}") from exc
+            produced = getattr(result, "units", None)
+            raise ValueError(
+                f"Incompatible units for {symbol}: its expression gives {produced} "
+                f"({getattr(result, 'dimensionality', 'unknown dimension')}), which cannot be expressed "
+                f"in '{label}'. Declare a unit of the same dimension; compatible units convert "
+                "automatically, so an energy in J may be declared directly in eV."
+            ) from exc
         if not math.isfinite(value) or abs(value) > 1e15:
             raise ValueError("Analysis result is outside the supported range")
+        factors = _bare_factors(expression)
+        stated = _stated_arithmetic(expression, stated_values, unit) if factors else None
+        if stated is not None and not math.isclose(stated, value, rel_tol=1e-6, abs_tol=1e-12):
+            raise ValueError(
+                f"Step {symbol} multiplies or divides by the bare number {fmt(factors[0])} and is "
+                f"also declared in '{label}', so the unit conversion is applied twice: the stated "
+                f"numbers give {fmt(stated)} but the units turn the result into {fmt(value)}. Give "
+                "each conversion factor as an input with its units (for example secYear = 31536000 "
+                "s/a or kgPerT = 1000 kg/t), or drop the factor and let the declared unit convert "
+                f"automatically (the expression currently gives {result.units})."
+            )
         substituted = re.sub(
             r"\b[A-Za-z][A-Za-z0-9]*\b",
             lambda m: (
@@ -346,6 +413,7 @@ def solve_chain(spec):
             expression,
         )
         values[symbol] = result
+        stated_values[symbol] = (value, unit)
         numeric[symbol] = fmt(value)
         results.append(dict(
             symbol=symbol, label=label_text, expression=expression,

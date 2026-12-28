@@ -153,7 +153,9 @@ Choose analysis according to the subject:
    "inputs":{"rho":{"value":1000,"unit":"kg/m^3","meaning":"fluid density"}},
    "steps":[{"symbol":"P","label":"short quantity name","expression":"rho * ...","unit":"W"}],
    "checks":[]}
-  Use only letters and digits in variable symbols, starting with a letter. Use SI units; use "1" for dimensionless.
+  Use only letters and digits in variable symbols, starting with a letter, at most ten characters (kDecay, not
+  decayConstant). Use SI units; use "1" for dimensionless. Give conversion factors as inputs with units, never as
+  bare numbers in a step whose declared unit converts (P * t declared in kWh, not P * t / 3600).
   Expressions support + - * / ** parentheses and exp, ln, log2, log10, sqrt, sin, cos, tan, abs. Use at most five calculation steps.
   Later steps may refer to earlier step symbols. Use correct established formulas and realistic illustrative inputs.
   Preserve numerical values supplied by the student.   Optional checks are {"label":"...","left":"expression","right":"expression","relation":"="}
