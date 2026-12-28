@@ -4,6 +4,7 @@ from reportlab.platypus import Paragraph
 
 from portal.pdf_engine.graphics import F, L, N, O, S, T, graphic
 from portal.pdf_engine.report import (
+    ASCENT,
     B,
     C,
     H,
@@ -95,6 +96,7 @@ class ClassicReport(Report):
             if len(lines) == 1:
                 break
         y = 74 if len(lines) == 1 else 62
+        self.content_top = y - ASCENT * size
         for line in lines:
             self.mid(y, line, "SerB", size, INK)
             y += size + 4

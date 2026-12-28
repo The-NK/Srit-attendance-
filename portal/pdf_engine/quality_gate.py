@@ -1135,8 +1135,10 @@ def _density_metrics(
     pypdfium2 fallback if PyMuPDF is unavailable. Reports vertical span / occupied bands — not
     true ink or page-area coverage — and must be paired with visual review.
     """
-    start = 60.0 if style == "modern" else 48.0
-    end = 778.0
+    from portal.pdf_engine.report import FRAME_BOTTOM, frame_top
+
+    start = frame_top(style)
+    end = FRAME_BOTTOM
     frame_h = end - start
     out: dict[int, dict[str, float]] = {}
     off_page_errors: list[str] = []

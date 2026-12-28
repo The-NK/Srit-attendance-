@@ -249,7 +249,19 @@ class PageOverflow(ValueError):
         self.prose_ratio = max(0.35, min(0.95, 1 - (bottom - limit + 12) / max(1, prose_height)))
 
 
-def _fit_prose(measure, options, limit, message):
+FRAME_BOTTOM = 778.0
+# Centre of the 88-95% body-page vertical fill band that the page audit measures.
+FILL_TARGET = 0.92
+# Top of a heading's glyphs above its baseline, as a fraction of the font size.
+ASCENT = 0.76
+
+
+def frame_top(style):
+    """Top of the usable frame the page audit measures for this style."""
+    return 60.0 if style == "modern" else 48.0
+
+
+def _fit_prose(measure, options, limit, message, target=754):
     # Prefer the original size. Only try smaller academic sizes on overflow.
     for size in (12, 11.5, 11):
         candidates = []
@@ -259,7 +271,7 @@ def _fit_prose(measure, options, limit, message):
         for lead, gap in choices:
             bottom, prose = measure(False, lead, gap, size)
             if bottom <= limit:
-                candidates.append((abs(bottom - 754), lead, gap))
+                candidates.append((abs(bottom - target), lead, gap))
         if candidates:
             _, lead, gap = min(candidates, key=lambda item: (item[0], abs(item[1] - 18)))
             return measure(True, lead, gap, size)[0]
@@ -364,11 +376,13 @@ class Report:
         self.rule(X, 54, R)
         self.rule(X, 54, X + 20, O, 1.8)
         y = 100
+        z = 22 if len(s) < 45 else 19
+        self.content_top = 100 - ASCENT * z
         if chapter:
+            self.content_top = 85 - ASCENT * 9
             for j, line in enumerate(self.lines(chapter.upper(), "SansB", 9, B)):
                 self.txt(X, 85 + j * 12, line, "SansB", 9, T)
             y = 114 + j * 12
-        z = 22 if len(s) < 45 else 19
         lines = self.lines(s, "SerB", z, B)
         for row in lines:
             self.txt(X, y, row, "SerB", z, N, limit=B)
@@ -987,14 +1001,16 @@ class Report:
                     except ValueError:
                         continue
                     vertical_flows[k] = chosen
+        top = getattr(self, "content_top", y0)
+        target = min(754, top + FILL_TARGET * (FRAME_BOTTOM - frame_top(self.style)))
         try:
-            y = _fit_prose(layout, options, 774, message)
+            y = _fit_prose(layout, options, 774, message, target)
         except PageOverflow:
             # Dry runs draw nothing. Reflow the affected page before any prose repair.
             if not any(block[0] in ("fig", "table") for block in blocks):
                 raise
             tight = True
-            y = _fit_prose(layout, [(14.8, 4), (14, 3.5), (13.8, 3)], 774, message)
+            y = _fit_prose(layout, [(14.8, 4), (14, 3.5), (13.8, 3)], 774, message, target)
         if y > 777:
             raise ValueError("Page overflow.")
 

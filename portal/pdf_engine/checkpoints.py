@@ -119,11 +119,23 @@ async def stage(key, fn, *args, **kwargs):
         return value
 
 
+_renderer = None
+
+
+def renderer_fingerprint():
+    """Digest of the PDF engine source, so saved renders are redrawn after any layout change."""
+    global _renderer
+    if _renderer is None:
+        sources = sorted(Path(__file__).parent.glob("*.py"))
+        _renderer = hashlib.sha256(b"".join(p.name.encode() + p.read_bytes() for p in sources)).hexdigest()[:16]
+    return _renderer
+
+
 def render(fn, d, plan, template):
     job = current.get()
     if job is None:
         return fn(d, plan, template=template)
-    key = "render_pdf:" + d["style"] + digest(plan)
+    key = "render_pdf:" + d["style"] + digest(plan) + ":" + renderer_fingerprint()
     value = job.get(key)
     if isinstance(value, bytes) and value.startswith(b"%PDF"):
         return value
