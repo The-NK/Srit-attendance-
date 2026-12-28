@@ -64,7 +64,7 @@ def test_double_conversion_message_names_the_largest_bare_factor():
 
 
 def saved_plan(spec):
-    return {"analysisSpec": spec, "analysis": {"type": "chain", "steps": [{"symbol": "La"}]}}
+    return {"analysisSpec": spec, "analysis": {"type": "chain", "steps": [{"symbol": "La"}, {"symbol": "Lm"}]}}
 
 
 def test_saved_plan_whose_analysis_no_longer_solves_is_rebuilt():

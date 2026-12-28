@@ -399,7 +399,8 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
                     "understand without the symbol (for example 'false-positive rate with 10,000 bits'), "
                     "not " + ", ".join(repr(v) for v in vague[:3]) + "."
                 )
-        if result["type"] == "chain" and len(result["steps"]) < 2 and primary == "quantitative" and not proof:
+        if result["type"] == "chain" and len(result["steps"]) < 2:
+            # Any chain is printed as the verified results table, which needs at least two result rows.
             raise ValueError("Provide at least two connected calculation steps.")
         if result["type"] == "chain" and len(result["steps"]) > 5:
             spec, result = analysis_chain.compact_chain(spec, limit=5)
@@ -677,6 +678,8 @@ def saved_plan_issue(plan, topic, disciplines):
             analysis_chain.solve(spec)
         except ValueError as exc:
             return "The saved analysis no longer passes the current checks: " + str(exc)
+    if isinstance(result, dict) and result.get("type") == "chain" and len(result.get("steps") or []) < 2:
+        return "Provide at least two connected calculation steps."
     if (
         isinstance(result, dict) and result.get("type") == "chain" and not proof
         and needs_comparison(topic, disciplines) and not analysis_chain.has_comparison(result)

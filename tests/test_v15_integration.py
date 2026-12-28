@@ -186,6 +186,10 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
     assert data["reportPlan"]["academicPlan"]["screening"] == SCREENING
     assert any(c.startswith("SOURCE CREDIBILITY CHECK") for c in calls), response.text
     assert data["pagination"]["totalPages"] == total
+    tables = [
+        block for _, _, blocks in data["reportPlan"]["body"] for block in blocks if block[0] == "table"
+    ]
+    assert any(block[3] == "Illustrative Calculated Results" for block in tables)
     for variant in data["variants"].values():
         binary = client.get(variant["downloadUrl"]).content
         assert binary == client.get(variant["openUrl"]).content
