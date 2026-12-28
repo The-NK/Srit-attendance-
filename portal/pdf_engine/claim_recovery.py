@@ -79,6 +79,7 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
     ]
     papers, requests, edits = {}, [], []
     unsupported_rows = []
+    header_rows = []
     figures = []
     for blocks in groups:
         for i, block in enumerate(blocks):
@@ -109,6 +110,8 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
                 blocks[i] = ("p", parts)
             elif block[0] == "table":
                 rows = block[1]
+                if rows:
+                    header_rows.append(rows[0])
                 for r, row in enumerate(rows):
                     for col, cell in enumerate(row):
                         tag = re.search(rf"\(({table_units()})\)", rows[0][col], re.I)
@@ -222,6 +225,12 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
                         if pos + 1 < len(target) and not target[pos + 1].strip():
                             target[pos + 1] = ""
                         continue
+                # Like a row with an unsupported measured value, drop the data row rather than keep
+                # a cell whose quantity has no source.
+                if req["kind"] == "cell" and not any(target is header for header in header_rows):
+                    if not any(item is target for item in unsupported_rows):
+                        unsupported_rows.append(target)
+                    continue
                 raise ValueError(
                     "The revised claim changed evidence or citation markers."
                 )
