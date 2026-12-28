@@ -9,11 +9,15 @@ import pytest
 from tests.test_pdf_contracts import _create_and_fill, _mock_ai_provider
 
 
-@pytest.mark.parametrize("kind,total", [("caseStudy", 6), ("caseStudy", 7), ("seminar", 9)])
-def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, total):
+@pytest.mark.parametrize("kind,total,variant", [
+    ("caseStudy", 6, ""), ("caseStudy", 7, ""), ("seminar", 9, ""), ("seminar", 9, "formula"),
+])
+def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, total, variant):
+    rebuild = variant == "formula"
     from portal.pdf_engine import planner, research_ledger
 
     calls = []
+    prompts = []
 
     async def research(d, sources, reading, disciplines):
         entries = []
@@ -35,7 +39,14 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
 
     async def provider(instruction, payload, search=False):
         calls.append(instruction[:60])
+        prompts.append(instruction)
+        if rebuild and instruction.startswith("ANALYSIS FORMULA CHECK") and payload["steps"][1]["label"] == "Total height":
+            return {"results": [
+                {"symbol": "h", "correct": True},
+                {"symbol": "H", "correct": False, "reason": "Label the sum as the height above ground."},
+            ]}
         if instruction.startswith("ACADEMIC PREWRITING PLAN"):
+            corrected = "Analysis step H does not use an established formula" in instruction
             return {
                 "researchQuestion": "How do surveying measurements determine elevation?",
                 "objectives": ["Explain how baseline and angle measurements determine height."],
@@ -59,7 +70,10 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
                     },
                     "steps": [
                         {"symbol": "h", "label": "Rise", "expression": "d * 0.5774", "unit": "m"},
-                        {"symbol": "H", "label": "Total height", "expression": "h + e", "unit": "m"},
+                        {
+                            "symbol": "H", "label": "Height above ground" if corrected else "Total height",
+                            "expression": "h + e", "unit": "m",
+                        },
                     ],
                 },
                 "code": None,
@@ -157,11 +171,17 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
         json={"action": "generate", "style": "modern", "includeAll": True},
     )
     assert any(c.startswith("ACADEMIC PREWRITING PLAN") for c in calls), response.text
+    assert any(c.startswith("ANALYSIS FORMULA CHECK") for c in calls), response.text
     assert any(c.startswith("INDEPENDENT ACADEMIC REVIEW") for c in calls), response.text
+    plans = [p for p in prompts if p.startswith("ACADEMIC PREWRITING PLAN")]
+    if rebuild:
+        assert len(plans) == 2 and "Label the sum as the height above ground." in plans[1]
+        assert response.json()["reportPlan"]["academicPlan"]["analysis"]["steps"][1]["label"] == "Height above ground"
     assert response.status_code == 200, response.text
     data = response.json()
     assert data["qa"]["academicReview"]["status"] == "passed"
     assert data["reportPlan"]["academicPlan"]["version"] == 15
+    assert any(c.startswith("SOURCE CREDIBILITY CHECK") for c in calls), response.text
     assert data["pagination"]["totalPages"] == total
     for variant in data["variants"].values():
         binary = client.get(variant["downloadUrl"]).content

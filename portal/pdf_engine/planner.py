@@ -2212,6 +2212,34 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                         "academic-plan-v15:" + digest((raw, supplied_notes, k, total, research_record)),
                         prewriting,
                     )
+        for rebuild in range(3):
+            spec = prewriting.get("analysisSpec")
+            if not (isinstance(spec, dict) and spec.get("type") == "chain"):
+                break
+            verdict = await stage(
+                "analysis-formula-v15:" + digest((raw, spec)),
+                academic_plan.formula_check, spec, raw, provider_call,
+            )
+            issue = verdict.get("issue", "") if isinstance(verdict, dict) else ""
+            if not issue:
+                break
+            if rebuild == 2:
+                raise academic_plan.RecoverableAcademicError(
+                    "Academic planning could not be verified. Your completed research is saved; retry to "
+                    "continue. " + issue[:500]
+                )
+            from . import checkpoints
+
+            logger.info("Rebuilding academic plan analysis: %s", issue[:300])
+            job = checkpoints.current.get()
+            if job is not None:
+                with job.lock:
+                    job.data.pop(plan_key, None)
+                    job.save()
+            prewriting = await stage(
+                plan_key, academic_plan.create, d, layout, subject_contract, research_record, provider_call,
+                MINI_TOPICS, seed[k].get("sections", []), planning_chapters, correction=issue,
+            )
         if k == "mini" and len(chapters) > 2 and planning_chapters[2] != chapters[2]:
             # Correct plans saved before the example report's chapter title was removed.
             prewriting = copy.deepcopy(prewriting)
@@ -2222,6 +2250,23 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                         row["heading"] = _normalize_req_heading(
                             row["requirement"], planning_chapters[2], 0,
                         )
+        if research_record.get("entries"):
+            screen = await stage(
+                "source-credibility-v15:" + digest((raw, [
+                    (e.get("title"), e.get("url"), e.get("passage")) for e in research_record["entries"]
+                ])),
+                academic_plan.credibility_check, research_record["entries"], raw, provider_call,
+            )
+            doubtful = set(screen.get("rejected") or []) - set(prewriting.get("rejectedSources") or [])
+            if doubtful:
+                logger.info("Excluding sources that are not credible scholarship: %s", sorted(doubtful))
+                prewriting = copy.deepcopy(prewriting)
+                prewriting["rejectedSources"] = sorted(set(prewriting.get("rejectedSources") or []) | doubtful)
+                prewriting["rejectionReasons"] = {
+                    **(prewriting.get("rejectionReasons") or {}),
+                    **{str(c): "Not credible scholarship: " + (screen.get("reasons") or {}).get(str(c), "")
+                       for c in doubtful},
+                }
         if prewriting.get("rejectedSources"):
             research_record, prewriting = research_ledger.remove_rejected(
                 research_record, prewriting, k, d.get("userRefs")

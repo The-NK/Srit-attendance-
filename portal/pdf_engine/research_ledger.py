@@ -769,11 +769,16 @@ def remove_rejected(research, plan, kind, user_refs=None):
     mapping = {old: new for new, old in enumerate(kept, 1)}
     research, plan = copy.deepcopy(research), copy.deepcopy(plan)
     excluded = list(research.get("excluded") or [])
+    reasons = plan.get("rejectionReasons") or {}
     for i in sorted(removed):
         excluded.append(dict(
             title=entries[i - 1]["title"], url=entries[i - 1]["url"],
-            issues=["Rejected during academic planning as unrelated to the topic or period."],
+            issues=[
+                str(reasons.get(str(i)) or "").strip()
+                or "Rejected during academic planning as unrelated to the topic or period."
+            ],
         ))
+    plan.pop("rejectionReasons", None)
     research["entries"] = [research["entries"][i - 1] for i in kept]
     research["sources"] = [research["sources"][i - 1] for i in kept]
     compatible = []

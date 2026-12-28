@@ -199,6 +199,10 @@ def _expand_fixture(payload):
 async def _mock_ai_provider(instruction, payload, search=False):
     if instruction.startswith(("TECHNICAL CORRECTNESS CHECK", "ABSOLUTE CLAIM CHECK")):
         return {"results": [dict(id=s["id"], correct=True) for s in payload["statements"]]}
+    if instruction.startswith("ANALYSIS FORMULA CHECK"):
+        return {"results": [dict(symbol=s["symbol"], correct=True) for s in payload["steps"]]}
+    if instruction.startswith("SOURCE CREDIBILITY CHECK"):
+        return {"results": [dict(citation=s["citation"], credible=True) for s in payload["sources"]]}
     if isinstance(payload, dict) and payload.get("pages") and "page" in payload["pages"][0]:
         return _expand_fixture(payload)
     assert "TEST01" not in json.dumps(payload)
