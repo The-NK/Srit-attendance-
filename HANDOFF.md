@@ -30,15 +30,16 @@ run40 is 2/2. No clipping or student-data credit; style similarity 0.957–0.979
 - Dijkstra's ordinary pages are in band. Its final body page (the conclusion, page 7) is 82.1–84.0%. The product's gate exempts the final body page from the 85% check (hard minimum 76%), and the contract measures ordinary body pages. Padding the conclusion would breach "never stretch paragraphs", so it is reported rather than changed.
 - In run40 the reviewer reviewed printing's "[1, 2, 3]" sentences as published, with exact quotes showing each source's part in the synthesis, which is acceptable citation practice. The citation-placement repair applies when a reviewer classes them as scope.
 
-Matrix: **10/10 accepted**.
-- On `b92fc7a` or later: salt, Bloom, tidal, heat, lichen, Dijkstra and printing.
-- On earlier commits: Bayes, enzyme and truss. Re-export them next on the latest layout.
+run41 (`e6a1b82`, code as `3250b07`) re-exported Bayes, enzyme and truss on the latest layout: **3/3 returned 200** (42.9 s, 28.0 s, 51.7 s), with no clipping and scorecards passing.
+- Fill: 58 of 63 body pages in band, 2 above 95%, 1 below 85%. The one below is truss classic page 9 at 84.4%, the same page and value as before. The page plan fixes the break before "1.3 Types and Structural Components", and Modern and Original render that page in band, so filling it in Classic would require stretching text.
+- Enzyme's single student-data match is the disclaimer "this protocol does not report collected experimental measurements".
+
+Matrix: **10/10 accepted, all with exports on `b92fc7a` or later**. Later changes touch only the provider router and the review validator, so earlier exports were not regenerated.
 
 ### Resume
 
-1. `python C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\run41 bayes,enzyme,truss`.
-2. Benchmark: copy `benchmark/benchmark-cases.json` to `run42\custom.json`; then the metamorphic set; the holdout last.
-3. After each run, run `ledger.py docs\live-verification-v15 runNN`.
+1. Benchmark: copy `benchmark/benchmark-cases.json` to `run42\custom.json` and run its 23 IDs; then the metamorphic set; the holdout last.
+2. After each run, run `ledger.py docs\live-verification-v15 runNN`.
 
 ## Milestone 28 — Bloom reviewer fix, fill-band layout fix; waiting for the quota reset
 

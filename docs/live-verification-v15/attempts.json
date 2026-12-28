@@ -1865,5 +1865,29 @@
   "status": 200,
   "seconds": 69.32,
   "exported": true
+ },
+ {
+  "run": "run41",
+  "case": "bayes",
+  "commit": "e6a1b82842f72fab9339ad11e13bf2f046de0175",
+  "status": 200,
+  "seconds": 42.9,
+  "exported": true
+ },
+ {
+  "run": "run41",
+  "case": "enzyme",
+  "commit": "e6a1b82842f72fab9339ad11e13bf2f046de0175",
+  "status": 200,
+  "seconds": 27.96,
+  "exported": true
+ },
+ {
+  "run": "run41",
+  "case": "truss",
+  "commit": "e6a1b82842f72fab9339ad11e13bf2f046de0175",
+  "status": 200,
+  "seconds": 51.66,
+  "exported": true
  }
 ]
