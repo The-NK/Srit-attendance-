@@ -2,6 +2,68 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 32 — scalable keys and router; benchmark 23/23, metamorphic 5/5, holdout 10/10 after fixes; open defects listed
+
+Final code commit: `d4007f2`. Every run, failure reason and fix is in `docs/live-verification-v15/execution-ledger.md`. Per-key call counts (labels only) are in `execution-ledger.json`. The scorecards are in `scorecards-final.md`. The final exports (PDF and DOCX, three styles) are under `docs/live-verification-v15/runNN/<case>/reports/` for the run named in the scorecard table.
+
+### Credentials and router
+
+- `ddc8b7c`: provider keys are discovered from the environment. `GEMINI_API_KEY`, `GOOGLE_API_KEY`, `GEMINI_API_KEYS` (comma, semicolon or newline separated) and `GEMINI_API_KEY_<n>` for any n are supported. Numbered keys are ordered numerically, gaps are allowed, empty and duplicate values are dropped, and malformed names are ignored. Logs name keys by the first 8 hex characters of their SHA-256. Tests: `test_provider_key_discovery.py` (20 numbered keys, numbers beyond 20, gaps, letter case, empty, duplicate, quoted and malformed values).
+- `c3fd49e`: the router keeps health per key and per model, and classifies each failure as a per-minute rate limit, daily quota, invalid credential, model unavailability or overload. A daily 429 pauses only that key's project for that model until the 00:00 Pacific reset. A 404 marks the model unavailable. A 503 cools the model with backoff (60, 120 and 300 s). At most four key switches are made per request, and exhausted keys are not retried. Saved generation stages are keyed by content, so failover resumes from the exact checkpoint. Tests: `test_router_capacity.py` (20 keys with a duplicate, model fallback, concurrent requests against exhausted keys, the shared provider call, all capacity exhausted and recovery) and `test_router_key_failover.py`.
+- 14 keys were inventoried with one minimal request each (`key-inventory-*.json`, labels and fingerprints only).
+
+### Live results (numerator/denominator per attempt)
+
+| Set | First attempt | Retries | Accepted |
+| --- | --- | --- | --- |
+| Benchmark (23) | run42 7/23 | run43 2/16; runs 44–49 14/15 (b16 reopened); run50 b16, run51 b19 (reopened: no calculation) | **23/23** |
+| Metamorphic (5) | run50 2/5 | run51 2/3 (+ m03 with a display defect), run52 0/1, run53 1/1 | **5/5** |
+| Holdout (10, untouched until fixes were finished) | run54 5/10 | run55 2/5, run56 0/3, run57 1/3, run58 2/3, run59 1/2, run60 2/2, run61 1/1 | **10/10** |
+
+The benchmark and metamorphic EOQ results agree across document type, page count and paraphrase (EOQ 774.6, 15.492 orders a year, Rs. 15,492 a year). b16's interval was recomputed independently (0.1241/√25 = 0.02482; 0.8172 + 1.96 × 0.02482 = 0.86585).
+
+### Fixes after milestone 31 (each with a regression test on a different subject)
+
+Runs 44–53: `6f9256e`, `9626510`, `d4970e0`, `6146c41`, `6b45126`, `efd4b62`, `b0bfbc1`, `5e8247f`, `6ca1bf1`, `38c335c`, `2b33410`, `39c20e9`, `779bbfc`, `feba117`, `e84b165`, `e799014`, `20502e3`. Holdout: `df9a4cf`, `4315438`, `1f32dc9`, `84bf968`, `195382a`, `a95b7f1`, `fe2dea0`, `28d8596`, `0254feb`, `80fded1`, `985a238`, `89271f7`, `3e3359b`, `a9f40fc`, `d4007f2`. No quality threshold was lowered, and no topic answer is hard-coded.
+
+### Audit of the 38 final exports (114 PDFs)
+
+- Fill (`runner/fill_report.py`): 750 body pages; 620 in the 88–95% band, 85 above 95%, 9 below 85%. Those are b15 page 6 (84.4% and 85.0%, a keep-with-next break), b02 page 2 Original (83.3%), h07 page 10 (78.0–82.5%: review repairs shortened section 1.3 after page planning) and h05's last body page (82.1–84.0%).
+- `pagecheck.py`: no clipping or font flags.
+- `secret_scan.py` over `docs/`: 1,648 files, no key value. Across the whole repository, only the redaction patterns and the synthetic `AIzaSynthetic…` test values contain the key prefix.
+- Scorecard minimums: presentation 8.4 (b17), typography 9.5, pages 9.5, diagrams 9.0, numerical 9.5, depth 8.0 (b02, h04), references 7.3 (h05). These are automated and lenient on fill (see the note in `scorecards-final.md`). They are not a claim of 10/10.
+
+### Open defects (not fixed)
+
+Major:
+- h03: 291 Mt of food grain for 2022-23 from a Zenodo preprint; official figures are about 330 Mt.
+- h01: the Sensitivity paragraph says softer isolators reduce base shear "proportionally", while the report's own model Fs = m × a does not depend on stiffness. The isolated period of 0.89 s is unrealistic.
+
+Minor:
+- h07: page 10 fill below 85%; a 50 N load; a vacuous check label; code without an assertion.
+- h05: last-page fill; three references; a vacuous check; one padding sentence.
+- h06: "probability per reference time" mislabel; H printed without a unit; e-notation results (1.6667e-11, 6e+10); "tenant" for "tenet"; two references.
+- h04: one reference.
+- h08: one sentence that can read as the student's own data analysis.
+- b16: z = 1.96 where t₂₄ = 2.064 applies; one padding sentence.
+- b02 and b15: a page below 85%.
+- b18: π printed as 3.1415926535.
+- b19 and m03: currency shown among the inputs.
+
+Because two majors remain open, the Platinum Elite contract ("zero unresolved critical or major defects") is **not met**.
+
+### Reproduce
+
+1. Set `GEMINI_API_KEY` and/or `GEMINI_API_KEY_<n>` in the environment. Never write the values to a file.
+2. Run `python docs/live-verification-v15/runner/run.py <repo> C:\tmp\srit-v15\runNN <case,case>` with full case names from `benchmark/*.json`. Copy `custom.json` into the run folder first. Cases resume from `C:\tmp\srit-v15\checkpoints\<case>.json`.
+3. Collect evidence with `python runner/collect_evidence.py <repo> <first> <last> <case=runNN,...>`, then build the ledger with `python runner/ledger.py docs/live-verification-v15 runNN ...` and the scorecards with `python runner/scorecards.py <case=runNN,...> --md scorecards-final.md`.
+4. Run the offline release check with `python runner/regression.py <repo> <out>`; it removes provider keys from the environment of every check.
+
+### Next steps (need a decision)
+
+- The two majors need content fixes: a source-plausibility check for national statistics (h03) and a check that a sensitivity claim follows from the chain (h01). Neither is implemented.
+- None of the earlier accepted exports were regenerated on `d4007f2`. A fresh full export of all 38 cases would take about 3,000 calls.
+
 ## Milestone 31 — benchmark rerun (run43) 2/16; eleven more general fixes; 9/23 accepted so far
 
 run43 reran the 16 failed benchmark cases on `f332b39`, which already included the eight fixes from milestone 30: **2/16 accepted** (b14-rooftop-solar, b15-webster). With run42's 7, **9/23 benchmark cases are accepted**, and 14 are still open. run43 ran before the fixes below, which address its failures. Each case and its reason is in `docs/live-verification-v15/execution-ledger.md`.

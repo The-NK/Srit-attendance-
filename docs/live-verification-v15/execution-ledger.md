@@ -214,3 +214,43 @@ The ten holdout topics were not used to develop any fix and had never been gener
 | h08-nudges | Case Study 9 | 503 | 225.9 | Review: a Methodology sentence attributes the report's own synthesis to sources [1]–[3] | retry |
 | h09-resistors | Mini 12 | 200 | 196.5 | Accepted; units printed as "ohm" | `84bf968` (display) |
 | h10-bhakti | Seminar 9 | 200 | 199.1 | Accepted | — |
+
+### runs 55–61 — holdout retries after the fixes
+
+Each retry resumed the case from its saved stages. Every fix has a regression test on a different subject. A re-export of an accepted case (h07 in run57, run59 and run60; h01 in run59 and run60) reruns review and rendering on the latest code, so it can fail.
+
+| Run | Commit | Case | HTTP | Seconds | Result or failure reason | Fix |
+| --- | --- | --- | --- | --- | --- | --- |
+| run55 | `35f4494` | h06-consensus | 503 | 40.2 | "Shorten the code example": the analysis repair replaced verified plan code with code over the size limit | `195382a`, `28d8596` |
+| run55 | `35f4494` | h01-base-isolation | 503 | 49.5 | "Consistency check compares incompatible units": a check compared a displacement with a bare number and the error did not say how to fix it | `a95b7f1` |
+| run55 | `35f4494` | h05-pendulum | 503 | 61.0 | Review: a large-angle period formula garbled from the source (a root moved into the denominator) | `fe2dea0` |
+| run55 | `35f4494` | h07-rc-beam | 200 | 62.2 | Accepted; units table in kN and MPa against an analysis in N and Pa | `0254feb` |
+| run55 | `35f4494` | h08-nudges | 200 | 26.4 | Accepted | — |
+| run56 | `fe2dea0` | h06-consensus | 503 | 63.8 | "Shorten the code example" again: the combined repair rewrote the analysis with the code | `28d8596` |
+| run56 | `fe2dea0` | h01-base-isolation | 503 | 171.3 | "The verified analysis table is missing": the cell `Fs = m × a` was read as a truncated phrase ending in the article "a" | `80fded1` |
+| run56 | `fe2dea0` | h05-pendulum | 503 | 30.4 | Review: the flash-lite repair kept the wrong formula and reattributed it | retry |
+| run57 | `80fded1` | h01-base-isolation | 503 | 447.8 | Review: a Conclusion citation not supported by its passage | retry |
+| run57 | `80fded1` | h06-consensus | 503 | 77.7 | False arithmetic mismatch: `1.6667e-11` at the end of a sentence lost its exponent | `985a238` |
+| run57 | `80fded1` | h07-rc-beam | 200 | 74.2 | Re-export accepted; the units table was still in kN and MPa because a resumed job renders its saved plan | `89271f7` |
+| run58 | `89271f7` | h06-consensus | 200 | 236.1 | Accepted | — |
+| run58 | `89271f7` | h01-base-isolation | 200 | 29.5 | Accepted | — |
+| run58 | `89271f7` | h07-rc-beam | 503 | 42.3 | Re-export: a technical verdict whose reason ends "The statement is actually technically correct" still blocked the report | `3e3359b` |
+| run59 | `a9f40fc` | h07-rc-beam | 200 | 101.7 | Re-export accepted; the units table was still in kN and MPa | `d4007f2` |
+| run59 | `a9f40fc` | h01-base-isolation | 503 | 74.1 | Re-export: review resumed from the unresolved run57 draft instead of the accepted plan (Conclusion: "the foundation" dissipates energy; an unsupported citation) | `d4007f2` |
+| run60 | `d4007f2` | h07-rc-beam | 200 | 69.8 | Accepted; units table σ Pa, M N·m, F N | — |
+| run60 | `d4007f2` | h01-base-isolation | 200 | 162.2 | Accepted; units table kg, N/m, m/s², s, m | — |
+| run61 | `d4007f2` | h05-pendulum | 200 | 80.7 | Accepted; the large-angle relation is described in words and the series form T₀(1 + θ²/16) is computed | — |
+
+Results: run55 2/5, run56 0/3, run57 1/3, run58 2/3, run59 1/2, run60 2/2, run61 1/1. **Holdout: 5/10 on the first attempt (run54); 10/10 accepted after the fixes** (h08 in run55, h06 in run58, h07 and h01 in run60, h05 in run61). h01 was first accepted in run58, failed its run59 re-export because of the stale draft, and was accepted again in run60.
+
+`d4007f2`: a failed review saves its draft (`independent-review-unresolved-v15`) so a retry can resume from it, but nothing removed the draft after a later review passed. Every later resume reviewed that stale draft again. A passed review now removes the draft, and a resumed draft gets the unit-table alignment (`test_v15_review_draft.py`).
+
+API calls (all outcomes, from `execution-ledger.json`): run55 54, run56 54, run57 90, run58 64, run59 27, run60 39, run61 15. Each run paid one daily-quota 429 per key for `gemini-3-flash-preview` before pausing it until 08:00 UTC; flash-lite models served the rest.
+
+Independent checks of the new exports:
+
+- h01 (run60): T = 2π√(10⁶/5×10⁷) = 0.8886 s, Fs = 10⁶ × 4.9 = 4.9 MN and δ = 4.9×10⁶/5×10⁷ = 0.098 m, all as printed. **Major, open:** the Sensitivity paragraph says softer isolators reduce base shear "proportionally", but the report's own model Fs = m × a does not depend on stiffness. The 0.89 s isolated period is unrealistic for a base-isolated building (typically 2–3 s).
+- h05 (run61): T₀ = 2π√(1.2/9.81) = 2.1975 s and T₀(1 + 0.5236²/16) = 2.2352 s, as printed. The run55/56 formula is gone. Minor: the last body page is at 82.1–84.0% fill, only three references, a vacuous check (err > 0), and one padding sentence ("a critical evolution in structural dynamics").
+- h07 (run60): the units table now matches the analysis. Page 10 is at 78.0–82.5% fill: review repairs shortened section 1.3 after page planning, and section 1.4 starts its own planned page. Minor and open: a 50 N load is unrealistic for an RC beam, a vacuous check label, and code without an assertion.
+- h08 (run55): borderline: "By examining administrative data alongside survey results, the methodology distinguishes…" can read as the student's own data work; the neighbouring sentences attribute the methods to source [3].
+- `pagecheck.py` on h01, h05, h06, h07 and h08: no clipping or font flags; cross-style word similarity 0.94–0.98.
