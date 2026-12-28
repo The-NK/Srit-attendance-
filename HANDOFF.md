@@ -2,6 +2,36 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 30 — benchmark first attempt 7/23; eight general fixes; rerun pending
+
+run42 ran the 23 benchmark cases once on `e062fa5`: **7/23 accepted on the first attempt** (b03, b09, b16, b17, b19, b22, b23). Each failure and its fix is listed in `docs/live-verification-v15/execution-ledger.md`. None of the fixes uses a benchmark topic, and each has a regression test on another subject.
+
+### Fixes
+
+| Commit | Defect (benchmark case) | Test |
+| --- | --- | --- |
+| `15ff888` | A writer redraft copied the server analysis paragraph verbatim; the near-duplicate gate stopped the report (b01). Echoed sentences are dropped. | `test_v15_analysis_echo.py` |
+| `dfbf131` | `kVAR`, `VAh`, `varh`, Ω/Ohm and µ/μ prefixes were unknown analysis units (b02). | `test_v15_electrical_units.py` |
+| `25c4408` | Analysis errors were too vague for the planning repair: over-long symbols (b07, b14), J/C declared as eV (b10). A bare conversion factor in a step whose declared unit also converts was applied twice, 2985601 t/a against 94.608 (b06); such steps are now rejected with guidance. The planning prompt states the symbol limit and the conversion-factor rule. | `test_v15_analysis_errors.py`, `test_v15_double_conversion.py` |
+| `4a7a3cc` | Citation and URL together exceeded the 260-character reference width (b12). Citations are budgeted against the width minus the URL. | `test_v15_reference_width.py` |
+| `ce4d8ce` | ₗ (U+2097) and other subscript letters missing from the fonts stopped the render (b15). | `test_v15_subscript_glyphs.py` |
+| `96400ee` | A table cell kept an unsupported limit through claim recovery (b08). Its data row is removed; header cells and figure labels still fail closed. | `test_v15_cell_recovery.py` |
+| `b02990f` | A cited measurement whose numbers are not in the source was fatal instead of recoverable (b13). First-person measurements still need a documented method, dataset and results. | `test_v15_attributed_measurements.py` |
+| `0ee952d` | The academic repair was not told why its previous attempt was rejected, so it repeated it (b18). The repair prompt also asks for a source's result that differs from the textbook account to be attributed to that source (b05). Page-fit passes are logged (b11). | `test_v15_repair_feedback.py` |
+
+Full pytest on `0ee952d`: 796 passed.
+
+### Quota and projects
+
+- `gemini-3-flash-preview` (20 requests a day per project) was exhausted on all eight keys by 22:27. Later cases ran on `gemini-helium`, `gemini-3.8-flash`, `gemini-3.5-flash` and the flash-lite models.
+- For all 28 key pairs, one key succeeded after the other's daily 429 (`runner/project_pairs.py`), so the eight keys are in eight different projects.
+- Quotas reset at 00:00 VM time (08:00 UTC).
+
+### Resume
+
+1. Rerun the 16 failed benchmark cases on `0ee952d` or later: b01, b02, b04–b08, b10–b15, b18, b20, b21. Report the after-fix rate separately from the 7/23 first attempt.
+2. Then run the metamorphic set, then the holdout last. Run `ledger.py docs\live-verification-v15 runNN` after each run.
+
 ## Milestone 29 — multi-key failover; Dijkstra and printing accepted (10/10 matrix cases)
 
 A fresh VM with eight configured Gemini keys took over from `a8b4130`. The sanitized key inventory, failover rules and per-call ledger are in `docs/live-verification-v15/execution-ledger.md` and `execution-ledger.json`.

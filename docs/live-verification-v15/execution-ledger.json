@@ -207,6 +207,1186 @@
      "seconds": 7104
     }
    ]
+  },
+  "run42": {
+   "commit": "e062fa5250fc7dbd376ece0e5f1c9b2e1d92b0a2",
+   "workingTreeDirty": false,
+   "started": "2026-12-27T22:04:21-0800",
+   "cases": [
+    {
+     "case": "b01-rainwater",
+     "http": 503,
+     "seconds": 109.85,
+     "failure": "The generated report did not pass verification. Your completed research is saved. Semantic quality gate: Near-duplicate prose in body sections 4 and 4: Inputs: catchment roof area A = 36.25 m\u00b2; annual rainfall depth P = 1.918 m; runoff coef"
+    },
+    {
+     "case": "b02-powerfactor",
+     "http": 503,
+     "seconds": 19.09,
+     "failure": "Academic planning could not be verified. Your completed research is saved; retry to continue. Unknown analysis unit 'kVAR'. Use SI units, or '1' for dimensionless quantities. Retry to continue from your saved work."
+    },
+    {
+     "case": "b03-corrosion",
+     "http": 200,
+     "seconds": 228.91,
+     "failure": ""
+    },
+    {
+     "case": "b04-inflation",
+     "http": 503,
+     "seconds": 142.91,
+     "failure": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Introduction: In many hyperinflationary cases, discount rates were kept artificially low, but market rates often trailed inflation, resulting in n"
+    },
+    {
+     "case": "b05-memory",
+     "http": 503,
+     "seconds": 154.5,
+     "failure": "The report did not pass independent academic review. Your work is saved for recovery. Page 4, 4. Objective: Source 2 explicitly states the transition is from primacy to recency as the maintenance period extends, contradicting the claim that"
+    },
+    {
+     "case": "b06-microplastics",
+     "http": 503,
+     "seconds": 73.42,
+     "failure": "The generated report did not pass verification. Your completed research is saved. Worked calculation error detected: Arithmetic mismatch: \"0.003 \u00d7 31536000 / 1000 = 2985601\" (calculated 94.608). Retry to continue from your saved work."
+    },
+    {
+     "case": "b07-antibiotics",
+     "http": 503,
+     "seconds": 45.79,
+     "failure": "Academic planning could not be verified. Your completed research is saved; retry to continue. Invalid analysis input symbol Retry to continue from your saved work."
+    },
+    {
+     "case": "b08-spring",
+     "http": 503,
+     "seconds": 33.05,
+     "failure": "The generated report did not pass verification. Your completed research is saved. The revised claim changed evidence or citation markers. Retry to continue from your saved work."
+    },
+    {
+     "case": "b09-hashing",
+     "http": 200,
+     "seconds": 94.24,
+     "failure": ""
+    },
+    {
+     "case": "b10-photoelectric",
+     "http": 503,
+     "seconds": 24.97,
+     "failure": "Academic planning could not be verified. Your completed research is saved; retry to continue. Incompatible units for EphEV Retry to continue from your saved work."
+    },
+    {
+     "case": "b11-irrigation",
+     "http": 503,
+     "seconds": 90.85,
+     "failure": "The generated report did not pass verification. Your completed research is saved. Content on page 12 is too long. Shorten it and regenerate. Retry to continue from your saved work."
+    },
+    {
+     "case": "b12-narayan",
+     "http": 503,
+     "seconds": 77.03,
+     "failure": "The generated report did not pass verification. Your completed research is saved. A reference exceeds the printable width and would be cut off. Retry to continue from your saved work."
+    },
+    {
+     "case": "b13-tunnelling",
+     "http": 503,
+     "seconds": 40.57,
+     "failure": "The generated report did not pass verification. Your completed research is saved. Measured claims require a documented method, dataset and results. Retry to continue from your saved work."
+    },
+    {
+     "case": "b14-rooftop-solar",
+     "http": 503,
+     "seconds": 33.91,
+     "failure": "Academic planning could not be verified. Your completed research is saved; retry to continue. Invalid analysis input symbol Retry to continue from your saved work."
+    },
+    {
+     "case": "b15-webster",
+     "http": 503,
+     "seconds": 71.12,
+     "failure": "The generated report did not pass verification. Your completed research is saved. Unsupported character U+2097. Replace the character or select a compatible server font. Retry to continue from your saved work."
+    },
+    {
+     "case": "b16-overfitting",
+     "http": 200,
+     "seconds": 39.52,
+     "failure": ""
+    },
+    {
+     "case": "b17-crispr",
+     "http": 200,
+     "seconds": 172.67,
+     "failure": ""
+    },
+    {
+     "case": "b18-rcfilter",
+     "http": 503,
+     "seconds": 360.44,
+     "failure": "The report did not pass independent academic review. Your work is saved for recovery. Page 9, 2.3 Comparison of Existing Approaches: Passive RC filters do not provide high immunity to electromagnetic interference; they are passive component"
+    },
+    {
+     "case": "b19-eoq",
+     "http": 200,
+     "seconds": 167.68,
+     "failure": ""
+    },
+    {
+     "case": "b20-monsoon",
+     "http": 503,
+     "seconds": 97.81,
+     "failure": "Independent academic review is incomplete. Your work is saved; retry to continue. s5.0: citation review missing for block 5.1: 2 Retry to continue from your saved work."
+    },
+    {
+     "case": "b21-newton",
+     "http": 503,
+     "seconds": 201.44,
+     "failure": "The generated report did not pass verification. Your completed research is saved. The revised claim changed evidence or citation markers. Retry to continue from your saved work."
+    },
+    {
+     "case": "b22-refrigeration",
+     "http": 200,
+     "seconds": 255.46,
+     "failure": ""
+    },
+    {
+     "case": "b23-privacy",
+     "http": 200,
+     "seconds": 133.81,
+     "failure": ""
+    }
+   ],
+   "reviewRetries": {
+    "b03-corrosion": 2,
+    "b04-inflation": 4,
+    "b05-memory": 5,
+    "b09-hashing": 1,
+    "b17-crispr": 3,
+    "b18-rcfilter": 1,
+    "b19-eoq": 3,
+    "b20-monsoon": 4,
+    "b22-refrigeration": 5
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium search 429": 7,
+     "gemini-3.8-flash search 429": 7,
+     "gemini-3.5-flash-lite search 429": 7,
+     "gemini-3.5-flash-lite text 429": 1,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.1-flash-lite text 200": 9,
+     "gemini-helium text 429": 1,
+     "gemini-3.5-flash text 429": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-helium search 429": 7,
+     "gemini-3.8-flash search 429": 7,
+     "gemini-3.5-flash-lite search 429": 7,
+     "gemini-helium text 200": 3,
+     "gemini-3.5-flash-lite text 200": 51,
+     "gemini-3-flash-preview text 503": 1,
+     "gemini-3.5-flash text 503": 2,
+     "gemini-3-flash-preview text 200": 3,
+     "gemini-3.1-flash-lite text 200": 9,
+     "gemini-3.5-flash-lite text 503": 7,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-helium text 503": 2,
+     "gemini-3.8-flash text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-helium search 429": 7,
+     "gemini-3.8-flash search 429": 7,
+     "gemini-3.5-flash-lite search 429": 7,
+     "gemini-helium text ReadTimeout": 3,
+     "gemini-3.5-flash-lite text 200": 27,
+     "gemini-3.1-flash-lite text 200": 10,
+     "gemini-3-flash-preview text ReadTimeout": 1,
+     "gemini-3-flash-preview text 200": 15,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 503": 2,
+     "gemini-3.5-flash text 503": 1,
+     "gemini-helium text 200": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-helium search 429": 7,
+     "gemini-3.8-flash search 429": 7,
+     "gemini-3.5-flash-lite search 429": 7,
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 29,
+     "gemini-3.5-flash-lite text 503": 3,
+     "gemini-3.1-flash-lite text 200": 8,
+     "gemini-3-flash-preview text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 2,
+     "gemini-3-flash-preview text 200": 12,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-helium text 200": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-helium search 429": 7,
+     "gemini-3.8-flash search 429": 7,
+     "gemini-3.5-flash-lite search 429": 7,
+     "gemini-3.5-flash-lite text 200": 28,
+     "gemini-3.5-flash-lite text 503": 2,
+     "gemini-3-flash-preview text 200": 13,
+     "gemini-3-flash-preview text 503": 1,
+     "gemini-3.1-flash-lite text 200": 11,
+     "gemini-2.5-flash text 404": 1,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.5-flash text ReadTimeout": 1,
+     "gemini-helium text 503": 1
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-helium search 429": 7,
+     "gemini-3.8-flash search 429": 7,
+     "gemini-3.5-flash-lite search 429": 7,
+     "gemini-3-flash-preview text 200": 19,
+     "gemini-3.5-flash-lite text 200": 29,
+     "gemini-3.1-flash-lite text 200": 11,
+     "gemini-helium text 200": 1,
+     "gemini-3.8-flash text ReadTimeout": 4,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-helium search 429": 7,
+     "gemini-3.8-flash search 429": 7,
+     "gemini-3.5-flash-lite search 429": 7,
+     "gemini-3.5-flash-lite text 200": 32,
+     "gemini-3-flash-preview text 200": 14,
+     "gemini-3.1-flash-lite text 200": 7,
+     "gemini-helium text 200": 1,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 3,
+     "gemini-3.1-flash-lite text 503": 1,
+     "gemini-helium text 503": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-helium search 429": 7,
+     "gemini-3.8-flash search 429": 7,
+     "gemini-3.5-flash-lite search 429": 7,
+     "gemini-3.5-flash-lite text 200": 28,
+     "gemini-3-flash-preview text 200": 20,
+     "gemini-3.1-flash-lite text 200": 8,
+     "gemini-3.5-flash-lite text 503": 2,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3-flash-preview text 429": 3,
+     "gemini-3.5-flash text 503": 2,
+     "gemini-3.1-flash-lite text ReadTimeout": 3,
+     "gemini-helium text 200": 3,
+     "gemini-3.8-flash text 503": 1
+    }
+   },
+   "keyPauses": [
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 6820
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3-flash-preview",
+     "seconds": 6780
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3-flash-preview",
+     "seconds": 6434
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3-flash-preview",
+     "seconds": 6246
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-helium",
+     "seconds": 6196
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3-flash-preview",
+     "seconds": 6170
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3-flash-preview",
+     "seconds": 5920
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3-flash-preview",
+     "seconds": 5868
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3-flash-preview",
+     "seconds": 5798
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3-flash-preview",
+     "seconds": 24
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3-flash-preview",
+     "seconds": 24
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.5-flash",
+     "seconds": 5724
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3-flash-preview",
+     "seconds": 5540
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-helium",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.8-flash",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "8384caac",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "466175d3",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.5-flash-lite",
+     "seconds": 45
+    }
+   ]
   }
  }
 }

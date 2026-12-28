@@ -16,7 +16,7 @@ Keys appear only by environment label and an 8-character SHA-256 fingerprint. No
 | `GEMINI_API_KEY_7` | 53 | dcc3aa10 | 200 | Available; not in the exhausted project |
 
 - All eight values are distinct. `GEMINI_API_KEY_1` is defined as `Gemini_API_Key_1`; Windows environment names are case-insensitive, so the portal reads it as `GEMINI_API_KEY_1`.
-- Project grouping: the API exposes no project identifier on success, and the 429 carries none either. `GEMINI_API_KEY` is in a different project from keys 1–7, because they succeeded on the same per-project, per-model quota while it was exhausted. Whether keys 1–7 share projects with each other is **unknown** until one of them is exhausted.
+- Project grouping: the API exposes no project identifier on success, and the 429 carries none either. `GEMINI_API_KEY` is in a different project from keys 1–7, because they succeeded on the same per-project, per-model quota while it was exhausted. Whether keys 1–7 shared projects was unknown at inventory time; run42 later showed all eight keys are in different projects (see run42 below).
 - Remaining quota cannot be read from the API. Free-tier limits observed: 500 requests a day for `gemini-3.5-flash-lite`, and 20 a day for `gemini-3-flash-preview`, `gemini-3.8-flash` and `gemini-helium`, each per project and model.
 
 ## Failover
@@ -36,4 +36,38 @@ Keys appear only by environment label and an 8-character SHA-256 fingerprint. No
 | run40 | `3250b07` | printing | 200 | 69.3 | Accepted. |
 | run40 | `3250b07` | dijkstra | 200 | 43.4 | Accepted. |
 
+| run41 | `e6a1b82` | bayes | 200 | 42.9 | Re-export on the latest layout; accepted. |
+| run41 | `e6a1b82` | enzyme | 200 | 28.0 | Re-export on the latest layout; accepted. |
+| run41 | `e6a1b82` | truss | 200 | 51.7 | Re-export on the latest layout; accepted. |
+
 Key pauses in runs 39–40: `466175d3` (`GEMINI_API_KEY`) for `gemini-helium` and `gemini-3-flash-preview` (daily quota, about 2 h). Keys 1–7 served every other request. Overload 503s from `gemini-3.8-flash` and `gemini-3.5-flash-lite` were absorbed by model fallback.
+
+### run42 — benchmark, first attempt (`e062fa5`, 23 cases): 7/23 accepted
+
+| Case | HTTP | Seconds | Failure reason (first attempt) | Fix |
+| --- | --- | --- | --- | --- |
+| b01-rainwater | 503 | 109.9 | Near-duplicate prose: a writer redraft copied the server analysis text | `15ff888` |
+| b02-powerfactor | 503 | 19.1 | Unknown analysis unit `kVAR` | `dfbf131` |
+| b03-corrosion | 200 | 228.9 | Accepted | — |
+| b04-inflation | 503 | 142.9 | Review: one disputed technical finding on discount and market rates left after two repairs | `0ee952d` (repair feedback); rerun |
+| b05-memory | 503 | 154.5 | Review: the source-grounded and general technical checks disagreed on primacy and recency; repairs alternated | `0ee952d` (attribute source findings); rerun |
+| b06-microplastics | 503 | 73.4 | Bare 31536000 factor in a step declared in t/a was converted twice (2985601 t/a against 94.608) | `25c4408` |
+| b07-antibiotics | 503 | 45.8 | Symbols over ten characters; the repair saw only "Invalid analysis input symbol" | `25c4408` |
+| b08-spring | 503 | 33.1 | Table cells kept unsupported limits through claim recovery | `96400ee` |
+| b09-hashing | 200 | 94.2 | Accepted | — |
+| b10-photoelectric | 503 | 25.0 | J/C declared as eV; the repair saw only "Incompatible units" | `25c4408` |
+| b11-irrigation | 503 | 90.9 | Page 12 overflow not repaired within the page-fit passes | `0ee952d` (pass logging); rerun |
+| b12-narayan | 503 | 77.0 | Archival citation plus URL was 273 characters, over the 260 width | `4a7a3cc` |
+| b13-tunnelling | 503 | 40.6 | Cited measurement with numbers absent from the source stopped the report instead of being recovered | `b02990f` |
+| b14-rooftop-solar | 503 | 33.9 | Symbols over ten characters (`AnnualYield`) | `25c4408` |
+| b15-webster | 503 | 71.1 | Writer used ₗ (U+2097), missing from the server fonts | `ce4d8ce` |
+| b16-overfitting | 200 | 39.5 | Accepted | — |
+| b17-crispr | 200 | 172.7 | Accepted | — |
+| b18-rcfilter | 503 | 360.4 | Review: both repairs added the same undocumented display equation and were discarded | `0ee952d` |
+| b19-eoq | 200 | 167.7 | Accepted | — |
+| b20-monsoon | 503 | 97.8 | Review incomplete: citation [2] in block 5.1 unreviewed after three reviewer attempts (served by `gemini-3.1-flash-lite`) | rerun |
+| b21-newton | 503 | 201.4 | Claim recovery could not keep evidence markers | `96400ee` if a table cell; rerun |
+| b22-refrigeration | 200 | 255.5 | Accepted | — |
+| b23-privacy | 200 | 133.8 | Accepted | — |
+
+API calls in run42 by key label: `GEMINI_API_KEY` 35, `_1` 102, `_2` 85, `_3` 80, `_4` 82, `_5` 87, `_6` 81, `_7` 92. Daily `gemini-3-flash-preview` quota (20 per project) was exhausted on all eight keys between 21:56 and 22:27. For each of the 28 key pairs, one key kept succeeding after the other's daily 429 (`runner/project_pairs.py gemini-3-flash-preview run39 run40 run41 run42`), so the eight keys are in eight different projects. Later cases were served by `gemini-helium`, `gemini-3.8-flash`, `gemini-3.5-flash` and the flash-lite models, with 45 s per-minute pauses. The daily quota resets at 00:00 VM time (08:00 UTC).
