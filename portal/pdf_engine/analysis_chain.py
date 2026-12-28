@@ -506,6 +506,15 @@ def _frequency_label(label, description):
     return label
 
 
+def _percentage_label(label, description, expression):
+    """A dimensionless step labelled as a percentage and computed as x * 100 is reported in %."""
+    if label == "1" and re.search(r"percent|%", description, re.I) and re.search(
+        r"(?<![\w.])100(?![\w.])", expression,
+    ):
+        return "percent"
+    return label
+
+
 def _without_restated_inputs(assumptions, values):
     """Drop assumption sentences that only list input values, which the Inputs list states next."""
     stated = [float(v) for v in values if type(v) in (int, float) and math.isfinite(v)]
@@ -592,7 +601,7 @@ def solve_chain(spec):
         expression = _text(step.get("expression"), 180, "expression")
         expression = re.sub(r"\blog\s*\(", "ln(", expression)
         unit, label = _unit(step.get("unit"))
-        label = _frequency_label(label, label_text)
+        label = _percentage_label(_frequency_label(label, label_text), label_text, expression)
         result = evaluate(expression, values)
         if _decibel_level(expression, label_text, result, unit, label) is not None:
             unit, label = registry().dimensionless, "dB"
@@ -799,9 +808,12 @@ def solve_chain(spec):
                     approximate = True
         label = r["label"][:1].upper() + r["label"][1:]
         result_text = f"{coherent_text} = {shown}" if coherent_text and coherent_text != shown else shown
-        lines.append(
-            f"{label}: {r['symbol']} = {expression} = {substitution} {relation} {result_text}."
-        )
+        if re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", r["expression"].strip()) and relation == "=":
+            lines.append(f"{label}: {r['symbol']} = {expression} = {result_text}.")
+        else:
+            lines.append(
+                f"{label}: {r['symbol']} = {expression} = {substitution} {relation} {result_text}."
+            )
         rows.append([r["label"], f"{r['symbol']} = {expression}", shown])
     if in_si:
         lines.append("Inputs given in prefixed or non-SI units (such as nm or eV) are substituted in SI units.")
