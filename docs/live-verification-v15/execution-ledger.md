@@ -289,6 +289,14 @@ Why a preprint outranked official statistics for h03: it did not outrank them. R
 
 Results: run62 0/3 accepted (two exports with majors), run63 0/4, run64 2/4 (h07, h02), run65 0/2. API calls per key label are in `execution-ledger.json`. Live calls stopped here for the handoff.
 
+### After milestone 33 — offline fixes on `ca24f71`; no live run
+
+No Gemini key was present on the continuation VM, so no live call was made and no case was re-exported. The saved exports are unchanged: holdout remains 8/10 after fixes, with h01 and h03 not accepted.
+
+- `ca24f71`: the statistic check normalizes number and unit scale before comparing a stated figure with the established value, so 4.2 million and 4,200,000 of the same unit agree. A national total cited only to a preprint is rejected when an official statistical source is also present. A parameter-effect claim is matched when one content word identifies a single analysis input.
+- Offline regression on `ca24f71`: unittest 162 OK, pytest 1020 passed, frontend, offline PDF/DOCX 14/14, student tools. CI on `ca24f71` is green.
+- Saved-file audit: 144 PDFs, no page-box clipping, DOCX present. h03 run54 still prints 291 million tonnes. h01 run65 section 4.3 still says increasing stiffness increases the base shear force. h05's last body page remains the justified fill exemption.
+
 Independent checks of the new exports:
 
 - h07 (run64): M = 40 kN × 5 m / 4 = 50 kN·m, I = 0.3 × 0.5³/12 = 0.003125 m⁴, σ = M(h/2)/I = 4.0 MPa, as printed; the 50 N load is gone. Minor: the allowable limit of 50 MPa is high for concrete (the check is not binding). Page 10 fill is 88.0% (Modern), 84.8% (Classic) and 83.5% (Original).

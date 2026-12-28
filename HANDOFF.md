@@ -2,6 +2,52 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 34 — statistic and effect-claim fixes landed; live re-export blocked (no Gemini keys)
+
+Application code: `ca24f71`. Branch head is the commit that adds this milestone. Nothing has been merged or deployed, and `main` is untouched. pytest on `ca24f71`: 1020 passed, 63 subtests passed. Full offline regression (`runner/regression.py`, regression10) on `ca24f71`: unittest 162 OK, pytest 1020 passed, frontend syntax, frontend tests (11/11), offline PDF/DOCX matrix 14/14, and offline student tools, all exit 0. CI on `ca24f71` is green (`tests` on Windows and Ubuntu, and `reports`). Secret scan of `docs/`: 1,740 files, no key or signing-secret value.
+
+This VM defines no `GEMINI_API_KEY` or `GEMINI_API_KEY_<n>`. The key check therefore sent no request. Live re-export, the live student-tools run, and any resume from the old checkpoints did not start. The previous signing secret is also absent; a new secret was created in this agent's store and was not printed or committed. Checkpoints signed with the old secret will rebuild from earlier stages once keys are present.
+
+### Fixes in `ca24f71` (each with a regression test on a different subject)
+
+- The statistic check compares figures after number and unit-scale normalization. "4.2 million tonnes" agrees with 4,200,000 tonnes. A wrong figure on the same scale still fails. Bare 12 and 12,000 are not treated as a scale match when no scale is written. Test: `tests/test_v15_statistic_check.py` (Brazil coffee production, 2020).
+- A national total cited only to a preprint is a major finding when the report also holds an official statistical source. Official sources rank ahead of preprints, and a saved ledger that still holds a preprint from before this rule is rebuilt. Test: `tests/test_v15_saved_research_width.py`.
+- A parameter-effect claim is checked when one content word identifies a single analysis input. "Increasing the stiffness typically … increases the transmitted force" is rejected when the verified chain's force does not depend on stiffness. A claim that stiffness changes a result the chain does compute still passes. Test: `tests/test_v15_effect_claims.py` (laboratory shaker mounts).
+
+No quality threshold was lowered, and no topic answer is hard-coded.
+
+### Counts (unchanged: the saved exports were not regenerated)
+
+| Set | First attempt | After fixes | Not accepted |
+| --- | --- | --- | --- |
+| Ten-case matrix | — | **10/10** on the saved exports | — |
+| Benchmark | 7/23 (run42) | **23/23** | — |
+| Metamorphic | 2/5 (run50) | **5/5** | — |
+| Holdout | 5/10 (run54) | **8/10** | h01, h03 |
+
+An offline re-read of the saved PDFs and DOCX files (48 cases, three styles, 144 PDFs) found no clipping by the page-box check and a DOCX beside every PDF. The open majors are still in those files: h03 run54 prints 291 million tonnes, and h01 run65 section 4.3 says increasing stiffness increases the base shear force. T = 3.9738 s and the units table on that h01 export are still correct. Those two cases are not accepted. The new checks have not been verified on a fresh export.
+
+### Low-fill pages still on the saved exports
+
+| Case and page | Modern | Classic | Original | Status |
+| --- | --- | --- | --- | --- |
+| b02 page 2 | 92.0 | 91.3 | 83.3 | Original page 2 has no "Course details" heading. Proposal below; layout not changed |
+| h02 page 2 (run64) | 87.7 | 87.1 | 79.0 | Same cause |
+| b15 page 6 | 85.0 | 84.4 | 91.7 | `64a3335` not re-exported |
+| h07 page 10 (run64) | 88.0 | 84.8 | 83.5 | `7a45f98` not re-exported |
+| h05 last body page | 84.0 | 83.4 | 82.1 | Exempt: page 7 ends with the conclusion where the content ends |
+
+### Original style, page 2 — decision needed
+
+SRIT Original page 2 starts the course table with no "Course details" heading and no header band. Modern and Classic print that heading, so the same text fills about 8 points less in Original (b02 83.3%, h02 79.0%). The proposed general fix is to draw the "Course details" heading on Original page 2, matching the other styles, without stretching text. The institutional layout was not changed.
+
+### Resume
+
+1. Set `GEMINI_API_KEY` and/or `GEMINI_API_KEY_<n>` in the environment. Never write the values to a file.
+2. One minimal `generateContent` request per key, key in the `x-goog-api-key` header. Report label, status and model only.
+3. Re-export h03, h01, b15 and h07 from `C:\tmp\srit-v15` with `run.py`. Expect earlier stages to rebuild because the old signing secret is not on this account.
+4. Then live student tools, then refresh the scorecards and this handoff from the new exports.
+
 ## Milestone 33 — handoff: holdout 8/10 after fixes (h01 and h03 open); live calls stopped
 
 Branch head: the last application-code commit is `64a3335`. The commit that adds this milestone and the run62–65 evidence sits directly on top of it (`git log -1` on the branch). Nothing has been merged or deployed, and `main` is untouched. pytest on `64a3335`: 1009 passed. The full offline regression (`runner/regression.py`) last ran on `29612c9` (regression9, all green) and was not rerun before the handoff. Secret scan of `docs/`: 1,740 files, no key or signing-secret value. Full detail for every run is in `docs/live-verification-v15/execution-ledger.md` under "Correction" and "runs 62–65".

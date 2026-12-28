@@ -41,4 +41,6 @@
 | **Lowest** | | | 8.4 | 9.5 | 9.5 | 9.0 | 9.5 | 8.0 | 7.3 | | | | |
 | **Mean** | | | 9.46 | 9.50 | 9.50 | 9.03 | 9.50 | 9.37 | 8.53 | | | | |
 
-Not every row is an accepted output. h01 (run65) still claims that stiffness changes base shear while its model does not, and h03 (run54) prints 291 Mt from a preprint; both have an open major defect and are not accepted. The automated scores do not detect either. See milestone 33 in `HANDOFF.md`.
+Not every row is an accepted output. h01 (run65) still claims that stiffness changes base shear while its model does not, and h03 (run54) prints 291 Mt from a preprint; both have an open major defect and are not accepted. The automated scores do not detect either. `ca24f71` adds the checks for both defects; those cases have not been re-exported, because this continuation VM has no Gemini key. See milestone 34 in `HANDOFF.md`.
+
+Numerical accuracy is N/A where the scorecard prints an em dash. These scores are automated and are not a claim of 10/10.
