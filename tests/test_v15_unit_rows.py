@@ -33,6 +33,12 @@ class UnitRowTests(unittest.TestCase):
         ])
         self.assertEqual(units, {"σ": "Pa", "M": "N·m", "F": "N", "y": "m", "I": "m⁴", "E": "GPa"})
 
+    def test_dimensionless_entries_for_dimensioned_quantities_are_corrected(self):
+        units = self.aligned([
+            ["F", "dimensionless", "Applied force"], ["L", "1", "Beam span"], ["sigma", "dimensionless", "Stress"],
+        ])
+        self.assertEqual(units, {"F": "N", "L": "m", "σ": "Pa"})
+
     def test_a_different_quantity_with_the_same_symbol_is_kept(self):
         self.assertEqual(self.aligned([["M", "kg", "Mass of the member"]]), {"M": "kg"})
 

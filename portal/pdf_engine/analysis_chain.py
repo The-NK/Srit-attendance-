@@ -1249,18 +1249,26 @@ def align_unit_rows(plan, result):
     for i, row in enumerate(plan["units"]):
         if not isinstance(row, (list, tuple)) or len(row) != 3 or not isinstance(row[1], str):
             continue
-        match = declared.get(display_notation(str(row[0])).strip())
-        if not match or match[1] == row[1].strip():
+        symbol = str(row[0]).strip()
+        match = declared.get(display_notation(greek.get(symbol, symbol)).strip())
+        if not match:
             continue
-        stated = row[1].replace("⁻¹", "^-1").replace("⁻²", "^-2")
-        stated = stated.replace("⁴", "^4").replace("⁵", "^5").replace("⁶", "^6")
-        try:
-            stated, _ = _unit(stated)
-        except ValueError:
-            continue
-        if stated != match[0] and stated.dimensionality == match[0].dimensionality:
-            updated = list(row)
-            updated[1] = match[1]
+        updated = list(row)
+        updated[0] = greek.get(symbol, row[0])
+        if match[1] != row[1].strip():
+            stated = row[1].replace("⁻¹", "^-1").replace("⁻²", "^-2")
+            stated = stated.replace("⁴", "^4").replace("⁵", "^5").replace("⁶", "^6")
+            try:
+                stated, _ = _unit(stated)
+            except ValueError:
+                stated = None
+            # A dimensionless entry for a dimensioned analysis quantity is always wrong; another
+            # dimension may be a different quantity sharing the symbol, so it is left as written.
+            if stated is not None and stated != match[0] and (
+                stated.dimensionality == match[0].dimensionality or stated.dimensionless
+            ):
+                updated[1] = match[1]
+        if updated != list(row):
             plan["units"][i] = tuple(updated) if isinstance(row, tuple) else updated
 
 
