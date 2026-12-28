@@ -154,7 +154,9 @@ Choose analysis according to the subject:
    "steps":[{"symbol":"P","label":"short quantity name","expression":"rho * ...","unit":"W"}],
    "checks":[]}
   Use only letters and digits in variable symbols, starting with a letter, at most ten characters (kDecay, not
-  decayConstant). Use SI units; use "1" for dimensionless. Give conversion factors as inputs with units, never as
+  decayConstant). Use SI unit symbols, with the named unit where one exists (ohm, F, H, Hz, N, Pa, J, W, V)
+  rather than its base-unit expansion; use "1" for dimensionless and "dB" for a level such as 20 * log10(ratio).
+  Give conversion factors as inputs with units, never as
   bare numbers in a step whose declared unit converts (P * t declared in kWh, not P * t / 3600).
   Expressions support + - * / ** parentheses and exp, ln, log2, log10, sqrt, sin, cos, tan, asin, acos, atan (in rad), abs. Use at most five calculation steps.
   Later steps may refer to earlier step symbols. Use correct established formulas and realistic illustrative inputs.

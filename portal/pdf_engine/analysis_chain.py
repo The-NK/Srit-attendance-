@@ -96,7 +96,35 @@ def _unit(label):
         ) from exc
 
 
+_NAMED_UNITS = (
+    ("Ω", "ohm"), ("F", "farad"), ("H", "henry"), ("V", "volt"), ("W", "watt"),
+    ("N", "newton"), ("Pa", "pascal"), ("S", "siemens"), ("T", "tesla"), ("Wb", "weber"),
+)
+_BASE_SYMBOLS = {"kg", "m", "s", "A", "K", "mol", "cd"}
+
+
+def _named_unit(label):
+    """The SI symbol for a label spelled out in base units, such as kg*m^2/s^3/A^2 for Ω."""
+    names = re.findall(r"[A-Za-z]+", label)
+    if len(names) < 3 or not set(names) <= _BASE_SYMBOLS:
+        return None
+    try:
+        parsed = registry().parse_units(label.replace("^", "**"))
+    except Exception:
+        return None
+    for symbol, name in _NAMED_UNITS:
+        try:
+            if math.isclose((1 * parsed).to(name).magnitude, 1.0, rel_tol=1e-12):
+                return symbol
+        except Exception:
+            continue
+    return None
+
+
 def display_unit(label):
+    named = _named_unit(label)
+    if named:
+        return named
     if label.count("/") > 1:
         numerator, *denominator = label.split("/")
         label = numerator + "/(" + "·".join(denominator) + ")"
@@ -387,6 +415,24 @@ def _divided_elementary_charge(expression, stated_values, result, unit):
     return None
 
 
+_DECIBEL_LEVEL = re.compile(
+    r"^\s*-?\s*(?:10|20)\s*\*\s*log10\s*\(|log10\s*\(.*\)\s*\*\s*(?:10|20)\s*$"
+)
+
+
+def _decibel_level(expression, label_text, result, unit, label):
+    """A level such as 20 * log10(H) is a dimensionless number reported in dB."""
+    declared = str(unit) == "decibel" or (
+        label == "1" and re.search(r"\bdB\b|decibel", label_text, re.I)
+    )
+    if not declared or not _DECIBEL_LEVEL.search(expression):
+        return None
+    try:
+        return float(result.to("").magnitude)
+    except Exception:
+        return None
+
+
 def _symbol_error(role, symbol):
     shown = str(symbol)[:40]
     if symbol in _FUNCTIONS:
@@ -454,6 +500,8 @@ def solve_chain(spec):
         expression = re.sub(r"\blog\s*\(", "ln(", expression)
         unit, label = _unit(step.get("unit"))
         result = evaluate(expression, values)
+        if _decibel_level(expression, label_text, result, unit, label) is not None:
+            unit, label = registry().dimensionless, "dB"
         charge = _divided_elementary_charge(expression, stated_values, result, unit)
         if charge is not None:
             # E[J] / e declared in eV is the standard conversion: 1 eV = e x 1 V exactly.

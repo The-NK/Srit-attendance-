@@ -222,14 +222,19 @@ def _rounded_analysis_quantities(plan, result):
                     if step["unit"] == "1":
                         continue
                     target = "%" if shown_unit == "%" else match[3]
-                    try:
-                        source_unit = "percent" if step["unit"] == "percent" else step["unit"]
-                        target_unit = "percent" if target == "%" else target
-                        converted = float(
-                            (step["value"] * reg(source_unit)).to(target_unit).magnitude
-                        )
-                    except Exception:
-                        continue
+                    if step["unit"] == "dB":
+                        if shown_unit != "db":
+                            continue
+                        converted = float(step["value"])
+                    else:
+                        try:
+                            source_unit = "percent" if step["unit"] == "percent" else step["unit"]
+                            target_unit = "percent" if target == "%" else target
+                            converted = float(
+                                (step["value"] * reg(source_unit)).to(target_unit).magnitude
+                            )
+                        except Exception:
+                            continue
                     if not math.isfinite(converted):
                         continue
                     half = Decimal("0.5").scaleb(shown.as_tuple().exponent)
