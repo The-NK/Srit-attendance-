@@ -79,13 +79,16 @@ def _unit(label):
         return registry().dimensionless, label
     from pint.errors import PintError
 
+    # Printed symbols (kΩ, µF) stay in the label; the registry reads their ASCII names.
+    parse = label.replace("Ω", "ohm").replace("\u2126", "ohm").replace("Ohm", "ohm")
+    parse = re.sub(r"[µμ](?=[A-Za-z])", "u", parse)
     try:
-        if re.fullmatch(r"1(?:/[A-Za-z]+(?:\^[1-6])?){1,4}", label):
+        if re.fullmatch(r"1(?:/[A-Za-z]+(?:\^[1-6])?){1,4}", parse):
             unit = registry().dimensionless
-            for part in label.split("/")[1:]:
+            for part in parse.split("/")[1:]:
                 unit = unit / units(part)
             return unit, label
-        return units(label), label
+        return units(parse), label
     except PintError as exc:
         raise ValueError(
             f"Unknown analysis unit '{label}'. Use SI units, or '1' for dimensionless quantities."

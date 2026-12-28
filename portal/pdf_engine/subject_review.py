@@ -14,7 +14,12 @@ from .academic import publication
 def registry():
     from pint import UnitRegistry
 
-    return UnitRegistry()
+    reg = UnitRegistry()
+    # Power-systems units: reactive power and apparent/reactive energy, all dimensionally V·A.
+    reg.define("volt_ampere_reactive = volt_ampere = var = VAr = VAR")
+    reg.define("volt_ampere_hour = volt_ampere * hour = VAh")
+    reg.define("volt_ampere_reactive_hour = volt_ampere_reactive * hour = varh = VArh = VARh")
+    return reg
 
 
 def units(label):
