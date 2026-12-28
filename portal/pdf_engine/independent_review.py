@@ -57,7 +57,8 @@ Return {"reviews":{"SECTION_ID":{
  "findings":[{"block":"BLOCK_ID","severity":"critical|major|minor","category":"short category",
    "evidence":"exact excerpt showing the problem","message":"what is wrong and how to correct it"}]
 }}}.
-Include the important claims of every section, including each cited claim, up to six claims per section.
+Include the important claims of every section: one record for every citation listed in requiredCitations,
+however many there are, plus up to six other claims.
 For published claims, citation must identify the supplied source and quote must be an exact supporting passage.
 Every claim must be copied verbatim as one contiguous excerpt from its block, including for tables and figures.
 The claim field describes the REPORT; never put source text in claim. Put source text only in quote.
