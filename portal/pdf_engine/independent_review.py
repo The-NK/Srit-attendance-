@@ -193,6 +193,10 @@ def _quote_matches(quote, passage):
     quote, passage = _norm(quote), _norm(passage)
     if quote in passage:
         return True
+    # A leading or trailing ellipsis only marks where the excerpt was cut.
+    quote = re.sub(r"^(?:\.\.\.|…)\s*|\s*(?:\.\.\.|…)$", "", quote).strip()
+    if len(quote) >= 12 and quote in passage:
+        return True
     parts = [p.strip() for p in re.split(r"\.\.\.|…", quote) if p.strip()]
     if len(parts) < 2 or any(len(p) < 12 for p in parts):
         return False
@@ -959,6 +963,37 @@ def _statement_index(section):
 _NO_CLAIM = "no claim was reviewed"
 
 
+def _scope_citations(section, block, missing, claims):
+    """Map unreviewed citation numbers to their sentences when every sentence carrying them was
+    reviewed as the report's own scope. Returns {} unless all of ``missing`` is covered."""
+    scope = [
+        _norm(c["claim"]) for c in claims
+        if c["block"] == block and c["basis"] == "scope" and "reviewerBasis" not in c
+        and len(_norm(c["claim"])) >= 12
+    ]
+    if not scope:
+        return {}
+    carriers = {}
+    for entry in _statement_index(section).values():
+        if entry["block"] != block:
+            continue
+        numbers = {
+            n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", entry["text"])
+            for n in re.findall(r"\d+", group)
+        } & set(missing)
+        for n in numbers:
+            carriers.setdefault(n, []).append(entry["text"])
+    if set(carriers) != set(missing):
+        return {}
+    covered = {}
+    for n, texts in carriers.items():
+        for text in texts:
+            if not any(s in _norm(text) or _norm(text) in s for s in scope):
+                return {}
+            covered[n] = text
+    return covered
+
+
 def review_cache_key(prefix, **parts):
     """Saved reviews are valid only under the review criteria that produced them."""
     return f"{prefix}:" + checkpoints.digest(dict(parts, criteria=REVIEW_PROMPT))
@@ -1214,6 +1249,17 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                 }
                 flagged = any(f["block"] == block and f["severity"] in BLOCKING for f in findings)
                 if cited - reviewed and not flagged:
+                    misplaced = _scope_citations(section, block, cited - reviewed, checked_claims)
+                    if misplaced and set(misplaced) == cited - reviewed:
+                        numbers = ", ".join(sorted(cited - reviewed, key=int))
+                        findings.append(_finding(
+                            section, block, "citation placement", "major",
+                            f"Citation [{numbers}] is attached to a statement about this report's own aims, "
+                            "synthesis, method or limitations, which no source can establish. Attach each "
+                            "citation to the sourced statement it supports, or remove it.",
+                            " ".join(dict.fromkeys(misplaced.values())),
+                        ))
+                        continue
                     raise ValueError(
                         f"citation review missing for block {block}: "
                         + ", ".join(sorted(cited - reviewed))
