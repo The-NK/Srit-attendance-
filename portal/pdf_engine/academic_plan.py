@@ -11,7 +11,8 @@ from .code_evidence import SANDBOX_RULES, check_code
 CODE_LINES = 18
 CODE_CHARS = 1100
 CODE_WIDTH = 76
-SCREENING = 1
+# Raise when planning or screening rules change, so resumed jobs rebuild plans written under older rules.
+SCREENING = 2
 CODE_LIMIT_MESSAGE = f"Shorten the code example to at most {CODE_LINES} lines of fewer than {CODE_WIDTH} characters."
 
 
@@ -685,9 +686,9 @@ def saved_plan_issue(plan, topic, disciplines):
 
 
 def screening_issue(plan):
-    """A saved plan must have passed the current analysis-formula and source-credibility checks."""
+    """A saved plan must have been written and screened under the current planning rules."""
     if not isinstance(plan, dict) or plan.get("screening") != SCREENING:
-        return "The saved plan predates the current analysis formula and source credibility checks."
+        return "The saved plan predates the current planning rules and screening checks."
     return ""
 
 

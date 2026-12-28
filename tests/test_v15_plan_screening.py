@@ -8,7 +8,7 @@ from portal.pdf_engine.code_evidence import SANDBOX_RULES, diagnostic
 
 def test_saved_plan_without_the_current_screening_is_rebuilt():
     issue = academic_plan.screening_issue({"analysis": None, "rejectedSources": []})
-    assert issue == "The saved plan predates the current analysis formula and source credibility checks."
+    assert issue == "The saved plan predates the current planning rules and screening checks."
     assert academic_plan.screening_issue({"screening": academic_plan.SCREENING - 1}) == issue
     assert academic_plan.screening_issue(None) == issue
 
