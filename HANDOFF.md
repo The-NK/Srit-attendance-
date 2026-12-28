@@ -2,6 +2,64 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 26 — V15.1 resumed; stopped by the Gemini daily quota
+
+Resumed from milestone 25 under the Platinum Elite contract (`docs/v15.1-acceptance-contract.md`). Application code: `145fb9b`. Stopped at about 19:16 VM time on 27 Dec 2026, when every Gemini model returned 429: `gemini-3.5-flash-lite` hit its free-tier limit of 500 requests a day, and `gemini-3-flash`, `gemini-3.6-flash`, `gemini-3.8-flash` and `gemini-helium` their limit of 20. The provider asked for a retry after about 4 h 46 min, around 00:05 VM time on 28 Dec. Nothing further can run live until then. No live process is running.
+
+The VM was re-provisioned during this milestone (about 18:50). The checkout returned to the last pushed commit and `C:\tmp` was wiped, so the evidence for runs 28–31 is lost. Every fix was re-applied and pushed, and runs 32–33 were made after the reset. The signing secret now lives in the agent store (`C:\cursor\stores\self\srit-v15\verification-session-secret`, never committed).
+
+### Live results (runs 32–33, synthetic inputs, key from the environment only)
+
+| Case | Run | Commit | Result | Time |
+| --- | --- | --- | --- | --- |
+| Dijkstra (case study) | run32 | `57b7efd` | 200, 3 styles | 62.4 s |
+| Bloom filters (case study) | run32 | `57b7efd` | 200 | 13.7 s |
+| Tidal turbines (mini) | run32 | `57b7efd` | 200 | 27.3 s |
+| Heat transfer (mini) | run32 | `57b7efd` | 200 | 109.2 s |
+| Salt March (seminar) | run32 | `57b7efd` | 200 | 49.5 s |
+| Lichen (case study) | run32 | `57b7efd` | 200 | 100.1 s |
+| Bayes (case study) | run32 | `57b7efd` | 200 | 107.3 s |
+| Printing press (seminar) | run33 | `7fdcc78` | 200 (run32: 503, opening summary too long; fixed in `729d957`) | 46.2 s |
+| Catalase enzyme (case study) | run33 | `7fdcc78` | 503: "7.2 Benefits: The cited source passage does not establish this published claim" (run32: "invalid claim basis", fixed in `7fdcc78`) | 126.4 s |
+| Truss (mini, 17 pages) | run32, run33 | `57b7efd`, `7fdcc78` | 503 both times: an absolute conclusion claim, heading "3.1 Trigonometric and Geometric Truss Models" not matching its section, an unsupported citation on page 9 | 127.3 s, 33.3 s |
+
+Matrix success: 8/10 cases exported. Every failure is a recoverable 503 with work saved, refused by the review gate rather than exported with the defect.
+
+Fill (`runner/fill_report.py`, the seven run32 exports, three styles each): 111 body pages; 69 in the 88–95% band, 40 at 95.0–97.2%, 0 below 85% (lowest 86.2%, Dijkstra Original). No clipping or font flags; cross-style word similarity 0.94–0.98.
+
+### Defects found and fixed generally (each with a non-sample regression test)
+
+- `0c59e41`: spelled-out decimals ("zero point eight") in prose are written as digits so the number gates can check them.
+- `17aa186`: unsupported quantities in diagram labels and captions are sent to targeted claim recovery instead of failing the report (truss).
+- `5695dad`: the review no longer caps claims at six when a section has more required citations (nine-citation sections).
+- `7222490`, `57b7efd`: a dedicated technical-correctness check sends wrong complexity, physical behaviour and error-type claims into the repair loop as major findings. Numbers, arithmetic and server-verified results such as tension or compression are left to the server. A verdict whose boolean is omitted is read from its explanation.
+- `729d957`: an overlong opening summary found after the independent review is repaired, as it already was before the review (printing).
+- `7fdcc78`: a cited claim without a stated basis is reviewed as published, under the strictest source and quotation checks (enzyme).
+- `145fb9b`: the run32 Dijkstra and Bloom exports still contained wrong sentences inside otherwise correct paragraphs: "For dense graphs where E approaches V², the efficiency advantage of the heap remains robust" and "no false negatives, meaning the crawler never misses an unvisited resource". Rerunning the check on the real plans in batches of 16 paragraphs (9000 characters) missed both sentences in every round (`runner/tech_batch_probe.py`), while batches of about eight short statements caught them (`runner/tech_probe.py`, 24/24). Batches are now limited to 8 statements and 3000 characters, and the prompt marks a statement incorrect when any one sentence is wrong. **Not yet verified live**: the quota ran out first.
+
+### Tests
+
+- `python -m pytest -q -p no:cacheprovider` on `145fb9b`: 731 passed, 61 subtests passed (229.8 s).
+- Full offline regression (`regression6/`, on `57b7efd`): unittest, pytest, frontend-syntax, frontend, offline-pdf and student-tools all exit 0. It has not been rerun on `145fb9b`.
+- Live student tools (`scripts/verify_student_tools.py --live`): not run yet; needs quota.
+
+### Contract status
+
+Not complete. Still to do: the live recheck of the technical-check fix (`tech_batch_probe.py dijkstra` and `bloom`, then rerun both cases); enzyme and truss retries; a final ten-case run on one commit; live student tools; the full regression on the final commit; the scorecard; the 23-case benchmark (`benchmark/benchmark-cases.json`); the metamorphic set (`metamorphic-cases.json`); then the 10-case holdout (`holdout-cases.json`). The run32 Dijkstra and Bloom exports contain the two technical errors above and do not count as accepted.
+
+### Evidence
+
+`run32/`, `run33/` (logs, responses, metrics, final reports for the eight exported cases), `regression6/`, refreshed `checkpoints/*.json.gz` for all ten cases, `attempts.json` (now 108 attempts), and the new helpers `runner/fill_report.py`, `runner/tech_probe.py` and `runner/tech_batch_probe.py`. `secret_scan` found no key or secret in 592 evidence files.
+
+### Resume (after the quota resets)
+
+1. Copy `docs/live-verification-v15/runner/*.py` and `custom.json` to `C:\tmp\srit-v15\`; decompress `checkpoints/*.json.gz` into `C:\tmp\srit-v15\checkpoints\<case>.json`. The signing secret is read from `C:\cursor\stores\self\srit-v15\verification-session-secret`.
+2. Verify the technical check live: `python C:\tmp\srit-v15\tech_batch_probe.py dijkstra "Case Study" 2` and the same for `bloom`; both wrong sentences should be reported.
+3. Rerun the matrix on the final commit: `mkdir C:\tmp\srit-v15\run34; copy C:\tmp\srit-v15\custom.json C:\tmp\srit-v15\run34\`, then `python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\run34 dijkstra,bloom,tidal,heat,salt,lichen,bayes,printing,enzyme,truss`.
+4. Audit: `python C:\tmp\srit-v15\pagecheck.py C:\tmp\srit-v15\run34 <case>` and `python C:\tmp\srit-v15\fill_report.py C:\tmp\srit-v15\run34:<case> ...`.
+5. Live student tools: `python scripts/verify_student_tools.py C:\tmp\srit-v15\tools --live`. Full regression: `python -u C:\tmp\srit-v15\regression.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\regression7`.
+6. Benchmark: copy `docs/live-verification-v15/benchmark/benchmark-cases.json` as `custom.json` into a new run folder and run its case IDs; then the metamorphic set; the holdout last.
+
 ## Milestone 25 — V15.1 live verification paused at a safe checkpoint
 
 Paused on the user's request after run 27. No live process is running and no new live test was started after the pause. Application code: `c233aad`. All code changes are committed and pushed; this milestone adds only evidence and documentation.

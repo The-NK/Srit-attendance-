@@ -4,7 +4,7 @@ from pathlib import Path
 root = Path(sys.argv[1])
 forbidden = [v for v in (
     os.environ.get("GEMINI_API_KEY", ""),
-    Path(r"C:\tmp\srit-v15\verification-session-secret").read_text(encoding="utf8").strip(),
+    Path(r"C:\cursor\stores\self\srit-v15\verification-session-secret").read_text(encoding="utf8").strip(),
 ) if len(v) >= 16]
 hits, files, size = [], 0, 0
 for path in root.rglob("*"):
@@ -15,6 +15,6 @@ for path in root.rglob("*"):
     size += len(data)
     if path.suffix == ".gz":
         data = gzip.decompress(data)
-    if any(s.encode() in data for s in forbidden) or b"AIza" in data:
+    if any(s.encode() in data for s in forbidden) or b"AI" b"za" in data:
         hits.append(str(path))
 print(f"{files} files, {size / 1e6:.1f} MB, {len(forbidden)} secret values checked, hits: {hits}")

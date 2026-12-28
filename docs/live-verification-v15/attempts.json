@@ -1396,5 +1396,164 @@
     "reference": "5bacb43bb765"
    }
   }
+ },
+ {
+  "run": "run32",
+  "case": "bayes",
+  "commit": "57b7efdc25243cbff3f5a49e48bcac0cf242e130",
+  "status": 200,
+  "seconds": 107.24,
+  "exported": true
+ },
+ {
+  "run": "run32",
+  "case": "bloom",
+  "commit": "57b7efdc25243cbff3f5a49e48bcac0cf242e130",
+  "status": 200,
+  "seconds": 13.73,
+  "exported": true
+ },
+ {
+  "run": "run32",
+  "case": "dijkstra",
+  "commit": "57b7efdc25243cbff3f5a49e48bcac0cf242e130",
+  "status": 200,
+  "seconds": 62.39,
+  "exported": true
+ },
+ {
+  "run": "run32",
+  "case": "enzyme",
+  "commit": "57b7efdc25243cbff3f5a49e48bcac0cf242e130",
+  "status": 503,
+  "seconds": 68.3,
+  "exported": false,
+  "error": {
+   "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s3.0: invalid claim basis Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s3.0: invalid claim basis",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "533d63287249"
+   }
+  }
+ },
+ {
+  "run": "run32",
+  "case": "heat",
+  "commit": "57b7efdc25243cbff3f5a49e48bcac0cf242e130",
+  "status": 200,
+  "seconds": 109.22,
+  "exported": true
+ },
+ {
+  "run": "run32",
+  "case": "lichen",
+  "commit": "57b7efdc25243cbff3f5a49e48bcac0cf242e130",
+  "status": 200,
+  "seconds": 100.14,
+  "exported": true
+ },
+ {
+  "run": "run32",
+  "case": "printing",
+  "commit": "57b7efdc25243cbff3f5a49e48bcac0cf242e130",
+  "status": 503,
+  "seconds": 23.32,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Shorten the opening summary to fit below the course table. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Shorten the opening summary to fit below the course table.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "0c0d690c0a38"
+   }
+  }
+ },
+ {
+  "run": "run32",
+  "case": "salt",
+  "commit": "57b7efdc25243cbff3f5a49e48bcac0cf242e130",
+  "status": 200,
+  "seconds": 49.5,
+  "exported": true
+ },
+ {
+  "run": "run32",
+  "case": "tidal",
+  "commit": "57b7efdc25243cbff3f5a49e48bcac0cf242e130",
+  "status": 200,
+  "seconds": 27.29,
+  "exported": true
+ },
+ {
+  "run": "run32",
+  "case": "truss",
+  "commit": "57b7efdc25243cbff3f5a49e48bcac0cf242e130",
+  "status": 503,
+  "seconds": 127.28,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 17, Conclusion: Remove or qualify this absolute claim unless supplied evidence establishes it.; Page 13, 3.1 Trigonometric and Geometric Truss Models: The heading \"3.1 Trigonometric and Geometric Truss Models\" names trigonometry, but this section does not discuss it.; Page 9, 1.1 Overview: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 17, Conclusion: Remove or qualify this absolute claim unless supplied evidence establishes it.; Page 13, 3.1 Trigonometric and Geometric Truss Models: The heading \"3.1 Trigonometric and Geometric Truss Models\" names trigonometry, but this section does not discuss it.; Page 9, 1.1 Overview: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "340c89f944fe"
+   }
+  }
+ },
+ {
+  "run": "run33",
+  "case": "enzyme",
+  "commit": "7fdcc78479d7f3b2893060708650b4941e197ff6",
+  "status": 503,
+  "seconds": 126.44,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 7, 7.2 Benefits: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 7, 7.2 Benefits: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "ba947eb9f5fd"
+   }
+  }
+ },
+ {
+  "run": "run33",
+  "case": "printing",
+  "commit": "7fdcc78479d7f3b2893060708650b4941e197ff6",
+  "status": 200,
+  "seconds": 46.21,
+  "exported": true
+ },
+ {
+  "run": "run33",
+  "case": "truss",
+  "commit": "7fdcc78479d7f3b2893060708650b4941e197ff6",
+  "status": 503,
+  "seconds": 33.31,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 17, Conclusion: Remove or qualify this absolute claim unless supplied evidence establishes it.; Page 13, 3.1 Trigonometric and Geometric Truss Models: The heading \"3.1 Trigonometric and Geometric Truss Models\" names trigonometry, but this section does not discuss it.; Page 9, 1.1 Overview: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 17, Conclusion: Remove or qualify this absolute claim unless supplied evidence establishes it.; Page 13, 3.1 Trigonometric and Geometric Truss Models: The heading \"3.1 Trigonometric and Geometric Truss Models\" names trigonometry, but this section does not discuss it.; Page 9, 1.1 Overview: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "56eb6ec56cef"
+   }
+  }
  }
 ]
