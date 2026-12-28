@@ -1498,6 +1498,28 @@ def _rows_in_text(text, rows, field):
     return complete or partial
 
 
+def _cause_rows(phrase, inputs, steps):
+    """Inputs named by a cause phrase, ignoring a word that only repeats a result label."""
+    matched = _matched_rows(phrase, inputs, "meaning")
+    phrase_stems = {_stem(word) for word in phrase}
+    step_stems = set()
+    for step in steps:
+        step_stems |= _keywords(step.get("label"))
+    kept = []
+    for row in matched:
+        keys = _keywords(row.get("meaning"))
+        shared = keys & phrase_stems
+        distinctive = {
+            key for key in keys
+            if key not in step_stems
+            and sum(key in _keywords(other.get("meaning")) for other in inputs) == 1
+        }
+        if shared and shared <= step_stems and not (distinctive & phrase_stems):
+            continue
+        kept.append(row)
+    return kept
+
+
 def _moves(result, symbol, step_symbol):
     """Whether a 10% change in one input changes a computed step."""
     before = _rerun(result, symbol, 1.0)
@@ -1528,9 +1550,9 @@ def unsupported_attribution(sentence, result):
             phrase = re.split(r"[.;:]", match.group("cause5"))[-1]
         else:
             phrase = re.split(r"\b(?:to|for|and|so|which|that)\b", phrase, maxsplit=1)[0]
-        matched = _matched_rows(re.findall(r"[A-Za-z]+", phrase), inputs, "meaning")
+        matched = _cause_rows(re.findall(r"[A-Za-z]+", phrase), inputs, steps)
         if not matched and match.group("cause5"):
-            matched = _rows_in_text(phrase, inputs, "meaning")
+            matched = _cause_rows(re.findall(r"[A-Za-z]+", phrase), inputs, steps) or _rows_in_text(phrase, inputs, "meaning")
         for row in matched:
             if row not in causes:
                 causes.append(row)

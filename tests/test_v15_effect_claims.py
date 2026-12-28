@@ -94,6 +94,31 @@ def test_attributed_results_follow_the_verified_chain(sentence, expected):
         assert expected in message
 
 
+def test_a_result_name_is_not_read_as_a_limit_input():
+    chain = {
+        "type": "chain",
+        "assumptions": "Linear spring mount with a rigid machine.",
+        "inputs": {
+            "kS": {"value": 20000, "unit": "N/m", "meaning": "spring stiffness"},
+            "F": {"value": 400, "unit": "N", "meaning": "applied force"},
+            "xLimit": {"value": 0.03, "unit": "m", "meaning": "maximum allowable static deflection"},
+        },
+        "steps": [
+            {"symbol": "x", "label": "static deflection", "expression": "F / kS", "unit": "m"},
+        ],
+    }
+    solved = analysis_chain.solve(chain)
+    assert analysis_chain.unsupported_attribution(
+        "The mount performance is determined by increasing the static deflection under load.",
+        solved,
+    ) is None
+    message = analysis_chain.unsupported_attribution(
+        "The static deflection is determined by the maximum allowable static deflection.",
+        solved,
+    )
+    assert message and "does not depend" in message
+
+
 @pytest.mark.parametrize("sentence, expected", [
     ("The isolation period is 0.40 s with a transmitted force of 157 N, confirming that calibrated mount stiffness shifts the response.",
      "does not depend"),
