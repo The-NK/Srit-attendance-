@@ -463,6 +463,16 @@ async def archival_sources(client, topic):
                 for phrase in subject_phrases
             ):
                 return None
+            # A compound subject must appear as a phrase: "Green Mountain" and "the revolution" in one text do
+            # not discuss the Green Revolution.
+            compound = [_stem(w) for w in phrases[0] if w in subject] if phrases else []
+            if len(compound) >= 2:
+                sequence = [
+                    _stem(w) for w in re.findall(r"[^\W_]+", (str(doc.get("title") or "") + " " + excerpt).casefold())
+                ]
+                pairs = set(zip(sequence, sequence[1:]))
+                if not any(pair in pairs for pair in zip(compound, compound[1:])):
+                    return None
             requested_periods = set(centuries)
             if not requested_periods and specific_years:
                 requested_periods = {(y - 1) // 100 + 1 for y in specific_years}

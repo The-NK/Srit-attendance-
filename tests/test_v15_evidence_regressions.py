@@ -136,6 +136,20 @@ class ArchiveRelevanceTests(unittest.TestCase):
                 "Printers established workshops in several cities and sold books to readers, merchants and religious institutions.",
                 True,
             ),
+            (
+                "The Industrial Revolution in Lancashire",
+                "Industrial towns of Lancashire before the revolution", 1890,
+                "The industrial towns of Lancashire grew slowly before the revolution of 1688. "
+                "After the revolution, merchants in the towns of Lancashire traded wool and built new industrial halls.",
+                False,
+            ),
+            (
+                "The Industrial Revolution in Lancashire",
+                "The Industrial Revolution in Lancashire", 1890,
+                "The Industrial Revolution transformed Lancashire as cotton mills replaced domestic spinning. "
+                "Mill towns in Lancashire grew rapidly, and the industrial workforce moved from farms into the towns.",
+                True,
+            ),
         ]
         for topic, title, year, passage, accepted in cases:
             with self.subTest(title=title):
