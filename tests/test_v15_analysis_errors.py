@@ -54,9 +54,16 @@ def test_energy_in_joules_may_be_declared_in_electronvolts():
     assert result["steps"][-1]["value"] == pytest.approx(1.889, abs=0.001)
 
 
+def test_energy_divided_by_the_elementary_charge_may_be_declared_in_electronvolts():
+    result = analysis_chain.solve(transition_spec("eV-from-volts"))
+    assert result["steps"][-1]["value"] == pytest.approx(1.889, abs=0.001)
+
+
 def test_volts_declared_as_electronvolts_reports_the_produced_dimension():
+    spec = transition_spec("eV-from-volts")
+    spec["inputs"]["q"]["value"] = 2 * 1.602176634e-19
     with pytest.raises(ValueError) as error:
-        analysis_chain.solve(transition_spec("eV-from-volts"))
+        analysis_chain.solve(spec)
     message = str(error.value)
     assert "Incompatible units for Eout" in message and "joule / coulomb" in message
     assert "convert automatically" in message

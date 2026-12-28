@@ -364,6 +364,29 @@ def _dimension_gap(result, unit):
     return ""
 
 
+_ELEMENTARY_CHARGE_C = 1.602176634e-19
+
+
+def _divided_elementary_charge(expression, stated_values, result, unit):
+    """The elementary charge an energy step divides by, when the step yields volts but is declared as energy."""
+    try:
+        if not ((unit / units("J")).dimensionless and (result.units / units("V")).dimensionless):
+            return None
+        match = re.fullmatch(r"(.+?)\s*/\s*([A-Za-z][A-Za-z0-9]*)\s*", expression)
+        if not match or match[1].count("(") != match[1].count(")"):
+            return None
+        stated = stated_values.get(match[2])
+        if stated is None:
+            return None
+        magnitude, stated_unit = stated
+        charge = (magnitude * stated_unit).to("C").magnitude
+        if math.isclose(charge, _ELEMENTARY_CHARGE_C, rel_tol=1e-6):
+            return magnitude * stated_unit
+    except Exception:
+        return None
+    return None
+
+
 def _symbol_error(role, symbol):
     shown = str(symbol)[:40]
     if symbol in _FUNCTIONS:
@@ -431,6 +454,10 @@ def solve_chain(spec):
         expression = re.sub(r"\blog\s*\(", "ln(", expression)
         unit, label = _unit(step.get("unit"))
         result = evaluate(expression, values)
+        charge = _divided_elementary_charge(expression, stated_values, result, unit)
+        if charge is not None:
+            # E[J] / e declared in eV is the standard conversion: 1 eV = e x 1 V exactly.
+            result = result * charge
         try:
             value = float(result.to(unit).magnitude)
         except Exception as exc:
