@@ -633,6 +633,19 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
                             pass
                         else:
                             continue
+                    if field == "code" and retained.get("code"):
+                        try:
+                            validate(
+                                dict(retained, code=repair["code"]),
+                                sections, research["entries"], d["input"], disciplines, notes,
+                            )
+                        except (ValueError, TypeError, KeyError, ArithmeticError):
+                            try:
+                                validate(retained, sections, research["entries"], d["input"], disciplines, notes)
+                            except (ValueError, TypeError, KeyError, ArithmeticError):
+                                pass
+                            else:
+                                continue
                     retained[field] = repair[field]
                 answer = retained
             else:
