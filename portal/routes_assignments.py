@@ -1598,6 +1598,11 @@ def _request_fingerprint(existing, req):
 _direct_renders: dict[tuple[str, str], dict[str, Any]] = {}
 
 
+def _length_repairable(message: str) -> bool:
+    """Render failures that a bounded length repair can resolve."""
+    return any(token in message.lower() for token in ("too long", "overflow", "shorten the opening summary"))
+
+
 def _internal_render_error(exc: Exception) -> HTTPException:
     import logging
     from .reliability import classify, new_reference
@@ -1880,7 +1885,7 @@ async def _render_impl(
                 if not used_ai or attempt == 11:
                     raise
                 err_msg = str(err)
-                if not any(tok in err_msg.lower() for tok in ("too long", "overflow", "shorten the opening summary")):
+                if not _length_repairable(err_msg):
                     raise
                 _emit(f"Step 4/4: Tightening page fit (pass {attempt + 1})…", min(94, 88 + attempt))
                 # Earlier dense pages must not consume every later page's repair.
@@ -2010,9 +2015,7 @@ async def _render_impl(
                 except FieldOverflow:
                     raise
                 except ValueError as exc:
-                    if layout_attempt == 2 or not any(
-                        token in str(exc).lower() for token in ("too long", "overflow")
-                    ):
+                    if layout_attempt == 2 or not _length_repairable(str(exc)):
                         raise
                     if not await repair_length_async(d["kind"], candidate, str(exc)):
                         raise
