@@ -958,6 +958,36 @@ def _drop_code_echo(page: Any) -> Any:
     return dict(page, sections=sections)
 
 
+def _drop_analysis_echo(page: Any, analysis: Optional[dict[str, Any]]) -> Any:
+    """Remove written sentences that restate the server-inserted analysis, which the
+    repetition gate would otherwise reject as near-duplicate prose."""
+    if not analysis or not isinstance(page, dict) or not isinstance(page.get("sections"), list):
+        return page
+    from .semantic_v9 import _SENT, sentence_key, similarity
+
+    inserted = [
+        key for paragraph in analysis.get("paragraphs") or []
+        for sentence in _SENT.split(" ".join(str(paragraph).split()))
+        if len((key := sentence_key(sentence)).split()) >= 6
+    ]
+    if not inserted:
+        return page
+    sections = []
+    for sec in page["sections"]:
+        if isinstance(sec, dict) and isinstance(sec.get("paragraphs"), list):
+            paragraphs = []
+            for para in sec["paragraphs"]:
+                kept = [
+                    sentence for sentence in _SENT.split(" ".join(str(para).split()))
+                    if not any(similarity(sentence_key(sentence), key) >= 0.9 for key in inserted)
+                ]
+                if kept:
+                    paragraphs.append(" ".join(kept))
+            sec = dict(sec, paragraphs=paragraphs)
+        sections.append(sec)
+    return dict(page, sections=sections)
+
+
 def _out_of_range_citation(sections: list[Any], max_src: int) -> bool:
     # Subscripts such as bits[0] in code listings are not citations.
     cited = [
@@ -2685,7 +2715,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                     obj = dict(obj)
                     obj["table"] = copy.deepcopy(analysis["table"])
                     mapped[sp["pageId"]] = obj
-        return {pid: _drop_code_echo(obj) for pid, obj in mapped.items()}
+        return {pid: _drop_analysis_echo(_drop_code_echo(obj), analysis) for pid, obj in mapped.items()}
 
     async def _run_batch(batch: list[dict[str, Any]]) -> list[dict[str, Any]]:
         nonlocal completed_batches, completed_pages
