@@ -101,12 +101,15 @@ def test_author_year_citation_passes_with_a_source_quote():
     assert accepted[sid]["verdict"] == "pass"
 
 
-def test_quote_copied_from_the_report_is_an_incomplete_review():
+def test_quote_copied_from_the_report_uses_the_supporting_passage():
     sentence = "Shade trees lowered peak leaf temperature on the sampled coffee plots [1]."
     plan = coffee_plan(sentence)
     accepted, errors = _review(plan, sentence, sentence)
-    assert errors and "copied from the report" in "; ".join(errors)
-    assert not accepted
+    assert not errors
+    review = accepted[next(iter(accepted))]
+    assert review["verdict"] == "pass"
+    assert "peak leaf temperature" in review["claims"][0]["quote"]
+    assert "[1]" not in review["claims"][0]["quote"]
 
 
 def test_quote_absent_from_the_source_still_fails_the_claim():
@@ -204,6 +207,45 @@ def test_repeated_table_can_be_replaced_by_a_paragraph():
     replaced = independent_review._replace(block, paragraph, "caseStudy")
     assert replaced[0] == "p"
     assert "design limit" in replaced[1]
+
+
+def test_copied_quote_without_passage_support_fails_the_canal_claim():
+    passage = "The lined canal reduced measured seepage on the sampled distributary."
+    sentence = "Canal lining raised the monsoon discharge at the head regulator [1]."
+    plan = {
+        "title": "Seepage on a lined irrigation canal",
+        "abstract": [],
+        "body": [
+            ["Seepage", "", [["h", "Seepage"], ["p", sentence]]],
+            ["Conclusion", "", [["h", "Conclusion"], ["p", "The lining changed the measured seepage."]]],
+        ],
+        "refs": ["Iyer (2018). Canal seepage on a lined distributary. https://doi.org/10.1234/canal"],
+    }
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["quantitative"],
+        "researchLedger": [{
+            "citation": 1, "title": "Canal seepage on a lined distributary",
+            "url": "https://doi.org/10.1234/canal", "authors": ["Iyer"], "year": 2018,
+            "passage": passage, "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }],
+    })
+    data = {"kind": "caseStudy", "input": "Seepage on a lined irrigation canal", "notes": ""}
+    inventory = independent_review.sections(plan, data["kind"])
+    sid = next(iter(inventory))
+    block = next(iter(inventory[sid]["blocks"]))
+    review = dict(
+        verdict="pass", assessment="The cited discharge claim is reviewed.",
+        claims=[dict(block=block, claim=sentence, basis="published", citation=1, quote=sentence)],
+        findings=[],
+    )
+    _, sources, analysis = independent_review.source_evidence(plan, data)
+    accepted, errors = independent_review._validate_reviews(
+        {"reviews": {sid: review}}, {sid: inventory[sid]}, sources, data, analysis,
+    )
+    assert not errors
+    assert accepted[sid]["verdict"] == "fail"
+    assert any("does not establish" in item["message"] for item in accepted[sid]["findings"])
 
 
 def test_named_citation_helper_resolves_the_coffee_source():

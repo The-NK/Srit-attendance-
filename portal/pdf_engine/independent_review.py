@@ -245,6 +245,22 @@ def quote_supports_claim(claim, quote, source=None, topic=""):
     return len(shared) >= needed
 
 
+def supporting_passage_quote(claim, source, topic=""):
+    """A sentence from the cited passage that shares the claim's distinctive terms."""
+    passage = str((source or {}).get("passage") or "")
+    if not passage:
+        return ""
+    candidates = sentences(passage)
+    if passage not in candidates and len(passage) <= 400:
+        candidates.append(passage)
+    for sentence in candidates:
+        if len(sentence) >= 12 and _quote_matches(sentence, passage) and quote_supports_claim(
+            claim, sentence, source, topic
+        ):
+            return sentence
+    return ""
+
+
 def _quote_matches(quote, passage):
     """Accept exact contiguous quotations or exact ordered fragments separated by ellipses."""
     quote, passage = quotation_text(quote), quotation_text(passage)
@@ -1099,6 +1115,8 @@ def review_retry_prompt(error=""):
         + "\nThe previous review was incomplete. Correct these problems: " + error[:1200]
         + "\nFor each claim, select the corresponding statement ID from statementIndex "
         "and return it in the statement field. Include a separate claim for every required citation."
+        "\nA citation quote must be a contiguous sentence copied from that source's passage. "
+        "Do not copy the report sentence."
     )
     if _NO_CLAIM in error:
         prompt += (
@@ -1329,17 +1347,18 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     )
                     if valid and not quote_supports_claim(text, quote, source, d.get("input", "")):
                         valid = False
+                    copied = (
+                        isinstance(quote, str) and len(quote.strip()) >= 12
+                        and _norm(quote) in _norm(content_text)
+                        and not (source and _quote_matches(quote, source.get("passage") or ""))
+                    )
+                    if not valid and copied:
+                        recovered = supporting_passage_quote(text, source, d.get("input", ""))
+                        if recovered:
+                            quote = recovered
+                            valid = True
                     record.update(citation=citation, quote=quote if isinstance(quote, str) else "", supported=valid)
                     if not valid:
-                        copied = (
-                            isinstance(quote, str) and len(quote.strip()) >= 12
-                            and _norm(quote) in _norm(content_text)
-                        )
-                        if copied:
-                            raise ValueError(
-                                "citation quote is copied from the report; copy an exact supporting "
-                                "passage from the cited source"
-                            )
                         findings.append(_finding(
                             section, block, "unsupported claim", "major",
                             "The cited source passage does not establish this published claim.", text,
