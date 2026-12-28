@@ -337,6 +337,10 @@ def phrase_problem(text: Any, context: str = "entry") -> Optional[str]:
         return f'{context} ends with a dangling mark: "{s}"'
     if s.count("(") > s.count(")") or s.count("[") > s.count("]"):
         return f'{context} has an unclosed bracket: "{s}"'
+    tokens = s.split()
+    if len(tokens) >= 2 and re.fullmatch(r"[=×·*/+\-−^<>≤≥]", tokens[-2]):
+        # An operand after an operator ("Fs = m × a") is a variable, not an unfinished word.
+        return None
     last_raw = re.sub(r"[^A-Za-z0-9-]+", "", unicodedata.normalize("NFKC", _last_token(s)))
     last = last_raw.lower()
     word_count = len(s.split())
