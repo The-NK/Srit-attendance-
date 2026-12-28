@@ -52,7 +52,9 @@ def test_target_is_sized_from_the_fill_of_every_style():
     with patch("portal.pdf_engine.planner.provider_call", new=calls):
         assert asyncio.run(repair_density_async("caseStudy", draft, [2], 9, fills={2: (0.84, 0.86)}))
     words = len(ORIGINAL.split())
-    assert calls.await_args.args[1]["pages"][0]["targetWords"] == f"{int(words * 0.89 / 0.84)}-{int(words * 0.95 / 0.86)}"
+    page = calls.await_args.args[1]["pages"][0]
+    assert page["targetWords"] == f"{int(words * 0.89 / 0.84)}-{int(words * 0.95 / 0.86)}"
+    assert page["addWords"] == f"{int(words * 0.89 / 0.84) - words}-{int(words * 0.95 / 0.86) - words}"
     assert draft["body"][0][2][0][1].endswith("The gauge is read daily.")
 
 

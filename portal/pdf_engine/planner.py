@@ -3802,6 +3802,10 @@ async def repair_density_async(
         pages = []
         for n, old, problem in rows:
             page = {"page": n, "paragraphs": old, "targetWords": word_target(old, n)}
+            if n in scale:
+                words = sum(len(x.split()) for x in old)
+                low, high = (int(words * f) - words for f in scale[n])
+                page["addWords"] = f"{max(1, low)}-{max(2, high)}"
             if problem:
                 page["previousAttemptRejected"] = problem
             pages.append(page)
@@ -3812,6 +3816,8 @@ async def repair_density_async(
                 "so the A4 page reaches 88-94% vertical fill with useful domain explanation, methodology, reasoning, "
                 "assumptions or limitations connected to the existing text. "
                 "Keep each page's total word count within its targetWords range; a longer page overflows. "
+                "When addWords is given, the page is nearly full: keep every existing sentence and add only that "
+                "many words, as one or two connected sentences. "
                 "If previousAttemptRejected is present, correct that problem. "
                 "Keep the exact paragraph count, existing order, every existing numerical value, and every citation [n] unchanged. "
                 "Do NOT alter, delete, or introduce any new numbers, percentages, measurements, citations, datasets, results, or unrelated formulas. "
