@@ -320,6 +320,34 @@ def _stated_arithmetic(expression, stated, unit):
         return None
 
 
+_NAMED_DIMENSIONS = (
+    ("time", "s"), ("length", "m"), ("mass", "kg"), ("electric charge", "C"), ("area", "m^2"),
+    ("volume", "m^3"), ("speed", "m/s"), ("force", "N"), ("energy", "J"), ("power", "W"),
+    ("pressure", "Pa"), ("voltage", "V"), ("current", "A"), ("temperature", "K"), ("amount of substance", "mol"),
+)
+
+
+def _dimension_gap(result, unit):
+    """Name the single extra or missing factor between a produced and a declared unit."""
+    try:
+        produced = result.units
+        for name, symbol in _NAMED_DIMENSIONS:
+            factor = units(symbol)
+            if (produced / (unit * factor)).dimensionless:
+                return (
+                    f" The expression has an extra factor of {name}: divide by an input quantity in "
+                    f"{symbol}, or declare a unit of the produced dimension."
+                )
+            if (produced * factor / unit).dimensionless:
+                return (
+                    f" The expression lacks a factor of {name}: multiply by an input quantity in "
+                    f"{symbol}, or declare a unit of the produced dimension."
+                )
+    except Exception:
+        return ""
+    return ""
+
+
 def _symbol_error(role, symbol):
     shown = str(symbol)[:40]
     if symbol in _FUNCTIONS:
@@ -394,8 +422,8 @@ def solve_chain(spec):
             raise ValueError(
                 f"Incompatible units for {symbol}: its expression gives {produced} "
                 f"({getattr(result, 'dimensionality', 'unknown dimension')}), which cannot be expressed "
-                f"in '{label}'. Declare a unit of the same dimension; compatible units convert "
-                "automatically, so an energy in J may be declared directly in eV."
+                f"in '{label}'.{_dimension_gap(result, unit)} Declare a unit of the same dimension; "
+                "compatible units convert automatically, so an energy in J may be declared directly in eV."
             ) from exc
         if not math.isfinite(value) or abs(value) > 1e15:
             raise ValueError("Analysis result is outside the supported range")
