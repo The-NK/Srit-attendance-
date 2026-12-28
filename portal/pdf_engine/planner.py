@@ -3737,7 +3737,9 @@ async def repair_length_async(
 
 
 # The density polish lifts the emptiest style to this fill without taking the fullest style past the ceiling.
+# When the styles are too far apart for the aim, it settles for just clearing the 85% underfill gate.
 DENSITY_AIM = 0.89
+DENSITY_FLOOR = 0.86
 DENSITY_CEILING = 0.95
 
 
@@ -3773,6 +3775,8 @@ async def repair_density_async(
         if fills and num in fills:
             low, high = fills[num]
             needed, allowed = DENSITY_AIM / max(low, 0.01), DENSITY_CEILING / max(high, 0.01)
+            if needed > allowed:
+                needed = DENSITY_FLOOR / max(low, 0.01)
             if needed > allowed:
                 logger.info(
                     "Density repair skipped page %s: %.1f%% to %.1f%% fill across styles leaves no common target.",

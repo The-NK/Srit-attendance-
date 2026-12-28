@@ -70,8 +70,18 @@ def test_page_that_no_common_text_can_fit_is_not_sent():
     draft = plan()
     calls = AsyncMock(return_value=reply(ORIGINAL + ADDITION))
     with patch("portal.pdf_engine.planner.provider_call", new=calls):
-        assert not asyncio.run(repair_density_async("caseStudy", draft, [2], 9, fills={2: (0.833, 0.92)}))
+        assert not asyncio.run(repair_density_async("caseStudy", draft, [2], 9, fills={2: (0.80, 0.94)}))
     assert calls.await_count == 0 and draft == plan()
+
+
+def test_styles_too_far_apart_for_the_aim_are_lifted_just_past_the_gate():
+    draft = plan()
+    calls = AsyncMock(return_value=reply(ORIGINAL))
+    with patch("portal.pdf_engine.planner.provider_call", new=calls):
+        asyncio.run(repair_density_async("caseStudy", draft, [2], 9, fills={2: (0.833, 0.92)}))
+    words = len(ORIGINAL.split())
+    page = calls.await_args.args[1]["pages"][0]
+    assert page["targetWords"] == f"{max(words + 1, int(words * (0.86 / 0.833)))}-{max(words + 2, int(words * (0.95 / 0.92)))}"
 
 
 def test_accepted_first_expansion_makes_one_call():
