@@ -124,6 +124,9 @@ def _named_unit(label):
 
 
 def display_unit(label):
+    period = re.fullmatch(r"1/(year|month|week|day|hour)", label)
+    if period:
+        return "per " + period[1]
     named = _named_unit(label)
     if named:
         return named

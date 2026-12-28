@@ -43,6 +43,25 @@ def test_a_per_unit_holding_cost_gives_an_annual_cost():
     assert out["table"]["rows"][1][2] == "1200 USD/year"
 
 
+def test_a_rate_per_calendar_period_reads_as_per_period():
+    out = chain(
+        {
+            "D": {"value": 9000, "unit": "1/year", "meaning": "annual demand"},
+            "q": {"value": 600, "unit": "1", "meaning": "batch size"},
+            "f": {"value": 50, "unit": "1/s", "meaning": "sampling rate"},
+        },
+        [
+            {"symbol": "n", "label": "batches", "expression": "D / q", "unit": "1/year"},
+            {"symbol": "T", "label": "sampling interval", "expression": "1 / f", "unit": "s"},
+        ],
+    )
+    text = " ".join(out["paragraphs"])
+    assert "D = 9000 per year" in text
+    assert "n = D / q = 9000 / 600 = 15 per year." in text
+    assert out["table"]["rows"][1][2] == "15 per year"
+    assert check_inline_arithmetic(text) == []
+
+
 def test_amounts_in_different_currencies_are_rejected():
     with pytest.raises(ValueError):
         chain(
