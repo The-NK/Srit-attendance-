@@ -170,3 +170,47 @@ Each run resumed every case from its saved checkpoints; a retry continues from t
 Results: run44 6/14, run45 1/3, run46 2/7, run47 1/6, run48 2/5, run49 2/3. Of the 14 cases open after run43 plus the reopened b16, 14/15 are accepted; with the eight accepted earlier, **22/23 benchmark cases are accepted**, and b16 is open.
 
 Most calls in runs 46–49 were served by `gemini-3.5-flash-lite` (500 requests a day per project) after 503 "high demand" responses from `gemini-helium` and `gemini-3.8-flash`, as the model order intends. After the 08:00 UTC reset, `gemini-3-flash-preview` returned a daily-quota 429 on all 14 keys between 00:56 and 01:14 VM time, after only 5–15 successful calls per key (156 in total). Either the free-tier preview limit is now below 20 a day, failed requests count toward it, or some of the new keys share projects; the logs cannot tell these apart. The router paused only that model on each key until the reset, and the other models continued. Per-minute 429s on `gemini-helium`, `gemini-3.8-flash` and `gemini-3.5-flash-lite` (five keys each) cleared after their retry delays. Per-key counts are in `execution-ledger.json`.
+
+### runs 50–53 — b16, the metamorphic set, and b19 reopened
+
+An audit of the run42 b19 export found no calculation, although its notes asked for the EOQ, the number of orders and the total cost. The subject was classified as interpretive, which has no analysis chain. **b19 was reopened**, and the metamorphic EOQ variants failed the same way.
+
+| Run | Commit | Case | HTTP | Seconds | Failure reason | Fix |
+| --- | --- | --- | --- | --- | --- | --- |
+| run50 | `2b33410` | m01-photo-paraphrase | 200 | 211.4 | Accepted | — |
+| run50 | `2b33410` | m02-photo-numeric | 200 | 176.8 | Accepted | — |
+| run50 | `2b33410` | m03-eoq-type | 503 | 113.0 | No analysis: notes asking for a calculation did not make the subject quantitative; review then found an unsupported sensitivity claim and a figure without the computed values | `779bbfc` |
+| run50 | `2b33410` | m04-eoq-pages | 503 | 32.4 | The fonts have no ₹ (U+20B9) | `39c20e9` |
+| run50 | `2b33410` | m05-eoq-paraphrase | 503 | 46.4 | The fonts have no ₹ (U+20B9) | `39c20e9` |
+| run50 | `2b33410` | b16-overfitting | 200 | 49.6 | Accepted (rebuilt standard-error analysis) | — |
+| run51 | `779bbfc` | m03-eoq-type | 200 | 245.8 | Accepted; money printed as "1" with "INR is not an SI unit" | `feba117`, `e84b165`; rerun |
+| run51 | `779bbfc` | m04-eoq-pages | 200 | 408.1 | Accepted | — |
+| run51 | `779bbfc` | m05-eoq-paraphrase | 200 | 293.8 | Accepted | — |
+| run51 | `779bbfc` | b19-eoq | 200 | 165.3 | Accepted, now with the requested calculation | — |
+| run52 | `e84b165` | m03-eoq-type | 503 | 93.0 | The model wrote "Figure 1." into a caption, so the List of Figures held "Figure 1." on the index page | `e799014` |
+| run53 | `e799014` | m03-eoq-type | 200 | 206.9 | Accepted; money in INR and INR/year; a rate printed as "1/year" | `20502e3` (display only) |
+
+Results: run50 3/6, run51 4/4, run52 0/1, run53 1/1. **Benchmark 23/23 accepted** (b16 in run50, b19 in run51). **Metamorphic 5/5 accepted** (m01 and m02 in run50, m04 and m05 in run51, m03 in run53).
+
+Independent arithmetic for the EOQ cases (D = 12000 per year, S = Rs. 500, H = Rs. 20 per unit per year): EOQ = √(2DS/H) = 774.597, so 774.6 units; orders = D/EOQ = 15.492 per year; total cost = (D/EOQ)·S + (EOQ/2)·H = Rs. 15,492 per year. b19, m03, m04 and m05 print these values in all three styles. The document type (Mini Project against Case Study), the page count (7 against 12) and the paraphrased notes do not change the results.
+
+b16 (run50): 0.1241/√25 = 0.02482, 0.8172 + 1.96 × 0.02482 = 0.86585 and 0.1241/0.8172 = 0.15186 are correct. The report notes that fold overlap makes a naive variance estimate too small. Two minor defects remain: it uses z = 1.96 where t₂₄ = 2.064 gives an upper bound of 0.8684, and one sentence about nitrogen and pH is padding.
+
+Quota: runs 50–53 ran on the same quota day as runs 44–49. Each runner process starts with no pause state, so run51 sent 11 successful `gemini-3-flash-preview` calls and then one daily-quota 429 per key, 14 in total, before the router paused that model on every key until 08:00 UTC. A long-running server keeps this state in memory, so it pays the 429 once per key and model each day.
+
+### run54 — untouched holdout, first attempt (`20502e3`, 10 cases): 5/10 accepted
+
+The ten holdout topics were not used to develop any fix and had never been generated before this run. One exception: the offline subject classifier was run over all inputs, including h09, to measure the effect of `779bbfc`; that produces no document. The quota message confirms the `gemini-3-flash` preview limit of 20 requests a day per project.
+
+| Case | Type | HTTP | Seconds | Result or failure reason | Fix |
+| --- | --- | --- | --- | --- | --- |
+| h01-base-isolation | Mini 13 | 503 | 129.6 | The formula check rejected a base-shear step (correct). The rebuilt chain used the code relation Sa = g·S1/T, which gives m/s³; the unit error said to multiply by an input in s, and the same expression came back three times | `df9a4cf` |
+| h02-huffman | Case Study 7 | 200 | 187.7 | Accepted | — |
+| h03-green-revolution | Seminar 9 | 200 | 256.8 | Accepted | — |
+| h04-osmosis | Case Study 6 | 200 | 252.8 | Accepted | — |
+| h05-pendulum | Case Study 8 | 503 | 152.3 | Review: citations attached to the standard period formula and to a series expansion the sources do not use | retry |
+| h06-consensus | Seminar 9 | 503 | 35.7 | A one-step chain gave a two-row verified table, below the three-row table minimum, so a different table replaced it | `4315438` |
+| h07-rc-beam | Mini 18 | 503 | 191.7 | A review finding concluded "The statement is actually technically correct" and still blocked the report | `1f32dc9` |
+| h08-nudges | Case Study 9 | 503 | 225.9 | Review: a Methodology sentence attributes the report's own synthesis to sources [1]–[3] | retry |
+| h09-resistors | Mini 12 | 200 | 196.5 | Accepted; units printed as "ohm" | `84bf968` (display) |
+| h10-bhakti | Seminar 9 | 200 | 199.1 | Accepted | — |
