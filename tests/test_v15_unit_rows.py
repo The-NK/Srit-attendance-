@@ -39,8 +39,28 @@ class UnitRowTests(unittest.TestCase):
         ])
         self.assertEqual(units, {"F": "N", "L": "m", "σ": "Pa"})
 
-    def test_a_different_quantity_with_the_same_symbol_is_kept(self):
-        self.assertEqual(self.aligned([["M", "kg", "Mass of the member"]]), {"M": "kg"})
+    def test_a_symbol_declared_by_the_analysis_takes_the_analysis_quantity(self):
+        plan = {"units": [["M", "kg", "Mass of the member"]]}
+        analysis_chain.align_unit_rows(plan, analysis_chain.solve(BEAM))
+        self.assertEqual(plan["units"], [["M", "N·m", "Bending moment"]])
+
+    def test_a_reused_symbol_on_another_subject_follows_the_analysis(self):
+        chain = {
+            "type": "chain",
+            "assumptions": "Constant speed on a straight test track.",
+            "inputs": {
+                "t": {"value": 12, "unit": "s", "meaning": "elapsed time"},
+                "v": {"value": 5, "unit": "m/s", "meaning": "constant speed"},
+            },
+            "steps": [
+                {"symbol": "d", "label": "Distance travelled", "expression": "v * t", "unit": "m"},
+            ],
+        }
+        plan = {"units": [["t", "tonnes", "cargo mass"], ["v", "m/s", "constant speed"], ["Q", "m^3/s", "pump flow"]]}
+        analysis_chain.align_unit_rows(plan, analysis_chain.solve(chain))
+        self.assertEqual(plan["units"][0], ["t", "s", "elapsed time"])
+        self.assertEqual(plan["units"][1], ["v", "m/s", "constant speed"])
+        self.assertEqual(plan["units"][2], ["Q", "m^3/s", "pump flow"])
 
     def test_resumed_saved_plans_are_aligned(self):
         import asyncio
@@ -70,8 +90,8 @@ class UnitRowTests(unittest.TestCase):
         stage = route.index('plan = await checkpoints.stage("validated_plan"')
         self.assertIn('align_unit_rows(plan, (plan.get("academicPlan") or {}).get("analysis"))', route[stage:stage + 800])
 
-    def test_unparsed_units_are_kept(self):
-        self.assertEqual(self.aligned([["F", "kilo-newton force", "Applied force"]])["F"], "kilo-newton force")
+    def test_unparsed_units_follow_the_declared_analysis_symbol(self):
+        self.assertEqual(self.aligned([["F", "kilo-newton force", "Applied force"]])["F"], "N")
 
 
 if __name__ == "__main__":

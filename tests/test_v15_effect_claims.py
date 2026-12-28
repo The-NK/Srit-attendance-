@@ -73,6 +73,95 @@ def test_hedged_parameter_claims_follow_the_verified_chain(sentence, expected):
         assert expected in message
 
 
+@pytest.mark.parametrize("sentence, expected", [
+    ("The transmitted force confirms the effectiveness of calibrating the mount stiffness.",
+     "does not depend"),
+    ("The mounts lower the transmitted force through the selection of appropriate mount stiffness.",
+     "does not depend"),
+    ("The transmitted force depends on the mount stiffness.", "does not depend"),
+    ("The isolation period confirms the effectiveness of calibrating the mount stiffness.", None),
+    ("The transmitted force depends on the platform mass.", None),
+    ("The transmitted force does not depend on the mount stiffness.", None),
+])
+def test_attributed_results_follow_the_verified_chain(sentence, expected):
+    message = analysis_chain.unsupported_attribution(sentence, analysis_chain.solve(SHAKER))
+    if expected is None:
+        assert message is None
+    else:
+        assert expected in message
+
+
+def test_unsupported_attribution_is_a_major_review_finding():
+    plan, _ = analysis_plan()
+    plan["body"].append(("Conclusion", "", [("p", (
+        "The travelled distance confirms the effectiveness of calibrating the travel time."
+    ))]))
+    analysis = analysis_chain.solve({
+        "type": "chain",
+        "assumptions": "Constant force on a straight track.",
+        "inputs": {
+            "F": {"value": 20, "unit": "N", "meaning": "applied force"},
+            "m": {"value": 4, "unit": "kg", "meaning": "cart mass"},
+            "t": {"value": 5, "unit": "s", "meaning": "travel time"},
+        },
+        "steps": [
+            {"symbol": "a", "label": "acceleration", "expression": "F / m", "unit": "m/s^2"},
+            {"symbol": "d", "label": "travelled distance", "expression": "0.5 * a * t * t", "unit": "m"},
+        ],
+    })
+    review = dict(input="Cart motion", kind="caseStudy", notes="")
+    consistent = independent_review.deterministic(plan, review, {}, analysis)
+    assert not any("does not depend" in f["message"] for f in consistent)
+    plan["body"][-1][2][0] = ("p", (
+        "The acceleration confirms the effectiveness of calibrating the travel time."
+    ))
+    found = independent_review.deterministic(plan, review, {}, analysis)
+    assert any(
+        f["category"] == "unsupported calculation" and f["severity"] == "major" and "does not depend" in f["message"]
+        for f in found
+    )
+
+
+def test_short_effect_claim_is_a_major_review_finding():
+    plan, _ = analysis_plan()
+    plan["body"].append(("Conclusion", "", [("p", "Higher speed increases the distance.")]))
+    found = independent_review.deterministic(
+        plan, dict(input="Uniform motion", kind="caseStudy", notes=""), {}, analysis_chain.solve({
+            "type": "chain",
+            "assumptions": "Constant velocity.",
+            "inputs": {
+                "v": {"value": 3, "unit": "m/s", "meaning": "velocity"},
+                "t": {"value": 4, "unit": "s", "meaning": "time"},
+            },
+            "steps": [
+                {"symbol": "d", "label": "distance", "expression": "v * t", "unit": "m"},
+            ],
+        }),
+    )
+    # Distance does depend on speed, so this short true claim is not a finding.
+    assert not any("does not depend" in f["message"] or "opposite" in f["message"] for f in found)
+
+    plan["body"][-1][2][0] = ("p", "Higher time increases the speed of the moving body.")
+    found = independent_review.deterministic(
+        plan, dict(input="Uniform motion", kind="caseStudy", notes=""), {}, analysis_chain.solve({
+            "type": "chain",
+            "assumptions": "Constant velocity.",
+            "inputs": {
+                "v": {"value": 3, "unit": "m/s", "meaning": "velocity"},
+                "t": {"value": 4, "unit": "s", "meaning": "time"},
+            },
+            "steps": [
+                {"symbol": "d", "label": "distance", "expression": "v * t", "unit": "m"},
+                {"symbol": "vOut", "label": "speed", "expression": "v", "unit": "m/s"},
+            ],
+        }),
+    )
+    assert any(
+        f["category"] == "unsupported calculation" and f["severity"] == "major" and "does not depend" in f["message"]
+        for f in found
+    )
+
+
 def test_contradicted_effect_is_a_major_review_finding():
     plan, _ = analysis_plan()
     plan["body"].append(("Conclusion", "", [("p", (

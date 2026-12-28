@@ -51,7 +51,9 @@ class OriginalReport(ClassicReport):
         self._new_page(s, outline)
         if self.p == 1:
             return
-        if s in ("Contents", "Certificate", "Course details", "Course and presentation details"):
+        # Page 2 carries the course table. Draw the same section heading as
+        # Modern and Classic. Contents and Certificate keep their own layout.
+        if s in ("Contents", "Certificate"):
             return 51
         heading = s
         if self.kind == "mini":

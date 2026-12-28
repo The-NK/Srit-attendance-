@@ -559,6 +559,16 @@ def deterministic(plan, d, sources, analysis):
                             f"Citation [{n}] has inconsistent publication metadata.", text[:400],
                         ))
             for sentence in sentences(text):
+                contradiction = analysis_chain.contradicted_effect(sentence, analysis)
+                if contradiction:
+                    findings.append(_finding(
+                        section, key, "unsupported calculation", "major", contradiction, sentence,
+                    ))
+                attribution = analysis_chain.unsupported_attribution(sentence, analysis)
+                if attribution:
+                    findings.append(_finding(
+                        section, key, "unsupported calculation", "major", attribution, sentence,
+                    ))
                 if len(sentence.split()) < 9:
                     continue
                 normalized = " ".join(re.findall(r"\w+", re.sub(r"\[\d+(?:,\s*\d+)*\]", "", sentence.casefold())))
@@ -592,11 +602,6 @@ def deterministic(plan, d, sources, analysis):
                         "The report claims a sensitivity or comparative result that its verified analysis "
                         "does not calculate. Add the comparison to the analysis or remove the claim.",
                         sentence,
-                    ))
-                contradiction = analysis_chain.contradicted_effect(sentence, analysis)
-                if contradiction:
-                    findings.append(_finding(
-                        section, key, "unsupported calculation", "major", contradiction, sentence,
                     ))
                 preprint_issue = preprint_national_figure(sentence, sources)
                 if preprint_issue:

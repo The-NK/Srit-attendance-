@@ -1233,8 +1233,12 @@ def validate_plan_tables(plan, result):
 
 
 def align_unit_rows(plan, result):
-    """State the verified analysis's unit in the units table when the writer gave the same quantity
-    another scale (F in kN for a calculation in N); rows for other quantities are left unchanged."""
+    """Bind each units-table symbol that the verified analysis declares to that quantity.
+
+    A matching symbol takes the analysis unit, including when the writer named a different
+    dimension or an unparsed phrase. The use column is rewritten when it does not describe
+    the analysis quantity. Rows whose symbols the analysis does not declare are left unchanged.
+    """
     from .display_consistency import display_notation
     from .quality_gate import _BACKSLASH_TOKENS
 
@@ -1248,7 +1252,11 @@ def align_unit_rows(plan, result):
         except (KeyError, TypeError, ValueError):
             continue
         symbol = str(row["symbol"])
-        declared.setdefault(display_notation(greek.get(symbol, symbol)).strip(), (unit, display_unit(label)))
+        meaning = str(row.get("meaning") or row.get("label") or "").strip()
+        declared.setdefault(
+            display_notation(greek.get(symbol, symbol)).strip(),
+            (unit, display_unit(label), meaning),
+        )
     for i, row in enumerate(plan["units"]):
         if not isinstance(row, (list, tuple)) or len(row) != 3 or not isinstance(row[1], str):
             continue
@@ -1259,20 +1267,21 @@ def align_unit_rows(plan, result):
         updated = list(row)
         updated[0] = greek.get(symbol, row[0])
         if match[1] != row[1].strip():
-            stated = row[1].replace("⁻¹", "^-1").replace("⁻²", "^-2")
-            stated = stated.replace("⁴", "^4").replace("⁵", "^5").replace("⁶", "^6")
-            try:
-                stated, _ = _unit(stated)
-            except ValueError:
-                stated = None
-            # A dimensionless entry for a dimensioned analysis quantity is always wrong; another
-            # dimension may be a different quantity sharing the symbol, so it is left as written.
-            if stated is not None and stated != match[0] and (
-                stated.dimensionality == match[0].dimensionality or stated.dimensionless
-            ):
-                updated[1] = match[1]
+            updated[1] = match[1]
+        meaning = match[2]
+        stated_use = str(row[2] or "")
+        if meaning and not _same_quantity(stated_use, meaning):
+            updated[2] = meaning
         if updated != list(row):
             plan["units"][i] = tuple(updated) if isinstance(row, tuple) else updated
+
+
+def _same_quantity(stated, meaning):
+    """Whether a units-table use note names the same quantity as the analysis meaning."""
+    def words(text):
+        return {w for w in re.findall(r"[a-z]{4,}", str(text).casefold())}
+    left, right = words(stated), words(meaning)
+    return bool(left and right and left & right)
 
 
 _COMPARISON_LABEL = re.compile(
@@ -1453,6 +1462,88 @@ def contradicted_effect(sentence, result):
             f"{'increases' if actual > 0 else 'decreases'} {name}, the opposite of what the sentence claims. "
             "Correct the direction or remove the claim."
         )
+    return None
+
+
+_ATTRIBUTION_CAUSE = re.compile(
+    r"(?:effectiveness|benefit|success)\s+of\s+"
+    r"(?:calibrating|selecting|choosing|tuning|adjusting|setting)\s+(?P<cause1>[^,.;:]{3,60})"
+    r"|(?:through|by)\s+(?:the\s+)?(?:selection|calibration|choice|tuning|adjustment)\s+of\s+"
+    r"(?:appropriate\s+|suitable\s+)?(?P<cause2>[^,.;:]{3,60})"
+    r"|(?:depends on|determined by|controlled by|set by|governed by)\s+(?P<cause3>[^,.;:]{3,60})"
+    r"|(?:calibrating|selecting|choosing|tuning)\s+(?P<cause4>[^,.;:]{3,40})",
+    re.I,
+)
+
+
+def _rows_in_text(text, rows, field):
+    """Rows named anywhere in a sentence, including by one distinctive content word."""
+    words = re.findall(r"[A-Za-z]+", str(text or ""))
+    stems = {_stem(word) for word in words}
+    complete, partial = [], []
+    for row in rows:
+        keys = _keywords(row.get(field))
+        if not keys:
+            continue
+        distinctive = {
+            key for key in keys
+            if sum(key in _keywords(other.get(field)) for other in rows) == 1
+        }
+        if keys <= stems:
+            complete.append(row)
+        elif distinctive & stems:
+            partial.append(row)
+    # A fully named result wins over a neighbour that shares only a modifier such as "base".
+    return complete or partial
+
+
+def _moves(result, symbol, step_symbol):
+    """Whether a 10% change in one input changes a computed step."""
+    before = _rerun(result, symbol, 1.0)
+    after = _rerun(result, symbol, 1.1)
+    old, new = before[step_symbol], after[step_symbol]
+    if not math.isfinite(old) or not math.isfinite(new):
+        return None
+    return abs(new - old) > 1e-9 * max(abs(old), 1e-300)
+
+
+def unsupported_attribution(sentence, result):
+    """Reject a sentence that credits a result to an input the verified chain does not use for it.
+
+    Direction claims are handled by contradicted_effect. This catches the same false
+    dependence when the sentence attributes, calibrates or selects the input instead.
+    """
+    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence):
+        return None
+    inputs = [r for r in result.get("inputs") or [] if isinstance(r, dict) and r.get("symbol")]
+    steps = [s for s in result.get("steps") or [] if isinstance(s, dict) and s.get("symbol")]
+    if not inputs or not steps:
+        return None
+    causes = []
+    for match in _ATTRIBUTION_CAUSE.finditer(sentence):
+        phrase = next((match.group(name) for name in ("cause1", "cause2", "cause3", "cause4") if match.group(name)), "")
+        phrase = re.split(r"\b(?:to|for|and|so|which|that)\b", phrase, maxsplit=1)[0]
+        matched = _matched_rows(re.findall(r"[A-Za-z]+", phrase), inputs, "meaning")
+        if len(matched) == 1 and matched[0] not in causes:
+            causes.append(matched[0])
+    if not causes:
+        return None
+    targets = _rows_in_text(sentence, steps, "label")
+    if not targets:
+        return None
+    for row in causes:
+        for step in targets:
+            try:
+                moved = _moves(result, row["symbol"], step["symbol"])
+            except Exception:
+                continue
+            if moved is False:
+                name = f"{step['label']} ({step['symbol']} = {_display_expression(step['expression'])})"
+                return (
+                    f"In the verified analysis, {name} does not depend on {row['meaning']} ({row['symbol']}), "
+                    f"so attributing {step['label']} to that input contradicts the report's own model. "
+                    "Correct or remove the claim, or state that the simplified model does not capture this effect."
+                )
     return None
 
 
