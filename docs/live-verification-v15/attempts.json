@@ -1811,5 +1811,59 @@
   "status": 200,
   "seconds": 11.48,
   "exported": true
+ },
+ {
+  "run": "run39",
+  "case": "dijkstra",
+  "commit": "d7a0f7fed702c37a0413df5c5366f658ff44415e",
+  "status": 503,
+  "seconds": 67.51,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, 5. Scope: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, 5. Scope: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "fb86f6e81eda"
+   }
+  }
+ },
+ {
+  "run": "run39",
+  "case": "printing",
+  "commit": "d7a0f7fed702c37a0413df5c5366f658ff44415e",
+  "status": 503,
+  "seconds": 15.72,
+  "exported": false,
+  "error": {
+   "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s3.0: citation review missing for block 3.3: 1, 2, 3 Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s3.0: citation review missing for block 3.3: 1, 2, 3",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "8c1d2b574a9d"
+   }
+  }
+ },
+ {
+  "run": "run40",
+  "case": "dijkstra",
+  "commit": "3250b07254a8e9cb221942b277da33ce3190dacd",
+  "status": 200,
+  "seconds": 43.42,
+  "exported": true
+ },
+ {
+  "run": "run40",
+  "case": "printing",
+  "commit": "3250b07254a8e9cb221942b277da33ce3190dacd",
+  "status": 200,
+  "seconds": 69.32,
+  "exported": true
  }
 ]

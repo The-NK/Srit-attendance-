@@ -11,7 +11,7 @@ final = dict(x.split("=") for x in sys.argv[4].split(",")) if len(sys.argv) > 4 
 scratch = Path(r"C:\tmp\srit-v15")
 dest_root = repo / "docs" / "live-verification-v15"
 forbidden = [v for v in (
-    os.environ.get("GEMINI_API_KEY", ""),
+    *(os.environ.get(n, "") for n in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY", *(f"GEMINI_API_KEY_{i}" for i in range(1, 11)))),
     Path(r"C:\cursor\stores\self\srit-v15\verification-session-secret").read_text(encoding="utf8").strip()
     if Path(r"C:\cursor\stores\self\srit-v15\verification-session-secret").exists() else "",
 ) if len(v) >= 16]

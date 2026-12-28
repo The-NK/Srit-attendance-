@@ -2,6 +2,44 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 29 — multi-key failover; Dijkstra and printing accepted (10/10 matrix cases)
+
+A fresh VM with eight configured Gemini keys took over from `a8b4130`. The sanitized key inventory, failover rules and per-call ledger are in `docs/live-verification-v15/execution-ledger.md` and `execution-ledger.json`.
+- **Inventory** (one request per key): `GEMINI_API_KEY` is 429 (free-tier daily flash-lite quota until 00:00 / 08:00 UTC). Keys `_1` to `_7` return 200, so they are in other projects. Whether keys 1–7 share projects is unknown.
+
+### Fixes (each with a regression test not tied to the sample topics)
+
+- `ac94e1e`, per-key quota pauses. The router cooled a model for every key when one key returned 429, so one exhausted project stopped all keys for hours; this also caused run38's fallbacks to overloaded models. A 429, 401 or 403 now pauses only that key for that model. The router tries the next ready key and cools the model only when every key is paused. Logs show key fingerprints only. Tests: `tests/test_router_key_failover.py`; `test_gemini_three_keys_429_falls_back_to_next_model` now expects each key to be tried once.
+- `d7a0f7f`, runner. Redacts every key variable and labels each traced API call with its key label. Adds `runner/key_inventory.py`.
+- `3250b07`, review.
+  - A citation on a sentence about the report's own aims, synthesis or limitations (printing blocks 3.3, 7.0 and 7.3, "[1, 2, 3]") can never be reviewed as published. When the reviewer classes every sentence carrying the unreviewed citations as scope, that is now a major citation-placement finding for the repair loop, instead of an endless "citation review missing" retry.
+  - A reviewer quote that is exact apart from a leading or trailing "..." was rejected as unsupported (Dijkstra block 4.1; 12 of 1,542 saved quotes). Edge ellipses are stripped, and the rest must still appear contiguously in the source passage.
+  - Tests: `tests/test_v15_citation_placement.py` (coral reefs) and `tests/test_v15_quote_excerpts.py` (drought physiology).
+- Full pytest on `3250b07`: 762 passed.
+
+### Live
+
+| Run | Commit | Case | Result |
+| --- | --- | --- | --- |
+| run39 | `d7a0f7f` | dijkstra, printing | 0/2: the two review defects above |
+| run40 | `3250b07` | printing | 200 (69.3 s) |
+| run40 | `3250b07` | dijkstra | 200 (43.4 s) |
+
+run40 is 2/2. No clipping or student-data credit; style similarity 0.957–0.979; scorecards pass with no audit errors (printing numerical accuracy N/A).
+- Fill: printing has 21 body pages at 87.7–89.7%.
+- Dijkstra's ordinary pages are in band. Its final body page (the conclusion, page 7) is 82.1–84.0%. The product's gate exempts the final body page from the 85% check (hard minimum 76%), and the contract measures ordinary body pages. Padding the conclusion would breach "never stretch paragraphs", so it is reported rather than changed.
+- In run40 the reviewer reviewed printing's "[1, 2, 3]" sentences as published, with exact quotes showing each source's part in the synthesis, which is acceptable citation practice. The citation-placement repair applies when a reviewer classes them as scope.
+
+Matrix: **10/10 accepted**.
+- On `b92fc7a` or later: salt, Bloom, tidal, heat, lichen, Dijkstra and printing.
+- On earlier commits: Bayes, enzyme and truss. Re-export them next on the latest layout.
+
+### Resume
+
+1. `python C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\run41 bayes,enzyme,truss`.
+2. Benchmark: copy `benchmark/benchmark-cases.json` to `run42\custom.json`; then the metamorphic set; the holdout last.
+3. After each run, run `ledger.py docs\live-verification-v15 runNN`.
+
 ## Milestone 28 — Bloom reviewer fix, fill-band layout fix; waiting for the quota reset
 
 A single minimal `generateContent` request at 20:51 VM time on 27 Dec returned HTTP 200 (`gemini-3.5-flash-lite`, key length 53). The VM defines `GEMINI_API_KEY` and `GEMINI_API_KEY_1`, `_2` and `_3`, four distinct 53-character values. At 21:14:47 `gemini-3.5-flash-lite` returned 429: "Generate content requests per day limit exceeded on Free Tier", limit 500, "retry in 2h45m12s". Live calls stopped at 21:16 (run38 was stopped during bayes). **The quota resets at 00:00 VM time (UTC−8) on 28 Dec, which is 08:00 UTC.** One key check is scheduled for about 00:10 VM time (08:10 UTC). Application code: `b92fc7a`.
