@@ -33,6 +33,31 @@ def test_prompt_leaves_numbers_to_the_server_checks():
     assert "Do not judge citations" in prompt
 
 
+def test_prompt_judges_each_sentence_on_its_own():
+    prompt = " ".join(independent_review.TECHNICAL_PROMPT.split())
+    assert "a statement is incorrect when any one sentence in it is wrong" in prompt
+
+
+def test_long_reports_are_checked_in_small_batches():
+    plan = report_plan()
+    filler = "This paragraph describes one stage of the method with enough words to be checked. "
+    plan["body"][1][2][1][1] = WRONG + " " + filler * 3
+    for n in range(12):
+        plan["body"][1][2].append(["p", filler * (1 + n % 4)])
+    sent = []
+
+    async def call(prompt, payload):
+        sent.append(payload["statements"])
+        return checker()(payload)
+
+    [finding] = asyncio.run(independent_review.technical_findings(plan, D, call))
+    assert finding["block"] == "2.1"
+    assert len(sent) > 1
+    for batch in sent:
+        assert len(batch) <= independent_review.TECHNICAL_BATCH_STATEMENTS
+        assert len(batch) == 1 or sum(len(s["text"]) for s in batch) <= independent_review.TECHNICAL_BATCH_CHARS
+
+
 def test_incorrect_claim_becomes_major_finding_and_is_repaired():
     plan = report_plan()
     plan["body"][1][2][1][1] = WRONG

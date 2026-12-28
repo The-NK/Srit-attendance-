@@ -100,10 +100,15 @@ The server verifies every number, unit and calculation separately: treat stated 
 arithmetic as correct and never recompute them. verifiedResults, when supplied, were computed by the server
 from the stated assumptions; they are correct, including signs and directions such as tension or compression.
 Mark a statement incorrect only when a claim is wrong, reverses a comparison, or contradicts itself; a
-simplified but correct statement is correct.
+simplified but correct statement is correct. Check every sentence on its own: a statement is incorrect when
+any one sentence in it is wrong, however correct the rest of the statement is.
 Return {"results":[{"id":"ID","correct":true or false,"evidence":"exact excerpt of the wrong claim or empty",
 "reason":"why it is wrong and how to correct it, under 35 words, or empty"}]}.
 Every result must include the boolean field correct."""
+# A single wrong sentence inside a long paragraph was judged correct in batches of 16 paragraphs
+# (9000 characters) but caught in batches of about this size.
+TECHNICAL_BATCH_STATEMENTS = 8
+TECHNICAL_BATCH_CHARS = 3000
 
 
 def _technical_verdict(row):
@@ -1364,7 +1369,9 @@ async def technical_findings(plan, d, call, protected=frozenset(), analysis=None
             pending.append(block)
     batches, current, size = [], [], 0
     for block in pending:
-        if current and (len(current) >= 16 or size + len(statements[block]) > 9000):
+        if current and (
+            len(current) >= TECHNICAL_BATCH_STATEMENTS or size + len(statements[block]) > TECHNICAL_BATCH_CHARS
+        ):
             batches.append(current)
             current, size = [], 0
         current.append(block)
