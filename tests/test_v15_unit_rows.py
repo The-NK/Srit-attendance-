@@ -36,6 +36,12 @@ class UnitRowTests(unittest.TestCase):
     def test_a_different_quantity_with_the_same_symbol_is_kept(self):
         self.assertEqual(self.aligned([["M", "kg", "Mass of the member"]]), {"M": "kg"})
 
+    def test_resumed_saved_plans_are_aligned(self):
+        from pathlib import Path
+
+        route = (Path(__file__).resolve().parents[1] / "portal" / "routes_assignments.py").read_text(encoding="utf-8")
+        self.assertIn('align_unit_rows(saved_plan, saved_plan["academicPlan"].get("analysis"))', route)
+
     def test_unparsed_units_are_kept(self):
         self.assertEqual(self.aligned([["F", "kilo-newton force", "Applied force"]])["F"], "kilo-newton force")
 

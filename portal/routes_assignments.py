@@ -1783,7 +1783,7 @@ async def _render_impl(
             if job is not None and d["source"] == "ai":
                 saved_plan = job.get("validated_plan")
                 if isinstance(saved_plan, dict) and saved_plan.get("academicPlan"):
-                    from .pdf_engine.analysis_chain import validate_plan_tables
+                    from .pdf_engine.analysis_chain import align_unit_rows, validate_plan_tables
 
                     try:
                         from .pdf_engine import evidence as saved_evidence
@@ -1792,6 +1792,7 @@ async def _render_impl(
                         if not saved_contract:
                             raise ValueError("The saved evidence signature is no longer valid.")
                         validate_plan_tables(saved_plan, saved_plan["academicPlan"].get("analysis"))
+                        align_unit_rows(saved_plan, saved_plan["academicPlan"].get("analysis"))
                         from .pdf_engine.academic_plan import (
                             classification_issue, saved_plan_issue, screening_issue, stale_analysis_issue,
                         )
