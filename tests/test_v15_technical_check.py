@@ -38,6 +38,12 @@ def test_prompt_judges_each_sentence_on_its_own():
     assert "a statement is incorrect when any one sentence in it is wrong" in prompt
 
 
+def test_prompt_judges_attributed_source_results_as_reports_of_that_source():
+    prompt = " ".join(independent_review.TECHNICAL_PROMPT.split())
+    assert "reports what a named, cited study, model or simulation found or predicts" in prompt
+    assert "do mark it incorrect when it presents that result as established general fact" in prompt
+
+
 def test_long_reports_are_checked_in_small_batches():
     plan = report_plan()
     filler = "This paragraph describes one stage of the method with enough words to be checked. "

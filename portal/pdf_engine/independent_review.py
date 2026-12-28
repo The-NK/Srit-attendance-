@@ -100,7 +100,10 @@ The server verifies every number, unit and calculation separately: treat stated 
 arithmetic as correct and never recompute them. verifiedResults, when supplied, were computed by the server
 from the stated assumptions; they are correct, including signs and directions such as tension or compression.
 Mark a statement incorrect only when a claim is wrong, reverses a comparison, or contradicts itself; a
-simplified but correct statement is correct. Check every sentence on its own: a statement is incorrect when
+simplified but correct statement is correct. A sentence that reports what a named, cited study, model or
+simulation found or predicts (for example "in the attractor network model of [2], ...") makes a claim about that
+source, which source review verifies separately: do not mark it incorrect because other evidence disagrees, but
+do mark it incorrect when it presents that result as established general fact. Check every sentence on its own: a statement is incorrect when
 any one sentence in it is wrong, however correct the rest of the statement is.
 Return {"results":[{"id":"ID","correct":true or false,"evidence":"exact excerpt of the wrong claim or empty",
 "reason":"why it is wrong and how to correct it, under 35 words, or empty"}]}.
