@@ -24,6 +24,9 @@ from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 from typing import Any, Iterable, Optional
 
+# Longest reference line (citation, two spaces and URL) that fits the printable width.
+REFERENCE_WIDTH = 260
+
 # -----------------------------------------------------------------------------
 # Glyph handling (characters absent from bundled Liberation Serif / Sans TTFs)
 # -----------------------------------------------------------------------------
@@ -956,7 +959,7 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
 
     if plan.get("refs"):
         plan["refs"] = [check_complete_phrase(check_clean(r, kind=kind), "reference") for r in plan["refs"]]
-        if any(len(r) > 260 for r in plan["refs"]):
+        if any(len(r) > REFERENCE_WIDTH for r in plan["refs"]):
             raise ValueError("A reference exceeds the printable width and would be cut off.")
 
     if arith:

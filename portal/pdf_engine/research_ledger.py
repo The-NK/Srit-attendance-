@@ -281,10 +281,30 @@ def bibliography(entry):
         author = ", ".join(authors)
     title = entry["title"].rstrip(".")
     year = f" ({entry['year']})" if entry.get("year") else ""
-    citation = (f"{author}{year}. " if author else "") + title + ("" if author else year) + "."
-    if len(citation) > 240:
-        citation = title[:220].rstrip(".") + year + "."
-    return citation
+    if author:
+        return _fit_citation(f"{author}{year}. ", title, ".", entry.get("url"))
+    return _fit_citation("", title, year + ".", entry.get("url"))
+
+
+def _citation_budget(url):
+    from .quality_gate import REFERENCE_WIDTH
+
+    return min(240, REFERENCE_WIDTH - 2 - len(url or ""))
+
+
+def _fit_citation(prefix, title, suffix, url):
+    """Keep the citation and its URL within the printable reference width, shortening only the title."""
+    from .quality_gate import trim_complete
+
+    budget = _citation_budget(url)
+    if len(prefix + title + suffix) <= budget:
+        return prefix + title + suffix
+    main = re.split(r"\s*[:;]\s+", title, maxsplit=1)[0].strip()
+    if len(main) >= 12 and len(prefix + main + suffix) <= budget:
+        return prefix + main + suffix
+    if budget - len(prefix + suffix) < 40:
+        prefix = ""
+    return prefix + trim_complete(main, budget - len(prefix + suffix) - 1) + "…" + suffix
 
 
 def historical(topic, disciplines):
@@ -456,17 +476,22 @@ async def archival_sources(client, topic):
                 creator = ", ".join(map(str, creator))
             if clean_text(creator).casefold() in {"not available", "unknown", "n/a", "none"}:
                 creator = ""
+            # Catalogue records may carry an empty role note ("[translated by ]") and unspaced name parts.
+            creator = re.sub(r"\[\s*(?:translated|edited|compiled|illustrated|introduced)\s+by\s*\]", "", str(creator), flags=re.I)
+            creator = re.sub(r",(?=\S)", ", ", clean_text(creator)).strip(" ,")
             title = clean_text(doc.get("title"))
             year = doc.get("year")
-            prefix = clean_text(creator) + ". " if creator else ""
+            url = f"https://archive.org/details/{identifier}"
+            budget = _citation_budget(url)
+            prefix = creator + ". " if creator else ""
             suffix = (f" ({year})" if year else "") + ". Internet Archive."
-            if len(prefix + title + suffix) > 240:
+            if len(prefix + title + suffix) > budget:
                 # Use the complete main title when a long archival record appends a subtitle.
                 main = re.split(r"\s*[:;]\s+|(?<=[a-z])\.\s+", title, maxsplit=1)[0].strip()
                 if len(main) >= 12 and matches(main) >= required:
                     title = main
             citation = prefix + title + suffix
-            if len(citation) > 240:
+            if len(citation) > budget:
                 return None
             contemporary = bool(centuries) and start <= year_of(doc) <= end
             limitation = (
@@ -477,7 +502,7 @@ async def archival_sources(client, topic):
             )
             return dict(
                 citationText=citation,
-                url=f"https://archive.org/details/{identifier}",
+                url=url,
                 title=title,
                 authors=[clean_text(creator)] if creator else [],
                 year=year,
