@@ -1,0 +1,119 @@
+"""A missing reviewer quote is judged from the passage; a dropped citation cannot keep its figure."""
+
+from portal.pdf_engine import evidence, independent_review
+
+GLACIER = (
+    "South-facing glacier slopes lost more ice than north-facing slopes during the sampled melt season. "
+    "The survey recorded a 12 percent decline in ice thickness on the south-facing slopes."
+)
+CANAL = (
+    "Lined canal reaches lost less water than unlined reaches on the sampled clay soils. "
+    "Night closure reduced seepage on the lined reaches."
+)
+D = {"kind": "caseStudy", "input": "Glacier melt on sampled slopes", "notes": ""}
+
+
+def glacier_plan(paragraph):
+    plan = {
+        "title": "Glacier melt on sampled slopes",
+        "abstract": [],
+        "body": [
+            ["Melt", "", [["h", "Melt"], ["p", paragraph]]],
+            ["Slopes", "", [["h", "Slopes"], ["p", "Slope aspect changes the hours of direct sunlight."]]],
+            ["Conclusion", "", [["h", "Conclusion"], ["p", "Aspect changes the melt pattern of the sampled slopes."]]],
+        ],
+        "refs": ["Iyer (2018). Glacier melt and slope aspect. https://doi.org/10.1234/glacier"],
+    }
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["interpretive"],
+        "researchLedger": [{
+            "citation": 1, "title": "Glacier melt and slope aspect",
+            "url": "https://doi.org/10.1234/glacier", "authors": ["Iyer"], "year": 2018,
+            "passage": GLACIER, "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }],
+    })
+    return plan
+
+
+def _review(plan, claim, quote=""):
+    inventory = independent_review.sections(plan, D["kind"])
+    sid = next(iter(inventory))
+    block = next(iter(inventory[sid]["blocks"]))
+    review = dict(
+        verdict="pass", assessment="The cited statement is reviewed.",
+        claims=[dict(block=block, claim=claim, basis="published", citation=1, quote=quote)],
+        findings=[],
+    )
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    return independent_review._validate_reviews(
+        {"reviews": {sid: review}}, {sid: inventory[sid]}, sources, D, analysis,
+    )
+
+
+def test_missing_quote_uses_a_passage_that_states_the_claim():
+    sentence = (
+        "South-facing glacier slopes lost more ice than north-facing slopes "
+        "during the sampled melt season [1]."
+    )
+    accepted, errors = _review(glacier_plan(sentence), sentence)
+    assert not errors
+    review = accepted[next(iter(accepted))]
+    assert review["verdict"] == "pass"
+    assert "south-facing" in review["claims"][0]["quote"].casefold()
+
+
+def test_missing_quote_still_fails_a_fact_the_passage_omits():
+    sentence = "Night closure reduced glacier seepage on the sampled clay soils [1]."
+    accepted, errors = _review(glacier_plan(sentence), sentence)
+    assert not errors
+    assert accepted[next(iter(accepted))]["verdict"] == "fail"
+
+
+def test_report_aim_with_a_citation_is_a_placement_finding():
+    sentence = "This case study evaluates glacier melt and its slope outcomes [1]."
+    accepted, errors = _review(glacier_plan(sentence), sentence)
+    assert not errors
+    review = accepted[next(iter(accepted))]
+    assert review["verdict"] == "fail"
+    assert "report's own aims" in review["findings"][0]["message"]
+
+
+def test_saved_missing_quote_is_rejudged_from_the_passage():
+    sentence = (
+        "South-facing glacier slopes lost more ice than north-facing slopes "
+        "during the sampled melt season [1]."
+    )
+    plan = glacier_plan(sentence)
+    inventory = independent_review.sections(plan, D["kind"])
+    sid = next(iter(inventory))
+    block = next(iter(inventory[sid]["blocks"]))
+    saved = dict(
+        verdict="fail", assessment="The reviewer omitted the quote.",
+        claims=[dict(block=block, claim=sentence, basis="published", citation="1", quote="", supported=False)],
+        findings=[independent_review._finding(
+            inventory[sid], block, "unsupported claim", "major",
+            "The cited source passage does not establish this published claim.", sentence,
+        )],
+    )
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    refreshed = independent_review.refresh_saved_review(
+        saved, D, analysis, inventory[sid], False, sources,
+    )
+    assert refreshed["verdict"] == "pass"
+    assert refreshed["findings"] == []
+
+
+def test_repair_cannot_drop_the_citation_and_keep_the_figure():
+    sources = {"1": {"passage": GLACIER}}
+    original = "The survey recorded a 12 percent decline in ice thickness on the south-facing slopes [1]."
+    repaired = "The survey recorded a 12 percent decline in ice thickness on the south-facing slopes."
+    message = independent_review.repair_uncites_source_quantity(original, repaired, sources)
+    assert "citation [1]" in message
+    canal_sources = {"1": {"passage": CANAL}}
+    kept = independent_review.repair_uncites_source_quantity(
+        "Night closure reduced seepage on the lined reaches [1].",
+        "Night closure reduced seepage on the lined reaches [1].",
+        canal_sources,
+    )
+    assert kept == ""
