@@ -212,6 +212,13 @@ def test_repair_prompt_prefers_the_established_figure_over_a_conflicting_passage
     assert "supplied official source passage" in prompt
 
 
+def test_repair_prompt_drops_a_finding_tied_to_an_unretrieved_study():
+    prompt = " ".join(independent_review.REPAIR_PROMPT.split())
+    assert "study or authority that was not retrieved" in prompt
+    assert "only the unrecovered source reports" in prompt
+    assert "Keep only what a supplied passage states" in prompt
+
+
 def test_a_finding_attributed_to_an_unretrieved_survey_is_rejected():
     sentence = "Night closure reduced seepage by 0.6 meters on the lined reaches [1]."
     journal = {"1": {

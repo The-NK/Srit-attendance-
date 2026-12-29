@@ -183,6 +183,8 @@ supplied official source passage states for the same quantity, year, unit and me
 official passage states that figure, remove the figure. Do not copy an established value from the finding into
 the report. A national or official figure taken from a preprint, abstract or other secondary passage must also
 be removed unless a supplied official source passage states that same figure.
+When a finding says a claim is attributed to a study or authority that was not retrieved, remove that
+study or authority and any figure that only the unrecovered source reports. Keep only what a supplied passage states.
 A "technical error" finding is resolved only by changing what the statement asserts; rewording its attribution
 or adding a hedge leaves it wrong. Source passages may lose fraction bars, roots and exponents in extraction, so
 if the supplied material does not establish the correct formula or value, remove that formula or value and
