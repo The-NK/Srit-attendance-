@@ -437,3 +437,13 @@ def test_range_open_at_zero_still_bounds_an_input():
         return {"results": [dict(symbol="s", low=0, high=20, basis="Code limit.")]}
     assert "accepted range" in asyncio.run(av.range_issue(spec, "Slab", call))
     assert rx.clean_authors(["National Institute of Botany"]) == ["National Institute of Botany"]
+
+
+def test_unitless_table_values_need_evidence():
+    rows = [["Crop", "Coefficient"], ["Rice", "1.35"], ["Maize", "0.62"]]
+    src = {"1": {"passage": "The coefficient for rice is 1.35."}}
+    assert pr.unsupported_cells(rows, {}, src, None) == ["0.62"]
+    assert not pr.unsupported_cells(rows, {"notes": "maize 0.62"}, src, None)
+    assert not pr.unsupported_cells([["Step", "Count"], ["A", "3"]], {}, src, None)
+    extra = {"verifiedResults": [1], "variedCases": False}
+    assert not pr._in_scope("overclaim", "H", extra, "Calculations indicate that the pump meets its pressure limit.")

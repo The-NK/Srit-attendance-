@@ -390,6 +390,37 @@ def sentence_issue(sentence, sources, analysis):
     return None
 
 
+_BARE_DECIMAL = re.compile(r"^\s*[~≈<>≤≥]?\s*[-−]?(\d*\.\d+)\s*$")
+_ANY_NUMBER = re.compile(r"(?<![\w.])\d*\.?\d+(?:[eE][-+]?\d+)?")
+
+
+def _numbers(text):
+    out = set()
+    for token in _ANY_NUMBER.findall(re.sub(r"(?<=\d),(?=\d{3})", "", str(text or ""))):
+        out.add(float(token))
+    return out
+
+
+def unsupported_cells(rows, d, sources, analysis):
+    """Unitless decimal values in a table that neither the notes, the sources nor the analysis supply."""
+    cells = [(str(c), m[1]) for row in (rows or [])[1:] for c in row[1:] for m in [_BARE_DECIMAL.match(str(c))] if m]
+    if not cells:
+        return []
+    known = _numbers(f"{d.get('input', '')} {d.get('notes', '')}")
+    for source in (sources or {}).values():
+        known |= _numbers(source.get("passage"))
+    if isinstance(analysis, dict):
+        known |= _numbers(analysis_chain.evidence_text(analysis))
+        known |= {abs(float(r["value"])) for r in (analysis.get("inputs") or []) + (analysis.get("steps") or [])
+                  if isinstance(r.get("value"), (int, float))}
+    out = []
+    for cell, token in cells:
+        value, half = float(token), 0.5 * 10 ** -len(token.split(".")[1]) + 1e-12
+        if not any(abs(k - value) <= half for k in known):
+            out.append(cell.strip())
+    return out
+
+
 def findings(plan, d, inventory, sources, analysis, protected):
     from .independent_review import _finding, _locate, _text
 
@@ -406,6 +437,13 @@ def findings(plan, d, inventory, sources, analysis, protected):
                     out.append(_finding(section, key, "unsupported calculation", "major",
                                         "This table presents a parametric or sensitivity study, but the verified "
                                         "analysis evaluates a single case. Replace that row with what was analysed.", text))
+            if block[0] == "table" and key not in protected:
+                loose = unsupported_cells(block[1], d, sources, analysis)
+                if loose:
+                    out.append(_finding(section, key, "unsupported quantity", "major",
+                                        f"No source, note or verified calculation supplies the table values "
+                                        f"{', '.join(loose[:4])}. Remove these values and describe the entries "
+                                        "qualitatively.", _text(block)))
             if block[0] != "p":
                 continue
             text = str(block[1])
@@ -439,6 +477,12 @@ _OWN_WORK = re.compile(
     r"found|find|prove|assess|evaluat|examin|investigat|measur|quantif|explor|analy[sz]|determin|identif)\w*", re.I)
 
 
+_VARIATION = re.compile(
+    r"sensitiv|vari(?:es|ed|ation|ations|ing|y)\b|chang|effect|influenc|impact|affect|depend|increas|decreas|reduc|"
+    r"rais|lower|grow|rise|fall|scal|paramet|trade|compar|relationship|correlat|proportion|more|less|higher|greater|"
+    r"smaller|larger|doubl|halv|\bas\b|\bhow\b|\bwhen\b|dominat|govern|driv|control|most|least|trend|sweep", re.I)
+
+
 def _in_scope(reason, heading, extra, excerpt=""):
     """Only the four defined defects count, and each only where it can occur."""
     kind = re.search(r"off[- ]?role|dangling|disjoint|overclaim", reason, re.I)
@@ -449,7 +493,8 @@ def _in_scope(reason, heading, extra, excerpt=""):
         return bool(re.search(r"benefit|advantage|limitation|challenge|drawback|merit", heading, re.I))
     if kind == "overclaim":
         # A relationship read off a formula is theory; only a finding credited to this work overclaims.
-        return "verifiedResults" in extra and not extra.get("variedCases") and bool(_OWN_WORK.search(excerpt))
+        return "verifiedResults" in extra and not extra.get("variedCases") and bool(_OWN_WORK.search(excerpt)) \
+            and bool(_VARIATION.search(excerpt))
     return True
 
 

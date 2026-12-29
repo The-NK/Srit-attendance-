@@ -973,6 +973,11 @@ def _drop_code_echo(page: Any) -> Any:
             sec = dict(sec, paragraphs=[
                 para for para in sec["paragraphs"] if listing not in " ".join(str(para).split())
             ])
+        equation = re.sub(r"\s+", "", str(sec.get("equation") or "")) if isinstance(sec, dict) else ""
+        if equation and isinstance(sec.get("paragraphs"), list):
+            kept = [para for para in sec["paragraphs"] if re.sub(r"\s+", "", str(para)).rstrip(".") != equation]
+            if kept:
+                sec = dict(sec, paragraphs=kept)
         sections.append(sec)
     return dict(page, sections=sections)
 
@@ -1459,7 +1464,8 @@ def _coerce_paragraph_list(
     for item in items:
         cleaned = clean_soft(item, "", kind=kind, strip_abstract_cits=strip_abstract_cits)
         txt = cleaned if strip_abstract_cits else _sanitize_citations(cleaned, max_src)
-        if txt:
+        # A placeholder such as "..." copied from the response template is not a paragraph.
+        if txt and re.search(r"\w", txt):
             out.append(txt)
     if not out and fallback:
         cleaned = clean_soft(fallback, fallback, kind=kind, strip_abstract_cits=strip_abstract_cits)

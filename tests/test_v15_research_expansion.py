@@ -257,3 +257,43 @@ def test_technical_verification_is_not_an_approval():
     assert not evidence._APPROVAL.search("Estimates must be verified by experiment.")
     for text in ("Verified by the guide.", "This was verified by Kumar.", "Approved by the board."):
         assert evidence._APPROVAL.search(text)
+
+
+def test_open_copies_are_found_behind_an_egress_proxy():
+    assert rx._reachable("198.18.4.2", "www.mdpi.com") and rx._reachable("8.8.8.8", "repo.example.edu")
+    assert not rx._reachable("198.18.4.2", "repo.example.edu") and not rx._reachable("10.0.0.1", "www.mdpi.com")
+    assert not rx._readable("Comparison of the sanitation outcomes The sanitation budget of councils was small.")
+    assert not rx._readable("Better financing is an important way to solve this problem in the towns.")
+    whole = abstract("latrines")
+    assert rx._tidy(whole + " After the reform,") == whole
+    asked = []
+
+    def lookup(request):
+        asked.append(str(request.url))
+        if "openalex" in str(request.url):
+            return httpx.Response(200, json={"locations": [{"is_oa": True, "pdf_url": "https://www.mdpi.com/x.pdf"}]})
+        return httpx.Response(404)
+
+    async def go():
+        async def download(client, url):
+            asked.append(url)
+            return b""
+        with patch.object(rx, "_download", download):
+            async with httpx.AsyncClient(transport=httpx.MockTransport(lookup)) as client:
+                return await rx._full_text(client, dict(doi="10.1234/b", title="T"))
+    assert asyncio.run(go()) == "" and asked[-1] == "https://www.mdpi.com/x.pdf"
+
+
+def test_placeholder_and_echoed_paragraphs_are_dropped():
+    from portal.pdf_engine import planner
+
+    assert planner._coerce_paragraph_list(["Water flows downhill.", "...", "."], 3) == ["Water flows downhill."]
+    page = {"sections": [{"paragraphs": ["Flow follows the head.", "Q = A v"], "equation": "Q = A v"}]}
+    assert planner._drop_code_echo(page)["sections"][0]["paragraphs"] == ["Flow follows the head."]
+
+
+def test_excerpts_for_computed_reports_favour_principles():
+    text = ("Introduction The sanitation reform in Ghana depends on steady municipal revenue from urban households. "
+            "The sanitation samples were collected from urban drains in the towns of Ghana by inspectors.")
+    out = rx.select_excerpts(text, TOPIC, quantitative=True)
+    assert out.startswith("The sanitation reform") and "collected" not in out

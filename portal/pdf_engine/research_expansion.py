@@ -55,7 +55,8 @@ ask about, concerns another field, country or period, proposes a future successo
 A text that only announces what a paper examines and reports no finding or principle is peripheral.
 A laboratory, animal or clinical study is peripheral to a social, economic or historical topic.
 credible: false for fringe or pseudoscientific work, promotional text, a paper in a venue unrelated to its
-subject, or an incoherent compilation of figures from other bodies. Peer review is not required.
+subject, an incoherent compilation of figures from other bodies, or text so garbled that its findings are
+unclear. Peer review is not required.
 aspect: two to four words naming what the source contributes, so that different aspects can be chosen.
 Return {"results":[{"id":"ID","fit":"core|supporting|peripheral","credible":true or false,"aspect":"...",
 "reason":"under 20 words"}]} with one result for every candidate."""
@@ -114,7 +115,13 @@ def _tidy(text, abstract=True):
     text = re.sub(r"\s*\((?:see\s+)?(?:e\.g\.,?\s*)?[A-Z][^()]{0,80}?(?:19|20)\d\d[a-z]?\)", "", text)
     text = re.sub(r"https?://\S+", "", text)
     text = re.sub(r"\bSource \[\d+\]", "Source", text)
-    return " ".join(text.split())
+    text = " ".join(text.split())
+    if abstract and text and not re.search(r"[.!?)\"”’']$", text):
+        # Registries sometimes cut an abstract mid-sentence.
+        end = max(text.rfind(". "), text.rfind("? "), text.rfind("! "))
+        if end > 300:
+            text = text[:end + 1]
+    return text
 
 
 def _cut(text, limit):
@@ -135,7 +142,9 @@ _BOILERPLATE = re.compile(
     r"this study|present study|current study|above|below|following|aforementioned|previous|former|latter|"
     r"future (?:work|research|studies|directions?)|further contributing|additionally|moreover|furthermore)\b"
     r"|\b[A-Z][a-z]+ and [A-Z][a-z]+ (?:developed|proposed|found|studied|investigated|reported|showed|used)\b"
-    r"|\s:\s"
+    r"|\s:\s|\b(?:this|that|these|those|such) (?:problems?|issues?|methods?|approach(?:es)?|schemes?|results?|"
+    r"findings?|techniques?|models?|phenomen\w+)\b|\b(?:charts?|graphs?|plots?|shown|illustrated|depicted|"
+    r"respectively|have been provided|same manner|the specimens?|the samples?)\b|(?-i:\b[a-z],[a-z]\b)|\d \d\)"
     r"|\b(?:we|our|us|i|my)\b|[=<>{}|\\@^~_\[\]*]|\b(?:19|20)\d\d[a-z]?\)|\b[A-Z][a-z]?\.\s",
     re.I,
 )
@@ -149,11 +158,16 @@ def _readable(sentence):
         return False
     if re.match(r"(?:However|Moreover|Furthermore|Thus|Hence|Therefore|Also|It|Its|They|Their|This|These|Those|"
                 r"Such|He|His|She|Her|Here|In addition|Additionally|Consequently|Similarly|Instead|Then|But|And|"
-                r"For (?:example|instance)|As a result|On the other|Overall|Finally|First|Second|Third)\b", sentence):
+                r"For (?:example|instance)|As a result|On the other|Overall|Finally|First|Second|Third|Meanwhile|"
+                r"Additionally|Similarly|Likewise|Moreover|Furthermore|In contrast|Conversely|Nonetheless|"
+                r"Nevertheless|Concerning|Regarding|Accordingly|Subsequently|Next|Lastly)\b", sentence):
         return False
     if sum(ch.isalpha() or ch == " " for ch in sentence) / len(sentence) < 0.92:
         return False
     if any(ord(ch) > 0x17F and ch not in "–—‘’“”" for ch in sentence):
+        return False
+    # A heading run into the sentence that follows it.
+    if re.search(r"[a-z]{3} (?:The|This|In|It|We|As|When|For|To) [a-z]", sentence):
         return False
     if sum(w[:1].isupper() for w in words) > len(words) * 0.4 or re.search(
         r"\w-\s|\s-\w|\b\w{22,}\b|\b(?:fy|tion|tions|ment|ments|ing|ity|ies|ly|ed|ous|ance|ence)\b", sentence
@@ -170,7 +184,12 @@ def select_excerpts(text, focus, known="", limit=2400, quantitative=False):
     seen = [_stems(s) for s in _split(known)]
     rows = []
     for i, sentence in enumerate(_split(_tidy(text, abstract=False))):
+        sentence = re.sub(r"^(?:Introduction|Conclusions?|Discussion|Background|Summary|Overview|Abstract)\s+(?=[A-Z])",
+                          "", sentence)
         if not _readable(sentence):
+            continue
+        # A calculation-led report needs general principles from the literature, not another study's procedure.
+        if quantitative and re.search(r"\b(?:was|were|had been|has been|have been)\b", sentence):
             continue
         numbers = [n for n in re.findall(r"\d+", sentence) if not re.fullmatch(r"1[5-9]\d\d|20\d\d", n)]
         if numbers and (not quantitative or quantities(sentence) or len(numbers) > 2):
@@ -208,7 +227,20 @@ FULL_TEXT_HOSTS = (
     "nber.org", "oar.icrisat.org", "krishi.icar.gov.in", "epubs.icar.org.in", "cgspace.cgiar.org",
     "openknowledge.fao.org", "iris.who.int", "journals.openedition.org", "doaj.org",
     "journals.sagepub.com", "onlinelibrary.wiley.com", "tandfonline.com",
+    "ieeexplore.ieee.org", "arxiv.org", "hrcak.srce.hr", "sciendo.com", "journals.vilniustech.lt",
 )
+# Publishers whose Crossref links lead to openly readable articles.
+_OPEN_PUBLISHERS = ("mdpi.com", "frontiersin.org", "plos.org", "iopscience.iop.org", "copernicus.org",
+                    "biomedcentral.com", "cogitatiopress.com", "hrcak.srce.hr", "sciendo.com",
+                    "journals.vilniustech.lt", "e3s-conferences.org", "matec-conferences.org",
+                    "epj-conferences.org", "shs-conferences.org", "aclanthology.org")
+# Egress proxies that intercept DNS answer from this benchmarking range. Only the fixed publisher list may use it.
+_PROXY_RANGE = ipaddress.ip_network("198.18.0.0/15")
+
+
+def _listed(host, hosts=FULL_TEXT_HOSTS):
+    host = (host or "").lower()
+    return any(host == h or host.endswith("." + h) for h in hosts)
 # Institutional repositories of universities.
 _ACADEMIC_HOST = re.compile(r"\.(?:edu|ac\.(?:uk|in|jp|nz|za|kr|at|il|ir|th|bd)|edu\.(?:au|in|cn|sg|my|pk|br|mx|tr|eg|ng))$")
 
@@ -221,7 +253,12 @@ def allowed_host(url):
             return False
     except ValueError:
         return False
-    return any(host == h or host.endswith("." + h) for h in FULL_TEXT_HOSTS) or bool(_ACADEMIC_HOST.search(host))
+    return _listed(host) or bool(_ACADEMIC_HOST.search(host))
+
+
+def _reachable(address, host):
+    ip = ipaddress.ip_address(address.split("%")[0])
+    return ip.is_global or (ip.version == 4 and ip in _PROXY_RANGE and _listed(host))
 
 
 async def _public(url):
@@ -229,7 +266,7 @@ async def _public(url):
     host = urlparse(url).hostname
     try:
         found = await asyncio.get_running_loop().getaddrinfo(host, 443, type=socket.SOCK_STREAM)
-        return bool(found) and all(ipaddress.ip_address(row[4][0].split("%")[0]).is_global for row in found)
+        return bool(found) and all(_reachable(row[4][0], host) for row in found)
     except (OSError, ValueError, UnicodeError):
         return False
 
@@ -311,6 +348,18 @@ async def _full_text(client, candidate):
             except _ERRORS:
                 continue
     link = candidate.get("pdf") or ""
+    if not link and _DOI.fullmatch(doi):
+        # A single-record lookup is free and often names an open copy that the search result omitted.
+        try:
+            r = await client.get(f"https://api.openalex.org/works/doi:{quote(doi, safe='/')}",
+                                 params={"select": "best_oa_location,locations"}, timeout=5)
+            if r.status_code == 200:
+                row = r.json()
+                links = [row.get("best_oa_location") or {}] + list(row.get("locations") or [])
+                link = next((str(x.get("pdf_url")) for x in links
+                             if x.get("is_oa") and allowed_host(x.get("pdf_url"))), "")
+        except _ERRORS:
+            pass
     if link:
         try:
             data = await _download(client, link)
@@ -369,8 +418,9 @@ async def _crossref(client, query):
     r.raise_for_status()
     rows = []
     for x in r.json()["message"]["items"]:
-        pdf = next((str(l.get("URL")) for l in x.get("link") or []
-                    if allowed_host(l.get("URL")) and "pdf" in str(l.get("content-type"))), "")
+        pdf = next((str(l.get("URL")) for l in x.get("link") or [] if allowed_host(l.get("URL"))
+                    and _listed(urlparse(l["URL"]).hostname, _OPEN_PUBLISHERS)
+                    and ("pdf" in str(l.get("content-type")) or re.search(r"[./]pdf$", l["URL"]))), "")
         rows.append(_make(x.get("DOI"), (x.get("title") or [""])[0], x.get("abstract"), year=ledger._year(x),
                           cited=int(x.get("is-referenced-by-count") or 0), pdf=pdf, open=bool(pdf),
                           venue=clean_text((x.get("container-title") or [""])[0])))
@@ -788,7 +838,7 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
             entry.update(passage=abstract, evidenceScope="abstract only", fit=c["fit"],
                          title=entry["title"].strip(" *∗"),
                          limitation="Only the abstract is available. Do not infer methods, measurements or findings absent from it.")
-            room = max(1200, per_source - len(abstract) // 2)
+            room = max(1200, per_source - len(abstract) // 2) if need["qualitative"] else 1000
             try:
                 text = await asyncio.wait_for(_full_text(client, c), 14)
             except asyncio.TimeoutError:
