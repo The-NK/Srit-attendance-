@@ -319,7 +319,10 @@ def official_issue(sentence, sources):
 
     for n in dict.fromkeys(citation_numbers(sentence, sources)):
         if _is_official(sources.get(n)):
-            return official_match(sentence, sources[n])[1]
+            rows, problem = official_match(sentence, sources[n])
+            if rows and not _names_place(sentence, rows[0]["place"]):
+                return f"This official value describes {rows[0]['place']}. Name {rows[0]['place']} in the same sentence."
+            return problem
     return ""
 
 
@@ -332,7 +335,11 @@ def verified_official(sentence, sources):
     rows, problem = official_match(sentence, sources[cited[0]])
     if not rows or problem or re.search(r"\b(?:times|fold|doubl\w*|tripl\w*)\b", sentence, re.I):
         return False
-    place = rows[0]["place"].split(",")[0].casefold()
+    return _names_place(sentence, rows[0]["place"])
+
+
+def _names_place(sentence, place):
+    place = place.split(",")[0].casefold()
     return place in sentence.casefold() or (place == "the world" and bool(re.search(r"world|global", sentence, re.I)))
 
 
@@ -528,6 +535,33 @@ def with_terms(rows, sources, topic):
     return [dict(m, keepTerms=keep_terms(m["statement"], sources.get(m["citation"].strip("[]")), topic)) for m in rows]
 
 
+_NEGATIVE = re.compile(
+    r"\b(?:degrad\w*|pollut\w*|deplet\w*|damage\w*|harm\w*|adverse\w*|negative\w*|toxic\w*|debt\w*|indebted\w*|"
+    r"crisis|crises|loss(?:es)?|declin\w*|deteriorat\w*|contaminat\w*|erosion|stagnat\w*|diminish\w*|drawback\w*|"
+    r"disadvantage\w*|fail\w*|vulnerab\w*|threat\w*|hazard\w*|inequalit\w*|exploit\w*|suffer\w*|suicid\w*|"
+    r"disease\w*|salin\w*|scarcit\w*|shortage\w*|unemploy\w*|poverty|risks?)\b", re.I)
+_POSITIVE = re.compile(
+    r"\b(?:gain\w*|benefit\w*|advantag\w*|improv\w*|success\w*|surplus|growth|grew|boost\w*|enhanc\w*|"
+    r"favou?rabl\w*|saving\w*|cost-saving|efficien\w*|opportunit\w*|prosper\w*|breakthrough|progress|"
+    r"higher (?:yield|income|output|productiv)\w*|increas\w* (?:\w+ )?(?:yield|income|output|productiv)\w*)\b", re.I)
+
+
+def suits(heading, statement):
+    """Whether a source statement can serve a section headed as benefits or as limitations."""
+    if _is_official_text(statement):
+        return True
+    bad, good = len(_NEGATIVE.findall(statement)), len(_POSITIVE.findall(statement))
+    if _ROLE_BENEFIT.match(str(heading or "")):
+        return bad <= good
+    if _ROLE_LIMIT.match(str(heading or "")):
+        return good <= bad
+    return True
+
+
+def _is_official_text(statement):
+    return bool(_OFFICIAL_ROW.match(str(statement or "")))
+
+
 def _support_hint(sentence, n, source, topic):
     from .independent_review import _overlap
 
@@ -563,7 +597,11 @@ def material_for(plan, key, heading, text, sources, pool, must=(), taken=(), wid
             and m["statement"] not in taken]
     rows.sort(key=lambda m: (m["citation"].strip("[]") not in must, -len(own & set(concept_tokens(m["statement"])))))
     lead = [m for n in must for m in rows if m["citation"] == f"[{n}]"][:2 * len(must)]
-    return (own_rows + lead + [m for m in rows if m not in lead][:3])[:10]
+    own_rows = [m for m in own_rows if suits(heading, m["statement"])]
+    fitting = [m for m in rows if suits(heading, m["statement"])]
+    lead = [m for m in lead if m in fitting] or lead
+    fitting.sort(key=lambda m: len(m["statement"].split()) > 40)
+    return (own_rows + lead + [m for m in fitting if m not in lead][:3])[:10]
 
 
 _SPELLED_NUMBER = re.compile(
@@ -644,7 +682,7 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
         if _is_official(source):
             pool += official_material(n, source)
     topic = d.get("input", "")
-    requests, meta, taken, flagged = {}, {}, set(), {}
+    requests, meta, taken, flagged, held = {}, {}, set(), {}, set()
     for key, rows in targets.items():
         group, index = _locate(plan, key)
         if group[index][0] != "p" or key not in owner:
@@ -663,10 +701,12 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
         taken |= {m["statement"] for m in local}
         if not summary and not key.startswith("0."):
             # Keep the last citation of a source, or the reference would be left uncited.
-            others = {n for k, body in prose.items() if k != key for n in citation_numbers(body, sources)}
+            # Other paragraphs under repair may drop the same source, so one of them keeps it.
+            others = held | {n for k, body in prose.items() if k not in targets for n in citation_numbers(body, sources)}
             for n in dict.fromkeys(citation_numbers(text, sources)):
                 if n not in others and n not in must and any(m["citation"] == f"[{n}]" for m in local):
                     must.append(n)
+        held |= set(must)
         change = [s for f in rows if (s := _flagged_sentence(text, f)) and s not in gone
                   and f["category"] != "missing analysis"]
         local = with_terms(local, sources, topic)
@@ -826,10 +866,13 @@ def allocate(prewriting, research):
     for _ in range(4):
         for s in sections:
             wanted = set(concept_tokens(f"{s.get('heading')} {s.get('objective')} {s.get('example')}"))
-            options = [m for m in left if int(m["citation"].strip("[]")) in s["sources"]]
+            role = next((h for h in (s.get("requirement"), s.get("heading")) if h and (
+                _ROLE_BENEFIT.match(h) or _ROLE_LIMIT.match(h))), "")
+            options = [m for m in left if int(m["citation"].strip("[]")) in s["sources"] and suits(role, m["statement"])]
             if not options:
                 continue
-            pick = max(options, key=lambda m: len(wanted & set(concept_tokens(m["statement"]))))
+            pick = max(options, key=lambda m: len(wanted & set(concept_tokens(m["statement"])))
+                       - (2 if len(m["statement"].split()) > 40 else 0))
             left.remove(pick)
             terms = keep_terms(pick["statement"], sources[pick["citation"].strip("[]")], "")
             given[s["id"]].append(f"{pick['statement']} {pick['citation']} (keep terms: {', '.join(terms)})")

@@ -1975,6 +1975,11 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     raise ValueError("finding has no explanation")
                 if not isinstance(proof, str) or not proof.strip():
                     raise ValueError("finding has no evidence")
+                if re.fullmatch(r"\s*\[?\d+\.\d+#\d+\]?\s*", proof):
+                    # A statement identifier given as evidence names that statement.
+                    named = _statement_index(section).get(proof.strip(" []"))
+                    if named and named["block"] == block:
+                        proof = named["text"]
                 if _retracted(message):
                     raise ValueError(
                         f"the finding for {block} concludes that the statement is correct; "
@@ -3756,6 +3761,7 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
             local = [] if reasoning_only else [
                 m for m in material
                 if (m["citation"].strip("[]") in scope if scope else own & set(concept_tokens(m["statement"])))
+                and not (coherent and not paragraph_repair.suits(heading, m["statement"]))
             ]
             local.sort(key=lambda m: -len(own & set(concept_tokens(m["statement"]))))
             request[key] = dict(

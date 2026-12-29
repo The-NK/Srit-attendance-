@@ -356,3 +356,28 @@ def test_assumed_property_outside_accepted_range_is_rejected():
         return {"sound": True}
     assert "accepted range" in asyncio.run(av.check(spec, "Pump", call))["issue"]
     assert not asyncio.run(av.check(spec, "Pump", call, "efficiency 1.8"))["issue"]
+
+
+def test_evidence_suits_the_section_role_and_names_its_place():
+    assert not pr.suits("Advantages", "Pollution and soil degradation harmed farms.")
+    assert pr.suits("Advantages", "Yields grew and incomes improved.")
+    assert not pr.suits("Limitations", "Yields grew and incomes improved.")
+    assert "Peru" in pr.official_issue("In 1990, forest area was 60.5% of land area [1].", official())
+
+
+def test_one_of_two_repaired_paragraphs_keeps_the_last_citation():
+    plan = plan_for(COPIED)
+    plan["body"][0][2].append(["p", COPIED])
+    inv = review.sections(plan, "caseStudy")
+    targets = {}
+    for f in pr.findings(plan, D, inv, sources(), None, set()):
+        targets.setdefault(f["block"], []).append(f)
+    seen = {}
+
+    async def call(prompt, payload):
+        if prompt == pr.REWRITE_PROMPT:
+            seen.update(payload["paragraphs"])
+            return {"changes": {k: REWORDED for k in payload["paragraphs"]}}
+        return answer(payload)
+    asyncio.run(pr.rewrite(plan, D, call, targets, sources(), None, set(), [], inv))
+    assert [r.get("mustCite") for r in seen.values()] == [["[1]"], None]

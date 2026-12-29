@@ -554,8 +554,11 @@ _CONDITIONAL = re.compile(
     r"\b(?:if|would|could|should|may|might|proposed|will|whether|no|not|never|without)\b", re.I
 )
 _APPROVAL = re.compile(
-    r"\b(?:approved|certified|signed|endorsed|verified)\s+by\s+(?:the\s+)?"
+    r"\b(?:approved|certified|signed|endorsed)\s+by\s+(?:the\s+)?"
     r"(?:dr\.?|prof\.?|professor|faculty|guide|hod|head|principal|coordinator|supervisor|[A-Z][a-z]+)"
+    # "verified by experiment" is ordinary technical prose; only a person or official role is an approval.
+    r"|\bverified\s+by\s+(?:the\s+|my\s+|our\s+)?(?:dr\.?|prof\.?|professor|faculty|guide|hod|head|principal|"
+    r"coordinator|supervisor|examiner|mentor|lecturer|instructor|teacher|dean|director|(?-i:[A-Z][a-z]+))"
     r"|\b(?:faculty|project|internal|external)\s+(?:guide|supervisor|coordinator|examiner)\s*"
     r"(?::|is|was)\s*(?:dr\.?|prof\.?|[A-Z][a-z]+)"
     r"|\b(?:digitally signed|signature verified|signed and approved)\b",

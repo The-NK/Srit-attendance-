@@ -241,3 +241,19 @@ def test_entities_units_and_agreement_are_cleaned():
     assert " was " in rx.statistic_sentences("Peru", "Access to electricity (% of population)", [(1990, 20), (2000, 30)])[0]
     assert rx.allowed_host("https://repository.example.edu/a.pdf") and not rx.allowed_host("https://example.com/a.pdf")
     assert not asyncio.run(rx._public("https://127.0.0.1/a.pdf"))
+
+
+def test_rejected_sources_and_stray_excerpts_stay_out():
+    rx._catalog.clear()
+
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return await rx.expand(D, record(), ["interpretive"], model, client, rejected=["https://doi.org/10.1234/a"])
+    assert not any(e["doi"] == "10.1234/a" for e in asyncio.run(go())["entries"])
+    assert not rx._readable("Mensah and Owusu developed a new model of sanitation finance for the coastal towns.")
+
+
+def test_technical_verification_is_not_an_approval():
+    assert not evidence._APPROVAL.search("Estimates must be verified by experiment.")
+    for text in ("Verified by the guide.", "This was verified by Kumar.", "Approved by the board."):
+        assert evidence._APPROVAL.search(text)

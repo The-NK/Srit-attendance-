@@ -2131,10 +2131,15 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         from . import research_expansion
 
         if research_expansion.applicable(research_record):
+            from . import checkpoints as saved_work
+
             _emit("Step 1/4: Screening and deepening the research evidence…", 13)
+            holder = saved_work.current.get()
+            rejected = (holder.get("rejected-sources") if holder is not None else None) or []
             research_record = await stage(
                 f"expanded-research-v{research_expansion.VERSION}:" + digest((raw, research_record)),
                 research_expansion.expand, d, research_record, initial_kinds, _cached_call,
+                **({"rejected": rejected} if rejected else {}),
             )
         src = [tuple(s) for s in research_record["sources"]]
         facts = research_record["reading"]

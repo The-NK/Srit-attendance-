@@ -1807,6 +1807,8 @@ async def _render_impl(
                             research_expansion.adoption_issue, saved_plan, held, d, adoption_call,
                         )
                         stale_adoption = verdict.get("issue", "")
+                        if verdict.get("rejected"):
+                            job.put("rejected-sources", verdict["rejected"])
                     try:
                         from .pdf_engine import evidence as saved_evidence
 

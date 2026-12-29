@@ -24,7 +24,7 @@ from .research import _centuries, _stem, canonical_topic, clean_text, fallback_p
 
 logger = logging.getLogger(__name__)
 
-VERSION = 2
+VERSION = 3
 MAX_SOURCES = 5
 OFFICIAL_TYPE = "official statistics"
 _ERRORS = (httpx.HTTPError, httpx.InvalidURL, ValueError, KeyError, TypeError, IndexError, AttributeError,
@@ -132,7 +132,10 @@ _BOILERPLATE = re.compile(
     r"\b(?:et al|fig|figs|figure|figures \d|table|eq|eqn|doi|issn|isbn|e-?mail|licen[cs]e|creative commons|"
     r"acknowledg\w*|funding|conflicts? of interest|competing interests?|corresponding author|received|accepted|"
     r"published|all rights|supplementary|appendix|paper|article|section|chapter|ibid|pp|vol|authors?|"
-    r"this study|present study|current study|above|below|following|aforementioned|previous|former|latter)\b"
+    r"this study|present study|current study|above|below|following|aforementioned|previous|former|latter|"
+    r"future (?:work|research|studies|directions?)|further contributing|additionally|moreover|furthermore)\b"
+    r"|\b[A-Z][a-z]+ and [A-Z][a-z]+ (?:developed|proposed|found|studied|investigated|reported|showed|used)\b"
+    r"|\s:\s"
     r"|\b(?:we|our|us|i|my)\b|[=<>{}|\\@^~_\[\]*]|\b(?:19|20)\d\d[a-z]?\)|\b[A-Z][a-z]?\.\s",
     re.I,
 )
@@ -417,6 +420,8 @@ async def gather_candidates(client, queries, topic):
     core = " ".join(terms(canonical_topic(topic))[:4])
     if core and core.casefold() != queries[0].casefold():
         jobs.append((_europepmc, core))
+    # Reviews and overviews carry the general principles a report needs.
+    jobs.append((_crossref, f"review of {queries[0]}"))
     results = await asyncio.gather(*(asyncio.wait_for(fn(client, q), 14) for fn, q in jobs), return_exceptions=True)
     requested = _centuries(topic)
     lists = [(q, sorted(r, key=lambda c: -rank(c, f"{q} {topic}")))
@@ -425,7 +430,7 @@ async def gather_candidates(client, queries, topic):
     if lists and isinstance(results[0], list):
         lists.insert(1, lists[0])
     # Take turns across facets so that one aspect does not fill the pool.
-    for _ in range(12):
+    for _ in range(14):
         for _, rows in lists:
             while rows and (rows[0]["doi"] in seen or re.sub(r"\W+", "", rows[0]["title"].casefold()) in seen):
                 rows.pop(0)
@@ -439,7 +444,7 @@ async def gather_candidates(client, queries, topic):
                     continue
                 seen |= {c["doi"], key}
                 pool.append(c)
-    return pool[:16]
+    return pool[:20]
 
 
 # ---------------------------------------------------------------- official statistics
@@ -637,7 +642,7 @@ def _fallback(original, need, status):
     return dict(original, expansion=VERSION, evidenceBudget=dict(need, status=status))
 
 
-async def expand(d, record, disciplines, call, client=None):
+async def expand(d, record, disciplines, call, client=None, rejected=()):
     """Return a screened and deepened research record, or the original, marked, when nothing better exists."""
     topic = str(d.get("input") or "")
     need = budget(d, disciplines)
@@ -672,6 +677,11 @@ async def expand(d, record, disciplines, call, client=None):
         pool = await gather_candidates(client, queries, topic)
         if not pool:
             return _fallback(original, need, "unavailable")
+        # Sources already judged peripheral for this topic stay out.
+        pool = [c for c in pool if c["url"] not in rejected]
+        others = [e for e in others if e.get("url") not in rejected]
+        if not pool:
+            return _fallback(original, need, "insufficient")
         known = {c["doi"]: c for c in pool}
         for e in others:
             doi = str(e.get("doi") or "").lower()
@@ -749,7 +759,8 @@ async def expand(d, record, disciplines, call, client=None):
                 entry = await ledger.verify_source(client, 0, c["title"], c["url"], dict(passage=c["abstract"]), topic, [])
             if entry.get("metadataStatus") != "verified" or entry.get("periodMismatch") or not entry.get("passage"):
                 return None
-            entry["authors"] = [a for a in entry.get("authors") or [] if len(re.sub(r"[^A-Za-z]", "", a)) > 1]
+            entry["authors"] = [a for a in entry.get("authors") or [] if len(re.sub(r"[^A-Za-z]", "", a)) > 1
+                                and not re.search(r"[«»\"]|\b(?:Ltd|LLC|GmbH|Inc|ZAO|OAO)\b", a)]
             if not entry["authors"] and not c.get("entry"):
                 return None
             registered = _tidy(entry["passage"])
@@ -813,7 +824,8 @@ def saved_issue(contract, pending):
     """A draft that kept failing review on evidence gathered before expansion is researched again."""
     if not enabled() or not isinstance(contract, dict) or contract.get("researchExpansion") == VERSION:
         return ""
-    if isinstance(pending, dict) and pending.get("findings") and int(pending.get("failedRuns") or 0) >= 1:
+    if isinstance(pending, dict) and pending.get("findings") and (
+            int(pending.get("failedRuns") or 0) >= 1 or contract.get("researchExpansion")):
         return "The saved draft repeatedly failed review on evidence gathered before expanded research."
     return ""
 
@@ -838,7 +850,9 @@ async def adoption_issue(plan, contract, d, call):
         verdicts = [r for r in answer["results"] if isinstance(r, dict) and str(r.get("id")) in ids]
         weak = [r for r in verdicts if str(r.get("fit")).lower() == "peripheral" or r.get("credible") is False]
         if weak:
-            return dict(issue="The saved draft relies on sources that are peripheral to the topic.")
+            gone = {str(r.get("id")) for r in weak}
+            return dict(issue="The saved draft relies on sources that are peripheral to the topic.",
+                        rejected=[e["url"] for e in rows if str(e["citation"]) in gone])
     spec = contract.get("analysisSpec")
     if isinstance(spec, dict) and spec.get("type") == "chain":
         return await analysis_validity.check(spec, topic, call, str(d.get("notes") or ""))
