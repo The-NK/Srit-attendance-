@@ -100,6 +100,8 @@ SPECS = (
     Spec("nscale", ("NSCALE",), "https://inference.api.nscale.com/v1", _OPEN, "openai/gpt-oss-120b"),
     Spec("gmi", ("GMI",), "https://api.gmi-serving.com/v1", _OPEN, "openai/gpt-oss-120b"),
     Spec("arcee", ("ARCEE",), "https://api.arcee.ai/api/v1", (r"trinity",), "trinity-large-preview"),
+    Spec("ap", ("AP", "AP_AI", "AILIVINGLABS"), "https://inference-dashboard.ailivinglabs.ap.gov.in/v1",
+         _OPEN + (r"gemma", r"sarvam"), "Qwen4-35B-A3B"),
     Spec("moonshot_cn", ("MOONSHOT_CN",), "https://api.moonshot.cn/v1", (r"kimi", r"moonshot"), "kimi-k2-turbo-preview"),
     Spec("qwen_cn", ("DASHSCOPE_CN",), "https://dashscope.aliyuncs.com/compatible-mode/v1",
          (r"^qwen-plus$", r"^qwen.*max", r"qwen"), "qwen-plus"),
@@ -154,8 +156,8 @@ _EVERYONE = ("mistral", "deepinfra", "cohere", "poe", "stepfun", "baseten", "fir
              "ollama", "nscale", "parasail", "arcee", "gmi", "hyperbolic", "nebius", "writer", "requesty")
 
 # Settings that take keys from any provider.
-_UNIVERSAL = ("AI", "LLM", "GENAI", "UNIVERSAL", "UNIVERSAL_AI", "ANY_AI", "AP", "")
-_BUILTIN_CUSTOM = ("CUSTOM_AI", "LLM", "AI", "GENAI", "UNIVERSAL", "UNIVERSAL_AI", "AP")
+_UNIVERSAL = ("AI", "LLM", "GENAI", "UNIVERSAL", "UNIVERSAL_AI", "ANY_AI", "")
+_BUILTIN_CUSTOM = ("CUSTOM_AI", "LLM", "AI", "GENAI", "UNIVERSAL", "UNIVERSAL_AI")
 _NOT_AI = re.compile(r"(?:^|_)(?:STRIPE|RAZORPAY|PAYPAL|PAYU|CASHFREE|PHONEPE|TWILIO|SENDGRID|RESEND|MAILGUN|"
                      r"GITHUB|GH|GIT|GITLAB|SLACK|AWS|S3|R2|SUPABASE|FIREBASE|MAPS?|MAPBOX|ECAP|PORTAL|ADMIN|"
                      r"PAYMENTS?|SMS|MAIL|EMAIL|SMTP|AUTH|OAUTH|DATABASE|DB|MONGO|REDIS|UPSTASH|STORAGE|"
@@ -630,7 +632,7 @@ _TRANSIENT = {408, 409, 425, 429, 500, 502, 503, 504, 520, 522, 524, 529}
 _NOT_CHAT = re.compile(r"embed|whisper|tts|audio|speech|transcri|image|vision-only|imagen|dall|moderation|guard|"
                        r"rerank|ocr|video|realtime|veo|sora|search|compound|codex|coder|code|multi-agent|reward|"
                        r"safety|parse|clip|diffusion|flux|allam|orpheus|playai|math|vision|detector|retriever|"
-                       r"translat|decision|decider|calibration", re.I)
+                       r"asr|translat|decision|decider|calibration", re.I)
 _SMALL = re.compile(r"(?:^|[-_./:])(?:lite|nano|mini|tiny|small|haiku|instant|e?\d(?:\.\d+)?b)(?:$|[-_.:])", re.I)
 _JSON_RULE = "\n\nReply with one valid JSON object only, without commentary or code fences."
 

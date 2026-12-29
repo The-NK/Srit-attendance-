@@ -95,12 +95,12 @@ def test_generic_and_misfiled_keys(monkeypatch):
 
 
 def test_custom_providers(monkeypatch, upstream):
-    env = {"AP_KEY": "k1", "AP_BASE_URL": "https://ai.example.org/v1/",
+    env = {"GENAI_KEY": "k1", "GENAI_BASE_URL": "https://ai.example.org/v1/",
            "MY_LLM_API_KEY": "k2", "MY_LLM_BASE_URL": "http://localhost:11434/v1",
            "ACME_KEY": "k3", "ACME_BASE_URL": "https://acme.example.org/v1",
            "STRIPE_KEY": "k4", "STRIPE_BASE_URL": "https://pay.example.org/openai/v1",
            "CUSTOM_AI_API_KEY": "k5", "CUSTOM_AI_BASE_URL": "http://insecure.example.org/v1"}
-    assert [p.name for p in llm.discover(env)] == ["acme", "ap", "my_llm"]
+    assert [p.name for p in llm.discover(env)] == ["acme", "genai", "my_llm"]
     other = {"ACME_KEY": "k", "ACME_BASE_URL": "https://acme.example.org/api"}
     assert not llm.discover(other)
     assert [p.name for p in llm.discover({**other, "AI_CUSTOM_PROVIDERS": "acme"})] == ["acme"]
@@ -113,6 +113,14 @@ def test_custom_providers(monkeypatch, upstream):
     assert call() == {"ok": True}
     req, body = posts(upstream)[0]
     assert str(req.url) == "https://ai.example.org/v1/chat/completions" and body["model"] == "house-1"
+
+
+def test_ap_key_stays_with_its_own_service():
+    env = {"AP_KEY": "sk-synthetic-private"}
+    assert not llm.pending(env)
+    assert [p.base for p in llm.discover(env)] == ["https://inference-dashboard.ailivinglabs.ap.gov.in/v1"]
+    ids = ["Qwen/Qwen3-ASR-1.7B", "Qwen3-VL-Embedding-2B", "Qwen4-35B-A3B", "google/gemma-4-31B-it", "sarvam-30b"]
+    assert llm.choose(llm.BY_NAME["ap"], ids) == ["Qwen4-35B-A3B", "google/gemma-4-31B-it", "sarvam-30b"]
 
 
 def test_model_choice_prefers_newest_full_model():

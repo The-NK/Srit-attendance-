@@ -96,6 +96,7 @@ Copy `.env.example` to `.env` (or configure in Render Dashboard -> Environment):
 | `AI_API_KEYS`, `AI_API_KEY`, `API_KEY` | For AI drafting/chat | — | Keys from any mix of providers, separated by commas, spaces or new lines. The engine detects each key's provider. Optional forms: `provider:key`, and `key\|https://host/v1\|model` for a private service |
 | `AI_AUTO_DETECT` | No | `1` | Set `0` to stop checking unrecognised keys against known providers |
 | `<PROVIDER>_API_KEY` | No | — | A key for one named provider, such as `ANTHROPIC` (`CLAUDE`), `XAI` (`GROK`), `GROQ`, `DEEPSEEK`, `OPENROUTER`, `MISTRAL`, `TOGETHER`, `CEREBRAS`, `FIREWORKS`, `PERPLEXITY`, `NVIDIA`, `SAMBANOVA`, `MOONSHOT` (`KIMI`), `COHERE`, `HUGGINGFACE`, `QWEN`, `ZAI`, `MINIMAX`, `DEEPINFRA`, `NOVITA`, `NEBIUS`, `SARVAM`, `OLLAMA` or `POE`. The full list is in `portal/llm_providers.py` |
+| `AP_KEY` | No | — | Key for the Andhra Pradesh AI Living Labs inference service (`https://inference-dashboard.ailivinglabs.ap.gov.in/v1`). It is sent only there |
 | `<PROVIDER>_API_KEYS`, `<PROVIDER>_API_KEY_<n>` | No | — | Extra keys for any provider above |
 | `<PROVIDER>_MODEL`, `<PROVIDER>_LIGHT_MODEL` | No | chosen automatically | Model ID, or a comma-separated list, for the providers above. `LIGHT_MODEL` serves simple report stages |
 | `<PROVIDER>_BASE_URL`, `<PROVIDER>_MAX_TOKENS` | No | — | Override the endpoint or cap output length |
