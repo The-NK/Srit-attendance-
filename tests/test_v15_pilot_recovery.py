@@ -529,3 +529,13 @@ def test_signed_verdicts_reach_a_later_audit():
     for c, r in ((contract, forged), (contract, None), ({}, record)):
         with entailment.replay(c, r) as judged:
             assert not judged and not entailment.active()
+
+@pytest.mark.parametrize("bad", ["Riverside Education Foundation, India", "Hillview Academy, Kenya",
+                                 "Northern Polytechnic", "City Research Centre, Leeds"])
+def test_affiliations_are_not_authors(bad):
+    assert rx.clean_authors([bad, "Asha Menon"]) == ["Asha Menon"]
+
+
+@pytest.mark.parametrize("good", ["Smith, John", "Institute of Physics", "Martin Luther King, Jr.", "Elena Centre"])
+def test_real_authors_are_kept(good):
+    assert rx.clean_authors([good]) == [good]

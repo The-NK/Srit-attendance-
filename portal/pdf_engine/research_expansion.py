@@ -724,7 +724,9 @@ async def official_statistics(client, plan, topic, call):
 # ---------------------------------------------------------------- assembly
 
 _AFFILIATION = re.compile(r"[«»\"\d]|\b(?:Ltd|LLC|GmbH|Inc|ZAO|OAO|department|dept|university|college|faculty|"
-                          r"institute|school of|student|professor|laboratory|anonymous)\b", re.I)
+                          r"institute|school of|student|professor|laboratory|anonymous|vidyapeeth\w*|vishwavidyalaya|"
+                          r"universit[äéà]|polytechnic|(?:education|educational|research) (?:foundation|society|trust|group))\b"
+                          r"|\b(?:foundation|academy|campus|centre|center|hospital|society|trust|institutions?)\s*,\s*\w", re.I)
 _INSTITUTION = re.compile(r"^(?:(?:national|international|royal|indian|american|european|world)\s+)?(?:institute|"
                           r"university|college|school|academy)\b", re.I)
 
