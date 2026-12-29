@@ -161,6 +161,27 @@ def test_conclusions_and_calculated_reports_are_balanced_by_reasoning():
     assert all(not row["sourceMaterial"] for blocks in seen for row in blocks.values())
 
 
+def test_a_digression_leaves_with_the_rest_of_its_source():
+    keep = "Access to the line shaped where traders settled and which crops reached distant buyers."
+    aside = "African farmers walked produce to distant depots because feeder roads were scarce [2]."
+    original = f"{keep} {TARIFF} {aside}"
+    finding = dict(category="unrelated material", evidence=TARIFF, message="Off topic.")
+    assert review.drop_digression(original, f"{keep} {aside}", [finding], sources()) == (keep, [aside])
+    assert review.drop_digression(original, original, [finding], sources()) == (original, [])
+
+
+def test_combining_unlike_quantities_is_not_a_sensitivity_analysis():
+    chain = {"type": "chain", "steps": [
+        {"symbol": "Q", "label": "flow", "expression": "A * v", "unit": "m^3/s"},
+        {"symbol": "H", "label": "head", "expression": "h / 2", "unit": "m"},
+        {"symbol": "k", "label": "index", "expression": "Q / H", "unit": "m^2/s"},
+    ]}
+    assert not analysis_chain.has_sensitivity(chain)
+    chain["steps"] += [{"symbol": "Q2", "label": "outlet", "expression": "B + 1", "unit": "m^3/s"},
+                       {"symbol": "e", "label": "gap", "expression": "Q - Q2", "unit": "m^3/s"}]
+    assert analysis_chain.has_sensitivity(chain)
+
+
 def test_lost_limitations_are_developed_again():
     plan = rail_plan(GOOD)
     limit = "The steady conduction assumption limits this model, which cannot describe transient heating."

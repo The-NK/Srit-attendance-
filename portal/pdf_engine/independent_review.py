@@ -3608,6 +3608,24 @@ def withdraw_unrepaired(text, findings, sources):
     return text, removed
 
 
+def drop_digression(original, text, findings, sources):
+    """After an unrelated cited sentence is gone, drop the rest of that source's material beside it."""
+    dropped = []
+    for finding in findings:
+        if not re.search(r"irrelevant|unrelated|off-topic|out of scope", str(finding.get("category")), re.I):
+            continue
+        sentence = _flagged_sentence(original, finding)
+        cited = set(citation_numbers(sentence, sources)) if sentence else set()
+        if len(cited) != 1 or sentence in text:
+            continue
+        parts = sentences(text)
+        rest = [s for s in parts if set(citation_numbers(s, sources)) != cited]
+        if len(rest) < len(parts) and len(" ".join(rest).split()) >= 12:
+            dropped.extend(s for s in parts if s not in rest)
+            text = " ".join(rest)
+    return text, dropped
+
+
 def screen_repair(original, text, sources, topic, removed, elsewhere=(), analysis=None):
     """Drop sentences a repair introduced that the review would reject again.
 
@@ -4183,6 +4201,9 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                             str(old_group[old_index][1]), text, sources, d.get("input", ""), removed, elsewhere, analysis,
                         )
                         gone = gone + screened
+                    if old_group[old_index][0] == "p":
+                        text, aside = drop_digression(str(old_group[old_index][1]), text, rows, sources)
+                        gone = gone + aside
                     if gone:
                         group[index] = ("p", text, *group[index][2:])
                         changed.add(key)

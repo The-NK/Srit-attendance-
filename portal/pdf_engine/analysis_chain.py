@@ -1367,12 +1367,14 @@ def has_sensitivity(result):
     """
     if not isinstance(result, dict) or result.get("type") != "chain":
         return False
-    earlier = set()
+    earlier = {}
     shapes: dict = {}
     for step in result.get("steps") or []:
         expression = str(step.get("expression") or "")
         names = set(re.findall(r"\b[A-Za-z][A-Za-z0-9]*\b(?!\s*\()", expression))
-        if len(names & earlier) >= 2 and re.search(r"[/-]", expression):
+        # Combining unlike quantities derives one more result; only like quantities are compared.
+        units = [earlier[n] for n in names if n in earlier]
+        if len(units) > len(set(units)) and re.search(r"[/-]", expression):
             return True
         if _VARIATION_LABEL.search(str(step.get("label") or "")):
             return True
@@ -1380,7 +1382,7 @@ def has_sensitivity(result):
         if any(other != names and other & names for other in shapes.get(key, [])):
             return True
         shapes.setdefault(key, []).append(names)
-        earlier.add(step.get("symbol"))
+        earlier[step.get("symbol")] = str(step.get("unit"))
     return False
 
 
