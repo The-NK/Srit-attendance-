@@ -2,6 +2,59 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 40 — multi-provider readiness, general root-cause fixes, and offline certification (2026-12-29 18:19 UTC)
+
+**NOT ACCEPTED (0/48 live cases).** No live generation is running. Nothing has been merged or deployed, and `main` (`e6d789c`) and production remain untouched. Base commit: `00a460bdd9f78ede167dcc6a59c37cb1d6bfcac9`.
+
+### Offline verification (all green on final code)
+
+- `python -m unittest discover -v`: **164/164 OK** (55.9s)
+- `python -m pytest -q --tb=short --disable-warnings -p no:cacheprovider tests/`: **1,382 passed, 63 subtests passed, 0 failed** (420.05s, 1 Starlette deprecation warning) — preserves all 1,366 baseline tests + 16 new tests (`tests/test_multi_provider_adapters.py`, `tests/test_v16_diamond_fixes.py`)
+- Frontend JS syntax check (`static/tools/*.js`): **PASS** (0.5s)
+- Frontend tests (`assignment_preview`, `draft_recovery`, `notes_assistant_ui`): **11/11 PASS** (6.3s)
+- Offline PDF/DOCX matrix (`scripts/verify_assignment_pdfs.py --cases all`): **14/14 passed** (Modern, SRIT Classic, SRIT Original; matching preview, download, and DOCX exports)
+- Offline student tools (`scripts/verify_student_tools.py`): **authentication, notes, attendance passed**
+- Visual sheet inspection: inspected `orders-modern-2.jpg` (Mini Project), `policy-classic-1.jpg` (Case Study), and `archive-original-1.jpg` (Seminar) — clean typography, balanced vertical fill, sharp ER/MDP/comparison/flow diagrams, zero clipping, `Course details` heading intact
+- Secret scan across 1,837 tracked/new text and `.gz` files: **0 unexpected secret hits**
+
+### Checkpoints and signing secret
+
+- Read-only audit across all **16/16** `docs/live-verification-v15/checkpoints/*.json.gz` and **5/5** `docs/live-verification-v15/milestone39/checkpoints/*.json.gz`: all 21 decompress cleanly and pass SHA-256 checksums (`badChecksums=0`).
+- Original signing secret (`PORTAL_SESSION_SECRET`, `ADMIN_SECRET`, `/cursor/stores/user/srit-v15/verification-session-secret`) is **absent on this VM**. Signature verification was **not** weakened and no checkpoint was overwritten or re-signed.
+
+### Multi-provider readiness (`portal/providers.py`, `scripts/probe_providers.py`)
+
+All 8 adapters are implemented through one extensible interface with dynamic numbered key discovery, deduplication, owner-only variable-name reporting, secret redaction (`sk-ant-`, `xai-`, `gsk_`, `sk-or-v1-`), process-level call/token budget guards (`SRIT_MAX_PROVIDER_CALLS`, `SRIT_MAX_PROVIDER_TOKENS`), strict capable-model routing, 429 key rotation, and paid-provider opt-in gating (`SRIT_ALLOW_PAID_PROVIDERS=1` required for new paid providers; `=0` disables all paid fallback; legacy `openai` backup preserved when unset).
+
+| Provider | Protocol | Adapter | Live keys on this VM | Paid | Auto-authorized |
+| --- | --- | --- | ---: | --- | --- |
+| `gemini` | Gemini REST / router | Verified (unit) | 0 | No | Yes |
+| `groq` | OpenAI-compatible | Verified (unit) | 0 | No | Yes |
+| `openai` | OpenAI-compatible | Verified (unit) | 0 | Yes | Legacy backup unless `=0` |
+| `claude` | Anthropic Messages | Verified (unit) | 0 | Yes | Requires `SRIT_ALLOW_PAID_PROVIDERS=1` |
+| `grok` | OpenAI-compatible | Verified (unit) | 0 | Yes | Requires `SRIT_ALLOW_PAID_PROVIDERS=1` |
+| `deepseek` | OpenAI-compatible | Verified (unit) | 0 | Yes | Requires `SRIT_ALLOW_PAID_PROVIDERS=1` |
+| `mistral` | OpenAI-compatible | Verified (unit) | 0 | Yes | Requires `SRIT_ALLOW_PAID_PROVIDERS=1` |
+| `openrouter` | OpenAI-compatible | Verified (unit) | 0 | Yes (unless `:free`) | Free models yes; paid requires `=1` |
+
+### General Phase 3 & Phase 8 root-cause fixes (tested on unrelated subjects)
+
+- **`research_expansion.py`**: added central-principle weighting in `rank(..., central=central)`, broader `centralQuery` search trigger when core-on-central sources are insufficient for technical reports, and interpretive/literary primary-work query guidance in `PLAN_PROMPT`.
+- **`diagram_semantics.py`**: extended `unperformed_check()` to inspect `architecture` node/edge labels and non-limitation `compare` sides (preserving generic check labels and `Model Limitations` exclusions), and added `contradicted_compare_points()`.
+- **`analysis_validity.py` & `analysis_chain.py`**: added applicability-limit & optimization-objective guidance in `METHOD_PROMPT`, deterministic `coupled_sensitivity_inputs()` (automatically excluded in `with_sensitivity()`), `tautological_check()`, and uncomputed baseline-comparison detection in `unperformed_bound_check()`.
+- **`substance_audit.py`**: added intra-section repetition, incoherent contrast transitions (`Conversely,` / `In contrast,`), repeated abstract-availability meta-filler, Results-vs-Benefits vocabulary overlap, repeated verbatim input dumps, and official-statistics era-mismatch detection.
+- **`portal/claim_checks.py`**: extended `_RANGE` to catch `"between X% and Y%"` unsupported percentage ranges and `_ABSOLUTE` to catch hyperbolic presentation overstatements (`"unmatched predictability"`, `"stabilizing cornerstone"`, `"non-stochastic"`, `"unparalleled reliability"`, `"transformative breakthrough"`, `"guaranteed baseload"`).
+- **`docs/live-verification-v15/runner/regression.py`**: scrubs all 8 provider key families during offline regression runs.
+
+### Remaining blockers & exact resume steps
+
+1. **Signing secret:** Restore the original `verification-session-secret` (`PORTAL_SESSION_SECRET`) before resuming the 12 older checkpoints whose signatures failed without it.
+2. **Live capacity:** This VM has **0** configured AI API keys; Gemini daily quota reset was last reported as `2026-12-30 08:00 UTC` (`13:30 IST`).
+3. **Resume from `run145` once credentials are provided:**
+   - Run `python scripts/probe_providers.py --live` to verify minimal authorized capacity without exposing key values.
+   - Resume the 5-case controlled pilot starting with `b15-webster`, then re-run `h07-rc-beam`, `h01-base-isolation`, `h03-green-revolution`, and `b12-narayan` with independent review before starting the remaining 43 cases.
+   - Acceptance remains **0/48** until live exports pass independent factual, numerical, citation, technical, visual, and document-integrity reviews.
+
 ## Milestone 39 — recovery pilot on capable models (2026-12-29 16:40 UTC)
 
 **NOT ACCEPTED (0/48).** No live work is running. Nothing has been merged or deployed, and `main` and the production configuration are unchanged. The requirement matrix is `docs/v15.1-traceability.md`.

@@ -5,7 +5,7 @@ repo = Path(sys.argv[1])
 out = Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 env = dict(os.environ)
-for k in [n for n in env if re.fullmatch(r"(?:GEMINI|GOOGLE|OPENAI)_API_KEYS?(?:_\d+)?", n, re.I)]:
+for k in [n for n in env if re.fullmatch(r"(?:GEMINI|GOOGLE|OPENAI|ANTHROPIC|CLAUDE|XAI|GROK|GROQ|DEEPSEEK|MISTRAL|OPENROUTER)_API_KEYS?(?:_\d+)?", n, re.I)]:
     env.pop(k, None)
 env["PYTHONIOENCODING"] = "utf-8"
 commands = [

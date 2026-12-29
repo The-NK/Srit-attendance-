@@ -38,7 +38,9 @@ Return {"queries":["..."],"country":"","indicators":[],"fromYear":null,"toYear":
 queries: three short search queries (2 to 5 words each) for scholarly databases. The first names the core subject
 in the standard terms of its discipline; the others cover distinct aspects the report needs, such as principles,
 methods, consequences, limitations or interpretations. Every query must contain the core subject's name and any
-place the topic names. Do not narrow the search to a region the topic does not name.
+place the topic names. For literary or interpretive humanities topics, include at least one query targeting
+specific primary works, characters, narrative technique, or scholarly criticism of those works. Do not narrow
+the search to a region the topic does not name.
 country: the English name of the country whose national conditions the topic concerns, or "".
 indicators: only for a social, economic, historical, environmental or public-health subject about a country or
 the world, up to four names of standard national statistical indicators that bear directly on it, worded like
@@ -496,10 +498,13 @@ async def _europepmc(client, query):
     return [c for c in rows if c]
 
 
-def rank(candidate, focus):
+def rank(candidate, focus, central=""):
     wanted = {_stem(w) for w in terms(focus)}
+    central_stems = {_stem(w) for w in terms(central)} if central else set()
     head, body = _stems(candidate["title"]), _stems(candidate["abstract"])
     score = 3 * len(head & wanted) + len((body - head) & wanted)
+    if central_stems:
+        score += 4 * len(head & central_stems) + 1.5 * len((body - head) & central_stems)
     score += 3 * math.log10(1 + candidate.get("cited", 0))
     if candidate.get("type") == "review" or re.search(
         r"\b(?:review|overview|survey|introduction|fundamentals|principles)\b", candidate["title"], re.I
@@ -508,7 +513,7 @@ def rank(candidate, focus):
     score += 4 if candidate.get("open") else 0
     score += 4 if candidate.get("foundational") else 0
     # Long titles crowded with other terms usually describe a narrow variant of the subject.
-    extra = len({_stem(w) for w in terms(candidate["title"])} - wanted)
+    extra = len({_stem(w) for w in terms(candidate["title"])} - wanted - central_stems)
     score -= 0.5 * max(0, extra - 4)
     score -= 3 * min(2, len(re.findall(r"[a-z]{3,}\.\s+(?:the|all|when|this|it|in|we)\b", candidate["abstract"])))
     score += min(4, len(candidate["abstract"]) / 400)
@@ -923,7 +928,12 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
             wider = [verdicts["centralQuery"], *wider]
         wider = [search_terms(" ".join(re.findall(r"[\w'-]+", q))[:90]) for q in wider if isinstance(q, str)]
         wider = [q for q in dict.fromkeys(wider) if len(q) > 3 and q.casefold() not in map(str.casefold, queries)][:2]
-        if wider and thin([c for c in accepted if c["fit"] == "core"], need):
+        core_hits = [c for c in accepted if c["fit"] == "core"]
+        core_on_central = [c for c in core_hits if rows.get(c["id"], {}).get("addressesCentral") is not False]
+        need_central_broaden = (
+            bool(central) and not need["qualitative"] and len(core_on_central) < max(2, need["minimum"])
+        )
+        if wider and (thin(core_hits, need) or need_central_broaden):
             # One broader search; the same screen judges what it finds.
             found = await quietly(gather_candidates(client, wider, topic), [])
             titles = {re.sub(r"\W+", "", c["title"].casefold()) for c in pool}
@@ -945,7 +955,7 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
         accepted = [c for c in accepted if c["type"] not in background.TYPES]
         primer = next((dict(c["entry"], fit="core") for c in grounding if c["type"] == background.TEXTBOOK_TYPE), None)
         survey = next((dict(c["entry"], fit="core") for c in grounding if c["type"] == background.OVERVIEW_TYPE), None)
-        accepted.sort(key=lambda c: (c["fit"] != "core", -rank(c, focus)))
+        accepted.sort(key=lambda c: (c["fit"] != "core", -rank(c, focus, central=central)))
         # Prefer distinct aspects among equally fitting sources.
         spread, repeats, aspects = [], [], []
         for c in accepted:

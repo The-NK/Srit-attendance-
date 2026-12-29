@@ -978,11 +978,22 @@ def with_sensitivity(spec, earlier=None):
                 isinstance(c, dict) and c.get("relation") in (">", ">=", "≥")
                 and str(c.get("right")).strip() in ("0", "0.0")
                 and str(c.get("left")).strip() in steps and positive(str(c["left"]).strip()))]
+    from .analysis_validity import coupled_sensitivity_inputs
+
     if any(_VARIATION_LABEL.search(str(s.get("label") or "")) for s in solved["steps"]):
         return base
-    asked = [w for w in (spec.get("sensitivity"), earlier) if isinstance(w, dict)]
-    output = next((w.get("output") for w in asked if isinstance(w.get("output"), str)), "")
-    for wanted in asked + [dict(output=output, inputs=list(spec["inputs"]))]:
+    coupled = set(coupled_sensitivity_inputs(solved))
+    safe_inputs = [n for n in spec["inputs"] if n not in coupled]
+    asked = []
+    for w in (spec.get("sensitivity"), earlier):
+        if isinstance(w, dict):
+            kept_in = [n for n in (w.get("inputs") or []) if n not in coupled]
+            if kept_in:
+                asked.append(dict(w, inputs=kept_in))
+    output = next((w.get("output") for w in (spec.get("sensitivity"), earlier)
+                   if isinstance(w, dict) and isinstance(w.get("output"), str)), "")
+    candidates = asked + ([dict(output=output, inputs=safe_inputs)] if safe_inputs else [])
+    for wanted in candidates:
         rows, _ = _sensitivity(dict(base, sensitivity=wanted), solved)
         if rows:
             return dict(base, sensitivity=dict(output=rows[0]["output"], inputs=[r["input"] for r in rows]))
@@ -1904,28 +1915,48 @@ _OWN_WORK = re.compile(r"\b(?:this|the present|our|the illustrative|the worked)\
                        r"(?:analysis|calculation|example|study|project|model|procedure|report)\b", re.I)
 
 
+_BASELINE_COMP = re.compile(
+    r"\b(?:reduc(?:es|ed|ing)|lower(?:s|ed|ing)|improv(?:es|ed|ing)|decreas(?:es|ed|ing)|outperform(?:s|ed|ing))\s+"
+    r"(?:the\s+)?(?P<metric>[^.;:,]{3,60}?)\s+(?:compared|relative)\s+(?:with|to)\s+"
+    r"(?:a\s+|an\s+|the\s+)?(?P<base>fixed[- ]base|baseline|unisolated|uncontrolled|conventional|reference|original)\b",
+    re.I,
+)
+
+
 def unperformed_bound_check(sentence, result):
-    """Reject a claim that this analysis checked results against limits it never applies."""
+    """Reject a claim that this analysis checked results against limits or baselines it never computes."""
     if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence) \
-            or re.search(r"\[\d|\b(?:should|would|could|can|may|future|further|engineers?)\b", sentence, re.I) \
+            or re.search(r"\[\d|\b(?:should|would|could|can|may|future|further|engineers?|generally|typically|often)\b", sentence, re.I) \
             or not _OWN_WORK.search(sentence):
         return None
-    match = _BOUND_CLAIM.search(" ".join(str(sentence).split()))
-    if not match:
-        return None
-    checks = " ".join(map(str, result.get("checks") or []))
-    used = set(re.findall(r"[A-Za-z]\w*", checks))
-    steps = [s for s in result.get("steps") or [] if isinstance(s, dict) and s.get("symbol")]
-    loose = []
-    for part in re.split(r",|\band\b", match["what"]):
-        rows = _matched_rows(re.findall(r"[A-Za-z]+", part), steps, "label")
-        if len(rows) == 1 and rows[0]["symbol"] not in used and not _named(
-                re.findall(r"[A-Za-z]+", checks), _keywords(rows[0]["label"])):
-            loose.append(rows[0]["label"])
-    if not loose:
-        return None
-    return (f"The verified analysis applies no limit to {', '.join(loose)}. "
-            f"Checks performed: {checks[:200] or 'none'}. Name only the checks that were made.")
+    flat = " ".join(str(sentence).split())
+    match = _BOUND_CLAIM.search(flat)
+    if match:
+        checks = " ".join(map(str, result.get("checks") or []))
+        used = set(re.findall(r"[A-Za-z]\w*", checks))
+        steps = [s for s in result.get("steps") or [] if isinstance(s, dict) and s.get("symbol")]
+        loose = []
+        for part in re.split(r",|\band\b", match["what"]):
+            rows = _matched_rows(re.findall(r"[A-Za-z]+", part), steps, "label")
+            if len(rows) == 1 and rows[0]["symbol"] not in used and not _named(
+                    re.findall(r"[A-Za-z]+", checks), _keywords(rows[0]["label"])):
+                loose.append(rows[0]["label"])
+        if loose:
+            return (f"The verified analysis applies no limit to {', '.join(loose)}. "
+                    f"Checks performed: {checks[:200] or 'none'}. Name only the checks that were made.")
+    comp = _BASELINE_COMP.search(flat)
+    if comp:
+        base_kw = _keywords(comp["base"])
+        metric_kw = _keywords(comp["metric"])
+        step_texts = " ".join(str(s.get("label") or "") for s in result.get("steps") or [] if isinstance(s, dict))
+        has_base = bool(_named(re.findall(r"[A-Za-z]+", step_texts), base_kw)) or bool(
+            re.search(r"\b(?:baseline|fixed[- ]base|unisolated|uncontrolled|comparison|reduction|saving)\b", step_texts, re.I)
+            and _named(re.findall(r"[A-Za-z]+", step_texts), metric_kw)
+        )
+        if not has_base:
+            return (f"This analysis computes no {comp['base']} baseline comparison for {comp['metric'].strip()}. "
+                    "Do not claim a reduction or improvement from the model without computing the baseline.")
+    return None
 
 
 def unsupported_relation(sentence, result):

@@ -74,6 +74,8 @@ def _split_multi_keys(raw: str) -> list[str]:
     return [tok.strip() for tok in re.split(r"[,;\n]+", raw) if tok.strip()]
 
 
+from portal import providers as _providers
+
 _PROVIDER_KEY_FAMILIES = {
     "gemini": (("GEMINI_API_KEY", "GOOGLE_API_KEY"), "GEMINI_API_KEYS", "GEMINI_API_KEY_"),
     "openai": (("OPENAI_API_KEY",), "OPENAI_API_KEYS", "OPENAI_API_KEY_"),
@@ -82,12 +84,8 @@ _skipped_key_labels: set[str] = set()
 
 
 def is_provider_key_variable(name: str) -> bool:
-    """True for every environment name the provider reads a key from, in any letter case."""
-    upper = name.upper()
-    for singles, multi, prefix in _PROVIDER_KEY_FAMILIES.values():
-        if upper in singles or upper == multi or (upper.startswith(prefix) and upper[len(prefix):].isdigit()):
-            return True
-    return False
+    """True for every environment name any registered provider reads a key from, in any letter case."""
+    return _providers.is_known_key_variable(name)
 
 
 def provider_key_sources(family: str = "gemini", environ: Optional[dict[str, str]] = None) -> list[tuple[str, str]]:
@@ -98,34 +96,7 @@ def provider_key_sources(family: str = "gemini", environ: Optional[dict[str, str
     need a positive number without leading zeros, and other names are ignored.
     Empty values and values with internal whitespace or control characters are skipped.
     """
-    singles, multi, prefix = _PROVIDER_KEY_FAMILIES[family]
-    env = os.environ if environ is None else environ
-    entries: list[tuple[tuple[int, int, str], str, str]] = []
-    for name, value in env.items():
-        upper = name.upper()
-        if upper in singles:
-            entries.append(((0, singles.index(upper), name), upper, value))
-        elif upper == multi:
-            for i, part in enumerate(_split_multi_keys(value), 1):
-                entries.append(((1, i, name), f"{multi}[{i}]", part))
-        elif upper.startswith(prefix) and re.fullmatch(r"[1-9]\d{0,5}", upper[len(prefix):]):
-            entries.append(((2, int(upper[len(prefix):]), name), upper, value))
-    ordered: list[tuple[str, str]] = []
-    seen: set[str] = set()
-    for _, label, raw in sorted(entries, key=lambda e: e[0]):
-        key = str(raw or "").strip()
-        if len(key) >= 2 and key[0] == key[-1] and key[0] in "'\"":
-            key = key[1:-1].strip()
-        if not key or key in seen:
-            continue
-        if any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in key):
-            if label not in _skipped_key_labels:
-                _skipped_key_labels.add(label)
-                logger.warning("Ignoring %s: the value contains whitespace or control characters", label)
-            continue
-        seen.add(key)
-        ordered.append((label, key))
-    return ordered
+    return _providers.discover_keys(family, environ=environ)
 
 
 def _get_gemini_api_keys() -> list[str]:
@@ -259,43 +230,37 @@ def get_ai_provider_status() -> dict[str, Any]:
     gemini_keys = _get_gemini_api_keys()
     openai_keys = _get_openai_api_keys()
     has_gemini = bool(gemini_keys)
-    has_openai = bool(openai_keys)
+    chain = _providers.configured_chain()
 
-    active = None
-    backup = None
-    if pref == "gemini" and has_gemini:
-        active = "gemini"
-    elif pref == "openai" and has_openai:
-        active = "openai"
-    elif pref == "auto":
-        if has_gemini:
-            active = "gemini"
-            backup = "openai" if has_openai else None
-        elif has_openai:
-            active = "openai"
+    active = chain[0] if chain else None
+    backup = chain[1] if len(chain) > 1 else None
 
     active_model = None
     if active == "gemini":
-        candidates = [(h.last_success_at, m) for m,h in router.health.items()
+        candidates = [(h.last_success_at, m) for m, h in router.health.items()
                       if h.healthy and h.last_success_at and m in router.allowed]
         active_model = max(candidates, default=(0, None))[1]
+    selected_model = None
+    if active == "gemini":
+        selected_model = DEFAULT_GEMINI_MODEL
+    elif active == "openai":
+        selected_model = (os.getenv("OPENAI_MODEL") or "gpt-4o-mini").strip()
+    elif active in _providers.PROVIDERS:
+        selected_model = _providers.select_model(_providers.PROVIDERS[active])
     return {
         "configured": active is not None,
         "provider": active,
         "backupProvider": backup,
         "preferred": pref,
+        "providerChain": chain,
         "geminiKeyCount": len(gemini_keys),
         "openaiKeyCount": len(openai_keys),
         "maxConcurrent": _get_max_concurrent(),
-        "model": (
-            DEFAULT_GEMINI_MODEL
-            if active == "gemini"
-            else (os.getenv("OPENAI_MODEL") or "gpt-4o-mini").strip()
-            if active == "openai"
-            else None
-        ),
+        "model": selected_model,
         "activeModel": active_model,
         "geminiCapacity": router.capacity(gemini_keys) if has_gemini else None,
+        "providers": _providers.provider_readiness_summary(include_var_names=False),
+        "budget": _providers.BUDGET.remaining(),
     }
 
 
@@ -888,7 +853,7 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
     total_budget = min(cap, float(timeout))
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(read_limit, connect=5)) as client:
-            providers_order = [provider]
+            providers_order = list(status.get("providerChain") or [provider])
             if backup_provider and backup_provider not in providers_order:
                 providers_order.append(backup_provider)
 
@@ -896,6 +861,7 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
             last_error: Optional[AIProviderError] = None
             for active_prov in providers_order:
                 if active_prov == "gemini":
+                    _providers.BUDGET.check_before_call()
                     body = {
                         "systemInstruction": {"parts": [{"text": system_prompt}]},
                         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
@@ -907,6 +873,7 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                         client, body, total_budget=total_budget
                     )
                     if resp is not None and resp.status_code == 200:
+                        _providers.BUDGET.record()
                         try:
                             return _gemini_object(resp)
                         except (ValueError, RecursionError):
@@ -943,11 +910,13 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                     else:
                         last_error = AIProviderError(router.availability_message(_get_gemini_api_keys()), "AI_UNAVAILABLE", 503)
                     continue
-                else:
+                elif active_prov == "openai":
+                    _providers.BUDGET.check_before_call()
                     resp, used_key = await _call_openai_resilient(
                         client, system_prompt, user_prompt, openai_model, retry_rounds=2, total_budget=total_budget
                     )
                     if resp is not None and resp.status_code == 200:
+                        _providers.BUDGET.record()
                         try:
                             data = resp.json()
                             choice = data["choices"][0]
@@ -991,6 +960,50 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                         "Retry later or ask the portal administrator to check AI settings.",
                         "AI_UPSTREAM_ERROR", 502,
                     )
+                elif active_prov in _providers.ADAPTERS:
+                    adapter = _providers.ADAPTERS[active_prov]
+                    resp, used_model, used_key = await adapter.complete_json(
+                        client, system_prompt, user_prompt, total_budget=total_budget, retry_rounds=2
+                    )
+                    if resp is not None and resp.status_code == 200:
+                        try:
+                            text = adapter.extract_text(resp.json())
+                        except (ValueError, KeyError, IndexError, TypeError, AttributeError, RecursionError):
+                            last_error = AIProviderError(
+                                "The AI returned an incomplete section. Click Generate again to resume.",
+                                "AI_INVALID_SCHEMA", 502,
+                            )
+                            continue
+                        last_error = None
+                        break
+                    if resp is None:
+                        last_error = AIProviderError(
+                            f"{adapter.spec.display_name} servers are momentarily busy. Your inputs are saved — please retry shortly.",
+                            "AI_HIGH_DEMAND", 503,
+                        )
+                        continue
+                    detail = _extract_upstream_error_detail(resp, used_key)
+                    logger.warning(
+                        "%s upstream HTTP %s (model=%s): %s",
+                        adapter.spec.display_name, resp.status_code, used_model, detail or "no detail",
+                    )
+                    if resp.status_code == 429:
+                        last_error = AIProviderError(
+                            f"{adapter.spec.display_name} rate limit reached. Your inputs are saved — please retry later.",
+                            "AI_RATE_LIMIT", 429,
+                        )
+                        continue
+                    if resp.status_code in TRANSIENT_STATUS_CODES:
+                        last_error = AIProviderError(
+                            f"{adapter.spec.display_name} is temporarily experiencing high demand. Your inputs are saved — please retry shortly.",
+                            "AI_HIGH_DEMAND", 503,
+                        )
+                        continue
+                    last_error = AIProviderError(
+                        f"{adapter.spec.display_name} returned HTTP {resp.status_code}. Your saved work is preserved.",
+                        "AI_UPSTREAM_ERROR", 502,
+                    )
+                    continue
 
             if last_error is not None:
                 raise last_error

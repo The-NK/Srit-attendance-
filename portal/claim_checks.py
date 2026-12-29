@@ -7,6 +7,8 @@ _ABSOLUTE = re.compile(
     r"(?:predictab\w*|accura\w*|safe\w*|reliab\w*|efficien\w*|secure\w*|certain\w*|"
     r"error[- ]free|risk[- ]free|pollution[- ]free|clean|sustainable|effective|"
     r"safety|reliability|security|efficiency|certainty|effectiveness)\b"
+    r"|\b(?:unmatched predictability|unparalleled reliability|stabilizing cornerstone|transformative breakthrough|"
+    r"guaranteed baseload|non-stochastic)\b"
     r"|\b(?:guarantees?|ensures?)\s+(?:complete|total|absolute|perfect|zero)\b"
     r"|\b(?:eliminates?|removes?)\s+(?:all|every)\s+"
     r"(?:risks?|errors?|contamination|pollution|false positives?|emissions?|failures?)\b"
@@ -36,8 +38,8 @@ _NEGATION = re.compile(
     re.I,
 )
 _RANGE = re.compile(
-    r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:%|percent)?\s*"
-    r"(?:–|—|-|to)\s*(\d+(?:\.\d+)?)\s*"
+    r"(?<![\w.])(?:between\s+)?(\d+(?:\.\d+)?)\s*(?:%|percent)?\s*"
+    r"(?:–|—|-|to|and)\s*(\d+(?:\.\d+)?)\s*"
     r"(%|percent|kW|MW|GW|W|kWh|MWh|m/s|km/h|kg|tonnes?|tons?|metres?|meters?|m|"
     r"mm|cm|km|years?|days?|hours?|minutes?|seconds?|MPa|GPa|kN|N|°C|Hz|kHz|MHz|"
     r"dollars?|USD|INR|rupees?|times)(?!\w)",

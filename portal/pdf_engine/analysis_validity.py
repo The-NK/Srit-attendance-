@@ -21,7 +21,12 @@ METHOD_PROMPT = PROMPT.replace(
     "Ordinary simplifications",
     """- the calculation leaves out the quantity that defines the topic or the declared method (for example a
   design of a composite or reinforced member that ignores one of its materials, a declared limit-state or
-  optimisation method computed as something else, or a generic formula that would fit any unrelated subject).
+  optimisation method computed as something else, or a generic formula that would fit any unrelated subject);
+- a reduction factor or regime-dependent formula (such as a ductility/strain factor, laminar vs turbulent
+  correlation, or elastic limit) is applied without verifying or declaring its applicability condition;
+- an optimisation method minimizes or maximizes a named performance metric (such as delay, cost, or loss)
+  without either computing that metric or explicitly stating that only the closed-form optimal parameter
+  equation is applied.
   First name to yourself the standard textbook calculation for this exact topic, then compare.
 Ordinary simplifications""").replace(
     'Return {"sound"',
@@ -337,10 +342,66 @@ def mislabelled_probability(result):
     return ""
 
 
+_AMPLITUDE_TERM = re.compile(
+    r"\b(?:displacement|amplitude|deflection|stroke|current|flow\s*rate|velocity|speed|strain|voltage)\b",
+    re.I,
+)
+_DISSIPATION_TERM = re.compile(
+    r"\b(?:energy\s*(?:dissipat|lost|per\s*cycle)|hystere\w*|damping\s*energy|heat\s*loss|power\s*loss|pressure\s*drop|head\s*loss|friction\s*loss)\b",
+    re.I,
+)
+
+
+def coupled_sensitivity_inputs(result):
+    """Return input symbols whose perturbation cannot physically hold another input constant.
+
+    Detects amplitude/response inputs paired in the same step formula with energy-per-cycle,
+    hysteretic dissipation, power-loss, or pressure/head-loss inputs.
+    """
+    if not isinstance(result, dict) or result.get("type") != "chain":
+        return []
+    inputs = {r["symbol"]: r for r in result.get("inputs") or [] if isinstance(r, dict) and r.get("symbol")}
+    coupled = set()
+    for step in result.get("steps") or []:
+        if not isinstance(step, dict):
+            continue
+        used = [sym for sym in _uses(step.get("expression")) if sym in inputs]
+        amps = [sym for sym in used if _AMPLITUDE_TERM.search(str(inputs[sym].get("meaning") or ""))]
+        diss = [sym for sym in used if _DISSIPATION_TERM.search(str(inputs[sym].get("meaning") or ""))]
+        if amps and diss:
+            coupled.update(amps)
+            coupled.update(diss)
+    return sorted(coupled)
+
+
+def tautological_check(result):
+    """Detect when a listed check formula merely restates an equation used to define a step."""
+    if not isinstance(result, dict) or result.get("type") != "chain":
+        return ""
+    step_exprs = []
+    for step in result.get("steps") or []:
+        if not isinstance(step, dict) or not step.get("symbol") or not step.get("expression"):
+            continue
+        step_exprs.append((str(step["symbol"]), _uses(step["expression"]) | {str(step["symbol"])}))
+    for raw in result.get("checks") or []:
+        chk_txt = str(raw or "")
+        # Only inspect explicit algebraic equality checks; skip descriptive prose checks.
+        if "=" not in chk_txt or re.search(r"[<>≤≥]", chk_txt):
+            continue
+        chk_syms = _uses(chk_txt)
+        if len(chk_syms) < 2:
+            continue
+        for sym, s_syms in step_exprs:
+            if chk_syms == s_syms and len(s_syms) >= 2:
+                return (f"Check '{chk_txt[:80]}' only restates the defining equation for step {sym} "
+                        "and provides no independent verification.")
+    return ""
+
+
 def issue(result):
     if not isinstance(result, dict) or result.get("type") != "chain":
         return ""
-    for check in (dependent_folds, small_sample_interval, rate_without_time, mislabelled_probability):
+    for check in (dependent_folds, small_sample_interval, rate_without_time, mislabelled_probability, tautological_check):
         found = check(result)
         if found:
             return found

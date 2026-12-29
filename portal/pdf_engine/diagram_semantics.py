@@ -113,9 +113,18 @@ def unperformed_check(kind, data, analysis):
         return ""
     if kind == "flow" and isinstance(data, (list, tuple)):
         labels = list(data)
+    elif kind == "architecture" and isinstance(data, dict):
+        labels = [n.get("label", "") for n in data.get("nodes") or [] if isinstance(n, dict)] + [
+            e.get("label", "") for e in data.get("edges") or [] if isinstance(e, dict) and e.get("label")
+        ]
     elif kind == "compare" and isinstance(data, dict):
-        labels = [p for side in ("left", "right") if _OWN_SIDE.search(str(data.get(side + "Title") or ""))
-                  for p in data.get(side + "Points") or []]
+        _limit_side = re.compile(r"\b(?:limitations?|drawbacks?|weakness(?:es)?|cons|gaps?|exclu\w*|omitted|not\s+(?:covered|performed|checked)|future|outside\s+scope)\b", re.I)
+        labels = [
+            p
+            for side in ("left", "right")
+            if not _limit_side.search(str(data.get(side + "Title") or ""))
+            for p in data.get(side + "Points") or []
+        ]
     else:
         return ""
     checks = " ".join(map(str, analysis.get("checks") or []))
@@ -138,3 +147,30 @@ def unperformed_check(kind, data, analysis):
             return (f'The diagram shows "{label}", but the worked analysis makes no such check. '
                     f"Checks performed: {done[:200]}. Show only steps the analysis performs.")
     return ""
+
+
+_CONTRAST_ATTR = re.compile(
+    r"\bfixed\s+(?:horizontal\s+|lateral\s+|effective\s+|equivalent\s+|dynamic\s+|shear\s+|axial\s+)?(?P<prop>stiffness|damping|viscosity|modulus|resistance|impedance|frequency)\b",
+    re.I,
+)
+
+
+def contradicted_compare_points(data, prose, analysis=None):
+    """Return comparison bullets claiming a property is 'fixed' when the model/prose defines it as effective/variable."""
+    if not isinstance(data, dict):
+        return []
+    hay = str(prose or "")
+    if isinstance(analysis, dict):
+        hay += " " + " ".join(str(r.get("label") or r.get("meaning") or "")
+                              for r in (analysis.get("steps") or []) + (analysis.get("inputs") or []))
+    out = []
+    for side in ("left", "right"):
+        heading = str(data.get(side + "Title") or "")
+        for pt in data.get(side + "Points") or []:
+            m = _CONTRAST_ATTR.search(str(pt))
+            if not m:
+                continue
+            prop = re.escape(m.group("prop"))
+            if re.search(rf"\b(?:effective|equivalent|variable|nonlinear|non-linear|amplitude-dependent|frequency-dependent|temperature-dependent)\s+(?:\w+\s+)?{prop}\b", hay, re.I):
+                out.append(f'"{pt}" ({heading}) claims fixed {m.group("prop")} while the report defines a variable or effective {m.group("prop")}.')
+    return out
