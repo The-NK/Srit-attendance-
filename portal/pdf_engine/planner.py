@@ -2811,6 +2811,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             from . import analysis_chain, paragraph_repair
 
             instruction += paragraph_repair.WRITING_RULES
+            if analysis:
+                instruction += paragraph_repair.COMPUTED_RULE
             if analysis and analysis.get("type") == "chain" and not analysis_chain.has_sensitivity(analysis):
                 instruction += paragraph_repair.SINGLE_CASE_RULE
     total_batches = len(batches)

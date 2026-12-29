@@ -664,6 +664,10 @@ def problems_in(original, text, sources, topic, analysis, removed, elsewhere, mu
             out.append(f"This restores a removed statement: {sentence[:160]}")
         elif len(concept_tokens(sentence)) >= 8 and any(similarity(sentence, old) >= 0.6 for old in elsewhere):
             out.append(f"This repeats another paragraph: {sentence[:160]}")
+    cited_parts = [s for s in parts if _CITE.search(s)]
+    if len(cited_parts) > max(3, len(must)) and len(cited_parts) >= len([s for s in sentences(original) if _CITE.search(s)]) \
+            and any(_norm(s) not in before for s in cited_parts):
+        out.append("Keep at most three cited sentences in this paragraph.")
     for n in must:
         if n not in citation_numbers(text, sources):
             out.append(f"Include one sentence citing [{n}].")
@@ -843,6 +847,10 @@ def official_material(n, source):
     return [dict(citation=f"[{n}]", statement=" ".join(rows)) for rows in series.values()]
 
 
+_OWN_CASE = re.compile(r"methodolog|implementation|procedure|results?\b|worked|calculat|scope|case study overview|"
+                       r"problem statement|operation of|performance check|validation check|constraints", re.I)
+
+
 def allocate(prewriting, research):
     """Give each planned section its own source statements so that sections do not reuse the same facts."""
     from .independent_review import source_material
@@ -854,6 +862,10 @@ def allocate(prewriting, research):
             pool += official_material(n, source)
     sections = [dict(s, sources=list(s.get("sources") or [])) for s in prewriting.get("sections") or [] if not re.search(
         r"abstract|summary|conclusion|objective|introduction", f"{s.get('requirement')} {s.get('heading')}", re.I)]
+    # In a report built on its own calculation, published findings belong in the background, not the results.
+    computed = bool(prewriting.get("analysis"))
+    if computed:
+        sections = [s for s in sections if not _OWN_CASE.search(f"{s.get('requirement')} {s.get('heading')}")]
     # Every usable source reaches at least one body section.
     for n, source in sources.items():
         if sections and not any(int(n) in s["sources"] for s in sections) and any(m["citation"] == f"[{n}]" for m in pool):
@@ -863,7 +875,7 @@ def allocate(prewriting, research):
     sections = [s for s in sections if s["sources"]]
     given = {s["id"]: [] for s in sections}
     left = list(pool)
-    for _ in range(4):
+    for _ in range(2 if computed else 4):
         for s in sections:
             wanted = set(concept_tokens(f"{s.get('heading')} {s.get('objective')} {s.get('example')}"))
             role = next((h for h in (s.get("requirement"), s.get("heading")) if h and (
@@ -890,7 +902,13 @@ WRITING_RULES = (
     "Write formulas with symbols, never spelled out as 'times' or 'to the power of'. "
     "Quote an official statistic with its exact value, unit, year and indicator name, in a body sentence that "
     "cites it; do not repeat such figures in the abstract, conclusion, tables or diagrams, and supply no "
-    "numericEvidence record for them. Never print the words 'keep terms'."
+    "numericEvidence record for them. Never print the words 'keep terms'. Use at most three cited sentences in a "
+    "paragraph. Where a section lists no evidence, cite only if it is clearly needed."
+)
+COMPUTED_RULE = (
+    " This report computes its own results. Use published findings in background and literature sections. "
+    "Methodology, scope and results sections describe only this report's own calculation and carry no citations "
+    "or other studies' results."
 )
 SINGLE_CASE_RULE = (
     " The verified analysis evaluates one case only: do not claim that this report found, measured or confirmed "

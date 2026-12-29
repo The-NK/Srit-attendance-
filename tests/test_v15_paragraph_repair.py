@@ -381,3 +381,12 @@ def test_one_of_two_repaired_paragraphs_keeps_the_last_citation():
         return answer(payload)
     asyncio.run(pr.rewrite(plan, D, call, targets, sources(), None, set(), [], inv))
     assert [r.get("mustCite") for r in seen.values()] == [["[1]"], None]
+
+
+def test_computed_reports_keep_literature_out_of_results():
+    rows = [dict(id=f"{i}.0", requirement=h, heading=h, objective=h, sources=[1], example="")
+            for i, h in enumerate(["Background", "Results"])]
+    given = pr.allocate({"sections": rows, "analysis": {"type": "chain"}}, {"entries": ledger()})
+    assert list(given) == ["0.0"] and len(given["0.0"]) == 2
+    assert rx.clean_authors(["Department of Botany, Coast University", "Okafor*", "Reyes.", "J. K."]) == [
+        "Okafor", "Reyes", "J. K."]

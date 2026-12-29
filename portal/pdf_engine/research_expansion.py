@@ -605,6 +605,22 @@ async def official_statistics(client, plan, topic, call):
 
 # ---------------------------------------------------------------- assembly
 
+_AFFILIATION = re.compile(r"[«»\"\d]|\b(?:Ltd|LLC|GmbH|Inc|ZAO|OAO|department|dept|university|college|faculty|"
+                          r"institute|school of|student|professor|laboratory|anonymous)\b", re.I)
+
+
+def clean_authors(authors):
+    """Author names without affiliations, footnote marks or stray punctuation."""
+    out = []
+    for a in authors or []:
+        a = " ".join(str(a).replace("*", "").replace("†", "").split())
+        if a.endswith(".") and not re.search(r"\b\w\.$|\b(?:Jr|Sr)\.$", a):
+            a = a.rstrip(".")
+        if len(re.sub(r"[\W\d_]", "", a)) > 1 and len(a.split()) <= 5 and not _AFFILIATION.search(a):
+            out.append(a)
+    return out
+
+
 def _reading(entries):
     out = []
     for e in entries:
@@ -759,8 +775,8 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                 entry = await ledger.verify_source(client, 0, c["title"], c["url"], dict(passage=c["abstract"]), topic, [])
             if entry.get("metadataStatus") != "verified" or entry.get("periodMismatch") or not entry.get("passage"):
                 return None
-            entry["authors"] = [a for a in entry.get("authors") or [] if len(re.sub(r"[^A-Za-z]", "", a)) > 1
-                                and not re.search(r"[«»\"]|\b(?:Ltd|LLC|GmbH|Inc|ZAO|OAO)\b", a)]
+            entry["authors"] = clean_authors(entry.get("authors"))
+            entry["title"] = entry["title"].rstrip(". ")
             if not entry["authors"] and not c.get("entry"):
                 return None
             registered = _tidy(entry["passage"])
