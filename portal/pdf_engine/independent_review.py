@@ -4083,6 +4083,9 @@ def _leaves_gap(original, text):
     )
 
 
+OPEN_SUBSTANCE = "substance-open-v1"
+
+
 async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False):
     contract = evidence.trusted(plan.get("evidenceContract")) if grounded else None
     with entailment.scope(contract) as judged:
@@ -4245,6 +4248,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             save_draft([])
     reviews = await review_sections(working, d, call)
     examined, substance = None, []
+    ledger_job = checkpoints.current.get() if entailment.active() else None
+    carried = (ledger_job.get(OPEN_SUBSTANCE) if ledger_job is not None else None) or []
 
     for attempt in range(max_repairs + 1):
         local = deterministic(working, d, sources, analysis)
@@ -4268,6 +4273,18 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             substance = [f for f in substance if only is not None and f["block"] in now and f["block"] not in only]
             substance = substance + await paragraph_repair.substance_findings(
                 working, d, call, protected, analysis, only)
+            if only is None and carried:
+                # Resuming must not clear a defect by asking a more lenient reader about unchanged text.
+                owner = {k: s for s in sections(working, d["kind"]).values() for k in s["blocks"]}
+                held = {f["block"] for f in substance}
+                for row in carried:
+                    f = row["finding"]
+                    k = f["block"]
+                    if k in now and k not in held and k not in protected and row["content"] == checkpoints.digest(now[k]):
+                        substance.append(_finding(owner[k], k, f["category"], f["severity"], f["message"], f["evidence"]))
+            if ledger_job is not None and (substance or carried):
+                carried = [dict(content=checkpoints.digest(now[f["block"]]), finding=f) for f in substance]
+                ledger_job.put(OPEN_SUBSTANCE, carried)
             technical = technical + substance
             examined = now
         findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))

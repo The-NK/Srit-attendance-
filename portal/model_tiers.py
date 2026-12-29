@@ -34,7 +34,7 @@ _STAGES = (
     ("entailment-check", CAPABLE, "CITATION ENTAILMENT CHECK"),
     ("coherence-check", CAPABLE, "PARAGRAPH COHERENCE CHECK"),
     ("coherence-check", CAPABLE, "REPAIRED PARAGRAPH CHECK"),
-    ("coherence-check", CAPABLE, "REPORT SUBSTANCE REVIEW"),
+    ("substance-review", CAPABLE, "REPORT SUBSTANCE REVIEW"),
     ("repair", CAPABLE, "TARGETED ACADEMIC REPAIR"),
     ("repair", CAPABLE, "WHOLE-PARAGRAPH REPAIR"),
     ("page-balance", CAPABLE, "SOURCE-GROUNDED PAGE BALANCE"),
@@ -50,7 +50,8 @@ _STAGES = (
 )
 
 # Stages that judge correctness benefit from some reasoning before the answer.
-REASONED = frozenset({"analysis-check", "analysis-repair", "planning", "technical-check", "entailment-check"})
+REASONED = frozenset({"analysis-check", "analysis-repair", "planning", "technical-check", "entailment-check",
+                          "substance-review"})
 
 current = contextvars.ContextVar("model_tier", default=None)
 _lock = threading.Lock()

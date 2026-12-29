@@ -560,12 +560,31 @@ def unsupported_cells(rows, d, sources, analysis):
     return out
 
 
+def repeated_figures(sentence, sources, key, quoted):
+    """The indicator whose same pair of official values an earlier paragraph already quoted."""
+    from .independent_review import citation_numbers
+
+    for n in dict.fromkeys(citation_numbers(sentence, sources)):
+        if not _is_official((sources or {}).get(n)):
+            continue
+        rows, problem = official_match(sentence, sources[n])
+        if problem:
+            continue
+        marks = [(n, r["label"], r["year"]) for r in rows]
+        again = [m for m in marks if quoted.get(m, key) != key]
+        for m in marks:
+            quoted.setdefault(m, key)
+        if len(again) >= 2:
+            return again[0][1]
+    return ""
+
+
 def findings(plan, d, inventory, sources, analysis, protected):
     from .independent_review import _finding, _locate, _text
 
     out = []
     for section in inventory.values():
-        before, prose = "", []
+        before, prose, quoted = "", [], {}
         for key in section["blocks"]:
             group, index = _locate(plan, key)
             block = group[index]
@@ -596,6 +615,13 @@ def findings(plan, d, inventory, sources, analysis, protected):
                 if issue:
                     out.append(_finding(section, key, issue[0], "major", issue[1], sentence))
                     continue
+                if entailment.active():
+                    again = repeated_figures(sentence, sources, key, quoted)
+                    if again:
+                        out.append(_finding(section, key, "repetition", "major",
+                                            f"An earlier paragraph of this section already gives these {again} "
+                                            "figures. Remove them here and develop a different point.", sentence))
+                        continue
                 ref = dangling_reference(parts, i, before)
                 if ref:
                     out.append(_finding(section, key, "dangling reference", "major",
@@ -1093,6 +1119,17 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                              requests[k]["mustRemove"], offered, must)
         kept = set(sentences(text))
         issues += [f"Change this sentence: {s[:160]}" for s in flagged[k] if s in kept]
+        if meaning and not k.startswith("0."):
+            quoted = {}
+            for other, body in prose.items():
+                if other == k:
+                    break
+                if other.split(".")[0] == k.split(".")[0] and other not in protected:
+                    for s in sentences(body):
+                        repeated_figures(s, sources, other, quoted)
+            if quoted:
+                issues += [f"Remove the repeated {again} figures." for s in sentences(text)
+                           if (again := repeated_figures(s, sources, k, dict(quoted)))]
         role = role_issue(requests[k]["section"], text)
         return issues + ([role] if role else [])
 
