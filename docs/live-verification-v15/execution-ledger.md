@@ -313,6 +313,16 @@ Low-fill pages (below 85%) in the final exports:
 | h07 page 10 (run64) | 88.0 | 84.8 | 83.5 | The polish asked for 269–273 words from 253 and the model returned 390 and 316, both rejected | `7a45f98`: offline, the same page then gained 13 words and was accepted; not re-exported |
 | h05 last body page | 84.0 | 83.4 | 82.1 | The final body page is exempt from the fill gate by design (the report ends where its content ends) | Exempt |
 
+## Pause — 28 Dec 22:52 (milestone 37)
+
+No live generation is running. The release is not accepted. Application head before the pause note: `2374544` on `cursor/quote-support-fixtures-1b4e`.
+
+- h03 run109 on `1198809` failed HTTP 503. h03 run110 on `2374544` resumed 2150 checkpoints and failed HTTP 503 with 19 saved findings. The newest checkpoint is `C:\tmp\srit-v15\checkpoints\h03-green-revolution.json`.
+- run109 records remain in `C:\tmp\srit-v15\run109`. The run109 checkpoint itself was overwritten by run110.
+- h01 remains the run75 export. b15 and h07 remain the run66 exports.
+- CI on `2374544`: Ubuntu and Windows tests each reported 1097 passed and 63 subtests passed; `reports` succeeded.
+- Pull request #2 remains at `c21240b` with 5 failing tests. Pull request #3 is open and unmerged.
+
 ## Pause — 28 Dec 19:08 (milestone 36)
 
 No live generation is running. The release is not accepted. Application head before the pause note: `53b4440`.

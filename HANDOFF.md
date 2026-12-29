@@ -1,6 +1,79 @@
 # SRIT V15 Elite — academic quality and release gate (in progress)
 
-Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
+Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
+
+## Milestone 37 — paused at a safe checkpoint (2026-12-28 late evening)
+
+Work is paused. The live request that was already running, h03 run110, finished at 22:52:39 and failed. No later retry was started. No Python generator is running. Nothing has been merged or deployed, and `main` is untouched. The release is not accepted.
+
+### Latest commit
+
+- Application and test head before this handoff note: `2374544` (`Recover a published citation when the reviewer omits the citation field`) on `cursor/quote-support-fixtures-1b4e`.
+- That commit is pushed. The branch head after this note is the commit that adds milestone 37.
+- `2374544` keeps a supported three-part paraphrase, corrects citation fixtures so they review sentences the passages state, tells repair to drop an unrecovered study attribution, and recovers a published citation when the reviewer omits the citation field. A quotation copied from the report still fails.
+- Local pytest on `2374544`: 1097 passed, 63 subtests passed.
+- CI on `2374544`: Ubuntu tests 1097 passed, Windows tests 1097 passed, 63 subtests passed on each, and `reports` succeeded.
+- Pull request #2 remains open on `cursor/student-tools-reliability-895f` at `c21240b`. CI on `c21240b` failed: Ubuntu and Windows tests each reported 1089 passed, 5 failed, 63 subtests passed. `reports` succeeded. Pull request #2 is not merged.
+- Pull request #3 remains open on `cursor/quote-support-fixtures-1b4e`, based on `c21240b`. It is not merged.
+
+### Runtime secrets and keys
+
+Values are not written here.
+
+- `GEMINI_API_KEY` and `GEMINI_API_KEY_1` through `GEMINI_API_KEY_12` remain the serving key labels. Refer to keys only by label or 8-character SHA-256 prefix. `GEMINI_API_KEY_13` and higher were absent earlier in this continuation.
+- During run110, `gemini-3-flash-preview` returned daily quota errors with a retry hint of about 1 hour 10 minutes, and `gemini-3.5-flash` returned HTTP 503 for high demand. `gemini-3.1-flash-lite` returned HTTP 200. Not every serving key was exhausted.
+- The verification signing secret is present (64 bytes) at `C:\cursor\stores\self\srit-v15\verification-session-secret` and at `C:\cursor\stores\user\srit-v15\verification-session-secret`. It is not in git. The VM was left intact.
+
+### Checkpoints and evidence
+
+- Live checkpoints remain in `C:\tmp\srit-v15\checkpoints`. The newest h03 checkpoint is `C:\tmp\srit-v15\checkpoints\h03-green-revolution.json`, rewritten by run110 at 22:52:39 on 2026-12-28, 451,802,713 bytes. A same-size copy is `C:\tmp\srit-v15\checkpoints\h03-green-revolution.run110.json`.
+- The run104 copy remains `C:\tmp\srit-v15\checkpoints\h03-green-revolution.run104.json` (401,097,980 bytes). The run109 checkpoint was overwritten by run110. run109 result files remain in `C:\tmp\srit-v15\run109`.
+- `docs/live-verification-v15/checkpoints/h03-green-revolution.json.gz` is an older archive. Do not replace the VM checkpoint with that gzip. The run110 checkpoint is above GitHub's 100 MB file limit and was not committed.
+- Small run109 and run110 records: `docs/live-verification-v15/pause-2026-12-28-late/`.
+- Other case checkpoints were not rewritten in this pause. h01 remains 43,284,411 bytes, last written 09:42:44. b15 and h07 checkpoints remain the morning files.
+
+### Latest live results
+
+Automated export success is not acceptance. Do not report 46/48 as the present result.
+
+| Case | Latest live result | Accepted |
+| --- | --- | --- |
+| h03 | run109 on `1198809` resumed 2131 checkpoints and failed HTTP 503 at 22:43:18. The saved review then had 22 major findings, including a Malwa cancer-incidence claim attributed through source 3 to unrecovered PGI Chandigarh studies, and published claims whose reviewer left the citation field empty. run110 on `2374544` resumed 2150 checkpoints and failed HTTP 503 at 22:52:39. The saved review has 19 major findings. The first three printed findings are the unrecovered cancer-incidence attribution on page 7 and two unsupported published claims on page 2. Both repair attempts were rejected for sparse pages: original page 6 span 80.5%, and modern page 5 fill 57.3%. The export, History cover, and page count are not accepted. The saved draft still needs an independent audit for proposed-protocol wording and citation prose after a passing review. | No |
+| h01 | Latest export remains run75, HTTP 200, 13 pages. It has not been re-exported on `2374544`. Open defects on that export: CAD cover for a Civil Engineering course, duplicated unit rows, `FLOW` legend, unsupported damping claim, reference [3] never cited by number, and low fill. | No |
+| b15 | Last export remains run66, HTTP 200. Not re-audited on `2374544`. Earlier notes recorded modern page 7 fill at 84.0 and a 21.8% delay claim. | Not re-accepted |
+| h07 | Last export remains run66, HTTP 200. Not re-audited on `2374544`. Earlier metrics included fill pages at 74.43, 83.94 and 70.57. | Not re-accepted |
+| b02, h02 | Original page 2 was not rechecked in this continuation. Earlier h02 Original page 2 fill was 85.2. | Not rechecked |
+
+Live student tools were not run in this continuation. Scorecards were not refreshed from these failed h03 reviews.
+
+### Outstanding defects
+
+1. h03 academic review is unresolved on the run110 checkpoint. The cancer-incidence sentence still relies on a figure that source 3 attributes to unrecovered PGI Chandigarh studies. Nineteen saved findings remain, and the last repairs failed the page-fill check.
+2. h03 History cover and requested page count cannot be accepted until a fresh export is audited. Changing the job department invalidates the checkpoint.
+3. h01 department, units, Flow legend, damping, reference citation, and fill remain unverified on a fresh export.
+4. b15, h07, b02 Original page 2, and h02 Original page 2 still need re-audit.
+5. Live student tools, secret scans, and the seven-category assessment have not been rerun on `2374544`.
+6. Pull request #2 is still at `c21240b`, where 5 citation-review tests fail. The passing suite is on pull request #3.
+
+### Resume
+
+Do not merge or deploy. Do not restart cases whose checkpoints restore. Do not start this resume until the user asks to continue. Do not start run111 or any other live retry before that request.
+
+1. `git fetch origin cursor/quote-support-fixtures-1b4e` and check out that branch. Confirm the head is the milestone 37 commit or a later descendant. Do not resume h03 from `c21240b`.
+2. If `C:\cursor\stores\self\srit-v15\verification-session-secret` is missing, copy it from `C:\cursor\stores\user\srit-v15\verification-session-secret`. Do not print it or commit it.
+3. Confirm `GEMINI_API_KEY` and `GEMINI_API_KEY_1` through `GEMINI_API_KEY_12` are set. If every serving key returns a daily 429, stop live calls and record the reset.
+4. Confirm `C:\tmp\srit-v15\checkpoints\h03-green-revolution.json` is the run110 file, 451,802,713 bytes, written 2026-12-28 22:52:39. The run110 copy is the backup. Do not restore the older gzip, the run104 copy, or a run109 checkpoint. run109 results stay in `C:\tmp\srit-v15\run109`.
+5. Resume h03 only:
+
+```powershell
+New-Item -ItemType Directory -Force C:\tmp\srit-v15\run111 | Out-Null
+Copy-Item C:\tmp\srit-v15\run110\custom.json C:\tmp\srit-v15\run111\custom.json
+python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\run111 h03-green-revolution
+```
+
+The runner prints `RESUMED h03-green-revolution` and a stage count when the saved checkpoint matches. If the secret differs, stages rebuild.
+
+6. After h03 is independently accepted, re-export h01, re-audit b15, h07, b02 and h02, then run live student tools, full regression, CI, and secret scans.
 
 ## Milestone 36 — paused at a safe checkpoint (2026-12-28 evening)
 
