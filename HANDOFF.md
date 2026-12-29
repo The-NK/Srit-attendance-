@@ -2,6 +2,54 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 38 — stopped until a fresh environment has the new Gemini keys (2026-12-29 15:05 UTC)
+
+No live work is running and none was started. Nothing has been merged or deployed. **The release is not accepted (0/48).**
+
+- At 15:05 UTC the old VM still discovered 13 unique nonempty keys: `GEMINI_API_KEY` and `GEMINI_API_KEY_1` through `GEMINI_API_KEY_12`. The user has added up to 21 credentials, which this VM cannot see.
+- Code head `4b05a5b`; evidence in `c9b5748`. CI run 52542511766 on `c9b5748` passed Ubuntu tests, Windows tests and `reports`.
+- All 16 checkpoints in `docs/live-verification-v15/checkpoints/` match the VM copies byte for byte. None was changed. Older backups (`h03.run121.json`, `h03.run130.json`, `h07.run124.json`, `h07.run127.json` and earlier) stay only on the old VM.
+- The signing secret is in the user's personal store at `/cursor/stores/user/srit-v15/verification-session-secret`.
+
+### Restore on a fresh Windows VM
+
+The runner scripts expect `C:\tmp\srit-v15` and `C:\agent\repos\Srit-attendance-`.
+
+1. Check out `cursor/quote-support-fixtures-1b4e` (pull request #3) and keep working on that branch. Install `requirements.txt` if needed.
+2. Count unique nonempty keys with `portal.ai_provider.provider_key_sources("gemini")`. Report only the count and variable names.
+3. Restore the secret, runner and checkpoints. Copy the secret first, because `run.py` otherwise creates a new one. Never overwrite an existing checkpoint.
+
+```powershell
+$env:PYTHONIOENCODING = 'utf-8'
+$ev = 'docs\live-verification-v15'
+New-Item -ItemType Directory -Force C:\cursor\stores\self\srit-v15, C:\tmp\srit-v15\checkpoints | Out-Null
+$secret = 'C:\cursor\stores\self\srit-v15\verification-session-secret'
+if (-not (Test-Path $secret)) { Copy-Item C:\cursor\stores\user\srit-v15\verification-session-secret $secret }
+Copy-Item "$ev\runner\*.py" C:\tmp\srit-v15\
+Copy-Item "$ev\benchmark\custom.json" C:\tmp\srit-v15\custom.json
+python -c "import gzip, pathlib; [(o.open('xb').write(gzip.open(p).read())) for p in pathlib.Path('docs/live-verification-v15/checkpoints').glob('*.json.gz') for o in [pathlib.Path(r'C:\tmp\srit-v15\checkpoints') / p.stem] if not o.exists()]"
+```
+
+If the personal-store secret is unavailable, stop and report it. `run.py` ignores that file when `PORTAL_SESSION_SECRET` or `ADMIN_SECRET` is set in the environment; neither was set on the old VM.
+
+### Next work, in order
+
+1. Check capacity with minimal requests: `python docs\live-verification-v15\runner\key_inventory.py gemini-3-flash-preview`. The original 13 keys are exhausted on that model until 08:00 UTC on 30 Dec 2026. Keys in one Google project share quota.
+2. Route substantive generation, repair and review to stronger models. Use lighter models only for tasks they handle reliably. Respect project and model quotas.
+3. Fix the root causes of academic distortion, weak research, contradictory diagrams, repetition and inaccurate scorecards.
+4. Prove the pipeline on a small, diverse pilot, starting at run133. `run.py` overwrites the working checkpoint and `pack_checkpoints.py` overwrites the committed one. Back up `C:\tmp\srit-v15\checkpoints` before the first run and store new checkpoints in a separate folder in the repository. The saved h03, h07 and b15 drafts predate the latest fixes.
+
+```powershell
+Copy-Item C:\tmp\srit-v15\checkpoints C:\tmp\srit-v15\checkpoints-restored -Recurse
+New-Item -ItemType Directory -Force C:\tmp\srit-v15\run133 | Out-Null
+Copy-Item C:\tmp\srit-v15\custom.json C:\tmp\srit-v15\run133\custom.json
+python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\run133 h03-green-revolution
+```
+
+5. Only after the pilot succeeds, complete every Diamond Elite requirement across all 48 cases. See `docs/v15.1-traceability.md`.
+
+No merge or deployment.
+
 ## Milestone 38 (continued) — expanded research and whole-paragraph repair (2026-12-29)
 
 No live generation is running. Nothing has been merged or deployed, and `main` is untouched. **The release is not accepted.** The requirement-by-requirement record is `docs/v15.1-traceability.md`.
