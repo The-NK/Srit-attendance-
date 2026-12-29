@@ -109,6 +109,27 @@ def test_repair_does_not_reintroduce_failing_material():
     assert review._removable({"category": "citation mismatch"}) and not review._removable({"category": "missing analysis"})
 
 
+def test_described_arithmetic_and_adverbs_are_not_false_dependencies():
+    circuit = analysis_chain.solve({
+        "type": "chain", "assumptions": "Ohmic conductor at constant temperature.",
+        "inputs": {"V": {"value": 12, "unit": "V", "meaning": "applied voltage"},
+                   "R": {"value": 4, "unit": "ohm", "meaning": "conductor resistance"}},
+        "steps": [{"symbol": "I", "label": "current", "expression": "V / R", "unit": "A"},
+                  {"symbol": "Z", "label": "impedance", "expression": "V / I", "unit": "ohm"}],
+    })
+    assert analysis_chain.unsupported_attribution(
+        "The impedance is determined by taking the ratio of the applied voltage to the current.", circuit) is None
+    assert analysis_chain.unsupported_attribution("The impedance is determined by the applied voltage.", circuit)
+    assert analysis_chain.undeclared_parameter_claim("Variations in applied voltage directly alter the current.", circuit) is None
+    assert "humidity" in analysis_chain.undeclared_parameter_claim("Variations in humidity directly alter the current.", circuit)
+
+
+def test_a_planned_protocol_is_not_a_method_mismatch():
+    plan = rail_plan(GOOD + " A monitoring protocol is proposed with the independent variable set by the researcher.")
+    plan["academicPlan"]["method"] = "Interpretive reading applied to an experimental design."
+    assert "method mismatch" not in {f["category"] for f in review.deterministic(plan, D, sources(), None)}
+
+
 def test_an_accepted_correction_is_resumed():
     with job() as saved:
         original, accepted = rail_plan(), rail_plan(GOOD)

@@ -1493,7 +1493,7 @@ def undeclared_parameter_claim(sentence, result):
     cause = (match.group("cause") or match.group("sensitive") or "").strip()
     cause_words = [
         word for word in re.findall(r"[a-z]{4,}", cause.casefold())
-        if word not in {"effective", "building"}
+        if word not in {"effective", "building"} and not (word.endswith("ly") and word not in ("supply", "assembly", "anomaly"))
     ]
     # The last word of each coordinated phrase names the parameter; earlier words only qualify it.
     heads = []
@@ -1661,6 +1661,11 @@ def unsupported_attribution(sentence, result):
     causes = []
     target_text = sentence
     for match in _ATTRIBUTION_CAUSE.finditer(sentence):
+        if match.group("cause3") and re.match(
+            r"\s*(?:taking|computing|calculating|finding|evaluating|dividing|multiplying|substituting)\b",
+            match.group("cause3"), re.I,
+        ):
+            continue  # "determined by taking the ratio" describes the arithmetic, not a dependence.
         if match.group("cause3"):
             # In "X is determined by A and B", B is a second cause. The result is named before the verb.
             target_text = sentence[:match.start()]

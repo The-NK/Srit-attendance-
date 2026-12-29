@@ -1099,7 +1099,10 @@ def _method_and_reference_findings(plan, d, inventory, sources, analysis, protec
     """Check that a planned report keeps its method and cites its references in the standard form."""
     academic = plan.get("academicPlan") or {}
     interpretive = list(academic.get("disciplines") or []) == ["interpretive"] and not analysis
-    asked = bool(evidence.PROTOCOL_WORDING.search(f"{d.get('input') or ''} {d.get('notes') or ''}"))
+    # A protocol conflicts with the method only when neither the request nor the plan adopts one.
+    asked = bool(evidence.PROTOCOL_WORDING.search(
+        f"{d.get('input') or ''} {d.get('notes') or ''} {academic.get('method') or ''}"
+    ))
     findings = []
     prose = []
     cited = set()
