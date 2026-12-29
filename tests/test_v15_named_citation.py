@@ -299,6 +299,16 @@ def test_a_quote_about_the_same_place_does_not_support_an_unstated_method():
     assert not independent_review.quote_supports_claim(claim, quote, source, "Canal seepage")
     supported = "Night closure reduced seepage on the sampled canal reaches [1]."
     assert independent_review.quote_supports_claim(supported, quote, source, "Canal seepage")
+    paraphrased = (
+        "Night closure reduced seepage and lowered water loss on the lined canal reaches [1]."
+    )
+    canal_quote = (
+        "Lined canal reaches lost less water than unlined reaches on the sampled clay soils. "
+        "Night closure reduced seepage on the lined reaches."
+    )
+    assert independent_review.quote_supports_claim(
+        paraphrased, canal_quote, source, "Canal seepage on lined reaches",
+    )
 
 
 def test_source_quote_must_share_the_claim_terms():

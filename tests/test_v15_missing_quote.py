@@ -99,6 +99,32 @@ def test_supplied_quote_absent_from_the_canal_passage_does_not_pass():
     assert review["findings"][0]["category"] == "unsupported claim"
 
 
+def test_missing_quote_can_use_neighbouring_passage_sentences():
+    sentence = (
+        "Lined canal reaches lost less water than unlined reaches, and night closure "
+        "reduced seepage on the lined reaches [1]."
+    )
+    plan = glacier_plan(sentence)
+    plan["title"] = "Canal seepage on lined reaches"
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["interpretive"],
+        "researchLedger": [{
+            "citation": 1, "title": "Canal seepage on lined reaches",
+            "url": "https://doi.org/10.1234/canal", "authors": ["Meera"], "year": 2018,
+            "passage": CANAL, "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }],
+    })
+    plan["refs"] = ["Meera (2018). Canal seepage on lined reaches. https://doi.org/10.1234/canal"]
+    accepted, errors = _review(plan, sentence)
+    assert not errors
+    review = accepted[next(iter(accepted))]
+    assert review["verdict"] == "pass"
+    quote = review["claims"][0]["quote"]
+    assert independent_review._quote_matches(quote, CANAL)
+    assert independent_review.quote_supports_claim(sentence, quote, {"title": "Canal seepage"}, "Canal seepage on lined reaches")
+
+
 def test_missing_quote_still_fails_a_fact_the_passage_omits():
     sentence = "Night closure changed the harvest calendar of the sampled valley [1]."
     accepted, errors = _review(glacier_plan(sentence), sentence)

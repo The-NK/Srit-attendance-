@@ -262,7 +262,10 @@ def quote_supports_claim(claim, quote, source=None, topic=""):
     if len(long_tokens) >= 3:
         quote_tokens = set(concept_tokens(quote))
         covered = sum(1 for token in long_tokens if token in quote_tokens)
-        if covered < 2 or covered / len(long_tokens) < 0.5:
+        # Three distinctive terms from the passage can support a paraphrased claim.
+        # Two shared terms still need to cover half of the claim, and one shared term
+        # is not enough when the passage only repeats the same place name.
+        if covered < 2 or (covered < 3 and covered / len(long_tokens) < 0.5):
             return False
     claim_numbers = _measurement_tokens(claim)
     if claim_numbers and not all(
@@ -303,8 +306,13 @@ def supporting_passage_quote(claim, source, topic=""):
     passage = str((source or {}).get("passage") or "")
     if not passage:
         return ""
-    candidates = sentences(passage)
-    if passage not in candidates and len(passage) <= 400:
+    parts = sentences(passage)
+    candidates = list(parts)
+    # A claim can combine facts that the passage states across neighbouring sentences.
+    for width in range(2, len(parts) + 1):
+        for index in range(0, len(parts) - width + 1):
+            candidates.append(" ".join(parts[index:index + width]))
+    if passage not in candidates:
         candidates.append(passage)
     for sentence in candidates:
         if len(sentence) >= 12 and _quote_matches(sentence, passage) and quote_supports_claim(
