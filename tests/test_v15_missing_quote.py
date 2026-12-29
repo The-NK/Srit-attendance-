@@ -320,6 +320,112 @@ def test_saved_in_passage_quote_is_rejudged_from_a_canal_span():
     assert refreshed["claims"][0]["quote"] != weak
 
 
+def test_a_grouped_canal_quote_must_support_one_clause():
+    claim = (
+        "The first survey describes lined reaches, and the second describes night closure [1, 2]."
+    )
+    supported = "Night closure reduced seepage on the lined reaches."
+    unrelated = "The laboratory published an unrelated historical account of canal masonry."
+    assert independent_review.quote_supports_claim(
+        claim, "The survey describes lined canal reaches.", {"title": "Canal seepage"}, "Canal seepage",
+    )
+    assert independent_review.quote_supports_claim(claim, supported, {"title": "Canal seepage"}, "Canal seepage")
+    assert not independent_review.quote_supports_claim(claim, unrelated, {"title": "Canal seepage"}, "Canal seepage")
+
+    sentence = (
+        "Canal policy notes mention lined reaches, crop diversification, and reduced chemical dependency [1]."
+    )
+    assert not independent_review.quote_supports_claim(
+        sentence, CANAL, {"title": "Canal seepage on lined reaches"}, "Canal seepage on lined reaches",
+    )
+    plan = glacier_plan(sentence)
+    plan["title"] = "Canal seepage on lined reaches"
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["interpretive"],
+        "researchLedger": [{
+            "citation": 1, "title": "Canal seepage on lined reaches",
+            "url": "https://doi.org/10.1234/canal", "authors": ["Meera"], "year": 2018,
+            "passage": CANAL, "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }],
+    })
+    plan["refs"] = ["Meera (2018). Canal seepage on lined reaches. https://doi.org/10.1234/canal"]
+    accepted, errors = _review(plan, sentence, CANAL)
+    assert not errors
+    review = accepted[next(iter(accepted))]
+    assert review["verdict"] == "fail"
+    assert review["claims"][0]["supported"] is False
+
+
+def test_a_saved_canal_pass_is_rechecked_against_the_quote_rule():
+    sentence = (
+        "Canal policy notes mention lined reaches, crop diversification, and reduced chemical dependency [1]."
+    )
+    plan = glacier_plan(sentence)
+    plan["title"] = "Canal seepage on lined reaches"
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["interpretive"],
+        "researchLedger": [{
+            "citation": 1, "title": "Canal seepage on lined reaches",
+            "url": "https://doi.org/10.1234/canal", "authors": ["Meera"], "year": 2018,
+            "passage": CANAL, "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }],
+    })
+    plan["refs"] = ["Meera (2018). Canal seepage on lined reaches. https://doi.org/10.1234/canal"]
+    inventory = independent_review.sections(plan, D["kind"])
+    sid = next(iter(inventory))
+    block = next(iter(inventory[sid]["blocks"]))
+    saved = dict(
+        verdict="pass", assessment="The cited statement is reviewed.",
+        claims=[dict(block=block, claim=sentence, basis="published", citation="1", quote=CANAL, supported=True)],
+        findings=[],
+    )
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    refreshed = independent_review.refresh_saved_review(
+        saved, D, analysis, inventory[sid], False, sources,
+    )
+    assert refreshed["verdict"] == "fail"
+    assert refreshed["claims"][0]["supported"] is False
+
+
+def test_a_missing_citation_finding_drops_when_the_canal_passage_states_the_claim():
+    sentence = "Night closure reduced seepage on the lined reaches [1]."
+    plan = glacier_plan(sentence)
+    plan["title"] = "Canal seepage on lined reaches"
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["interpretive"],
+        "researchLedger": [{
+            "citation": 1, "title": "Canal seepage on lined reaches",
+            "url": "https://doi.org/10.1234/canal", "authors": ["Meera"], "year": 2018,
+            "passage": CANAL, "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }],
+    })
+    plan["refs"] = ["Meera (2018). Canal seepage on lined reaches. https://doi.org/10.1234/canal"]
+    inventory = independent_review.sections(plan, D["kind"])
+    sid = next(iter(inventory))
+    block = next(iter(inventory[sid]["blocks"]))
+    saved = dict(
+        verdict="fail", assessment="A named claim lacks a citation.",
+        claims=[dict(
+            block=block, claim=sentence, basis="published", citation="1",
+            quote="Night closure reduced seepage on the lined reaches.", supported=True,
+        )],
+        findings=[independent_review._finding(
+            inventory[sid], block, "missing citation", "major",
+            "Add a citation for the named seepage claim.",
+            "The claim regarding 'night closure' lacks a citation.",
+        )],
+    )
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    refreshed = independent_review.refresh_saved_review(
+        saved, D, analysis, inventory[sid], False, sources,
+    )
+    assert refreshed["findings"] == []
+    assert refreshed["verdict"] == "pass"
+
+
 def test_repair_cannot_drop_the_citation_and_keep_the_figure():
     sources = {"1": {"passage": GLACIER}}
     original = "The survey recorded a 12 percent decline in ice thickness on the south-facing slopes [1]."

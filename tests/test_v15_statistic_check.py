@@ -238,6 +238,25 @@ def test_a_finding_attributed_to_an_unretrieved_survey_is_rejected():
     assert independent_review.secondary_attributed_finding(
         "Lined reaches lost less water than unlined reaches [1].", journal,
     ) == ""
+    elevated = "Regional monitoring recorded elevated chloride rates in the lower canal district [1]."
+    attributed = {"1": {
+        "url": "https://doi.org/10.1234/canal-chloride",
+        "title": "Canal chloride review",
+        "passage": (
+            "Lower canal district chloride corridor; elevated chloride rates "
+            "versus the basin average (District laboratory studies)."
+        ),
+    }}
+    assert independent_review.secondary_attributed_finding(elevated, attributed)
+    retrieved_rate = {
+        "1": attributed["1"],
+        "2": {
+            "url": "https://doi.org/10.1234/laboratory-chloride",
+            "title": "District laboratory studies of canal chloride",
+            "passage": "Elevated chloride rates were recorded in the lower canal district.",
+        },
+    }
+    assert independent_review.secondary_attributed_finding(elevated, retrieved_rate) == ""
     assert independent_review.secondary_official_figure(
         "Cultivar CN-8 was released for the lined canal reaches [1].",
         {"1": {

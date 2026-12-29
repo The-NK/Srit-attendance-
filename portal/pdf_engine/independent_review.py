@@ -231,8 +231,7 @@ def _norm(text):
     return " ".join(re.sub(r"\s+", " ", str(text or "")).casefold().split())
 
 
-def quote_supports_claim(claim, quote, source=None, topic=""):
-    """A source quote supports a claim only when they share the claim's distinctive terms."""
+def _quote_ignore(source=None, topic=""):
     ignore = set(concept_tokens(topic))
     ignore.update(concept_tokens((source or {}).get("title")))
     for author in (source or {}).get("authors") or []:
@@ -240,6 +239,12 @@ def quote_supports_claim(claim, quote, source=None, topic=""):
     year = str((source or {}).get("year") or "")
     if year:
         ignore.update(concept_tokens(year))
+    return ignore
+
+
+def _single_quote_supports(claim, quote, source=None, topic=""):
+    """Whether a quote supports a claim that is judged as one citation."""
+    ignore = _quote_ignore(source, topic)
     claim_tokens = {
         token for token in concept_tokens(claim)
         if token not in ignore and not token.isdigit()
@@ -247,14 +252,10 @@ def quote_supports_claim(claim, quote, source=None, topic=""):
     if len(claim_tokens) < 2:
         return True
     shared = claim_tokens & set(concept_tokens(quote))
-    grouped = len(citation_numbers(claim)) > 1
-    needed = 1 if grouped else 2
-    if len(shared) < needed:
+    if len(shared) < 2:
         return False
-    if grouped:
-        return True
-    # A single cited sentence needs more than two shared words. A passage about the same
-    # place can share those words and still leave the stated method or result unstated.
+    # A passage about the same place can share a few words and still leave the
+    # stated method, result, or added condition unstated.
     long_tokens = []
     seen = set()
     for token in concept_tokens(claim):
@@ -265,10 +266,7 @@ def quote_supports_claim(claim, quote, source=None, topic=""):
     if len(long_tokens) >= 3:
         quote_tokens = set(concept_tokens(quote))
         covered = sum(1 for token in long_tokens if token in quote_tokens)
-        # Three distinctive terms from the passage can support a paraphrased claim.
-        # Two shared terms still need to cover half of the claim, and one shared term
-        # is not enough when the passage only repeats the same place name.
-        if covered < 2 or (covered < 3 and covered / len(long_tokens) < 0.5):
+        if covered < 2 or covered / len(long_tokens) < 0.5:
             return False
     claim_numbers = _measurement_tokens(claim)
     if claim_numbers and not all(
@@ -277,6 +275,64 @@ def quote_supports_claim(claim, quote, source=None, topic=""):
     ):
         return False
     return True
+
+
+def _claim_clauses(claim):
+    """Substantial clauses of a compound cited statement."""
+    text = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", " ", str(claim or ""))
+    clauses = []
+    for part in re.split(r"\s*(?:;|:|,|\band\b|\bor\b)\s*", text, flags=re.I):
+        tokens = {token for token in concept_tokens(part) if not token.isdigit()}
+        if len(tokens) >= 3:
+            clauses.append(part.strip())
+    return clauses
+
+
+def _token_covered(token, quote_tokens):
+    if token in quote_tokens:
+        return True
+    if len(token) < 6:
+        return False
+    return any(
+        len(other) >= 6 and (token.startswith(other) or other.startswith(token))
+        for other in quote_tokens
+    )
+
+
+def _grouped_clause_supports(clause, quote, source=None, topic=""):
+    """A grouped citation may support one clause when the quote shares that clause's terms."""
+    ignore = _quote_ignore(source, topic)
+    claim_tokens = {
+        token for token in concept_tokens(clause)
+        if token not in ignore and not token.isdigit()
+    }
+    if len(claim_tokens) < 2:
+        return True
+    quote_tokens = set(concept_tokens(quote))
+    shared = {token for token in claim_tokens if _token_covered(token, quote_tokens)}
+    # A short clause can be supported by two of its own terms, including terms shorter
+    # than the single-citation long-token floor. One shared topic word is not enough.
+    if len(shared) < 2 or len(shared) / len(claim_tokens) < 0.5:
+        return False
+    claim_numbers = _measurement_tokens(clause)
+    if claim_numbers and not all(
+        re.search(rf"(?<![\d.]){re.escape(token)}(?![\d])", str(quote or ""))
+        for token in claim_numbers
+    ):
+        return False
+    return True
+
+
+def quote_supports_claim(claim, quote, source=None, topic=""):
+    """A source quote supports a claim only when they share the claim's distinctive terms."""
+    if len(citation_numbers(claim)) <= 1:
+        return _single_quote_supports(claim, quote, source, topic)
+    # A grouped citation may support one clause. One shared topic word is not enough,
+    # and an in-passage quote that supports none of the clauses stays unsupported.
+    clauses = _claim_clauses(claim)
+    if not clauses:
+        return _single_quote_supports(claim, quote, source, topic)
+    return any(_grouped_clause_supports(clause, quote, source, topic) for clause in clauses)
 
 
 def passage_covers_claim(claim, source, topic=""):
@@ -513,6 +569,25 @@ def _reconcile_computed_basis(record, section, interpretive):
     return _CALCULATED_RESULT_MESSAGE
 
 
+def _missing_citation_already_supported(finding, section, sources):
+    """Drop a missing-citation finding when the block already cites passages that state the named claims."""
+    if str(finding.get("category") or "") != "missing citation":
+        return False
+    block = str(finding.get("block") or "")
+    text = (section.get("blocks") or {}).get(block)
+    if not isinstance(text, str):
+        return False
+    cited = citation_numbers(text, sources)
+    if not cited:
+        return False
+    phrases = re.findall(r"[\"'“‘]([^\"'”’]{4,80})[\"'”’]", f"{finding.get('message') or ''} {finding.get('evidence') or ''}")
+    if not phrases:
+        return False
+    passages = " ".join(str((sources.get(str(n)) or {}).get("passage") or "") for n in cited)
+    folded = passages.casefold()
+    return all(phrase.casefold() in folded for phrase in phrases)
+
+
 def refresh_saved_review(review, d, analysis, section=None, interpretive=False, sources=None):
     """Apply current claim-basis rules to a section review saved by an earlier version."""
     if str(d.get("notes") or "").strip() or not isinstance(review, dict):
@@ -526,6 +601,35 @@ def refresh_saved_review(review, d, analysis, section=None, interpretive=False, 
             citation = str(claim.get("citation") or "").strip("[] ")
             quote = claim.get("quote")
             source = sources.get(citation)
+            if (
+                claim.get("basis") == "published" and isinstance(text, str) and source
+                and claim.get("supported") and isinstance(quote, str) and quote.strip()
+            ):
+                # A saved pass is rechecked against the current quote rule. An absent
+                # quote stays unsupported. An in-passage quote may still recover another span.
+                if quote_supports_claim(text, quote, source, d.get("input", "")) and _quote_matches(
+                    quote, source.get("passage") or ""
+                ):
+                    continue
+                recovered = ""
+                if _quote_matches(quote, source.get("passage") or ""):
+                    recovered = supporting_passage_quote(text, source, d.get("input", ""))
+                if recovered:
+                    claim.update(quote=recovered, supported=True)
+                    changed = True
+                    continue
+                claim["supported"] = False
+                changed = True
+                if not any(
+                    f.get("evidence") == text[:700]
+                    and f.get("message") == "The cited source passage does not establish this published claim."
+                    for f in findings
+                ):
+                    findings.append(_finding(
+                        section, str(claim.get("block") or ""), "unsupported claim", "major",
+                        "The cited source passage does not establish this published claim.", text,
+                    ))
+                continue
             if claim.get("basis") != "published" or not isinstance(text, str) or not source or claim.get("supported"):
                 continue
             old = next((
@@ -584,6 +688,14 @@ def refresh_saved_review(review, d, analysis, section=None, interpretive=False, 
             findings[findings.index(old)] = dict(old, message=message)
         else:
             findings.remove(old)
+    if sources and isinstance(section, dict):
+        kept = []
+        for finding in findings:
+            if _missing_citation_already_supported(finding, section, sources):
+                changed = True
+                continue
+            kept.append(finding)
+        findings = kept
     if not changed:
         return review
     blocking = any(f.get("severity") in BLOCKING for f in findings)
@@ -2353,7 +2465,8 @@ def secondary_attributed_finding(sentence, sources):
     cited = [str(n) for n in citation_numbers(sentence, sources)]
     measured = _measured_quantities(sentence)
     comparative = re.search(
-        r"\b(?:incidence|incidences|prevalence|mortality)\b|\b(?:higher|lower)\b.{0,40}\b(?:average|rate|rates)\b",
+        r"\b(?:incidence|incidences|prevalence|mortality)\b"
+        r"|\b(?:higher|lower|elevated|increased|reduced)\b.{0,40}\b(?:average|rate|rates|incidence)\b",
         sentence, re.I,
     )
     if not cited or not (measured or comparative):
