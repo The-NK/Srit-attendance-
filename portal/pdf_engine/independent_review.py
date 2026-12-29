@@ -61,6 +61,7 @@ Include the important claims of every section: one record for every citation lis
 however many there are, plus up to six other claims.
 For published claims, citation must identify the supplied source and quote must be an exact supporting passage.
 Copy that quote from the cited source passage. A quote copied from the report itself is not evidence.
+Do not shorten a quotation with an ellipsis unless every kept fragment is copied exactly and in order.
 Every claim must be copied verbatim as one contiguous excerpt from its block, including for tables and figures.
 The claim field describes the REPORT; never put source text in claim. Put source text only in quote.
 Each section provides statementIndex, a numbered list of exact report statements. You may return
@@ -1245,6 +1246,24 @@ def review_cache_key(prefix, **parts):
     return f"{prefix}:" + checkpoints.digest(dict(parts, criteria=REVIEW_PROMPT))
 
 
+def _review_quote_mismatch(review, sources):
+    """A supplied quotation that is not an exact passage excerpt should be reviewed again."""
+    if not isinstance(review, dict):
+        return False
+    for claim in review.get("claims") or []:
+        if not isinstance(claim, dict) or claim.get("basis") not in ("published", "foundational"):
+            continue
+        quote = claim.get("quote")
+        citation = str(claim.get("citation") or "").strip("[] ")
+        source = (sources or {}).get(citation) or {}
+        if (
+            isinstance(quote, str) and quote.strip() and source.get("passage")
+            and not _quote_matches(quote, source["passage"])
+        ):
+            return True
+    return False
+
+
 def review_retry_prompt(error=""):
     if not error:
         return REVIEW_PROMPT
@@ -1661,7 +1680,7 @@ async def review_sections(plan, d, call, selected=None):
             if job is not None:
                 for sid in list(remaining):
                     saved = job.get(section_key(sid))
-                    if isinstance(saved, dict):
+                    if isinstance(saved, dict) and not _review_quote_mismatch(saved, sources):
                         accepted[sid] = saved
                         remaining.pop(sid)
                 if not remaining:
@@ -1717,6 +1736,14 @@ async def review_sections(plan, d, call, selected=None):
                     valid, errors = _validate_reviews(answer, remaining, sources, d, analysis, interpretive)
                 except (ValueError, asyncio.TimeoutError) as exc:
                     answer, valid, errors = None, {}, [str(exc) or type(exc).__name__]
+                if valid and attempt < 2:
+                    for sid, review in list(valid.items()):
+                        if _review_quote_mismatch(review, sources):
+                            valid.pop(sid)
+                            errors.append(
+                                f"{sid}: quote is not an exact excerpt from the cited passage; "
+                                "copy the supporting sentence exactly, without a paraphrased ellipsis"
+                            )
                 grew = False
                 for message in errors:
                     sid, _, reason = message.partition(": ")

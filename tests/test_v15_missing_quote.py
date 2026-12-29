@@ -1,5 +1,7 @@
 """A missing reviewer quote is judged from the passage; a dropped citation cannot keep its figure."""
 
+import asyncio
+
 from portal.pdf_engine import evidence, independent_review
 
 GLACIER = (
@@ -200,6 +202,84 @@ def test_saved_missing_quote_is_rejudged_from_the_passage():
     )
     assert refreshed["verdict"] == "pass"
     assert refreshed["findings"] == []
+
+
+def _canal_review_plan(sentence):
+    plan = glacier_plan(sentence)
+    plan["title"] = "Canal seepage on lined reaches"
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["interpretive"],
+        "researchLedger": [{
+            "citation": 1, "title": "Canal seepage on lined reaches",
+            "url": "https://doi.org/10.1234/canal", "authors": ["Meera"], "year": 2018,
+            "passage": CANAL, "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }],
+    })
+    plan["refs"] = ["Meera (2018). Canal seepage on lined reaches. https://doi.org/10.1234/canal"]
+    return plan
+
+
+def _canal_answer(payload, quote):
+    reviews = {}
+    for sid, section in payload["sections"].items():
+        claims = []
+        for block, content in section["blocks"].items():
+            if not isinstance(content, str):
+                continue
+            if "[1]" in content:
+                claims.append(dict(
+                    block=block, claim=content, basis="published", citation="1", quote=quote,
+                ))
+            else:
+                claims.append(dict(block=block, claim=content, basis="foundational"))
+        reviews[sid] = dict(
+            verdict="pass", assessment="The section addresses canal seepage.",
+            claims=claims, findings=[],
+        )
+    return {"reviews": reviews}
+
+
+def test_a_quotation_absent_from_the_canal_passage_is_reviewed_again():
+    sentence = "Night closure reduced seepage on the lined reaches [1]."
+    plan = _canal_review_plan(sentence)
+    calls = []
+
+    async def call(prompt, payload):
+        calls.append(prompt)
+        quote = (
+            "An invented quotation that is absent from this source."
+            if len(calls) == 1
+            else "Night closure reduced seepage on the lined reaches."
+        )
+        return _canal_answer(payload, quote)
+
+    reviews = asyncio.run(independent_review.review_sections(
+        plan, dict(D, input="Canal seepage on lined reaches"), call,
+    ))
+    cited = next(review for review in reviews.values() if any(
+        claim.get("citation") == "1" for claim in review["claims"]
+    ))
+    assert len(calls) >= 2
+    assert cited["verdict"] == "pass"
+    assert cited["claims"][0]["supported"] is True
+
+
+def test_a_repeated_absent_canal_quotation_still_fails():
+    sentence = "Night closure reduced seepage on the lined reaches [1]."
+    plan = _canal_review_plan(sentence)
+
+    async def call(prompt, payload):
+        return _canal_answer(payload, "An invented quotation that is absent from this source.")
+
+    reviews = asyncio.run(independent_review.review_sections(
+        plan, dict(D, input="Canal seepage on lined reaches"), call,
+    ))
+    cited = next(review for review in reviews.values() if any(
+        claim.get("citation") == "1" for claim in review["claims"]
+    ))
+    assert cited["verdict"] == "fail"
+    assert cited["claims"][0]["supported"] is False
 
 
 def test_saved_in_passage_quote_is_rejudged_from_a_canal_span():
