@@ -544,7 +544,15 @@ def refresh_saved_review(review, d, analysis, section=None, interpretive=False, 
                 changed = True
                 continue
             if isinstance(quote, str) and quote.strip():
-                continue
+                # An absent quote stays unsupported. A quote that is in the passage but
+                # does not establish the claim can still be judged from another span.
+                if not _quote_matches(quote, source.get("passage") or ""):
+                    continue
+                if quote_supports_claim(text, quote, source, d.get("input", "")):
+                    claim.update(supported=True)
+                    findings.remove(old)
+                    changed = True
+                    continue
             recovered = supporting_passage_quote(text, source, d.get("input", ""))
             if not recovered:
                 continue
@@ -1514,11 +1522,16 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     if valid and not quote_supports_claim(text, quote, source, d.get("input", "")):
                         valid = False
                     supplied_quote = isinstance(quote, str) and bool(quote.strip())
+                    quote_in_passage = bool(
+                        supplied_quote and source and source.get("passage")
+                        and _quote_matches(quote, source["passage"])
+                    )
                     # An omitted quote may be judged from the cited passage. A supplied quote
-                    # that is absent from that passage, or that does not support the claim,
-                    # stays unsupported. Replacing it would let an unsupported quote pass.
+                    # that is in the passage but does not establish the claim may also be
+                    # judged from another span of that passage. A quote absent from the
+                    # passage stays unsupported, so an invented quotation cannot pass.
                     if (
-                        not valid and source and not supplied_quote
+                        not valid and source and (not supplied_quote or quote_in_passage)
                         and not _SELF_DESCRIPTION.search(text)
                     ):
                         recovered = supporting_passage_quote(text, source, d.get("input", ""))
@@ -2171,7 +2184,19 @@ def unverified_national_figure(sentence, sources):
         r"food ?grains?|fertili[sz]er consumption)\b",
         sentence, re.I,
     )
-    stated = _scaled_figures(sentence) if _STATISTIC_PERIOD.search(sentence) and national else []
+    national_quantity = bool(
+        national
+        and _scaled_figures(sentence)
+        and re.search(
+            r"\b(?:production|output|imports?|exports?|food ?grains?|harvest(?:ed)?)\b",
+            sentence, re.I,
+        )
+    )
+    stated = (
+        _scaled_figures(sentence)
+        if national and (_STATISTIC_PERIOD.search(sentence) or national_quantity)
+        else []
+    )
     shares = []
     # A study's own estimated effect is not a national share. A procurement or national-output
     # percentage is an official figure and needs an official passage.

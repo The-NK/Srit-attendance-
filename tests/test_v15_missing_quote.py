@@ -78,6 +78,42 @@ def test_quote_from_another_source_does_not_pass():
     assert review["claims"][0]["supported"] is False
 
 
+def test_in_passage_quote_can_yield_to_a_supporting_canal_span():
+    sentence = "Night closure reduced seepage on the lined reaches [1]."
+    plan = glacier_plan(sentence)
+    plan["title"] = "Canal seepage on lined reaches"
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["interpretive"],
+        "researchLedger": [{
+            "citation": 1, "title": "Canal seepage on lined reaches",
+            "url": "https://doi.org/10.1234/canal", "authors": ["Meera"], "year": 2018,
+            "passage": CANAL, "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }],
+    })
+    plan["refs"] = ["Meera (2018). Canal seepage on lined reaches. https://doi.org/10.1234/canal"]
+    weak = "Lined canal reaches lost less water than unlined reaches on the sampled clay soils."
+    accepted, errors = _review(plan, sentence, weak)
+    assert not errors
+    review = accepted[next(iter(accepted))]
+    assert review["verdict"] == "pass"
+    quote = review["claims"][0]["quote"]
+    assert quote != weak
+    assert independent_review._quote_matches(quote, CANAL)
+    assert independent_review.quote_supports_claim(
+        sentence, quote, {"title": "Canal seepage"}, "Canal seepage on lined reaches",
+    )
+    unsupported = "Night closure changed the harvest calendar of the sampled valley [1]."
+    other = glacier_plan(unsupported)
+    other["title"] = plan["title"]
+    other["evidenceContract"] = plan["evidenceContract"]
+    other["refs"] = plan["refs"]
+    accepted, errors = _review(other, unsupported, weak)
+    assert not errors
+    assert accepted[next(iter(accepted))]["verdict"] == "fail"
+    assert accepted[next(iter(accepted))]["claims"][0]["supported"] is False
+
+
 def test_supplied_quote_absent_from_the_canal_passage_does_not_pass():
     sentence = "Night closure reduced seepage on the lined reaches [1]."
     plan = glacier_plan(sentence)
@@ -164,6 +200,44 @@ def test_saved_missing_quote_is_rejudged_from_the_passage():
     )
     assert refreshed["verdict"] == "pass"
     assert refreshed["findings"] == []
+
+
+def test_saved_in_passage_quote_is_rejudged_from_a_canal_span():
+    sentence = "Night closure reduced seepage on the lined reaches [1]."
+    plan = glacier_plan(sentence)
+    plan["title"] = "Canal seepage on lined reaches"
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["interpretive"],
+        "researchLedger": [{
+            "citation": 1, "title": "Canal seepage on lined reaches",
+            "url": "https://doi.org/10.1234/canal", "authors": ["Meera"], "year": 2018,
+            "passage": CANAL, "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }],
+    })
+    plan["refs"] = ["Meera (2018). Canal seepage on lined reaches. https://doi.org/10.1234/canal"]
+    inventory = independent_review.sections(plan, D["kind"])
+    sid = next(iter(inventory))
+    block = next(iter(inventory[sid]["blocks"]))
+    weak = "Lined canal reaches lost less water than unlined reaches on the sampled clay soils."
+    saved = dict(
+        verdict="fail", assessment="The quoted sentence does not state the claim.",
+        claims=[dict(
+            block=block, claim=sentence, basis="published", citation="1",
+            quote=weak, supported=False,
+        )],
+        findings=[independent_review._finding(
+            inventory[sid], block, "unsupported claim", "major",
+            "The cited source passage does not establish this published claim.", sentence,
+        )],
+    )
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    refreshed = independent_review.refresh_saved_review(
+        saved, D, analysis, inventory[sid], False, sources,
+    )
+    assert refreshed["verdict"] == "pass"
+    assert refreshed["findings"] == []
+    assert refreshed["claims"][0]["quote"] != weak
 
 
 def test_repair_cannot_drop_the_citation_and_keep_the_figure():

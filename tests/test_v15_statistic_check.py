@@ -258,6 +258,24 @@ def test_a_secondary_passage_cannot_stand_in_for_an_official_rate():
     ) == ""
 
 
+def test_undated_national_coffee_production_needs_an_official_passage():
+    sentence = "National coffee production reached 48 million tonnes [1]."
+    journal = {"1": {
+        "url": "https://doi.org/10.1234/coffee-trade",
+        "passage": "National coffee production reached 48 million tonnes.",
+    }}
+    official = {"1": {
+        "url": "https://statistics.gov.in/coffee-trade",
+        "passage": "National coffee production reached 48 million tonnes.",
+    }}
+    assert independent_review.unverified_national_figure(sentence, journal)
+    assert independent_review.unverified_national_figure(sentence, official) == ""
+    assert independent_review.unverified_national_figure(
+        "The sampled estate harvested 3 tonnes of coffee [1].",
+        journal,
+    ) == ""
+
+
 def test_national_export_status_and_dated_production_need_an_official_passage():
     export = "The 2019 reforms made the country a major coffee exporter [1]."
     production = "By 2019, national coffee production had stagnated [1]."
