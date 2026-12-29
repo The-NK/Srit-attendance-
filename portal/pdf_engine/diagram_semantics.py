@@ -95,10 +95,10 @@ def label_issue(labels):
     return ""
 
 
-_CHECK_LABEL = re.compile(r"^(?P<what>[\w\s-]{3,40}?)\s+(?:checks?|verification)$|^(?:check|verify)\s+(?P<then>[\w\s-]{3,40})$", re.I)
+_CHECK_LABEL = re.compile(r"^(?P<what>[\w\s-]{3,40}?)\s+(?:checks?|verification)$", re.I)
 _ANY_CHECK = re.compile(r"^(?:final|design|consistency|sanity|safety|limit|limits|bounds?|range|validity|validation|"
                         r"results?|model|code|compliance|acceptance|adequacy|performance|criteria|criterion|"
-                        r"constraints?|all|the|and|for|of|with|against|explicit|simple|clear|built)$", re.I)
+                        r"constraints?|all|state|status|data|inputs?|outputs?|values?|quality|error|sanity|units?|feasibility|overall|the|and|for|of|with|against|explicit|simple|clear|built)$", re.I)
 _OWN_SIDE = re.compile(r"\b(?:advantages?|benefits?|strengths?|merits?|pros|this (?:study|model|method|analysis)|"
                        r"proposed|present (?:study|model|method))\b", re.I)
 
@@ -119,6 +119,8 @@ def unperformed_check(kind, data, analysis):
     else:
         return ""
     checks = " ".join(map(str, analysis.get("checks") or []))
+    if checks and not _stems(checks) - {"check"}:
+        return ""  # An unnamed check could be the one drawn.
     used = set(re.findall(r"[A-Za-z]\w*", checks))
     checks += " " + " ".join(str(r.get("label") or r.get("meaning") or "")
                              for r in (analysis.get("steps") or []) + (analysis.get("inputs") or [])
@@ -130,7 +132,7 @@ def unperformed_check(kind, data, analysis):
         match = _CHECK_LABEL.match(label.strip())
         if not match or re.search(r"\b(?:no|without|lacks?|omits?|needs?|requires?|future)\b", label, re.I):
             continue
-        what = _stems(match["what"] or match["then"])
+        what = _stems(match["what"])
         if what and not what & named:
             done = "; ".join(map(str, analysis.get("checks") or [])) or "none"
             return (f'The diagram shows "{label}", but the worked analysis makes no such check. '

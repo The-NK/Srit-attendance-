@@ -48,7 +48,7 @@ def test_calculation_goes_under_the_worked_example(spec):
 def test_diagrams_show_only_performed_checks(spec, checked, unchecked, word):
     out = ac.solve(spec)
     assert ds.unperformed_check("flow", ["Inputs", "Fatigue Check"], out)
-    assert not ds.unperformed_check("flow", ["Inputs", f"{word} Check", "Sensitivity check", "Final check"], out)
+    assert not ds.unperformed_check("flow", ["Inputs", f"{word} Check", "Sensitivity check", "Final check", "Check Done", "State check"], out)
     side = {"leftTitle": "Method Advantages", "leftPoints": ["Fatigue check"],
             "rightTitle": "Model Limitations", "rightPoints": ["Corrosion check"]}
     assert "Fatigue" in ds.unperformed_check("compare", side, out)
