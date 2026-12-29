@@ -173,3 +173,14 @@ def test_national_figure_finding_rejects_every_non_year_number():
     assert official
     assert "0.4" in official[0]["rejectedFigures"]
     assert "1.6" in official[0]["rejectedFigures"]
+    ranged = glacier_plan(sentence)
+    ranged["body"][0][2][1][1] = (
+        "National canal rice production rose from 0.4 million tonnes in 1998-99 "
+        "to 1.6 million tonnes in 2018-19 [1]."
+    )
+    _, sources, analysis = independent_review.source_evidence(ranged, D)
+    ranged_findings = independent_review.deterministic(ranged, D, sources, analysis)
+    ranged_official = [item for item in ranged_findings if "official source passage" in item["message"]]
+    assert ranged_official
+    assert "99" not in ranged_official[0]["rejectedFigures"]
+    assert "19" not in ranged_official[0]["rejectedFigures"]

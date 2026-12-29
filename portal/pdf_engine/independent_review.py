@@ -738,10 +738,10 @@ def deterministic(plan, d, sources, analysis):
                     finding = _finding(
                         section, key, "source ranking", "major", national_issue, sentence,
                     )
+                    bare = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", " ", sentence)
+                    bare = re.sub(r"\b(?:1[5-9]\d\d|20\d\d)\s*[-–/]\s*\d{2}\b", " ", bare)
                     finding["rejectedFigures"] = [
-                        token for token in re.findall(
-                            r"\d+(?:\.\d+)?", re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", " ", sentence)
-                        )
+                        token for token in re.findall(r"\d+(?:\.\d+)?", bare)
                         if not re.fullmatch(r"(?:1[5-9]\d\d|20\d\d)", token)
                     ]
                     findings.append(finding)
