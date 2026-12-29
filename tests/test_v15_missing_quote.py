@@ -116,6 +116,51 @@ def test_in_passage_quote_can_yield_to_a_supporting_canal_span():
     assert accepted[next(iter(accepted))]["claims"][0]["supported"] is False
 
 
+def test_an_omitted_citation_field_uses_the_citation_in_the_sentence():
+    sentence = "Night closure reduced seepage on the lined reaches [1]."
+    plan = glacier_plan(sentence)
+    plan["title"] = "Canal seepage on lined reaches"
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["interpretive"],
+        "researchLedger": [{
+            "citation": 1, "title": "Canal seepage on lined reaches",
+            "url": "https://doi.org/10.1234/canal", "authors": ["Meera"], "year": 2018,
+            "passage": CANAL, "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }],
+    })
+    plan["refs"] = ["Meera (2018). Canal seepage on lined reaches. https://doi.org/10.1234/canal"]
+    inventory = independent_review.sections(plan, D["kind"])
+    sid = next(iter(inventory))
+    block = next(iter(inventory[sid]["blocks"]))
+    review = dict(
+        verdict="pass", assessment="The cited statement is reviewed.",
+        claims=[dict(
+            block=block, claim=sentence, basis="published", citation="",
+            quote="Night closure reduced seepage on the lined reaches.",
+        )],
+        findings=[],
+    )
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    accepted, errors = independent_review._validate_reviews(
+        {"reviews": {sid: review}}, {sid: inventory[sid]}, sources, D, analysis,
+    )
+    assert not errors
+    accepted_review = accepted[next(iter(accepted))]
+    assert accepted_review["verdict"] == "pass"
+    assert accepted_review["claims"][0]["citation"] == "1"
+    assert accepted_review["claims"][0]["supported"] is True
+
+    review["claims"][0]["quote"] = sentence
+    accepted, errors = independent_review._validate_reviews(
+        {"reviews": {sid: review}}, {sid: inventory[sid]}, sources, D, analysis,
+    )
+    assert not errors
+    rejected = accepted[next(iter(accepted))]
+    assert rejected["verdict"] == "fail"
+    assert rejected["claims"][0]["supported"] is False
+
+
 def test_supplied_quote_absent_from_the_canal_passage_does_not_pass():
     sentence = "Night closure reduced seepage on the lined reaches [1]."
     plan = glacier_plan(sentence)

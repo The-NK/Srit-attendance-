@@ -1691,6 +1691,19 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                 )
                 if basis == "published" or cited_foundation:
                     citation = str(claim.get("citation") or "").strip("[] ")
+                    if not citation:
+                        # A reviewer may omit the citation field while the sentence still cites a source.
+                        cited = [str(n) for n in citation_numbers(text, sources)]
+                        if len(cited) == 1:
+                            citation = cited[0]
+                        elif len(cited) > 1 and isinstance(claim.get("quote"), str):
+                            matched = [
+                                n for n in cited
+                                if (sources.get(n) or {}).get("passage")
+                                and _quote_matches(claim["quote"], sources[n]["passage"])
+                            ]
+                            if len(matched) == 1:
+                                citation = matched[0]
                     quote = claim.get("quote")
                     source = sources.get(citation)
                     valid = bool(
