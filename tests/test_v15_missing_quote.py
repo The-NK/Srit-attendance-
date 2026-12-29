@@ -132,3 +132,44 @@ def test_repair_cannot_drop_the_citation_and_keep_the_figure():
         canal_sources,
     )
     assert kept == ""
+
+
+def test_summary_without_a_calculation_is_the_report_scope():
+    sentence = "The synthesis indicates that lined canal reaches lose less water than unlined reaches."
+    plan = glacier_plan("South-facing glacier slopes lost more ice than north-facing slopes during the sampled melt season [1].")
+    plan["body"][-1] = ["Conclusion", "", [["h", "Conclusion"], ["p", sentence]]]
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["experimental", "interpretive"],
+        "researchLedger": evidence.trusted(plan["evidenceContract"])["researchLedger"],
+    })
+    inventory = independent_review.sections(plan, D["kind"])
+    sid = next(sid for sid, section in inventory.items() if section["section"] == "Conclusion")
+    block = next(iter(inventory[sid]["blocks"]))
+    review = dict(
+        verdict="pass", assessment="The conclusion restates the report.",
+        claims=[dict(block=block, claim=sentence, basis="computed")],
+        findings=[],
+    )
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    accepted, errors = independent_review._validate_reviews(
+        {"reviews": {sid: review}}, {sid: inventory[sid]}, sources, D, analysis, True,
+    )
+    assert not errors
+    assert accepted[sid]["verdict"] == "pass"
+    assert accepted[sid]["claims"][0]["basis"] == "scope"
+
+
+def test_national_figure_finding_rejects_every_non_year_number():
+    sentence = "National canal water use rose from 0.4 million cubic metres in 1998 to 1.6 million cubic metres in 2018 [1]."
+    plan = glacier_plan(sentence)
+    plan["body"][0][2][1][1] = (
+        "National canal rice production rose from 0.4 million tonnes in 1998 "
+        "to 1.6 million tonnes in 2018 [1]."
+    )
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    findings = independent_review.deterministic(plan, D, sources, analysis)
+    official = [item for item in findings if "official source passage" in item["message"]]
+    assert official
+    assert "0.4" in official[0]["rejectedFigures"]
+    assert "1.6" in official[0]["rejectedFigures"]

@@ -178,7 +178,8 @@ When a finding says a figure conflicts with established records, a cited passage
 figure does not justify keeping it. Do not restore the rejected figure. Replace it only with a figure that a
 supplied official source passage states for the same quantity, year, unit and metric definition. If no supplied
 official passage states that figure, remove the figure. Do not copy an established value from the finding into
-the report.
+the report. A national or official figure taken from a preprint, abstract or other secondary passage must also
+be removed unless a supplied official source passage states that same figure.
 A "technical error" finding is resolved only by changing what the statement asserts; rewording its attribution
 or adding a hedge leaves it wrong. Source passages may lose fraction bars, roots and exponents in extraction, so
 if the supplied material does not establish the correct formula or value, remove that formula or value and
@@ -737,7 +738,12 @@ def deterministic(plan, d, sources, analysis):
                     finding = _finding(
                         section, key, "source ranking", "major", national_issue, sentence,
                     )
-                    finding["rejectedFigures"] = rejected_figure_tokens([{"sentence": sentence}])
+                    finding["rejectedFigures"] = [
+                        token for token in re.findall(
+                            r"\d+(?:\.\d+)?", re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", " ", sentence)
+                        )
+                        if not re.fullmatch(r"(?:1[5-9]\d\d|20\d\d)", token)
+                    ]
                     findings.append(finding)
                 figure_issue = cited_figure_conflict(sentence, sources)
                 if figure_issue:
@@ -1538,7 +1544,7 @@ async def review_sections(plan, d, call, selected=None):
     inventory = sections(plan, d["kind"])
     if not inventory:
         raise RecoverableAcademicError("There is no academic content to review.")
-    interpretive = list(contract.get("disciplines") or [])[:1] == ["interpretive"] and not analysis
+    interpretive = "interpretive" in list(contract.get("disciplines") or []) and not analysis
     selected_ids = list(inventory) if selected is None else [s for s in inventory if s in set(selected)]
     code_results = {}
     from .code_evidence import check_code
