@@ -500,3 +500,19 @@ def test_crowded_calculation_leaves_room_for_results(words, moves):
     for pages in (7, 9, 10, 12):
         other = planner.section_plan("caseStudy", pages)
         assert planner.room_for_results(other, plan, analysis)[0] == other
+
+@pytest.mark.parametrize("noun", ["flow ratio", "load ratio"])
+def test_computed_sensitivity_is_not_judged_as_a_claim(noun):
+    spec = chain({"a": (0.3, f"{noun} for stage 1"), "b": (0.25, f"{noun} for stage 2"),
+                  "t": (10, "total setup time per batch")},
+                 [("s", f"Sum of {noun}s", "a + b"), ("o", "Optimum batch length", "(1.5 * t + 5) / (1 - s)")])
+    out = analysis_chain.solve(dict(spec, sensitivity={"output": "o", "inputs": ["t", "a", "b"]}))
+    own = pr.sentences(out["paragraphs"][-1])[0]
+    for check in (analysis_chain.contradicted_effect, analysis_chain.unsupported_attribution,
+                  analysis_chain.unsupported_confirmation, analysis_chain.unsupported_relation,
+                  analysis_chain.undeclared_parameter_claim):
+        assert not check(own, out)
+    assert analysis_chain._computed_sensitivity(own, out)
+    altered = own.replace("increases", "decreases")
+    assert not analysis_chain._computed_sensitivity(altered, out)
+    assert analysis_chain.contradicted_effect(f"Increasing total setup time per batch increases the sum of {noun}s.", out)

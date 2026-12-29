@@ -1576,9 +1576,21 @@ _UNDECLARED_EFFECT = re.compile(
 )
 
 
+def _computed_sensitivity(sentence, result):
+    """Whether the sentence is the sensitivity statement the server itself computed for this chain."""
+    if not result.get("sensitivity") or not str(sentence).lstrip().startswith("Sensitivity of"):
+        return False
+
+    def key(text):
+        return re.sub(r"[\W_]+", "", str(text).casefold())
+    own = str(result["paragraphs"][-1]).split(" These local changes")[0]
+    return key(sentence) == key(own)
+
+
 def undeclared_parameter_claim(sentence, result):
     """Reject a sensitivity claim about a parameter the verified analysis does not declare."""
-    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence):
+    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence) \
+            or _computed_sensitivity(sentence, result):
         return None
     rows = [
         row for row in list(result.get("inputs") or []) + list(result.get("steps") or [])
@@ -1623,7 +1635,8 @@ def contradicted_effect(sentence, result):
     the chain with that input changed by 10%, and reports a result that does not move or moves the other
     way. Returns None when the sentence is not such a claim or agrees with the chain.
     """
-    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence):
+    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence) \
+            or _computed_sensitivity(sentence, result):
         return None
     inputs = [r for r in result.get("inputs") or [] if isinstance(r, dict) and r.get("symbol")]
     steps = [s for s in result.get("steps") or [] if isinstance(s, dict) and s.get("symbol")]
@@ -1756,7 +1769,8 @@ def unsupported_attribution(sentence, result):
     Direction claims are handled by contradicted_effect. This catches the same false
     dependence when the sentence attributes, calibrates or selects the input instead.
     """
-    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence):
+    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence) \
+            or _computed_sensitivity(sentence, result):
         return None
     inputs = [r for r in result.get("inputs") or [] if isinstance(r, dict) and r.get("symbol")]
     steps = [s for s in result.get("steps") or [] if isinstance(s, dict) and s.get("symbol")]
@@ -1841,7 +1855,8 @@ def _step_depends_on(result, step_symbol, upstream):
 
 def unsupported_confirmation(sentence, result):
     """Reject a confirmation that credits an input using a result the chain does not derive from it."""
-    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence):
+    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence) \
+            or _computed_sensitivity(sentence, result):
         return None
     flat = " ".join(str(sentence).split())
     match = _CONFIRMING_THAT.search(flat)
@@ -1872,7 +1887,8 @@ def unsupported_confirmation(sentence, result):
 
 def unsupported_relation(sentence, result):
     """Reject a claimed relationship between two results when neither calculation uses the other."""
-    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence):
+    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence) \
+            or _computed_sensitivity(sentence, result):
         return None
     match = _RELATION.search(" ".join(str(sentence).split()))
     if not match:
