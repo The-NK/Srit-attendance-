@@ -1,0 +1,247 @@
+"""General fixes for defects the recovery pilot exposed."""
+
+import asyncio
+import copy
+
+import pytest
+
+from portal.gemini_router import Router
+from portal.pdf_engine import (analysis_chain, entailment, independent_review as review, paragraph_repair as pr,
+                               research_expansion as rx)
+from tests import test_v15_research_expansion as research
+from tests.test_router_capacity import ok, scripted, status
+from tests.test_v15_effect_claims import SPRING
+from tests.test_v15_grounded_repair import answer, job
+from tests.test_v15_meaning_recovery import CAPABLE, ON, engine, research_rows, route, src
+from tests.test_v15_paragraph_repair import D, REWORDED, chain, plan_for, sources
+
+TRANSIT = chain({"c": (5, "fare per passenger"), "k": (80, "daily trips"), "w": (3, "depot wage")},
+                [("r", "Daily revenue", "c * k"), ("o", "Operating cost", "w * 40"), ("s", "Net surplus", "r - o")])
+
+
+def standard(bad):
+    async def call(prompt, payload):
+        return {"results": [dict(id=c["id"], supported=bad not in c["claim"], evidence=[1], standard=True,
+                                 reason="The source does not mention this.") for c in payload["claims"]]}
+    return call
+
+
+def detached(text, bad, protected=()):
+    plan = plan_for(text, **ON)
+    with entailment.scope(ON):
+        asyncio.run(entailment.judge([text], sources(), standard(bad)))
+        changed = entailment.detach_standard(plan, sources(), protected)
+    return changed, plan["body"][0][2][1][1]
+
+
+# ---------------------------------------------------------------- citations
+
+@pytest.mark.parametrize("plain", ["Mangrove roots hold soft sediment in place along tidal shores",
+                                   "Salinity describes the amount of dissolved salt in water"])
+def test_textbook_statements_lose_a_borrowed_citation(plain):
+    changed, text = detached(f"{REWORDED} {plain} [1].", plain[:8])
+    assert changed == ["1.1"] and text == f"{REWORDED} {plain}."
+
+
+@pytest.mark.parametrize("claim", [
+    "Researchers observed that mangrove roots hold soft sediment in place [1].",
+    "Rahman describes how mangrove roots hold soft sediment in place [1].",
+    "Mangrove roots hold 40 tonnes of soft sediment in place each year [1].",
+    "Mangrove roots guarantee that soft sediment stays in place along shores [1].",
+])
+def test_attributed_or_measured_claims_keep_their_citation(claim):
+    assert detached(f"{REWORDED} {claim}", "angrove") == ([], f"{REWORDED} {claim}")
+
+
+def test_last_citation_and_protected_blocks_are_kept():
+    only = "Mangrove roots hold soft sediment in place along tidal shores [1]."
+    assert detached(only, "Mangrove") == ([], only)
+    assert detached(f"{REWORDED} {only}", "Mangrove", {"1.1"})[0] == []
+
+
+def test_listed_relations_are_judged_by_meaning():
+    s = src("Central moment of a simply supported beam: M = F L / 4")
+    s["1"].update(evidenceScope="established relations only", url="")
+    claim = "The greatest bending effect equals one quarter of the product of load and span [1]."
+    calls = []
+
+    async def call(prompt, payload):
+        calls.append(payload)
+        return {"results": [dict(id="c0", supported=True, evidence=[1])]}
+    with entailment.scope(ON):
+        asyncio.run(entailment.judge([claim], s, call))
+        assert review.supporting_passage_quote(claim, s["1"]) == s["1"]["passage"]
+    assert calls[0]["sources"]["1"]["sentences"] == {"1": s["1"]["passage"]}
+
+
+def test_omitted_citation_reviews_use_recorded_verdicts():
+    prompts = []
+
+    async def call(prompt, payload):
+        if prompt == review.REVIEW_PROMPT or prompt.startswith(review.REVIEW_PROMPT):
+            prompts.append(prompt)
+            out = answer(payload)
+            for sid, row in out["reviews"].items():
+                assert payload["sections"][sid]["statementIndex"]
+                row["claims"] = [dict(c, basis="foundational", citation=None) for c in row["claims"]]
+            return out
+        return await engine(None)(prompt, payload)
+    with job():
+        _, result = asyncio.run(review.enforce(plan_for(REWORDED, **ON), D, call, grounded=True))
+    assert result["status"] == "passed" and "statementIndex" in prompts[0]
+
+
+# ---------------------------------------------------------------- writing
+
+def rows():
+    return [dict(id=f"{i}.0", requirement="Background", heading=h, objective=h, sources=[1], example="")
+            for i, h in enumerate(["Seedlings", "Creeks", "Cooperatives"])]
+
+
+def test_every_source_gets_a_home_in_computed_reports():
+    entries = research_rows() + [dict(citation=3, title="Textbook", url="", evidenceScope="established relations only",
+                                      passage="Pressure: P = F / A")]
+    given = pr.allocate({"sections": rows(), "analysis": {"type": "chain"}}, {"entries": entries}, meaning=True)
+    assert pr.confined(given, {"entries": entries})
+    assert not pr.confined(given, {"entries": entries + [dict(citation=4, passage="Unplaced text.")]})
+    assert pr.confined(given, {"entries": entries + [dict(citation=4, passage="Unplaced text.")]}, [4])
+    assert not pr.confined({}, {"entries": entries})
+
+
+def test_fragments_join_their_neighbour():
+    full = " ".join(["word"] * 30) + "."
+    assert pr.join_fragments([full, "Short tail."]) == [full + " Short tail."]
+    assert pr.join_fragments(["Short lead.", full]) == ["Short lead. " + full]
+    assert pr.join_fragments([full, full]) == [full, full] and pr.join_fragments(["Alone."]) == ["Alone."]
+
+
+# ---------------------------------------------------------------- calculations
+
+@pytest.mark.parametrize("spec, output, named, expected", [
+    (SPRING, "fn", ["kS"], {"kS"}),
+    (TRANSIT, "s", ["r"], {"c", "k"}),
+    (TRANSIT, "s", [], {"c", "k", "w"}),
+])
+def test_sensitivity_survives_repair(spec, output, named, expected):
+    out = analysis_chain.with_sensitivity(copy.deepcopy(spec), {"output": output, "inputs": named})
+    assert set(out["sensitivity"]["inputs"]) == expected and "sensitivity" not in spec
+
+
+def test_no_sensitivity_is_forced_on_fixed_inputs():
+    spec = chain({"g": (3, "calibration constant")}, [("r", "Scaled", "g * 2"), ("t", "Doubled", "r * 2")])
+    assert "sensitivity" not in analysis_chain.with_sensitivity(spec)
+    broken = {"type": "chain", "inputs": {}, "steps": []}
+    assert analysis_chain.with_sensitivity(broken) is broken
+
+
+@pytest.mark.parametrize("spec, limit, wrong", [
+    (chain({"a": (0.47, "share"), "b": (2, "scale")}, [("z", "Lever ratio", "a * b * 1.005"), ("y", "Twice", "z * 2")]),
+     0.95, 0.97),
+    (chain({"a": (3.1, "load"), "b": (2, "scale")}, [("z", "Demand index", "a * b"), ("y", "Twice", "z * 2")]),
+     6.5, 6.4),
+])
+def test_stated_limits_are_not_misrounding(spec, limit, wrong):
+    spec["checks"] = [{"left": "z", "relation": "<=", "right": limit, "label": "Upper limit"}]
+    out = analysis_chain.solve(spec)
+    assert not analysis_chain.misrounded_values(f"The value stays below the limit of {limit}.", out)
+    assert analysis_chain.misrounded_values(f"The value is {wrong}.", out)
+
+
+def test_sensitivity_percentages_are_not_misrounding():
+    out = analysis_chain.solve(dict(copy.deepcopy(SPRING), sensitivity={"output": "fn", "inputs": ["kS"]}))
+    out["inputs"][0] = dict(out["inputs"][0], value=0.05, unit="1")
+    assert not analysis_chain.misrounded_values("It rises by 4.9%.", out)
+    assert analysis_chain.misrounded_values("It rises by 4.6%.", out)
+
+
+def test_coordinated_causes_are_read_separately():
+    out = analysis_chain.solve(TRANSIT)
+    assert not analysis_chain.unsupported_attribution(
+        "Net surplus is sensitive to both daily revenue and the operating cost determined by the depot wage.", out)
+    assert analysis_chain.unsupported_attribution(
+        "Net surplus is sensitive to both operating cost and the daily revenue determined by the depot wage.", out)
+    assert analysis_chain.unsupported_attribution("Daily revenue is determined by the depot wage.", out)
+
+
+# ---------------------------------------------------------------- layout
+
+LEAD = "Mangrove stands shelter juvenile fish during the early months of growth. "
+MID = "Fallen leaves feed the crabs and snails that live among the roots. "
+TAIL = "Wading birds hunt along the exposed margins whenever the tide falls."
+OVERFLOW = "Content on page 2 is too long. Shorten it and regenerate."
+
+
+def test_overflow_trims_only_whole_trailing_sentences():
+    plan = plan_for(LEAD + MID + TAIL)
+    out = review.trim_overflow(plan, "caseStudy", OVERFLOW, sources(), set())
+    assert out["body"][0][2][1][1] == (LEAD + MID).strip() and plan["body"][0][2][1][1].endswith(TAIL)
+    assert out["body"][1] == plan["body"][1]
+    assert review.trim_overflow(plan, "caseStudy", OVERFLOW, sources(), {"1.1"}) is None
+    assert review.trim_overflow(plan, "caseStudy", "Other failure", sources(), set()) is None
+    assert review.trim_overflow(plan_for(LEAD + MID + REWORDED), "caseStudy", OVERFLOW, sources(), set()) is None
+    assert review.trim_overflow(plan_for(LEAD + MID + "Stands reach 12 m."), "caseStudy", OVERFLOW, sources(), set()) is None
+
+
+def test_corrections_survive_an_overflow():
+    wrong = REWORDED.replace("more often", "less often")
+    fixed = REWORDED + " " + MID + TAIL
+
+    async def render(candidate):
+        if TAIL in candidate["body"][0][2][1][1]:
+            raise ValueError(OVERFLOW)
+        return candidate
+    with job():
+        plan, result = asyncio.run(review.enforce(plan_for(wrong + " " + MID, **ON), D,
+                                                  engine(lambda row: fixed, bad=["less often"]),
+                                                  rerender=render, grounded=True))
+    assert result["status"] == "passed" and plan["body"][0][2][1][1] == f"{REWORDED} {MID}".strip()
+
+
+# ---------------------------------------------------------------- research and routing
+
+def test_thin_evidence_triggers_one_broader_search(monkeypatch):
+    real, asked = rx.gather_candidates, []
+
+    async def gather(client, queries, topic, cited=()):
+        asked.append(queries)
+        found = await real(client, queries, topic)
+        return found if queries == ["public hygiene"] else [c for c in found if c["doi"].endswith("/a")]
+
+    async def call(prompt, payload):
+        out = await research.model(prompt, payload)
+        return dict(out, broaderQueries=["public hygiene"]) if prompt == rx.PLAN_PROMPT else out
+    monkeypatch.setattr(rx, "gather_candidates", gather)
+    out = research.expand(call)
+    assert len(asked) == 2 and out["queries"][-1] == "public hygiene" and len(out["entries"]) == 5
+    assert not any("spacecraft" in e["title"] for e in out["entries"])
+
+
+def test_ample_evidence_needs_no_second_search():
+    need = dict(sources=4, words=300)
+    full = [dict(abstract="word " * 100)] * 3
+    assert not rx.thin(full, need) and rx.thin(full[:1], need) and rx.thin([dict(abstract="word")] * 4, need)
+
+
+def test_brief_overload_is_retried_once(monkeypatch):
+    async def instant(_):
+        return None
+    monkeypatch.setattr("portal.gemini_router.asyncio.sleep", instant)
+    router = Router()
+    route(router, entailment.PROMPT, scripted({})[0])
+    replies = iter([status(503), ok()])
+    post, calls = scripted({CAPABLE[0]: lambda: next(replies)})
+    assert route(router, entailment.PROMPT, post)[2] == CAPABLE[0] and len(calls) == 2
+    post, calls = scripted({CAPABLE[0]: lambda: status(503)})
+    assert route(router, entailment.PROMPT, post)[2] != CAPABLE[0]
+    assert [m for m, _ in calls].count(CAPABLE[0]) == 2
+
+
+def test_strict_mode_waits_briefly_after_overload(monkeypatch):
+    import time
+    waits = []
+    for mode in ("0", "1"):
+        monkeypatch.setenv("SRIT_REQUIRE_CAPABLE_MODELS", mode)
+        router = Router()
+        route(router, entailment.PROMPT, scripted({CAPABLE[0]: lambda: status(503)})[0])
+        waits.append(router.health[CAPABLE[0]].cooldown_until - time.monotonic())
+    assert waits[0] > 50 and 5 < waits[1] <= 10

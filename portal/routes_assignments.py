@@ -2108,6 +2108,10 @@ async def _render_impl(
                 except ValueError as exc:
                     if layout_attempt == 2 or not _length_repairable(str(exc)):
                         raise
+                    if review_contract.get("entailment") and re.fullmatch(
+                            r"Content on page (\d+) is too long\. Shorten it and regenerate\.", str(exc)) and not (
+                            d["kind"] == "mini" and "page 6 " in str(exc)):
+                        raise  # The review step trims whole sentences so checked wording stays intact.
                     if not await repair_length_async(d["kind"], candidate, str(exc)):
                         raise
             raise ValueError("The repaired report could not be rendered.")

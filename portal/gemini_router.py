@@ -469,6 +469,12 @@ class Router:
                         log.warning("Check payload configuration for %s", model)
                     if code == 403:
                         log.error("Check API key and billing permissions for %s", model)
+                    if code == 503 and tier is not None and attempt == 1 and not probe and h.last_success_at \
+                            and not body.get("tools"):
+                        # A brief overload on a model that was just serving is retried once before a cooldown.
+                        await asyncio.sleep(1.5)
+                        key = ready[1] if len(ready) > 1 else key
+                        continue
                     if key_specific(r):
                         self.pause_key(model, key, r, single_gateway=len(gateways) == 1)
                         switches += 1
@@ -521,9 +527,13 @@ class Router:
                 h.healthy = False
                 h.consecutive_failures += 1
                 h.rate_limited = response is not None and response.status_code == 429
+                steps = (60, 120, 300)
+                if tier is not None and model_tiers.strict() and response is not None and response.status_code == 503:
+                    # With no lighter fallback, a passing overload spike should not idle the report for minutes.
+                    steps = (10, 20, 45)
                 h.cooldown_until = time.monotonic() + (
                     delay
                     if delay is not None
-                    else (60, 120, 300)[min(2, h.consecutive_failures - 1)]
+                    else steps[min(2, h.consecutive_failures - 1)]
                 )
         return last

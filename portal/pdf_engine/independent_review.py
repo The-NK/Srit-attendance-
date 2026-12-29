@@ -2156,6 +2156,10 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                         citation = _infer_citation(carrier, claim.get("quote"), sources)
                     quote, _ = _normalize_quote(carrier, citation, claim.get("quote"), sources)
                     source = sources.get(citation)
+                    judged = entailment.verdict(text, source) if source else None
+                    if judged and judged.get("ok") and citation in citation_numbers(carrier, sources):
+                        # Support rests on the judged sentences of the passage, not on the reviewer's copy.
+                        quote = judged["quote"]
                     valid = bool(
                         source and source.get("passage")
                         and source.get("metadataStatus") != "mismatch"
@@ -2224,6 +2228,21 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     if c["block"] == block and c.get("citation") and c["basis"] in ("published", "foundational")
                 }
                 flagged = any(f["block"] == block and f["severity"] in BLOCKING for f in findings)
+                if cited - reviewed and not flagged and entailment.active():
+                    # The separate entailment check has already judged these sentences.
+                    for number in sorted(cited - reviewed):
+                        carrier = next((s for s in paragraph_repair.sentences(content)
+                                        if number in citation_numbers(s, sources)), "")
+                        judged = entailment.verdict(carrier, sources.get(number)) if carrier else None
+                        if judged is None:
+                            continue
+                        reviewed.add(number)
+                        checked_claims.append(dict(block=block, claim=carrier, basis="published", citation=number,
+                                                   quote=judged.get("quote", ""), supported=bool(judged.get("ok"))))
+                        if not judged.get("ok"):
+                            findings.append(_finding(
+                                section, block, "unsupported claim", "major",
+                                "The cited source passage does not establish this published claim.", carrier))
                 if cited - reviewed and not flagged:
                     misplaced = _scope_citations(section, block, cited - reviewed, checked_claims, sources)
                     if misplaced and set(misplaced) == cited - reviewed:
@@ -2329,7 +2348,7 @@ async def review_sections(plan, d, call, selected=None):
                             if cited:
                                 required[block] = cited
                     review_input[sid] = dict(section, requiredCitations=required)
-                    if error:
+                    if error or entailment.active():
                         review_input[sid]["statementIndex"] = _statement_index(section)
                 payload = dict(
                     title=plan["title"],
@@ -2360,6 +2379,9 @@ async def review_sections(plan, d, call, selected=None):
                     codeExecution=code_results,
                 )
                 prompt = review_retry_prompt(error)
+                if not error and entailment.active():
+                    prompt += ("\nFor each claim, select the corresponding statement ID from statementIndex "
+                               "and return it in the statement field instead of copying the claim text.")
                 try:
                     answer = _with_partial_claims(await call(prompt, payload), partial)
                     valid, errors = _validate_reviews(answer, remaining, sources, d, analysis, interpretive)
@@ -3529,6 +3551,53 @@ def _source_issue(sentence, sources):
     )
 
 
+def trim_overflow(plan, kind, message, sources, protected):
+    """Shorten an overflowing page by whole trailing sentences, leaving every other sentence unchanged.
+
+    Returns the trimmed copy, or None when the page cannot give up a sentence safely.
+    """
+    match = re.search(r"Content on page (\d+) is too long", str(message))
+    if not match:
+        return None
+    group = int(match[1]) - page_number(plan, kind, 1) + 1
+    if not 1 <= group <= len(plan.get("body") or []):
+        return None
+    out = copy.deepcopy(plan)
+    blocks = out["body"][group - 1][2]
+    uses = {}
+    for key, text in _prose(out).items():
+        if not key.startswith("0."):
+            for n in citation_numbers(text, sources):
+                uses[n] = uses.get(n, 0) + 1
+    goal, cut = max(12, int(_page_words(out).get(group, 0) * 0.08)), 0
+    while cut < goal:
+        options = []
+        for j, b in enumerate(blocks):
+            if b[0] != "p" or f"{group}.{j}" in protected:
+                continue
+            parts = paragraph_repair.sentences(str(b[1]))
+            if len(parts) < 3 or not str(b[1]).rstrip().endswith(parts[-1]):
+                continue
+            tail = parts[-1]
+            cited = citation_numbers(tail, sources)
+            if re.search(r"[=%\d]|\b(?:table|figure|limitation|assum|illustrative)", _CITE_MARK.sub("", tail), re.I):
+                continue
+            if any(uses.get(n, 0) < 3 for n in cited):
+                continue
+            options.append((not cited, len(str(b[1])), j, tail, cited))
+        if not options:
+            break
+        _, _, j, tail, cited = max(options)
+        blocks[j] = ("p", str(blocks[j][1]).rstrip()[:-len(tail)].rstrip(), *blocks[j][2:])
+        cut += len(tail.split())
+        for n in cited:
+            uses[n] -= 1
+    return out if cut else None
+
+
+_CITE_MARK = re.compile(r"\[\d+(?:\s*,\s*\d+)*\]")
+
+
 def _prose(plan):
     return {
         f"{group}.{j}": str(b[1])
@@ -4092,6 +4161,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         for round_ in range(3):
             try:
                 return await rerender(candidate)
+            except RecoverableAcademicError:
+                raise
             except SparseLayout as exc:
                 if round_ == 2:
                     raise
@@ -4118,9 +4189,36 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 if content_digest(balanced) == content_digest(candidate):
                     raise
                 candidate = balanced
+            except ValueError as exc:
+                if round_ == 2 or not entailment.active() or "is too long" not in str(exc):
+                    raise
+                # Corrections survive an overflow: give up optional additions first, then trim whole sentences.
+                if round_ == 0 and content_digest(unfitted) != content_digest(candidate):
+                    candidate = unfitted
+                    continue
+                error = exc
+                for _ in range(3):
+                    trimmed = trim_overflow(candidate, d["kind"], str(error), sources, protected)
+                    if trimmed is None:
+                        raise error
+                    candidate = trimmed
+                    try:
+                        return await rerender(candidate)
+                    except RecoverableAcademicError:
+                        raise
+                    except SparseLayout:
+                        break
+                    except ValueError as again:
+                        error = again
+                else:
+                    raise error
 
-    reviews = await review_sections(working, d, call)
     protected = protected_blocks(working, analysis)
+    if entailment.active() and analysis:
+        await entailment.judge_plan(working, sources, call, d.get("input", ""), protected)
+        if entailment.detach_standard(working, sources, protected):
+            save_draft([])
+    reviews = await review_sections(working, d, call)
     examined, substance = None, []
 
     for attempt in range(max_repairs + 1):
@@ -4360,6 +4458,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     changed.add(key)
             if entailment.active():
                 await entailment.judge_plan(candidate, sources, call, d.get("input", ""), protected)
+                if analysis:
+                    changed.update(entailment.detach_standard(candidate, sources, protected))
             if grounded:
                 withdrawn = []
                 for key, rows in targets.items():

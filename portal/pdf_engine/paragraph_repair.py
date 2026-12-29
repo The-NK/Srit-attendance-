@@ -1199,6 +1199,12 @@ def allocate(prewriting, research, meaning=False):
         if _is_official(source):
             pool += official_material(n, source)
     computed = bool(prewriting.get("analysis"))
+    if meaning and computed:
+        pool = [m for m in pool if not _EMPTY_CLOSE.search(m["statement"])]
+        for n, source in sources.items():
+            if "relations only" in str(source.get("evidenceScope") or ""):
+                pool += [dict(citation=f"[{n}]", statement=f"State this relation in words and symbols: {r.strip()}")
+                         for r in str(source.get("passage") or "").split(";")[:2] if r.strip()]
     skip = r"abstract|summary|conclusion|objective" + ("|introduction" if computed else "")
     sections = [dict(s, sources=list(s.get("sources") or [])) for s in prewriting.get("sections") or [] if not re.search(
         skip, f"{s.get('requirement')} {s.get('heading')}", re.I)]
@@ -1232,7 +1238,41 @@ def allocate(prewriting, research, meaning=False):
                 continue
             terms = keep_terms(pick["statement"], sources[pick["citation"].strip("[]")], "")
             given[s["id"]].append(f"{pick['statement']} {pick['citation']} (keep terms: {', '.join(terms)})")
+    if meaning and computed:
+        # Each source needs one home when citations are confined to the allotted statements.
+        placed = {row[row.rindex("["):] for rows in given.values() for row in rows}
+        for n in sources:
+            options = [m for m in left if m["citation"] == f"[{n}]"]
+            if f"[{n}]" in placed or not options or not sections:
+                continue
+            pick = min(options, key=lambda m: procedural(m["statement"]))
+            home = min(sections, key=lambda s: (int(n) not in s["sources"], len(given[s["id"]])))
+            given[home["id"]].append(f"{pick['statement']} {pick['citation']}")
     return given
+
+
+_EMPTY_CLOSE = re.compile(r"\b(?:has|have|provides?|offers?)\s+(?:\w+\s+){0,2}(?:practical|important|theoretical|"
+                          r"guiding|reference)\s+(?:meanings?|significance|value|guidance)\b", re.I)
+
+
+def confined(allotted, research, rejected=()):
+    """Whether every usable source has an allotted statement, so citations can stay within that allotment."""
+    placed = {row[row.rindex("[") + 1:-1] for rows in allotted.values() for row in rows}
+    usable = {str(e["citation"]) for e in research.get("entries") or []
+              if e.get("passage") and e.get("metadataStatus") != "mismatch"
+              and str(e["citation"]) not in {str(r) for r in rejected or []}}
+    return bool(usable) and usable <= placed
+
+
+def join_fragments(paragraphs, least=18):
+    """Fold a one-line fragment into the paragraph before it in the same section."""
+    out = []
+    for text in paragraphs:
+        if out and (len(text.split()) < least or len(out[-1].split()) < least):
+            out[-1] = f"{out[-1]} {text}"
+        else:
+            out.append(text)
+    return out
 
 
 WRITING_RULES = (
@@ -1268,6 +1308,13 @@ COMPUTED_RULE = (
     " This report computes its own results. Use published findings in background and literature sections. "
     "Methodology, scope and results sections describe only this report's own calculation and carry no citations "
     "or other studies' results."
+)
+CONFINED_RULE = (
+    " CITATION LIMIT: write at most one cited sentence for each statement listed in that section's own evidence, "
+    "and cite nothing else anywhere. A section without evidence carries no citations and does not mention studies "
+    "or researchers. Build the rest of each section from established principles and from reasoning about this "
+    "report's own model: what each quantity means, why a step is needed, which assumption it rests on and how the "
+    "result would respond. Every paragraph has at least two connected sentences."
 )
 SINGLE_CASE_RULE = (
     " The verified analysis evaluates one case only: do not claim that this report found, measured or confirmed "

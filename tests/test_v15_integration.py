@@ -58,6 +58,10 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
                      "credible": True, "aspect": c["title"]} for c in payload["candidates"]]}
             if instruction.startswith("ANALYSIS VALIDITY CHECK"):
                 return {"sound": True, "problem": ""}
+            if instruction.startswith("CITATION ENTAILMENT CHECK"):
+                return {"results": [{"id": c["id"], "supported": True, "evidence": [1, 2]} for c in payload["claims"]]}
+            if instruction.startswith("REPORT SUBSTANCE REVIEW"):
+                return {"defects": []}
             if instruction.startswith("PARAGRAPH COHERENCE CHECK"):
                 return {"results": [{"id": x["id"], "correct": True} for x in payload["statements"]]}
             if isinstance(payload, dict) and isinstance(payload.get("pages"), list):
@@ -220,9 +224,11 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
     if expanded:
         contract = response.json()["reportPlan"]["evidenceContract"]
         assert contract["researchExpansion"] == research_expansion.VERSION and contract["coherence"] == 1 and offered
-        for name in ("RESEARCH SEARCH PLAN", "SOURCE RELEVANCE SCREEN", "ANALYSIS VALIDITY CHECK", "PARAGRAPH COHERENCE CHECK"):
+        for name in ("RESEARCH SEARCH PLAN", "SOURCE RELEVANCE SCREEN", "ANALYSIS VALIDITY CHECK", "PARAGRAPH COHERENCE CHECK",
+                     "CITATION ENTAILMENT CHECK", "REPORT SUBSTANCE REVIEW"):
             assert any(c.startswith(name) for c in calls), name
-        assert any("keep terms" in text for text in prompts)
+        assert contract["entailment"] == 1
+        assert any("Paraphrase it faithfully" in text for text in prompts)
         assert all(e.get("fit") == "core" for e in contract["researchLedger"])
     data = response.json()
     assert data["qa"]["academicReview"]["status"] == "passed"

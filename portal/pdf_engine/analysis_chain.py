@@ -902,7 +902,8 @@ def solve_chain(spec):
 
 _FIXED_INPUT = re.compile(
     r"\b(?:constant|gravit\w*|planck|boltzmann|avogadro|elementary charge|speed of light|conver\w*|pi|π|"
-    r"number of|count|index|year|code|partial safety|safety factor|reduction factor)\b", re.I)
+    r"number of|count|index|year|code|factor of safety|safety factor|reduction factor|load factor|"
+    r"confidence|critical value|significance|exponent)\b", re.I)
 
 
 def _sensitivity(spec, solved, change=0.10):
@@ -912,6 +913,9 @@ def _sensitivity(spec, solved, change=0.10):
     target = steps.get(str(wanted.get("output"))) or solved["steps"][-1]
     inputs = {r["symbol"]: r for r in solved["inputs"]}
     names = wanted.get("inputs") if isinstance(wanted.get("inputs"), list) else []
+    names = [n for n in names if isinstance(n, str)]
+    # A named intermediate result stands for the inputs behind it.
+    names = [i for n in names for i in ([k for k in inputs if _step_depends_on(solved, n, k)] if n in steps else [n])]
     if not target["value"] or target["unit"] == "dB" or re.search(r"°|deg|celsius", str(target["unit"]), re.I):
         return [], ""
     rows = []
@@ -945,6 +949,27 @@ def _sensitivity(spec, solved, change=0.10):
     text = (f"Sensitivity of {lower(target['label'])} to a {round(change * 100)}% rise in one input at a time: "
             + "; ".join(parts) + ". These local changes hold only near the assumed values.")
     return rows, text
+
+
+def with_sensitivity(spec, earlier=None):
+    """The chain specification with a usable sensitivity request, keeping an earlier one across repairs."""
+    if not isinstance(spec, dict) or spec.get("type", "chain") != "chain" or not isinstance(spec.get("inputs"), dict):
+        return spec
+    base = {k: v for k, v in spec.items() if k != "sensitivity"}
+    try:
+        solved = solve_chain(base)
+    except (ValueError, TypeError, KeyError, ArithmeticError):
+        return spec
+    # Subtracting like quantities is often plain bookkeeping, so only an explicit variation counts here.
+    if any(_VARIATION_LABEL.search(str(s.get("label") or "")) for s in solved["steps"]):
+        return base
+    asked = [w for w in (spec.get("sensitivity"), earlier) if isinstance(w, dict)]
+    output = next((w.get("output") for w in asked if isinstance(w.get("output"), str)), "")
+    for wanted in asked + [dict(output=output, inputs=list(spec["inputs"]))]:
+        rows, _ = _sensitivity(dict(base, sensitivity=wanted), solved)
+        if rows:
+            return dict(base, sensitivity=dict(output=rows[0]["output"], inputs=[r["input"] for r in rows]))
+    return base
 
 
 def _subscript_map(symbols):
@@ -1731,6 +1756,9 @@ def unsupported_attribution(sentence, result):
         if match.group("cause3"):
             # In "X is determined by A and B", B is a second cause. The result is named before the verb.
             target_text = sentence[:match.start()]
+            # In "X is sensitive to A and B determined by C", only B is the result.
+            target_text = re.split(r"\b(?:sensitive|sensitivity|responsive|subject)\s+to\b.*\band\b",
+                                   target_text, flags=re.I)[-1]
         phrase = next((match.group(name) for name in ("cause1", "cause2", "cause3", "cause4", "cause5") if match.group(name)), "")
         # An "informs" clause can name every input that precedes the verb, including after "which".
         if match.group("cause5"):
@@ -1863,9 +1891,19 @@ def misrounded_values(text, result):
     # A cross-reference such as "Section 4.2" numbers a part of the report.
     text = re.sub(r"\b(?:sub)?(?:section|chapter|table|figure|fig\.|clause|equation|eq\.)\s*\(?\d+(?:\.\d+)+\)?",
                   " ", str(text or ""), flags=re.I)
+    # A limit stated in a consistency check or a formula constant is not a misquoted result.
+    limits = {float(n) for c in result.get("checks") or [] for n in re.findall(r"\d+\.\d+", str(c))}
+    limits |= {float(n) for s in result.get("steps") or [] if isinstance(s, dict)
+               for n in re.findall(r"(?<![\w.])\d+\.\d+", str(s.get("expression") or ""))}
+    varied = [r for r in result.get("sensitivity") or [] if isinstance(r, dict)]
+    shares = {abs(r.get("percent") or 0) for r in varied}
+    known += [(r.get("output"), r.get("output"), r["value"], "") for r in varied
+              if isinstance(r.get("value"), (int, float)) and r["value"]]
     for match in _DECIMAL.finditer(text):
         shown = match[1]
         quoted = float(shown)
+        if quoted in limits or (match[2] and quoted in shares):
+            continue
         decimals = len(shown.split(".")[1])
         digits = len(shown.replace(".", "").lstrip("0")) or 1
         close = []

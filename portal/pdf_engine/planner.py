@@ -2757,6 +2757,15 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 for row, shown in zip(rows, sp["sectionObjectives"]):
                     if allotted.get(row["id"]):
                         shown["evidence"] = allotted[row["id"]]
+            if subject_contract.get("entailment"):
+                page_payload["academicPlan"]["sections"] = [
+                    f'{row["heading"]}: {row["objective"]}' for row in prewriting["sections"]]
+                if analysis and paragraph_repair.confined(allotted, research_record,
+                                                          prewriting.get("rejectedSources")):
+                    page_payload["academicPlan"]["citationsConfined"] = True
+                    for sp in specs:
+                        for shown in sp["sectionObjectives"]:
+                            shown["sources"] = sorted({int(e[e.rindex("[") + 1:-1]) for e in shown.get("evidence", [])})
 
     if subject_contract["standardEquations"]:
         for spec_obj in specs:
@@ -2882,6 +2891,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                                 "paragraph explains a specific benefit.")
             if analysis:
                 instruction += paragraph_repair.COMPUTED_RULE
+            if page_payload["academicPlan"].get("citationsConfined"):
+                instruction += paragraph_repair.CONFINED_RULE
             if analysis and analysis.get("type") == "chain" and not analysis_chain.has_sensitivity(analysis):
                 instruction += paragraph_repair.SINGLE_CASE_RULE
     total_batches = len(batches)
@@ -3205,6 +3216,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 ])
                 blocks.extend(p(value) for value in paras_clean[1:])
             else:
+                if subject_contract.get("entailment"):
+                    from .paragraph_repair import join_fragments
+
+                    paras_clean = join_fragments(paras_clean)
                 blocks.extend(p(value) for value in paras_clean)
             if sp.get("workedExample"):
                 # Render the checked expression directly. Model notation can change units.
@@ -3255,6 +3270,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 requested_code = bool(re.search(
                     r"\b(?:code|coding|python|sql|sqlite|program|implementation)\b", supplied_notes, re.I
                 ))
+                if subject_contract.get("entailment") and analysis and "software" not in subject_contract["disciplines"]:
+                    # The verified calculation already carries this report; unplanned code only crowds the page.
+                    crowded = True
                 if code_blk and (sp.get("includeCode") or requested_code or not crowded):
                     blocks.append(code_blk)
             if sp["draw"] and sp["requirements"][z] == sp["diagramSubject"]:
