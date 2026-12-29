@@ -1,0 +1,61 @@
+C:\Users\Docker\AppData\Roaming\Python\Python312\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+START h07-rc-beam 05:43:07
+2026-12-29 05:43:08,107 INFO srit-portal.db Imported SRIT_Template_Seed.json as published revision 5
+2026-12-29 05:43:08,201 INFO srit-attendance Mounted SRIT Student Portal routes (/tools/*, /api/tools/*).
+2026-12-29 05:43:08,343 INFO srit-attendance Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=124.8MB)
+RESUMED h07-rc-beam 662 checkpoints
+API 05:43:34 gemini-helium text ReadTimeout 25.1s GEMINI_API_KEY
+2026-12-29 05:43:34,384 WARNING srit-portal.ai Network failure for gemini-helium
+API 05:43:59 gemini-3.8-flash text ReadTimeout 25.0s GEMINI_API_KEY_1
+2026-12-29 05:43:59,404 WARNING srit-portal.ai Network failure for gemini-3.8-flash
+API 05:44:03 gemini-3.5-flash-lite text 200 4.4s GEMINI_API_KEY_2
+API 05:44:05 gemini-3.5-flash-lite text 503 0.6s GEMINI_API_KEY_1
+2026-12-29 05:44:05,134 WARNING srit-portal.ai Gemini HTTP 503 key=5ee8d98a status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 05:44:30 gemini-3.5-flash text ReadTimeout 25.0s GEMINI_API_KEY_2
+2026-12-29 05:44:30,155 WARNING srit-portal.ai Network failure for gemini-3.5-flash
+API 05:44:30 gemini-3.1-flash-lite text 200 0.6s GEMINI_API_KEY_3
+API 05:44:43 gemini-3.1-flash-lite text 200 2.2s GEMINI_API_KEY_2
+API 05:44:45 gemini-3.1-flash-lite text 503 0.6s GEMINI_API_KEY_3
+2026-12-29 05:44:45,511 WARNING srit-portal.ai Gemini HTTP 503 key=c5f4a248 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 05:44:45 gemini-2.5-flash text 404 0.1s GEMINI_API_KEY_4
+2026-12-29 05:44:45,590 WARNING srit-portal.ai Gemini HTTP 404 key=21841c72 status=NOT_FOUND message=This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+API 05:45:10 gemini-helium text ReadTimeout 25.0s GEMINI_API_KEY_5
+2026-12-29 05:45:10,610 WARNING srit-portal.ai Network failure for gemini-helium
+API 05:45:13 gemini-3.8-flash text 503 3.3s GEMINI_API_KEY_6
+2026-12-29 05:45:13,935 WARNING srit-portal.ai Gemini HTTP 503 key=e2dd7393 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 05:45:15 gemini-3.5-flash-lite text 503 1.6s GEMINI_API_KEY_7
+2026-12-29 05:45:15,504 WARNING srit-portal.ai Gemini HTTP 503 key=686771b9 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 05:45:15,504 WARNING srit-portal.ai Gemini upstream HTTP 503 (gateway=studio, model=gemini-3.5-flash-lite): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 05:45:15,504 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_UNAVAILABLE); retrying in 14.9 seconds.
+API 05:45:30 gemini-3.5-flash text 503 0.3s GEMINI_API_KEY_4
+2026-12-29 05:45:30,876 WARNING srit-portal.ai Gemini HTTP 503 key=21841c72 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 05:45:30,876 WARNING srit-portal.ai Gemini upstream HTTP 503 (gateway=studio, model=gemini-3.5-flash): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 05:45:30,876 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_UNAVAILABLE); retrying in 14.9 seconds.
+API 05:45:49 gemini-3.1-flash-lite text 200 4.0s GEMINI_API_KEY_5
+API 05:45:51 gemini-3.1-flash-lite text 200 1.2s GEMINI_API_KEY_6
+API 05:45:52 gemini-3.1-flash-lite text 200 0.6s GEMINI_API_KEY_7
+API 05:45:53 gemini-3.1-flash-lite text 200 1.0s GEMINI_API_KEY_8
+API 05:45:54 gemini-3.1-flash-lite text 200 0.7s GEMINI_API_KEY_9
+API 05:45:56 gemini-3.1-flash-lite text 200 2.4s GEMINI_API_KEY_10
+API 05:46:01 gemini-3.1-flash-lite text 200 3.9s GEMINI_API_KEY_11
+API 05:46:04 gemini-3.1-flash-lite text 200 3.2s GEMINI_API_KEY_12
+API 05:46:09 gemini-3.1-flash-lite text 200 4.1s GEMINI_API_KEY_1
+API 05:46:10 gemini-3.1-flash-lite text 200 4.6s GEMINI_API_KEY_3
+API 05:46:11 gemini-3.1-flash-lite text 200 6.1s GEMINI_API_KEY
+API 05:46:11 gemini-3.1-flash-lite text 200 6.3s GEMINI_API_KEY_2
+API 05:46:12 gemini-3.1-flash-lite text 200 6.9s GEMINI_API_KEY_4
+API 05:46:16 gemini-3.1-flash-lite text 200 2.5s GEMINI_API_KEY_5
+RENDER h07-rc-beam 503 187.9
+h07-rc-beam FAILED HTTP 503: {"detail": "The generated report did not pass verification. Your completed research is saved. Operation and Analysis: remove generated faculty details, signatures or approval statements. Retry to continue from your saved work.", "error": {"category": "recoverable", "code": "ACADEMIC_VERIFICATION_INCOMPLETE", "message": "The generated report did not pass verification. Your completed research is saved. Operation and Analysis: remove generated faculty details, signatures or approval statements.", "nextAction": "Retry to continue from your saved work.", "retryable": true, "reference": "43c318dc6350"}}
+2026-12-29 05:46:16,702 INFO srit-attendance Shutdown complete: all ECAP HTTP sessions closed.
+Cases passed: 0/1
+Traceback (most recent call last):
+  File "C:\tmp\srit-v15\run.py", line 252, in <module>
+    original_verify(out, True, [case])
+  File "C:\tmp\srit-v15\wt124\scripts\verify_assignment_pdfs.py", line 537, in verify
+    raise SystemExit("Verification failed for: " + ", ".join(failures))
+SystemExit: Verification failed for: h07-rc-beam
+
+END h07-rc-beam 05:46:16
+FAILED CASES: ['h07-rc-beam']

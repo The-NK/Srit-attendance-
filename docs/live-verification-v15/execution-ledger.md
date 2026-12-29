@@ -336,6 +336,28 @@ All runs resumed saved checkpoints. 308 API calls: `gemini-3-flash-preview` 211 
 
 run120 is marked dirty only because evidence files under `docs/` were being written. Fresh acceptance: 1 of 4 audited cases; 44 not re-verified. Live student tools 5/5. Offline regression and CI on `8b27ed7` green. Details are in milestone 38 of `HANDOFF.md`.
 
+## Milestone 38 continuation — 29 Dec 05:34–06:23 (runs 121–132)
+
+Thirteen keys were configured and all returned 200 at 13:06 UTC (`milestone38/key-inventory-2026-12-29T1306Z.json`). No additional keys had reached the VM.
+
+| Run | Commit | Case | HTTP | Outcome |
+| --- | --- | --- | --- | --- |
+| run121 | `ca1397d` | h03 | 503 | Uncited reference and copied wording left |
+| run122 | `ca1397d` | b15 | 200 | Not accepted: in-place repair distorted the text |
+| run122 | `ca1397d` | h07 | 200 | Not accepted: distorted repairs and a peripheral blast source |
+| run123 | `ca1397d` | h01 | 200 | Not accepted: distorted literature repairs |
+| run124 | `43f8112` | h07 | 503 | "verified by" wrongly read as an approval; fixed |
+| run125 | `43f8112` | b15 | 503 | Computed results attributed to a source |
+| run126 | `7db8159` | h03 | 503 | Review timed out |
+| run127 | `7db8159` | h07 | 503 | Review failed; draft had a fabricated table |
+| run128 | `bcbb5de` | b15 | 503 | False objection to the Webster formula; fixed |
+| run129 | `95c59c7` | b15 | 200 | Not accepted |
+| run130 | `95c59c7` | h03 | 200 | Not accepted |
+| run131 | `75667ba` | h07 | 503 | Provider unavailable during review |
+| run132 | `3036798` | h03 | 503 | Corrected draft left page 5 at 77.2% |
+
+738 calls, 498 successful. Flash-lite models served 418 of the successes. `gemini-3-flash-preview` served 59 before all 13 keys reached its daily limit (reset 08:00 UTC 30 Dec). `gemini-3.5-flash`, `gemini-3.8-flash` and `gemini-helium` together succeeded 21 times in 131 calls. Current acceptance: 0/48. Live student tools 5/5.
+
 ## Pause — 28 Dec 22:52 (milestone 37)
 
 No live generation is running. The release is not accepted. Application head before the pause note: `2374544` on `cursor/quote-support-fixtures-1b4e`.

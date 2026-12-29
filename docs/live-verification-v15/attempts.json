@@ -4028,5 +4028,197 @@
   "status": 200,
   "seconds": 185.93,
   "exported": true
+ },
+ {
+  "run": "run121",
+  "case": "h03-green-revolution",
+  "commit": "ca1397d2fef7aebafc6377e1b4341460b099a6b2",
+  "status": 503,
+  "seconds": 572.69,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 4, Objectives: Reference [1] is listed but never cited. Keep this paragraph's content and add one sentence stating a relevant finding from the passage of source [1], cited as [1].; Page 7, Disadvantages: This sentence reproduces the wording of source [5]. Restate it in a new sentence structure, keeping only its key terms and the citation.; Page 6, Advantages: offRole: The heading is 'Advantages', but the paragraph discusses only the degradation and ecological costs, which are disadvantages. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 4, Objectives: Reference [1] is listed but never cited. Keep this paragraph's content and add one sentence stating a relevant finding from the passage of source [1], cited as [1].; Page 7, Disadvantages: This sentence reproduces the wording of source [5]. Restate it in a new sentence structure, keeping only its key terms and the citation.; Page 6, Advantages: offRole: The heading is 'Advantages', but the paragraph discusses only the degradation and ecological costs, which are disadvantages.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "7c875bda4c5a"
+   }
+  }
+ },
+ {
+  "run": "run122",
+  "case": "b15-webster",
+  "commit": "ca1397d2fef7aebafc6377e1b4341460b099a6b2",
+  "status": 200,
+  "seconds": 107.67,
+  "exported": true
+ },
+ {
+  "run": "run122",
+  "case": "h07-rc-beam",
+  "commit": "ca1397d2fef7aebafc6377e1b4341460b099a6b2",
+  "status": 200,
+  "seconds": 239.47,
+  "exported": true
+ },
+ {
+  "run": "run123",
+  "case": "h01-base-isolation",
+  "commit": "ca1397d2fef7aebafc6377e1b4341460b099a6b2",
+  "status": 200,
+  "seconds": 109.24,
+  "exported": true
+ },
+ {
+  "run": "run124",
+  "case": "h07-rc-beam",
+  "commit": "43f81122e9ffb4bbad1a1ff2f438e2ae7596d9a8",
+  "status": 503,
+  "seconds": 187.9,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Operation and Analysis: remove generated faculty details, signatures or approval statements. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Operation and Analysis: remove generated faculty details, signatures or approval statements.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "43c318dc6350"
+   }
+  }
+ },
+ {
+  "run": "run125",
+  "case": "b15-webster",
+  "commit": "43f81122e9ffb4bbad1a1ff2f438e2ae7596d9a8",
+  "status": 503,
+  "seconds": 528.43,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, 7.1 Results: These numerical results are not present in source [1]; attributing specific calculated results to a literature source is a major error. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, 7.1 Results: These numerical results are not present in source [1]; attributing specific calculated results to a literature source is a major error.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "88cb1f442602"
+   }
+  }
+ },
+ {
+  "run": "run126",
+  "case": "h03-green-revolution",
+  "commit": "7db815960cf348f3749b23c07f49540ab50f11cb",
+  "status": 503,
+  "seconds": 749.98,
+  "exported": false,
+  "error": {
+   "detail": "Independent academic review timed out. Your work is saved; retry to continue.",
+   "error": {
+    "category": "retryable",
+    "code": "HTTP_503",
+    "message": "Independent academic review timed out. Your work is saved; retry to continue.",
+    "nextAction": "Wait a moment and retry.",
+    "retryable": true,
+    "reference": "04efd2d44718"
+   }
+  }
+ },
+ {
+  "run": "run127",
+  "case": "h07-rc-beam",
+  "commit": "7db815960cf348f3749b23c07f49540ab50f11cb",
+  "status": 503,
+  "seconds": 725.18,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 16, 4.1 Operation of Model: overclaim: The statement claims a confirmed finding of the specific design's safety margin while variedCases is false. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 16, 4.1 Operation of Model: overclaim: The statement claims a confirmed finding of the specific design's safety margin while variedCases is false.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "a426c43616ff"
+   }
+  }
+ },
+ {
+  "run": "run128",
+  "case": "b15-webster",
+  "commit": "bcbb5de10c5bef24648edd668af1cbd0a241810d",
+  "status": 503,
+  "seconds": 214.75,
+  "exported": false,
+  "error": {
+   "detail": "Academic planning could not be verified. Your completed research is saved; retry to continue. The analysis is scientifically misleading: Webster's optimum cycle length formula is C = (1.5L + 5) / (1 - Y), where L is the total lost time per cycle. The student's calculation uses (1.5 * L + 5) instead of the standard (1.5 * 10 + 5) = 20. Keep any values the student's notes supply. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Academic planning could not be verified. Your completed research is saved; retry to continue. The analysis is scientifically misleading: Webster's optimum cycle length formula is C = (1.5L + 5) / (1 - Y), where L is the total lost time per cycle. The student's calculation uses (1.5 * L + 5) instead of the standard (1.5 * 10 + 5) = 20. Keep any values the student's notes supply.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "196d31878863"
+   }
+  }
+ },
+ {
+  "run": "run129",
+  "case": "b15-webster",
+  "commit": "95c59c7fb91cb21761d9ed35cf388b274fc749bc",
+  "status": 200,
+  "seconds": 649.98,
+  "exported": true
+ },
+ {
+  "run": "run130",
+  "case": "h03-green-revolution",
+  "commit": "95c59c7fb91cb21761d9ed35cf388b274fc749bc",
+  "status": 200,
+  "seconds": 550.84,
+  "exported": true
+ },
+ {
+  "run": "run131",
+  "case": "h07-rc-beam",
+  "commit": "75667bae396b9a388de3a95e9bb5a6b53d38c36b",
+  "status": 503,
+  "seconds": 547.97,
+  "exported": false,
+  "error": {
+   "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. Gemini models are temporarily unavailable. The next retry window opens in 10 seconds. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Independent academic review is incomplete. Your work is saved; retry to continue. Gemini models are temporarily unavailable. The next retry window opens in 10 seconds.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "1ee0d8e6eaaf"
+   }
+  }
+ },
+ {
+  "run": "run132",
+  "case": "h03-green-revolution",
+  "commit": "3036798ead7dde9d58e6c84c451fda90adff81f5",
+  "status": 503,
+  "seconds": 551.54,
+  "exported": false,
+  "error": {
+   "detail": "The corrected report could not be fitted to its pages. Your work is saved; retry to continue. Quality check failed (modern): Page 5: sparse or imbalanced body (span 77.2%, bands 44.8%, internal gap 25 pt). Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The corrected report could not be fitted to its pages. Your work is saved; retry to continue. Quality check failed (modern): Page 5: sparse or imbalanced body (span 77.2%, bands 44.8%, internal gap 25 pt).",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "c153e816617d"
+   }
+  }
  }
 ]

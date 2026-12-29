@@ -1,0 +1,2693 @@
+{
+  "h01-base-isolation-modern": {
+    "ok": true,
+    "pages": 13,
+    "warnings": [],
+    "fill": {
+      "9": 92.3,
+      "10": 91.3,
+      "11": 94.8,
+      "12": 93.9,
+      "13": 93.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 36.03,
+        "largest_internal_gap_pt": 131.6
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 68.29,
+        "band_coverage_pct": 42.06,
+        "largest_internal_gap_pt": 20.4
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 91.3,
+        "band_coverage_pct": 23.9,
+        "largest_internal_gap_pt": 176.2
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 18.82,
+        "largest_internal_gap_pt": 212.8
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 38.0,
+        "largest_internal_gap_pt": 127.0
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 81.55,
+        "band_coverage_pct": 43.18,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.64,
+        "band_coverage_pct": 67.31,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 51.49,
+        "band_coverage_pct": 31.25,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 92.32,
+        "band_coverage_pct": 58.15,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 91.29,
+        "band_coverage_pct": 61.95,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 94.82,
+        "band_coverage_pct": 71.73,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 93.92,
+        "band_coverage_pct": 70.19,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 93.07,
+        "band_coverage_pct": 55.37,
+        "largest_internal_gap_pt": 23.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.3,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 12, 4.1 Operation of the Model: Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 11 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 12, 4.1 Operation of the Model: Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "3 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.37,
+      "metrics": {
+        "pages": 13,
+        "ordinary_body_min_span_pct": 91.29,
+        "ordinary_body_avg_span_pct": 93.09,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 25.1,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [
+        {
+          "sectionId": "s4.0",
+          "page": 12,
+          "section": "4.1 Operation of the Model",
+          "block": "4.3",
+          "category": "precision",
+          "severity": "minor",
+          "message": "Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result.",
+          "evidence": "T = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s"
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s2.0",
+              "page": 10,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [1]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "(2022) analyzed and designed two prototype seismically isolated hospital buildings located in high and medium seismicity zones using these examined codes [1]."
+            },
+            {
+              "sectionId": "s2.3",
+              "page": 10,
+              "section": "2.2 Need for the study",
+              "block": "2.4",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [2]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "(2016) report on seismic vulnerability assessment, design, and implementation issues related to the seismic retrofit of reinforced concrete buildings through base isolation [2]."
+            },
+            {
+              "sectionId": "s2.5",
+              "page": 10,
+              "section": "2.3 Code and Design Comparison",
+              "block": "2.6",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [1]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "Comparative analysis of code requirements in Japan, China, Russia, Italy, USA, and Chile concludes that there are high differences among some of their requirements even though the technology used is the same [1]."
+            },
+            {
+              "sectionId": "s3.6",
+              "page": 11,
+              "section": "3.3 Interactions and Relationships",
+              "block": "3.7",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The sentence asserts that damage is prevented outright. State the intended reduction in risk.",
+              "evidence": "By dispersing earthquake energy through the flexible base, the system prevents major structural damage, protecting life-critical utility services."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.0",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [1]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "Furthermore, international regulations exhibit high differences among some of their requirements even though the technology used is the same [1]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 10,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "dangling: the phrase \"these examined codes\" refers to nothing introduced in the preceding text or the paragraph.",
+              "evidence": "these examined codes"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "4.1 Operation of the Model",
+              "block": "4.3",
+              "category": "precision",
+              "severity": "minor",
+              "message": "Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result.",
+              "evidence": "T = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s"
+            }
+          ],
+          "rewrittenParagraphs": [
+            "2.1",
+            "2.4",
+            "2.6",
+            "3.7",
+            "5.0"
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The concept of 'moat gap' and 'pounding' is not mentioned in any provided source abstract. Remove or find supporting evidence.",
+              "evidence": "Maintaining the integrity of the moat gap is essential to prevent pounding"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "repetition",
+              "severity": "minor",
+              "message": "This finding was already detailed in block 3.7 and 4.9. Avoid repeating qualitative results in the conclusion.",
+              "evidence": "base isolation reduces storey shear and acceleration, it is associated with increases in time period"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "4.1 Operation of the Model",
+              "block": "4.3",
+              "category": "precision",
+              "severity": "minor",
+              "message": "Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result.",
+              "evidence": "T = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s"
+            }
+          ],
+          "withdrawnStatements": [
+            "Maintaining the integrity of the moat gap is essential to prevent pounding, which could inadvertently introduce high-frequency seismic demand back into the superstructure during extreme events, potentially compromising hospital serviceability."
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract accurately reflects the report's scope, including the mechanical framework, code comparisons, and the illustrative calculation results. It correctly summarizes the 3.9738 s isolation period.",
+          "claims": [
+            {
+              "block": "0.0",
+              "claim": "By decoupling the superstructure from the foundation using flexible bearings, the system attenuates the transmission of horizontal earthquake forces.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Under the assumed values, the illustrative result yields a 3.9738 s isolation period and a 0.12 shear ratio.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "This mini project synthesizes literature regarding international code requirements, illustrating the divergence in regulatory approaches.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately cites the survey of international codes and the use of prototype buildings in high and medium seismicity zones as described in the source.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "For code developers, this study analyzes requirements in Russia, Japan, and other nations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "this work analyzes and compares the code requirements for seismic base isolation in Japan, China, Russia, Italy, USA, and Chile."
+            },
+            {
+              "block": "2.1",
+              "claim": "Analysts used these standards to design seismically isolated prototype buildings for medium seismicity and high-risk zones, respectively [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Two prototype seismically isolated hospital buildings located in high and medium seismicity zones (Los Angeles and New Mexico, respectively) were analyzed and designed"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Correct overview of seismic isolation and system flow.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Seismic base isolation is an advanced structural engineering strategy designed to protect buildings by decoupling the superstructure from ground motion.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "The operational flow of a seismically base-isolated building system.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Accurately describes filtering earthquake energy via base flexibility.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "The fundamental mechanism relies on a flexible base that filters earthquake energy.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Identifies standard components like LRB and their damping function.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Primary components include lead rubber bearings (LRB) and high-damping rubber bearings.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Claims regarding prioritization for hospitals are supported by Source 1.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Seismic isolation is currently prioritized for critical infrastructure such as hospitals, emergency centers, and transportation hubs [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Currently, seismic isolation is focused principally on the critical infrastructure of public health, transportation, education, etc. Despite these considerations, the current worldwide implementation of this technology is still insufficient. A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that, although being inspired in the major international regulations, account for the local seismic effects, among other factors. With the aim of assisting code developers, this work analyzes and compares the code requirements for seismic base isolation in Japan, China, Russia, Italy, USA, and Chile. Two prototype seismically isolated hospital buildings located in high and medium seismicity zones (Los Angeles and New Mexico, respectively) were analyzed and designed with the examined codes."
+            },
+            {
+              "block": "1.8",
+              "claim": "Implementing these systems is intended to enhance the resilient capacity of essential public health facilities and reduce the effects of earthquake ground motion [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that, although being inspired in the major international regulations, account for the local seismic effects, among other factors."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Properly links resilience to urban stability and health security.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "Resilient hospitals directly support sustainable development by minimizing disaster-related recovery costs.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section correctly attributes the insufficiency of global implementation and the specific retrofit steps for reinforced concrete buildings to the provided sources.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "the current implementation of this technology remains globally insufficient [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the current worldwide implementation of this technology is still insufficient."
+            },
+            {
+              "block": "2.4",
+              "claim": "Experts involved in the assessment of reinforced concrete vulnerability have reported on the specific implementation of the retrofit for existing buildings [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "reports on seismic vulnerability assessment, design and implementation issues related to the seismic retrofit of reinforced concrete buildings through base isolation."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies the core conclusion of Source 1 regarding regulatory divergence despite common technological applications.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Engineers have concluded that high differences persist among national requirements, even though the same base isolation technology is used globally [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is concluded that there are high differences among some of their requirements even though the technology used is the same."
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "This section accurately summarizes a specific case study application found in the cited literature, correctly linking the Italian experience to the Nepalese context.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Experience from retrofitting buildings damaged in the 2009 L\u2019Aquila earthquake in Italy was applied to the retrofit design of a building damaged by the 2015 Gorkha earthquake in Nepal, addressing site-specific seismic input and dynamic characterization [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Lessons learned from the Italian experience have been critically applied to the design of retrofit intervention of a building, designed according to the current Nepal set of codes and under completion at the time of the earthquake, damaged by the Gorkha 2015 earthquake."
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "The section correctly describes the mathematical relationship for the vibration period as used in structural dynamics.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "The fundamental governing law of the vibration period determines that it is proportional to the square root of the mass divided by the effective horizontal stiffness.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes the mechanical principles, regulatory variations, and retrofitting requirements discussed in the report, maintaining consistency with the abstract-only evidence provided for the sources.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Seismic isolation protects structures by shifting the natural vibration period away from the dominant periods of most earthquake ground motions.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Reducing earthquake ground motion effects is achieved by this design strategy, which uncouples the superstructure from the foundation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The base isolation design strategy uncouples the superstructure from the foundation, reducing the effects of earthquake ground motion."
+            },
+            {
+              "block": "5.0",
+              "claim": "While consistent principles drive these systems, it is concluded there remain differences among requirements within global standards though the technology is identical [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is concluded that there are high differences among some of their requirements even though the technology used is the same."
+            },
+            {
+              "block": "5.0",
+              "claim": "Promoting earthquake resistant construction depends on the development of international design codes that prioritize local seismic factors [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that, although being inspired in the major international regulations, account for the local seismic effects, among other factors."
+            },
+            {
+              "block": "5.1",
+              "claim": "In retrofit projects for damaged reinforced concrete buildings, design involves a damage survey, assessment of the building's original vulnerability, and intervention design to reduce vulnerability to a conventional level indicated by seismic standards [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The retrofitting interventions design of damaged buildings involves three aspects: the damage survey, the assessment of the vulnerability of building in its original structural configuration, the design of intervention needed to reduce the building vulnerability up to a conventional level, normally indicated by the seismic standards."
+            },
+            {
+              "block": "5.2",
+              "claim": "Although base isolation reduces storey shear and acceleration, it is associated with increases in time period, storey displacement, and storey drift [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In general, base isolation reduces storey shear and acceleration while simultaneously increasing time period, storey displacement, and storey drift, allowing rigid buildings to be more flexible by dispersing energy to the foundation."
+            },
+            {
+              "block": "5.2",
+              "claim": "In current practice, seismic isolation is focused principally on critical infrastructure such as public health facilities [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Currently, seismic isolation is focused principally on the critical infrastructure of public health, transportation, education, etc."
+            },
+            {
+              "block": "5.2",
+              "claim": "Future work using E-tabs software could facilitate more detailed time-history analysis and performance assessments of isolated structures [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents time-history Analysis and performance assessment analyses on a base isolated stepped building."
+            },
+            {
+              "block": "5.2",
+              "claim": "Designers must verify that structural response accelerations remain below ground motion acceleration levels [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The structural response accelerations are usually less than the ground motion acceleration."
+            },
+            {
+              "block": "5.2",
+              "claim": "Research into retrofitting damaged buildings emphasizes safeguarding human life and improving construction efficiency [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Topics related to conventional vs base isolation retrofitting strategies, structure\u2019s performance, safeguard of human life, construction efficiency and repairing cost are analyzed with reference to actual case study."
+            },
+            {
+              "block": "5.0",
+              "claim": "Reducing earthquake ground motion effects is achieved by this design strategy, which uncouples the superstructure from the foundation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The base isolation design strategy uncouples the superstructure from the foundation, reducing the effects of earthquake ground motion."
+            },
+            {
+              "block": "5.0",
+              "claim": "Promoting earthquake resistant construction depends on the development of international design codes that prioritize local seismic factors [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that... account for the local seismic effects"
+            },
+            {
+              "block": "5.1",
+              "claim": "In retrofit projects for damaged reinforced concrete buildings, design involves a damage survey, assessment of the building's original vulnerability, and intervention design",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "retrofitting interventions design of damaged buildings involves three aspects: the damage survey, the assessment of the vulnerability of building in its original structural configuration, the design of intervention"
+            },
+            {
+              "block": "5.2",
+              "claim": "Although base isolation reduces storey shear and acceleration, it is associated with increases in time period, storey displacement, and storey drift [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In general, base isolation reduces storey shear and acceleration while simultaneously increasing time period, storey displacement, and storey drift"
+            },
+            {
+              "block": "5.2",
+              "claim": "Designers must verify that structural response accelerations remain below ground motion acceleration levels [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The structural response accelerations are usually less than the ground motion acceleration."
+            },
+            {
+              "block": "5.2",
+              "claim": "Research into retrofitting damaged buildings emphasizes safeguarding human life and improving construction efficiency [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Topics related to... safeguard of human life, construction efficiency and repairing cost are analyzed"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Accurately defines the flexible-base system model and fundamental period formula using standard mechanical principles.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The mathematical framework models a base-isolated hospital as a flexible-base system, simplifying the structure to a rigid mass above a flexible interface.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "T = 2\u03c0\u221a(m/k(eff))",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies primary physical components and their functional role in reducing building response.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Primary components include the rigid upper structure and the isolation interface featuring lead rubber bearings.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "Provides standard structural engineering knowledge regarding the effects of base isolation on period elongation and force reduction.",
+          "claims": [
+            {
+              "block": "3.7",
+              "claim": "Base isolation mechanisms increase the structure's fundamental period and lateral displacement while reducing storeys shear and internal accelerations.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "Describes standard engineering workflow using E-tabs for dynamic analysis.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Engineers utilize software tools like E-tabs to perform dynamic time-history analysis on isolated prototypes.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "Consistent summary of the worked analysis performed in section 4.1.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "With a spectral acceleration coefficient of 0.12, the resulting base shear force is 5,886,000 N, yielding a shear ratio of 0.12.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Properly identifies SDOF model limitations and correlates general observations with cited literature.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Base isolation solutions are considered efficient alternatives for enhancing the resilient capacity of buildings [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Base isolation solutions are efficient alternatives for seismic protection of buildings and for enhancing resilient capacity."
+            },
+            {
+              "block": "4.9",
+              "claim": "General observations indicate that isolation reduces storey shear while increasing the vibration time period [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In general, base isolation reduces storey shear and acceleration while simultaneously increasing time period"
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "Correctly notes the challenge of horizontal displacement and variation in international codes as supported by Source 1.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "Comparative analysis of international regulations indicates that there are high differences among some code requirements even though the same base isolation technology is used [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is concluded that there are high differences among some of their requirements even though the technology used is the same."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly describes the mechanical operation and performs valid illustrative calculations for isolation period and base shear using the provided parameters.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The physical operation relies on lengthening the natural vibration period of the hospital building beyond the dominant periods of most earthquake ground motions.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.1",
+              "claim": "By introducing a flexible base, the system shifts the structural response into a range of lower spectral acceleration, dispersing energy to the foundations rather than the vertical load-bearing frame.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "Inputs: total structural mass m = 5000000 kg; effective horizontal stiffness kEff = 12500000 N/m; gravity g = 9.81 m/s\u00b2; attenuated spectral acceleration coeff SDa = 0.12; maximum allowable isolation period TLimit = 4 s; max allowable shear ratio VLimit = 0.15.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Isolation period: T = 2 \u00d7 3.14159 \u00d7 sqrt(m / kEff) = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Base shear force: Vb = SDa \u00d7 m \u00d7 g = 0.12 \u00d7 5000000 \u00d7 9.81 = 5886000 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Shear ratio: ratio = Vb / (m \u00d7 g) = 5886000 / (5000000 \u00d7 9.81) = 0.12.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Consistency checks satisfied: Period verification (T \u2264 TLimit); Shear ratio check (ratio \u2264 VLimit).",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "4.1 Operation of the Model",
+              "block": "4.3",
+              "category": "precision",
+              "severity": "minor",
+              "message": "Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result.",
+              "evidence": "T = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s"
+            }
+          ]
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Survey on Major Worldwide Regulations on Seismic Base Isolation of Buildings",
+          "authors": [
+            "Lopez-Almansa",
+            "Piscal",
+            "Carrillo",
+            "Leiva-Maldonado",
+            "Moscoso"
+          ],
+          "year": 2022,
+          "doi": "10.1155/2022/6162698",
+          "url": "https://doi.org/10.1155/2022/6162698",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Base isolation solutions are efficient alternatives for seismic protection of buildings and for enhancing resilient capacity. Currently, seismic isolation is focused principally on the critical infrastructure of public health, transportation, education, etc. Despite these considerations, the current worldwide implementation of this technology is still insufficient. A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that, although being inspired in the major international regulations, account for the local seismic effects, among other factors. With the aim of assisting code developers, this work analyzes and compares the code requirements for seismic base isolation in Japan, China, Russia, Italy, USA, and Chile. Two prototype seismically isolated hospital buildings located in high and medium seismicity zones (Los Angeles and New Mexico, respectively) were analyzed and designed with the examined codes. It is concluded that there are high differences among some of their requirements even though the technology used is the same.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "BASE ISOLATION IN SEISMIC RETROFITTING OF R/C BUILDINGS",
+          "authors": [
+            "Dusi",
+            "Mezzi",
+            "Or"
+          ],
+          "year": 2016,
+          "doi": "10.14455/isec.res.2016.150",
+          "url": "https://doi.org/10.14455/isec.res.2016.150",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The paper, based on the authors\u2019 direct involvement in managing actual retrofitting design, reports on seismic vulnerability assessment, design and implementation issues related to the seismic retrofit of reinforced concrete buildings through base isolation. The retrofitting interventions design of damaged buildings involves three aspects: the damage survey, the assessment of the vulnerability of building in its original structural configuration, the design of intervention needed to reduce the building vulnerability up to a conventional level, normally indicated by the seismic standards. In the first part of the paper, the experience achieved in the retrofit of reinforced concrete buildings damaged by the Italian 2009 L\u2019Aquila earthquake is presented by referring to a typical intervention designed by the authors. Topics related to conventional vs base isolation retrofitting strategies, structure\u2019s performance, safeguard of human life, construction efficiency and repairing cost are analyzed with reference to actual case study. Lessons learned from the Italian experience have been critically applied to the design of retrofit intervention of a building, designed according to the current Nepal set of codes and under completion at the time of the earthquake, damaged by the Gorkha 2015 earthquake. In the second part of the paper activities carried out for the definition of a specific site seismic input, for the dynamic characterization of the building and for the design of the base isolation retrofit are presented.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Seismic Impact of LRB-based Base Isolation on Stepped Buildings",
+          "authors": [
+            "Sooraj Kumar"
+          ],
+          "year": 2022,
+          "doi": "10.22214/ijraset.2022.45336",
+          "url": "https://doi.org/10.22214/ijraset.2022.45336",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The base isolation design strategy uncouples the superstructure from the foundation, reducing the effects of earthquake ground motion. The structure is isolated from the ground motion by a flexible base. Installing base isolators in columns, the base shear values. The structural response accelerations are usually less than the ground motion acceleration. In general, base isolation reduces storey shear and acceleration while simultaneously increasing time period, storey displacement, and storey drift, allowing rigid buildings to be more flexible by dispersing energy to the foundation. The basic seismic isolation design provides a shielding technique, allowing the structure to function without harm even after significant earthquakes. The current study explores the seismic effects of a G+6 stepped building with an LRB isolator. An isolator with a lead rubber bearing was used. E-tabs is used to conduct the base isolation study and seismic analysis. The reaction of the structure, including time period, and Lateral shear force, was observed. This paper presents time-history Analysis and performance assessment analyses on a base isolated stepped building.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "beaa272a2b5f75a32e51decf9e9a8f22ed6ce59548b1cb0a6396fa2e9f23d25c",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h01-base-isolation-modern.docx",
+    "sha256": "7537e1d658d73f1ac4efae7c3c3dc71ee3f180e42e2910dfa62dcaf92e7e7ac5",
+    "bookmarks": 13,
+    "links": 35
+  },
+  "h01-base-isolation-classic": {
+    "ok": true,
+    "pages": 13,
+    "warnings": [],
+    "fill": {
+      "9": 91.9,
+      "10": 92.8,
+      "11": 94.6,
+      "12": 97.6,
+      "13": 92.4
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 96.11,
+        "band_coverage_pct": 40.71,
+        "largest_internal_gap_pt": 166.2
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 77.36,
+        "band_coverage_pct": 46.09,
+        "largest_internal_gap_pt": 33.3
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 92.84,
+        "band_coverage_pct": 23.15,
+        "largest_internal_gap_pt": 175.4
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 92.29,
+        "band_coverage_pct": 18.15,
+        "largest_internal_gap_pt": 212.8
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.4,
+        "band_coverage_pct": 36.86,
+        "largest_internal_gap_pt": 142.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 81.06,
+        "band_coverage_pct": 41.78,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 97.52,
+        "band_coverage_pct": 66.39,
+        "largest_internal_gap_pt": 38.9
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 51.49,
+        "band_coverage_pct": 30.06,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 91.91,
+        "band_coverage_pct": 55.27,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 92.79,
+        "band_coverage_pct": 59.01,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 94.59,
+        "band_coverage_pct": 67.4,
+        "largest_internal_gap_pt": 34.8
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 97.57,
+        "band_coverage_pct": 72.88,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 92.41,
+        "band_coverage_pct": 53.97,
+        "largest_internal_gap_pt": 34.7
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.3,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 12, 4.1 Operation of the Model: Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 11 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 12, 4.1 Operation of the Model: Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "3 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.37,
+      "metrics": {
+        "pages": 13,
+        "ordinary_body_min_span_pct": 91.91,
+        "ordinary_body_avg_span_pct": 94.22,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 36.3,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [
+        {
+          "sectionId": "s4.0",
+          "page": 12,
+          "section": "4.1 Operation of the Model",
+          "block": "4.3",
+          "category": "precision",
+          "severity": "minor",
+          "message": "Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result.",
+          "evidence": "T = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s"
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s2.0",
+              "page": 10,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [1]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "(2022) analyzed and designed two prototype seismically isolated hospital buildings located in high and medium seismicity zones using these examined codes [1]."
+            },
+            {
+              "sectionId": "s2.3",
+              "page": 10,
+              "section": "2.2 Need for the study",
+              "block": "2.4",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [2]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "(2016) report on seismic vulnerability assessment, design, and implementation issues related to the seismic retrofit of reinforced concrete buildings through base isolation [2]."
+            },
+            {
+              "sectionId": "s2.5",
+              "page": 10,
+              "section": "2.3 Code and Design Comparison",
+              "block": "2.6",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [1]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "Comparative analysis of code requirements in Japan, China, Russia, Italy, USA, and Chile concludes that there are high differences among some of their requirements even though the technology used is the same [1]."
+            },
+            {
+              "sectionId": "s3.6",
+              "page": 11,
+              "section": "3.3 Interactions and Relationships",
+              "block": "3.7",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The sentence asserts that damage is prevented outright. State the intended reduction in risk.",
+              "evidence": "By dispersing earthquake energy through the flexible base, the system prevents major structural damage, protecting life-critical utility services."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.0",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [1]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "Furthermore, international regulations exhibit high differences among some of their requirements even though the technology used is the same [1]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 10,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "dangling: the phrase \"these examined codes\" refers to nothing introduced in the preceding text or the paragraph.",
+              "evidence": "these examined codes"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "4.1 Operation of the Model",
+              "block": "4.3",
+              "category": "precision",
+              "severity": "minor",
+              "message": "Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result.",
+              "evidence": "T = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s"
+            }
+          ],
+          "rewrittenParagraphs": [
+            "2.1",
+            "2.4",
+            "2.6",
+            "3.7",
+            "5.0"
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The concept of 'moat gap' and 'pounding' is not mentioned in any provided source abstract. Remove or find supporting evidence.",
+              "evidence": "Maintaining the integrity of the moat gap is essential to prevent pounding"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "repetition",
+              "severity": "minor",
+              "message": "This finding was already detailed in block 3.7 and 4.9. Avoid repeating qualitative results in the conclusion.",
+              "evidence": "base isolation reduces storey shear and acceleration, it is associated with increases in time period"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "4.1 Operation of the Model",
+              "block": "4.3",
+              "category": "precision",
+              "severity": "minor",
+              "message": "Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result.",
+              "evidence": "T = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s"
+            }
+          ],
+          "withdrawnStatements": [
+            "Maintaining the integrity of the moat gap is essential to prevent pounding, which could inadvertently introduce high-frequency seismic demand back into the superstructure during extreme events, potentially compromising hospital serviceability."
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract accurately reflects the report's scope, including the mechanical framework, code comparisons, and the illustrative calculation results. It correctly summarizes the 3.9738 s isolation period.",
+          "claims": [
+            {
+              "block": "0.0",
+              "claim": "By decoupling the superstructure from the foundation using flexible bearings, the system attenuates the transmission of horizontal earthquake forces.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Under the assumed values, the illustrative result yields a 3.9738 s isolation period and a 0.12 shear ratio.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "This mini project synthesizes literature regarding international code requirements, illustrating the divergence in regulatory approaches.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately cites the survey of international codes and the use of prototype buildings in high and medium seismicity zones as described in the source.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "For code developers, this study analyzes requirements in Russia, Japan, and other nations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "this work analyzes and compares the code requirements for seismic base isolation in Japan, China, Russia, Italy, USA, and Chile."
+            },
+            {
+              "block": "2.1",
+              "claim": "Analysts used these standards to design seismically isolated prototype buildings for medium seismicity and high-risk zones, respectively [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Two prototype seismically isolated hospital buildings located in high and medium seismicity zones (Los Angeles and New Mexico, respectively) were analyzed and designed"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Correct overview of seismic isolation and system flow.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Seismic base isolation is an advanced structural engineering strategy designed to protect buildings by decoupling the superstructure from ground motion.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "The operational flow of a seismically base-isolated building system.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Accurately describes filtering earthquake energy via base flexibility.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "The fundamental mechanism relies on a flexible base that filters earthquake energy.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Identifies standard components like LRB and their damping function.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Primary components include lead rubber bearings (LRB) and high-damping rubber bearings.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Claims regarding prioritization for hospitals are supported by Source 1.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Seismic isolation is currently prioritized for critical infrastructure such as hospitals, emergency centers, and transportation hubs [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Currently, seismic isolation is focused principally on the critical infrastructure of public health, transportation, education, etc. Despite these considerations, the current worldwide implementation of this technology is still insufficient. A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that, although being inspired in the major international regulations, account for the local seismic effects, among other factors. With the aim of assisting code developers, this work analyzes and compares the code requirements for seismic base isolation in Japan, China, Russia, Italy, USA, and Chile. Two prototype seismically isolated hospital buildings located in high and medium seismicity zones (Los Angeles and New Mexico, respectively) were analyzed and designed with the examined codes."
+            },
+            {
+              "block": "1.8",
+              "claim": "Implementing these systems is intended to enhance the resilient capacity of essential public health facilities and reduce the effects of earthquake ground motion [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that, although being inspired in the major international regulations, account for the local seismic effects, among other factors."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Properly links resilience to urban stability and health security.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "Resilient hospitals directly support sustainable development by minimizing disaster-related recovery costs.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section correctly attributes the insufficiency of global implementation and the specific retrofit steps for reinforced concrete buildings to the provided sources.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "the current implementation of this technology remains globally insufficient [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the current worldwide implementation of this technology is still insufficient."
+            },
+            {
+              "block": "2.4",
+              "claim": "Experts involved in the assessment of reinforced concrete vulnerability have reported on the specific implementation of the retrofit for existing buildings [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "reports on seismic vulnerability assessment, design and implementation issues related to the seismic retrofit of reinforced concrete buildings through base isolation."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies the core conclusion of Source 1 regarding regulatory divergence despite common technological applications.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Engineers have concluded that high differences persist among national requirements, even though the same base isolation technology is used globally [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is concluded that there are high differences among some of their requirements even though the technology used is the same."
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "This section accurately summarizes a specific case study application found in the cited literature, correctly linking the Italian experience to the Nepalese context.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Experience from retrofitting buildings damaged in the 2009 L\u2019Aquila earthquake in Italy was applied to the retrofit design of a building damaged by the 2015 Gorkha earthquake in Nepal, addressing site-specific seismic input and dynamic characterization [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Lessons learned from the Italian experience have been critically applied to the design of retrofit intervention of a building, designed according to the current Nepal set of codes and under completion at the time of the earthquake, damaged by the Gorkha 2015 earthquake."
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "The section correctly describes the mathematical relationship for the vibration period as used in structural dynamics.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "The fundamental governing law of the vibration period determines that it is proportional to the square root of the mass divided by the effective horizontal stiffness.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes the mechanical principles, regulatory variations, and retrofitting requirements discussed in the report, maintaining consistency with the abstract-only evidence provided for the sources.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Seismic isolation protects structures by shifting the natural vibration period away from the dominant periods of most earthquake ground motions.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Reducing earthquake ground motion effects is achieved by this design strategy, which uncouples the superstructure from the foundation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The base isolation design strategy uncouples the superstructure from the foundation, reducing the effects of earthquake ground motion."
+            },
+            {
+              "block": "5.0",
+              "claim": "While consistent principles drive these systems, it is concluded there remain differences among requirements within global standards though the technology is identical [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is concluded that there are high differences among some of their requirements even though the technology used is the same."
+            },
+            {
+              "block": "5.0",
+              "claim": "Promoting earthquake resistant construction depends on the development of international design codes that prioritize local seismic factors [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that, although being inspired in the major international regulations, account for the local seismic effects, among other factors."
+            },
+            {
+              "block": "5.1",
+              "claim": "In retrofit projects for damaged reinforced concrete buildings, design involves a damage survey, assessment of the building's original vulnerability, and intervention design to reduce vulnerability to a conventional level indicated by seismic standards [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The retrofitting interventions design of damaged buildings involves three aspects: the damage survey, the assessment of the vulnerability of building in its original structural configuration, the design of intervention needed to reduce the building vulnerability up to a conventional level, normally indicated by the seismic standards."
+            },
+            {
+              "block": "5.2",
+              "claim": "Although base isolation reduces storey shear and acceleration, it is associated with increases in time period, storey displacement, and storey drift [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In general, base isolation reduces storey shear and acceleration while simultaneously increasing time period, storey displacement, and storey drift, allowing rigid buildings to be more flexible by dispersing energy to the foundation."
+            },
+            {
+              "block": "5.2",
+              "claim": "In current practice, seismic isolation is focused principally on critical infrastructure such as public health facilities [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Currently, seismic isolation is focused principally on the critical infrastructure of public health, transportation, education, etc."
+            },
+            {
+              "block": "5.2",
+              "claim": "Future work using E-tabs software could facilitate more detailed time-history analysis and performance assessments of isolated structures [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents time-history Analysis and performance assessment analyses on a base isolated stepped building."
+            },
+            {
+              "block": "5.2",
+              "claim": "Designers must verify that structural response accelerations remain below ground motion acceleration levels [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The structural response accelerations are usually less than the ground motion acceleration."
+            },
+            {
+              "block": "5.2",
+              "claim": "Research into retrofitting damaged buildings emphasizes safeguarding human life and improving construction efficiency [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Topics related to conventional vs base isolation retrofitting strategies, structure\u2019s performance, safeguard of human life, construction efficiency and repairing cost are analyzed with reference to actual case study."
+            },
+            {
+              "block": "5.0",
+              "claim": "Reducing earthquake ground motion effects is achieved by this design strategy, which uncouples the superstructure from the foundation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The base isolation design strategy uncouples the superstructure from the foundation, reducing the effects of earthquake ground motion."
+            },
+            {
+              "block": "5.0",
+              "claim": "Promoting earthquake resistant construction depends on the development of international design codes that prioritize local seismic factors [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that... account for the local seismic effects"
+            },
+            {
+              "block": "5.1",
+              "claim": "In retrofit projects for damaged reinforced concrete buildings, design involves a damage survey, assessment of the building's original vulnerability, and intervention design",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "retrofitting interventions design of damaged buildings involves three aspects: the damage survey, the assessment of the vulnerability of building in its original structural configuration, the design of intervention"
+            },
+            {
+              "block": "5.2",
+              "claim": "Although base isolation reduces storey shear and acceleration, it is associated with increases in time period, storey displacement, and storey drift [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In general, base isolation reduces storey shear and acceleration while simultaneously increasing time period, storey displacement, and storey drift"
+            },
+            {
+              "block": "5.2",
+              "claim": "Designers must verify that structural response accelerations remain below ground motion acceleration levels [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The structural response accelerations are usually less than the ground motion acceleration."
+            },
+            {
+              "block": "5.2",
+              "claim": "Research into retrofitting damaged buildings emphasizes safeguarding human life and improving construction efficiency [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Topics related to... safeguard of human life, construction efficiency and repairing cost are analyzed"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Accurately defines the flexible-base system model and fundamental period formula using standard mechanical principles.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The mathematical framework models a base-isolated hospital as a flexible-base system, simplifying the structure to a rigid mass above a flexible interface.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "T = 2\u03c0\u221a(m/k(eff))",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies primary physical components and their functional role in reducing building response.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Primary components include the rigid upper structure and the isolation interface featuring lead rubber bearings.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "Provides standard structural engineering knowledge regarding the effects of base isolation on period elongation and force reduction.",
+          "claims": [
+            {
+              "block": "3.7",
+              "claim": "Base isolation mechanisms increase the structure's fundamental period and lateral displacement while reducing storeys shear and internal accelerations.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "Describes standard engineering workflow using E-tabs for dynamic analysis.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Engineers utilize software tools like E-tabs to perform dynamic time-history analysis on isolated prototypes.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "Consistent summary of the worked analysis performed in section 4.1.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "With a spectral acceleration coefficient of 0.12, the resulting base shear force is 5,886,000 N, yielding a shear ratio of 0.12.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Properly identifies SDOF model limitations and correlates general observations with cited literature.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Base isolation solutions are considered efficient alternatives for enhancing the resilient capacity of buildings [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Base isolation solutions are efficient alternatives for seismic protection of buildings and for enhancing resilient capacity."
+            },
+            {
+              "block": "4.9",
+              "claim": "General observations indicate that isolation reduces storey shear while increasing the vibration time period [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In general, base isolation reduces storey shear and acceleration while simultaneously increasing time period"
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "Correctly notes the challenge of horizontal displacement and variation in international codes as supported by Source 1.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "Comparative analysis of international regulations indicates that there are high differences among some code requirements even though the same base isolation technology is used [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is concluded that there are high differences among some of their requirements even though the technology used is the same."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly describes the mechanical operation and performs valid illustrative calculations for isolation period and base shear using the provided parameters.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The physical operation relies on lengthening the natural vibration period of the hospital building beyond the dominant periods of most earthquake ground motions.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.1",
+              "claim": "By introducing a flexible base, the system shifts the structural response into a range of lower spectral acceleration, dispersing energy to the foundations rather than the vertical load-bearing frame.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "Inputs: total structural mass m = 5000000 kg; effective horizontal stiffness kEff = 12500000 N/m; gravity g = 9.81 m/s\u00b2; attenuated spectral acceleration coeff SDa = 0.12; maximum allowable isolation period TLimit = 4 s; max allowable shear ratio VLimit = 0.15.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Isolation period: T = 2 \u00d7 3.14159 \u00d7 sqrt(m / kEff) = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Base shear force: Vb = SDa \u00d7 m \u00d7 g = 0.12 \u00d7 5000000 \u00d7 9.81 = 5886000 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Shear ratio: ratio = Vb / (m \u00d7 g) = 5886000 / (5000000 \u00d7 9.81) = 0.12.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Consistency checks satisfied: Period verification (T \u2264 TLimit); Shear ratio check (ratio \u2264 VLimit).",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "4.1 Operation of the Model",
+              "block": "4.3",
+              "category": "precision",
+              "severity": "minor",
+              "message": "Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result.",
+              "evidence": "T = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s"
+            }
+          ]
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Survey on Major Worldwide Regulations on Seismic Base Isolation of Buildings",
+          "authors": [
+            "Lopez-Almansa",
+            "Piscal",
+            "Carrillo",
+            "Leiva-Maldonado",
+            "Moscoso"
+          ],
+          "year": 2022,
+          "doi": "10.1155/2022/6162698",
+          "url": "https://doi.org/10.1155/2022/6162698",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Base isolation solutions are efficient alternatives for seismic protection of buildings and for enhancing resilient capacity. Currently, seismic isolation is focused principally on the critical infrastructure of public health, transportation, education, etc. Despite these considerations, the current worldwide implementation of this technology is still insufficient. A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that, although being inspired in the major international regulations, account for the local seismic effects, among other factors. With the aim of assisting code developers, this work analyzes and compares the code requirements for seismic base isolation in Japan, China, Russia, Italy, USA, and Chile. Two prototype seismically isolated hospital buildings located in high and medium seismicity zones (Los Angeles and New Mexico, respectively) were analyzed and designed with the examined codes. It is concluded that there are high differences among some of their requirements even though the technology used is the same.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "BASE ISOLATION IN SEISMIC RETROFITTING OF R/C BUILDINGS",
+          "authors": [
+            "Dusi",
+            "Mezzi",
+            "Or"
+          ],
+          "year": 2016,
+          "doi": "10.14455/isec.res.2016.150",
+          "url": "https://doi.org/10.14455/isec.res.2016.150",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The paper, based on the authors\u2019 direct involvement in managing actual retrofitting design, reports on seismic vulnerability assessment, design and implementation issues related to the seismic retrofit of reinforced concrete buildings through base isolation. The retrofitting interventions design of damaged buildings involves three aspects: the damage survey, the assessment of the vulnerability of building in its original structural configuration, the design of intervention needed to reduce the building vulnerability up to a conventional level, normally indicated by the seismic standards. In the first part of the paper, the experience achieved in the retrofit of reinforced concrete buildings damaged by the Italian 2009 L\u2019Aquila earthquake is presented by referring to a typical intervention designed by the authors. Topics related to conventional vs base isolation retrofitting strategies, structure\u2019s performance, safeguard of human life, construction efficiency and repairing cost are analyzed with reference to actual case study. Lessons learned from the Italian experience have been critically applied to the design of retrofit intervention of a building, designed according to the current Nepal set of codes and under completion at the time of the earthquake, damaged by the Gorkha 2015 earthquake. In the second part of the paper activities carried out for the definition of a specific site seismic input, for the dynamic characterization of the building and for the design of the base isolation retrofit are presented.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Seismic Impact of LRB-based Base Isolation on Stepped Buildings",
+          "authors": [
+            "Sooraj Kumar"
+          ],
+          "year": 2022,
+          "doi": "10.22214/ijraset.2022.45336",
+          "url": "https://doi.org/10.22214/ijraset.2022.45336",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The base isolation design strategy uncouples the superstructure from the foundation, reducing the effects of earthquake ground motion. The structure is isolated from the ground motion by a flexible base. Installing base isolators in columns, the base shear values. The structural response accelerations are usually less than the ground motion acceleration. In general, base isolation reduces storey shear and acceleration while simultaneously increasing time period, storey displacement, and storey drift, allowing rigid buildings to be more flexible by dispersing energy to the foundation. The basic seismic isolation design provides a shielding technique, allowing the structure to function without harm even after significant earthquakes. The current study explores the seismic effects of a G+6 stepped building with an LRB isolator. An isolator with a lead rubber bearing was used. E-tabs is used to conduct the base isolation study and seismic analysis. The reaction of the structure, including time period, and Lateral shear force, was observed. This paper presents time-history Analysis and performance assessment analyses on a base isolated stepped building.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "beaa272a2b5f75a32e51decf9e9a8f22ed6ce59548b1cb0a6396fa2e9f23d25c",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h01-base-isolation-classic.docx",
+    "sha256": "550e1b3c50877fca35c8aaf198f8b8df825e5ba0597b495931dc123569c69ada",
+    "bookmarks": 13,
+    "links": 35
+  },
+  "h01-base-isolation-original": {
+    "ok": true,
+    "pages": 13,
+    "warnings": [],
+    "fill": {
+      "9": 90.6,
+      "10": 91.5,
+      "11": 96.9,
+      "12": 96.3,
+      "13": 91.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 35.18,
+        "largest_internal_gap_pt": 153.4
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 76.02,
+        "band_coverage_pct": 45.95,
+        "largest_internal_gap_pt": 24.5
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 25.35,
+        "largest_internal_gap_pt": 191.6
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 51.52,
+        "band_coverage_pct": 14.3,
+        "largest_internal_gap_pt": 103.5
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.99,
+        "band_coverage_pct": 36.93,
+        "largest_internal_gap_pt": 153.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 79.72,
+        "band_coverage_pct": 41.64,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.51,
+        "band_coverage_pct": 48.08,
+        "largest_internal_gap_pt": 13.5
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 50.16,
+        "band_coverage_pct": 29.92,
+        "largest_internal_gap_pt": 33.1
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 90.57,
+        "band_coverage_pct": 55.14,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 91.46,
+        "band_coverage_pct": 58.88,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 96.89,
+        "band_coverage_pct": 69.73,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 96.3,
+        "band_coverage_pct": 70.27,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 91.07,
+        "band_coverage_pct": 53.85,
+        "largest_internal_gap_pt": 26.0
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.3,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 12, 4.1 Operation of the Model: Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 11 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 12, 4.1 Operation of the Model: Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "3 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.37,
+      "metrics": {
+        "pages": 13,
+        "ordinary_body_min_span_pct": 90.57,
+        "ordinary_body_avg_span_pct": 93.8,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 27.5,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [
+        {
+          "sectionId": "s4.0",
+          "page": 12,
+          "section": "4.1 Operation of the Model",
+          "block": "4.3",
+          "category": "precision",
+          "severity": "minor",
+          "message": "Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result.",
+          "evidence": "T = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s"
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s2.0",
+              "page": 10,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [1]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "(2022) analyzed and designed two prototype seismically isolated hospital buildings located in high and medium seismicity zones using these examined codes [1]."
+            },
+            {
+              "sectionId": "s2.3",
+              "page": 10,
+              "section": "2.2 Need for the study",
+              "block": "2.4",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [2]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "(2016) report on seismic vulnerability assessment, design, and implementation issues related to the seismic retrofit of reinforced concrete buildings through base isolation [2]."
+            },
+            {
+              "sectionId": "s2.5",
+              "page": 10,
+              "section": "2.3 Code and Design Comparison",
+              "block": "2.6",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [1]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "Comparative analysis of code requirements in Japan, China, Russia, Italy, USA, and Chile concludes that there are high differences among some of their requirements even though the technology used is the same [1]."
+            },
+            {
+              "sectionId": "s3.6",
+              "page": 11,
+              "section": "3.3 Interactions and Relationships",
+              "block": "3.7",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The sentence asserts that damage is prevented outright. State the intended reduction in risk.",
+              "evidence": "By dispersing earthquake energy through the flexible base, the system prevents major structural damage, protecting life-critical utility services."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.0",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [1]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "Furthermore, international regulations exhibit high differences among some of their requirements even though the technology used is the same [1]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 10,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "dangling: the phrase \"these examined codes\" refers to nothing introduced in the preceding text or the paragraph.",
+              "evidence": "these examined codes"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "4.1 Operation of the Model",
+              "block": "4.3",
+              "category": "precision",
+              "severity": "minor",
+              "message": "Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result.",
+              "evidence": "T = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s"
+            }
+          ],
+          "rewrittenParagraphs": [
+            "2.1",
+            "2.4",
+            "2.6",
+            "3.7",
+            "5.0"
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The concept of 'moat gap' and 'pounding' is not mentioned in any provided source abstract. Remove or find supporting evidence.",
+              "evidence": "Maintaining the integrity of the moat gap is essential to prevent pounding"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "repetition",
+              "severity": "minor",
+              "message": "This finding was already detailed in block 3.7 and 4.9. Avoid repeating qualitative results in the conclusion.",
+              "evidence": "base isolation reduces storey shear and acceleration, it is associated with increases in time period"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "4.1 Operation of the Model",
+              "block": "4.3",
+              "category": "precision",
+              "severity": "minor",
+              "message": "Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result.",
+              "evidence": "T = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s"
+            }
+          ],
+          "withdrawnStatements": [
+            "Maintaining the integrity of the moat gap is essential to prevent pounding, which could inadvertently introduce high-frequency seismic demand back into the superstructure during extreme events, potentially compromising hospital serviceability."
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract accurately reflects the report's scope, including the mechanical framework, code comparisons, and the illustrative calculation results. It correctly summarizes the 3.9738 s isolation period.",
+          "claims": [
+            {
+              "block": "0.0",
+              "claim": "By decoupling the superstructure from the foundation using flexible bearings, the system attenuates the transmission of horizontal earthquake forces.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Under the assumed values, the illustrative result yields a 3.9738 s isolation period and a 0.12 shear ratio.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "This mini project synthesizes literature regarding international code requirements, illustrating the divergence in regulatory approaches.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately cites the survey of international codes and the use of prototype buildings in high and medium seismicity zones as described in the source.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "For code developers, this study analyzes requirements in Russia, Japan, and other nations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "this work analyzes and compares the code requirements for seismic base isolation in Japan, China, Russia, Italy, USA, and Chile."
+            },
+            {
+              "block": "2.1",
+              "claim": "Analysts used these standards to design seismically isolated prototype buildings for medium seismicity and high-risk zones, respectively [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Two prototype seismically isolated hospital buildings located in high and medium seismicity zones (Los Angeles and New Mexico, respectively) were analyzed and designed"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Correct overview of seismic isolation and system flow.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Seismic base isolation is an advanced structural engineering strategy designed to protect buildings by decoupling the superstructure from ground motion.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "The operational flow of a seismically base-isolated building system.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Accurately describes filtering earthquake energy via base flexibility.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "The fundamental mechanism relies on a flexible base that filters earthquake energy.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Identifies standard components like LRB and their damping function.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Primary components include lead rubber bearings (LRB) and high-damping rubber bearings.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Claims regarding prioritization for hospitals are supported by Source 1.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Seismic isolation is currently prioritized for critical infrastructure such as hospitals, emergency centers, and transportation hubs [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Currently, seismic isolation is focused principally on the critical infrastructure of public health, transportation, education, etc. Despite these considerations, the current worldwide implementation of this technology is still insufficient. A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that, although being inspired in the major international regulations, account for the local seismic effects, among other factors. With the aim of assisting code developers, this work analyzes and compares the code requirements for seismic base isolation in Japan, China, Russia, Italy, USA, and Chile. Two prototype seismically isolated hospital buildings located in high and medium seismicity zones (Los Angeles and New Mexico, respectively) were analyzed and designed with the examined codes."
+            },
+            {
+              "block": "1.8",
+              "claim": "Implementing these systems is intended to enhance the resilient capacity of essential public health facilities and reduce the effects of earthquake ground motion [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that, although being inspired in the major international regulations, account for the local seismic effects, among other factors."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Properly links resilience to urban stability and health security.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "Resilient hospitals directly support sustainable development by minimizing disaster-related recovery costs.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section correctly attributes the insufficiency of global implementation and the specific retrofit steps for reinforced concrete buildings to the provided sources.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "the current implementation of this technology remains globally insufficient [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the current worldwide implementation of this technology is still insufficient."
+            },
+            {
+              "block": "2.4",
+              "claim": "Experts involved in the assessment of reinforced concrete vulnerability have reported on the specific implementation of the retrofit for existing buildings [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "reports on seismic vulnerability assessment, design and implementation issues related to the seismic retrofit of reinforced concrete buildings through base isolation."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies the core conclusion of Source 1 regarding regulatory divergence despite common technological applications.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Engineers have concluded that high differences persist among national requirements, even though the same base isolation technology is used globally [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is concluded that there are high differences among some of their requirements even though the technology used is the same."
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "This section accurately summarizes a specific case study application found in the cited literature, correctly linking the Italian experience to the Nepalese context.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Experience from retrofitting buildings damaged in the 2009 L\u2019Aquila earthquake in Italy was applied to the retrofit design of a building damaged by the 2015 Gorkha earthquake in Nepal, addressing site-specific seismic input and dynamic characterization [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Lessons learned from the Italian experience have been critically applied to the design of retrofit intervention of a building, designed according to the current Nepal set of codes and under completion at the time of the earthquake, damaged by the Gorkha 2015 earthquake."
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "The section correctly describes the mathematical relationship for the vibration period as used in structural dynamics.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "The fundamental governing law of the vibration period determines that it is proportional to the square root of the mass divided by the effective horizontal stiffness.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes the mechanical principles, regulatory variations, and retrofitting requirements discussed in the report, maintaining consistency with the abstract-only evidence provided for the sources.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Seismic isolation protects structures by shifting the natural vibration period away from the dominant periods of most earthquake ground motions.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Reducing earthquake ground motion effects is achieved by this design strategy, which uncouples the superstructure from the foundation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The base isolation design strategy uncouples the superstructure from the foundation, reducing the effects of earthquake ground motion."
+            },
+            {
+              "block": "5.0",
+              "claim": "While consistent principles drive these systems, it is concluded there remain differences among requirements within global standards though the technology is identical [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is concluded that there are high differences among some of their requirements even though the technology used is the same."
+            },
+            {
+              "block": "5.0",
+              "claim": "Promoting earthquake resistant construction depends on the development of international design codes that prioritize local seismic factors [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that, although being inspired in the major international regulations, account for the local seismic effects, among other factors."
+            },
+            {
+              "block": "5.1",
+              "claim": "In retrofit projects for damaged reinforced concrete buildings, design involves a damage survey, assessment of the building's original vulnerability, and intervention design to reduce vulnerability to a conventional level indicated by seismic standards [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The retrofitting interventions design of damaged buildings involves three aspects: the damage survey, the assessment of the vulnerability of building in its original structural configuration, the design of intervention needed to reduce the building vulnerability up to a conventional level, normally indicated by the seismic standards."
+            },
+            {
+              "block": "5.2",
+              "claim": "Although base isolation reduces storey shear and acceleration, it is associated with increases in time period, storey displacement, and storey drift [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In general, base isolation reduces storey shear and acceleration while simultaneously increasing time period, storey displacement, and storey drift, allowing rigid buildings to be more flexible by dispersing energy to the foundation."
+            },
+            {
+              "block": "5.2",
+              "claim": "In current practice, seismic isolation is focused principally on critical infrastructure such as public health facilities [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Currently, seismic isolation is focused principally on the critical infrastructure of public health, transportation, education, etc."
+            },
+            {
+              "block": "5.2",
+              "claim": "Future work using E-tabs software could facilitate more detailed time-history analysis and performance assessments of isolated structures [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents time-history Analysis and performance assessment analyses on a base isolated stepped building."
+            },
+            {
+              "block": "5.2",
+              "claim": "Designers must verify that structural response accelerations remain below ground motion acceleration levels [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The structural response accelerations are usually less than the ground motion acceleration."
+            },
+            {
+              "block": "5.2",
+              "claim": "Research into retrofitting damaged buildings emphasizes safeguarding human life and improving construction efficiency [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Topics related to conventional vs base isolation retrofitting strategies, structure\u2019s performance, safeguard of human life, construction efficiency and repairing cost are analyzed with reference to actual case study."
+            },
+            {
+              "block": "5.0",
+              "claim": "Reducing earthquake ground motion effects is achieved by this design strategy, which uncouples the superstructure from the foundation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The base isolation design strategy uncouples the superstructure from the foundation, reducing the effects of earthquake ground motion."
+            },
+            {
+              "block": "5.0",
+              "claim": "Promoting earthquake resistant construction depends on the development of international design codes that prioritize local seismic factors [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that... account for the local seismic effects"
+            },
+            {
+              "block": "5.1",
+              "claim": "In retrofit projects for damaged reinforced concrete buildings, design involves a damage survey, assessment of the building's original vulnerability, and intervention design",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "retrofitting interventions design of damaged buildings involves three aspects: the damage survey, the assessment of the vulnerability of building in its original structural configuration, the design of intervention"
+            },
+            {
+              "block": "5.2",
+              "claim": "Although base isolation reduces storey shear and acceleration, it is associated with increases in time period, storey displacement, and storey drift [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In general, base isolation reduces storey shear and acceleration while simultaneously increasing time period, storey displacement, and storey drift"
+            },
+            {
+              "block": "5.2",
+              "claim": "Designers must verify that structural response accelerations remain below ground motion acceleration levels [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The structural response accelerations are usually less than the ground motion acceleration."
+            },
+            {
+              "block": "5.2",
+              "claim": "Research into retrofitting damaged buildings emphasizes safeguarding human life and improving construction efficiency [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Topics related to... safeguard of human life, construction efficiency and repairing cost are analyzed"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Accurately defines the flexible-base system model and fundamental period formula using standard mechanical principles.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The mathematical framework models a base-isolated hospital as a flexible-base system, simplifying the structure to a rigid mass above a flexible interface.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "T = 2\u03c0\u221a(m/k(eff))",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies primary physical components and their functional role in reducing building response.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Primary components include the rigid upper structure and the isolation interface featuring lead rubber bearings.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "Provides standard structural engineering knowledge regarding the effects of base isolation on period elongation and force reduction.",
+          "claims": [
+            {
+              "block": "3.7",
+              "claim": "Base isolation mechanisms increase the structure's fundamental period and lateral displacement while reducing storeys shear and internal accelerations.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "Describes standard engineering workflow using E-tabs for dynamic analysis.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Engineers utilize software tools like E-tabs to perform dynamic time-history analysis on isolated prototypes.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "Consistent summary of the worked analysis performed in section 4.1.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "With a spectral acceleration coefficient of 0.12, the resulting base shear force is 5,886,000 N, yielding a shear ratio of 0.12.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Properly identifies SDOF model limitations and correlates general observations with cited literature.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Base isolation solutions are considered efficient alternatives for enhancing the resilient capacity of buildings [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Base isolation solutions are efficient alternatives for seismic protection of buildings and for enhancing resilient capacity."
+            },
+            {
+              "block": "4.9",
+              "claim": "General observations indicate that isolation reduces storey shear while increasing the vibration time period [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In general, base isolation reduces storey shear and acceleration while simultaneously increasing time period"
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "Correctly notes the challenge of horizontal displacement and variation in international codes as supported by Source 1.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "Comparative analysis of international regulations indicates that there are high differences among some code requirements even though the same base isolation technology is used [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is concluded that there are high differences among some of their requirements even though the technology used is the same."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly describes the mechanical operation and performs valid illustrative calculations for isolation period and base shear using the provided parameters.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The physical operation relies on lengthening the natural vibration period of the hospital building beyond the dominant periods of most earthquake ground motions.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.1",
+              "claim": "By introducing a flexible base, the system shifts the structural response into a range of lower spectral acceleration, dispersing energy to the foundations rather than the vertical load-bearing frame.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "Inputs: total structural mass m = 5000000 kg; effective horizontal stiffness kEff = 12500000 N/m; gravity g = 9.81 m/s\u00b2; attenuated spectral acceleration coeff SDa = 0.12; maximum allowable isolation period TLimit = 4 s; max allowable shear ratio VLimit = 0.15.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Isolation period: T = 2 \u00d7 3.14159 \u00d7 sqrt(m / kEff) = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Base shear force: Vb = SDa \u00d7 m \u00d7 g = 0.12 \u00d7 5000000 \u00d7 9.81 = 5886000 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Shear ratio: ratio = Vb / (m \u00d7 g) = 5886000 / (5000000 \u00d7 9.81) = 0.12.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Consistency checks satisfied: Period verification (T \u2264 TLimit); Shear ratio check (ratio \u2264 VLimit).",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "4.1 Operation of the Model",
+              "block": "4.3",
+              "category": "precision",
+              "severity": "minor",
+              "message": "Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result.",
+              "evidence": "T = 2 \u00d7 3.14159 \u00d7 sqrt(5000000 / 12500000) = 3.9738 s"
+            }
+          ]
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Survey on Major Worldwide Regulations on Seismic Base Isolation of Buildings",
+          "authors": [
+            "Lopez-Almansa",
+            "Piscal",
+            "Carrillo",
+            "Leiva-Maldonado",
+            "Moscoso"
+          ],
+          "year": 2022,
+          "doi": "10.1155/2022/6162698",
+          "url": "https://doi.org/10.1155/2022/6162698",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Base isolation solutions are efficient alternatives for seismic protection of buildings and for enhancing resilient capacity. Currently, seismic isolation is focused principally on the critical infrastructure of public health, transportation, education, etc. Despite these considerations, the current worldwide implementation of this technology is still insufficient. A crucial step to be taken into the promotion of any earthquake\u2010resistant construction technique is the development of design codes that, although being inspired in the major international regulations, account for the local seismic effects, among other factors. With the aim of assisting code developers, this work analyzes and compares the code requirements for seismic base isolation in Japan, China, Russia, Italy, USA, and Chile. Two prototype seismically isolated hospital buildings located in high and medium seismicity zones (Los Angeles and New Mexico, respectively) were analyzed and designed with the examined codes. It is concluded that there are high differences among some of their requirements even though the technology used is the same.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "BASE ISOLATION IN SEISMIC RETROFITTING OF R/C BUILDINGS",
+          "authors": [
+            "Dusi",
+            "Mezzi",
+            "Or"
+          ],
+          "year": 2016,
+          "doi": "10.14455/isec.res.2016.150",
+          "url": "https://doi.org/10.14455/isec.res.2016.150",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The paper, based on the authors\u2019 direct involvement in managing actual retrofitting design, reports on seismic vulnerability assessment, design and implementation issues related to the seismic retrofit of reinforced concrete buildings through base isolation. The retrofitting interventions design of damaged buildings involves three aspects: the damage survey, the assessment of the vulnerability of building in its original structural configuration, the design of intervention needed to reduce the building vulnerability up to a conventional level, normally indicated by the seismic standards. In the first part of the paper, the experience achieved in the retrofit of reinforced concrete buildings damaged by the Italian 2009 L\u2019Aquila earthquake is presented by referring to a typical intervention designed by the authors. Topics related to conventional vs base isolation retrofitting strategies, structure\u2019s performance, safeguard of human life, construction efficiency and repairing cost are analyzed with reference to actual case study. Lessons learned from the Italian experience have been critically applied to the design of retrofit intervention of a building, designed according to the current Nepal set of codes and under completion at the time of the earthquake, damaged by the Gorkha 2015 earthquake. In the second part of the paper activities carried out for the definition of a specific site seismic input, for the dynamic characterization of the building and for the design of the base isolation retrofit are presented.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Seismic Impact of LRB-based Base Isolation on Stepped Buildings",
+          "authors": [
+            "Sooraj Kumar"
+          ],
+          "year": 2022,
+          "doi": "10.22214/ijraset.2022.45336",
+          "url": "https://doi.org/10.22214/ijraset.2022.45336",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The base isolation design strategy uncouples the superstructure from the foundation, reducing the effects of earthquake ground motion. The structure is isolated from the ground motion by a flexible base. Installing base isolators in columns, the base shear values. The structural response accelerations are usually less than the ground motion acceleration. In general, base isolation reduces storey shear and acceleration while simultaneously increasing time period, storey displacement, and storey drift, allowing rigid buildings to be more flexible by dispersing energy to the foundation. The basic seismic isolation design provides a shielding technique, allowing the structure to function without harm even after significant earthquakes. The current study explores the seismic effects of a G+6 stepped building with an LRB isolator. An isolator with a lead rubber bearing was used. E-tabs is used to conduct the base isolation study and seismic analysis. The reaction of the structure, including time period, and Lateral shear force, was observed. This paper presents time-history Analysis and performance assessment analyses on a base isolated stepped building.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "beaa272a2b5f75a32e51decf9e9a8f22ed6ce59548b1cb0a6396fa2e9f23d25c",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h01-base-isolation-original.docx",
+    "sha256": "5f9d459f757d1650a106741c5347e1598a8fcbaa40aa7df0a6dc1ef8be83fbdd",
+    "bookmarks": 13,
+    "links": 35
+  }
+}

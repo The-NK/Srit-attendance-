@@ -2,6 +2,72 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 38 (continued) — expanded research and whole-paragraph repair (2026-12-29)
+
+No live generation is running. Nothing has been merged or deployed, and `main` is untouched. **The release is not accepted.** The requirement-by-requirement record is `docs/v15.1-traceability.md`.
+
+### Commit and checks
+
+- Application head `4b05a5b`. Commits in this continuation: `ca1397d`, `43f8112`, `7db8159`, `bcbb5de`, `95c59c7`, `75667ba`, `3036798`, `a3384c6`, `3852c8f`, `7ef28d8`, `4b05a5b`.
+- Offline regression: on `4b05a5b` (`regression41/`): unittest 164 OK, pytest 1215 passed and 63 subtests, frontend 11/11, offline PDF/DOCX 14/14, offline student tools passed.
+- CI was green on `ca1397d`. See pull request #3 for CI on the final commit.
+- Live student tools on `3852c8f` (06:20–06:22): 5/5. The assistant answered 18 J and 72 J and declined to invent an exam date. Both decks exported. The tidal deck overstates some points ("non-stochastic", "unmatched predictability"). Later commits touch only report repair.
+- Keys: the same 13, all valid at 13:06 UTC. No additional keys were visible on this VM.
+
+### Acceptance
+
+| Set | Audited | Accepted | Not accepted | Not re-verified |
+| --- | --- | --- | --- | --- |
+| Ten-case matrix | 0 | 0/10 | 0 | 10 |
+| Benchmark | 2 | 0/23 | b15, b12 | 21 |
+| Metamorphic | 0 | 0/5 | 0 | 5 |
+| Holdout | 3 | 0/10 | h01, h03, h07 | 7 |
+| **Total** | **5** | **0/48** | **5** | **43** |
+
+First attempts in this continuation: 0/1 benchmark and 0/3 holdout. Of 13 attempts, 5 exported and none was accepted.
+
+The earlier h01 acceptance is withdrawn. The current checks flag four copied sentences and an assured-safety claim in run116, and the repaired run123 is worse. The current checks find 358 blocking findings in 47 of 48 earlier exports (`milestone38/earlier-exports-scan-4b05a5b.json`). The one clean export, b12 (run46), was read in full and rejected: its sources are a breast-cancer narrative and a general theory chapter, it names no story, and it treats the Talkative Man's first-person stories as third-person narration. No earlier export can be reused.
+
+### Cases
+
+- **h01** (run123, 13 pages): calculations correct; distorted and empty literature sentences, repetition. See `scorecards-final.md`.
+- **b15** (run129, 8 pages, fill ≥ 88.9%): Benefits fixed. Objective has no aim, results precede Methodology, false feedback loop, weak citations, repetition.
+- **h03** (run130, 10 pages): official figures correct. Page 4 below 85% in two styles, padded uncited prose, overstatement. run132, with better sources, failed to fit page 5. Its draft (`milestone38/h03-run132-draft.txt`) reverses a transition and contradicts 44.8% withdrawals with "far outpace natural replenishment".
+- **h07** (run131, no export): the rebuilt model is sound (T = 630 kN, a = 0.0824 m, Mn = 289.1 kN·m). The unreviewed draft (`milestone38/h07-run131-draft.txt`) has 20 blocking findings and relies on three narrow abstracts.
+
+### What changed
+
+- `research_expansion.py` plans several queries, screens relevance and credibility, adds open full-text excerpts from allowlisted hosts and World Bank statistics, and rebuilds old drafts whose sources fail screening.
+- `paragraph_repair.py` checks copying, dangling references, section roles and coherence, spreads evidence across sections, and rewrites affected paragraphs whole with a fidelity check.
+- `analysis_validity.py` rejects misleading calculations and implausible assumed inputs, and re-examines objections that restate the same formula.
+- Also fixed: full text unreachable behind proxy DNS, unsupported unitless table values, surname and "n.d." citations, sentences split at "et al.", exact figures stripped because the writer omitted the citation, calculations placed before Methodology, and repeated failed balance attempts.
+- Tests: `tests/test_v15_paragraph_repair.py`, `tests/test_v15_research_expansion.py`. No threshold was lowered.
+
+### Open defects and blockers
+
+1. **Capable model capacity is exhausted.** `gemini-3-flash-preview` is daily-limited on all 13 keys until **08:00 UTC on 30 Dec 2026**. Other flash models mostly returned 503 or timed out. Flash-lite capacity remains, but 84% of successful calls went to flash-lite and every export was rejected. More runs on it were unlikely to help, so live generation stopped.
+2. **Repairs distort meaning.** Lexical support and the fidelity check, when served by flash-lite, pass reversed or empty sentences. Uncited filler and repetition persist.
+3. **Thin evidence for textbook topics.** For h07 the retrieved literature is mostly specialised variants.
+4. **Diagram semantics.** Nothing rejects a feedback loop that contradicts the method.
+5. The fixes in `a3384c6`–`4b05a5b` have not been exercised live.
+6. h01, h03 and h07 have shaped development. A claim about unseen topics needs fresh holdout cases.
+
+### Checkpoints and resume
+
+`C:\tmp\srit-v15\checkpoints\` holds the latest checkpoints, also committed for h01, h03, b15 and h07. Backups: `h03.run121.json`, `h03.run130.json`, `h07.run124.json`, `h07.run127.json` in `C:\tmp\srit-v15`. The signing secret is unchanged.
+
+After 08:00 UTC, or once new keys are available to the VM:
+
+1. Check out the latest `cursor/quote-support-fixtures-1b4e` and validate the keys without printing them.
+2. The saved h03, h07 and b15 drafts were written before the latest fixes. Move each checkpoint aside as a backup so that the body is generated again.
+3. Start at run133 with `h03-green-revolution`, then b15, h07 and h01. Continue to other cases only if these are accepted.
+
+```powershell
+New-Item -ItemType Directory -Force C:\tmp\srit-v15\run133 | Out-Null
+Copy-Item C:\tmp\srit-v15\run132\custom.json C:\tmp\srit-v15\run133\custom.json
+python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\run133 h03-green-revolution
+```
+
 ## Milestone 38 — facts repaired before page balance; h03 blocked on thin evidence (2026-12-29)
 
 Live calls are stopped. No generator is running. Nothing has been merged or deployed, and `main` is untouched. **The release is not accepted.**

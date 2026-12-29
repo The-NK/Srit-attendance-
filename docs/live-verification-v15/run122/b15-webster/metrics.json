@@ -1,0 +1,1724 @@
+{
+  "b15-webster-modern": {
+    "ok": true,
+    "pages": 8,
+    "warnings": [],
+    "fill": {
+      "2": 95.9,
+      "3": 92.9,
+      "4": 94.4,
+      "5": 93.4,
+      "6": 89.5,
+      "7": 89.5
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 28.51,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 95.92,
+        "band_coverage_pct": 75.14,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.89,
+        "band_coverage_pct": 76.43,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 94.42,
+        "band_coverage_pct": 77.23,
+        "largest_internal_gap_pt": 23.4
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.43,
+        "band_coverage_pct": 74.93,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 89.48,
+        "band_coverage_pct": 53.55,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 89.55,
+        "band_coverage_pct": 55.57,
+        "largest_internal_gap_pt": 24.8
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 36.88,
+        "largest_internal_gap_pt": 212.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "11 calculations or worked formulas were recomputed; 20 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "2 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.43,
+      "metrics": {
+        "pages": 8,
+        "ordinary_body_min_span_pct": 89.48,
+        "ordinary_body_avg_span_pct": 93.23,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.6",
+              "page": 6,
+              "section": "7.2 Benefits",
+              "block": "5.7",
+              "category": "missing analysis",
+              "severity": "major",
+              "message": "This section is headed as benefits but states no benefit. Explain specific advantages of the subject or of the analysis.",
+              "evidence": "Conducting traffic volume studies is necessary to determine the movement and categorization of vehicles at a specific location [2]. These data help determine how large vehicles or pedestrians affect the usual flow volume [2]."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "8. Challenges & Solutions",
+              "block": "6.0",
+              "category": "dangling reference",
+              "severity": "major",
+              "message": "\"A secondary challenge\" refers to something that was not introduced. Name the subject directly and make the paragraph self-contained.",
+              "evidence": "A secondary challenge involves the potential for oversaturation during unexpected surges; this can be addressed by integrating buffer green times or incorporating Bayesian optimization priors to refine the search space for signal settings."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.1",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: the sentence introduces a four-phase simulation into a section explicitly scoped to a two-phase analytical case study.",
+              "evidence": "Under microscopic simulation of a four-phase isolated intersection"
+            },
+            {
+              "sectionId": "s5.6",
+              "page": 6,
+              "section": "7.2 Benefits",
+              "block": "5.7",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "offRole: the paragraph describes requirements and data needs rather than the benefits of the method named in the heading.",
+              "evidence": "Conducting traffic volume studies is necessary"
+            }
+          ],
+          "rewrittenParagraphs": [
+            "4.1",
+            "5.7",
+            "6.0"
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The introduction correctly identifies the context and logic of signal timing using the provided citations.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Failure to implement reliable signal control often leads to increased accident rates, frequent driver confrontations, and significant delays, all of which impede the brisk and effective flow of traffic [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The increased traffic load at intersections has led to a rise in road accidents, confrontations, and congestion. Installing a reliable traffic signal control at the intersection can take care of these problems and guarantee a brisk and effective flow of traffic."
+            },
+            {
+              "block": "1.1",
+              "claim": "The Webster method is a logical approach to signal design [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Webster method is a logical approach to signal design."
+            },
+            {
+              "block": "1.2",
+              "claim": "By optimizing the cycle length, engineers can prevent the buildup of long queues while maintaining sufficient clearance intervals.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background accurately describes Webster's method and its integration into the cited Bayesian research.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Webster's method is established as a theoretical baseline for isolated intersection signal timing, specifically designed to minimize the total delay experienced by vehicles passing through the junction [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Built on a Gaussian process surrogate model and the Upper Confidence Bound (UCB) acquisition function, the proposed framework introduces a Webster-derived theoretical baseline to narrow the parameter search space, thus reducing invalid simulation iterations and improving optimization efficiency. A typical four-phase isolated intersection is taken as the research case, and verification is conducted via the Simulation of Urban MObility (SUMO) microscopic simulation platform. The results indicate that compared with the initial timing scheme, the optimized scheme reduces average vehicle delay by 42.8% and average travel time by 29.8%; compared with the classical Webster timing, it achieves a 21.8% reduction in average delay and a 13.7% reduction in average travel time, while the average number of vehicle stops remains stable at 0.77."
+            },
+            {
+              "block": "2.2",
+              "claim": "Although modern Bayesian methods can refine these timings to account for stochastic fluctuations, the classical Webster approach remains the standard starting point for engineers to establish a stable and predictable flow pattern [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results indicate that compared with the initial timing scheme, the optimized scheme reduces average vehicle delay by 42.8% and average travel time by 29.8%; compared with the classical Webster timing, it achieves a 21.8% reduction in average delay and a 13.7% reduction in average travel time, while the average number of vehicle stops remains stable at 0.77."
+            },
+            {
+              "block": "2.1",
+              "claim": "The critical flow ratio is defined as the sum of the ratios of actual flow to saturation flow for the most heavily loaded movement in each phase.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "The objectives align with the research question and standard Webster's method equations.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The primary computational objective of this case study is to determine the optimum cycle length (C\u2080) that minimizes the total delay for all vehicles approaching the junction.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.7",
+              "claim": "C\u2080 = (1.5 \u00d7 L + 5) / (1 - Y)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Accurately defines the intersection configuration and illustrative inputs from student notes.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This case study analyzes the signalization requirements of a standard four-arm urban intersection designed to operate under a two-phase control regime.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "To facilitate the analytical design, the study utilizes illustrative inputs where the critical flow ratios for Phase 1 and Phase 2 are established as 0.30 and 0.25, respectively.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "Additionally, a total lost time of 10 s per cycle is incorporated to account for clearance intervals and start-up delays.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "3.1",
+              "claim": "Unlike adaptive systems, this analysis focuses on a fixed-time plan derived from the peak traffic characteristics.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.3",
+              "claim": "Parameter | Constraint Description | Assigned Value",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.3",
+              "claim": "Flow Ratio Y1 | Critical demand/saturation ratio (P1) | 0.30",
+              "basis": "user-supplied",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately defines the study scope and summarizes the analytical results which align with the student notes and calculated analysis.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The evaluation focuses exclusively on a steady-state condition for a four-arm junction, utilizing the illustrative inputs where Y\u2081 is 0.30 and Y\u2082 is 0.25.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.0",
+              "claim": "the study confirms that the total critical flow ratio Y equals 0.55, which yields an optimum cycle length (C\u2080) of 44.444 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.1",
+              "claim": "Webster's method is a logical approach to signal design [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Webster method is a logical approach to signal design."
+            },
+            {
+              "block": "4.1",
+              "claim": "For this urban intersection, an efficient technical approach provides timing optimization [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The proposed method provides an efficient technical approach for signal timing optimization of isolated urban intersections."
+            },
+            {
+              "block": "4.1",
+              "claim": "Compared to a classical Webster scheme, a 21.8% reduction in average delay is achieved by optimized timing [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "compared with the classical Webster timing, it achieves a 21.8% reduction in average delay"
+            }
+          ],
+          "findings": []
+        },
+        "s5.6": {
+          "verdict": "pass",
+          "assessment": "The benefits section appropriately cites the impact of signal control on traffic flow and data categorization as described in Source 2.",
+          "claims": [
+            {
+              "block": "5.7",
+              "claim": "Installing a reliable traffic signal control at the intersection helps guarantee effective and brisk traffic movements [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Installing a reliable traffic signal control at the intersection can take care of these problems and guarantee a brisk and effective flow of traffic."
+            },
+            {
+              "block": "5.7",
+              "claim": "This implementation resolves existing problems by using data to generate Passenger Car Units to accurately determine the usual vehicle flow [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Installing a reliable traffic signal control at the intersection can take care of these problems and guarantee a brisk and effective flow of traffic. Traffic volume studies must be carried out to determine the number, movement, and categorization of vehicles at the designated place."
+            }
+          ],
+          "findings": []
+        },
+        "s6.2": {
+          "verdict": "pass",
+          "assessment": "The conclusion summarizes the findings and limitations in accordance with the planned objectives and sources.",
+          "claims": [
+            {
+              "block": "6.3",
+              "claim": "These plans must rely on the sampling interval of counts [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The length of the sampling interval depends on the type of count being taken."
+            },
+            {
+              "block": "6.3",
+              "claim": "By determining an optimum cycle length of 44.44 s and apportioning effective green times proportionally, the design achieves a necessary balance between capacity and demand.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Correctly executes the Webster method calculations using the illustrative inputs defined in the study scope.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Inputs: critical flow ratio for phase 1 Y1 = 0.3; critical flow ratio for phase 2 Y2 = 0.25; total lost time per cycle L = 10 s; Webster multiplier k1 = 1.5; Webster additive constant k2 = 5 s.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Optimum cycle length: C0 = (k1 \u00d7 L + k2) / (1 - Y) = (1.5 \u00d7 10 + 5) / (1 - 0.55) = 44.444 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Effective green time phase 1: g1 = Gtot \u00d7 (Y1 / Y) = 34.444 \u00d7 (0.3 / 0.55) = 18.788 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Effective green time phase 2: g2 = Gtot \u00d7 (Y2 / Y) = 34.4444 \u00d7 (0.25 / 0.55) = 15.657 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Consistency checks satisfied: green split sum.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The methodology section accurately describes the sequential steps of the analytical signal design process.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The analytical design begins by summing the critical flow ratios across both signal phases to establish the total intersection demand ratio, denoted as Y = Y1 + Y2.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "For the illustrative two-phase junction, the assumed critical flow ratios are Y1 = 0.30 and Y2 = 0.25, yielding Y = 0.55.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "The optimum cycle length is computed using the Webster parameters k1 = 1.5 and k2 = 5 s to maintain dimensional consistency across the numerator.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "C0 = (k1 \u00d7 L + k2) / (1 - Y)",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Sequential workflow for calculating Webster optimum cycle length and green splits.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.4": {
+          "verdict": "pass",
+          "assessment": "The results section correctly applies the Webster formula to the illustrative inputs provided in the student notes.",
+          "claims": [
+            {
+              "block": "5.5",
+              "claim": "Substituting the illustrative inputs yields an optimum cycle length of C0 = (1.5 \u00d7 10 + 5) / (1 - 0.55) = 44.444 s.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Challenges are accurately identified relative to the deterministic limitations of the Webster method mentioned in the methodology.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "This deterministic framework cannot represent the transient phenomena of queue spillback because it relies on stationary flow.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Bayesian optimization embedded with Webster priors for isolated intersection signal timing",
+          "authors": [
+            "Lan",
+            "Tan"
+          ],
+          "year": 2026,
+          "doi": "10.1117/12.3137087",
+          "url": "https://doi.org/10.1117/12.3137087",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "To address the low sample efficiency of traditional simulation-driven signal timing optimization and the limited adaptability of classical analytical models to stochastic dynamic traffic flow, this paper proposes a Bayesian optimization (BO) signal timing model embedded with Webster priors. Built on a Gaussian process surrogate model and the Upper Confidence Bound (UCB) acquisition function, the proposed framework introduces a Webster-derived theoretical baseline to narrow the parameter search space, thus reducing invalid simulation iterations and improving optimization efficiency. A typical four-phase isolated intersection is taken as the research case, and verification is conducted via the Simulation of Urban MObility (SUMO) microscopic simulation platform. The results indicate that compared with the initial timing scheme, the optimized scheme reduces average vehicle delay by 42.8% and average travel time by 29.8%; compared with the classical Webster timing, it achieves a 21.8% reduction in average delay and a 13.7% reduction in average travel time, while the average number of vehicle stops remains stable at 0.77. The BO model exhibits a staircase convergence pattern, with the optimal delay stabilizing at 31.3 s after 81 iterations out of 100 total simulations, demonstrating significantly higher sample efficiency than traditional heuristic algorithms. The proposed method provides an efficient technical approach for signal timing optimization of isolated urban intersections.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Design of traffic signal at Puthuppally junction using webster method",
+          "authors": [
+            "Nair",
+            "Raju"
+          ],
+          "year": 2024,
+          "doi": "10.1063/5.0193957",
+          "url": "https://doi.org/10.1063/5.0193957",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The increased traffic load at intersections has led to a rise in road accidents, confrontations, and congestion. Installing a reliable traffic signal control at the intersection can take care of these problems and guarantee a brisk and effective flow of traffic. Traffic volume studies must be carried out to determine the number, movement, and categorization of vehicles at the designated place. These data are used to determine the usual traffic flow on the road and how large cars or pedestrians affect that volume. The length of the sampling interval depends on the type of count being taken. A manual count at intervals of 15 minutes could be used to get data on traffic volume. The data obtained is used to generate Passenger Car Units (PCUs). The Webster method is a logical approach to signal design.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "a64d629c02eb157fef087edbd5134fb6d1240439e117d81ca8bc34924126952c",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b15-webster-modern.docx",
+    "sha256": "057005d24e4258785ec5c078ef9ff19d760abaeab429a82bd5c465f4c3fa58a1",
+    "bookmarks": 8,
+    "links": 2
+  },
+  "b15-webster-classic": {
+    "ok": true,
+    "pages": 8,
+    "warnings": [],
+    "fill": {
+      "2": 95.2,
+      "3": 92.2,
+      "4": 95.7,
+      "5": 92.7,
+      "6": 88.9,
+      "7": 88.9
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 40.45,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 95.19,
+        "band_coverage_pct": 73.22,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.22,
+        "band_coverage_pct": 74.49,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 95.73,
+        "band_coverage_pct": 69.59,
+        "largest_internal_gap_pt": 34.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.74,
+        "band_coverage_pct": 73.01,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 88.86,
+        "band_coverage_pct": 48.29,
+        "largest_internal_gap_pt": 36.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 88.93,
+        "band_coverage_pct": 53.97,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 35.75,
+        "largest_internal_gap_pt": 228.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "11 calculations or worked formulas were recomputed; 20 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "2 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.43,
+      "metrics": {
+        "pages": 8,
+        "ordinary_body_min_span_pct": 88.86,
+        "ordinary_body_avg_span_pct": 92.95,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.6",
+              "page": 6,
+              "section": "7.2 Benefits",
+              "block": "5.7",
+              "category": "missing analysis",
+              "severity": "major",
+              "message": "This section is headed as benefits but states no benefit. Explain specific advantages of the subject or of the analysis.",
+              "evidence": "Conducting traffic volume studies is necessary to determine the movement and categorization of vehicles at a specific location [2]. These data help determine how large vehicles or pedestrians affect the usual flow volume [2]."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "8. Challenges & Solutions",
+              "block": "6.0",
+              "category": "dangling reference",
+              "severity": "major",
+              "message": "\"A secondary challenge\" refers to something that was not introduced. Name the subject directly and make the paragraph self-contained.",
+              "evidence": "A secondary challenge involves the potential for oversaturation during unexpected surges; this can be addressed by integrating buffer green times or incorporating Bayesian optimization priors to refine the search space for signal settings."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.1",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: the sentence introduces a four-phase simulation into a section explicitly scoped to a two-phase analytical case study.",
+              "evidence": "Under microscopic simulation of a four-phase isolated intersection"
+            },
+            {
+              "sectionId": "s5.6",
+              "page": 6,
+              "section": "7.2 Benefits",
+              "block": "5.7",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "offRole: the paragraph describes requirements and data needs rather than the benefits of the method named in the heading.",
+              "evidence": "Conducting traffic volume studies is necessary"
+            }
+          ],
+          "rewrittenParagraphs": [
+            "4.1",
+            "5.7",
+            "6.0"
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The introduction correctly identifies the context and logic of signal timing using the provided citations.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Failure to implement reliable signal control often leads to increased accident rates, frequent driver confrontations, and significant delays, all of which impede the brisk and effective flow of traffic [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The increased traffic load at intersections has led to a rise in road accidents, confrontations, and congestion. Installing a reliable traffic signal control at the intersection can take care of these problems and guarantee a brisk and effective flow of traffic."
+            },
+            {
+              "block": "1.1",
+              "claim": "The Webster method is a logical approach to signal design [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Webster method is a logical approach to signal design."
+            },
+            {
+              "block": "1.2",
+              "claim": "By optimizing the cycle length, engineers can prevent the buildup of long queues while maintaining sufficient clearance intervals.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background accurately describes Webster's method and its integration into the cited Bayesian research.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Webster's method is established as a theoretical baseline for isolated intersection signal timing, specifically designed to minimize the total delay experienced by vehicles passing through the junction [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Built on a Gaussian process surrogate model and the Upper Confidence Bound (UCB) acquisition function, the proposed framework introduces a Webster-derived theoretical baseline to narrow the parameter search space, thus reducing invalid simulation iterations and improving optimization efficiency. A typical four-phase isolated intersection is taken as the research case, and verification is conducted via the Simulation of Urban MObility (SUMO) microscopic simulation platform. The results indicate that compared with the initial timing scheme, the optimized scheme reduces average vehicle delay by 42.8% and average travel time by 29.8%; compared with the classical Webster timing, it achieves a 21.8% reduction in average delay and a 13.7% reduction in average travel time, while the average number of vehicle stops remains stable at 0.77."
+            },
+            {
+              "block": "2.2",
+              "claim": "Although modern Bayesian methods can refine these timings to account for stochastic fluctuations, the classical Webster approach remains the standard starting point for engineers to establish a stable and predictable flow pattern [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results indicate that compared with the initial timing scheme, the optimized scheme reduces average vehicle delay by 42.8% and average travel time by 29.8%; compared with the classical Webster timing, it achieves a 21.8% reduction in average delay and a 13.7% reduction in average travel time, while the average number of vehicle stops remains stable at 0.77."
+            },
+            {
+              "block": "2.1",
+              "claim": "The critical flow ratio is defined as the sum of the ratios of actual flow to saturation flow for the most heavily loaded movement in each phase.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "The objectives align with the research question and standard Webster's method equations.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The primary computational objective of this case study is to determine the optimum cycle length (C\u2080) that minimizes the total delay for all vehicles approaching the junction.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.7",
+              "claim": "C\u2080 = (1.5 \u00d7 L + 5) / (1 - Y)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Accurately defines the intersection configuration and illustrative inputs from student notes.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This case study analyzes the signalization requirements of a standard four-arm urban intersection designed to operate under a two-phase control regime.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "To facilitate the analytical design, the study utilizes illustrative inputs where the critical flow ratios for Phase 1 and Phase 2 are established as 0.30 and 0.25, respectively.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "Additionally, a total lost time of 10 s per cycle is incorporated to account for clearance intervals and start-up delays.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "3.1",
+              "claim": "Unlike adaptive systems, this analysis focuses on a fixed-time plan derived from the peak traffic characteristics.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.3",
+              "claim": "Parameter | Constraint Description | Assigned Value",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.3",
+              "claim": "Flow Ratio Y1 | Critical demand/saturation ratio (P1) | 0.30",
+              "basis": "user-supplied",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately defines the study scope and summarizes the analytical results which align with the student notes and calculated analysis.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The evaluation focuses exclusively on a steady-state condition for a four-arm junction, utilizing the illustrative inputs where Y\u2081 is 0.30 and Y\u2082 is 0.25.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.0",
+              "claim": "the study confirms that the total critical flow ratio Y equals 0.55, which yields an optimum cycle length (C\u2080) of 44.444 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.1",
+              "claim": "Webster's method is a logical approach to signal design [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Webster method is a logical approach to signal design."
+            },
+            {
+              "block": "4.1",
+              "claim": "For this urban intersection, an efficient technical approach provides timing optimization [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The proposed method provides an efficient technical approach for signal timing optimization of isolated urban intersections."
+            },
+            {
+              "block": "4.1",
+              "claim": "Compared to a classical Webster scheme, a 21.8% reduction in average delay is achieved by optimized timing [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "compared with the classical Webster timing, it achieves a 21.8% reduction in average delay"
+            }
+          ],
+          "findings": []
+        },
+        "s5.6": {
+          "verdict": "pass",
+          "assessment": "The benefits section appropriately cites the impact of signal control on traffic flow and data categorization as described in Source 2.",
+          "claims": [
+            {
+              "block": "5.7",
+              "claim": "Installing a reliable traffic signal control at the intersection helps guarantee effective and brisk traffic movements [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Installing a reliable traffic signal control at the intersection can take care of these problems and guarantee a brisk and effective flow of traffic."
+            },
+            {
+              "block": "5.7",
+              "claim": "This implementation resolves existing problems by using data to generate Passenger Car Units to accurately determine the usual vehicle flow [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Installing a reliable traffic signal control at the intersection can take care of these problems and guarantee a brisk and effective flow of traffic. Traffic volume studies must be carried out to determine the number, movement, and categorization of vehicles at the designated place."
+            }
+          ],
+          "findings": []
+        },
+        "s6.2": {
+          "verdict": "pass",
+          "assessment": "The conclusion summarizes the findings and limitations in accordance with the planned objectives and sources.",
+          "claims": [
+            {
+              "block": "6.3",
+              "claim": "These plans must rely on the sampling interval of counts [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The length of the sampling interval depends on the type of count being taken."
+            },
+            {
+              "block": "6.3",
+              "claim": "By determining an optimum cycle length of 44.44 s and apportioning effective green times proportionally, the design achieves a necessary balance between capacity and demand.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Correctly executes the Webster method calculations using the illustrative inputs defined in the study scope.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Inputs: critical flow ratio for phase 1 Y1 = 0.3; critical flow ratio for phase 2 Y2 = 0.25; total lost time per cycle L = 10 s; Webster multiplier k1 = 1.5; Webster additive constant k2 = 5 s.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Optimum cycle length: C0 = (k1 \u00d7 L + k2) / (1 - Y) = (1.5 \u00d7 10 + 5) / (1 - 0.55) = 44.444 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Effective green time phase 1: g1 = Gtot \u00d7 (Y1 / Y) = 34.444 \u00d7 (0.3 / 0.55) = 18.788 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Effective green time phase 2: g2 = Gtot \u00d7 (Y2 / Y) = 34.4444 \u00d7 (0.25 / 0.55) = 15.657 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Consistency checks satisfied: green split sum.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The methodology section accurately describes the sequential steps of the analytical signal design process.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The analytical design begins by summing the critical flow ratios across both signal phases to establish the total intersection demand ratio, denoted as Y = Y1 + Y2.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "For the illustrative two-phase junction, the assumed critical flow ratios are Y1 = 0.30 and Y2 = 0.25, yielding Y = 0.55.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "The optimum cycle length is computed using the Webster parameters k1 = 1.5 and k2 = 5 s to maintain dimensional consistency across the numerator.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "C0 = (k1 \u00d7 L + k2) / (1 - Y)",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Sequential workflow for calculating Webster optimum cycle length and green splits.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.4": {
+          "verdict": "pass",
+          "assessment": "The results section correctly applies the Webster formula to the illustrative inputs provided in the student notes.",
+          "claims": [
+            {
+              "block": "5.5",
+              "claim": "Substituting the illustrative inputs yields an optimum cycle length of C0 = (1.5 \u00d7 10 + 5) / (1 - 0.55) = 44.444 s.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Challenges are accurately identified relative to the deterministic limitations of the Webster method mentioned in the methodology.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "This deterministic framework cannot represent the transient phenomena of queue spillback because it relies on stationary flow.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Bayesian optimization embedded with Webster priors for isolated intersection signal timing",
+          "authors": [
+            "Lan",
+            "Tan"
+          ],
+          "year": 2026,
+          "doi": "10.1117/12.3137087",
+          "url": "https://doi.org/10.1117/12.3137087",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "To address the low sample efficiency of traditional simulation-driven signal timing optimization and the limited adaptability of classical analytical models to stochastic dynamic traffic flow, this paper proposes a Bayesian optimization (BO) signal timing model embedded with Webster priors. Built on a Gaussian process surrogate model and the Upper Confidence Bound (UCB) acquisition function, the proposed framework introduces a Webster-derived theoretical baseline to narrow the parameter search space, thus reducing invalid simulation iterations and improving optimization efficiency. A typical four-phase isolated intersection is taken as the research case, and verification is conducted via the Simulation of Urban MObility (SUMO) microscopic simulation platform. The results indicate that compared with the initial timing scheme, the optimized scheme reduces average vehicle delay by 42.8% and average travel time by 29.8%; compared with the classical Webster timing, it achieves a 21.8% reduction in average delay and a 13.7% reduction in average travel time, while the average number of vehicle stops remains stable at 0.77. The BO model exhibits a staircase convergence pattern, with the optimal delay stabilizing at 31.3 s after 81 iterations out of 100 total simulations, demonstrating significantly higher sample efficiency than traditional heuristic algorithms. The proposed method provides an efficient technical approach for signal timing optimization of isolated urban intersections.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Design of traffic signal at Puthuppally junction using webster method",
+          "authors": [
+            "Nair",
+            "Raju"
+          ],
+          "year": 2024,
+          "doi": "10.1063/5.0193957",
+          "url": "https://doi.org/10.1063/5.0193957",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The increased traffic load at intersections has led to a rise in road accidents, confrontations, and congestion. Installing a reliable traffic signal control at the intersection can take care of these problems and guarantee a brisk and effective flow of traffic. Traffic volume studies must be carried out to determine the number, movement, and categorization of vehicles at the designated place. These data are used to determine the usual traffic flow on the road and how large cars or pedestrians affect that volume. The length of the sampling interval depends on the type of count being taken. A manual count at intervals of 15 minutes could be used to get data on traffic volume. The data obtained is used to generate Passenger Car Units (PCUs). The Webster method is a logical approach to signal design.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "a64d629c02eb157fef087edbd5134fb6d1240439e117d81ca8bc34924126952c",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b15-webster-classic.docx",
+    "sha256": "b2999502dbe645e7be0e04569ca92cca6935be28a755d0ec7345a0b81483dcdf",
+    "bookmarks": 8,
+    "links": 2
+  },
+  "b15-webster-original": {
+    "ok": true,
+    "pages": 8,
+    "warnings": [],
+    "fill": {
+      "2": 96.8,
+      "3": 90.9,
+      "4": 94.4,
+      "5": 91.4,
+      "6": 87.5,
+      "7": 87.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 24.77,
+        "largest_internal_gap_pt": 239.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 96.85,
+        "band_coverage_pct": 74.66,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 90.88,
+        "band_coverage_pct": 74.36,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 94.39,
+        "band_coverage_pct": 69.45,
+        "largest_internal_gap_pt": 25.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.41,
+        "band_coverage_pct": 72.88,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 87.52,
+        "band_coverage_pct": 48.15,
+        "largest_internal_gap_pt": 36.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 87.59,
+        "band_coverage_pct": 53.84,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 35.64,
+        "largest_internal_gap_pt": 244.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "11 calculations or worked formulas were recomputed; 20 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "2 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.43,
+      "metrics": {
+        "pages": 8,
+        "ordinary_body_min_span_pct": 87.52,
+        "ordinary_body_avg_span_pct": 92.21,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 36.5,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.6",
+              "page": 6,
+              "section": "7.2 Benefits",
+              "block": "5.7",
+              "category": "missing analysis",
+              "severity": "major",
+              "message": "This section is headed as benefits but states no benefit. Explain specific advantages of the subject or of the analysis.",
+              "evidence": "Conducting traffic volume studies is necessary to determine the movement and categorization of vehicles at a specific location [2]. These data help determine how large vehicles or pedestrians affect the usual flow volume [2]."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "8. Challenges & Solutions",
+              "block": "6.0",
+              "category": "dangling reference",
+              "severity": "major",
+              "message": "\"A secondary challenge\" refers to something that was not introduced. Name the subject directly and make the paragraph self-contained.",
+              "evidence": "A secondary challenge involves the potential for oversaturation during unexpected surges; this can be addressed by integrating buffer green times or incorporating Bayesian optimization priors to refine the search space for signal settings."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.1",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: the sentence introduces a four-phase simulation into a section explicitly scoped to a two-phase analytical case study.",
+              "evidence": "Under microscopic simulation of a four-phase isolated intersection"
+            },
+            {
+              "sectionId": "s5.6",
+              "page": 6,
+              "section": "7.2 Benefits",
+              "block": "5.7",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "offRole: the paragraph describes requirements and data needs rather than the benefits of the method named in the heading.",
+              "evidence": "Conducting traffic volume studies is necessary"
+            }
+          ],
+          "rewrittenParagraphs": [
+            "4.1",
+            "5.7",
+            "6.0"
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The introduction correctly identifies the context and logic of signal timing using the provided citations.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Failure to implement reliable signal control often leads to increased accident rates, frequent driver confrontations, and significant delays, all of which impede the brisk and effective flow of traffic [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The increased traffic load at intersections has led to a rise in road accidents, confrontations, and congestion. Installing a reliable traffic signal control at the intersection can take care of these problems and guarantee a brisk and effective flow of traffic."
+            },
+            {
+              "block": "1.1",
+              "claim": "The Webster method is a logical approach to signal design [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Webster method is a logical approach to signal design."
+            },
+            {
+              "block": "1.2",
+              "claim": "By optimizing the cycle length, engineers can prevent the buildup of long queues while maintaining sufficient clearance intervals.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background accurately describes Webster's method and its integration into the cited Bayesian research.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Webster's method is established as a theoretical baseline for isolated intersection signal timing, specifically designed to minimize the total delay experienced by vehicles passing through the junction [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Built on a Gaussian process surrogate model and the Upper Confidence Bound (UCB) acquisition function, the proposed framework introduces a Webster-derived theoretical baseline to narrow the parameter search space, thus reducing invalid simulation iterations and improving optimization efficiency. A typical four-phase isolated intersection is taken as the research case, and verification is conducted via the Simulation of Urban MObility (SUMO) microscopic simulation platform. The results indicate that compared with the initial timing scheme, the optimized scheme reduces average vehicle delay by 42.8% and average travel time by 29.8%; compared with the classical Webster timing, it achieves a 21.8% reduction in average delay and a 13.7% reduction in average travel time, while the average number of vehicle stops remains stable at 0.77."
+            },
+            {
+              "block": "2.2",
+              "claim": "Although modern Bayesian methods can refine these timings to account for stochastic fluctuations, the classical Webster approach remains the standard starting point for engineers to establish a stable and predictable flow pattern [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The results indicate that compared with the initial timing scheme, the optimized scheme reduces average vehicle delay by 42.8% and average travel time by 29.8%; compared with the classical Webster timing, it achieves a 21.8% reduction in average delay and a 13.7% reduction in average travel time, while the average number of vehicle stops remains stable at 0.77."
+            },
+            {
+              "block": "2.1",
+              "claim": "The critical flow ratio is defined as the sum of the ratios of actual flow to saturation flow for the most heavily loaded movement in each phase.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "The objectives align with the research question and standard Webster's method equations.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The primary computational objective of this case study is to determine the optimum cycle length (C\u2080) that minimizes the total delay for all vehicles approaching the junction.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.7",
+              "claim": "C\u2080 = (1.5 \u00d7 L + 5) / (1 - Y)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Accurately defines the intersection configuration and illustrative inputs from student notes.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This case study analyzes the signalization requirements of a standard four-arm urban intersection designed to operate under a two-phase control regime.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "To facilitate the analytical design, the study utilizes illustrative inputs where the critical flow ratios for Phase 1 and Phase 2 are established as 0.30 and 0.25, respectively.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "Additionally, a total lost time of 10 s per cycle is incorporated to account for clearance intervals and start-up delays.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "3.1",
+              "claim": "Unlike adaptive systems, this analysis focuses on a fixed-time plan derived from the peak traffic characteristics.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.3",
+              "claim": "Parameter | Constraint Description | Assigned Value",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.3",
+              "claim": "Flow Ratio Y1 | Critical demand/saturation ratio (P1) | 0.30",
+              "basis": "user-supplied",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately defines the study scope and summarizes the analytical results which align with the student notes and calculated analysis.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The evaluation focuses exclusively on a steady-state condition for a four-arm junction, utilizing the illustrative inputs where Y\u2081 is 0.30 and Y\u2082 is 0.25.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.0",
+              "claim": "the study confirms that the total critical flow ratio Y equals 0.55, which yields an optimum cycle length (C\u2080) of 44.444 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.1",
+              "claim": "Webster's method is a logical approach to signal design [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Webster method is a logical approach to signal design."
+            },
+            {
+              "block": "4.1",
+              "claim": "For this urban intersection, an efficient technical approach provides timing optimization [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The proposed method provides an efficient technical approach for signal timing optimization of isolated urban intersections."
+            },
+            {
+              "block": "4.1",
+              "claim": "Compared to a classical Webster scheme, a 21.8% reduction in average delay is achieved by optimized timing [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "compared with the classical Webster timing, it achieves a 21.8% reduction in average delay"
+            }
+          ],
+          "findings": []
+        },
+        "s5.6": {
+          "verdict": "pass",
+          "assessment": "The benefits section appropriately cites the impact of signal control on traffic flow and data categorization as described in Source 2.",
+          "claims": [
+            {
+              "block": "5.7",
+              "claim": "Installing a reliable traffic signal control at the intersection helps guarantee effective and brisk traffic movements [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Installing a reliable traffic signal control at the intersection can take care of these problems and guarantee a brisk and effective flow of traffic."
+            },
+            {
+              "block": "5.7",
+              "claim": "This implementation resolves existing problems by using data to generate Passenger Car Units to accurately determine the usual vehicle flow [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Installing a reliable traffic signal control at the intersection can take care of these problems and guarantee a brisk and effective flow of traffic. Traffic volume studies must be carried out to determine the number, movement, and categorization of vehicles at the designated place."
+            }
+          ],
+          "findings": []
+        },
+        "s6.2": {
+          "verdict": "pass",
+          "assessment": "The conclusion summarizes the findings and limitations in accordance with the planned objectives and sources.",
+          "claims": [
+            {
+              "block": "6.3",
+              "claim": "These plans must rely on the sampling interval of counts [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The length of the sampling interval depends on the type of count being taken."
+            },
+            {
+              "block": "6.3",
+              "claim": "By determining an optimum cycle length of 44.44 s and apportioning effective green times proportionally, the design achieves a necessary balance between capacity and demand.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Correctly executes the Webster method calculations using the illustrative inputs defined in the study scope.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Inputs: critical flow ratio for phase 1 Y1 = 0.3; critical flow ratio for phase 2 Y2 = 0.25; total lost time per cycle L = 10 s; Webster multiplier k1 = 1.5; Webster additive constant k2 = 5 s.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Optimum cycle length: C0 = (k1 \u00d7 L + k2) / (1 - Y) = (1.5 \u00d7 10 + 5) / (1 - 0.55) = 44.444 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Effective green time phase 1: g1 = Gtot \u00d7 (Y1 / Y) = 34.444 \u00d7 (0.3 / 0.55) = 18.788 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Effective green time phase 2: g2 = Gtot \u00d7 (Y2 / Y) = 34.4444 \u00d7 (0.25 / 0.55) = 15.657 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Consistency checks satisfied: green split sum.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The methodology section accurately describes the sequential steps of the analytical signal design process.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The analytical design begins by summing the critical flow ratios across both signal phases to establish the total intersection demand ratio, denoted as Y = Y1 + Y2.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "For the illustrative two-phase junction, the assumed critical flow ratios are Y1 = 0.30 and Y2 = 0.25, yielding Y = 0.55.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "The optimum cycle length is computed using the Webster parameters k1 = 1.5 and k2 = 5 s to maintain dimensional consistency across the numerator.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "C0 = (k1 \u00d7 L + k2) / (1 - Y)",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Sequential workflow for calculating Webster optimum cycle length and green splits.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.4": {
+          "verdict": "pass",
+          "assessment": "The results section correctly applies the Webster formula to the illustrative inputs provided in the student notes.",
+          "claims": [
+            {
+              "block": "5.5",
+              "claim": "Substituting the illustrative inputs yields an optimum cycle length of C0 = (1.5 \u00d7 10 + 5) / (1 - 0.55) = 44.444 s.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Challenges are accurately identified relative to the deterministic limitations of the Webster method mentioned in the methodology.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "This deterministic framework cannot represent the transient phenomena of queue spillback because it relies on stationary flow.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Bayesian optimization embedded with Webster priors for isolated intersection signal timing",
+          "authors": [
+            "Lan",
+            "Tan"
+          ],
+          "year": 2026,
+          "doi": "10.1117/12.3137087",
+          "url": "https://doi.org/10.1117/12.3137087",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "To address the low sample efficiency of traditional simulation-driven signal timing optimization and the limited adaptability of classical analytical models to stochastic dynamic traffic flow, this paper proposes a Bayesian optimization (BO) signal timing model embedded with Webster priors. Built on a Gaussian process surrogate model and the Upper Confidence Bound (UCB) acquisition function, the proposed framework introduces a Webster-derived theoretical baseline to narrow the parameter search space, thus reducing invalid simulation iterations and improving optimization efficiency. A typical four-phase isolated intersection is taken as the research case, and verification is conducted via the Simulation of Urban MObility (SUMO) microscopic simulation platform. The results indicate that compared with the initial timing scheme, the optimized scheme reduces average vehicle delay by 42.8% and average travel time by 29.8%; compared with the classical Webster timing, it achieves a 21.8% reduction in average delay and a 13.7% reduction in average travel time, while the average number of vehicle stops remains stable at 0.77. The BO model exhibits a staircase convergence pattern, with the optimal delay stabilizing at 31.3 s after 81 iterations out of 100 total simulations, demonstrating significantly higher sample efficiency than traditional heuristic algorithms. The proposed method provides an efficient technical approach for signal timing optimization of isolated urban intersections.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Design of traffic signal at Puthuppally junction using webster method",
+          "authors": [
+            "Nair",
+            "Raju"
+          ],
+          "year": 2024,
+          "doi": "10.1063/5.0193957",
+          "url": "https://doi.org/10.1063/5.0193957",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The increased traffic load at intersections has led to a rise in road accidents, confrontations, and congestion. Installing a reliable traffic signal control at the intersection can take care of these problems and guarantee a brisk and effective flow of traffic. Traffic volume studies must be carried out to determine the number, movement, and categorization of vehicles at the designated place. These data are used to determine the usual traffic flow on the road and how large cars or pedestrians affect that volume. The length of the sampling interval depends on the type of count being taken. A manual count at intervals of 15 minutes could be used to get data on traffic volume. The data obtained is used to generate Passenger Car Units (PCUs). The Webster method is a logical approach to signal design.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "a64d629c02eb157fef087edbd5134fb6d1240439e117d81ca8bc34924126952c",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b15-webster-original.docx",
+    "sha256": "e669b56cf916ff69a1e6a8ef559d7b98c98e0b031c781b82d5b815768aa7a1ac",
+    "bookmarks": 8,
+    "links": 2
+  }
+}

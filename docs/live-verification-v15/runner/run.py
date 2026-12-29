@@ -41,6 +41,33 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 from scripts import verify_assignment_pdfs as v
 from portal import ai_provider
 
+# Remember daily-quota pauses (fingerprints only) so later runs do not probe exhausted keys again.
+import re as _re
+from portal import gemini_router as _gr
+_pauses = Path(r"C:\tmp\srit-v15\daily-pauses.json")
+def _load_pauses():
+    try:
+        return json.loads(_pauses.read_text())
+    except (OSError, ValueError):
+        return {}
+def _apply_pauses():
+    for k, until in _load_pauses().items():
+        model, fp = k.split("|")
+        left = until - time.time()
+        if left > 0:
+            ai_provider.router.key_cooldown[(model, fp)] = time.monotonic() + left
+            ai_provider.router.key_reason[(model, fp)] = _gr.DAILY_QUOTA
+_apply_pauses()
+_orig_pause = ai_provider.router.pause_key
+def _pause(model, key, response, single_gateway=True):
+    wait = _orig_pause(model, key, response, single_gateway)
+    if _gr.failure_kind(response) == _gr.DAILY_QUOTA:
+        state = _load_pauses()
+        state[f"{model}|{_gr.fingerprint(key)}"] = time.time() + wait
+        _pauses.write_text(json.dumps(state))
+    return wait
+ai_provider.router.pause_key = _pause
+
 original_post_gemini = ai_provider._post_gemini_generate
 async def traced_gemini(client, base_url, model, api_key, body):
     started = time.time()

@@ -6661,6 +6661,1210 @@
     }
    },
    "keyPauses": []
+  },
+  "run121": {
+   "commit": "ca1397d2fef7aebafc6377e1b4341460b099a6b2",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T05:34:55-0800",
+   "cases": [
+    {
+     "case": "h03-green-revolution",
+     "http": 503,
+     "seconds": 572.69,
+     "failure": "The report did not pass independent academic review. Your work is saved for recovery. Page 4, Objectives: Reference [1] is listed but never cited. Keep this paragraph's content and add one sentence stating a relevant finding from the passag"
+    }
+   ],
+   "reviewRetries": {
+    "h03-green-revolution": 10
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text 503": 1,
+     "gemini-3-flash-preview text 503": 1,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-3.8-flash text 200": 1,
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3-flash-preview text 200": 2,
+     "gemini-3.5-flash text 503": 1,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3-flash-preview text 200": 2,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 200": 3
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3-flash-preview text 200": 1,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 200": 3
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3-flash-preview text 200": 4,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.1-flash-lite text 200": 4,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3-flash-preview text 200": 3,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.8-flash text CancelledError": 1,
+     "gemini-3.5-flash text 503": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.5-flash-lite text 200": 3,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-2.5-flash text 404": 1,
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 2,
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3-flash-preview text 200": 3,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.8-flash text CancelledError": 1,
+     "gemini-3.5-flash-lite text 200": 2,
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3-flash-preview text 200": 2,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.5-flash text 503": 1,
+     "gemini-3.1-flash-lite text 200": 3
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 200": 4
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3-flash-preview text 200": 4,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 200": 3
+    }
+   },
+   "keyPauses": [
+    {
+     "keySha256_8": "c5f4a248",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66226
+    },
+    {
+     "keySha256_8": "21841c72",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66226
+    },
+    {
+     "keySha256_8": "686771b9",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66186
+    },
+    {
+     "keySha256_8": "09161122",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66186
+    },
+    {
+     "keySha256_8": "5b17f241",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66142
+    },
+    {
+     "keySha256_8": "e2dd7393",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66142
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66136
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66127
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66126
+    },
+    {
+     "keySha256_8": "72313d9e",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66108
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66108
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66104
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66092
+    }
+   ]
+  },
+  "run122": {
+   "commit": "ca1397d2fef7aebafc6377e1b4341460b099a6b2",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T05:34:55-0800",
+   "cases": [
+    {
+     "case": "b15-webster",
+     "http": 200,
+     "seconds": 107.69,
+     "failure": ""
+    },
+    {
+     "case": "h07-rc-beam",
+     "http": 200,
+     "seconds": 239.49,
+     "failure": ""
+    }
+   ],
+   "reviewRetries": {
+    "h07-rc-beam": 4
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3-flash-preview text 200": 8,
+     "gemini-3-flash-preview text 429": 2,
+     "gemini-3.1-flash-lite text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-3.8-flash text 200": 2,
+     "gemini-3-flash-preview text 200": 2,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-2.5-flash text 404": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3-flash-preview text 200": 3,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.8-flash text 200": 1,
+     "gemini-3-flash-preview text 200": 1,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-helium text 503": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.8-flash text ReadTimeout": 2,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3-flash-preview text 200": 1,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.5-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3-flash-preview text 200": 1,
+     "gemini-3-flash-preview text 429": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3-flash-preview text 200": 1,
+     "gemini-3-flash-preview text 429": 1
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3-flash-preview text 200": 1,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.5-flash text ReadTimeout": 2,
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.5-flash text 200": 1
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3-flash-preview text 200": 1,
+     "gemini-3-flash-preview text 429": 1,
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-helium text 503": 1
+    }
+   },
+   "keyPauses": [
+    {
+     "keySha256_8": "5b17f241",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66220
+    },
+    {
+     "keySha256_8": "e2dd7393",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66214
+    },
+    {
+     "keySha256_8": "686771b9",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66212
+    },
+    {
+     "keySha256_8": "09161122",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66210
+    },
+    {
+     "keySha256_8": "dcc3aa10",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66206
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66206
+    },
+    {
+     "keySha256_8": "54840101",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66205
+    },
+    {
+     "keySha256_8": "72313d9e",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66192
+    },
+    {
+     "keySha256_8": "c5f4a248",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66171
+    },
+    {
+     "keySha256_8": "21841c72",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66171
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3-flash-preview",
+     "seconds": 40
+    },
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66156
+    },
+    {
+     "keySha256_8": "05680534",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66156
+    },
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66016
+    }
+   ]
+  },
+  "run123": {
+   "commit": "ca1397d2fef7aebafc6377e1b4341460b099a6b2",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T05:34:55-0800",
+   "cases": [
+    {
+     "case": "h01-base-isolation",
+     "http": 200,
+     "seconds": 109.25,
+     "failure": ""
+    }
+   ],
+   "reviewRetries": {
+    "h01-base-isolation": 4
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text 503": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-3.8-flash text 200": 1,
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3-flash-preview text 429": 1
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3-flash-preview text 429": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3-flash-preview text 200": 4,
+     "gemini-3-flash-preview text 429": 1
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3-flash-preview text 200": 2,
+     "gemini-3-flash-preview text 429": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3-flash-preview text 200": 1,
+     "gemini-3-flash-preview text 429": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3-flash-preview text 200": 3,
+     "gemini-3-flash-preview text 429": 1
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3-flash-preview text 200": 1
+    }
+   },
+   "keyPauses": [
+    {
+     "keySha256_8": "c5f4a248",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66262
+    },
+    {
+     "keySha256_8": "3783a7f1",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66236
+    },
+    {
+     "keySha256_8": "21841c72",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66208
+    },
+    {
+     "keySha256_8": "5b17f241",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66202
+    },
+    {
+     "keySha256_8": "e2dd7393",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66202
+    },
+    {
+     "keySha256_8": "686771b9",
+     "model": "gemini-3-flash-preview",
+     "seconds": 66196
+    }
+   ]
+  },
+  "run124": {
+   "commit": "43f81122e9ffb4bbad1a1ff2f438e2ae7596d9a8",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T05:43:07-0800",
+   "cases": [
+    {
+     "case": "h07-rc-beam",
+     "http": 503,
+     "seconds": 187.9,
+     "failure": "The generated report did not pass verification. Your completed research is saved. Operation and Analysis: remove generated faculty details, signatures or approval statements. Retry to continue from your saved work."
+    }
+   ],
+   "reviewRetries": {},
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.5-flash text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.1-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-2.5-flash text 404": 1,
+     "gemini-3.5-flash text 503": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3.1-flash-lite text 200": 1
+    }
+   },
+   "keyPauses": []
+  },
+  "run125": {
+   "commit": "43f81122e9ffb4bbad1a1ff2f438e2ae7596d9a8",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T05:43:07-0800",
+   "cases": [
+    {
+     "case": "b15-webster",
+     "http": 503,
+     "seconds": 528.43,
+     "failure": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, 7.1 Results: These numerical results are not present in source [1]; attributing specific calculated results to a literature source is a major erro"
+    }
+   ],
+   "reviewRetries": {
+    "b15-webster": 4
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text ReadTimeout": 2,
+     "gemini-3.1-flash-lite text 200": 4
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-3.8-flash text 429": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 200": 4
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3.1-flash-lite text 200": 4,
+     "gemini-3.5-flash-lite text 200": 2,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3.1-flash-lite text 200": 5,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-2.5-flash text 404": 1,
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.8-flash text ReadTimeout": 2,
+     "gemini-3.5-flash-lite text 200": 3,
+     "gemini-3.1-flash-lite text 200": 4,
+     "gemini-3.1-flash-lite text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-3.1-flash-lite text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-3.5-flash text 503": 1
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.5-flash text ReadTimeout": 1,
+     "gemini-helium text 503": 1,
+     "gemini-3.1-flash-lite text 200": 3
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 200": 4
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 200": 4
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.5-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3.5-flash text 200": 1,
+     "gemini-3.5-flash text ReadTimeout": 1,
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 2,
+     "gemini-3.1-flash-lite text 200": 2
+    }
+   },
+   "keyPauses": [
+    {
+     "keySha256_8": "5ee8d98a",
+     "model": "gemini-3.8-flash",
+     "seconds": 65786
+    }
+   ]
+  },
+  "run126": {
+   "commit": "7db815960cf348f3749b23c07f49540ab50f11cb",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T05:47:42-0800",
+   "cases": [
+    {
+     "case": "h03-green-revolution",
+     "http": 503,
+     "seconds": 749.98,
+     "failure": "Independent academic review timed out. Your work is saved; retry to continue."
+    }
+   ],
+   "reviewRetries": {
+    "h03-green-revolution": 1
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text 429": 1,
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 503": 2
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.5-flash text ReadTimeout": 2,
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.5-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.5-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 2,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text CancelledError": 1,
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.1-flash-lite text ReadTimeout": 2,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-helium text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-2.5-flash text 404": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.8-flash text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.1-flash-lite text 200": 4,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.5-flash text 503": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3.1-flash-lite text 200": 4,
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3.1-flash-lite text 200": 4,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text CancelledError": 1
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 200": 4
+    }
+   },
+   "keyPauses": [
+    {
+     "keySha256_8": "044cc0f0",
+     "model": "gemini-helium",
+     "seconds": 65525
+    }
+   ]
+  },
+  "run127": {
+   "commit": "7db815960cf348f3749b23c07f49540ab50f11cb",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T05:47:42-0800",
+   "cases": [
+    {
+     "case": "h07-rc-beam",
+     "http": 503,
+     "seconds": 725.18,
+     "failure": "The report did not pass independent academic review. Your work is saved for recovery. Page 16, 4.1 Operation of Model: overclaim: The statement claims a confirmed finding of the specific design's safety margin while variedCases is false. Re"
+    }
+   ],
+   "reviewRetries": {
+    "h07-rc-beam": 3
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 4,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-2.5-flash text 404": 1,
+     "gemini-3.5-flash text 503": 1,
+     "gemini-3.1-flash-lite text 200": 6
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3.1-flash-lite text 200": 4,
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.5-flash text 503": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3.1-flash-lite text 200": 5,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3.1-flash-lite text 200": 5,
+     "gemini-3.5-flash text 200": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-helium text 503": 1,
+     "gemini-3.1-flash-lite text 200": 5,
+     "gemini-helium text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.5-flash text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 6,
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.1-flash-lite text 200": 5,
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3.1-flash-lite text 200": 5,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3.1-flash-lite text 200": 4,
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3.1-flash-lite text 200": 5,
+     "gemini-3.5-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3.1-flash-lite text 200": 4,
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3.1-flash-lite text 200": 4,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    }
+   },
+   "keyPauses": []
+  },
+  "run128": {
+   "commit": "bcbb5de10c5bef24648edd668af1cbd0a241810d",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T05:52:50-0800",
+   "cases": [
+    {
+     "case": "b15-webster",
+     "http": 503,
+     "seconds": 214.75,
+     "failure": "Academic planning could not be verified. Your completed research is saved; retry to continue. The analysis is scientifically misleading: Webster's optimum cycle length formula is C = (1.5L + 5) / (1 - Y), where L is the total lost time per "
+    }
+   ],
+   "reviewRetries": {},
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3.5-flash text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.5-flash-lite text 200": 2,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3.5-flash text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-2.5-flash text 404": 1,
+     "gemini-helium text 503": 1
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-helium text 200": 1,
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3.5-flash-lite text 200": 1
+    }
+   },
+   "keyPauses": []
+  },
+  "run129": {
+   "commit": "95c59c7fb91cb21761d9ed35cf388b274fc749bc",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T05:59:03-0800",
+   "cases": [
+    {
+     "case": "b15-webster",
+     "http": 200,
+     "seconds": 649.99,
+     "failure": ""
+    }
+   ],
+   "reviewRetries": {
+    "b15-webster": 1
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-3.5-flash-lite text 503": 2,
+     "gemini-3.5-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 3,
+     "gemini-3.5-flash text CancelledError": 1,
+     "gemini-3.1-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3.1-flash-lite text ReadTimeout": 2,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 200": 3
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-3.5-flash-lite text 200": 3
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.1-flash-lite text 503": 1,
+     "gemini-3.5-flash-lite text 200": 2,
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 2,
+     "gemini-3.5-flash-lite text 503": 2,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.5-flash text 503": 1,
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 4,
+     "gemini-3.5-flash text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-2.5-flash text 404": 1,
+     "gemini-3.5-flash-lite text 200": 5
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 503": 2,
+     "gemini-3.5-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.5-flash-lite text 200": 2,
+     "gemini-helium text 503": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3.1-flash-lite text 200": 5,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.8-flash text ReadTimeout": 1
+    }
+   },
+   "keyPauses": []
+  },
+  "run130": {
+   "commit": "95c59c7fb91cb21761d9ed35cf388b274fc749bc",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T06:02:28-0800",
+   "cases": [
+    {
+     "case": "h03-green-revolution",
+     "http": 200,
+     "seconds": 550.86,
+     "failure": ""
+    }
+   ],
+   "reviewRetries": {
+    "h03-green-revolution": 1
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-3.5-flash-lite text 200": 2,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-2.5-flash text 404": 1,
+     "gemini-3.5-flash text 200": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.1-flash-lite text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.5-flash text 200": 1,
+     "gemini-3.5-flash text 503": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.5-flash text 200": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.5-flash text ReadTimeout": 2,
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.1-flash-lite text CancelledError": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3.5-flash text 503": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3.1-flash-lite text CancelledError": 1,
+     "gemini-helium text 503": 1,
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3.5-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3.5-flash text 200": 1,
+     "gemini-3.5-flash text 503": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    }
+   },
+   "keyPauses": []
+  },
+  "run131": {
+   "commit": "75667bae396b9a388de3a95e9bb5a6b53d38c36b",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T06:06:16-0800",
+   "cases": [
+    {
+     "case": "h07-rc-beam",
+     "http": 503,
+     "seconds": 547.97,
+     "failure": "Independent academic review is incomplete. Your work is saved; retry to continue. Gemini models are temporarily unavailable. The next retry window opens in 10 seconds. Retry to continue from your saved work."
+    }
+   ],
+   "reviewRetries": {
+    "h07-rc-beam": 3
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-helium text 503": 2,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.5-flash text 503": 1
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.5-flash text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.5-flash text 200": 1,
+     "gemini-3.5-flash text 503": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.1-flash-lite text 200": 3
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-2.5-flash text 404": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-helium text 503": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.1-flash-lite text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3.8-flash text ReadTimeout": 2,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-helium text 503": 1
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.5-flash text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.5-flash text 200": 1
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.5-flash text 200": 1
+    }
+   },
+   "keyPauses": []
+  },
+  "run132": {
+   "commit": "3036798ead7dde9d58e6c84c451fda90adff81f5",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T06:14:01-0800",
+   "cases": [
+    {
+     "case": "h03-green-revolution",
+     "http": 503,
+     "seconds": 551.54,
+     "failure": "The corrected report could not be fitted to its pages. Your work is saved; retry to continue. Quality check failed (modern): Page 5: sparse or imbalanced body (span 77.2%, bands 44.8%, internal gap 25 pt). Retry to continue from your saved "
+    }
+   ],
+   "reviewRetries": {
+    "h03-green-revolution": 1
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.5-flash-lite text 200": 3
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-3.5-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-3.1-flash-lite text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-helium text 200": 2,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-3.5-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.5-flash text CancelledError": 1,
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-3.1-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.1-flash-lite text 503": 1,
+     "gemini-helium text 200": 1,
+     "gemini-helium text 503": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-2.5-flash text 404": 1,
+     "gemini-helium text 200": 1,
+     "gemini-3.1-flash-lite text 503": 1,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-helium text 200": 1,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3.1-flash-lite text 200": 2,
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.5-flash text ReadTimeout": 1,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3.1-flash-lite text 200": 3,
+     "gemini-3.5-flash-lite text 200": 2,
+     "gemini-3.5-flash text ReadTimeout": 1
+    }
+   },
+   "keyPauses": []
   }
  }
 }

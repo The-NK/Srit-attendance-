@@ -1,0 +1,3 @@
+{
+  "h07-rc-beam": "HTTP 503: {\"detail\": \"Independent academic review is incomplete. Your work is saved; retry to continue. Gemini models are temporarily unavailable. The next retry window opens in 10 seconds. Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"Independent academic review is incomplete. Your work is saved; retry to continue. Gemini models are temporarily unavailable. The next retry window opens in 10 seconds.\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"1ee0d8e6eaaf\"}}"
+}

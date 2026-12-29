@@ -1,0 +1,577 @@
+{
+  "h01-base-isolation": {
+    "status": 200,
+    "seconds": 109.24,
+    "revision": {
+      "commit": "ca1397d2fef7aebafc6377e1b4341460b099a6b2",
+      "workingTreeDirty": false,
+      "workingTreeChangesSha256": null,
+      "started": "2026-12-29T05:34:55-0800"
+    },
+    "title": "Seismic Base Isolation for Hospital Buildings",
+    "pagination": {
+      "requestedPages": 13,
+      "exhibitPages": 0,
+      "totalPages": 13,
+      "policy": "The requested page count is the total length of the PDF."
+    },
+    "reviewStatus": "passed",
+    "reviewedSections": 20,
+    "totalSections": 20,
+    "findings": [
+      {
+        "sectionId": "s4.0",
+        "page": 12,
+        "section": "4.1 Operation of the Model",
+        "block": "4.3",
+        "category": "precision",
+        "severity": "minor",
+        "message": "Calculation is correct, but using pi to 5 decimal places is slightly inconsistent with the 4 decimal result.",
+        "evidence": "T = 2 × 3.14159 × sqrt(5000000 / 12500000) = 3.9738 s"
+      }
+    ],
+    "styles": {
+      "classic": {
+        "pdf": "h01-base-isolation-classic.pdf",
+        "sha256": "550e1b3c50877fca35c8aaf198f8b8df825e5ba0597b495931dc123569c69ada",
+        "scores": {
+          "academic_presentation": 6.3,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": 9.5,
+          "technical_depth": 6.3,
+          "research_and_references": 9.5
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 80,
+            "body": false,
+            "verticalFill": 96.11,
+            "bandCoverage": 40.71,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 237,
+            "body": false,
+            "verticalFill": 77.36,
+            "bandCoverage": 46.09,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 95,
+            "body": false,
+            "verticalFill": 92.84,
+            "bandCoverage": 23.15,
+            "vectorDrawings": 9,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 44,
+            "body": false,
+            "verticalFill": 92.29,
+            "bandCoverage": 18.15,
+            "vectorDrawings": 8,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 261,
+            "body": false,
+            "verticalFill": 93.4,
+            "bandCoverage": 36.86,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 267,
+            "body": false,
+            "verticalFill": 81.06,
+            "bandCoverage": 41.78,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 132,
+            "body": false,
+            "verticalFill": 97.52,
+            "bandCoverage": 66.39,
+            "vectorDrawings": 47,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 80,
+            "body": false,
+            "verticalFill": 51.49,
+            "bandCoverage": 30.06,
+            "vectorDrawings": 26,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 227,
+            "body": true,
+            "verticalFill": 91.91,
+            "bandCoverage": 55.27,
+            "vectorDrawings": 17,
+            "issues": []
+          },
+          {
+            "page": 10,
+            "words": 227,
+            "body": true,
+            "verticalFill": 92.79,
+            "bandCoverage": 59.01,
+            "vectorDrawings": 20,
+            "issues": []
+          },
+          {
+            "page": 11,
+            "words": 240,
+            "body": true,
+            "verticalFill": 94.59,
+            "bandCoverage": 67.4,
+            "vectorDrawings": 20,
+            "issues": []
+          },
+          {
+            "page": 12,
+            "words": 484,
+            "body": true,
+            "verticalFill": 97.57,
+            "bandCoverage": 72.88,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 13,
+            "words": 318,
+            "body": true,
+            "verticalFill": 92.41,
+            "bandCoverage": 53.97,
+            "vectorDrawings": 5,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "h01-base-isolation-classic.docx",
+          "sha256": "14ca10b7b365ef4d93c6e3176a44d7842146dc3fc73b21c929601fd50a602459",
+          "editableParagraphs": 119,
+          "editableTables": 9,
+          "reportParagraphs": 29,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "modern": {
+        "pdf": "h01-base-isolation-modern.pdf",
+        "sha256": "7537e1d658d73f1ac4efae7c3c3dc71ee3f180e42e2910dfa62dcaf92e7e7ac5",
+        "scores": {
+          "academic_presentation": 6.3,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": 9.5,
+          "technical_depth": 6.3,
+          "research_and_references": 9.5
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 80,
+            "body": false,
+            "verticalFill": 94.77,
+            "bandCoverage": 36.03,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 251,
+            "body": false,
+            "verticalFill": 68.29,
+            "bandCoverage": 42.06,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 109,
+            "body": false,
+            "verticalFill": 91.3,
+            "bandCoverage": 23.9,
+            "vectorDrawings": 7,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 58,
+            "body": false,
+            "verticalFill": 90.74,
+            "bandCoverage": 18.82,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 275,
+            "body": false,
+            "verticalFill": 91.86,
+            "bandCoverage": 38.0,
+            "vectorDrawings": 4,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 281,
+            "body": false,
+            "verticalFill": 81.55,
+            "bandCoverage": 43.18,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 146,
+            "body": false,
+            "verticalFill": 95.64,
+            "bandCoverage": 67.31,
+            "vectorDrawings": 42,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 94,
+            "body": false,
+            "verticalFill": 51.49,
+            "bandCoverage": 31.25,
+            "vectorDrawings": 17,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 240,
+            "body": true,
+            "verticalFill": 92.32,
+            "bandCoverage": 58.15,
+            "vectorDrawings": 14,
+            "issues": []
+          },
+          {
+            "page": 10,
+            "words": 240,
+            "body": true,
+            "verticalFill": 91.29,
+            "bandCoverage": 61.95,
+            "vectorDrawings": 17,
+            "issues": []
+          },
+          {
+            "page": 11,
+            "words": 253,
+            "body": true,
+            "verticalFill": 94.82,
+            "bandCoverage": 71.73,
+            "vectorDrawings": 17,
+            "issues": []
+          },
+          {
+            "page": 12,
+            "words": 497,
+            "body": true,
+            "verticalFill": 93.92,
+            "bandCoverage": 70.19,
+            "vectorDrawings": 11,
+            "issues": []
+          },
+          {
+            "page": 13,
+            "words": 332,
+            "body": true,
+            "verticalFill": 93.07,
+            "bandCoverage": 55.37,
+            "vectorDrawings": 3,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "h01-base-isolation-modern.docx",
+          "sha256": "e5c391cea64e8a521da99dcecc84e0ccd2c73034384ed1fc1e511df28123ff2c",
+          "editableParagraphs": 121,
+          "editableTables": 9,
+          "reportParagraphs": 29,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "original": {
+        "pdf": "h01-base-isolation-original.pdf",
+        "sha256": "5f9d459f757d1650a106741c5347e1598a8fcbaa40aa7df0a6dc1ef8be83fbdd",
+        "scores": {
+          "academic_presentation": 6.3,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": 9.5,
+          "technical_depth": 6.3,
+          "research_and_references": 9.5
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 78,
+            "body": false,
+            "verticalFill": 97.75,
+            "bandCoverage": 35.18,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 237,
+            "body": false,
+            "verticalFill": 76.02,
+            "bandCoverage": 45.95,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 91,
+            "body": false,
+            "verticalFill": 95.15,
+            "bandCoverage": 25.35,
+            "vectorDrawings": 2,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 36,
+            "body": false,
+            "verticalFill": 51.52,
+            "bandCoverage": 14.3,
+            "vectorDrawings": 1,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 261,
+            "body": false,
+            "verticalFill": 93.99,
+            "bandCoverage": 36.93,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 267,
+            "body": false,
+            "verticalFill": 79.72,
+            "bandCoverage": 41.64,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 132,
+            "body": false,
+            "verticalFill": 95.51,
+            "bandCoverage": 48.08,
+            "vectorDrawings": 31,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 80,
+            "body": false,
+            "verticalFill": 50.16,
+            "bandCoverage": 29.92,
+            "vectorDrawings": 20,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 226,
+            "body": true,
+            "verticalFill": 90.57,
+            "bandCoverage": 55.14,
+            "vectorDrawings": 13,
+            "issues": []
+          },
+          {
+            "page": 10,
+            "words": 226,
+            "body": true,
+            "verticalFill": 91.46,
+            "bandCoverage": 58.88,
+            "vectorDrawings": 16,
+            "issues": []
+          },
+          {
+            "page": 11,
+            "words": 239,
+            "body": true,
+            "verticalFill": 96.89,
+            "bandCoverage": 69.73,
+            "vectorDrawings": 17,
+            "issues": []
+          },
+          {
+            "page": 12,
+            "words": 483,
+            "body": true,
+            "verticalFill": 96.3,
+            "bandCoverage": 70.27,
+            "vectorDrawings": 14,
+            "issues": []
+          },
+          {
+            "page": 13,
+            "words": 318,
+            "body": true,
+            "verticalFill": 91.07,
+            "bandCoverage": 53.85,
+            "vectorDrawings": 0,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "h01-base-isolation-original.docx",
+          "sha256": "99708d52342f305eebc4db1df1650883f7aab1ec5a7b5190136876a5b4f7d66e",
+          "editableParagraphs": 119,
+          "editableTables": 9,
+          "reportParagraphs": 29,
+          "paragraphsNotMatchedExactly": []
+        }
+      }
+    },
+    "currentChecks": {
+      "status": "completed",
+      "findings": [
+        {
+          "sectionId": "s2.0",
+          "page": 10,
+          "section": "2.1 Literature survey",
+          "block": "2.1",
+          "category": "borrowed voice",
+          "severity": "major",
+          "message": "A cited sentence speaks of the cited author's work as 'this study' or 'the proposed method'. Attribute it to the researchers who did it.",
+          "evidence": "For code developers, this study analyzes requirements in Russia, Japan, and other nations [1]."
+        },
+        {
+          "sectionId": "s2.0",
+          "page": 10,
+          "section": "2.1 Literature survey",
+          "block": "2.1",
+          "category": "dangling reference",
+          "severity": "major",
+          "message": "'respectively' pairs two lists, but only one is stated. Remove it.",
+          "evidence": "Analysts used these standards to design seismically isolated prototype buildings for medium seismicity and high-risk zones, respectively [1]."
+        }
+      ]
+    }
+  }
+}

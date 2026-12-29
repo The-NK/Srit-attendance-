@@ -1,0 +1,3 @@
+{
+  "h03-green-revolution": "HTTP 503: {\"detail\": \"Independent academic review timed out. Your work is saved; retry to continue.\", \"error\": {\"category\": \"retryable\", \"code\": \"HTTP_503\", \"message\": \"Independent academic review timed out. Your work is saved; retry to continue.\", \"nextAction\": \"Wait a moment and retry.\", \"retryable\": true, \"reference\": \"04efd2d44718\"}}"
+}

@@ -1,6 +1,36 @@
 # Scorecards
 
-## Milestone 38 — fresh exports (2026-12-29)
+## Milestone 38 continuation — latest exports (2026-12-29)
+
+### Automated scores
+
+| Case | Run | Pages | Pres. | Typo. | Pages | Diag. | Num. | Depth | Refs | Min fill | In 88–95% | Below 85% | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| h01-base-isolation | run123 | 13 | 9.3 | 9.5 | 9.5 | 9.0 | 9.5 | 9.3 | 9.5 | 90.6% | 12/15 | 0 | requires-review |
+| b15-webster | run129 | 8 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.5 | 9.5 | 88.9% | 17/18 | 0 | requires-review |
+| h03-green-revolution | run130 | 10 | 9.5 | 9.5 | 9.5 | 9.0 | — | 9.5 | 9.5 | 83.3% | 13/21 | 2 | requires-review |
+| **Lowest** | | | 9.3 | 9.5 | 9.5 | 9.0 | 9.5 | 9.3 | 9.5 | | | | |
+| **Mean** | | | 9.43 | 9.50 | 9.50 | 9.00 | 9.50 | 9.43 | 9.50 | | | | |
+
+### Independent assessment
+
+Scores are the auditor's judgement from reading each export against its source passages and recomputing its results. They are not produced by `scorecard.py`.
+
+| Case | Pres. | Typo. | Pages | Diag. | Num. | Depth | Refs | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| h01-base-isolation (run123) | 6 | 9 | 9 | 7 | 8 | 6 | 5 | Not accepted |
+| b15-webster (run129) | 6 | 9 | 9 | 5 | 9 | 6 | 5 | Not accepted |
+| h03-green-revolution (run130) | 5 | 9 | 7 | 7 | 9 | 5 | 5 | Not accepted |
+
+**h01.** T = 3.9738 s and Vb = 5.886 MN are correct, but the ratio step only returns the assumed 0.12. Repairs distorted the literature: "this study analyzes requirements in Russia, Japan, and other nations" speaks in the cited authors' voice, "respectively" has nothing to pair with, and source [2]'s sentence says nothing specific. The code-differences finding appears four times, and the conclusion is a list of unrelated cited sentences. The structural diagram is labelled "Flow".
+
+**b15.** C = 44.444 s, g1 = 18.788 s and g2 = 15.657 s are correct. The Objective section lists inputs and states no objective. Results appear under Scope, before Methodology. The diagram and caption describe a closed loop for a fixed-time method. Cited sentences are empty or garbled ("demonstrate how Webster-based methods compare against other … schemes"). The steady-state limitation is repeated in most sections, and the report contrasts Webster timing with "legacy static timing" although it is itself fixed-time.
+
+**h03.** The World Bank figures match the retrieved series. Page 4 is 84.6% in Classic and 83.3% in Original. Most prose is uncited general commentary. "Consistently outperformed" goes beyond the source, which reports a slowdown after 1985–86. The source's error "emergency of … suicides" is carried over, and the Applications paragraph turns one study's motivation into the report's position.
+
+The automated scores gave 9.5 for references on all three and 9.0–9.5 for depth and diagrams. h07's latest attempt (run131) produced no export.
+
+## Milestone 38 — earlier exports of this milestone (superseded)
 
 | Case | Run | Pages | Pres. | Typo. | Pages | Diag. | Num. | Depth | Refs | Min fill | In 88–95% | Below 85% | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
