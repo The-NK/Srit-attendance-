@@ -2447,6 +2447,8 @@ def repair_uncites_source_quantity(original, replacement, sources):
 
 def repair_keeps_rejected_figure(text, tokens):
     blob = text if isinstance(text, str) else json.dumps(text, ensure_ascii=False)
+    # A citation marker is not the rejected measurement. "[3]" must not keep the figure 3.
+    blob = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", " ", blob)
     return [
         token for token in tokens
         if re.search(rf"(?<![\d.]){re.escape(str(token))}(?![\d])", blob)

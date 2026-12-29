@@ -191,6 +191,16 @@ def test_a_repair_that_keeps_a_rejected_figure_is_not_accepted():
     assert independent_review.repair_keeps_rejected_figure(
         "Brazil harvested 2.99 million tonnes of coffee in 2019 [1].", tokens,
     ) == []
+    canal_tokens = independent_review.rejected_figure_tokens([
+        dict(stated=3, sentence="Night closure reduced seepage by 3 millimetres on the lined reaches [3]."),
+    ])
+    assert canal_tokens == ["3"]
+    assert independent_review.repair_keeps_rejected_figure(
+        "Night closure reduced seepage by 3 millimetres on the lined reaches [3].", canal_tokens,
+    ) == ["3"]
+    assert independent_review.repair_keeps_rejected_figure(
+        "Night closure reduced seepage on the lined reaches [3].", canal_tokens,
+    ) == []
 
 
 def test_repair_prompt_prefers_the_established_figure_over_a_conflicting_passage():
