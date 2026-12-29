@@ -461,3 +461,11 @@ def test_findings_in_author_voice_remain_available():
     assert len(wide) == 2 and len(review.source_material({}, src, widen="figures")) == 3
     src["1"]["url"] = "https://doi.org/10.5281/zenodo.1"
     assert len(review.source_material({}, src, widen="figures")) == 2
+
+
+def test_withdrawing_a_sentence_leaves_no_author_fragment():
+    bad = "Okafor et al. (2019) proved that every harbour in the region silted up within one winter."
+    text = "Tidal currents carry sand along the coast and deposit it where the flow slows near the harbour mouth. " + bad
+    kept, gone = review.withdraw_unrepaired(text, [dict(category="unsupported claim", message="x", evidence=bad)], {})
+    assert gone == [bad] and "Okafor" not in kept
+    assert len(pr.sentences("This was shown by Okafor et al. Later work disagreed.")) == 2

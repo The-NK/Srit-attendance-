@@ -3569,7 +3569,8 @@ def _whole_sentences(text):
     """Sentences of new text, without splitting after a personal initial."""
     out = []
     for part in sentences(text):
-        if out and re.search(r"(?:^|[\s.])[A-Z]\.$", out[-1]):
+        if out and (re.search(r"(?:^|[\s.])[A-Z]\.$|\b(?:e\.g|i\.e|vs|cf)\.$", out[-1])
+                    or re.search(r"\bet al\.$", out[-1]) and re.match(r"[(a-z\[]", part)):
             out[-1] += " " + part
         else:
             out.append(part)
@@ -3605,7 +3606,7 @@ def _flagged_sentence(text, finding):
     proof = _norm(finding.get("evidence")).strip(" .")
     if len(proof) < 12:
         return ""
-    hits = [s for s in sentences(text) if proof in _norm(s)]
+    hits = [s for s in paragraph_repair.sentences(text) if proof in _norm(s)]
     return hits[0] if len(hits) == 1 else ""
 
 
@@ -3627,6 +3628,7 @@ def _removable(finding):
 
 def withdraw_unrepaired(text, findings, sources):
     """Remove sentences whose defect a repair left in place. Returns the text and what was removed."""
+    sentences = paragraph_repair.sentences
     removed = []
     for finding in findings:
         if not _removable(finding):
@@ -3660,7 +3662,7 @@ def drop_digression(original, text, findings, sources):
         cited = set(citation_numbers(sentence, sources)) if sentence else set()
         if len(cited) != 1 or sentence in text:
             continue
-        parts = sentences(text)
+        parts = paragraph_repair.sentences(text)
         rest = [s for s in parts if set(citation_numbers(s, sources)) != cited]
         if len(rest) < len(parts) and len(" ".join(rest).split()) >= 12:
             dropped.extend(s for s in parts if s not in rest)
