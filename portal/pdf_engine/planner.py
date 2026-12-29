@@ -2227,19 +2227,25 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             spec = prewriting.get("analysisSpec")
             if not (isinstance(spec, dict) and spec.get("type") == "chain"):
                 break
-            verdict = await stage(
-                "analysis-formula-v15:" + digest((raw, spec, academic_plan.FORMULA_PROMPT, academic_plan.REALISM_PROMPT)),
-                academic_plan.formula_check, spec, raw, provider_call,
-            )
-            issue = verdict.get("issue", "") if isinstance(verdict, dict) else ""
-            if not issue and research_record.get("expansion"):
-                from . import analysis_validity
+            from . import analysis_validity
 
-                verdict = await stage(
+            async def judged(key, check, *args):
+                verdict = await stage(key, check, spec, raw, provider_call, *args)
+                found = verdict.get("issue", "") if isinstance(verdict, dict) else ""
+                if found and analysis_validity.restated_step(spec, found):
+                    verdict = await stage(key + ":reviewed", check, spec, raw, provider_call, *args)
+                    found = verdict.get("issue", "") if isinstance(verdict, dict) else ""
+                return found
+
+            issue = await judged(
+                "analysis-formula-v15:" + digest((raw, spec, academic_plan.FORMULA_PROMPT, academic_plan.REALISM_PROMPT)),
+                academic_plan.formula_check,
+            )
+            if not issue and research_record.get("expansion"):
+                issue = await judged(
                     "analysis-validity-v1:" + digest((raw, spec, analysis_validity.PROMPT, analysis_validity.RANGE_PROMPT)),
-                    analysis_validity.check, spec, raw, provider_call, supplied_notes,
+                    analysis_validity.check, supplied_notes,
                 )
-                issue = verdict.get("issue", "") if isinstance(verdict, dict) else ""
             if not issue:
                 break
             if rebuild == 2:

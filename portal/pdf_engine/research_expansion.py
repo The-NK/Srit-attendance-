@@ -607,6 +607,8 @@ async def official_statistics(client, plan, topic, call):
 
 _AFFILIATION = re.compile(r"[«»\"\d]|\b(?:Ltd|LLC|GmbH|Inc|ZAO|OAO|department|dept|university|college|faculty|"
                           r"institute|school of|student|professor|laboratory|anonymous)\b", re.I)
+_INSTITUTION = re.compile(r"^(?:(?:national|international|royal|indian|american|european|world)\s+)?(?:institute|"
+                          r"university|college|school|academy)\b", re.I)
 
 
 def clean_authors(authors):
@@ -616,7 +618,9 @@ def clean_authors(authors):
         a = " ".join(str(a).replace("*", "").replace("†", "").split())
         if a.endswith(".") and not re.search(r"\b\w\.$|\b(?:Jr|Sr)\.$", a):
             a = a.rstrip(".")
-        if len(re.sub(r"[\W\d_]", "", a)) > 1 and len(a.split()) <= 5 and not _AFFILIATION.search(a):
+        if len(re.sub(r"[\W\d_]", "", a)) <= 1 or len(a.split()) > 6:
+            continue
+        if not _AFFILIATION.search(a) or (_INSTITUTION.search(a) and not re.search(r"[,«»\"\d]", a)):
             out.append(a)
     return out
 

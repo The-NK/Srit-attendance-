@@ -516,6 +516,10 @@ async def formula_check(spec, topic, call):
             continue
         wrong = [r for r in rows if r.get("symbol") in symbols and r["correct"] is False]
         if wrong:
+            from .analysis_validity import upheld
+
+            wrong = [r for r in wrong if await upheld(spec, topic, str(r.get("reason") or ""), call, r["symbol"])]
+        if wrong:
             return dict(issue="; ".join(
                 f"Analysis step {r['symbol']} does not use an established formula for its quantity: "
                 + " ".join(str(r.get("reason") or "").split())[:240]

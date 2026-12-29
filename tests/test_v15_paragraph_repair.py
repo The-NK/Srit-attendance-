@@ -390,3 +390,50 @@ def test_computed_reports_keep_literature_out_of_results():
     assert list(given) == ["0.0"] and len(given["0.0"]) == 2
     assert rx.clean_authors(["Department of Botany, Coast University", "Okafor*", "Reyes.", "J. K."]) == [
         "Okafor", "Reyes", "J. K."]
+
+
+def test_objection_that_restates_the_same_formula_is_reviewed_again():
+    spec = dict(type="chain", assumptions="Empirical relation.", inputs={
+        "T": dict(value=20, unit="K", meaning="water temperature"),
+        "a": dict(value=0.8, unit="1", meaning="empirical coefficient"),
+        "b": dict(value=4, unit="K", meaning="empirical offset constant")}, steps=[
+        dict(symbol="R", label="Reference temperature", expression="a * T + b", unit="K"),
+        dict(symbol="Q", label="Doubled reference", expression="2 * R", unit="K")])
+    assert av.restated_step(spec, "The formula is (0.8T + 4). The term is 4, not b.") == "R"
+    assert av.restated_step(spec, "It is a * T + b; the step uses 0.8T instead of 16.") == "R"
+    assert not av.restated_step(spec, "Use 0.8 * T + 6 instead of a * T + b.")
+    assert not av.restated_step(spec, "The model ignores evaporation.")
+
+    def run(reason, verdict):
+        asked = []
+
+        async def call(prompt, payload):
+            asked.append(prompt)
+            if prompt == av.CONFIRM_PROMPT:
+                return verdict
+            return {"sound": False, "problem": reason}
+        return asyncio.run(av.check(spec, "Evaporation", call))["issue"], asked
+
+    same = "The relation is R = 0.8 * T + 4, not a * T + b."
+    assert not run(same, {"upheld": False})[0]
+    assert run(same, {"upheld": True})[0] and run(same, {})[0]
+    issue, asked = run("Evaporation is ignored.", {"upheld": False})
+    assert issue and av.CONFIRM_PROMPT not in asked
+
+    async def formula(prompt, payload):
+        if prompt == av.CONFIRM_PROMPT:
+            return {"upheld": False}
+        if prompt == academic_plan.FORMULA_PROMPT:
+            return {"results": [dict(symbol="R", correct=False, reason=same), dict(symbol="Q", correct=True)]}
+        return {"results": [dict(symbol=s, low=None, high=None) for s in "RQ"]}
+    assert asyncio.run(academic_plan.formula_check(spec, "Evaporation", formula)) == {"issue": ""}
+
+
+def test_range_open_at_zero_still_bounds_an_input():
+    spec = chain({"s": (50, "allowable stress"), "q": (2, "share")},
+                 [("a", "Output", "s * q"), ("b", "Twice output", "2 * a")])
+
+    async def call(prompt, payload):
+        return {"results": [dict(symbol="s", low=0, high=20, basis="Code limit.")]}
+    assert "accepted range" in asyncio.run(av.range_issue(spec, "Slab", call))
+    assert rx.clean_authors(["National Institute of Botany"]) == ["National Institute of Botany"]
