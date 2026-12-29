@@ -142,6 +142,47 @@ def test_omitted_booleans_still_produce_findings():
     assert (finding["block"], finding["message"]) == ("2.1", "Type was reused.")
 
 
+def test_a_cited_canal_claim_is_not_overturned_by_a_technical_objection():
+    from portal.pdf_engine import evidence
+
+    sentence = "Lined canal reaches lost less water than unlined reaches on the sampled clay soils [1]."
+    passage = "Lined canal reaches lost less water than unlined reaches on the sampled clay soils."
+    plan = report_plan()
+    plan["title"] = "Canal seepage on lined reaches"
+    plan["body"][1][2][1][1] = sentence
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["interpretive"],
+        "researchLedger": [{
+            "citation": 1, "title": "Canal seepage on lined reaches",
+            "url": "https://doi.org/10.1234/canal", "authors": ["Meera"], "year": 2018,
+            "passage": passage, "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }],
+    })
+    plan["refs"] = ["Meera (2018). Canal seepage on lined reaches. https://doi.org/10.1234/canal"]
+
+    async def call(prompt, payload):
+        return {"results": [
+            dict(
+                id=s["id"], correct=False,
+                evidence="lost less water than unlined reaches",
+                reason="Unlined reaches lose less water than lined reaches.",
+            )
+            for s in payload["statements"]
+        ]}
+
+    findings = asyncio.run(independent_review.technical_findings(
+        plan, dict(D, input="Canal seepage on lined reaches"), call,
+    ))
+    assert not any(item["block"] == "2.1" for item in findings)
+
+    plan["body"][1][2][1][1] = "Lined canal reaches increased seepage on the sampled clay soils [1]."
+    findings = asyncio.run(independent_review.technical_findings(
+        plan, dict(D, input="Canal seepage on lined reaches"), call,
+    ))
+    assert any(item["block"] == "2.1" for item in findings)
+
+
 def test_server_verified_results_accompany_the_statements():
     payloads = []
 

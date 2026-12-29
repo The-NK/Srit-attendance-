@@ -105,7 +105,9 @@ Mark a statement incorrect only when a claim is wrong, reverses a comparison, or
 simplified but correct statement is correct. A sentence that reports what a named, cited study, model or
 simulation found or predicts (for example "in the attractor network model of [2], ...") makes a claim about that
 source, which source review verifies separately: do not mark it incorrect because other evidence disagrees, but
-do mark it incorrect when it presents that result as established general fact. Check every sentence on its own: a statement is incorrect when
+do mark it incorrect when it presents that result as established general fact. When a cited passage states the
+same relationship, do not mark the sentence incorrect merely because another interpretation is possible.
+Check every sentence on its own: a statement is incorrect when
 any one sentence in it is wrong, however correct the rest of the statement is.
 Return {"results":[{"id":"ID","correct":true or false,"evidence":"exact excerpt of the wrong claim or empty",
 "reason":"why it is wrong and how to correct it, under 35 words, or empty"}]}.
@@ -1791,10 +1793,40 @@ async def technical_findings(plan, d, call, protected=frozenset(), analysis=None
             owner[block], block, "technical error", "major",
             verdict.get("reason") or "A technical claim is incorrect as stated.", excerpt,
         ))
+    findings = [
+        finding for finding in findings
+        if not cited_passage_supports_technical_excerpt(plan, finding, d.get("input", ""))
+    ]
     return (
         findings
         + await absolute_claim_findings(plan, d, call, statements, owner, job)
         + await statistic_findings(plan, call, statements, owner, job)
+    )
+
+
+def cited_passage_supports_technical_excerpt(plan, finding, topic=""):
+    """A technical objection does not override a cited passage that states the same qualitative claim."""
+    excerpt = str(finding.get("evidence") or "")
+    if re.search(r"\d|=", excerpt):
+        return False
+    contract = evidence.trusted(plan.get("evidenceContract")) or {}
+    sources = {str(item.get("citation")): item for item in contract.get("researchLedger") or []}
+    block = str(finding.get("block") or "")
+    try:
+        group, index = _locate(plan, block)
+        text = str(group[index][1])
+    except (ValueError, IndexError, TypeError):
+        text = excerpt
+    sentence = next(
+        (part for part in sentences(text) if _norm(excerpt) in _norm(part)),
+        excerpt,
+    )
+    cites = citation_numbers(sentence, sources)
+    if not cites:
+        return False
+    return all(
+        supporting_passage_quote(sentence, sources.get(str(number)) or {}, topic)
+        for number in cites
     )
 
 
