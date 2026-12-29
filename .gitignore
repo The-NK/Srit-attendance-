@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .env
 data/portal.db*
+data/ai_key_providers.json
 data/uploads/
 data/exports/
 data/assets/
