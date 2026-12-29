@@ -209,6 +209,7 @@ Each new sentence must continue that paragraph's own argument and answer its sec
   relate to one another, or what they cannot establish, naming the cause, contrast or consequence; or
 - a statement from that block's sourceMaterial that the report does not already make, written in your own
   words with that statement's key terms and ending with its single citation [n]. Cite nothing else.
+When a block's sourceMaterial is empty, add no citations and no new names or facts to that block.
 When undevelopedRequirements is present and one fits this paragraph, develop it.
 Do not add numbers, dates, measurements, named people or places absent from the cited statement, new studies,
 experiments, protocols or safety claims. Do not restore anything in removedStatements. Do not write general
@@ -3482,6 +3483,8 @@ def source_material(plan, sources, limit=40, unused_only=False):
                 probe = piece.rstrip(" .") + f" [{n}]."
                 if _source_issue(probe, sources) or _measurement_tokens(probe):
                     continue
+                if _ASSURED_OUTCOME.search(piece):
+                    continue
                 if _AUTHOR_VOICE.search(piece) or uncorroborated_preprint_figure(probe, sources):
                     continue
                 if re.search(r"\((?:[^)]*\b(?:studies|study|survey)\b[^)]*|[A-Z]{2,8})\)", piece):
@@ -3491,6 +3494,41 @@ def source_material(plan, sources, limit=40, unused_only=False):
     if unused_only:
         rows = [row for row in rows if row[0] < 0.5]
     return [dict(citation=f"[{n}]", statement=piece) for _, n, piece in rows[:limit]]
+
+
+def repair_sources(sources):
+    """Source passages for repair without the statements whose figures the review rejects."""
+    cleaned = {}
+    for n, source in (sources or {}).items():
+        passage = str(source.get("passage") or "")
+        if not passage:
+            cleaned[n] = source
+            continue
+        kept = []
+        for part in sentences(passage):
+            pieces = []
+            for piece in re.split(r"(?<=;)\s+", part):
+                probe = piece.rstrip(" .;") + f" [{n}]."
+                if _measurement_tokens(probe) and (
+                    _source_issue(probe, sources) or uncorroborated_preprint_figure(probe, sources)
+                ):
+                    continue
+                pieces.append(piece)
+            if pieces:
+                kept.append(" ".join(pieces))
+        cleaned[n] = dict(source, passage=" ".join(kept))
+    return cleaned
+
+
+def _whole_sentences(text):
+    """Sentences of new text, without splitting after a personal initial."""
+    out = []
+    for part in sentences(text):
+        if out and re.search(r"(?:^|[\s.])[A-Z]\.$", out[-1]):
+            out[-1] += " " + part
+        else:
+            out.append(part)
+    return out
 
 
 def planned_sources(plan, key):
@@ -3533,6 +3571,10 @@ def _removable(finding):
         return False
     if category in _REMOVABLE:
         return True
+    if category in ("academic content", "content", "coherence", "consistency"):
+        message = str(finding.get("message") or "")
+        return bool(_UNSUPPORTED_REVIEW.search(message) or re.search(
+            r"\brepeat|\brepetit|\bredundan|\brestat|\birrelevant|\bunrelated|\bnot support", message, re.I))
     return bool(re.search(r"citation|unsupported|incorrect|inaccura|overstat|overgenerali|repeat|repetit|redundan|"
                           r"factual|misattribut|misrepresent|filler|irrelevant|unrelated", category)) and not re.search(
         r"missing", category)
@@ -3563,7 +3605,7 @@ def withdraw_unrepaired(text, findings, sources):
     return text, removed
 
 
-def screen_repair(original, text, sources, topic, removed, elsewhere=()):
+def screen_repair(original, text, sources, topic, removed, elsewhere=(), analysis=None):
     """Drop sentences a repair introduced that the review would reject again.
 
     Returns the screened text and the dropped sentences. Nothing is dropped when too little
@@ -3576,7 +3618,7 @@ def screen_repair(original, text, sources, topic, removed, elsewhere=()):
             kept.append(sentence)
             continue
         cited = list(dict.fromkeys(citation_numbers(sentence, sources)))
-        weak = any(
+        weak = bool(_claim_scope_issue(sentence, sources, False, analysis, topic)) or any(
             (sources.get(n) or {}).get("passage") and not supporting_passage_quote(sentence, sources[n], topic)
             for n in cited
         ) or any(similarity(sentence, old) >= 0.75 for old in removed) or (
@@ -3657,6 +3699,11 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                 section=owner[key]["section"], paragraph=prose[key], addWords=max(8, words // len(chosen)),
                 sourceMaterial=local[:8],
             )
+            if not local:
+                request[key]["citations"] = (
+                    "none: write only uncited reasoning about this paragraph's own statements, "
+                    "with no [n] and no new names or facts"
+                )
     if not request:
         return plan
     result = copy.deepcopy(plan)
@@ -3688,8 +3735,10 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                 continue
             # Keep each acceptable sentence; one weak sentence need not discard the rest.
             good, count = [], 0
-            for sentence in sentences(addition):
+            for sentence in _whole_sentences(addition):
                 issue = _addition_issue(sentence, sources, d.get("input", ""), removed)
+                if not issue and (len(sentence.split()) < 7 or not re.match(r"[A-Z]", sentence)):
+                    issue = "Write complete sentences."
                 offered = {m["citation"].strip("[]") for m in row["sourceMaterial"]}
                 if not issue and set(citation_numbers(sentence, sources)) - offered:
                     issue = "Use only the sources listed for this block."
@@ -3845,6 +3894,11 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                     needs[group] = max(15, int(words * (factor - 1)))
                 balanced = await balance_pages(candidate, d, call, needs, sources, analysis, protected, removed, prefer)
                 if content_digest(balanced) == content_digest(candidate):
+                    # The corrected paragraphs took no addition; try the other paragraphs of those pages.
+                    others = [k for k in _prose(candidate) if k not in prefer]
+                    if prefer and others:
+                        balanced = await balance_pages(candidate, d, call, needs, sources, analysis, protected, removed, others)
+                if content_digest(balanced) == content_digest(candidate):
                     raise
                 candidate = balanced
 
@@ -3972,6 +4026,7 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
             if earlier_error and "previousRepairRejected" not in repair_payload:
                 repair_payload["previousRepairRejected"] = earlier_error
             repair_payload["sourceMaterial"] = source_material(working, sources)
+            repair_payload["sources"] = repair_sources(sources)
             if removed:
                 repair_payload["removedStatements"] = removed[-30:]
             repair_payload["plannedSources"] = {
@@ -4084,7 +4139,7 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                             for s in sentences(body) if len(concept_tokens(s)) >= 8
                         ]
                         text, screened = screen_repair(
-                            str(old_group[old_index][1]), text, sources, d.get("input", ""), removed, elsewhere,
+                            str(old_group[old_index][1]), text, sources, d.get("input", ""), removed, elsewhere, analysis,
                         )
                         gone = gone + screened
                     if gone:

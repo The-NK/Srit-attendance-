@@ -1798,7 +1798,10 @@ def misrounded_values(text, result):
         if isinstance(row, dict) and isinstance(row.get("value"), (int, float)) and row.get("value")
     ]
     out = []
-    for match in _DECIMAL.finditer(str(text or "")):
+    # A cross-reference such as "Section 4.2" numbers a part of the report.
+    text = re.sub(r"\b(?:sub)?(?:section|chapter|table|figure|fig\.|clause|equation|eq\.)\s*\(?\d+(?:\.\d+)+\)?",
+                  " ", str(text or ""), flags=re.I)
+    for match in _DECIMAL.finditer(text):
         shown = match[1]
         quoted = float(shown)
         decimals = len(shown.split(".")[1])

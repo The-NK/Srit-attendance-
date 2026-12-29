@@ -130,6 +130,22 @@ def test_a_planned_protocol_is_not_a_method_mismatch():
     assert "method mismatch" not in {f["category"] for f in review.deterministic(plan, D, sources(), None)}
 
 
+def test_a_section_reference_is_not_a_misrounded_value():
+    result = analysis_chain.solve(WALL)
+    assert analysis_chain.misrounded_values("As shown in Section 8.2, the heat flux is 8.0 W/m².", result) == []
+    assert analysis_chain.misrounded_values("The heat flux is 8.2 W/m².", result)
+
+
+def test_repair_is_not_offered_rejected_figures_or_fragments():
+    passage = "Harbour dues rose (HPA); 12,000 boats left the coast; catches fell (Coastal Board studies)."
+    src = {"1": {"url": "https://doi.org/10.5281/zenodo.1", "passage": passage}}
+    assert "12,000" not in review.repair_sources(src)["1"]["passage"]
+    assert "12,000" in src["1"]["passage"]
+    assert review._whole_sentences("The harbour was planned by A.B. Okoro in the dry season. Trade grew.")[0].endswith("season.")
+    assert review._removable({"category": "academic content", "message": "This repeats block 2.1."})
+    assert not review._removable({"category": "academic content", "message": "The section lacks a method."})
+
+
 def test_an_accepted_correction_is_resumed():
     with job() as saved:
         original, accepted = rail_plan(), rail_plan(GOOD)
