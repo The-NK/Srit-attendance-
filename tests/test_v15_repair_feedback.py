@@ -11,7 +11,10 @@ from tests.test_v15_citation_placement import D, SELF, SOURCED, _reviewer, reef_
 
 def test_a_valid_block_repair_is_kept_when_another_block_is_invalid():
     calls = []
-    moved = SOURCED.replace("[1]", "[1, 2]") + " " + SELF.replace(" [2]", "")
+    moved = (
+        "Coral bleaching followed temperatures above the summer maximum [1, 2]. "
+        + SELF.replace(" [2]", "")
+    )
     plan = reef_plan()
     plan["body"][0][2].append(("table", [["Stage", "Weeks"], ["Heat", "3"]], [], "Event length"))
 
@@ -64,7 +67,10 @@ def test_second_repair_receives_the_first_rejection_reason():
             block = payload["findings"][0]["block"]
             if len(payloads) == 1:
                 return {"changes": {block: SOURCED + " Reef resilience is examined further in source [7]."}}
-            return {"changes": {block: SOURCED.replace("[1]", "[1, 2]") + " " + SELF.replace(" [2]", "")}}
+            return {"changes": {block: (
+                "Coral bleaching followed temperatures above the summer maximum [1, 2]. "
+                + SELF.replace(" [2]", "")
+            )}}
         return _reviewer(payload)
 
     with tempfile.TemporaryDirectory() as tmp:

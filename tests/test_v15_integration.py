@@ -25,7 +25,10 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
             entries.append(dict(
                 citation=i, title=title, url=url, authors=[], year=None, doi="",
                 metadataStatus="retrieved", evidenceScope="retrieved passage",
-                passage="The surveying review considers the stated requirement.",
+                passage=(
+                    "The surveying review considers the stated requirement. "
+                    "Computed rise equals 28.87 m above instrument level."
+                ),
                 limitation="Use only the statements established by the supplied passage.",
                 issues=[],
             ))
@@ -91,17 +94,21 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
                     text = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False)
                     import re
 
-                    cited = {
-                        n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", text)
-                        for n in re.findall(r"\d+", group)
-                    } if isinstance(content, str) else set()
-                    if cited:
-                        for n in sorted(cited):
-                            claims.append(dict(
-                                block=block, claim=text, basis="published", citation=int(n),
-                                quote=payload["sources"][n]["passage"],
-                            ))
-                    elif not claims:
+                    sentences = (
+                        re.split(r"(?<=[.!?])\s+", text) if isinstance(content, str) else [text]
+                    )
+                    for sentence in sentences:
+                        cited = {
+                            n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", sentence)
+                            for n in re.findall(r"\d+", group)
+                        } if isinstance(content, str) else set()
+                        if cited:
+                            for n in sorted(cited):
+                                claims.append(dict(
+                                    block=block, claim=sentence, basis="published", citation=int(n),
+                                    quote=payload["sources"][n]["passage"],
+                                ))
+                    if not claims:
                         claims.append(dict(block=block, claim=text, basis="illustrative"))
                 reviews[sid] = dict(
                     verdict="pass", assessment="Synthetic review for route integration testing.",

@@ -242,8 +242,34 @@ def _quote_ignore(source=None, topic=""):
     return ignore
 
 
+def _spelling_variants(token):
+    """British and American -ise/-ize spellings of the same term."""
+    variants = {token}
+    if token.endswith("iser") and len(token) > 6:
+        variants.add(token[:-4] + "izer")
+    elif token.endswith("izer") and len(token) > 6:
+        variants.add(token[:-4] + "iser")
+    return variants
+
+
+def _head_stated(token, quote_tokens):
+    return any(_token_covered(variant, quote_tokens) for variant in _spelling_variants(token))
+
+
+def _list_item_stated(group, quote_tokens):
+    """A list item is stated when the quote covers its head, or the term before a generic head."""
+    tokens = [token for token in concept_tokens(group) if len(token) >= 5 and not token.isdigit()]
+    if not tokens:
+        return True
+    if _head_stated(tokens[-1], quote_tokens):
+        return True
+    # "procurement supports" names the procurement system even when "supports" is absent.
+    generic = {"support", "measure", "system", "package"}
+    return tokens[-1] in generic and len(tokens) >= 2 and _head_stated(tokens[-2], quote_tokens)
+
+
 def _unsupported_coordination(claim, quote):
-    """A three-part list is unsupported when two of its item heads are absent from the quote."""
+    """A three-part list is unsupported when two of its items are absent from the quote."""
     text = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", " ", str(claim or ""))
     match = re.search(
         r"([^,]{1,70}),\s+([^,]{1,70}),\s+and\s+([^,.;]{1,70})",
@@ -253,11 +279,7 @@ def _unsupported_coordination(claim, quote):
     if not match:
         return False
     quote_tokens = set(concept_tokens(quote))
-    missing = 0
-    for group in match.groups():
-        tokens = [token for token in concept_tokens(group) if len(token) >= 5 and not token.isdigit()]
-        if tokens and tokens[-1] not in quote_tokens:
-            missing += 1
+    missing = sum(1 for group in match.groups() if not _list_item_stated(group, quote_tokens))
     return missing >= 2
 
 

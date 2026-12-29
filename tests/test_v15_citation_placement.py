@@ -121,7 +121,10 @@ def test_misplaced_citation_is_repaired_instead_of_stalling_the_review():
         if prompt == independent_review.REPAIR_PROMPT:
             repairs.append(copy.deepcopy(payload["findings"]))
             block = payload["findings"][0]["block"]
-            moved = SOURCED.replace("[1]", "[1, 2]") + " " + SELF.replace(" [2]", "")
+            moved = (
+                "Coral bleaching followed temperatures above the summer maximum [1, 2]. "
+                + SELF.replace(" [2]", "")
+            )
             return {"changes": {block: moved}}
         return _reviewer(payload)
 

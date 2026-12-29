@@ -320,6 +320,30 @@ def test_saved_in_passage_quote_is_rejudged_from_a_canal_span():
     assert refreshed["claims"][0]["quote"] != weak
 
 
+def test_a_paraphrased_glacier_list_can_use_the_passage_wording():
+    passage = (
+        "The slope survey combined south-facing aspects, a 12 percent ice-thickness decline, "
+        "and the sampled melt season."
+    )
+    supported = (
+        "The survey combined south-facing aspect, ice thickness decline, and the sampled melt season [1]."
+    )
+    omitted = (
+        "The survey combined south-facing aspect, crop diversification, and reduced chemical dependence [1]."
+    )
+    source = {"title": "Glacier melt and slope aspect"}
+    topic = "Glacier melt on sampled slopes"
+    assert independent_review.quote_supports_claim(supported, passage, source, topic)
+    assert not independent_review.quote_supports_claim(omitted, passage, source, topic)
+    spelling = (
+        "The laboratory combined a chemical stabilizer, a lined tray, and a sealed lid [1]."
+    )
+    lab = "The laboratory combined a chemical stabiliser, a lined tray, and a sealed lid."
+    assert independent_review.quote_supports_claim(
+        spelling, lab, {"title": "Laboratory tray"}, "Laboratory tray",
+    )
+
+
 def test_a_grouped_canal_quote_must_support_one_clause():
     claim = (
         "The first survey describes lined reaches, and the second describes night closure [1, 2]."
