@@ -777,8 +777,9 @@ def deterministic(plan, d, sources, analysis):
                     finding = _finding(
                         section, key, "source ranking", "major", secondary_issue, sentence,
                     )
-                    bare = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", " ", sentence)
-                    finding["rejectedFigures"] = re.findall(r"\d+(?:\.\d+)?", bare)
+                    finding["rejectedFigures"] = _measured_quantities(sentence) + [
+                        year for year in re.findall(r"\b(?:1[5-9]\d\d|20\d\d)\b", sentence)
+                    ]
                     findings.append(finding)
                 national_issue = unverified_national_figure(sentence, sources)
                 if national_issue:
@@ -2210,9 +2211,31 @@ _PASSAGE_AUTHORITY = re.compile(
 )
 
 
+def _measured_quantities(sentence):
+    """Numbers that state a measured quantity, excluding identifiers such as a variety code."""
+    bare = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", " ", str(sentence or ""))
+    bare = re.sub(r"\b[A-Za-z]{1,8}-\d+\b", " ", bare)
+    bare = re.sub(r"\b(?:1[5-9]\d\d|20\d\d)\s*[-–/]\s*\d{2}\b", " ", bare)
+    tokens = []
+    for match in re.finditer(r"(?<![\d.])(\d+(?:\.\d+)?)", bare):
+        token = match.group(1)
+        if re.fullmatch(r"(?:1[5-9]\d\d|20\d\d)", token):
+            continue
+        tail = bare[match.end():match.end() + 28]
+        if re.match(
+            r"\s*(?:(?:to|and|[-–])\s*\d+(?:\.\d+)?\s*)?"
+            r"(?:%|percent|meters?|metres?|millimetres?|centimetres?|kilometres?|"
+            r"mm|cm|km|m\b|tonnes?|hectares?|years?|annually|per\s+year)\b",
+            tail,
+            re.I,
+        ):
+            tokens.append(token)
+    return tokens
+
+
 def secondary_official_figure(sentence, sources):
     """A measured figure that a secondary passage attributes to an official body needs that body's passage."""
-    tokens = _measurement_tokens(sentence)
+    tokens = _measured_quantities(sentence)
     if not tokens:
         return ""
     official = _official_passages(sources)
@@ -2236,15 +2259,32 @@ def secondary_official_figure(sentence, sources):
 def secondary_attributed_finding(sentence, sources):
     """A finding that the cited passage attributes to an unrecovered study or authority is not established."""
     cited = [str(n) for n in citation_numbers(sentence, sources)]
-    if not cited:
+    measured = _measured_quantities(sentence)
+    comparative = re.search(
+        r"\b(?:incidence|incidences|prevalence|mortality)\b|\b(?:higher|lower)\b.{0,40}\b(?:average|rate|rates)\b",
+        sentence, re.I,
+    )
+    if not cited or not (measured or comparative):
         return ""
     titles = " ".join(str((sources or {}).get(n, {}).get("title") or "") for n in (sources or {}))
     for number in cited:
         source = (sources or {}).get(number) or {}
         passage = str(source.get("passage") or "")
         for part in sentences(passage) or [passage]:
-            if not quote_supports_claim(sentence, part, source):
+            if measured and not all(
+                re.search(rf"(?<![\d.]){re.escape(token)}(?![\d])", part) for token in measured
+            ):
                 continue
+            if comparative and not re.search(
+                r"\b(?:incidence|incidences|prevalence|mortality|average|rate|rates)\b", part, re.I
+            ):
+                continue
+            if not measured and not quote_supports_claim(sentence, part, source):
+                # Grouped citations use a loose overlap. A comparative finding still needs
+                # the passage sentence to share the claim's distinctive terms.
+                shared = set(concept_tokens(sentence)) & set(concept_tokens(part))
+                if len(shared) < 3:
+                    continue
             for attribution in re.findall(r"\(([^)]{3,80})\)", part):
                 named = re.search(
                     r"\b(?:studies|study|survey|authority|board|institute|laboratory)\b",

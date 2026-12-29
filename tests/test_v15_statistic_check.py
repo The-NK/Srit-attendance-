@@ -203,18 +203,18 @@ def test_repair_prompt_prefers_the_established_figure_over_a_conflicting_passage
 
 
 def test_a_finding_attributed_to_an_unretrieved_survey_is_rejected():
-    sentence = "Night closure reduced seepage on the lined reaches [1]."
+    sentence = "Night closure reduced seepage by 0.6 meters on the lined reaches [1]."
     journal = {"1": {
         "url": "https://doi.org/10.1234/canal",
         "title": "Canal seepage review",
-        "passage": "Night closure reduced seepage on the lined reaches (District laboratory survey).",
+        "passage": "Night closure reduced seepage by 0.6 meters on the lined reaches (District laboratory survey).",
     }}
     retrieved = {
         "1": journal["1"],
         "2": {
             "url": "https://doi.org/10.1234/laboratory",
             "title": "District laboratory survey of canal seepage",
-            "passage": "Night closure reduced seepage on the lined reaches.",
+            "passage": "Night closure reduced seepage by 0.6 meters on the lined reaches.",
         },
     }
     assert independent_review.secondary_attributed_finding(sentence, journal)
@@ -222,9 +222,19 @@ def test_a_finding_attributed_to_an_unretrieved_survey_is_rejected():
     plain = {"1": {
         "url": "https://doi.org/10.1234/canal",
         "title": "Canal seepage review",
-        "passage": "Night closure reduced seepage on the lined reaches.",
+        "passage": "Night closure reduced seepage by 0.6 meters on the lined reaches.",
     }}
     assert independent_review.secondary_attributed_finding(sentence, plain) == ""
+    assert independent_review.secondary_attributed_finding(
+        "Lined reaches lost less water than unlined reaches [1].", journal,
+    ) == ""
+    assert independent_review.secondary_official_figure(
+        "Cultivar CN-8 was released for the lined canal reaches [1].",
+        {"1": {
+            "url": "https://doi.org/10.1234/canal",
+            "passage": "Cultivar CN-8 was released for the lined canal reaches (Basin Authority).",
+        }},
+    ) == ""
 
 
 def test_a_secondary_passage_cannot_stand_in_for_an_official_rate():
