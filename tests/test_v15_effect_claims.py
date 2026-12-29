@@ -94,6 +94,28 @@ def test_attributed_results_follow_the_verified_chain(sentence, expected):
         assert expected in message
 
 
+def test_a_sensitivity_claim_needs_a_declared_parameter():
+    solved = analysis_chain.solve(SHAKER)
+    message = analysis_chain.undeclared_parameter_claim(
+        "Variations in coolant viscosity significantly affect the transmitted force.",
+        solved,
+    )
+    assert message and "does not declare" in message
+    sensitive = analysis_chain.undeclared_parameter_claim(
+        "Outlet temperature is highly sensitive to variations in coolant viscosity.",
+        solved,
+    )
+    assert sensitive and "does not declare" in sensitive
+    assert analysis_chain.undeclared_parameter_claim(
+        "Variations in mount stiffness significantly affect the isolation period.",
+        solved,
+    ) is None
+    assert analysis_chain.undeclared_parameter_claim(
+        "The mounts do not claim that variations in coolant viscosity affect the transmitted force.",
+        solved,
+    ) is None
+
+
 def test_a_result_name_is_not_read_as_a_limit_input():
     chain = {
         "type": "chain",

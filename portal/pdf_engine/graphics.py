@@ -15,6 +15,22 @@ F = "#F3F7F8"
 MODERN = (N, T, O, L, S, F)
 
 
+_ARCHITECTURE_LEGEND = {
+    "power": "Power",
+    "data": "Data",
+    "load": "Load",
+    "flow": "Flow",
+    "relation": "Relation",
+    "feedback": "Feedback",
+}
+
+
+def architecture_legend_label(edge_type):
+    """Print a readable relationship name instead of the raw diagram-type token."""
+    key = str(edge_type or "").strip().casefold()
+    return _ARCHITECTURE_LEGEND.get(key, str(edge_type or "").strip())
+
+
 def _format_num(val: float, decimals: int) -> str:
     if abs(val) < 1e-12:
         val = 0.0
@@ -1320,7 +1336,8 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
         # Crisp bottom legend strip with colored + dashed line swatches (>= 6pt above bottom border)
         used_types = {e["type"] for e in edges}
         legend_items = [
-            (t, t.upper()) for t in ("power", "data", "load", "flow", "relation", "feedback")
+            (t, architecture_legend_label(t))
+            for t in ("power", "data", "load", "flow", "relation", "feedback")
             if t in used_types
         ]
         spacing = min(134.0, 400.0 / max(1, len(legend_items)))

@@ -122,3 +122,24 @@ def test_wrapped_reference_url_is_not_treated_as_truncated_citation():
         _audit_references([{"text": ""}], "caseStudy", errors, [])
     assert not any(e.startswith("Reference [1]") for e in errors)
     assert any(e.startswith("Reference [2]") for e in errors)
+
+
+def test_author_year_citation_counts_as_citing_the_reference():
+    from portal.pdf_engine.quality_gate import _audit_references
+    from unittest.mock import patch
+
+    warnings = []
+    refs = [(1, "Nair (2018). Canal seepage on clay soils. https://doi.org/10.1234/canal")]
+    pages = [
+        {"text": "Seepage losses follow the recorded canal lining (Nair, 2018)."},
+        {"text": "[1] Nair (2018). Canal seepage on clay soils."},
+    ]
+
+    def split(page, kind):
+        if page["text"].startswith("[1]"):
+            return "", refs
+        return page["text"], []
+
+    with patch("portal.pdf_engine.quality_gate._split_references", side_effect=split):
+        _audit_references(pages, "caseStudy", [], warnings)
+    assert not any("never cited" in item for item in warnings)

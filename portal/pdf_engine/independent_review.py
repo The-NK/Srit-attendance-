@@ -624,6 +624,11 @@ def deterministic(plan, d, sources, analysis):
                     findings.append(_finding(
                         section, key, "unsupported calculation", "major", relation, sentence,
                     ))
+                undeclared = analysis_chain.undeclared_parameter_claim(sentence, analysis)
+                if undeclared:
+                    findings.append(_finding(
+                        section, key, "unsupported calculation", "major", undeclared, sentence,
+                    ))
                 if len(sentence.split()) < 9:
                     continue
                 normalized = " ".join(re.findall(r"\w+", re.sub(r"\[\d+(?:,\s*\d+)*\]", "", sentence.casefold())))
@@ -670,9 +675,11 @@ def deterministic(plan, d, sources, analysis):
                     ))
                 national_issue = unverified_national_figure(sentence, sources)
                 if national_issue:
-                    findings.append(_finding(
+                    finding = _finding(
                         section, key, "source ranking", "major", national_issue, sentence,
-                    ))
+                    )
+                    finding["rejectedFigures"] = rejected_figure_tokens([{"sentence": sentence}])
+                    findings.append(finding)
                 figure_issue = cited_figure_conflict(sentence, sources)
                 if figure_issue:
                     findings.append(_finding(
@@ -1991,29 +1998,53 @@ def cited_figure_conflict(sentence, sources):
     return ""
 
 
+_PERCENT_FIGURE = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:percent|%)\b", re.I)
+_MISSING_OFFICIAL = (
+    "This national or official figure is not stated in a retrieved official source passage. "
+    "Cite the official source that reports the figure, or remove the figure."
+)
+
+
+def _official_passages(sources):
+    return [
+        str(source.get("passage") or "")
+        for source in (sources or {}).values()
+        if research_ledger_official(source.get("url"))
+    ]
+
+
 def unverified_national_figure(sentence, sources):
-    """A dated national total must be stated in a retrieved official source passage."""
+    """A dated national total, or a national share, must be stated in a retrieved official passage."""
     national = _NATIONAL_FIGURE.search(sentence) or re.search(
         r"\b(?:India|official statistics|official statistical|irrigated area|"
         r"food ?grains?|fertili[sz]er consumption)\b",
         sentence, re.I,
     )
-    if not _STATISTIC_PERIOD.search(sentence) or not national:
+    stated = _scaled_figures(sentence) if _STATISTIC_PERIOD.search(sentence) and national else []
+    shares = []
+    # A study's own estimated effect is not a national share. A procurement or national-output
+    # percentage is an official figure and needs an official passage.
+    if re.search(
+        r"\bprocurement\b|\bnational\s+(?:production|output|harvest)\b|\bofficial\s+(?:production|output)\b",
+        sentence, re.I,
+    ):
+        shares = [float(raw) for raw in _PERCENT_FIGURE.findall(sentence)]
+    if not stated and not shares:
         return ""
-    stated = _scaled_figures(sentence)
-    if not stated:
-        return ""
+    passages = _official_passages(sources)
     available = []
-    for source in (sources or {}).values():
-        if research_ledger_official(source.get("url")):
-            available.extend(_scaled_figures(source.get("passage")))
+    for passage in passages:
+        available.extend(_scaled_figures(passage))
     for value, family in stated:
         same = [other for other, other_family in available if other_family == family]
         if not any(abs(value - other) <= STATISTIC_TOLERANCE * max(abs(other), 1e-9) for other in same):
-            return (
-                "This national or official figure is not stated in a retrieved official source passage. "
-                "Cite the official source that reports the figure, or remove the figure."
-            )
+            return _MISSING_OFFICIAL
+    official_shares = []
+    for passage in passages:
+        official_shares.extend(float(raw) for raw in _PERCENT_FIGURE.findall(passage))
+    for value in shares:
+        if not any(abs(value - other) <= STATISTIC_TOLERANCE * max(abs(other), 1e-9) for other in official_shares):
+            return _MISSING_OFFICIAL
     return ""
 
 

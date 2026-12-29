@@ -31,6 +31,15 @@ def test_official_statistics_rank_ahead_of_a_preprint():
     assert "preprint" in research_ledger.saved_research_issue(stale)
 
 
+def test_initial_only_author_rebuilds_saved_research():
+    assert research_ledger.registry_author({"given": "Dr. Meera", "family": "S"}) == "Meera S"
+    assert research_ledger.registry_author({"given": "Anita", "family": "Iyer"}) == "Iyer"
+    stale = {"entries": [{"authors": ["S"], "url": "https://doi.org/10.1000/canal"}], "sources": []}
+    assert "initial" in research_ledger.saved_research_issue(stale)
+    kept = {"entries": [{"authors": ["Meera S"], "url": "https://doi.org/10.1000/canal"}], "sources": []}
+    assert research_ledger.saved_research_issue(kept) == ""
+
+
 def test_fresh_bibliography_entries_always_fit():
     entry = {"authors": ["A. Author"], "year": 2001, "title": "Long title words " * 30, "url": URL}
     record = {"sources": [(research_ledger.bibliography(entry), URL)]}

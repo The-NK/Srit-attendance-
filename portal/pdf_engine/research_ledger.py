@@ -81,6 +81,22 @@ def _abstract(index):
     return clean_text(" ".join(positions[i] for i in sorted(positions)))
 
 
+def registry_author(author):
+    """Keep a usable personal name when the registry stores only an initial as the family name."""
+    if not isinstance(author, dict):
+        return clean_text(author)
+    family = clean_text(author.get("family") or "")
+    given = clean_text(author.get("given") or "")
+    name = clean_text(author.get("name") or "")
+    given = re.sub(
+        r"^(?:dr|prof|professor|mr|mrs|ms|miss)\.?\s+", "", given, flags=re.I,
+    ).strip()
+    letters = re.sub(r"[^A-Za-z]", "", family)
+    if given and family and len(letters) <= 2:
+        return clean_text(f"{given} {family}")
+    return family or name or given
+
+
 def compare_metadata(citation, url, metadata):
     """Compare the recorded citation with registry metadata; resolving a DOI is not enough."""
     issues = []
@@ -122,10 +138,7 @@ async def _crossref(client, doi):
     return dict(
         doi=data.get("DOI", ""),
         title=clean_text((data.get("title") or [""])[0]),
-        authors=[
-            clean_text(a.get("family") or a.get("name") or a.get("given") or "")
-            for a in data.get("author") or []
-        ],
+        authors=[registry_author(a) for a in data.get("author") or []],
         year=_year(data),
         type=data.get("type", ""),
         venue=clean_text((data.get("container-title") or [""])[0]),
@@ -337,6 +350,13 @@ def saved_research_issue(record):
         isinstance(e, dict) and is_preprint(e.get("url")) for e in (record or {}).get("entries") or []
     ):
         return "The saved research includes a preprint ranked before official statistics for a national figure."
+    if any(
+        isinstance(e, dict) and any(
+            len(re.sub(r"[^A-Za-z]", "", str(author))) <= 1 for author in (e.get("authors") or [])
+        )
+        for e in (record or {}).get("entries") or []
+    ):
+        return "The saved research records an author name that is only an initial."
     return ""
 
 

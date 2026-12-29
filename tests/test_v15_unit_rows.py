@@ -93,6 +93,17 @@ class UnitRowTests(unittest.TestCase):
     def test_unparsed_units_follow_the_declared_analysis_symbol(self):
         self.assertEqual(self.aligned([["F", "kilo-newton force", "Applied force"]])["F"], "N")
 
+    def test_a_unit_name_repeated_as_a_symbol_is_dropped(self):
+        plan = {"units": [
+            ["F", "N", "applied force"],
+            ["N", "newtons", "applied force"],
+            ["L", "m", "beam span"],
+            ["y", "m", "distance to extreme fiber"],
+        ]}
+        analysis_chain.align_unit_rows(plan, analysis_chain.solve(BEAM))
+        symbols = [row[0] for row in plan["units"]]
+        self.assertEqual(symbols, ["F", "L", "y"])
+
 
 if __name__ == "__main__":
     unittest.main()

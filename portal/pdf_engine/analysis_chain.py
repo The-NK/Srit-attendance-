@@ -1274,6 +1274,23 @@ def align_unit_rows(plan, result):
             updated[2] = meaning
         if updated != list(row):
             plan["units"][i] = tuple(updated) if isinstance(row, tuple) else updated
+    declared_symbols = {symbol.casefold() for symbol in declared}
+    kept = []
+    for row in plan["units"]:
+        if not isinstance(row, (list, tuple)) or len(row) != 3:
+            kept.append(row)
+            continue
+        symbol = str(row[0]).strip()
+        if symbol.casefold() not in declared_symbols and any(
+            isinstance(other, (list, tuple)) and len(other) == 3
+            and str(other[0]).strip().casefold() in declared_symbols
+            and str(other[1]).strip().casefold() == symbol.casefold()
+            and _same_quantity(row[2], other[2])
+            for other in plan["units"]
+        ):
+            continue
+        kept.append(row)
+    plan["units"] = kept
 
 
 def _same_quantity(stated, meaning):
@@ -1394,6 +1411,52 @@ def _rerun(result, symbol, factor):
         values[step["symbol"]] = quantity
         out[step["symbol"]] = float(quantity.to_base_units().magnitude)
     return out
+
+
+_UNDECLARED_EFFECT = re.compile(
+    r"\b(?:variations?|changes?|changing|increasing|reducing|raising|lowering)\s+in\s+"
+    r"(?:the\s+)?(?P<cause>[A-Za-z][A-Za-z\- ]{2,40}?)\s+"
+    r"(?:significantly\s+|typically\s+|strongly\s+)?"
+    r"(?:affect|affects|change|changes|alter|alters|increase|increases|reduce|reduces|"
+    r"raise|raises|lower|lowers)\b"
+    r"|\bsensitive to (?:variations?|changes?) in (?:the )?"
+    r"(?P<sensitive>[A-Za-z][A-Za-z\- ]{2,60}?)(?:[.,;]|$)",
+    re.I,
+)
+
+
+def undeclared_parameter_claim(sentence, result):
+    """Reject a sensitivity claim about a parameter the verified analysis does not declare."""
+    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence):
+        return None
+    rows = [
+        row for row in list(result.get("inputs") or []) + list(result.get("steps") or [])
+        if isinstance(row, dict)
+    ]
+    if not rows:
+        return None
+    declared = " ".join(
+        str(row.get("meaning") or row.get("label") or "") + " " + str(row.get("symbol") or "")
+        for row in rows
+    ).casefold()
+    declared_words = set(re.findall(r"[a-z]{4,}", declared))
+    match = _UNDECLARED_EFFECT.search(sentence)
+    if not match:
+        return None
+    cause = (match.group("cause") or match.group("sensitive") or "").strip()
+    cause_words = [
+        word for word in re.findall(r"[a-z]{4,}", cause.casefold())
+        if word not in {"effective", "building"}
+    ]
+    if not cause_words or all(word in declared_words for word in cause_words):
+        return None
+    missing = next(word for word in cause_words if word not in declared_words)
+    cause = missing
+    return (
+        f"The verified analysis does not declare {cause}, so the report cannot claim that changing "
+        f"{cause} changes a calculated result. Remove the claim, or state that the simplified model "
+        "does not include this parameter."
+    )
 
 
 def contradicted_effect(sentence, result):

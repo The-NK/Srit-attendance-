@@ -11,7 +11,9 @@ from unittest.mock import AsyncMock, patch
 from portal import ai_provider
 from portal.pdf_engine import planner
 from portal.pdf_engine.academic import audit as academic_audit, graph
-from portal.pdf_engine.graphics import architecture_route_conflicts, architecture_routes
+from portal.pdf_engine.graphics import (
+    architecture_legend_label, architecture_route_conflicts, architecture_routes,
+)
 from portal.pdf_engine.quality_gate import audit_pdf_bytes, figure_fit_problem
 from portal.pdf_engine.report import STYLES, render as render_pdf_bytes
 
@@ -1116,6 +1118,12 @@ class TestV11EndToEndInductionMotorRendering(unittest.TestCase):
                     self.assertEqual(dl_r.status_code, 200)
                     self.assertEqual(open_r.content, dl_r.content)
                     self.assertTrue(open_r.content.startswith(b"%PDF"))
+
+
+def test_architecture_legend_prints_a_readable_relationship():
+    assert architecture_legend_label("flow") == "Flow"
+    assert architecture_legend_label("relation") == "Relation"
+    assert architecture_legend_label("FLOW") == "Flow"
 
 
 if __name__ == "__main__":

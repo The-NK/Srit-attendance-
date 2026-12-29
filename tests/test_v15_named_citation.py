@@ -224,6 +224,44 @@ def test_decade_national_total_needs_an_official_passage():
     assert not any("not stated in a retrieved official source passage" in item["message"] for item in findings)
 
 
+def test_national_share_needs_an_official_passage():
+    sentence = "More than 35 percent of national coffee procurement came from two districts [1]."
+    plan = coffee_plan(sentence)
+    _, sources, analysis = independent_review.source_evidence(plan, D)
+    findings = independent_review.deterministic(plan, D, sources, analysis)
+    flagged = [item for item in findings if "not stated in a retrieved official source passage" in item["message"]]
+    assert flagged
+    assert "35" in (flagged[0].get("rejectedFigures") or [])
+
+    confirmed = coffee_plan("More than 35 percent of national coffee procurement came from two districts [2].")
+    confirmed["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["interpretive"],
+        "researchLedger": [
+            {
+                "citation": 1, "title": "Shade and coffee yield",
+                "url": "https://doi.org/10.1234/coffee", "authors": ["Rao"], "year": 2019,
+                "passage": PASSAGE, "metadataStatus": "verified", "evidenceScope": "abstract only",
+            },
+            {
+                "citation": 2, "title": "Crop estimates",
+                "url": "https://statistics.gov.in/coffee", "authors": ["National Statistics Office"],
+                "year": 2020,
+                "passage": "Official records show 35 percent of national coffee procurement came from two districts.",
+                "metadataStatus": "verified", "evidenceScope": "abstract only",
+            },
+        ],
+    })
+    _, sources, analysis = independent_review.source_evidence(confirmed, D)
+    findings = independent_review.deterministic(confirmed, D, sources, analysis)
+    assert not any("not stated in a retrieved official source passage" in item["message"] for item in findings)
+
+    study = coffee_plan("The sampled plots increased shade cover by 35 percent after pruning.")
+    _, sources, analysis = independent_review.source_evidence(study, D)
+    findings = independent_review.deterministic(study, D, sources, analysis)
+    assert not any("not stated in a retrieved official source passage" in item["message"] for item in findings)
+
+
 def test_ministry_figure_needs_an_official_citation():
     sentence = (
         "According to the Ministry of Agriculture, regional coffee yield was 21 million tonnes in 2019 [1]."

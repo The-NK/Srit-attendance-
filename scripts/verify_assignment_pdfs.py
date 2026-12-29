@@ -362,9 +362,15 @@ def verify(root, live, selected=None, custom=None):
             if live:
                 branches = {
                     "Structural Engineering": "CIVIL", "Structures": "CIVIL",
+                    "Civil Engineering": "CIVIL", "Transportation Engineering": "CIVIL",
+                    "Agricultural Engineering": "CIVIL",
                     "Electrical Machines": "EEE", "Machines": "EEE",
-                    "Renewable Energy": "MEC",
+                    "Electrical Engineering": "EEE",
+                    "Renewable Energy": "MEC", "Mechanical Engineering": "MEC",
+                    "Electronics Engineering": "ECE",
+                    "Electronics and Communication Engineering": "ECE",
                     "Computer Science": "CSE", "Database Systems": "CSE", "Algorithms": "CSE",
+                    "Data Science": "CAD",
                 }
                 if course in branches and "branchCode" not in extra:
                     extra["branchCode"] = branches[course]

@@ -1495,10 +1495,23 @@ def _audit_references(
         if re.search(r"verify edition|course textbook|placeholder", body, re.I):
             errors.append(f"Reference [{num}] is placeholder text.")
     cited: set[int] = set()
+    prose = "\n".join(cited_text)
     for chunk in cited_text:
         for grp in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", chunk):
             for n_ in re.findall(r"\d+", grp):
                 cited.add(int(n_))
+    for num, cit in refs:
+        if num in cited:
+            continue
+        named = re.match(r"\s*(.+?)\s*\((\d{4})\)", cit)
+        if not named:
+            continue
+        author = re.split(r",| and ", named.group(1), maxsplit=1)[0].strip()
+        surname = author.split()[-1] if author.split() else ""
+        if len(surname) >= 3 and re.search(
+            rf"\b{re.escape(surname)}\b.{{0,40}}{named.group(2)}", prose, re.I,
+        ):
+            cited.add(num)
     over = sorted(c for c in cited if c > len(refs))
     if over:
         errors.append(f"Citation(s) {over} have no matching reference (list ends at [{len(refs)}]).")
