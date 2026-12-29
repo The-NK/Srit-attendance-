@@ -79,7 +79,7 @@ def test_quote_from_another_source_is_replaced_from_the_cited_passage():
 
 
 def test_missing_quote_still_fails_a_fact_the_passage_omits():
-    sentence = "Night closure reduced glacier seepage on the sampled clay soils [1]."
+    sentence = "Night closure changed the harvest calendar of the sampled valley [1]."
     accepted, errors = _review(glacier_plan(sentence), sentence)
     assert not errors
     assert accepted[next(iter(accepted))]["verdict"] == "fail"

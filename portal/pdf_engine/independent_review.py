@@ -484,11 +484,7 @@ def refresh_saved_review(review, d, analysis, section=None, interpretive=False, 
             citation = str(claim.get("citation") or "").strip("[] ")
             quote = claim.get("quote")
             source = sources.get(citation)
-            quote_in_passage = bool(
-                isinstance(quote, str) and len(quote.strip()) >= 12
-                and _quote_matches(quote, source.get("passage") or "")
-            ) if source else False
-            if claim.get("basis") != "published" or not isinstance(text, str) or not source or quote_in_passage:
+            if claim.get("basis") != "published" or not isinstance(text, str) or not source or claim.get("supported"):
                 continue
             old = next((
                 f for f in findings
@@ -507,8 +503,6 @@ def refresh_saved_review(review, d, analysis, section=None, interpretive=False, 
                     ),
                 )
                 changed = True
-                continue
-            if not passage_covers_claim(text, source, d.get("input", "")):
                 continue
             recovered = supporting_passage_quote(text, source, d.get("input", ""))
             if not recovered:
@@ -1461,10 +1455,7 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                         source and isinstance(quote, str) and len(quote.strip()) >= 12
                         and _quote_matches(quote, source.get("passage") or "")
                     )
-                    if (
-                        not valid and source and not quote_in_passage and not _SELF_DESCRIPTION.search(text)
-                        and passage_covers_claim(text, source, d.get("input", ""))
-                    ):
+                    if not valid and source and not quote_in_passage and not _SELF_DESCRIPTION.search(text):
                         recovered = supporting_passage_quote(text, source, d.get("input", ""))
                         if recovered:
                             quote = recovered
