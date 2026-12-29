@@ -85,3 +85,20 @@ def test_audit_flags_crowded_sections():
     long = " ".join(["water"] * 40)
     assert "fewer than 30" in str(sa.audit(report(*[(f"Part {i}", "Short text here.") for i in range(6)])))
     assert "fewer than 30" not in str(sa.audit(report(*[(f"Part {i}", long) for i in range(6)])))
+
+
+@pytest.mark.parametrize("spec", [TRANSIT, FIELD])
+def test_chart_sentence_is_protected_and_sits_with_results(spec):
+    from portal.pdf_engine import independent_review as review, planner
+    out = ac.solve(spec)
+    own = planner.clean(ac.chart_sentence(ac.chart_series(out)), kind="caseStudy")
+    plan = report(("7.2 Benefits", own))
+    assert review.protected_blocks(plan, out) == set()
+    with entailment.scope(ON):
+        assert review.protected_blocks(plan, out) == {"1.1"}
+        assert review.protected_blocks(report(("7.2 Benefits", own + " Extra.")), out) == set()
+    fig = ("fig", "bar", "Values.", {})
+    blocks = [("h", "7.1 Results"), ("p", "R"), ("h", "7.2 Benefits"), ("p", "B"), ("p", own), fig]
+    assert planner.chart_under_results(blocks)[2:5] == [("p", own), fig, ("h", "7.2 Benefits")]
+    other = [("h", "6. Methodology"), ("p", own), fig]
+    assert planner.chart_under_results(list(other)) == other

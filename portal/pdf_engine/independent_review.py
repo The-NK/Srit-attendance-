@@ -3366,6 +3366,12 @@ def protected_blocks(plan, analysis):
     paragraphs = {
         display_notation(clean_soft(p, p)) for p in analysis["paragraphs"]
     } | {display_notation(p) for p in analysis["paragraphs"]}
+    if entailment.active() or entailment.enabled_for(evidence.trusted(plan.get("evidenceContract")) or {}):
+        # The chart depends on this exact sentence, so rewriting it can only fail.
+        series = analysis_chain.chart_series(analysis)
+        if series:
+            own = analysis_chain.chart_sentence(series)
+            paragraphs |= {display_notation(own), display_notation(clean_soft(own, own))}
     for group, _, blocks in evidence.blocks(plan):
         for j, b in enumerate(blocks):
             if b[0] == "p" and display_notation(str(b[1])) in paragraphs:

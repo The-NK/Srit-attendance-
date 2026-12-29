@@ -391,6 +391,17 @@ def room_for_results(layout, prewriting, analysis):
     return moved, prewriting
 
 
+def chart_under_results(blocks):
+    """Move a trailing chart of calculated values, with its sentence, from Benefits to Results."""
+    heads = [i for i, b in enumerate(blocks) if b[0] == "h"]
+    if len(heads) >= 2 and str(blocks[heads[-1]][1]).endswith(".2 Benefits") \
+            and str(blocks[heads[-2]][1]).endswith(".1 Results"):
+        moved = blocks[-2:]
+        del blocks[-2:]
+        blocks[heads[-1]:heads[-1]] = moved
+    return blocks
+
+
 MINI_TOPICS = [
     [
         "Overview",
@@ -3355,6 +3366,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 if code_blk and (sp.get("includeCode") or requested_code or not crowded):
                     blocks.append(code_blk)
             if sp["draw"] and sp["requirements"][z] == sp["diagramSubject"]:
+                chart_text = ""
                 if analysis and sp.get("serverTrussDiagram"):
                     fig_block = (
                         "fig", "truss",
@@ -3375,6 +3387,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                             page, sp, k, group[z] if k != "mini" else z, title, notes, figure_signatures
                         )
                 blocks.append(fig_block)
+                if chart_text and k == "caseStudy" and subject_contract.get("entailment"):
+                    chart_under_results(blocks)
             if tbl_block and not tbl_inserted and z == 0 and "analysisSection" not in sp:
                 blocks.append(tbl_block)
                 tbl_inserted = True
