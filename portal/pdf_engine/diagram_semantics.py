@@ -12,7 +12,10 @@ _LOOP = re.compile(
     r"back-?propagat\w*|closed (?:cycle|circuit)|circulat\w*|recirculat\w*|loop(?:s)? until|repeat(?:s|ed)? until|"
     r"thermostat\w*|regulat(?:es|or|ory) (?:loop|mechanism))\b", re.I)
 _NEGATED = re.compile(r"\b(?:no|not|without|lacks?|lacking|unlike|instead of|rather than|nor|never|absence of|"
-                      r"as opposed to|in contrast to|compared (?:with|to))\b[^.;]{0,50}$", re.I)
+                      r"as opposed to|in contrast to|compar\w* (?:with|to|against)|against|versus|cannot|"
+                      r"before (?:any|considering|introducing|adding|applying))\b[^.;]{0,50}$", re.I)
+_OWN_METHOD = re.compile(r"\b(?:this|the present|the proposed|our) (?:study|case study|analysis|model|method|"
+                         r"approach|report|project|framework|design|scheme|system)\b", re.I)
 _OPEN_LOOP = re.compile(r"\b(?:open[- ]loop|fixed[- ]time|pre-?timed|static (?:timing|schedule|plan)|"
                         r"feed-?forward|one[- ]pass|single[- ]pass|non-?iterative)\b", re.I)
 _CLOSED_LOOP = re.compile(r"\b(?:closed[- ]loop|feedback|adaptive|actuated|iterative)\b", re.I)
@@ -43,7 +46,12 @@ def loop_supported(subject, method, prose):
     frame = f"{subject}. {method}"
     if _OPEN_LOOP.search(frame) and not (_CLOSED_LOOP.search(str(subject)) and describes_loop(subject)):
         return False
-    return describes_loop(frame) or describes_loop(prose)
+    if describes_loop(frame):
+        return True
+    # The page itself may declare that the report's own method has no return path.
+    if any(_OWN_METHOD.search(s) and _OPEN_LOOP.search(s) and not describes_loop(s) for s in _sentences(prose)):
+        return False
+    return describes_loop(prose)
 
 
 def correct_edges(data, subject, method, prose):

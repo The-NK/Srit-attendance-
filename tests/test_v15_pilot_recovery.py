@@ -440,3 +440,47 @@ def test_strict_mode_outlasts_overload_within_bounds(monkeypatch, mode, code, fa
     except ValueError:
         assert failures >= expected
     assert len(calls) == expected and sum(waits) <= 240
+
+@pytest.mark.parametrize("prose, ok", [
+    ("The timer was compared against adaptive controllers.", False),
+    ("Schedules are fixed before any adaptive logic is installed.", False),
+    ("This study uses open-loop dosing. Other plants rely on feedback.", False),
+    ("This model uses feedback from the outlet sensor.", True),
+    ("The regulator uses feedback, unlike manual valves.", True),
+])
+def test_contrasted_loops_do_not_justify_feedback(prose, ok):
+    from portal.pdf_engine import diagram_semantics as ds
+    assert ds.loop_supported("Dosing", "Compute the dose from fixed inputs", prose) is ok
+
+
+@pytest.mark.parametrize("text, flagged", [
+    ("The pump runs at a constant speed throughout the day.", True),
+    ("The objective is to size the pump for peak demand.", False),
+    ("This project compares two pump sizes.", False),
+    ("To determine the required head.", False),
+])
+def test_audit_requires_an_aim(text, flagged):
+    from portal.pdf_engine import substance_audit as sa
+    from tests.test_v15_meaning_recovery import report
+    assert ("academic_presentation" in sa.audit(report(("4. Objective", text)))) is flagged
+
+
+@pytest.mark.parametrize("spec", [SPRING, TRANSIT])
+def test_audit_requires_results_after_method(spec):
+    from portal.pdf_engine import substance_audit as sa
+    from tests.test_v15_meaning_recovery import report
+    calc = ("Worked analysis", analysis_chain.solve(spec)["paragraphs"][1])
+    method = ("6. Methodology", "The procedure applies the governing relation.")
+    assert "academic_presentation" in sa.audit(report(calc, method), {"analysisSpec": spec})
+    assert "academic_presentation" not in sa.audit(report(method, calc), {"analysisSpec": spec})
+
+
+@pytest.mark.parametrize("every, flagged", [(20, True), (3, False)])
+def test_audit_flags_sparse_citation_in_source_based_reports(every, flagged):
+    from portal.pdf_engine import substance_audit as sa
+    from tests.test_v15_meaning_recovery import report
+    body = " ".join(f"Guild {i} kept its own charter{' [1]' if i % every == 0 else ''}." for i in range(40))
+    contract = {"researchLedger": research_rows(), "disciplines": ["interpretive"]}
+    found = str(sa.audit(report(("Guilds", body)), contract))
+    assert ("cite evidence" in found) is flagged
+    assert "cite evidence" not in str(sa.audit(report(("Guilds", body)), dict(contract, disciplines=["quantitative"])))

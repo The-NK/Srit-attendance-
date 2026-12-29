@@ -18,6 +18,13 @@ _EMPTY = re.compile(
 _GENERIC = re.compile(r"\b(?:multifaceted (?:nature|approach|dimensions?|framework)|intricate interplay|complex interplay|nuanced understanding|"
                       r"holistic (?:approach|understanding)|paves? the way|rich tapestry|ever-evolving|"
                       r"in the realm of|a myriad of|delves? into)\b", re.I)
+_AIM = re.compile(
+    r"\b(?:aims?|aimed|aiming|objectives?|goals?|purpose|intends?|intention|seeks?|sets? out|meant to|designed to|"
+    r"focus(?:es)? on)\b|\b(?:this|the present|our)\s+(?:\w+\s+){0,2}(?:study|report|project|analysis|work|"
+    r"investigation|seminar)\s+(?:will\s+)?\w+|\b(?:will|shall)\s+(?:be\s+)?\w+|"
+    r"^(?:first(?:ly)?|second(?:ly)?|third(?:ly)?|finally|also)?,?\s*to\s+\w+", re.I)
+_METHOD_HEADING = re.compile(r"^\s*(?:chapter\s+)?(?:\d+(?:\.\d+)*[.:]?\s+)?(?:research\s+|proposed\s+|design\s+)?"
+                             r"(?:methodology|methods?)\b", re.I)
 _CITE = re.compile(r"\s*\[\d+(?:\s*,\s*\d+)*\]")
 
 
@@ -116,6 +123,15 @@ def audit(plan, contract=None):
     for (_, heading), texts in sections.items():
         if pr.role_issue(heading, " ".join(texts)):
             add("academic_presentation", 1.0, f'The section "{heading}" does not do what its heading promises.')
+        elif pr._ROLE_AIM.match(heading) and not any(_AIM.search(s) for t in texts for s in pr.sentences(t)):
+            add("academic_presentation", 1.0, f'The section "{heading}" states no aim.')
+    if analysis:
+        order = [h for _, h in sections]
+        placed = next((i for i, (_, _, t) in enumerate(rows) if t[:40] in fixed), None)
+        if placed is not None and not any(_METHOD_HEADING.match(w.split(" / ")[0]) or _METHOD_HEADING.match(h)
+                                          for w, h, _ in rows[:placed + 1]) \
+                and any(_METHOD_HEADING.match(h) for h in order):
+            add("academic_presentation", 1.0, "Calculated results appear before the methodology section.")
 
     subject = f"{plan.get('title', '')}. {(plan.get('generatedFor') or {}).get('input', '')}"
     method = str((plan.get("academicPlan") or {}).get("method") or "")
@@ -158,6 +174,12 @@ def audit(plan, contract=None):
             add("research_and_references", 1.0, "Most references come from the same lead author.")
         thin = sum("abstract only" in str(s.get("evidenceScope") or "") for s in sources.values())
         disciplines = list(contract.get("disciplines") or [])
+        if disciplines[:1] == ["interpretive"]:
+            body = [s for where, _, t in rows if not _SUMMARY.search(where) for s in pr.sentences(t)]
+            cited = sum(bool(_CITE.search(s)) for s in body)
+            if len(body) >= 30 and cited < 0.15 * len(body):
+                add("research_and_references", 1.5,
+                    f"Only {cited} of {len(body)} body sentences in this source-based report cite evidence.")
         if disciplines[:1] == ["interpretive"] and len(sources) >= 3 and thin == len(sources):
             add("research_and_references", 0.5, "Every source for this interpretive report was read only as an abstract.")
     return found
