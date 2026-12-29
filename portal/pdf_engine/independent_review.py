@@ -247,6 +247,12 @@ _RETRACTED_FINDING = re.compile(
 )
 
 
+_REPEATED_CITATION = re.compile(
+    r"(?:double|duplicate|repeated|redundant|repetitive|multiple|excessive)\s+(?:in-text\s+)?citations?\b|"
+    r"consolidate\s+(?:the\s+)?citations|citations?\s+(?:is|are)\s+(?:unnecessary|redundant|repetitive)|"
+    r"citation of source \[?\d+\]?.{0,60}unnecessary", re.I)
+
+
 def _retracted(message):
     sentences = [s for s in re.split(r"(?<=[.!?])\s+", message.strip()) if s]
     return bool(sentences) and bool(_RETRACTED_FINDING.search(sentences[-1]))
@@ -2008,6 +2014,8 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                 if severity == "minor" and _UNSUPPORTED_REVIEW.search(message):
                     # A reviewer's own statement that evidence is missing is a substantive defect.
                     severity = "major"
+                if entailment.active() and _REPEATED_CITATION.search(message) and not _UNSUPPORTED_REVIEW.search(message):
+                    severity = "minor"  # Each sentence carries its own citation by design.
                 findings.append(_finding(
                     section, block, category,
                     severity, message, proof,
@@ -2262,7 +2270,8 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
             if not claims and not findings:
                 raise ValueError(_NO_CLAIM)
             blocking = any(f["severity"] in BLOCKING for f in findings)
-            if verdict == "fail" and not blocking:
+            if verdict == "fail" and not blocking and not (entailment.active() and any(
+                    _REPEATED_CITATION.search(f["message"]) for f in findings)):
                 raise ValueError("failed review has no critical or major finding")
             accepted[sid] = dict(
                 verdict="fail" if blocking else "pass",
@@ -3854,6 +3863,7 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
     withdrawn = [n for old in dict.fromkeys(removed) for n in set(citation_numbers(old, sources))]
     material = [m for m in material if withdrawn.count(m["citation"].strip("[]")) < 3]
     allowed = {}
+    spent_evidence = paragraph_repair.used_evidence(prose.values(), sources) if entailment.active() else set()
     common = set(concept_tokens(f"{d.get('input', '')} {plan.get('title', '')}"))
     contract = evidence.trusted(plan.get("evidenceContract")) or {}
     uncovered = []
@@ -3887,6 +3897,8 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                 m for m in material
                 if (m["citation"].strip("[]") in scope if scope else own & set(concept_tokens(m["statement"])))
                 and not (coherent and not paragraph_repair.suits(heading, m["statement"]))
+                and not (entailment.active() and (paragraph_repair.procedural(m["statement"])
+                                                  or paragraph_repair.is_used(m, spent_evidence)))
             ]
             local.sort(key=lambda m: (bool(coherent and paragraph_repair.procedural(m["statement"])),
                                       -len(own & set(concept_tokens(m["statement"])))))
@@ -3935,7 +3947,11 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
             rules = paragraph_repair.BALANCE_RULES if coherent else ""
             if entailment.active():
                 rules = paragraph_repair.MEANING_BALANCE_RULES
-            answer = await call(BALANCE_PROMPT + rules, payload)
+            base = BALANCE_PROMPT
+            if entailment.active() and not analysis:
+                base = base.replace("\n(for limitations, say what limits the model or what it cannot show)",
+                                    ", in the vocabulary of this subject and only where it belongs")
+            answer = await call(base + rules, payload)
         except (ValueError, asyncio.TimeoutError) as exc:
             problem = str(exc) or "The request timed out."
             continue
@@ -4214,9 +4230,13 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     raise error
 
     protected = protected_blocks(working, analysis)
-    if entailment.active() and analysis:
+    def settle_citations(candidate):
+        done = entailment.narrow_groups(candidate, sources, protected)
+        return done + (entailment.detach_standard(candidate, sources, protected) if analysis else [])
+
+    if entailment.active():
         await entailment.judge_plan(working, sources, call, d.get("input", ""), protected)
-        if entailment.detach_standard(working, sources, protected):
+        if settle_citations(working):
             save_draft([])
     reviews = await review_sections(working, d, call)
     examined, substance = None, []
@@ -4225,7 +4245,9 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         local = deterministic(working, d, sources, analysis)
         # Apply the same severity and retraction rules to reviews saved before these checks were added.
         for reviewed in reviews.values():
-            kept = [f for f in reviewed["findings"] if not _retracted(f["message"])]
+            kept = [f for f in reviewed["findings"] if not _retracted(f["message"]) and not (
+                entailment.active() and _REPEATED_CITATION.search(f["message"])
+                and not _UNSUPPORTED_REVIEW.search(f["message"]))]
             if len(kept) != len(reviewed["findings"]):
                 reviewed["findings"] = kept
                 reviewed["verdict"] = "fail" if any(f["severity"] in BLOCKING for f in kept) else "pass"
@@ -4458,8 +4480,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     changed.add(key)
             if entailment.active():
                 await entailment.judge_plan(candidate, sources, call, d.get("input", ""), protected)
-                if analysis:
-                    changed.update(entailment.detach_standard(candidate, sources, protected))
+                changed.update(settle_citations(candidate))
             if grounded:
                 withdrawn = []
                 for key, rows in targets.items():

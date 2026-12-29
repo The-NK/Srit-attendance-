@@ -245,3 +245,85 @@ def test_strict_mode_waits_briefly_after_overload(monkeypatch):
         route(router, entailment.PROMPT, scripted({CAPABLE[0]: lambda: status(503)})[0])
         waits.append(router.health[CAPABLE[0]].cooldown_until - time.monotonic())
     assert waits[0] > 50 and 5 < waits[1] <= 10
+
+
+# ---------------------------------------------------------------- second pilot round
+
+def by_source(good):
+    async def call(prompt, payload):
+        return {"results": [dict(id=c["id"], supported=c["source"] in good, evidence=[1], reason="Not stated.")
+                            for c in payload["claims"]]}
+    return call
+
+
+@pytest.mark.parametrize("good, expected", [(["1"], "[1]"), (["2"], "[2]"), (["1", "2"], "[1, 2]"), ([], "[1, 2]")])
+def test_grouped_citations_keep_only_supporting_sources(good, expected):
+    group = REWORDED.replace("[1]", "[1, 2]")
+    plan = plan_for(f"{group} {REWORDED}", **ON)
+    with entailment.scope(ON):
+        asyncio.run(entailment.judge([group], sources(), by_source(good)))
+        entailment.narrow_groups(plan, sources())
+        assert entailment.settle_text(group, sources()).endswith(expected + ".")
+    assert plan["body"][0][2][1][1].startswith(REWORDED.replace("[1]", expected))
+
+
+def test_repeated_citation_style_is_not_blocking():
+    async def call(prompt, payload):
+        if prompt.startswith(review.REVIEW_PROMPT):
+            out = answer(payload)
+            for sid, section in payload["sections"].items():
+                if "1.1" in section["blocks"]:
+                    out["reviews"][sid].update(verdict="fail", findings=[dict(
+                        block="1.1", category="citation", severity="major", evidence=REWORDED,
+                        message="Double citation of Source 1 in the same block is unnecessary.")])
+            return out
+        return await engine(None)(prompt, payload)
+    with job():
+        assert asyncio.run(review.enforce(plan_for(REWORDED, **ON), D, call, grounded=True))[1]["status"] == "passed"
+
+
+def test_renewed_paragraphs_get_unused_evidence():
+    plan = plan_for(REWORDED, **ON)
+    plan["body"][0][2].append(["p", "Shelter matters a great deal for planting in general terms."])
+    inv = review.sections(plan, "caseStudy")
+    section = next(s for s in inv.values() if "1.2" in s["blocks"])
+    f = review._finding(section, "1.2", "repetition", "major", "Repeats 1.1.", plan["body"][0][2][2][1])
+    seen = []
+    with entailment.scope(ON):
+        asyncio.run(entailment.judge_plan(plan, sources(), by_source(["1", "2"])))
+        asyncio.run(pr.rewrite(plan, D, engine(lambda row: seen.append(dict(row)) or row["paragraph"]), {"1.2": [f]},
+                               sources(), None, set(), [], inv))
+    offered = " ".join(m["statement"] for m in seen[0]["sourceMaterial"])
+    assert seen[0]["strategy"] == "renew" and "cooperatives" in offered
+    assert "sheltered tidal" not in offered and "Abandoned" not in offered and "abandoned" not in offered
+    assert pr.procedural("It evaluates the impact of changes in farming systems on rural life.")
+    assert not pr.procedural("Farming systems changed rural life.")
+
+
+def test_validity_check_sees_the_declared_method():
+    from portal.pdf_engine import analysis_validity as av
+    seen = []
+
+    async def call(prompt, payload):
+        seen.append((prompt, payload))
+        return {"sound": False, "problem": "The model omits the damping that defines the topic."}
+    assert "damping" in asyncio.run(av.check(SPRING, "Damped mounts", call, "", "Damped response"))["issue"]
+    assert seen[0][0] == av.METHOD_PROMPT and seen[0][1]["declaredMethod"] == "Damped response"
+    asyncio.run(av.check(SPRING, "Damped mounts", call))
+    assert seen[1][0] == av.PROMPT and "declaredMethod" not in seen[1][1]
+
+
+def test_vacuous_checks_are_dropped():
+    spec = dict(copy.deepcopy(TRANSIT), checks=[dict(left="r", relation=">", right=0, label="Positive revenue"),
+                                                dict(left="s", relation=">", right=0, label="No loss")])
+    assert [c["left"] for c in analysis_chain.with_sensitivity(spec)["checks"]] == ["s"]
+
+
+def test_unsupported_chart_falls_back_to_the_calculation_order():
+    from portal.pdf_engine import planner
+    spec = SPRING
+    out = analysis_chain.solve(analysis_chain.with_sensitivity(spec))
+    fig, _ = planner._recover_analysis_chart({"sections": []}, {"diagramType": "bar"}, "mini", [3], "", set(), out, {})
+    assert fig[1] == "flow" and fig[3][1] == "Static deflection"
+    plain = analysis_chain.solve(spec)
+    assert planner._recover_analysis_chart({"sections": []}, {"diagramType": "bar"}, "mini", [3], "", set(), plain, {})[0] is None

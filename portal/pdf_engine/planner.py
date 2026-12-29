@@ -812,6 +812,21 @@ def _recover_analysis_chart(page, spec, kind, group, notes, used, analysis, prew
                     return fig, ""
             except (ValueError, TypeError, KeyError):
                 pass
+    steps = [str(s.get("label") or "") for s in (analysis or {}).get("steps") or [] if isinstance(s, dict)]
+    from . import evidence as contract_state
+
+    if ((analysis or {}).get("sensitivity") or (contract_state.active.get() or {}).get("entailment")) and len(steps) >= 2:
+        # Repair cannot change chart values, so show the order of the verified calculation.
+        nodes = (["Assumed inputs"] + steps[:3]) if len(steps) >= 3 else ["Assumed inputs", *steps, "Sensitivity check"]
+        candidate = dict(page, nodes=nodes, diagram=dict(type="flow", nodes=nodes),
+                         caption="Order of the quantities evaluated in the worked analysis.")
+        try:
+            fig, sig = _parse_diagram(candidate, "flow", kind, group)
+            if sig not in used:
+                used.add(sig)
+                return fig, ""
+        except (ValueError, TypeError, KeyError):
+            pass
     return None, ""
 
 
@@ -2294,7 +2309,13 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 "analysis-formula-v15:" + digest((raw, spec, academic_plan.FORMULA_PROMPT, academic_plan.REALISM_PROMPT)),
                 academic_plan.formula_check,
             )
-            if not issue and research_record.get("expansion"):
+            if not issue and (research_record.get("expansion") or 0) >= 4:
+                method = str(prewriting.get("method") or "")
+                issue = await judged(
+                    "analysis-validity-v2:" + digest((raw, spec, method, analysis_validity.METHOD_PROMPT)),
+                    analysis_validity.check, supplied_notes, method,
+                )
+            elif not issue and research_record.get("expansion"):
                 issue = await judged(
                     "analysis-validity-v1:" + digest((raw, spec, analysis_validity.PROMPT, analysis_validity.RANGE_PROMPT)),
                     analysis_validity.check, supplied_notes,
@@ -2678,7 +2699,14 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             re.I,
         ):
             diag_kind = "state"
-        if diag_kind == "bar" and not chart_available(notes):
+        chart_notes = notes
+        if analysis and subject_contract.get("entailment") and analysis.get("type") == "chain":
+            from .analysis_chain import chart_series
+
+            if not chart_series(analysis):
+                # Unrelated inputs that share a unit, such as span, width and depth, are not a chart series.
+                chart_notes = supplied_notes
+        if diag_kind == "bar" and not chart_available(chart_notes):
             diag_kind = "compare"
         elif diag_kind == "bar" and re.search(
             r"sensitivity|convergence|frequency response|time series|waveform|trajectory|step response",

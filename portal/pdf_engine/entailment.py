@@ -156,15 +156,16 @@ def _claims(texts, sources):
         parts = list(dict.fromkeys(whole(text)))
         for part in parts:
             cited = list(dict.fromkeys(citation_numbers(part, sources)))
-            if len(cited) != 1 or len(part.split()) < 6 or _SELF_DESCRIPTION.search(part):
+            if not 1 <= len(cited) <= 3 or len(part.split()) < 6 or _SELF_DESCRIPTION.search(part):
                 continue
-            source = sources.get(cited[0])
-            if _eligible(source):
-                if _relations(source):
-                    from .independent_review import _single_quote_supports
-                    if _single_quote_supports(part, source["passage"], source, ""):
-                        continue
-                out[(_source_id(source), _key(part))] = (part, cited[0])
+            for n in cited:  # Each source of a group must establish the sentence by itself.
+                source = sources.get(n)
+                if _eligible(source):
+                    if _relations(source):
+                        from .independent_review import _single_quote_supports
+                        if _single_quote_supports(part, source["passage"], source, ""):
+                            continue
+                    out[(_source_id(source), _key(part))] = (part, n)
     return out
 
 
@@ -287,6 +288,60 @@ def detach_standard(plan, sources, protected=()):
             blocks[j] = ("p", new, *blocks[j][2:])
             changed.append(key)
     return changed
+
+
+def narrow_groups(plan, sources, protected=()):
+    """Keep in a grouped citation only the sources that establish the sentence, when at least one does."""
+    from . import evidence
+    from .independent_review import citation_numbers
+    from .paragraph_repair import sentences as whole
+
+    spots = [(f"{g}.{j}", blocks, j) for g, _, blocks in evidence.blocks(plan) for j, b in enumerate(blocks)
+             if g and b and b[0] == "p"]
+    uses = {}
+    for _, blocks, j in spots:
+        for n in citation_numbers(str(blocks[j][1]), sources):
+            uses[n] = uses.get(n, 0) + 1
+    changed = []
+    for key, blocks, j in spots:
+        if key in protected:
+            continue
+        text = new = str(blocks[j][1])
+        for part in whole(text):
+            marks = _CITE.findall(part)
+            cited = list(dict.fromkeys(citation_numbers(part, sources)))
+            if len(marks) != 1 or len(cited) < 2:
+                continue
+            keep = [n for n in cited if (verdict(part, sources.get(n)) or {}).get("ok")]
+            drop = [n for n in cited if n not in keep]
+            if not keep or not drop or any(uses.get(n, 0) < 2 for n in drop):
+                continue
+            new = new.replace(part, _CITE.sub(lambda m: m[0][:m[0].index("[")] + f"[{', '.join(keep)}]", part))
+            for n in drop:
+                uses[n] -= 1
+        if new != text:
+            blocks[j] = ("p", new, *blocks[j][2:])
+            changed.append(key)
+    return changed
+
+
+def settle_text(text, sources, computed=False, keep=()):
+    """Apply the same citation clean-up to one candidate paragraph before it is checked."""
+    from .independent_review import citation_numbers
+    from .paragraph_repair import sentences as whole
+
+    for part in whole(text):
+        marks = _CITE.findall(part)
+        cited = list(dict.fromkeys(citation_numbers(part, sources)))
+        if len(marks) != 1:
+            continue
+        rows = {n: verdict(part, sources.get(n)) or {} for n in cited}
+        good = [n for n in cited if rows[n].get("ok")]
+        if len(cited) > 1 and good and len(good) < len(cited) and all(n in good or n not in keep for n in cited):
+            text = text.replace(part, _CITE.sub(lambda m: m[0][:m[0].index("[")] + f"[{', '.join(good)}]", part))
+        elif computed and len(cited) == 1 and rows[cited[0]].get("standard") and cited[0] not in keep:
+            text = text.replace(part, _CITE.sub("", part))
+    return text
 
 
 async def judge_plan(plan, sources, call, topic="", protected=()):

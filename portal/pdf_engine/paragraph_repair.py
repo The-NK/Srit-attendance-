@@ -104,7 +104,13 @@ MEANING_REWRITE_PROMPT = REWRITE_PROMPT.replace(
   express the rest in your own sentence structure. Never copy eight or more consecutive words.""",
 ) + """
 When strategy is "rebuild", earlier edits of this paragraph failed. Ignore previous wording and write the
-paragraph afresh from the sourceMaterial offered, using fewer and simpler claims."""
+paragraph afresh from the sourceMaterial offered, using fewer and simpler claims.
+When strategy is "renew", the paragraph repeats others or says nothing specific. Replace it with one new, specific
+point that neither sameSection nor otherParagraphs makes. Develop one or two offered statements and explain a
+concrete mechanism, trade-off or consequence. Without sourceMaterial, reason concretely from facts the report
+has already established. Do not open with "This report" and do not call for holistic or balanced approaches.
+A cited sentence states one fact. Split a compound claim so that each cited sentence rests on one statement.
+An official statistic names its country or region in the same sentence."""
 
 MEANING_BALANCE_RULES = """The additions must read as a natural continuation of the same paragraph. Paraphrase a
 source faithfully in your own sentence structure and never copy eight or more consecutive words from it.
@@ -919,6 +925,35 @@ def problems_in(original, text, sources, topic, analysis, removed, elsewhere, mu
     return out
 
 
+def used_evidence(texts, sources):
+    """{(citation, source sentence)} that the given paragraphs already rest on."""
+    from .independent_review import citation_numbers
+
+    used = set()
+    for text in texts:
+        for s in sentences(text):
+            for n in citation_numbers(s, sources):
+                for q in sentences((entailment.verdict(s, sources.get(n)) or {}).get("quote", "")):
+                    used.add((f"[{n}]", q))
+    return used
+
+
+def is_used(row, used):
+    core = row["statement"].rstrip(".")[1:60]
+    return any(c == row["citation"] and core in q for c, q in used)
+
+
+def fresh_material(heading, text, pool, used, taken, must=(), limit=5):
+    """Unused evidence for a paragraph that has to say something new."""
+    own = set(concept_tokens(f"{heading} {text}"))
+    rows = [m for m in pool if m["statement"] not in taken and not procedural(m["statement"])
+            and not _is_official_text(m["statement"]) and suits(heading, m["statement"])
+            and (not is_used(m, used) or m["citation"].strip("[]") in must)]
+    rows.sort(key=lambda m: (m["citation"].strip("[]") not in must, is_used(m, used),
+                             len(m["statement"].split()) > 40, -len(own & set(concept_tokens(m["statement"])))))
+    return rows[:limit]
+
+
 async def rewrite(plan, d, call, targets, sources, analysis, protected, removed, inventory):
     """Rewrite affected paragraphs whole. Returns {block: text} for the best candidate of each."""
     from .independent_review import (_CITED_AIM, _SUMMARY_SECTION, _flagged_sentence, _locate, _prose, _removable,
@@ -932,6 +967,10 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             pool += official_material(n, source)
     topic = d.get("input", "")
     requests, meta, taken, flagged, held = {}, {}, set(), {}, set()
+    neighbours = {}
+    used = used_evidence([b for k, b in prose.items() if not k.startswith("0.") and k in owner and not
+                          _SUMMARY_SECTION.search(f"{owner[k]['section']} {owner[k]['chapter']}")],
+                         sources) if entailment.active() else set()
     for key, rows in targets.items():
         group, index = _locate(plan, key)
         if group[index][0] != "p" or key not in owner:
@@ -946,6 +985,18 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             f["category"] in ("repetition", "incoherent paragraph") for f in rows))
         local = [] if (summary and not must) else material_for(
             plan, key, section["section"], text, sources, pool, must, taken, widen)
+        renew = entailment.active() and any(f["category"] in ("repetition", "incoherent paragraph") for f in rows)
+        if renew:
+            neighbours[key] = [b for k, b in prose.items() if k != key and k not in protected
+                               and k.split(".")[0] == key.split(".")[0]]
+            if not summary:
+                keep = [n for n in dict.fromkeys(citation_numbers(text, sources))
+                        if not any(n in citation_numbers(b, sources) for k, b in prose.items() if k != key)]
+                local = fresh_material(section["section"], text, pool, used, taken, list(must) + keep) or local
+        elif entailment.active() and local:
+            local = [m for m in local if not is_used(m, used) or m["citation"].strip("[]") in must
+                     or any(m["statement"] in (entailment.verdict(s, sources.get(m["citation"].strip("[]"))) or {})
+                            .get("quote", "") for s in sentences(text))] or local[:2]
         if summary and not must:
             local = material_for(plan, key, section["section"], text, sources, [], must, taken)
         if analysis and not must and _OWN_CASE.search(f"{section['section']} {section['chapter']}"):
@@ -968,6 +1019,9 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                 f["category"] in ("missing analysis", "incoherent paragraph") for f in rows) else words,
             problems=[f["message"] for f in rows][:6], mustRemove=gone, sourceMaterial=local,
         )
+        if renew:
+            requests[key]["strategy"] = "renew"
+            requests[key]["sameSection"] = neighbours[key]
         if change:
             requests[key]["mustChange"] = list(dict.fromkeys(change))
         if must:
@@ -1008,7 +1062,7 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                 for k, row in pending.items():
                     offered, _, must = meta[k]
                     spare = [m for m in pool if m["statement"] not in taken and suits(row["section"], m["statement"])
-                             and not procedural(m["statement"])]
+                             and not procedural(m["statement"]) and not is_used(m, used)]
                     if row["sourceMaterial"] and spare:
                         own = set(concept_tokens(f"{row['section']} {row['paragraph']}"))
                         spare.sort(key=lambda m: (m["citation"].strip("[]") not in must,
@@ -1037,6 +1091,8 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                     pending[k]["previousAttemptRejected"] = "Return the complete paragraph as one string."
                     continue
                 text = " ".join(text.split())
+                if meaning:
+                    text = entailment.settle_text(text, sources, bool(analysis), meta[k][2])
                 issues = check(k, text)
                 if len(text.split()) > requests[k]["targetWords"] * 1.35 + 10:
                     issues.append(f"Shorten to about {requests[k]['targetWords']} words.")
@@ -1102,7 +1158,9 @@ async def _unfaithful(call, texts, requests, sources, topic):
             f"[{n}] {nearest_context(text, sources[n]) if entailment.active() else str(sources[n]['passage'])[:2500]}"
             for n in cited)
         items.append(dict(id=k, text=f"Heading: {requests[k]['section']}\nProblems: {' '.join(requests[k]['problems'])}"
-                                     f"\nParagraph: {text}\nSources:\n{evidence_text or '(none)'}"))
+                                     f"\nParagraph: {text}\nSources:\n{evidence_text or '(none)'}"
+                                     + ("\nSame section, which it must not repeat:\n" + "\n".join(requests[k]["sameSection"])
+                                        if requests[k].get("sameSection") else "")))
     try:
         answer = await call(FIDELITY_PROMPT, dict(topic=topic, statements=items))
     except (ValueError, asyncio.TimeoutError) as exc:
@@ -1168,7 +1226,8 @@ _PROCEDURE = re.compile(
     r"(?:is|are|was|were) (?:also )?(?:compared and analy[sz]ed|performed|conducted|carried out|tested|presented)|"
     r"(?:is|are|was|were) used to (?:compare|test|evaluate|assess|simulate|examine)|"
     r"(?:has|have) resulted in \w+ (?:major |main |key )?findings|the conclusion is drawn|"
-    r"(?:has|have) (?:resulted in|yielded|produced|led to) (?:\w+ ){0,2}findings|(?:test|experimental) results? includes?|the present (?:experiment|research|work)|in this research)\b", re.I)
+    r"(?:has|have) (?:resulted in|yielded|produced|led to) (?:\w+ ){0,2}findings|"
+    r"^(?:it|this (?:study|paper|article|work))\s+(?:further\s+|also\s+)?(?:evaluates|analy[sz]es|applies|suggests some|examines|explores|assesses)\b|(?:test|experimental) results? includes?|the present (?:experiment|research|work)|in this research)\b", re.I)
 
 
 def procedural(statement):
@@ -1302,7 +1361,12 @@ MEANING_WRITING_RULES = WRITING_RULES.replace(
     "belong to another section in academicPlan.sections. Give uncited sentences real analytical work: explain a "
     "mechanism, compare two stated findings, or draw out a specific implication or limit. Avoid generic sentences "
     "that could appear in a report on any subject. For literature and history, discuss the specific works, "
-    "characters, events and places that the sources name. An Objective section opens by stating the aim."
+    "characters, events and places that the sources name. An Objective section opens by stating the aim. "
+    "This overrides the earlier permission to merge citations: never group two citations on one sentence. "
+    "Each cited sentence carries one fact; put any added cause, purpose or evaluation in a separate uncited "
+    "sentence. An official statistic names its country or region in the same sentence and appears in one body "
+    "section only. Objectives state aims briefly and do not present findings. Do not begin body paragraphs with "
+    "'This report'. Do not reproduce a source's obvious misprint or awkward idiom."
 )
 COMPUTED_RULE = (
     " This report computes its own results. Use published findings in background and literature sections. "

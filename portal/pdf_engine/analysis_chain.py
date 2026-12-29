@@ -942,6 +942,8 @@ def _sensitivity(spec, solved, change=0.10):
     rows.sort(key=lambda r: -abs(r["percent"]))
 
     def lower(text):
+        if text[1:2].islower() and re.fullmatch(r"[A-Z][a-z]+(?: [A-Z][a-z]+)+", text):
+            return text.lower()
         return text[:1].lower() + text[1:] if text[1:2].islower() else text
 
     parts = [f"raising {lower(inputs[r['input']]['meaning'])} "
@@ -961,6 +963,21 @@ def with_sensitivity(spec, earlier=None):
     except (ValueError, TypeError, KeyError, ArithmeticError):
         return spec
     # Subtracting like quantities is often plain bookkeeping, so only an explicit variation counts here.
+    if isinstance(base.get("checks"), list):
+        steps = {s["symbol"]: s["expression"] for s in solved["steps"]}
+
+        def positive(symbol, depth=0):
+            e = steps[symbol]
+            if depth > 20 or re.search(r"[-+]|log|ln|sin|cos|tan", e):
+                return False
+            return all(positive(n, depth + 1) for n in re.findall(r"[A-Za-z]\w*", e) if n in steps)
+
+        if all(r["value"] > 0 for r in solved["inputs"]):
+            # "x > 0" proves nothing when x is a product or quotient of positive inputs.
+            base["checks"] = [c for c in base["checks"] if not (
+                isinstance(c, dict) and c.get("relation") in (">", ">=", "≥")
+                and str(c.get("right")).strip() in ("0", "0.0")
+                and str(c.get("left")).strip() in steps and positive(str(c["left"]).strip()))]
     if any(_VARIATION_LABEL.search(str(s.get("label") or "")) for s in solved["steps"]):
         return base
     asked = [w for w in (spec.get("sensitivity"), earlier) if isinstance(w, dict)]
