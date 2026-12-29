@@ -1,0 +1,2744 @@
+{
+  "h01-base-isolation-modern": {
+    "ok": true,
+    "pages": 13,
+    "warnings": [],
+    "fill": {
+      "9": 93.8,
+      "10": 96.8,
+      "11": 94.6,
+      "12": 94.6,
+      "13": 90.7
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 36.03,
+        "largest_internal_gap_pt": 131.6
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 68.29,
+        "band_coverage_pct": 42.06,
+        "largest_internal_gap_pt": 20.4
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 91.3,
+        "band_coverage_pct": 23.9,
+        "largest_internal_gap_pt": 176.2
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 18.82,
+        "largest_internal_gap_pt": 212.8
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 38.0,
+        "largest_internal_gap_pt": 127.0
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 94.3,
+        "band_coverage_pct": 76.04,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.64,
+        "band_coverage_pct": 67.31,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 69.75,
+        "band_coverage_pct": 46.78,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 93.84,
+        "band_coverage_pct": 71.1,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 96.8,
+        "band_coverage_pct": 73.65,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 94.61,
+        "band_coverage_pct": 75.74,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 94.61,
+        "band_coverage_pct": 72.42,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 61.44,
+        "largest_internal_gap_pt": 23.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "7 calculations or worked formulas were recomputed; 10 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "1 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.43,
+      "metrics": {
+        "pages": 13,
+        "ordinary_body_min_span_pct": 93.84,
+        "ordinary_body_avg_span_pct": 94.97,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 25.1,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.3",
+              "page": 9,
+              "section": "1.2 Underlying Isolation Concepts",
+              "block": "1.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [1] does not establish this statement. The source compares future earthquakes to those used in the original design rather than just similar events, and the two facts are in non-consecutive sentences (7 and 13).",
+              "evidence": "During the 1994 Northridge earthquake, the base-isolated USC hospital reduced seismic response compared to a fixed-base structure and is expected to perform well in similar future events [1]."
+            },
+            {
+              "sectionId": "s1.7",
+              "page": 9,
+              "section": "1.4 Applications",
+              "block": "1.8",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. The two parts of the claim come from non-consecutive sentences (1 and 9) in the source abstract.",
+              "evidence": "An intervention at the Hospital Centre of Avellino in Italy retrofitted a multiple-building structure with base isolation, addressing accidental torsional effects and potential pounding between adjacent units during strong earthquakes [3]."
+            },
+            {
+              "sectionId": "s1.9",
+              "page": 9,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "1.10",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [4] does not establish this statement. Source 4 only states that earthquakes cause structural damage to buildings; it does not mention severity, frequency, or interrupting essential community services and emergency care.",
+              "evidence": "Earthquakes frequently inflict severe structural damage, interrupting essential community services when emergency care is needed most [4]."
+            },
+            {
+              "sectionId": "s1.9",
+              "page": 9,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "1.10",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [2] does not establish this statement. The source only states measured and calculated maximum displacements are compared; it does not claim this supports safer verification of critical hospital infrastructure.",
+              "evidence": "Comparing measured isolation-level displacements against nonlinear response history analysis under recorded near-fault motions supports safer verification of critical hospital infrastructure [2]."
+            },
+            {
+              "sectionId": "s3.5",
+              "page": 11,
+              "section": "3.3 Governing Mechanical Relationships",
+              "block": "3.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [1] does not establish this statement. The source states CSMIP data are available for performance evaluation, not that they benchmark unspecified relationships.",
+              "evidence": "California Strong Motion Instrumentation Program data benchmark these relationships [1]."
+            },
+            {
+              "sectionId": "s4.11",
+              "page": 12,
+              "section": "4.4 Advantages and limitations",
+              "block": "4.12",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. The source addresses accidental torsional effects and potential pounding for the Avellino hospital rather than stating generally that multi-building retrofits introduce them.",
+              "evidence": "Multi-building retrofits introduce torsional coupling and pounding issues [3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [1] does not establish this statement. Source 1 discusses only the USC hospital building and does not mention lead rubber bearings, double spherical sliding devices, or period lengthening.",
+              "evidence": "Across the reviewed literature, both elastomeric bearings such as lead rubber bearings and double spherical sliding devices aim to lengthen the fundamental vibration period and dissipate seismic energy below the superstructure [1, 2, 4]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [1] does not establish this statement. Source 1 reports only the USC hospital in the 1994 Northridge earthquake, not retrofit assessments or a general finding across multiple events.",
+              "evidence": "In recorded strong-motion events and retrofit assessments, properly detailed isolation interfaces reduce floor acceleration and interstory drift demands compared with fixed-base configurations while helping the hospital superstructure remain essentially elastic [1, 3, 4]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. Source 3 uses nonlinear time-history analysis with a Bouc-Wen model and does not discuss an equivalent-linear model, higher-mode participation, or soil-structure interaction.",
+              "evidence": "Furthermore, the idealized equivalent-linear model assumes a rigid superstructure and neglects higher-mode participation, soil-structure interaction, accidental torsional effects, and potential pounding between adjacent hospital wings [3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [2] does not establish this statement. Source 2 does not recommend three-dimensional nonlinear analysis, site-specific ground motion suites, or future design verification practices.",
+              "evidence": "Future design verification should therefore incorporate three-dimensional nonlinear response-history analysis, site-specific ground motion suites, and explicit assessment of structural and nonstructural displacement clearances [2, 3]."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "1.10",
+            "1.4",
+            "1.8",
+            "3.6",
+            "4.12",
+            "5.0",
+            "5.2"
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s4.11",
+              "page": 12,
+              "section": "4.4 Advantages and limitations",
+              "block": "4.12",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: the second sentence introduces a retrofit case study unrelated to advantages or limitations. Remove it or explain how it illustrates them.",
+              "evidence": "An Italian case study investigates retrofitting a multi-building complex at the Hospital Centre of Avellino [3]."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "4.12"
+          ],
+          "withdrawnStatements": [
+            "In multi-building hospital retrofits, base isolation also raises specific issues such as accidental torsion and pounding between adjacent units during strong earthquakes, which limit simple implementation without careful seismic gap and bearing design [3]."
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract accurately summarizes the scope, methodology, illustrative SDOF calculations, key trade-offs, and evidentiary limitations, remaining consistent with the rest of the report and the calculated analysis.",
+          "claims": [
+            {
+              "block": "0.0",
+              "claim": "This mini project investigates seismic base isolation as a protective strategy that decouples the hospital superstructure from horizontal ground shaking through a flexible, energy-dissipating interface installed at the foundation level.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "The methodology combines a comparative synthesis of four peer-reviewed hospital case studies with an equivalent-linear single-degree-of-freedom analytical formulation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Under assumed steady-state cyclic loading, the illustrative calculation yields an effective isolation period of 2.2943 s, an equivalent viscous damping ratio of 0.19947, a peak horizontal base shear force of 15,000,000 N, and a peak superstructure acceleration of 1.875 m/s\u00b2.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.3",
+              "claim": "Because the supplied literature consists solely of abstracts and the equivalent-linear model omits higher-mode and soil-structure interaction effects, further validation requires full nonlinear response-history analyses using site-specific ground motion records.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Concise overview introducing seismic base isolation and correctly citing the USC hospital Northridge response.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "The base-isolated University of Southern California hospital building experienced strong motion during the 1994 Northridge earthquake, with its behavior evaluated using recorded data [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The base-isolated University of Southern California (USC) hospital building experienced strong motion during the 1994 Northridge earthquake. California Strong Motion Instrumentation Program data of the response are available for performance evaluation. The objective of this study is to evaluate the seismic performance of the base-isolated USC hospital building during the 1994 Northridge earthquake."
+            },
+            {
+              "block": "1.1",
+              "claim": "Seismic base isolation decouples a hospital superstructure from damaging horizontal ground motions via a flexible foundation-level interface.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Distinguishes elastomeric and sliding bearings and accurately cites the Southeast Turkey five-hospital study.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "In Southeast Turkey, five studied hospitals used double spherical sliding seismic isolation devices, with nearby strong-motion stations recording incoming ground shaking [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The ground motions acting on these hospital buildings were recorded by strong motion stations situated in close proximity. Consequently, the February 6 earthquakes have presented a unique opportunity to assess the seismic performance of base isolation systems during severe earthquakes. All five hospitals were equipped with double spherical sliding (friction pendulum) seismic isolation devices."
+            },
+            {
+              "block": "1.6",
+              "claim": "Hospital isolation systems primarily use elastomeric bearings\u2014such as lead rubber bearings combining rubber flexibility with a yielding lead core\u2014or sliding friction pendulum devices that dissipate energy through controlled friction.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Addresses new and retrofit hospital applications clearly, with source [3] supporting the multi-building torsion and pounding statement.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Base isolation serves both newly constructed healthcare facilities designed with an integral seismic gap and existing complexes requiring upgrades without prolonged closure.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.8",
+              "claim": "Findings were used to address critical seismic response issues in the base-isolated multiple-building structure, including accidental torsional effects and potential pounding during strong earthquakes [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results were finally used to address some of the critical issues of the seismic response of the base-isolated multiple building structure: accidental torsional effects and potential poundings during strong earthquakes."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Links base isolation to SDG 3 and SDG 9 appropriately, and both cited statements are supported by sources [4] and [2].",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "When an earthquake strikes a region, it causes structural damage to buildings [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "When an earthquake occurs in a region, it causes structural damages to buildings."
+            },
+            {
+              "block": "1.10",
+              "claim": "In one hospital assessment, maximum isolation-level displacements measured during strong motion were compared with maximum displacements calculated via nonlinear response history analysis under ground motions recorded nearby [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The maximum response displacements measured at the isolation levels are compared with the maximum displacements calculated by nonlinear response history analysis under the ground motions recorded at the strong motion stations in close proximity to the hospitals."
+            },
+            {
+              "block": "1.10",
+              "claim": "Consequently, seismic base isolation advances SDG 3 on good health and well-being by safeguarding patients and staff, while supporting SDG 9 by building resilient healthcare infrastructure.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Synthesizes the four peer-reviewed studies and includes a clear comparison diagram of elastomeric and sliding bearings.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "In the 1994 Northridge earthquake, the USC hospital superstructure remained elastic due to the effectiveness of its isolation system [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The superstructure was elastic due to the effectiveness of base isolation."
+            },
+            {
+              "block": "2.1",
+              "claim": "In Italy, preliminary investigations, in situ measurements, laboratory tests, and fixed-base assessments guided the retrofit of the Avellino hospital complex [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The paper deals with the seismic retrofit of a multiple building structure belonging to the Hospital Centre of Avellino (Italy). At first, the paper presents the preliminary investigations, the in situ measurements and laboratory tests, and the seismic assessment of the existing fixed-base structures."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Clearly motivates retrofit studies using the exact findings stated in source 4.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "An existing reinforced-concrete hospital building was specifically selected as a case study to evaluate how a chosen retrofit approach alters seismic behavior [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "To show the effect of the selected retrofit approach on the seismic behavior of RC buildings, an existing hospital building was selected as the case study."
+            },
+            {
+              "block": "2.4",
+              "claim": "Retrofitting vulnerable structures before major earthquakes reduces potential hazards and helps minimize future casualties [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Retrofitting these damaged structures before earthquakes to happen reduces the potential hazards and minimizes future casualties."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Compares energy-dissipation mechanisms across bearing types and accurately cites the USC nonlinear model verification.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "At the USC hospital, a nonlinear analytical model was developed and verified using system identification to replicate recorded bearing and building response [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A nonlinear analytical model of the USC hospital building is developed and verified using system identification. The response computed, using the presented analytical modeling techniques, is verified using recorded data."
+            },
+            {
+              "block": "2.6",
+              "claim": "Elastomeric and lead rubber bearing systems rely on shear deformation of rubber layers and core yielding, whereas double spherical sliding bearings depend on friction along curved stainless-steel surfaces.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Accurately summarizes the Bouc-Wen nonlinear time-history analysis and bi-directional accelerograms from source 3.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "In the Avellino hospital retrofit, seismic response was evaluated through nonlinear time-history analysis employing the Bouc-Wen model as the constitutive law for the isolation bearings [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The seismic response was evaluated through nonlinear time-history analysis, using the well-known Bouc-Wen model as the constitutive law of the isolation bearings."
+            },
+            {
+              "block": "2.8",
+              "claim": "Natural accelerograms compatible with Italian Code acceleration spectra were selected and applied along both horizontal directions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "For reliable dynamic analyses, a suite of natural accelerograms compatible with acceleration spectra of Italian Code was first selected and then applied along both horizontal directions."
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Explains period lengthening and hysteretic damping accurately, and both citations to source [1] are directly supported by the abstract.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "Lengthening the fundamental vibration period shifts the superstructure away from dominant high-energy earthquake frequencies, while hysteretic energy dissipation limits lateral bearing displacement.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.4",
+              "claim": "Relative to a conventional fixed-base layout, the base-isolated USC hospital exhibited lower seismic demand during strong shaking [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The base-isolated USC hospital building performed well and reduced the response when compared to a fixed-base structure."
+            },
+            {
+              "block": "1.4",
+              "claim": "Anticipated performance remains favorable under future ground motions comparable to those adopted in the original design [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The building is expected to perform well in future earthquakes similar to those used in the original design."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Clearly defines the equivalent-linear SDOF model and its architecture. Citation [1] accurately supports verifying analytical responses against strong-motion data.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The equivalent-linear single-degree-of-freedom (SDOF) model idealizes a base-isolated hospital superstructure as a rigid mass on a flexible, energy-dissipating interface.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.1",
+              "claim": "Analytical responses can be verified against strong-motion data [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The response computed, using the presented analytical modeling techniques, is verified using recorded data."
+            },
+            {
+              "block": "3.1",
+              "claim": "This abstraction captures fundamental horizontal translation while neglecting higher modes during preliminary sizing.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "Architecture of the equivalent-linear SDOF model for a base-isolated hospital.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Identifies the four governing parameters clearly with SI units. Citation [3] supports the ground-level isolation interface geometry for design, construction, and detailing.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Four parameters govern this model: total seismic mass m (kg), effective horizontal stiffness Keff (N/m), design horizontal displacement D (m), and energy dissipated per cycle Ed (J).",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.4",
+              "claim": "Building geometry can enable a ground-level isolation interface, supporting design, construction, and detailing [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Having studied different strategies, base isolation proved to be the more appropriate, also for the possibility offered by the geometry of the building to easily create an isolation interface at the ground level. The paper presents the design project, the construction process, and the details of the isolation intervention."
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "States the governing equivalent-linear equations accurately, and the citation to source [1] for CSMIP data is supported.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "Governing equations link the effective period Teff (s) to mass and stiffness, while the equivalent viscous damping ratio \u03b2eff scales with dissipated energy relative to Keff and D\u00b2.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.6",
+              "claim": "Recorded measurements from the California Strong Motion Instrumentation Program support performance assessments of the structure [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "California Strong Motion Instrumentation Program data of the response are available for performance evaluation."
+            },
+            {
+              "block": "3.7",
+              "claim": "Teff = 2 \u00d7 \u03c0 \u00d7 sqrt(m / Keff); betaeff = Ed / (2 \u00d7 \u03c0 \u00d7 Keff \u00d7 D\u00b2)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "Concise step-by-step calculation sequence consistent with the governing formulas and preliminary design workflow.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Calculations determine Teff from m and Keff, then \u03b2eff from Ed, Keff, and D.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.9",
+              "claim": "Next, Fmax = Keff \u00d7 D and amax = Fmax / m.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.9",
+              "claim": "Finally, \u03b2eff is checked against bounds before nonlinear time-history verification.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "Appropriately lists key preliminary design constraints including drift, accidental torsion, pounding, and bearing displacement capacity.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "Preliminary sizing checks inter-story drift, accidental torsion, and pounding between adjacent hospital buildings.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.11",
+              "claim": "Bearings require displacement capacity beyond design levels to prevent unseating or instability under severe shaking.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Clearly labels illustrative assumptions and executes all equivalent-linear calculations, damping bounds checks, and local sensitivity perturbations accurately.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "During strong earthquakes, flexible isolation absorbs lateral deformation while hysteretic bearings dissipate energy, keeping the hospital superstructure nearly elastic.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "Inputs: total seismic mass of the isolated hospital superstructure m = 8000000 kg; total effective horizontal stiffness of the isolation system Keff = 60000000 N/m; design horizontal displacement of the isolation system D = 0.25 m; energy dissipated per hysteresis cycle by the isolation bearings Ed = 4700000 J; ratio of circle circumference to diameter \u03c0 = 3.1416.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Effective isolation period: Teff = 2 \u00d7 pi \u00d7 sqrt(m / Keff) = 2 \u00d7 3.1416 \u00d7 sqrt(8000000 / 60000000) = 2.2943 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Equivalent viscous damping ratio: betaeff = Ed / (2 \u00d7 pi \u00d7 Keff \u00d7 D\u00b2) = 4700000 / (2 \u00d7 3.1416 \u00d7 60000000 \u00d7 0.25\u00b2) = 0.19947.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Peak horizontal base shear force: Fmax = Keff \u00d7 D = 60000000 \u00d7 0.25 = 15000000 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Peak superstructure acceleration: amax = Fmax / m = 15000000 / 8000000 = 1.875 m/s\u00b2.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Sensitivity of equivalent viscous damping ratio to a 10% rise in one input at a time: raising design horizontal displacement of the isolation system decreases it by 17.4%; raising energy dissipated per hysteresis cycle by the isolation bearings increases it by 10.0%; raising total effective horizontal stiffness of the isolation system decreases it by 9.1%.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "Brief introductory summary for the worked numerical example, consistent with the 8,000-tonne illustrative system in Section 4.1.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "This illustrative analysis applies equivalent-linear formulas to an 8,000-tonne hospital superstructure, checking period, damping ratio, base shear, and acceleration against preliminary design bounds.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.9": {
+          "verdict": "pass",
+          "assessment": "Correctly ranks damping sensitivity and accurately cites the reliability study [4] on improved hospital seismic behavior.",
+          "claims": [
+            {
+              "block": "4.10",
+              "claim": "Sensitivity checks show \u03b2eff depends most on displacement D, then energy dissipation Ed and stiffness Keff.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.10",
+              "claim": "A reliability study confirms base isolation improves hospital seismic behavior [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Furthermore, the performed reliability study illustrated an effective role in improving the seismic behavior of the buildings under earthquake loads by the retrofit method."
+            }
+          ],
+          "findings": []
+        },
+        "s4.11": {
+          "verdict": "pass",
+          "assessment": "Concise summary of the core advantages and limitations of seismic base isolation for hospitals, consistent with the report's findings.",
+          "claims": [
+            {
+              "block": "4.12",
+              "claim": "Base isolation lowers floor accelerations and protects sensitive hospital equipment, yet it introduces large lateral displacements and potential residual offsets that complicate detailing.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion synthesizes the main principles, verified illustrative numerical results, sensitivity rankings, and evidentiary limitations clearly without overclaiming beyond the SDOF model and abstract-only sources.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This mini project synthesizes fundamental principles, documented field observations, and equivalent-linear modeling methods for seismic base isolation in hospital buildings.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "The equivalent-linear single-degree-of-freedom analysis yields an illustrative effective isolation period of 2.2943 s, an equivalent viscous damping ratio of 0.19947, a peak horizontal base shear force of 15,000,000 N, and a peak superstructure acceleration of 1.875 m/s\u00b2.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "Local sensitivity checks indicate that equivalent viscous damping is most sensitive to design displacement, followed by energy dissipation per cycle and effective stiffness.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "All four supplied sources are available only as abstracts, precluding extraction of complete bearing properties, constitutive calibration parameters, and detailed numerical tables.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Response of Base-Isolated USC Hospital Building in Northridge Earthquake",
+          "authors": [
+            "Nagarajaiah",
+            "Xiaohong"
+          ],
+          "year": 2000,
+          "doi": "10.1061/(asce)0733-9445(2000)126:10(1177)",
+          "url": "https://doi.org/10.1061/(asce)0733-9445(2000)126:10(1177)",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The base-isolated University of Southern California (USC) hospital building experienced strong motion during the 1994 Northridge earthquake. California Strong Motion Instrumentation Program data of the response are available for performance evaluation. The objective of this study is to evaluate the seismic performance of the base-isolated USC hospital building during the 1994 Northridge earthquake. A nonlinear analytical model of the USC hospital building is developed and verified using system identification. The response computed, using the presented analytical modeling techniques, is verified using recorded data. Structural behavior during the Northridge earthquake is evaluated in detail. The base-isolated USC hospital building performed well and reduced the response when compared to a fixed-base structure. The free-field acceleration was 0.49g and peak foundation/ground acceleration was 0.37g. The peak roof acceleration was reduced to 0.21g, nearly 50% of the peak ground acceleration. The peak drift was <30% of the code specification. The bearings yielded and dissipated energy (20%). The superstructure was elastic due to the effectiveness of base isolation. The building is expected to perform well in future earthquakes similar to those used in the original design.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Seismic performance assessment of base isolation systems in five hospitals during the M w 7.8 and M w 7.6 2023 earthquakes in Southeast Turkey",
+          "authors": [
+            "Kaats\u0131z",
+            "Al\u0131c\u0131",
+            "Sucuo\u011flu",
+            "Tan\u0131\u015fer",
+            "Kale"
+          ],
+          "year": 2025,
+          "doi": "10.1177/87552930241284613",
+          "url": "https://doi.org/10.1177/87552930241284613",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The February 6, 2023, Kahramanmara\u015f earthquakes (M w 7.8 and M w 7.6) in Southeast Turkey ruptured a 300 km section of the East Anatolian Fault, resulting in severe ground motions. These two strong earthquakes occurred 9 hours apart and were followed by large-magnitude aftershocks. Strong ground motions from the Kahramanmara\u015f earthquakes were recorded by more than 280 strong motion stations. Nine base-isolated hospital buildings located at distances less than 50 km from the ruptured fault were subjected to strong ground shaking. This paper examines five of the nine hospitals for which seismic isolation designs were available to the authors. The ground motions acting on these hospital buildings were recorded by strong motion stations situated in close proximity. Consequently, the February 6 earthquakes have presented a unique opportunity to assess the seismic performance of base isolation systems during severe earthquakes. All five hospitals were equipped with double spherical sliding (friction pendulum) seismic isolation devices. Subsequently, the authors conducted site visits to the hospitals following the February 6 earthquakes and collected data on maximum and residual response displacements at their isolation levels, as well as on the seismic response of structural and nonstructural components. The maximum response displacements measured at the isolation levels are compared with the maximum displacements calculated by nonlinear response history analysis under the ground motions recorded at the strong motion stations in close proximity to the hospitals.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        },
+        "3": {
+          "title": "Base Isolation for Seismic Retrofitting of a Multiple Building Structure: Design, Construction, and Assessment",
+          "authors": [
+            "Ferraioli",
+            "Mandara"
+          ],
+          "year": 2017,
+          "doi": "10.1155/2017/4645834",
+          "url": "https://doi.org/10.1155/2017/4645834",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The paper deals with the seismic retrofit of a multiple building structure belonging to the Hospital Centre of Avellino (Italy). At first, the paper presents the preliminary investigations, the in situ measurements and laboratory tests, and the seismic assessment of the existing fixed-base structures. Having studied different strategies, base isolation proved to be the more appropriate, also for the possibility offered by the geometry of the building to easily create an isolation interface at the ground level. The paper presents the design project, the construction process, and the details of the isolation intervention. Some specific issues of base isolation for seismic retrofitting of multiple building structures were lightened. Finally, the seismic assessment of the base-isolated building was carried out. The seismic response was evaluated through nonlinear time-history analysis, using the well-known Bouc-Wen model as the constitutive law of the isolation bearings. For reliable dynamic analyses, a suite of natural accelerograms compatible with acceleration spectra of Italian Code was first selected and then applied along both horizontal directions. The results were finally used to address some of the critical issues of the seismic response of the base-isolated multiple building structure: accidental torsional effects and potential poundings during strong earthquakes.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Seismic reliability analysis for strengthening of reinforced-concrete hospital building with base isolation Frames",
+          "authors": [
+            "Maleknia"
+          ],
+          "year": 2022,
+          "doi": "10.52547/jcer.4.3.40",
+          "url": "https://doi.org/10.52547/jcer.4.3.40",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "When an earthquake occurs in a region, it causes structural damages to buildings. Retrofitting these damaged structures before earthquakes to happen reduces the potential hazards and minimizes future casualties. In this paper, the seismic assessment of Reinforced Concrete (RC) structures inadequately to withstand seismic loads due to changing demands, and their retrofitting is studied. After a brief introduction of seismic retrofit described for existing structures, methods of assessing the seismic vulnerability of existing buildings are presented. To show the effect of the selected retrofit approach on the seismic behavior of RC buildings, an existing hospital building was selected as the case study. Since the use and occupancy of the selected RC building designed as a residential building had changed, a seismic assessment was carried out using Opensees software to show whether the building needs seismic retrofit or not. After macro modeling to assess the seismic behavior of the structure, the dynamic analysis was conducted by applying 7 earthquake records on soil type B based on Iranian seismic code. Selecting the retrofit approach, which contains using Lead Rubber Bearing (LRB), was performed based on Iranian codes. To consider the uncertainties related to the ground motion, 27 ground motion time histories were utilized and results showed that the building needs seismic retrofit because of the increasing demands. Furthermore, the performed reliability study illustrated an effective role in improving the seismic behavior of the buildings under earthquake loads by the retrofit method.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        }
+      },
+      "contentHash": "02364d021eab3c3bd15832b08bb43c51a8f1c3d27436b260edc5af26faf1d3e4",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h01-base-isolation-modern.docx",
+    "sha256": "7c2f1d9e86975d985840b80004b1c4e5fa27cd48c8b39286fe21f20ecd1e3bec",
+    "bookmarks": 13,
+    "links": 37
+  },
+  "h01-base-isolation-classic": {
+    "ok": true,
+    "pages": 13,
+    "warnings": [],
+    "fill": {
+      "9": 94.1,
+      "10": 97.4,
+      "11": 95.0,
+      "12": 91.3,
+      "13": 93.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 96.11,
+        "band_coverage_pct": 40.71,
+        "largest_internal_gap_pt": 166.2
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 77.36,
+        "band_coverage_pct": 46.09,
+        "largest_internal_gap_pt": 33.3
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 92.84,
+        "band_coverage_pct": 23.15,
+        "largest_internal_gap_pt": 175.4
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 92.29,
+        "band_coverage_pct": 18.15,
+        "largest_internal_gap_pt": 212.8
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.4,
+        "band_coverage_pct": 36.86,
+        "largest_internal_gap_pt": 142.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 95.38,
+        "band_coverage_pct": 75.89,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 97.52,
+        "band_coverage_pct": 66.39,
+        "largest_internal_gap_pt": 38.9
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 69.46,
+        "band_coverage_pct": 45.32,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 94.1,
+        "band_coverage_pct": 68.01,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 97.37,
+        "band_coverage_pct": 73.74,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 94.95,
+        "band_coverage_pct": 68.74,
+        "largest_internal_gap_pt": 35.5
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 91.26,
+        "band_coverage_pct": 69.32,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 93.09,
+        "band_coverage_pct": 60.0,
+        "largest_internal_gap_pt": 34.7
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "7 calculations or worked formulas were recomputed; 10 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "1 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.43,
+      "metrics": {
+        "pages": 13,
+        "ordinary_body_min_span_pct": 91.26,
+        "ordinary_body_avg_span_pct": 94.42,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 36.3,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.3",
+              "page": 9,
+              "section": "1.2 Underlying Isolation Concepts",
+              "block": "1.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [1] does not establish this statement. The source compares future earthquakes to those used in the original design rather than just similar events, and the two facts are in non-consecutive sentences (7 and 13).",
+              "evidence": "During the 1994 Northridge earthquake, the base-isolated USC hospital reduced seismic response compared to a fixed-base structure and is expected to perform well in similar future events [1]."
+            },
+            {
+              "sectionId": "s1.7",
+              "page": 9,
+              "section": "1.4 Applications",
+              "block": "1.8",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. The two parts of the claim come from non-consecutive sentences (1 and 9) in the source abstract.",
+              "evidence": "An intervention at the Hospital Centre of Avellino in Italy retrofitted a multiple-building structure with base isolation, addressing accidental torsional effects and potential pounding between adjacent units during strong earthquakes [3]."
+            },
+            {
+              "sectionId": "s1.9",
+              "page": 9,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "1.10",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [4] does not establish this statement. Source 4 only states that earthquakes cause structural damage to buildings; it does not mention severity, frequency, or interrupting essential community services and emergency care.",
+              "evidence": "Earthquakes frequently inflict severe structural damage, interrupting essential community services when emergency care is needed most [4]."
+            },
+            {
+              "sectionId": "s1.9",
+              "page": 9,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "1.10",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [2] does not establish this statement. The source only states measured and calculated maximum displacements are compared; it does not claim this supports safer verification of critical hospital infrastructure.",
+              "evidence": "Comparing measured isolation-level displacements against nonlinear response history analysis under recorded near-fault motions supports safer verification of critical hospital infrastructure [2]."
+            },
+            {
+              "sectionId": "s3.5",
+              "page": 11,
+              "section": "3.3 Governing Mechanical Relationships",
+              "block": "3.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [1] does not establish this statement. The source states CSMIP data are available for performance evaluation, not that they benchmark unspecified relationships.",
+              "evidence": "California Strong Motion Instrumentation Program data benchmark these relationships [1]."
+            },
+            {
+              "sectionId": "s4.11",
+              "page": 12,
+              "section": "4.4 Advantages and limitations",
+              "block": "4.12",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. The source addresses accidental torsional effects and potential pounding for the Avellino hospital rather than stating generally that multi-building retrofits introduce them.",
+              "evidence": "Multi-building retrofits introduce torsional coupling and pounding issues [3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [1] does not establish this statement. Source 1 discusses only the USC hospital building and does not mention lead rubber bearings, double spherical sliding devices, or period lengthening.",
+              "evidence": "Across the reviewed literature, both elastomeric bearings such as lead rubber bearings and double spherical sliding devices aim to lengthen the fundamental vibration period and dissipate seismic energy below the superstructure [1, 2, 4]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [1] does not establish this statement. Source 1 reports only the USC hospital in the 1994 Northridge earthquake, not retrofit assessments or a general finding across multiple events.",
+              "evidence": "In recorded strong-motion events and retrofit assessments, properly detailed isolation interfaces reduce floor acceleration and interstory drift demands compared with fixed-base configurations while helping the hospital superstructure remain essentially elastic [1, 3, 4]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. Source 3 uses nonlinear time-history analysis with a Bouc-Wen model and does not discuss an equivalent-linear model, higher-mode participation, or soil-structure interaction.",
+              "evidence": "Furthermore, the idealized equivalent-linear model assumes a rigid superstructure and neglects higher-mode participation, soil-structure interaction, accidental torsional effects, and potential pounding between adjacent hospital wings [3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [2] does not establish this statement. Source 2 does not recommend three-dimensional nonlinear analysis, site-specific ground motion suites, or future design verification practices.",
+              "evidence": "Future design verification should therefore incorporate three-dimensional nonlinear response-history analysis, site-specific ground motion suites, and explicit assessment of structural and nonstructural displacement clearances [2, 3]."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "1.10",
+            "1.4",
+            "1.8",
+            "3.6",
+            "4.12",
+            "5.0",
+            "5.2"
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s4.11",
+              "page": 12,
+              "section": "4.4 Advantages and limitations",
+              "block": "4.12",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: the second sentence introduces a retrofit case study unrelated to advantages or limitations. Remove it or explain how it illustrates them.",
+              "evidence": "An Italian case study investigates retrofitting a multi-building complex at the Hospital Centre of Avellino [3]."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "4.12"
+          ],
+          "withdrawnStatements": [
+            "In multi-building hospital retrofits, base isolation also raises specific issues such as accidental torsion and pounding between adjacent units during strong earthquakes, which limit simple implementation without careful seismic gap and bearing design [3]."
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract accurately summarizes the scope, methodology, illustrative SDOF calculations, key trade-offs, and evidentiary limitations, remaining consistent with the rest of the report and the calculated analysis.",
+          "claims": [
+            {
+              "block": "0.0",
+              "claim": "This mini project investigates seismic base isolation as a protective strategy that decouples the hospital superstructure from horizontal ground shaking through a flexible, energy-dissipating interface installed at the foundation level.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "The methodology combines a comparative synthesis of four peer-reviewed hospital case studies with an equivalent-linear single-degree-of-freedom analytical formulation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Under assumed steady-state cyclic loading, the illustrative calculation yields an effective isolation period of 2.2943 s, an equivalent viscous damping ratio of 0.19947, a peak horizontal base shear force of 15,000,000 N, and a peak superstructure acceleration of 1.875 m/s\u00b2.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.3",
+              "claim": "Because the supplied literature consists solely of abstracts and the equivalent-linear model omits higher-mode and soil-structure interaction effects, further validation requires full nonlinear response-history analyses using site-specific ground motion records.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Concise overview introducing seismic base isolation and correctly citing the USC hospital Northridge response.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "The base-isolated University of Southern California hospital building experienced strong motion during the 1994 Northridge earthquake, with its behavior evaluated using recorded data [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The base-isolated University of Southern California (USC) hospital building experienced strong motion during the 1994 Northridge earthquake. California Strong Motion Instrumentation Program data of the response are available for performance evaluation. The objective of this study is to evaluate the seismic performance of the base-isolated USC hospital building during the 1994 Northridge earthquake."
+            },
+            {
+              "block": "1.1",
+              "claim": "Seismic base isolation decouples a hospital superstructure from damaging horizontal ground motions via a flexible foundation-level interface.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Distinguishes elastomeric and sliding bearings and accurately cites the Southeast Turkey five-hospital study.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "In Southeast Turkey, five studied hospitals used double spherical sliding seismic isolation devices, with nearby strong-motion stations recording incoming ground shaking [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The ground motions acting on these hospital buildings were recorded by strong motion stations situated in close proximity. Consequently, the February 6 earthquakes have presented a unique opportunity to assess the seismic performance of base isolation systems during severe earthquakes. All five hospitals were equipped with double spherical sliding (friction pendulum) seismic isolation devices."
+            },
+            {
+              "block": "1.6",
+              "claim": "Hospital isolation systems primarily use elastomeric bearings\u2014such as lead rubber bearings combining rubber flexibility with a yielding lead core\u2014or sliding friction pendulum devices that dissipate energy through controlled friction.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Addresses new and retrofit hospital applications clearly, with source [3] supporting the multi-building torsion and pounding statement.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Base isolation serves both newly constructed healthcare facilities designed with an integral seismic gap and existing complexes requiring upgrades without prolonged closure.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.8",
+              "claim": "Findings were used to address critical seismic response issues in the base-isolated multiple-building structure, including accidental torsional effects and potential pounding during strong earthquakes [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results were finally used to address some of the critical issues of the seismic response of the base-isolated multiple building structure: accidental torsional effects and potential poundings during strong earthquakes."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Links base isolation to SDG 3 and SDG 9 appropriately, and both cited statements are supported by sources [4] and [2].",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "When an earthquake strikes a region, it causes structural damage to buildings [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "When an earthquake occurs in a region, it causes structural damages to buildings."
+            },
+            {
+              "block": "1.10",
+              "claim": "In one hospital assessment, maximum isolation-level displacements measured during strong motion were compared with maximum displacements calculated via nonlinear response history analysis under ground motions recorded nearby [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The maximum response displacements measured at the isolation levels are compared with the maximum displacements calculated by nonlinear response history analysis under the ground motions recorded at the strong motion stations in close proximity to the hospitals."
+            },
+            {
+              "block": "1.10",
+              "claim": "Consequently, seismic base isolation advances SDG 3 on good health and well-being by safeguarding patients and staff, while supporting SDG 9 by building resilient healthcare infrastructure.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Synthesizes the four peer-reviewed studies and includes a clear comparison diagram of elastomeric and sliding bearings.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "In the 1994 Northridge earthquake, the USC hospital superstructure remained elastic due to the effectiveness of its isolation system [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The superstructure was elastic due to the effectiveness of base isolation."
+            },
+            {
+              "block": "2.1",
+              "claim": "In Italy, preliminary investigations, in situ measurements, laboratory tests, and fixed-base assessments guided the retrofit of the Avellino hospital complex [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The paper deals with the seismic retrofit of a multiple building structure belonging to the Hospital Centre of Avellino (Italy). At first, the paper presents the preliminary investigations, the in situ measurements and laboratory tests, and the seismic assessment of the existing fixed-base structures."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Clearly motivates retrofit studies using the exact findings stated in source 4.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "An existing reinforced-concrete hospital building was specifically selected as a case study to evaluate how a chosen retrofit approach alters seismic behavior [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "To show the effect of the selected retrofit approach on the seismic behavior of RC buildings, an existing hospital building was selected as the case study."
+            },
+            {
+              "block": "2.4",
+              "claim": "Retrofitting vulnerable structures before major earthquakes reduces potential hazards and helps minimize future casualties [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Retrofitting these damaged structures before earthquakes to happen reduces the potential hazards and minimizes future casualties."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Compares energy-dissipation mechanisms across bearing types and accurately cites the USC nonlinear model verification.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "At the USC hospital, a nonlinear analytical model was developed and verified using system identification to replicate recorded bearing and building response [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A nonlinear analytical model of the USC hospital building is developed and verified using system identification. The response computed, using the presented analytical modeling techniques, is verified using recorded data."
+            },
+            {
+              "block": "2.6",
+              "claim": "Elastomeric and lead rubber bearing systems rely on shear deformation of rubber layers and core yielding, whereas double spherical sliding bearings depend on friction along curved stainless-steel surfaces.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Accurately summarizes the Bouc-Wen nonlinear time-history analysis and bi-directional accelerograms from source 3.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "In the Avellino hospital retrofit, seismic response was evaluated through nonlinear time-history analysis employing the Bouc-Wen model as the constitutive law for the isolation bearings [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The seismic response was evaluated through nonlinear time-history analysis, using the well-known Bouc-Wen model as the constitutive law of the isolation bearings."
+            },
+            {
+              "block": "2.8",
+              "claim": "Natural accelerograms compatible with Italian Code acceleration spectra were selected and applied along both horizontal directions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "For reliable dynamic analyses, a suite of natural accelerograms compatible with acceleration spectra of Italian Code was first selected and then applied along both horizontal directions."
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Explains period lengthening and hysteretic damping accurately, and both citations to source [1] are directly supported by the abstract.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "Lengthening the fundamental vibration period shifts the superstructure away from dominant high-energy earthquake frequencies, while hysteretic energy dissipation limits lateral bearing displacement.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.4",
+              "claim": "Relative to a conventional fixed-base layout, the base-isolated USC hospital exhibited lower seismic demand during strong shaking [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The base-isolated USC hospital building performed well and reduced the response when compared to a fixed-base structure."
+            },
+            {
+              "block": "1.4",
+              "claim": "Anticipated performance remains favorable under future ground motions comparable to those adopted in the original design [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The building is expected to perform well in future earthquakes similar to those used in the original design."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Clearly defines the equivalent-linear SDOF model and its architecture. Citation [1] accurately supports verifying analytical responses against strong-motion data.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The equivalent-linear single-degree-of-freedom (SDOF) model idealizes a base-isolated hospital superstructure as a rigid mass on a flexible, energy-dissipating interface.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.1",
+              "claim": "Analytical responses can be verified against strong-motion data [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The response computed, using the presented analytical modeling techniques, is verified using recorded data."
+            },
+            {
+              "block": "3.1",
+              "claim": "This abstraction captures fundamental horizontal translation while neglecting higher modes during preliminary sizing.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "Architecture of the equivalent-linear SDOF model for a base-isolated hospital.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Identifies the four governing parameters clearly with SI units. Citation [3] supports the ground-level isolation interface geometry for design, construction, and detailing.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Four parameters govern this model: total seismic mass m (kg), effective horizontal stiffness Keff (N/m), design horizontal displacement D (m), and energy dissipated per cycle Ed (J).",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.4",
+              "claim": "Building geometry can enable a ground-level isolation interface, supporting design, construction, and detailing [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Having studied different strategies, base isolation proved to be the more appropriate, also for the possibility offered by the geometry of the building to easily create an isolation interface at the ground level. The paper presents the design project, the construction process, and the details of the isolation intervention."
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "States the governing equivalent-linear equations accurately, and the citation to source [1] for CSMIP data is supported.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "Governing equations link the effective period Teff (s) to mass and stiffness, while the equivalent viscous damping ratio \u03b2eff scales with dissipated energy relative to Keff and D\u00b2.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.6",
+              "claim": "Recorded measurements from the California Strong Motion Instrumentation Program support performance assessments of the structure [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "California Strong Motion Instrumentation Program data of the response are available for performance evaluation."
+            },
+            {
+              "block": "3.7",
+              "claim": "Teff = 2 \u00d7 \u03c0 \u00d7 sqrt(m / Keff); betaeff = Ed / (2 \u00d7 \u03c0 \u00d7 Keff \u00d7 D\u00b2)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "Concise step-by-step calculation sequence consistent with the governing formulas and preliminary design workflow.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Calculations determine Teff from m and Keff, then \u03b2eff from Ed, Keff, and D.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.9",
+              "claim": "Next, Fmax = Keff \u00d7 D and amax = Fmax / m.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.9",
+              "claim": "Finally, \u03b2eff is checked against bounds before nonlinear time-history verification.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "Appropriately lists key preliminary design constraints including drift, accidental torsion, pounding, and bearing displacement capacity.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "Preliminary sizing checks inter-story drift, accidental torsion, and pounding between adjacent hospital buildings.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.11",
+              "claim": "Bearings require displacement capacity beyond design levels to prevent unseating or instability under severe shaking.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Clearly labels illustrative assumptions and executes all equivalent-linear calculations, damping bounds checks, and local sensitivity perturbations accurately.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "During strong earthquakes, flexible isolation absorbs lateral deformation while hysteretic bearings dissipate energy, keeping the hospital superstructure nearly elastic.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "Inputs: total seismic mass of the isolated hospital superstructure m = 8000000 kg; total effective horizontal stiffness of the isolation system Keff = 60000000 N/m; design horizontal displacement of the isolation system D = 0.25 m; energy dissipated per hysteresis cycle by the isolation bearings Ed = 4700000 J; ratio of circle circumference to diameter \u03c0 = 3.1416.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Effective isolation period: Teff = 2 \u00d7 pi \u00d7 sqrt(m / Keff) = 2 \u00d7 3.1416 \u00d7 sqrt(8000000 / 60000000) = 2.2943 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Equivalent viscous damping ratio: betaeff = Ed / (2 \u00d7 pi \u00d7 Keff \u00d7 D\u00b2) = 4700000 / (2 \u00d7 3.1416 \u00d7 60000000 \u00d7 0.25\u00b2) = 0.19947.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Peak horizontal base shear force: Fmax = Keff \u00d7 D = 60000000 \u00d7 0.25 = 15000000 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Peak superstructure acceleration: amax = Fmax / m = 15000000 / 8000000 = 1.875 m/s\u00b2.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Sensitivity of equivalent viscous damping ratio to a 10% rise in one input at a time: raising design horizontal displacement of the isolation system decreases it by 17.4%; raising energy dissipated per hysteresis cycle by the isolation bearings increases it by 10.0%; raising total effective horizontal stiffness of the isolation system decreases it by 9.1%.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "Brief introductory summary for the worked numerical example, consistent with the 8,000-tonne illustrative system in Section 4.1.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "This illustrative analysis applies equivalent-linear formulas to an 8,000-tonne hospital superstructure, checking period, damping ratio, base shear, and acceleration against preliminary design bounds.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.9": {
+          "verdict": "pass",
+          "assessment": "Correctly ranks damping sensitivity and accurately cites the reliability study [4] on improved hospital seismic behavior.",
+          "claims": [
+            {
+              "block": "4.10",
+              "claim": "Sensitivity checks show \u03b2eff depends most on displacement D, then energy dissipation Ed and stiffness Keff.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.10",
+              "claim": "A reliability study confirms base isolation improves hospital seismic behavior [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Furthermore, the performed reliability study illustrated an effective role in improving the seismic behavior of the buildings under earthquake loads by the retrofit method."
+            }
+          ],
+          "findings": []
+        },
+        "s4.11": {
+          "verdict": "pass",
+          "assessment": "Concise summary of the core advantages and limitations of seismic base isolation for hospitals, consistent with the report's findings.",
+          "claims": [
+            {
+              "block": "4.12",
+              "claim": "Base isolation lowers floor accelerations and protects sensitive hospital equipment, yet it introduces large lateral displacements and potential residual offsets that complicate detailing.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion synthesizes the main principles, verified illustrative numerical results, sensitivity rankings, and evidentiary limitations clearly without overclaiming beyond the SDOF model and abstract-only sources.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This mini project synthesizes fundamental principles, documented field observations, and equivalent-linear modeling methods for seismic base isolation in hospital buildings.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "The equivalent-linear single-degree-of-freedom analysis yields an illustrative effective isolation period of 2.2943 s, an equivalent viscous damping ratio of 0.19947, a peak horizontal base shear force of 15,000,000 N, and a peak superstructure acceleration of 1.875 m/s\u00b2.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "Local sensitivity checks indicate that equivalent viscous damping is most sensitive to design displacement, followed by energy dissipation per cycle and effective stiffness.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "All four supplied sources are available only as abstracts, precluding extraction of complete bearing properties, constitutive calibration parameters, and detailed numerical tables.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Response of Base-Isolated USC Hospital Building in Northridge Earthquake",
+          "authors": [
+            "Nagarajaiah",
+            "Xiaohong"
+          ],
+          "year": 2000,
+          "doi": "10.1061/(asce)0733-9445(2000)126:10(1177)",
+          "url": "https://doi.org/10.1061/(asce)0733-9445(2000)126:10(1177)",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The base-isolated University of Southern California (USC) hospital building experienced strong motion during the 1994 Northridge earthquake. California Strong Motion Instrumentation Program data of the response are available for performance evaluation. The objective of this study is to evaluate the seismic performance of the base-isolated USC hospital building during the 1994 Northridge earthquake. A nonlinear analytical model of the USC hospital building is developed and verified using system identification. The response computed, using the presented analytical modeling techniques, is verified using recorded data. Structural behavior during the Northridge earthquake is evaluated in detail. The base-isolated USC hospital building performed well and reduced the response when compared to a fixed-base structure. The free-field acceleration was 0.49g and peak foundation/ground acceleration was 0.37g. The peak roof acceleration was reduced to 0.21g, nearly 50% of the peak ground acceleration. The peak drift was <30% of the code specification. The bearings yielded and dissipated energy (20%). The superstructure was elastic due to the effectiveness of base isolation. The building is expected to perform well in future earthquakes similar to those used in the original design.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Seismic performance assessment of base isolation systems in five hospitals during the M w 7.8 and M w 7.6 2023 earthquakes in Southeast Turkey",
+          "authors": [
+            "Kaats\u0131z",
+            "Al\u0131c\u0131",
+            "Sucuo\u011flu",
+            "Tan\u0131\u015fer",
+            "Kale"
+          ],
+          "year": 2025,
+          "doi": "10.1177/87552930241284613",
+          "url": "https://doi.org/10.1177/87552930241284613",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The February 6, 2023, Kahramanmara\u015f earthquakes (M w 7.8 and M w 7.6) in Southeast Turkey ruptured a 300 km section of the East Anatolian Fault, resulting in severe ground motions. These two strong earthquakes occurred 9 hours apart and were followed by large-magnitude aftershocks. Strong ground motions from the Kahramanmara\u015f earthquakes were recorded by more than 280 strong motion stations. Nine base-isolated hospital buildings located at distances less than 50 km from the ruptured fault were subjected to strong ground shaking. This paper examines five of the nine hospitals for which seismic isolation designs were available to the authors. The ground motions acting on these hospital buildings were recorded by strong motion stations situated in close proximity. Consequently, the February 6 earthquakes have presented a unique opportunity to assess the seismic performance of base isolation systems during severe earthquakes. All five hospitals were equipped with double spherical sliding (friction pendulum) seismic isolation devices. Subsequently, the authors conducted site visits to the hospitals following the February 6 earthquakes and collected data on maximum and residual response displacements at their isolation levels, as well as on the seismic response of structural and nonstructural components. The maximum response displacements measured at the isolation levels are compared with the maximum displacements calculated by nonlinear response history analysis under the ground motions recorded at the strong motion stations in close proximity to the hospitals.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        },
+        "3": {
+          "title": "Base Isolation for Seismic Retrofitting of a Multiple Building Structure: Design, Construction, and Assessment",
+          "authors": [
+            "Ferraioli",
+            "Mandara"
+          ],
+          "year": 2017,
+          "doi": "10.1155/2017/4645834",
+          "url": "https://doi.org/10.1155/2017/4645834",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The paper deals with the seismic retrofit of a multiple building structure belonging to the Hospital Centre of Avellino (Italy). At first, the paper presents the preliminary investigations, the in situ measurements and laboratory tests, and the seismic assessment of the existing fixed-base structures. Having studied different strategies, base isolation proved to be the more appropriate, also for the possibility offered by the geometry of the building to easily create an isolation interface at the ground level. The paper presents the design project, the construction process, and the details of the isolation intervention. Some specific issues of base isolation for seismic retrofitting of multiple building structures were lightened. Finally, the seismic assessment of the base-isolated building was carried out. The seismic response was evaluated through nonlinear time-history analysis, using the well-known Bouc-Wen model as the constitutive law of the isolation bearings. For reliable dynamic analyses, a suite of natural accelerograms compatible with acceleration spectra of Italian Code was first selected and then applied along both horizontal directions. The results were finally used to address some of the critical issues of the seismic response of the base-isolated multiple building structure: accidental torsional effects and potential poundings during strong earthquakes.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Seismic reliability analysis for strengthening of reinforced-concrete hospital building with base isolation Frames",
+          "authors": [
+            "Maleknia"
+          ],
+          "year": 2022,
+          "doi": "10.52547/jcer.4.3.40",
+          "url": "https://doi.org/10.52547/jcer.4.3.40",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "When an earthquake occurs in a region, it causes structural damages to buildings. Retrofitting these damaged structures before earthquakes to happen reduces the potential hazards and minimizes future casualties. In this paper, the seismic assessment of Reinforced Concrete (RC) structures inadequately to withstand seismic loads due to changing demands, and their retrofitting is studied. After a brief introduction of seismic retrofit described for existing structures, methods of assessing the seismic vulnerability of existing buildings are presented. To show the effect of the selected retrofit approach on the seismic behavior of RC buildings, an existing hospital building was selected as the case study. Since the use and occupancy of the selected RC building designed as a residential building had changed, a seismic assessment was carried out using Opensees software to show whether the building needs seismic retrofit or not. After macro modeling to assess the seismic behavior of the structure, the dynamic analysis was conducted by applying 7 earthquake records on soil type B based on Iranian seismic code. Selecting the retrofit approach, which contains using Lead Rubber Bearing (LRB), was performed based on Iranian codes. To consider the uncertainties related to the ground motion, 27 ground motion time histories were utilized and results showed that the building needs seismic retrofit because of the increasing demands. Furthermore, the performed reliability study illustrated an effective role in improving the seismic behavior of the buildings under earthquake loads by the retrofit method.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        }
+      },
+      "contentHash": "02364d021eab3c3bd15832b08bb43c51a8f1c3d27436b260edc5af26faf1d3e4",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h01-base-isolation-classic.docx",
+    "sha256": "ad8427ef6c84a0fde5a4abbfd624bc1976692c82d92e919b9fe46dfcd87d1b2b",
+    "bookmarks": 13,
+    "links": 37
+  },
+  "h01-base-isolation-original": {
+    "ok": true,
+    "pages": 13,
+    "warnings": [],
+    "fill": {
+      "9": 97.0,
+      "10": 96.0,
+      "11": 93.9,
+      "12": 98.2,
+      "13": 91.7
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 35.18,
+        "largest_internal_gap_pt": 153.4
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 76.02,
+        "band_coverage_pct": 45.95,
+        "largest_internal_gap_pt": 24.5
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 25.35,
+        "largest_internal_gap_pt": 191.6
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 51.52,
+        "band_coverage_pct": 14.3,
+        "largest_internal_gap_pt": 103.5
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.99,
+        "band_coverage_pct": 36.93,
+        "largest_internal_gap_pt": 153.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 94.05,
+        "band_coverage_pct": 75.75,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.51,
+        "band_coverage_pct": 48.08,
+        "largest_internal_gap_pt": 13.5
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 68.12,
+        "band_coverage_pct": 45.19,
+        "largest_internal_gap_pt": 33.1
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 96.95,
+        "band_coverage_pct": 71.3,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 96.03,
+        "band_coverage_pct": 73.6,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 93.86,
+        "band_coverage_pct": 68.74,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 98.15,
+        "band_coverage_pct": 73.29,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 91.75,
+        "band_coverage_pct": 59.89,
+        "largest_internal_gap_pt": 26.0
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "7 calculations or worked formulas were recomputed; 10 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "1 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.43,
+      "metrics": {
+        "pages": 13,
+        "ordinary_body_min_span_pct": 93.86,
+        "ordinary_body_avg_span_pct": 96.25,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 27.5,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.3",
+              "page": 9,
+              "section": "1.2 Underlying Isolation Concepts",
+              "block": "1.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [1] does not establish this statement. The source compares future earthquakes to those used in the original design rather than just similar events, and the two facts are in non-consecutive sentences (7 and 13).",
+              "evidence": "During the 1994 Northridge earthquake, the base-isolated USC hospital reduced seismic response compared to a fixed-base structure and is expected to perform well in similar future events [1]."
+            },
+            {
+              "sectionId": "s1.7",
+              "page": 9,
+              "section": "1.4 Applications",
+              "block": "1.8",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. The two parts of the claim come from non-consecutive sentences (1 and 9) in the source abstract.",
+              "evidence": "An intervention at the Hospital Centre of Avellino in Italy retrofitted a multiple-building structure with base isolation, addressing accidental torsional effects and potential pounding between adjacent units during strong earthquakes [3]."
+            },
+            {
+              "sectionId": "s1.9",
+              "page": 9,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "1.10",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [4] does not establish this statement. Source 4 only states that earthquakes cause structural damage to buildings; it does not mention severity, frequency, or interrupting essential community services and emergency care.",
+              "evidence": "Earthquakes frequently inflict severe structural damage, interrupting essential community services when emergency care is needed most [4]."
+            },
+            {
+              "sectionId": "s1.9",
+              "page": 9,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "1.10",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [2] does not establish this statement. The source only states measured and calculated maximum displacements are compared; it does not claim this supports safer verification of critical hospital infrastructure.",
+              "evidence": "Comparing measured isolation-level displacements against nonlinear response history analysis under recorded near-fault motions supports safer verification of critical hospital infrastructure [2]."
+            },
+            {
+              "sectionId": "s3.5",
+              "page": 11,
+              "section": "3.3 Governing Mechanical Relationships",
+              "block": "3.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [1] does not establish this statement. The source states CSMIP data are available for performance evaluation, not that they benchmark unspecified relationships.",
+              "evidence": "California Strong Motion Instrumentation Program data benchmark these relationships [1]."
+            },
+            {
+              "sectionId": "s4.11",
+              "page": 12,
+              "section": "4.4 Advantages and limitations",
+              "block": "4.12",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. The source addresses accidental torsional effects and potential pounding for the Avellino hospital rather than stating generally that multi-building retrofits introduce them.",
+              "evidence": "Multi-building retrofits introduce torsional coupling and pounding issues [3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [1] does not establish this statement. Source 1 discusses only the USC hospital building and does not mention lead rubber bearings, double spherical sliding devices, or period lengthening.",
+              "evidence": "Across the reviewed literature, both elastomeric bearings such as lead rubber bearings and double spherical sliding devices aim to lengthen the fundamental vibration period and dissipate seismic energy below the superstructure [1, 2, 4]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [1] does not establish this statement. Source 1 reports only the USC hospital in the 1994 Northridge earthquake, not retrofit assessments or a general finding across multiple events.",
+              "evidence": "In recorded strong-motion events and retrofit assessments, properly detailed isolation interfaces reduce floor acceleration and interstory drift demands compared with fixed-base configurations while helping the hospital superstructure remain essentially elastic [1, 3, 4]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. Source 3 uses nonlinear time-history analysis with a Bouc-Wen model and does not discuss an equivalent-linear model, higher-mode participation, or soil-structure interaction.",
+              "evidence": "Furthermore, the idealized equivalent-linear model assumes a rigid superstructure and neglects higher-mode participation, soil-structure interaction, accidental torsional effects, and potential pounding between adjacent hospital wings [3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 13,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [2] does not establish this statement. Source 2 does not recommend three-dimensional nonlinear analysis, site-specific ground motion suites, or future design verification practices.",
+              "evidence": "Future design verification should therefore incorporate three-dimensional nonlinear response-history analysis, site-specific ground motion suites, and explicit assessment of structural and nonstructural displacement clearances [2, 3]."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "1.10",
+            "1.4",
+            "1.8",
+            "3.6",
+            "4.12",
+            "5.0",
+            "5.2"
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s4.11",
+              "page": 12,
+              "section": "4.4 Advantages and limitations",
+              "block": "4.12",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: the second sentence introduces a retrofit case study unrelated to advantages or limitations. Remove it or explain how it illustrates them.",
+              "evidence": "An Italian case study investigates retrofitting a multi-building complex at the Hospital Centre of Avellino [3]."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "4.12"
+          ],
+          "withdrawnStatements": [
+            "In multi-building hospital retrofits, base isolation also raises specific issues such as accidental torsion and pounding between adjacent units during strong earthquakes, which limit simple implementation without careful seismic gap and bearing design [3]."
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract accurately summarizes the scope, methodology, illustrative SDOF calculations, key trade-offs, and evidentiary limitations, remaining consistent with the rest of the report and the calculated analysis.",
+          "claims": [
+            {
+              "block": "0.0",
+              "claim": "This mini project investigates seismic base isolation as a protective strategy that decouples the hospital superstructure from horizontal ground shaking through a flexible, energy-dissipating interface installed at the foundation level.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "The methodology combines a comparative synthesis of four peer-reviewed hospital case studies with an equivalent-linear single-degree-of-freedom analytical formulation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Under assumed steady-state cyclic loading, the illustrative calculation yields an effective isolation period of 2.2943 s, an equivalent viscous damping ratio of 0.19947, a peak horizontal base shear force of 15,000,000 N, and a peak superstructure acceleration of 1.875 m/s\u00b2.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.3",
+              "claim": "Because the supplied literature consists solely of abstracts and the equivalent-linear model omits higher-mode and soil-structure interaction effects, further validation requires full nonlinear response-history analyses using site-specific ground motion records.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Concise overview introducing seismic base isolation and correctly citing the USC hospital Northridge response.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "The base-isolated University of Southern California hospital building experienced strong motion during the 1994 Northridge earthquake, with its behavior evaluated using recorded data [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The base-isolated University of Southern California (USC) hospital building experienced strong motion during the 1994 Northridge earthquake. California Strong Motion Instrumentation Program data of the response are available for performance evaluation. The objective of this study is to evaluate the seismic performance of the base-isolated USC hospital building during the 1994 Northridge earthquake."
+            },
+            {
+              "block": "1.1",
+              "claim": "Seismic base isolation decouples a hospital superstructure from damaging horizontal ground motions via a flexible foundation-level interface.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Distinguishes elastomeric and sliding bearings and accurately cites the Southeast Turkey five-hospital study.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "In Southeast Turkey, five studied hospitals used double spherical sliding seismic isolation devices, with nearby strong-motion stations recording incoming ground shaking [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The ground motions acting on these hospital buildings were recorded by strong motion stations situated in close proximity. Consequently, the February 6 earthquakes have presented a unique opportunity to assess the seismic performance of base isolation systems during severe earthquakes. All five hospitals were equipped with double spherical sliding (friction pendulum) seismic isolation devices."
+            },
+            {
+              "block": "1.6",
+              "claim": "Hospital isolation systems primarily use elastomeric bearings\u2014such as lead rubber bearings combining rubber flexibility with a yielding lead core\u2014or sliding friction pendulum devices that dissipate energy through controlled friction.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Addresses new and retrofit hospital applications clearly, with source [3] supporting the multi-building torsion and pounding statement.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Base isolation serves both newly constructed healthcare facilities designed with an integral seismic gap and existing complexes requiring upgrades without prolonged closure.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.8",
+              "claim": "Findings were used to address critical seismic response issues in the base-isolated multiple-building structure, including accidental torsional effects and potential pounding during strong earthquakes [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results were finally used to address some of the critical issues of the seismic response of the base-isolated multiple building structure: accidental torsional effects and potential poundings during strong earthquakes."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Links base isolation to SDG 3 and SDG 9 appropriately, and both cited statements are supported by sources [4] and [2].",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "When an earthquake strikes a region, it causes structural damage to buildings [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "When an earthquake occurs in a region, it causes structural damages to buildings."
+            },
+            {
+              "block": "1.10",
+              "claim": "In one hospital assessment, maximum isolation-level displacements measured during strong motion were compared with maximum displacements calculated via nonlinear response history analysis under ground motions recorded nearby [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The maximum response displacements measured at the isolation levels are compared with the maximum displacements calculated by nonlinear response history analysis under the ground motions recorded at the strong motion stations in close proximity to the hospitals."
+            },
+            {
+              "block": "1.10",
+              "claim": "Consequently, seismic base isolation advances SDG 3 on good health and well-being by safeguarding patients and staff, while supporting SDG 9 by building resilient healthcare infrastructure.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Synthesizes the four peer-reviewed studies and includes a clear comparison diagram of elastomeric and sliding bearings.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "In the 1994 Northridge earthquake, the USC hospital superstructure remained elastic due to the effectiveness of its isolation system [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The superstructure was elastic due to the effectiveness of base isolation."
+            },
+            {
+              "block": "2.1",
+              "claim": "In Italy, preliminary investigations, in situ measurements, laboratory tests, and fixed-base assessments guided the retrofit of the Avellino hospital complex [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The paper deals with the seismic retrofit of a multiple building structure belonging to the Hospital Centre of Avellino (Italy). At first, the paper presents the preliminary investigations, the in situ measurements and laboratory tests, and the seismic assessment of the existing fixed-base structures."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Clearly motivates retrofit studies using the exact findings stated in source 4.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "An existing reinforced-concrete hospital building was specifically selected as a case study to evaluate how a chosen retrofit approach alters seismic behavior [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "To show the effect of the selected retrofit approach on the seismic behavior of RC buildings, an existing hospital building was selected as the case study."
+            },
+            {
+              "block": "2.4",
+              "claim": "Retrofitting vulnerable structures before major earthquakes reduces potential hazards and helps minimize future casualties [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Retrofitting these damaged structures before earthquakes to happen reduces the potential hazards and minimizes future casualties."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Compares energy-dissipation mechanisms across bearing types and accurately cites the USC nonlinear model verification.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "At the USC hospital, a nonlinear analytical model was developed and verified using system identification to replicate recorded bearing and building response [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A nonlinear analytical model of the USC hospital building is developed and verified using system identification. The response computed, using the presented analytical modeling techniques, is verified using recorded data."
+            },
+            {
+              "block": "2.6",
+              "claim": "Elastomeric and lead rubber bearing systems rely on shear deformation of rubber layers and core yielding, whereas double spherical sliding bearings depend on friction along curved stainless-steel surfaces.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Accurately summarizes the Bouc-Wen nonlinear time-history analysis and bi-directional accelerograms from source 3.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "In the Avellino hospital retrofit, seismic response was evaluated through nonlinear time-history analysis employing the Bouc-Wen model as the constitutive law for the isolation bearings [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The seismic response was evaluated through nonlinear time-history analysis, using the well-known Bouc-Wen model as the constitutive law of the isolation bearings."
+            },
+            {
+              "block": "2.8",
+              "claim": "Natural accelerograms compatible with Italian Code acceleration spectra were selected and applied along both horizontal directions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "For reliable dynamic analyses, a suite of natural accelerograms compatible with acceleration spectra of Italian Code was first selected and then applied along both horizontal directions."
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Explains period lengthening and hysteretic damping accurately, and both citations to source [1] are directly supported by the abstract.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "Lengthening the fundamental vibration period shifts the superstructure away from dominant high-energy earthquake frequencies, while hysteretic energy dissipation limits lateral bearing displacement.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.4",
+              "claim": "Relative to a conventional fixed-base layout, the base-isolated USC hospital exhibited lower seismic demand during strong shaking [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The base-isolated USC hospital building performed well and reduced the response when compared to a fixed-base structure."
+            },
+            {
+              "block": "1.4",
+              "claim": "Anticipated performance remains favorable under future ground motions comparable to those adopted in the original design [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The building is expected to perform well in future earthquakes similar to those used in the original design."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Clearly defines the equivalent-linear SDOF model and its architecture. Citation [1] accurately supports verifying analytical responses against strong-motion data.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The equivalent-linear single-degree-of-freedom (SDOF) model idealizes a base-isolated hospital superstructure as a rigid mass on a flexible, energy-dissipating interface.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.1",
+              "claim": "Analytical responses can be verified against strong-motion data [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The response computed, using the presented analytical modeling techniques, is verified using recorded data."
+            },
+            {
+              "block": "3.1",
+              "claim": "This abstraction captures fundamental horizontal translation while neglecting higher modes during preliminary sizing.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "Architecture of the equivalent-linear SDOF model for a base-isolated hospital.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Identifies the four governing parameters clearly with SI units. Citation [3] supports the ground-level isolation interface geometry for design, construction, and detailing.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Four parameters govern this model: total seismic mass m (kg), effective horizontal stiffness Keff (N/m), design horizontal displacement D (m), and energy dissipated per cycle Ed (J).",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.4",
+              "claim": "Building geometry can enable a ground-level isolation interface, supporting design, construction, and detailing [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Having studied different strategies, base isolation proved to be the more appropriate, also for the possibility offered by the geometry of the building to easily create an isolation interface at the ground level. The paper presents the design project, the construction process, and the details of the isolation intervention."
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "States the governing equivalent-linear equations accurately, and the citation to source [1] for CSMIP data is supported.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "Governing equations link the effective period Teff (s) to mass and stiffness, while the equivalent viscous damping ratio \u03b2eff scales with dissipated energy relative to Keff and D\u00b2.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.6",
+              "claim": "Recorded measurements from the California Strong Motion Instrumentation Program support performance assessments of the structure [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "California Strong Motion Instrumentation Program data of the response are available for performance evaluation."
+            },
+            {
+              "block": "3.7",
+              "claim": "Teff = 2 \u00d7 \u03c0 \u00d7 sqrt(m / Keff); betaeff = Ed / (2 \u00d7 \u03c0 \u00d7 Keff \u00d7 D\u00b2)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "Concise step-by-step calculation sequence consistent with the governing formulas and preliminary design workflow.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Calculations determine Teff from m and Keff, then \u03b2eff from Ed, Keff, and D.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.9",
+              "claim": "Next, Fmax = Keff \u00d7 D and amax = Fmax / m.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.9",
+              "claim": "Finally, \u03b2eff is checked against bounds before nonlinear time-history verification.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "Appropriately lists key preliminary design constraints including drift, accidental torsion, pounding, and bearing displacement capacity.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "Preliminary sizing checks inter-story drift, accidental torsion, and pounding between adjacent hospital buildings.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.11",
+              "claim": "Bearings require displacement capacity beyond design levels to prevent unseating or instability under severe shaking.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Clearly labels illustrative assumptions and executes all equivalent-linear calculations, damping bounds checks, and local sensitivity perturbations accurately.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "During strong earthquakes, flexible isolation absorbs lateral deformation while hysteretic bearings dissipate energy, keeping the hospital superstructure nearly elastic.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "Inputs: total seismic mass of the isolated hospital superstructure m = 8000000 kg; total effective horizontal stiffness of the isolation system Keff = 60000000 N/m; design horizontal displacement of the isolation system D = 0.25 m; energy dissipated per hysteresis cycle by the isolation bearings Ed = 4700000 J; ratio of circle circumference to diameter \u03c0 = 3.1416.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Effective isolation period: Teff = 2 \u00d7 pi \u00d7 sqrt(m / Keff) = 2 \u00d7 3.1416 \u00d7 sqrt(8000000 / 60000000) = 2.2943 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Equivalent viscous damping ratio: betaeff = Ed / (2 \u00d7 pi \u00d7 Keff \u00d7 D\u00b2) = 4700000 / (2 \u00d7 3.1416 \u00d7 60000000 \u00d7 0.25\u00b2) = 0.19947.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Peak horizontal base shear force: Fmax = Keff \u00d7 D = 60000000 \u00d7 0.25 = 15000000 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Peak superstructure acceleration: amax = Fmax / m = 15000000 / 8000000 = 1.875 m/s\u00b2.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Sensitivity of equivalent viscous damping ratio to a 10% rise in one input at a time: raising design horizontal displacement of the isolation system decreases it by 17.4%; raising energy dissipated per hysteresis cycle by the isolation bearings increases it by 10.0%; raising total effective horizontal stiffness of the isolation system decreases it by 9.1%.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "Brief introductory summary for the worked numerical example, consistent with the 8,000-tonne illustrative system in Section 4.1.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "This illustrative analysis applies equivalent-linear formulas to an 8,000-tonne hospital superstructure, checking period, damping ratio, base shear, and acceleration against preliminary design bounds.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.9": {
+          "verdict": "pass",
+          "assessment": "Correctly ranks damping sensitivity and accurately cites the reliability study [4] on improved hospital seismic behavior.",
+          "claims": [
+            {
+              "block": "4.10",
+              "claim": "Sensitivity checks show \u03b2eff depends most on displacement D, then energy dissipation Ed and stiffness Keff.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.10",
+              "claim": "A reliability study confirms base isolation improves hospital seismic behavior [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Furthermore, the performed reliability study illustrated an effective role in improving the seismic behavior of the buildings under earthquake loads by the retrofit method."
+            }
+          ],
+          "findings": []
+        },
+        "s4.11": {
+          "verdict": "pass",
+          "assessment": "Concise summary of the core advantages and limitations of seismic base isolation for hospitals, consistent with the report's findings.",
+          "claims": [
+            {
+              "block": "4.12",
+              "claim": "Base isolation lowers floor accelerations and protects sensitive hospital equipment, yet it introduces large lateral displacements and potential residual offsets that complicate detailing.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion synthesizes the main principles, verified illustrative numerical results, sensitivity rankings, and evidentiary limitations clearly without overclaiming beyond the SDOF model and abstract-only sources.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This mini project synthesizes fundamental principles, documented field observations, and equivalent-linear modeling methods for seismic base isolation in hospital buildings.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "The equivalent-linear single-degree-of-freedom analysis yields an illustrative effective isolation period of 2.2943 s, an equivalent viscous damping ratio of 0.19947, a peak horizontal base shear force of 15,000,000 N, and a peak superstructure acceleration of 1.875 m/s\u00b2.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.1",
+              "claim": "Local sensitivity checks indicate that equivalent viscous damping is most sensitive to design displacement, followed by energy dissipation per cycle and effective stiffness.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "All four supplied sources are available only as abstracts, precluding extraction of complete bearing properties, constitutive calibration parameters, and detailed numerical tables.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Response of Base-Isolated USC Hospital Building in Northridge Earthquake",
+          "authors": [
+            "Nagarajaiah",
+            "Xiaohong"
+          ],
+          "year": 2000,
+          "doi": "10.1061/(asce)0733-9445(2000)126:10(1177)",
+          "url": "https://doi.org/10.1061/(asce)0733-9445(2000)126:10(1177)",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The base-isolated University of Southern California (USC) hospital building experienced strong motion during the 1994 Northridge earthquake. California Strong Motion Instrumentation Program data of the response are available for performance evaluation. The objective of this study is to evaluate the seismic performance of the base-isolated USC hospital building during the 1994 Northridge earthquake. A nonlinear analytical model of the USC hospital building is developed and verified using system identification. The response computed, using the presented analytical modeling techniques, is verified using recorded data. Structural behavior during the Northridge earthquake is evaluated in detail. The base-isolated USC hospital building performed well and reduced the response when compared to a fixed-base structure. The free-field acceleration was 0.49g and peak foundation/ground acceleration was 0.37g. The peak roof acceleration was reduced to 0.21g, nearly 50% of the peak ground acceleration. The peak drift was <30% of the code specification. The bearings yielded and dissipated energy (20%). The superstructure was elastic due to the effectiveness of base isolation. The building is expected to perform well in future earthquakes similar to those used in the original design.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Seismic performance assessment of base isolation systems in five hospitals during the M w 7.8 and M w 7.6 2023 earthquakes in Southeast Turkey",
+          "authors": [
+            "Kaats\u0131z",
+            "Al\u0131c\u0131",
+            "Sucuo\u011flu",
+            "Tan\u0131\u015fer",
+            "Kale"
+          ],
+          "year": 2025,
+          "doi": "10.1177/87552930241284613",
+          "url": "https://doi.org/10.1177/87552930241284613",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The February 6, 2023, Kahramanmara\u015f earthquakes (M w 7.8 and M w 7.6) in Southeast Turkey ruptured a 300 km section of the East Anatolian Fault, resulting in severe ground motions. These two strong earthquakes occurred 9 hours apart and were followed by large-magnitude aftershocks. Strong ground motions from the Kahramanmara\u015f earthquakes were recorded by more than 280 strong motion stations. Nine base-isolated hospital buildings located at distances less than 50 km from the ruptured fault were subjected to strong ground shaking. This paper examines five of the nine hospitals for which seismic isolation designs were available to the authors. The ground motions acting on these hospital buildings were recorded by strong motion stations situated in close proximity. Consequently, the February 6 earthquakes have presented a unique opportunity to assess the seismic performance of base isolation systems during severe earthquakes. All five hospitals were equipped with double spherical sliding (friction pendulum) seismic isolation devices. Subsequently, the authors conducted site visits to the hospitals following the February 6 earthquakes and collected data on maximum and residual response displacements at their isolation levels, as well as on the seismic response of structural and nonstructural components. The maximum response displacements measured at the isolation levels are compared with the maximum displacements calculated by nonlinear response history analysis under the ground motions recorded at the strong motion stations in close proximity to the hospitals.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        },
+        "3": {
+          "title": "Base Isolation for Seismic Retrofitting of a Multiple Building Structure: Design, Construction, and Assessment",
+          "authors": [
+            "Ferraioli",
+            "Mandara"
+          ],
+          "year": 2017,
+          "doi": "10.1155/2017/4645834",
+          "url": "https://doi.org/10.1155/2017/4645834",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The paper deals with the seismic retrofit of a multiple building structure belonging to the Hospital Centre of Avellino (Italy). At first, the paper presents the preliminary investigations, the in situ measurements and laboratory tests, and the seismic assessment of the existing fixed-base structures. Having studied different strategies, base isolation proved to be the more appropriate, also for the possibility offered by the geometry of the building to easily create an isolation interface at the ground level. The paper presents the design project, the construction process, and the details of the isolation intervention. Some specific issues of base isolation for seismic retrofitting of multiple building structures were lightened. Finally, the seismic assessment of the base-isolated building was carried out. The seismic response was evaluated through nonlinear time-history analysis, using the well-known Bouc-Wen model as the constitutive law of the isolation bearings. For reliable dynamic analyses, a suite of natural accelerograms compatible with acceleration spectra of Italian Code was first selected and then applied along both horizontal directions. The results were finally used to address some of the critical issues of the seismic response of the base-isolated multiple building structure: accidental torsional effects and potential poundings during strong earthquakes.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Seismic reliability analysis for strengthening of reinforced-concrete hospital building with base isolation Frames",
+          "authors": [
+            "Maleknia"
+          ],
+          "year": 2022,
+          "doi": "10.52547/jcer.4.3.40",
+          "url": "https://doi.org/10.52547/jcer.4.3.40",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "When an earthquake occurs in a region, it causes structural damages to buildings. Retrofitting these damaged structures before earthquakes to happen reduces the potential hazards and minimizes future casualties. In this paper, the seismic assessment of Reinforced Concrete (RC) structures inadequately to withstand seismic loads due to changing demands, and their retrofitting is studied. After a brief introduction of seismic retrofit described for existing structures, methods of assessing the seismic vulnerability of existing buildings are presented. To show the effect of the selected retrofit approach on the seismic behavior of RC buildings, an existing hospital building was selected as the case study. Since the use and occupancy of the selected RC building designed as a residential building had changed, a seismic assessment was carried out using Opensees software to show whether the building needs seismic retrofit or not. After macro modeling to assess the seismic behavior of the structure, the dynamic analysis was conducted by applying 7 earthquake records on soil type B based on Iranian seismic code. Selecting the retrofit approach, which contains using Lead Rubber Bearing (LRB), was performed based on Iranian codes. To consider the uncertainties related to the ground motion, 27 ground motion time histories were utilized and results showed that the building needs seismic retrofit because of the increasing demands. Furthermore, the performed reliability study illustrated an effective role in improving the seismic behavior of the buildings under earthquake loads by the retrofit method.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        }
+      },
+      "contentHash": "02364d021eab3c3bd15832b08bb43c51a8f1c3d27436b260edc5af26faf1d3e4",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h01-base-isolation-original.docx",
+    "sha256": "220b0df32070c1432daea9f40e25bef4596337211490d046228da632d9b0a04d",
+    "bookmarks": 13,
+    "links": 37
+  }
+}

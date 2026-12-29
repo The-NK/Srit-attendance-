@@ -2,6 +2,72 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 39 — recovery pilot on capable models (2026-12-29 16:40 UTC)
+
+**NOT ACCEPTED (0/48).** No live work is running. Nothing has been merged or deployed, and `main` and the production configuration are unchanged. The requirement matrix is `docs/v15.1-traceability.md`.
+
+### Commit and checks
+
+- Application head `96726c0`. Commits since `5db2b94`: `b735907`, `cb5766d`, `32555f8`, `4e0b911`, `6d0ce23`, `971f7e4`, `1337690`, `56d467a`, `1056386`, `ac70119`, `62fb403`, `493c737`, `cb6b4d6`, `96726c0`.
+- Offline regression on `96726c0` (`regression42/`): unittest 164 OK, pytest 1366 passed and 63 subtests, frontend 11/11, offline PDF/DOCX 14/14, offline student tools passed.
+- CI: see pull request #3.
+- Keys: 22 unique, `GEMINI_API_KEY` and `GEMINI_API_KEY_1` through `GEMINI_API_KEY_21`. 16 had `gemini-3-flash-preview` capacity at 15:15 UTC.
+- Restored checkpoints: only b15, h01, h03 and h07 carry valid signatures. The other 12 were signed with a different secret (`milestone39/checkpoint-restore.json`).
+- Live student tools on `96726c0`: 5/5. The assistant gave 18 J and 72 J, called the relation quadratic and declined to invent an exam date. The printing deck is mostly sound, though its notes tie Strasbourg's press to the 1462 sack of Mainz. The tidal deck has an unsourced 10–15% learning rate and calls tidal turbines "a stabilizing cornerstone".
+
+### Acceptance
+
+| Set | Attempted | Exported | Accepted | Not attempted |
+| --- | --- | --- | --- | --- |
+| Ten-case matrix | 0 | 0 | 0/10 | 10 |
+| Benchmark | 2 | 0 | 0/23 | 21 |
+| Metamorphic | 0 | 0 | 0/5 | 5 |
+| Holdout | 3 | 3 | 0/10 | 7 |
+| **Total** | **5** | **3** | **0/48** | **43** |
+
+12 attempts, 3 exports, 0 accepted. First attempts: 1 of 5 exported (h01), 0 of 5 accepted. Details are in `scorecards-final.md` and `execution-ledger.md`. The substance audit flags 35 of 48 earlier exports and none is reused (`milestone39/earlier-exports-reaudit.json`).
+
+### What changed
+
+- `portal/model_tiers.py` sends writing, repair and review to capable models and records usage by stage. `SRIT_REQUIRE_CAPABLE_MODELS=1` forbids fallback to light models; `run.py` sets it.
+- `entailment.py` judges citations by meaning and carries signed verdicts for later audits.
+- `paragraph_repair.py` adds a whole-report substance review, section duties and a change of strategy after repeated failure. Open defects now survive a resumed review.
+- `research_expansion.py` and `background_sources.py` add open textbooks, a broader second search and screening against the central principle.
+- `analysis_chain.py` computes sensitivity; `analysis_validity.py` checks the model against the declared method and drops coupled inputs.
+- `diagram_semantics.py` and `substance_audit.py` check diagrams and lower scores for content flaws.
+- New behaviour applies only to contracts with `entailment` (research expansion 4). No threshold was lowered.
+
+### Open defects and blockers
+
+1. **Capacity.** `gemini-3-flash-preview` and `gemini-helium` are daily-limited on all 22 keys until **08:00 UTC on 30 Dec 2026**. `gemini-3.5-flash` and `gemini-3.8-flash` succeeded 31 times in 153 calls. A fresh attempt used 24–91 successful calls. At this rate the roughly 880 daily calls on the two working models cover about ten cases, so the full gate needs several quota days or paid capacity.
+2. **Thin evidence.** Nearly every source is an abstract, and no open textbook was admitted. Fixed-length sections then fill with repetition or with remarks about the missing evidence. The next step is to size sections to the evidence retrieved and to find a dependable full-text and textbook supply.
+3. **Lenient, inconsistent review.** The same capable models pass defects they flagged earlier. Uncited claims and misplaced but faithful citations are not caught.
+4. **Crowded mini-project pages.** Four fixed sections share one page with the calculation in a 13-page report.
+5. **Model validity.** Nothing requires the applicability limit of a method, such as the ductility limit behind φ = 0.9. h01 was budgeted as qualitative research.
+6. The engine exports pages between its hard floor and 85%.
+7. Fixes from `62fb403` onward, and the central-principle screen on h07, have no completed live run.
+8. h01, h03 and h07 have shaped development, so a claim about unseen topics needs fresh holdout cases.
+
+### Resume
+
+Follow the restore steps in the milestone 38 section below, then overlay the newer checkpoints:
+
+```powershell
+python -c "import gzip, pathlib; [(pathlib.Path(r'C:\tmp\srit-v15\checkpoints') / p.stem).write_bytes(gzip.open(p).read()) for p in pathlib.Path('docs/live-verification-v15/milestone39/checkpoints').glob('*.json.gz')]"
+```
+
+After 08:00 UTC, start at run145:
+
+1. Resume `b15-webster` as it is, to confirm the chart fix.
+2. Move the h07, h01, h03 and b12 checkpoints aside so research and writing run again. `runner/keep_plan.py` keeps research and plan when only the body should change.
+3. Audit with `runner/audit.py` and expand only if the pilot is accepted.
+
+```powershell
+New-Item -ItemType Directory -Force C:\tmp\srit-v15\run145 | Out-Null
+Copy-Item C:\tmp\srit-v15\custom.json C:\tmp\srit-v15\run145\custom.json
+python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\run145 b15-webster
+```
+
 ## Milestone 38 — stopped until a fresh environment has the new Gemini keys (2026-12-29 15:05 UTC)
 
 No live work is running and none was started. Nothing has been merged or deployed. **The release is not accepted (0/48).**

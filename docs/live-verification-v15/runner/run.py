@@ -9,6 +9,7 @@ os.chdir(repo)
 root.mkdir(parents=True, exist_ok=True)
 tmp = root / "data"
 tmp.mkdir(exist_ok=True)
+os.environ.setdefault("SRIT_REQUIRE_CAPABLE_MODELS", "1")
 os.environ.update(PORTAL_DATA_DIR=str(tmp), PORTAL_DB_PATH=str(tmp/"fixture.db"), ENABLE_STUDENT_TOOLS="true", PYTHONIOENCODING="utf-8")
 # Keep signatures valid when separate verification processes resume saved checkpoints.
 import secrets
@@ -80,7 +81,8 @@ async def traced_gemini(client, base_url, model, api_key, body):
                 system = body.get("systemInstruction") or body.get("system_instruction") or {}
                 prompt = json.dumps(system, ensure_ascii=False)[:500]
                 text = ai_provider._extract_gemini_text(r.json())
-                record = dict(time=time.strftime("%H:%M:%S"), model=model, seconds=round(time.time()-started,2), prompt=prompt, response=text)
+                from portal import model_tiers
+                record = dict(stage=(model_tiers.current.get() or ("",))[0], time=time.strftime("%H:%M:%S"), model=model, seconds=round(time.time()-started,2), prompt=prompt, response=text)
                 line=json.dumps(record,ensure_ascii=False)
                 line=redact(line)
                 with (root/"model-responses.jsonl").open("a",encoding="utf8") as f: f.write(line+"\n")
@@ -234,6 +236,9 @@ def post(self, url, *args, **kwargs):
         text = redact(text)
         (root / f"{name}-response.json").write_text(text, encoding="utf-8")
         print("RENDER", name, r.status_code, round(time.time()-started,2), flush=True)
+        from portal import model_tiers
+        (root / f"{name}-usage.json").write_text(json.dumps(model_tiers.usage(), indent=1), encoding="utf-8")
+        model_tiers.reset()
     return r
 TestClient.post = post
 

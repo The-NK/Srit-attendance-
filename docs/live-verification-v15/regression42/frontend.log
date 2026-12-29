@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: clearing the previous preview keeps the newly started generation active
+ok 1 - clearing the previous preview keeps the newly started generation active
+  ---
+  duration_ms: 2.7601
+  type: 'test'
+  ...
+# Subtest: editing cancels generation while switching drafts detaches from it
+ok 2 - editing cancels generation while switching drafts detaches from it
+  ---
+  duration_ms: 2.3752
+  type: 'test'
+  ...
+# Subtest: Generate after a stale autosave restores the visible draft and selected style once
+ok 3 - Generate after a stale autosave restores the visible draft and selected style once
+  ---
+  duration_ms: 6.1842
+  type: 'test'
+  ...
+# Subtest: no silent copy on autosave, declined recovery or permission/server errors
+ok 4 - no silent copy on autosave, declined recovery or permission/server errors
+  ---
+  duration_ms: 5.6787
+  type: 'test'
+  ...
+# Subtest: lost files stop generation after saving recovered fields
+ok 5 - lost files stop generation after saving recovered fields
+  ---
+  duration_ms: 1.902
+  type: 'test'
+  ...
+# Subtest: notes ignore stale search responses even when a request ignores cancellation
+ok 6 - notes ignore stale search responses even when a request ignores cancellation
+  ---
+  duration_ms: 3.4151
+  type: 'test'
+  ...
+# Subtest: notes upload reports progress, preserves failed form, and supports retry and cancellation
+ok 7 - notes upload reports progress, preserves failed form, and supports retry and cancellation
+  ---
+  duration_ms: 5.9075
+  type: 'test'
+  ...
+# Subtest: assistant clearing discards an in-flight response and failed clearing keeps history
+ok 8 - assistant clearing discards an in-flight response and failed clearing keeps history
+  ---
+  duration_ms: 3.3454
+  type: 'test'
+  ...
+# Subtest: assistant labels generated and official content separately
+ok 9 - assistant labels generated and official content separately
+  ---
+  duration_ms: 8.7591
+  type: 'test'
+  ...
+# Subtest: assistant drafts survive reloads and remain private to their owner
+ok 10 - assistant drafts survive reloads and remain private to their owner
+  ---
+  duration_ms: 3.2417
+  type: 'test'
+  ...
+# Subtest: assistant preserves failed questions and offers conversation reload only for interrupted requests
+ok 11 - assistant preserves failed questions and offers conversation reload only for interrupted requests
+  ---
+  duration_ms: 2.9391
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6151.0258

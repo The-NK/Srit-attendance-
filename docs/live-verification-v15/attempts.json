@@ -4220,5 +4220,200 @@
     "reference": "c153e816617d"
    }
   }
+ },
+ {
+  "run": "run133",
+  "case": "h03-green-revolution",
+  "commit": "b7359070fa93c91b9df003e0cc48ef648216bda8",
+  "status": 503,
+  "seconds": 775.63,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 3, Overview: This paragraph restates the exact points about food goals and unsustainable practices made in the second half of block 2.0 without adding any new information.; Page 3, Overview: This block repeats the introductory sentences of block 2.0 and the health/social capital loss mentioned in block 2.2, offering no unique content.; Page 8, Applications and Conclusion: The paragraph consists of vague, circular commentary about a 'paradigm shift' and 'recognizing limits' without providing specific details or actionable data. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 3, Overview: This paragraph restates the exact points about food goals and unsustainable practices made in the second half of block 2.0 without adding any new information.; Page 3, Overview: This block repeats the introductory sentences of block 2.0 and the health/social capital loss mentioned in block 2.2, offering no unique content.; Page 8, Applications and Conclusion: The paragraph consists of vague, circular commentary about a 'paradigm shift' and 'recognizing limits' without providing specific details or actionable data.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "01ce7803735b"
+   }
+  }
+ },
+ {
+  "run": "run134",
+  "case": "h07-rc-beam",
+  "commit": "b7359070fa93c91b9df003e0cc48ef648216bda8",
+  "status": 503,
+  "seconds": 239.31,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, Abstract: The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.; Page 18, Conclusion: In the verified analysis, Design Bending Moment (Md = F × L / 4) does not depend on Effective depth (d), so attributing Design Bending Moment to that input contradicts the report's own model. Correct or remove the claim, or state that the simplified model does not capture this effect.; Page 15, 3.5 Constraints and Rupture Conditions: The text gives 0.95 for Lever Arm factor (leverArm), but the verified value 0.94468 rounds to 0.94. Quote the correctly rounded value. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, Abstract: The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.; Page 18, Conclusion: In the verified analysis, Design Bending Moment (Md = F × L / 4) does not depend on Effective depth (d), so attributing Design Bending Moment to that input contradicts the report's own model. Correct or remove the claim, or state that the simplified model does not capture this effect.; Page 15, 3.5 Constraints and Rupture Conditions: The text gives 0.95 for Lever Arm factor (leverArm), but the verified value 0.94468 rounds to 0.94. Quote the correctly rounded value.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "e993bb6d3a7f"
+   }
+  }
+ },
+ {
+  "run": "run135",
+  "case": "h07-rc-beam",
+  "commit": "cb5766de76ed0a93296befd7d0d19d86041dacf6",
+  "status": 503,
+  "seconds": 109.14,
+  "exported": false,
+  "error": {
+   "detail": "The generated report did not pass verification. Your completed research is saved. Page group 8: A chart value is absent from its supporting page prose. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The generated report did not pass verification. Your completed research is saved. Page group 8: A chart value is absent from its supporting page prose.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "6ad03f7b213b"
+   }
+  }
+ },
+ {
+  "run": "run136",
+  "case": "h03-green-revolution",
+  "commit": "32555f8ec778b6bc352f0253b709fc7fff79ffb3",
+  "status": 503,
+  "seconds": 297.01,
+  "exported": false,
+  "error": {
+   "detail": "Gemini models are temporarily unavailable. The next retry window opens in 6 seconds. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Gemini models are temporarily unavailable. The next retry window opens in 6 seconds.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "d161dca23424"
+   }
+  }
+ },
+ {
+  "run": "run137",
+  "case": "h07-rc-beam",
+  "commit": "32555f8ec778b6bc352f0253b709fc7fff79ffb3",
+  "status": 200,
+  "seconds": 704.22,
+  "exported": true
+ },
+ {
+  "run": "run138",
+  "case": "b15-webster",
+  "commit": "32555f8ec778b6bc352f0253b709fc7fff79ffb3",
+  "status": 503,
+  "seconds": 707.46,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, 6. Methodology: In the verified analysis, Sum of critical flow ratios (Y = y1 + y2) does not depend on total lost time per cycle (L), so the claim that increasing it changes Sum of critical flow ratios contradicts the report's own model. Correct or remove the claim, or state that the simplified model does not capture this effect. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, 6. Methodology: In the verified analysis, Sum of critical flow ratios (Y = y1 + y2) does not depend on total lost time per cycle (L), so the claim that increasing it changes Sum of critical flow ratios contradicts the report's own model. Correct or remove the claim, or state that the simplified model does not capture this effect.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "a61d4a32a4d4"
+   }
+  }
+ },
+ {
+  "run": "run139",
+  "case": "b12-narayan",
+  "commit": "6d0ce2351631896f31065dc6b5bdede5084e203b",
+  "status": 503,
+  "seconds": 1004.04,
+  "exported": false,
+  "error": {
+   "detail": "Independent academic review timed out. Your work is saved; retry to continue.",
+   "error": {
+    "category": "retryable",
+    "code": "HTTP_503",
+    "message": "Independent academic review timed out. Your work is saved; retry to continue.",
+    "nextAction": "Wait a moment and retry.",
+    "retryable": true,
+    "reference": "0312aa7408a5"
+   }
+  }
+ },
+ {
+  "run": "run140",
+  "case": "h01-base-isolation",
+  "commit": "6d0ce2351631896f31065dc6b5bdede5084e203b",
+  "status": 200,
+  "seconds": 878.9,
+  "exported": true
+ },
+ {
+  "run": "run141",
+  "case": "b15-webster",
+  "commit": "56d467a5618bb05fc64207af8cc3bcb09ae41e6d",
+  "status": 503,
+  "seconds": 649.73,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, 7.2 Benefits: offRole: under a Benefits heading, this paragraph only lists calculated values from a chart and states no benefits. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 6, 7.2 Benefits: offRole: under a Benefits heading, this paragraph only lists calculated values from a chart and states no benefits.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "2d197a980867"
+   }
+  }
+ },
+ {
+  "run": "run142",
+  "case": "h03-green-revolution",
+  "commit": "56d467a5618bb05fc64207af8cc3bcb09ae41e6d",
+  "status": 200,
+  "seconds": 142.47,
+  "exported": true
+ },
+ {
+  "run": "run143",
+  "case": "b12-narayan",
+  "commit": "493c7370f6031e7dd217548b5e4ec84d34be56b4",
+  "status": 503,
+  "seconds": 314.48,
+  "exported": false,
+  "error": {
+   "detail": "Gemini is checking model availability. Please retry shortly. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Gemini is checking model availability. Please retry shortly.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "9ac6bf6ddd9f"
+   }
+  }
+ },
+ {
+  "run": "run144",
+  "case": "b15-webster",
+  "commit": "96726c01117c7e8f57ff691595c383f4dcef48e1",
+  "status": 503,
+  "seconds": 515.17,
+  "exported": false,
+  "error": {
+   "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. Gemini models are temporarily unavailable. The next retry window opens in 45 seconds. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Independent academic review is incomplete. Your work is saved; retry to continue. Gemini models are temporarily unavailable. The next retry window opens in 45 seconds.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "a609135cdd58"
+   }
+  }
  }
 ]

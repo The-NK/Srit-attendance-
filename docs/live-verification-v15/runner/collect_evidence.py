@@ -36,7 +36,7 @@ for number in range(first, last + 1):
     dst = dest_root / run
     dst.mkdir(parents=True, exist_ok=True)
     revision = json.loads((src / "revision.json").read_text(encoding="utf8"))
-    for name in ("run.log", "revision.json"):
+    for name in ["run.log", "revision.json", "audit.json"] + [p.name for p in src.glob("*-usage.json")]:
         if (src / name).exists():
             shutil.copy(src / name, dst / name)
             written.append(dst / name)

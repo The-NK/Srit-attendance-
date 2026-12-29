@@ -2,13 +2,13 @@
   {
     "question": "Calculate the kinetic energy of a 4 kg object moving at 3 m/s. Show the formula and units.",
     "ok": true,
-    "reply": "### Given Data\n* **Mass (m)** = 4 kg\n* **Velocity (v)** = 3 m/s\n\n### Formula\nThe **kinetic energy (KE)** of an object in motion is given by:\n\n**KE = ½ × m × v²**\n\n### Step-by-Step Calculation\n1. **Substitute the given values** into the formula:\n   * KE = ½ × 4 kg × (3 m/s)²\n2. **Square the velocity**:\n   * (3 m/s)² = 9 m²/s²\n3. **Multiply the terms**:\n   * KE = 0.5 × 4 × 9 kg·m²/s²\n   * KE = 2 × 9 J\n   * **KE = 18 J**\n\n### Final Answer\nThe kinetic energy of the object is **18 Joules (J)**.\n\n*(Note: 1 Joule = 1 kg·m²/s²)*",
+    "reply": "### Calculation of Kinetic Energy\n\n**Kinetic Energy (K.E.)** is the energy possessed by an object due to its motion. It depends on the mass of the object and the square of its velocity.\n\n**Formula:**\nK.E. = ½ × m × v²\n\nWhere:\n*   **m** = mass of the object (kg)\n*   **v** = velocity of the object (m/s)\n\n**Given Data:**\n*   Mass (m) = 4 kg\n*   Velocity (v) = 3 m/s\n\n**Step-by-Step Calculation:**\n1.  Square the velocity: 3² = 9 m²/s².\n2.  Multiply the mass by the squared velocity: 4 kg × 9 m²/s² = 36 kg·m²/s².\n3.  Divide the result by 2 (or multiply by 0.5): 36 / 2 = 18.\n\n**Final Result:**\nK.E. = ½ × 4 × 3²\nK.E. = 2 × 9\n**K.E. = 18 Joules (J)**\n\nSince the velocity is squared, the kinetic energy has a **quadratic dependence** on speed, meaning if the velocity doubles, the energy quadruples.",
     "sources": [],
     "aiUsed": true,
     "contentType": "ai_generated",
     "verifiedCalculations": [
       {
-        "expression": "0.5 * 4 * (3 ^ 2)",
+        "expression": "0.5 * 4 * (3^2)",
         "result": "18"
       }
     ],
@@ -26,18 +26,14 @@
   {
     "question": "What happens to that energy if the speed of the same object doubles?",
     "ok": true,
-    "reply": "### Impact of Doubling Speed on Kinetic Energy\n\nWhen the velocity (speed) of an object doubles while its mass remains constant, the kinetic energy increases by a factor of **four**. This is because kinetic energy is proportional to the **square of the velocity** (v²).\n\n### Updated Calculation\n*   **Original Mass (m):** 4 kg\n*   **New Velocity (v_new):** 2 × 3 m/s = 6 m/s\n\n**Step-by-Step:**\n1.  **Formula:** KE = ½ × m × v²\n2.  **Substitution:** KE = ½ × 4 kg × (6 m/s)²\n3.  **Calculation:** KE = 0.5 × 4 × 36\n4.  **Result:** **KE = 72 J**\n\n### Relationship Analysis\n| Velocity Change | Factor Change in KE | Calculation (Relative) |\n| :--- | :--- | :--- |\n| Original (v) | 1x (18 J) | 1² = 1 |\n| Doubled (2v) | 4x (72 J) | 2² = 4 |\n| Tripled (3v) | 9x (162 J) | 3² = 9 |\n\n**Conclusion:** If the speed doubles, the kinetic energy becomes **72 Joules**, which is exactly 4 times the original 18 Joules.",
+    "reply": "### Effect of Doubling Speed on Kinetic Energy\n\nWhen the speed of an object doubles, the kinetic energy increases by a factor of four. This is because kinetic energy has a **quadratic dependence** on velocity, as defined by the formula:\n\n**K.E. = ½ × m × v²**\n\n### Step-by-Step Analysis\n1. **Identify the Change:** The mass (m) remains 4 kg. The original velocity (v₁) was 3 m/s. The new velocity (v₂) is 2 × 3 = **6 m/s**.\n2. **Apply the Formula:**\n   * K.E._new = ½ × 4 kg × (6 m/s)²\n   * K.E._new = 2 × 36\n   * **K.E._new = 72 Joules (J)**\n3. **Compare Results:** \n   * Original K.E. = 18 J\n   * New K.E. = 72 J\n   * Ratio: 72 / 18 = **4**\n\n### Conclusion\nBy doubling the speed, the kinetic energy becomes **four times** larger (2² = 4). This illustrates that energy requirements for accelerating an object grow rapidly as velocity increases.",
     "sources": [],
     "aiUsed": true,
     "contentType": "ai_generated",
     "verifiedCalculations": [
       {
-        "expression": "0.5 * 4 * (6^2)",
+        "expression": "0.5 * 4 * (3 * 2)^2",
         "result": "72"
-      },
-      {
-        "expression": "72 / 18",
-        "result": "4"
       }
     ],
     "preferences": {

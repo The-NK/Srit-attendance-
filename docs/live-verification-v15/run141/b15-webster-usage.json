@@ -1,0 +1,93 @@
+{
+ "claim-recovery": {
+  "tier": "capable",
+  "requests": 5,
+  "succeeded": 2,
+  "failed": 3,
+  "seconds": 89.7,
+  "models": {
+   "gemini-helium": 2
+  }
+ },
+ "coherence-check": {
+  "tier": "capable",
+  "requests": 26,
+  "succeeded": 11,
+  "failed": 15,
+  "seconds": 81.6,
+  "models": {
+   "gemini-helium": 11
+  }
+ },
+ "entailment-check": {
+  "tier": "capable",
+  "requests": 10,
+  "succeeded": 5,
+  "failed": 5,
+  "seconds": 19.4,
+  "models": {
+   "gemini-helium": 5
+  }
+ },
+ "outline": {
+  "tier": "capable",
+  "requests": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "seconds": 3.4,
+  "models": {
+   "gemini-helium": 1
+  }
+ },
+ "page-balance": {
+  "tier": "capable",
+  "requests": 10,
+  "succeeded": 2,
+  "failed": 8,
+  "seconds": 70.3,
+  "models": {
+   "gemini-helium": 2
+  }
+ },
+ "repair": {
+  "tier": "capable",
+  "requests": 10,
+  "succeeded": 5,
+  "failed": 5,
+  "seconds": 35.4,
+  "models": {
+   "gemini-helium": 5
+  }
+ },
+ "review": {
+  "tier": "capable",
+  "requests": 5,
+  "succeeded": 4,
+  "failed": 1,
+  "seconds": 19.5,
+  "models": {
+   "gemini-helium": 4
+  }
+ },
+ "technical-check": {
+  "tier": "capable",
+  "requests": 12,
+  "succeeded": 4,
+  "failed": 8,
+  "seconds": 26.5,
+  "models": {
+   "gemini-helium": 4
+  }
+ },
+ "writing": {
+  "tier": "capable",
+  "requests": 15,
+  "succeeded": 5,
+  "failed": 10,
+  "seconds": 246.0,
+  "models": {
+   "gemini-helium": 2,
+   "gemini-3.8-flash": 3
+  }
+ }
+}

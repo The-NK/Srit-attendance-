@@ -1,0 +1,130 @@
+{
+ "analysis-check": {
+  "tier": "capable",
+  "requests": 8,
+  "succeeded": 4,
+  "failed": 4,
+  "seconds": 76.5,
+  "models": {
+   "gemini-helium": 1,
+   "gemini-3-flash-preview": 1,
+   "gemini-3.5-flash": 2
+  }
+ },
+ "coherence-check": {
+  "tier": "capable",
+  "requests": 14,
+  "succeeded": 8,
+  "failed": 6,
+  "seconds": 173.2,
+  "models": {
+   "gemini-3.5-flash": 4,
+   "gemini-helium": 4
+  }
+ },
+ "entailment-check": {
+  "tier": "capable",
+  "requests": 8,
+  "succeeded": 2,
+  "failed": 6,
+  "seconds": 68.1,
+  "models": {
+   "gemini-helium": 2
+  }
+ },
+ "outline": {
+  "tier": "capable",
+  "requests": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "seconds": 9.0,
+  "models": {
+   "gemini-3.5-flash": 1
+  }
+ },
+ "page-balance": {
+  "tier": "capable",
+  "requests": 2,
+  "succeeded": 1,
+  "failed": 1,
+  "seconds": 5.7,
+  "models": {
+   "gemini-helium": 1
+  }
+ },
+ "planning": {
+  "tier": "capable",
+  "requests": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "seconds": 8.8,
+  "models": {
+   "gemini-helium": 1
+  }
+ },
+ "repair": {
+  "tier": "capable",
+  "requests": 3,
+  "succeeded": 2,
+  "failed": 1,
+  "seconds": 60.5,
+  "models": {
+   "gemini-3.5-flash": 1,
+   "gemini-helium": 1
+  }
+ },
+ "research-plan": {
+  "tier": "light",
+  "requests": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "seconds": 0.8,
+  "models": {
+   "gemini-3.5-flash-lite": 1
+  }
+ },
+ "review": {
+  "tier": "capable",
+  "requests": 12,
+  "succeeded": 3,
+  "failed": 9,
+  "seconds": 103.0,
+  "models": {
+   "gemini-helium": 2,
+   "gemini-3.5-flash": 1
+  }
+ },
+ "source-screen": {
+  "tier": "capable",
+  "requests": 2,
+  "succeeded": 2,
+  "failed": 0,
+  "seconds": 43.0,
+  "models": {
+   "gemini-helium": 1,
+   "gemini-3.5-flash": 1
+  }
+ },
+ "technical-check": {
+  "tier": "capable",
+  "requests": 3,
+  "succeeded": 3,
+  "failed": 0,
+  "seconds": 61.5,
+  "models": {
+   "gemini-3.5-flash": 2,
+   "gemini-helium": 1
+  }
+ },
+ "writing": {
+  "tier": "capable",
+  "requests": 7,
+  "succeeded": 4,
+  "failed": 3,
+  "seconds": 96.8,
+  "models": {
+   "gemini-3.5-flash": 3,
+   "gemini-helium": 1
+  }
+ }
+}

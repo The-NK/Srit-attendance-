@@ -16,8 +16,12 @@ rows, totals = [], {c: [] for c in cats}
 for case, run in final.items():
     m = json.loads((root / run / case / "metrics.json").read_text(encoding="utf8"))
     lows, fills, pages, statuses = {}, [], [], set()
+    audit = root / run / "audit.json"
+    fresh = json.loads(audit.read_text(encoding="utf8")).get(case, {}).get("styles", {}) if audit.exists() else {}
     for style, r in m.items():
-        sc = r.get("scorecard") or {}
+        sc = dict(r.get("scorecard") or {})
+        if (fresh.get(style.rsplit("-", 1)[-1]) or {}).get("scores"):
+            sc["scores"] = fresh[style.rsplit("-", 1)[-1]]["scores"]  # Re-scored with the current checks.
         statuses.add(sc.get("status"))
         pages.append(r.get("pages"))
         fills += [p["vertical_fill_pct"] for p in r.get("page_metrics", []) if p.get("body")]

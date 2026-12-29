@@ -1,8 +1,8 @@
 {
   "ok": true,
   "aiUsed": true,
-  "notice": "Generated with gemini (gemini-helium). Repaired 1 individual slide. No source citations were available for these slides; add references before presenting.",
-  "id": "e365d4d12edb4062",
+  "notice": "Generated with gemini (gemini-helium). No source citations were available for these slides; add references before presenting.",
+  "id": "aa9d9bb7975e4a0e",
   "sourceDraftId": null,
   "title": "The spread of the printing press in early modern Europe",
   "slideCount": 5,
@@ -20,61 +20,57 @@
     "theme": "emerald",
     "slides": [
       {
-        "title": "The Typography Revolution: The Spread of the Printing Press in Early Modern Europe",
-        "subtitle": "An analysis of the technological transition from manuscript culture to mass-produced literature between 1450 and 1600.",
+        "title": "The Spread of the Printing Press in Early Modern Europe",
+        "subtitle": "General Studies",
         "layout": "title",
         "bullets": [],
-        "speakerNotes": "Welcome to this presentation on one of the most transformative technologies in Western history. We will examine how Johannes Gutenberg’s innovation moved beyond his workshop in Mainz to fundamentally reshape European intellectual and social structures. The transition from hand-copied manuscripts to movable type was not just a technical shift, but a systemic change in how information was stored and shared."
+        "speakerNotes": "This presentation examines the diffusion of movable-type printing across early modern Europe, tracing its technological foundations, mechanisms of expansion, historical examples, and cultural limitations."
       },
       {
-        "title": "Technical Foundations and Initial Expansion",
-        "subtitle": "The convergence of metallurgy, mechanics, and logistics in the mid-15th century.",
-        "layout": "two_column",
-        "bullets": [],
-        "speakerNotes": "The success of the press relied on a 'cluster' of innovations. While movable type is the focus, the development of suitable ink and the availability of paper—which was significantly cheaper than vellum—were equally critical. The geography of the spread was largely dictated by existing trade networks; printers followed capital and literacy, meaning university towns and merchant centers were the first to adopt the technology.",
-        "example": "The Gutenberg Bible (c. 1455) demonstrated that mechanical reproduction could match the aesthetic quality of illuminated manuscripts.",
-        "leftBullets": [
-          "Adaptation of the screw-type wine press for consistent mechanical pressure.",
-          "Development of a durable lead-based alloy for movable type pieces.",
-          "Refinement of oil-based inks for better adhesion to metal surfaces."
+        "title": "Foundations of Movable-Type Printing",
+        "subtitle": "",
+        "layout": "content",
+        "bullets": [
+          "Johannes Gutenberg combined oil-based ink, a wooden screw press, and a hand mold for casting metal movable type in Mainz around 1450.",
+          "The innovation lowered the marginal cost of reproducing texts compared to manual scribal copying.",
+          "Existing European paper mills provided a more affordable and abundant medium than parchment or vellum.",
+          "Urban centers with established trade routes, universities, and merchant guilds supplied the initial demand for printed works."
         ],
-        "rightBullets": [
-          "Initial spread along the Rhine river trade routes to major commercial hubs.",
-          "Migration of German printers to Italy, France, and the Low Countries.",
-          "Establishment of over 250 printing centers across Europe by 1500."
-        ],
-        "leftHeading": "Technological Innovations",
-        "rightHeading": "Early Diffusion Pattern"
+        "speakerNotes": "Gutenberg's press was not a single invention, but a synthesis of existing metallurgical, agricultural, and papermaking technologies. The hand mold allowed for the rapid casting of durable lead-tin-antimony alloy letters, which could be rearranged and reused. Equally important was the economic context: late medieval Europe\n already possessed a growing reading public, urban universities, and paper supply chains capable of absorbing higher text output.",
+        "example": "The 42-line Gutenberg Bible demonstrated that mechanical printing could match the aesthetic quality of luxury manuscripts while standardizing text across copies."
       },
       {
-        "title": "The Lifecycle of the Printed Page",
-        "subtitle": "Visualizing the economic and physical movement of information from workshop to reader.",
+        "title": "Mechanisms of Geographic Expansion",
+        "subtitle": "",
         "layout": "diagram",
-        "bullets": [],
-        "speakerNotes": "This diagram illustrates the high overhead costs involved in early printing. Unlike a scribe who could be paid for a single copy, a printer had to invest in thousands of sheets of paper and labor before a single book was sold. This necessity for upfront capital linked the printing industry closely to the rise of early modern banking and venture capitalism.",
+        "bullets": [
+          "Apprentices and journeymen trained in Mainz migrated outward, carrying both technical skill and matrices for casting type.",
+          "Major trade fairs, such as those in Frankfurt and Lyon, served as distribution hubs connecting printers with booksellers across regions."
+        ],
+        "speakerNotes": "The spread of printing followed existing commercial and ecclesiastical networks. Following the Sack of Mainz in 1462, displaced printers established presses in Strasbourg, Cologne, and across the Alps into Italy. Venice quickly became the dominant printing center of the late fifteenth century, leveraging its maritime trade routes and humanist scholarly community to distribute classical and vernacular editions throughout Europe.",
         "diagram": {
           "type": "flow",
-          "title": "The Print Production Cycle",
+          "title": "Diffusion of Printing from Mainz",
           "nodes": [
             {
               "id": "n1",
-              "label": "Capital Investment",
-              "sublabel": "Paper and Type"
+              "label": "Mainz Workshop",
+              "sublabel": "c. 1450"
             },
             {
               "id": "n2",
-              "label": "Composition",
-              "sublabel": "Setting Movable Type"
+              "label": "German Cities",
+              "sublabel": "Strasbourg, Cologne, Nuremberg"
             },
             {
               "id": "n3",
-              "label": "The Press",
-              "sublabel": "Mechanical Printing"
+              "label": "Italian Peninsula",
+              "sublabel": "Subiaco, Rome, Venice"
             },
             {
               "id": "n4",
-              "label": "Distribution",
-              "sublabel": "Book Fairs and Trade"
+              "label": "Western Europe",
+              "sublabel": "Paris, Basel, London"
             }
           ],
           "edges": [
@@ -94,57 +90,35 @@
         }
       },
       {
-        "title": "Societal Impact and Comparative Change",
-        "subtitle": "Quantifying the shift in textual availability and its cultural consequences.",
-        "layout": "table",
-        "bullets": [
-          "Standardization of grammar and spelling across European languages.",
-          "The fixed nature of print enabled more reliable scientific citation.",
-          "Gradual expansion of textual access beyond elite institutions."
+        "title": "Concrete Examples and Structural Limitations",
+        "subtitle": "",
+        "layout": "two_column",
+        "bullets": [],
+        "speakerNotes": "While printing transformed information exchange, its reach was uneven. Venice's Aldine Press pioneered portable books that broadened access for scholars, and reformers used short pamphlets to influence public opinion. However, structural barriers persisted: most rural Europeans remained illiterate, printing houses required substantial capital investment before seeing returns, and religious and secular authorities quickly developed licensing systems and censorship to control the new medium.",
+        "leftBullets": [
+          "Aldus Manutius in Venice popularized compact octavo editions and italic type for portable scholarly reading.",
+          "University towns like Basel and Paris produced standardized textbooks, legal codes, and humanist treatises.",
+          "Vernacular pamphlets enabled rapid dissemination of religious debates during the Protestant Reformation."
         ],
-        "speakerNotes": "The shift from manuscript to print was not merely about production speed; it facilitated textual stabilization. In the manuscript era, every copy of a text introduced unique scribal variants. Print allowed for standardized editions, which proved valuable for early modern scientific exchange. Furthermore, to reach larger audiences, printers increasingly published in vernacular languages, which contributed to the development of regional literary cultures.",
-        "table": {
-          "headers": [
-            "Factor",
-            "Manuscript Era",
-            "Print Era"
-          ],
-          "rows": [
-            [
-              "Cost",
-              "Extremely high; restricted to elite institutions",
-              "Significantly reduced per-unit production costs"
-            ],
-            [
-              "Accuracy",
-              "Unique human errors in every copy",
-              "Standardized text across an entire impression"
-            ],
-            [
-              "Output",
-              "Labor-intensive; years for modest libraries",
-              "Rapid reproduction; millions of volumes produced"
-            ],
-            [
-              "Language",
-              "Primarily Latin in formal contexts",
-              "Growing adoption of vernacular languages"
-            ]
-          ]
-        }
+        "rightBullets": [
+          "Low literacy rates restricted direct readership primarily to elites, clergy, and urban merchants.",
+          "High upfront capital costs for presses, type, and paper led to frequent bankruptcies among early printers.",
+          "State and ecclesiastical censorship, such as the Index Librorum Prohibitorum, sought to curb unauthorized texts."
+        ],
+        "leftHeading": "Notable Printing Centers and Uses",
+        "rightHeading": "Limitations and Constraints"
       },
       {
-        "title": "Conclusion: A Permanent Shift in Information Ecology",
-        "subtitle": "Summarizing the legacy of the printing press in the development of modern Europe.",
+        "title": "Substantive Takeaways",
+        "subtitle": "",
         "layout": "closing",
         "bullets": [
-          "The press broke the monopoly of religious and political elites over knowledge.",
-          "Financial risks of printing necessitated new intellectual property concepts.",
-          "Technological limitations, such as slow manual labor, persisted until the 1800s.",
-          "Print created the 'public sphere' necessary for democratic discourse."
+          "Movable-type printing emerged as a synthesis of metalworking, oil-based ink, screw presses, and paper production.",
+          "Commercial trade networks and migrating craftsmen drove its rapid adoption across major European urban centers.",
+          "Standardization of texts accelerated scholarship, legal administration, and religious debate.",
+          "Its impact remained mediated by literacy levels, capital requirements, and institutional censorship."
         ],
-        "speakerNotes": "In conclusion, the printing press was a catalyst for the Reformation, the Renaissance, and the Scientific Revolution. While it did not create these movements, it provided the infrastructure for their ideas to travel faster than any authority could suppress them. We must recognize it as the ancestor of our current digital information age, sharing many of the same challenges regarding information overload and the democratization of voices.",
-        "example": "The rapid spread of the Ninety-five Theses in 1517 serves as an illustrative case of print's power to bypass traditional censorship."
+        "speakerNotes": "In summary, the spread of the printing press in early modern Europe was a gradual, commercially driven transformation rather than an instantaneous revolution. Its significance lay in standardizing and lowering the cost of reproducing texts, while its real-world reach depended heavily on existing trade routes, urban literacy, and the regulatory responses of church and state."
       }
     ],
     "sources": [],
@@ -152,7 +126,7 @@
     "chartEvidence": [],
     "version": 1
   },
-  "createdAt": 1798554144,
-  "updatedAt": 1798554144,
-  "revision": "604713300d26a1687175a207bbcea0b477fe5cad0f77b0cc08c9218e2b04b83c"
+  "createdAt": 1798562001,
+  "updatedAt": 1798562001,
+  "revision": "8808a9e70b0734fe3d8462c530b66ccb7d5a86cdec7160658bc563964505824c"
 }

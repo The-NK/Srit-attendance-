@@ -1,0 +1,111 @@
+C:\Users\Docker\AppData\Roaming\Python\Python312\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+START b12-narayan 08:21:39
+2026-12-29 08:21:39,701 INFO srit-portal.db Imported SRIT_Template_Seed.json as published revision 5
+2026-12-29 08:21:39,732 INFO srit-attendance Mounted SRIT Student Portal routes (/tools/*, /api/tools/*).
+2026-12-29 08:21:39,827 INFO srit-attendance Starting SRIT Attendance Tracker 4.3-stale-session-fix (pool=4, cache_ttl=300s, rate=15/m, portal_configured=False, admin_configured=False, rss=124.2MB)
+RESUMED b12-narayan 88 checkpoints
+API 08:21:48 gemini-helium text 200 5.2s GEMINI_API_KEY_19
+API 08:21:48 gemini-helium text 503 5.6s GEMINI_API_KEY_19
+2026-12-29 08:21:48,394 WARNING srit-portal.ai Gemini HTTP 503 key=77242556 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 08:21:52 gemini-helium text 200 4.3s GEMINI_API_KEY_19
+API 08:21:54 gemini-helium text 503 1.2s GEMINI_API_KEY_19
+2026-12-29 08:21:54,061 WARNING srit-portal.ai Gemini HTTP 503 key=77242556 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 08:21:56 gemini-helium text 503 1.0s GEMINI_API_KEY_20
+2026-12-29 08:21:56,526 WARNING srit-portal.ai Gemini HTTP 503 key=be80faf5 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 08:22:43 gemini-3.8-flash text ReadTimeout 55.0s GEMINI_API_KEY_2
+2026-12-29 08:22:43,407 WARNING srit-portal.ai Network failure for gemini-3.8-flash
+API 08:22:45 gemini-3.5-flash text 503 1.7s GEMINI_API_KEY_2
+2026-12-29 08:22:45,071 WARNING srit-portal.ai Gemini HTTP 503 key=05680534 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 08:22:45 gemini-2.5-flash text 404 0.1s GEMINI_API_KEY_3
+2026-12-29 08:22:45,165 WARNING srit-portal.ai Gemini HTTP 404 key=c5f4a248 status=NOT_FOUND message=This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-12-29 08:22:45,165 WARNING srit-portal.ai Gemini upstream HTTP 404 (gateway=studio, model=gemini-2.5-flash): This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and 
+2026-12-29 08:22:45,165 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_UNAVAILABLE); retrying in 2.0 seconds.
+API 08:22:48 gemini-helium text 503 1.4s GEMINI_API_KEY_19
+2026-12-29 08:22:48,730 WARNING srit-portal.ai Gemini HTTP 503 key=77242556 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:22:48,730 WARNING srit-portal.ai Gemini upstream HTTP 503 (gateway=studio, model=gemini-helium): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:22:48,730 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_UNAVAILABLE); retrying in 6.6 seconds.
+API 08:22:51 gemini-3.8-flash text ReadTimeout 55.0s GEMINI_API_KEY_4
+2026-12-29 08:22:51,554 WARNING srit-portal.ai Network failure for gemini-3.8-flash
+2026-12-29 08:22:51,554 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 3.8 seconds.
+2026-12-29 08:22:55,623 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 4.0 seconds.
+2026-12-29 08:22:59,777 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 8.0 seconds.
+2026-12-29 08:23:07,926 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 16.0 seconds.
+API 08:23:17 gemini-3.5-flash text 503 22.5s GEMINI_API_KEY_5
+2026-12-29 08:23:17,915 WARNING srit-portal.ai Gemini HTTP 503 key=5b17f241 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:23:17,915 WARNING srit-portal.ai Gemini upstream HTTP 503 (gateway=studio, model=gemini-3.5-flash): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:23:17,915 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_UNAVAILABLE); retrying in 8.0 seconds.
+2026-12-29 08:23:26,060 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 16.0 seconds.
+API 08:23:28 gemini-helium text 200 4.1s GEMINI_API_KEY_19
+API 08:23:28 gemini-helium text 429 0.1s GEMINI_API_KEY_19
+2026-12-29 08:23:28,475 WARNING srit-portal.ai Gemini HTTP 429 key=77242556 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-helium, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 15h36m31.190123101s.
+2026-12-29 08:23:28,475 WARNING srit-portal.ai Gemini key 77242556 paused for gemini-helium for 56192 s (daily_quota)
+API 08:23:30 gemini-helium text 503 2.1s GEMINI_API_KEY_20
+2026-12-29 08:23:30,562 WARNING srit-portal.ai Gemini HTTP 503 key=be80faf5 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 08:23:41 gemini-helium text 200 9.1s GEMINI_API_KEY_20
+API 08:23:44 gemini-helium text 503 2.0s GEMINI_API_KEY_20
+2026-12-29 08:23:44,177 WARNING srit-portal.ai Gemini HTTP 503 key=be80faf5 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 08:23:47 gemini-helium text 200 6.4s GEMINI_API_KEY_20
+API 08:23:49 gemini-helium text 503 2.0s GEMINI_API_KEY_20
+2026-12-29 08:23:49,918 WARNING srit-portal.ai Gemini HTTP 503 key=be80faf5 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 08:23:51 gemini-helium text 429 0.1s GEMINI_API_KEY_21
+2026-12-29 08:23:51,487 WARNING srit-portal.ai Gemini HTTP 429 key=149adb96 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-helium, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 15h36m8.168222663s.
+2026-12-29 08:23:51,487 WARNING srit-portal.ai Gemini key 149adb96 paused for gemini-helium for 56169 s (daily_quota)
+API 08:23:53 gemini-helium text 200 7.6s GEMINI_API_KEY_21
+API 08:23:53 gemini-helium text 429 0.1s GEMINI_API_KEY_20
+2026-12-29 08:23:53,667 WARNING srit-portal.ai Gemini HTTP 429 key=be80faf5 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-helium, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 15h36m5.9852689s.
+2026-12-29 08:23:53,667 WARNING srit-portal.ai Gemini key be80faf5 paused for gemini-helium for 56166 s (daily_quota)
+API 08:24:00 gemini-helium text 200 8.6s GEMINI_API_KEY_20
+API 08:24:00 gemini-3.8-flash text 503 6.6s GEMINI_API_KEY_16
+2026-12-29 08:24:00,317 WARNING srit-portal.ai Gemini HTTP 503 key=e7c6185c status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:24:00,317 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 2.0 seconds.
+API 08:24:00 gemini-3.5-flash text 503 0.4s GEMINI_API_KEY_16
+2026-12-29 08:24:00,694 WARNING srit-portal.ai Gemini HTTP 503 key=e7c6185c status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:24:00,694 WARNING srit-portal.ai Gemini upstream HTTP 503 (gateway=studio, model=gemini-3.5-flash): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:24:00,704 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_UNAVAILABLE); retrying in 19.9 seconds.
+2026-12-29 08:24:02,471 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 18.1 seconds.
+2026-12-29 08:24:20,866 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 8.0 seconds.
+API 08:24:24 gemini-3.8-flash text 503 3.5s GEMINI_API_KEY_18
+2026-12-29 08:24:24,223 WARNING srit-portal.ai Gemini HTTP 503 key=914608f7 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:24:24,223 WARNING srit-portal.ai Gemini upstream HTTP 503 (gateway=studio, model=gemini-3.8-flash): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:24:24,223 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_UNAVAILABLE); retrying in 21.7 seconds.
+2026-12-29 08:24:29,044 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 16.9 seconds.
+2026-12-29 08:24:46,279 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 25.0 seconds.
+API 08:25:13 gemini-3.8-flash text 503 2.5s GEMINI_API_KEY_2
+2026-12-29 08:25:13,932 WARNING srit-portal.ai Gemini HTTP 503 key=05680534 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:25:13,948 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 25.0 seconds.
+API 08:25:22 gemini-3.5-flash text 503 36.1s GEMINI_API_KEY_21
+2026-12-29 08:25:22,195 WARNING srit-portal.ai Gemini HTTP 503 key=149adb96 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:25:22,195 WARNING srit-portal.ai Gemini upstream HTTP 503 (gateway=studio, model=gemini-3.5-flash): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:25:22,195 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_UNAVAILABLE); retrying in 37.0 seconds.
+2026-12-29 08:25:39,097 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 25.0 seconds.
+2026-12-29 08:26:04,270 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 25.0 seconds.
+API 08:26:06 gemini-3.8-flash text 503 7.4s GEMINI_API_KEY_3
+2026-12-29 08:26:06,781 WARNING srit-portal.ai Gemini HTTP 503 key=c5f4a248 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:26:06,781 WARNING srit-portal.ai Gemini upstream HTTP 503 (gateway=studio, model=gemini-3.8-flash): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:26:06,781 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_UNAVAILABLE); retrying in 16.0 seconds.
+API 08:26:23 gemini-3.5-flash text 503 0.3s GEMINI_API_KEY_5
+2026-12-29 08:26:23,298 WARNING srit-portal.ai Gemini HTTP 503 key=5b17f241 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:26:23,298 WARNING srit-portal.ai Gemini upstream HTTP 503 (gateway=studio, model=gemini-3.5-flash): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+2026-12-29 08:26:23,298 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_UNAVAILABLE); retrying in 28.7 seconds.
+2026-12-29 08:26:29,433 INFO portal.pdf_engine.planner Report AI request temporarily unavailable (AI_HIGH_DEMAND); retrying in 25.0 seconds.
+RENDER b12-narayan 503 314.48
+b12-narayan FAILED HTTP 503: {"detail": "Gemini is checking model availability. Please retry shortly. Retry to continue from your saved work.", "error": {"category": "recoverable", "code": "ACADEMIC_VERIFICATION_INCOMPLETE", "message": "Gemini is checking model availability. Please retry shortly.", "nextAction": "Retry to continue from your saved work.", "retryable": true, "reference": "9ac6bf6ddd9f"}}
+2026-12-29 08:26:54,667 INFO srit-attendance Shutdown complete: all ECAP HTTP sessions closed.
+API 08:26:54 gemini-3.8-flash text CancelledError 2.4s GEMINI_API_KEY_7
+Cases passed: 0/1
+Traceback (most recent call last):
+  File "C:\tmp\srit-v15\run.py", line 257, in <module>
+    original_verify(out, True, [case])
+  File "C:\tmp\srit-live\scripts\verify_assignment_pdfs.py", line 537, in verify
+    raise SystemExit("Verification failed for: " + ", ".join(failures))
+SystemExit: Verification failed for: b12-narayan
+
+END b12-narayan 08:26:54
+FAILED CASES: ['b12-narayan']

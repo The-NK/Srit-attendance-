@@ -358,6 +358,29 @@ Thirteen keys were configured and all returned 200 at 13:06 UTC (`milestone38/ke
 
 738 calls, 498 successful. Flash-lite models served 418 of the successes. `gemini-3-flash-preview` served 59 before all 13 keys reached its daily limit (reset 08:00 UTC 30 Dec). `gemini-3.5-flash`, `gemini-3.8-flash` and `gemini-helium` together succeeded 21 times in 131 calls. Current acceptance: 0/48. Live student tools 5/5.
 
+## Milestone 39 — 29 Dec 07:40–08:35 (runs 133–144)
+
+22 unique keys were discovered: `GEMINI_API_KEY` and `GEMINI_API_KEY_1` through `GEMINI_API_KEY_21`. At 15:15 UTC, 16 had `gemini-3-flash-preview` capacity and 6 were daily-limited (`milestone39/key-inventory.json`). One probe per model on `GEMINI_API_KEY_21` (`milestone39/model-probe.json`): `gemini-helium` and `gemini-4-hydrogen` answered; `gemini-3.8-flash`, `gemini-3.5-flash` and `gemma-4-31b-it` were overloaded; `gemini-4-helium`, `gemini-3.7-flash` and `gemini-3.6-flash` timed out; the pro, neon and carbon models had no quota; 2.5 and argon were unavailable.
+
+All runs used `SRIT_REQUIRE_CAPABLE_MODELS=1`.
+
+| Run | Commit | Case | HTTP | Seconds | Outcome |
+| --- | --- | --- | --- | --- | --- |
+| run133 | `b735907` | h03 | 503 | 776 | Review rejected repeated passages |
+| run134 | `b735907` | h07 | 503 | 239 | Sensitivity lost in repair; fixed |
+| run135 | `cb5766d` | h07 | 503 | 109 | Unsupported chart value; fallback added |
+| run136 | `32555f8` | h03 | 503 | 297 | Provider overload |
+| run137 | `32555f8` | h07 | 200 | 704 | Not accepted |
+| run138 | `32555f8` | b15 | 503 | 707 | Server's own sensitivity text rejected; fixed |
+| run139 | `6d0ce23` | b12 | 503 | 1004 | Review timed out during overload |
+| run140 | `6d0ce23` | h01 | 200 | 879 | Not accepted |
+| run141 | `56d467a` | b15 | 503 | 650 | Server chart sentence flagged and unrepairable; fixed |
+| run142 | `56d467a` | h03 | 200 | 142 | Not accepted; resumed review dropped earlier findings |
+| run143 | `493c737` | b12 | 503 | 314 | Capable models unavailable |
+| run144 | `96726c0` | b15 | 503 | 515 | Capable models unavailable |
+
+869 calls, 443 successful: `gemini-helium` 224/445, `gemini-3-flash-preview` 179/245, `gemini-3.5-flash` 25/83, `gemini-3.8-flash` 6/70, flash-lite 9/16, `gemini-2.5-flash` 0/10. Per-stage requests and time are in `milestone39/usage-by-stage.md` (853 calls; the rest fell outside a recorded stage). Both main models are daily-limited on all 22 keys until 08:00 UTC on 30 Dec. Current acceptance: 0/48. Live student tools 5/5 twice.
+
 ## Pause — 28 Dec 22:52 (milestone 37)
 
 No live generation is running. The release is not accepted. Application head before the pause note: `2374544` on `cursor/quote-support-fixtures-1b4e`.

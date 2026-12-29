@@ -1,0 +1,3032 @@
+{
+  "h07-rc-beam-modern": {
+    "ok": true,
+    "pages": 18,
+    "warnings": [],
+    "fill": {
+      "9": 92.6,
+      "10": 90.8,
+      "11": 90.8,
+      "12": 90.9,
+      "13": 90.8,
+      "14": 95.5,
+      "15": 91.3,
+      "16": 96.7,
+      "17": 91.2,
+      "18": 90.9
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 36.03,
+        "largest_internal_gap_pt": 131.6
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 68.29,
+        "band_coverage_pct": 42.06,
+        "largest_internal_gap_pt": 20.4
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 91.3,
+        "band_coverage_pct": 23.9,
+        "largest_internal_gap_pt": 176.2
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 18.82,
+        "largest_internal_gap_pt": 212.8
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 38.0,
+        "largest_internal_gap_pt": 127.0
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 90.76,
+        "band_coverage_pct": 71.03,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.64,
+        "band_coverage_pct": 67.31,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 81.61,
+        "band_coverage_pct": 51.39,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 92.6,
+        "band_coverage_pct": 55.36,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 90.85,
+        "band_coverage_pct": 65.88,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 90.8,
+        "band_coverage_pct": 60.58,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 90.85,
+        "band_coverage_pct": 67.58,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 90.8,
+        "band_coverage_pct": 60.03,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 95.52,
+        "band_coverage_pct": 77.69,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 91.26,
+        "band_coverage_pct": 62.81,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 96.66,
+        "band_coverage_pct": 74.65,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 17,
+        "body": true,
+        "vertical_fill_pct": 91.19,
+        "band_coverage_pct": 70.92,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 18,
+        "body": true,
+        "vertical_fill_pct": 90.93,
+        "band_coverage_pct": 56.98,
+        "largest_internal_gap_pt": 23.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.1
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 9 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 19 numerical or equation entries were traced.",
+            "1 numerical entries need evidence review."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.1,
+          "status": "assessed",
+          "findings": [
+            "7 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.37,
+      "metrics": {
+        "pages": 18,
+        "ordinary_body_min_span_pct": 90.8,
+        "ordinary_body_avg_span_pct": 92.28,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 25.1,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.4",
+              "page": 11,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "3.6",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "In the verified analysis, Depth of equivalent rectangular stress block (a = As \u00d7 fy / (0.85 \u00d7 fc \u00d7 b)) does not depend on effective depth to centroid of tension steel (d), so attributing Depth of equivalent rectangular stress block to that input contradicts the report's own model. Correct or remove the claim, or state that the simplified model does not capture this effect.",
+              "evidence": "By selecting an appropriate effective depth and reinforcement ratio rather than relying on overly conservative material volumes, engineers can lower embodied carbon and raw material waste while maintaining acceptable structural safety margins."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "2.1 Literature survey",
+              "block": "4.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "In the verified analysis, increasing specified concrete cylinder compressive strength (fc) decreases Depth of equivalent rectangular stress block (a = As \u00d7 fy / (0.85 \u00d7 fc \u00d7 b)), the opposite of what the sentence claims. Correct the direction or remove the claim.",
+              "evidence": "Over subsequent decades, laboratory programs expanded to test higher concrete strengths, larger effective depths, and varied longitudinal steel ratios under controlled loading configurations."
+            },
+            {
+              "sectionId": "s9.3",
+              "page": 17,
+              "section": "4.4 Advantages and limitations",
+              "block": "9.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. Source 3 only examines test results in relation to dowel action analysis; it does not conclude that separate shear verification remains necessary.",
+              "evidence": "Consequently, separate shear verification remains necessary, particularly where longitudinal bars also resist shear through dowel action [3]."
+            },
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [2] does not establish this statement. Source 2 does not mention effective depth, flexural equilibrium, or ductile bending; it lists three parameters (not effective depth) and states higher safety factors are used in shear design.",
+              "evidence": "Alongside flexural equilibrium, synthesizing prior shear investigations highlights that concrete shear resistance depends on compressive strength, longitudinal steel ratio, effective depth, and shear span-to-depth ratio, requiring higher safety factors than ductile bending [2]."
+            },
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [4] does not establish this statement. Source 4 only studies shear strength and does not claim that geometric proportioning and reinforcement detailing outweigh concrete grade increases for economical bending resistance.",
+              "evidence": "These trends indicate that geometric proportioning and reinforcement detailing outweigh concrete grade increases for economical bending resistance, while concrete strength does not significantly alter the shear effects of steel ratio or shear span-to-depth ratio [4]."
+            },
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. Source 3 does not discuss a model's inability to verify shear adequacy or long-term serviceability; it only analyzes test results in relation to dowel action.",
+              "evidence": "Consequently, the model cannot verify shear adequacy or long-term serviceability on its own, particularly where longitudinal bars resist shear through dowel action [3]."
+            },
+            {
+              "sectionId": "s3.4",
+              "page": 11,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "3.5",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [2]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "Designers are extra careful about shear, especially in beams, and consequently higher safety factors are used in shear design [2]."
+            },
+            {
+              "sectionId": "s4.3",
+              "page": 12,
+              "section": "2.2 Need for the study",
+              "block": "4.4",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [2]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "In experimental research on beams without web reinforcement, compressive strength, percentage of tension steel, and shear span-to-depth ratio were considered and equations were developed for shear strength prediction [2]."
+            },
+            {
+              "sectionId": "s6.4",
+              "page": 14,
+              "section": "3.2 Principal Model Variables and Assumptions",
+              "block": "6.5",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [4]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "In related shear investigations on reinforced concrete beams, key test variables included longitudinal steel ratio (\u03c1), shear span-to-depth ratio (a/d), and effective depth (d) [4]."
+            },
+            {
+              "sectionId": "s9.3",
+              "page": 17,
+              "section": "4.4 Advantages and limitations",
+              "block": "9.4",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Checking a < d alone does not ensure ductile steel yielding before concrete crushing; a stricter limit on neutral axis depth (e.g., c/d or steel ratio below balanced) is required.",
+              "evidence": "the geometric limit a < d prevent unphysical compression depths and ensure ductile steel yielding before concrete crushing."
+            },
+            {
+              "sectionId": "s3.4",
+              "page": 11,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "3.6",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: Mentions a specific experimental loading setup unrelated to SDG 12 or reducing cement and steel consumption. Remove it or connect it to material efficiency.",
+              "evidence": "In experimental testing of high-strength concrete beams without web reinforcement, all beams were loaded with two equal concentrated loads [4]."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "10.0",
+            "10.1",
+            "10.2",
+            "3.5",
+            "3.6",
+            "4.1",
+            "4.4",
+            "6.5",
+            "9.4"
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s4.3",
+              "page": 12,
+              "section": "2.2 Need for the study",
+              "block": "4.4",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: this sentence about a specific loading setup is unrelated to the paragraph's focus on why shear and flexural parameters must both be evaluated.",
+              "evidence": "In related shear experiments, researchers applied two equal concentrated loads to each beam [4]."
+            },
+            {
+              "sectionId": "s9.3",
+              "page": 17,
+              "section": "4.4 Advantages and limitations",
+              "block": "9.4",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: this historical experimental detail is unrelated to the advantages and limitations of the equivalent rectangular stress block method.",
+              "evidence": "Early experiments tested three divided beams to measure directly the separate shear contributions of concrete, web reinforcement, and longitudinal reinforcement [3]."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "4.4",
+            "9.4"
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "Clearly summarizes the report's scope, illustrative flexural calculations, sensitivity results, and limitations, matching the analysis and conclusion.",
+          "claims": [
+            {
+              "block": "0.1",
+              "claim": "This mini project applies an analytical framework combining classical simply supported beam statics with the equivalent rectangular stress block method for singly reinforced rectangular sections.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Using illustrative assumed inputs, the worked calculation yields a stress block depth of 0.082353 m, nominal flexural strength of 289059 N\u00b7m, factored design moment capacity of 260153 N\u00b7m, and maximum factored central point load of 173435 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "A one-at-a-time sensitivity check shows that a 10% rise in effective depth, steel area, or concrete strength increases nominal capacity by 10.9%, 9.0%, or 0.8%, respectively.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.3",
+              "claim": "The findings underscore the necessity of treating flexure and shear as coupled limit states in structural concrete design, while noting that all numerical inputs are illustrative assumptions and no physical experiments were performed.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Well-structured overview that introduces beam statics, flexural stress relation, and workflow clearly. Citation [1] matches the supplied passage.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "A rectangular reinforced concrete beam is a primary flexural member that resists transverse loads by mobilizing concrete in compression and embedded steel bars in tension.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "The flexural calculation relies on classical beam theory, where the elastic flexural stress \u03c3 equals the bending moment M multiplied by the distance y from the neutral axis and divided by the second moment of area I, written as \u03c3 = M y / I [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4"
+            },
+            {
+              "block": "1.3",
+              "claim": "All numerical inputs in the flexural example are illustrative assumptions rather than field measurements.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Accurately distinguishes flexural assumptions from shear behavior and includes a clear component taxonomy table. Citation [2] is supported by the abstract.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Under the Euler-Bernoulli hypothesis that plane sections remain plane after bending, longitudinal strains vary linearly with distance from the neutral axis.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.2",
+              "claim": "Shear resistance in reinforced concrete remains difficult to predict fully because it involves multiple interacting parameters [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The problem of shear is not yet fully understood due to involvement of number of parameters."
+            },
+            {
+              "block": "2.2",
+              "claim": "Unlike ductile flexural yielding, shear failure occurs suddenly with little warning, which motivates higher safety factors and dedicated code provisions for web reinforcement.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.4": {
+          "verdict": "pass",
+          "assessment": "Clearly defines section geometry and principal resisting components. The divided-beam test description is accurately supported by source [3].",
+          "claims": [
+            {
+              "block": "2.5",
+              "claim": "A singly reinforced rectangular beam section is defined geometrically by its web width b and its effective depth d measured from the extreme compression fiber to the centroid of the longitudinal tension steel of area As.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.6",
+              "claim": "In those tests, a pre-formed gap followed the expected diagonal tension crack and a mechanical device replaced the compression-zone concrete to record both direct and shear forces [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In these beams a gap was pre-formed on the expected line of the diagonal tension crack and the concrete in the compression zone was replaced by a mechanical device to record direct force and shear force."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Relevant discussion of building and bridge applications tied to the simply supported central load moment formula. Citation [1] is verified.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "Rectangular reinforced concrete beams serve as primary flexural members in residential, commercial, and industrial building frames, transferring gravity loads from slabs to columns and foundations.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "The central moment is given by M = F L / 4 [1], where M is the maximum bending moment in N\u00b7m, F is the applied central concentrated load in N, and L is the simply supported span length in m.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4"
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "Connects beam design to SDG 9 and SDG 12 with appropriate, accurate citations to sources [2] and [3].",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Because engineers exercise particular caution regarding shear behavior in beams, shear design incorporates elevated safety factors [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Designers are extra careful about shear, especially in beams and consequently higher safety factors are used in shear design."
+            },
+            {
+              "block": "3.6",
+              "claim": "In one shear study, researchers compared experimental data against a mathematical model of dowel action in longitudinal bars [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results are examined in relation to a mathematical analysis of the shear force resisted by the dowel action of the longitudinal reinforcement."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Provides a focused literature survey comparing flexural design assumptions with shear resistance research, supported accurately by citation [2].",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Several equations are available in the literature to determine the shear capacity of beams [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Several equations are available in literature to determine the shear capacity of beams, i.e."
+            },
+            {
+              "block": "4.1",
+              "claim": "Comparing these analytical expressions against physical test results remains essential because empirical formulas reflect the specific geometries and material strengths of the specimens used to calibrate them.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Effectively explains why flexural design must be paired with shear evaluation, accurately citing source [2] for parameters and higher safety factors.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "To predict shear strength in beams lacking web reinforcement, researchers formulated equations based on concrete compressive strength, longitudinal tension steel percentage, and shear span-to-depth ratio [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "To verify the application of these equations, extensive experimental study was carried out on rectangular reinforced concrete beams without web reinforcement. Three parameters i.e. compressive strength, percentage of tension steel and shear span to depth ratio were considered and equations were developed for the shear strength prediction."
+            },
+            {
+              "block": "4.4",
+              "claim": "Consequently, engineers exercise heightened caution regarding shear in beams and apply larger safety factors during shear design [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Designers are extra careful about shear, especially in beams and consequently higher safety factors are used in shear design."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Compares shear-capacity equations accurately using source 2 and clearly defines the mini project's scope as treating them as comparative context.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Researchers evaluating shear capacity in rectangular reinforced concrete beams without web reinforcement have examined several established prediction equations, including the ACI equation, the Zsutty equation, and the Kim and White equation [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Several equations are available in literature to determine the shear capacity of beams, i.e. ACI equation, Zsutty equation and KIM & White equation. To verify the application of these equations, extensive experimental study was carried out on rectangular reinforced concrete beams without web reinforcement."
+            },
+            {
+              "block": "5.1",
+              "claim": "Because shear failure involves multiple interacting mechanisms, designers generally apply higher safety factors to shear resistance than to pure flexure.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Consequently, this mini project treats published shear-capacity equations strictly as comparative context rather than substituting them for the flexural equilibrium derivation.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "Reviews experimental and analytical shear methods accurately, cites source 3 faithfully, and appropriately notes the abstract-only limitation of the sources.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "An early theoretical and testing program analyzed shrinkage stresses to predict the loads at which bending and diagonal tension cracks appear, demonstrating that shrinkage stresses may influence ultimate shear resistance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A theoretical analysis of shrinkage stresses is developed to predict the loads at the appearance of bending and diagonal tension cracks, whereby it is shown that the shrinkage stresses may have an effect on the ultimate shear resistance."
+            },
+            {
+              "block": "5.4",
+              "claim": "In addition to crack-initiation theory, divided-beam experiments physically separated the expected crack plane and inserted mechanical devices in the compression zone so that direct compression, shear resistance, and dowel action could be assessed independently.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "Because only abstract-level summaries are available for these studies, detailed specimen dimensions and full regression coefficients remain outside the scope of this mini project.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Correctly presents the equivalent rectangular stress block model, midspan moment formula, block depth equation, and flexural equilibrium architecture diagram.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "Under a central point load F acting on a span L, the maximum bending moment occurs at midspan as M = F L / 4.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "6.1",
+              "claim": "Within the concrete compression zone, the nonlinear compressive stress distribution is replaced by an equivalent rectangular stress block of uniform intensity 0.85 fc acting over depth a.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "a = As \u00d7 fy / (0.85 \u00d7 fc \u00d7 b)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.4": {
+          "verdict": "pass",
+          "assessment": "Defines model variables and illustrative flexural assumptions clearly, with citation [4] accurately reflecting the experimental shear test variables.",
+          "claims": [
+            {
+              "block": "6.5",
+              "claim": "In related shear testing of reinforced concrete beams, researchers varied the effective depth (d), the shear span-to-depth ratio (a/d), and the longitudinal steel ratio (\u03c1) [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Test variables were longitudinal steel ratio (\u03c1), shear span to depth ratio (a/d) and effective depth (d)."
+            },
+            {
+              "block": "6.5",
+              "claim": "This mini project adopts illustrative flexural assumptions only: plane sections remain plane, concrete carries zero tension, tension steel yields prior to concrete crushing, and the strength reduction factor is phi = 0.90.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "6.6",
+              "claim": "M = F \u00d7 L / 4",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Clearly states the horizontal force equilibrium equation, internal lever arm, and summary table of flexural design interfaces and safety constraints.",
+          "claims": [
+            {
+              "block": "7.1",
+              "claim": "Writing this balance explicitly gives As \u00d7 fy = 0.85 \u00d7 fc \u00d7 b \u00d7 a, where As is the tension steel area, fy is the steel yield strength, fc is the specified cylinder compressive strength, b is the beam web width, and a is the equivalent rectangular stress block depth.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "The internal moment arm separating these two equal and opposite resultants is d \u2212 a / 2.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Geometric Limit | a < d | Confirms compression block lies inside section",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.3": {
+          "verdict": "pass",
+          "assessment": "Accurately describes the sequential flexural calculation steps from stress block depth through nominal strength, factored moment capacity, and central point load.",
+          "claims": [
+            {
+              "block": "7.4",
+              "claim": "The sequential flexural calculation begins by solving the horizontal equilibrium relation directly for the equivalent rectangular stress block depth a.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.4",
+              "claim": "Next, the nominal flexural strength Mn is evaluated by multiplying the steel tensile force As \u00d7 fy by the internal lever arm d \u2212 a / 2.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.4",
+              "claim": "Applying the tension-controlled strength reduction factor \u03c6 yields the factored design moment capacity Mu = \u03c6 \u00d7 Mn.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.4",
+              "claim": "Finally, equating Mu to the central bending moment of a simply supported beam, M = F \u00d7 L / 4, determines the maximum factored central point load Fu = 4 \u00d7 Mu / L.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.5": {
+          "verdict": "pass",
+          "assessment": "Concise and accurate summary of equilibrium, geometric limits, higher shear safety factors, and the need for separate shear verification.",
+          "claims": [
+            {
+              "block": "7.6",
+              "claim": "Every flexural calculation must satisfy horizontal force equilibrium between tension steel and compressed concrete alongside the geometric requirement that the stress block depth a remains smaller than the effective depth d.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.6",
+              "claim": "Because brittle diagonal tension failure provides little warning compared with ductile steel yielding, shear design demands higher safety factors than flexure.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.6",
+              "claim": "In addition, shrinkage stresses and early diagonal tension cracking can reduce the effective shear resistance of a beam, requiring designers to verify shear capacity separately rather than assuming flexural adequacy guarantees overall member safety.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "Clearly presents the illustrative flexural model, verified arithmetic, consistency checks, and sensitivity results matching the planned analysis.",
+          "claims": [
+            {
+              "block": "8.1",
+              "claim": "Under a central concentrated load on a simply supported span, external force transfers into peak bending moment at midspan while generating constant shear demand toward each support.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "8.2",
+              "claim": "Singly reinforced rectangular section in pure flexure; plane sections remain plane; tension steel yields prior to concrete crushing; concrete carries zero tension; equivalent rectangular stress block factor 0.85 and strength reduction factor phi = 0.90.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Depth of equivalent rectangular stress block: a = As \u00d7 fy / (0.85 \u00d7 fc \u00d7 b) = 0.0015 \u00d7 420000000 / (0.85 \u00d7 30000000 \u00d7 0.3) = 0.082353 m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Nominal flexural strength: Mn = As \u00d7 fy \u00d7 (d - a / 2) = 0.0015 \u00d7 420000000 \u00d7 (0.5 - 0.082353 / 2) = 289059 N\u00b7m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Factored design moment capacity: Mu = phi \u00d7 Mn = 0.9 \u00d7 289059 = 260153 N\u00b7m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Maximum factored central point load: Fu = 4 \u00d7 Mu / L = 4 \u00d7 260153 / 6 = 173435 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "8.5",
+              "claim": "Sensitivity of nominal flexural strength to a 10% rise in one input at a time: raising effective depth to centroid of tension steel increases it by 10.9%; raising area of longitudinal tension reinforcement increases it by 9.0%; raising specified concrete cylinder compressive strength increases it by 0.8%.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.7": {
+          "verdict": "pass",
+          "assessment": "Concise summary of the worked example scope, accurately noting that transverse web reinforcement is excluded.",
+          "claims": [
+            {
+              "block": "8.8",
+              "claim": "The illustrative calculation applies equivalent rectangular stress block equilibrium to check force balance and compute factored load capacity under idealized assumptions without modeling transverse web reinforcement.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "Explains the physical reasons behind each sensitivity result accurately and properly cites source [4] for the shear comparison.",
+          "claims": [
+            {
+              "block": "9.1",
+              "claim": "In related shear behavior, concrete strength does not significantly alter the influence of the longitudinal steel ratio or shear span-to-depth ratio on shear strength [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "It was shown that the effects of \u03c1 and a/d on the shear strength of beams are not significantly influenced by the concrete strength."
+            },
+            {
+              "block": "9.1",
+              "claim": "Raising the effective depth d to the centroid of tension steel increases Mn by 10.9% because the internal lever arm expands directly relative to the fixed compression block depth.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "9.1",
+              "claim": "Raising the area of longitudinal tension reinforcement As increases Mn by 9.0%, a slightly less than proportional gain because the higher tensile force deepens the equivalent rectangular stress block and slightly reduces the lever arm.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "9.1",
+              "claim": "By contrast, raising the specified concrete cylinder compressive strength fc increases Mn by only 0.8%, since the compression block is already shallow relative to d.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s9.3": {
+          "verdict": "pass",
+          "assessment": "Balanced evaluation of the stress block method's advantages and limitations, accurately citing source [2] on the complexity of shear behavior.",
+          "claims": [
+            {
+              "block": "9.4",
+              "claim": "The equivalent rectangular stress block method offers clear physical equilibrium, straightforward hand calculations, and conservative tension-controlled design margins using the strength reduction factor phi = 0.90.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "9.4",
+              "claim": "Furthermore, the supplied shear literature sources are available as abstracts only, which restricts access to full specimen dimensions and regression coefficients.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "9.4",
+              "claim": "Shear behavior itself is not yet fully understood because it involves multiple interacting parameters [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The problem of shear is not yet fully understood due to involvement of number of parameters."
+            }
+          ],
+          "findings": []
+        },
+        "s10.0": {
+          "verdict": "pass",
+          "assessment": "Concise conclusion that accurately restates the computed flexural values, local sensitivities, and study limitations without overclaiming.",
+          "claims": [
+            {
+              "block": "10.0",
+              "claim": "For the illustrative section, horizontal force equilibrium yields a stress block depth of 0.082353 m, nominal flexural strength of 289059 N\u00b7m, factored design moment capacity of 260153 N\u00b7m, and maximum factored central point load of 173435 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "10.1",
+              "claim": "Increasing effective depth by 10% raises nominal flexural strength by 10.9% because it expands the internal lever arm directly, whereas raising longitudinal tension steel area by 10% increases capacity by 9.0% owing to a deeper compression block.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "10.1",
+              "claim": "Raising concrete cylinder compressive strength by 10% yields only a 0.8% gain in nominal capacity.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "10.2",
+              "claim": "The numerical example relies purely on illustrative assumptions without physical testing, excludes concrete tensile strength, creep, shrinkage, and web reinforcement design, and draws shear comparisons from abstract-only sources lacking full experimental datasets.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Russell C. Hibbeler, Mechanics of Materials.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        },
+        "2": {
+          "title": "Development of Shear Capacity Equations for Rectangular Reinforced Concrete Beams",
+          "authors": [
+            "Ghaffar",
+            "Javed",
+            "Rehman",
+            "Ahmed",
+            "Ilyas"
+          ],
+          "year": 2010,
+          "doi": "10.67635/pjeas.2010.6.1.301",
+          "url": "https://doi.org/10.67635/pjeas.2010.6.1.301",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The problem of shear is not yet fully understood due to involvement of number of parameters. Designers are extra careful about shear, especially in beams and consequently higher safety factors are used in shear design. Several equations are available in literature to determine the shear capacity of beams, i.e. ACI equation, Zsutty equation and KIM & White equation. To verify the application of these equations, extensive experimental study was carried out on rectangular reinforced concrete beams without web reinforcement. Three parameters i.e. compressive strength, percentage of tension steel and shear span to depth ratio were considered and equations were developed for the shear strength prediction. Results of the study show that the concrete shear capacity ranges from 1.7\u221afc\u0384 to 1.8\u221afc\u0384 before any cracking is observed.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "The ultimate strength of reinforced concrete beams in shear",
+          "authors": [
+            "Jones"
+          ],
+          "year": 1956,
+          "doi": "10.1680/macr.1956.8.23.69",
+          "url": "https://doi.org/10.1680/macr.1956.8.23.69",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper summarizes conclusions drawn from tests on a number of beams of identical dimensions but of different concrete strengths and from a re-assessment of tests on beams of various dimensions reported by Sunderland (1) * and Wilby. (2) * The limitations of recently advanced shearcompression moment theories are demonstrated and a new expression is developed on similar principles. A theoretical analysis of shrinkage stresses is developed to predict the loads at the appearance of bending and diagonal tension cracks, whereby it is shown that the shrinkage stresses may have an effect on the ultimate shear resistance. Three divided beams were tested in an attempt to measure directly the separate contributions to shear resistance made by the concrete, the web reinforcement, and the longitudinal reinforcement. In these beams a gap was pre-formed on the expected line of the diagonal tension crack and the concrete in the compression zone was replaced by a mechanical device to record direct force and shear force. The results are examined in relation to a mathematical analysis of the shear force resisted by the dowel action of the longitudinal reinforcement.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Shear strength of reinforced high strength concrete beam without web reinforcement",
+          "authors": [
+            "Jin\u2010Keun Kim",
+            "Yon-Dong Park"
+          ],
+          "year": 1994,
+          "doi": "10.1680/macr.1994.46.166.7",
+          "url": "https://doi.org/10.1680/macr.1994.46.166.7",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Twenty singly reinforced high strength concrete beams without web reinforcement were tested to investigate their behaviour and to determine their ultimate shear capacities. Test variables were longitudinal steel ratio (\u03c1), shear span to depth ratio (a/d) and effective depth (d). The cylinder compressive strength (f\u2032 c ) of concrete used in this study was 53\u00b77MPa. One type of reinforcing bar with yield strength of 477MPa was used. All beams were loaded with two equal concentrated loads. Test results were analysed and compared with the strengths predicted by BS 8110 equation, ACI code equation, CEB\u2013FIP model code equation, Zsutty's equation and Bazant's equation. With regard to the results, the CEB\u2013FIP model code equation predicts shear strength of test beams relatively well, whereas BS 8110 equation is excessively conservative for most test beams and the ACI code equation gives unsafe results for beams with d of 915 mm. It was shown that the effects of \u03c1 and a/d on the shear strength of beams are not significantly influenced by the concrete strength. Within the scope of this study, there was no clear difference in size effect with increasing compressive strength of concrete.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "605bee8cedf8758c73d13b69dbcef24b1f0dd94b0e4052032a16d95fa2fcdf37",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h07-rc-beam-modern.docx",
+    "sha256": "37b2958ccb41699155f35397ee8e6f702e8204bc8078c684e1ee23365fa9feb0",
+    "bookmarks": 18,
+    "links": 39
+  },
+  "h07-rc-beam-classic": {
+    "ok": true,
+    "pages": 18,
+    "warnings": [],
+    "fill": {
+      "9": 89.3,
+      "10": 92.7,
+      "11": 90.5,
+      "12": 91.4,
+      "13": 90.5,
+      "14": 90.2,
+      "15": 92.0,
+      "16": 93.3,
+      "17": 92.1,
+      "18": 93.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 96.11,
+        "band_coverage_pct": 40.71,
+        "largest_internal_gap_pt": 166.2
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 77.36,
+        "band_coverage_pct": 46.09,
+        "largest_internal_gap_pt": 33.3
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 92.84,
+        "band_coverage_pct": 23.15,
+        "largest_internal_gap_pt": 175.4
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 92.29,
+        "band_coverage_pct": 18.15,
+        "largest_internal_gap_pt": 212.8
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.4,
+        "band_coverage_pct": 36.86,
+        "largest_internal_gap_pt": 142.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 91.9,
+        "band_coverage_pct": 70.96,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 97.52,
+        "band_coverage_pct": 66.39,
+        "largest_internal_gap_pt": 38.9
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 81.12,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 89.28,
+        "band_coverage_pct": 52.53,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 92.67,
+        "band_coverage_pct": 62.88,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 90.48,
+        "band_coverage_pct": 53.97,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 91.44,
+        "band_coverage_pct": 64.55,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 90.48,
+        "band_coverage_pct": 57.12,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 90.19,
+        "band_coverage_pct": 66.96,
+        "largest_internal_gap_pt": 35.5
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 92.02,
+        "band_coverage_pct": 61.37,
+        "largest_internal_gap_pt": 34.0
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 93.28,
+        "band_coverage_pct": 71.51,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 17,
+        "body": true,
+        "vertical_fill_pct": 92.09,
+        "band_coverage_pct": 67.84,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 18,
+        "body": true,
+        "vertical_fill_pct": 93.27,
+        "band_coverage_pct": 55.62,
+        "largest_internal_gap_pt": 34.7
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.1
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 9 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 19 numerical or equation entries were traced.",
+            "1 numerical entries need evidence review."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.1,
+          "status": "assessed",
+          "findings": [
+            "7 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.37,
+      "metrics": {
+        "pages": 18,
+        "ordinary_body_min_span_pct": 89.28,
+        "ordinary_body_avg_span_pct": 91.33,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 36.3,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.4",
+              "page": 11,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "3.6",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "In the verified analysis, Depth of equivalent rectangular stress block (a = As \u00d7 fy / (0.85 \u00d7 fc \u00d7 b)) does not depend on effective depth to centroid of tension steel (d), so attributing Depth of equivalent rectangular stress block to that input contradicts the report's own model. Correct or remove the claim, or state that the simplified model does not capture this effect.",
+              "evidence": "By selecting an appropriate effective depth and reinforcement ratio rather than relying on overly conservative material volumes, engineers can lower embodied carbon and raw material waste while maintaining acceptable structural safety margins."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "2.1 Literature survey",
+              "block": "4.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "In the verified analysis, increasing specified concrete cylinder compressive strength (fc) decreases Depth of equivalent rectangular stress block (a = As \u00d7 fy / (0.85 \u00d7 fc \u00d7 b)), the opposite of what the sentence claims. Correct the direction or remove the claim.",
+              "evidence": "Over subsequent decades, laboratory programs expanded to test higher concrete strengths, larger effective depths, and varied longitudinal steel ratios under controlled loading configurations."
+            },
+            {
+              "sectionId": "s9.3",
+              "page": 17,
+              "section": "4.4 Advantages and limitations",
+              "block": "9.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. Source 3 only examines test results in relation to dowel action analysis; it does not conclude that separate shear verification remains necessary.",
+              "evidence": "Consequently, separate shear verification remains necessary, particularly where longitudinal bars also resist shear through dowel action [3]."
+            },
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [2] does not establish this statement. Source 2 does not mention effective depth, flexural equilibrium, or ductile bending; it lists three parameters (not effective depth) and states higher safety factors are used in shear design.",
+              "evidence": "Alongside flexural equilibrium, synthesizing prior shear investigations highlights that concrete shear resistance depends on compressive strength, longitudinal steel ratio, effective depth, and shear span-to-depth ratio, requiring higher safety factors than ductile bending [2]."
+            },
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [4] does not establish this statement. Source 4 only studies shear strength and does not claim that geometric proportioning and reinforcement detailing outweigh concrete grade increases for economical bending resistance.",
+              "evidence": "These trends indicate that geometric proportioning and reinforcement detailing outweigh concrete grade increases for economical bending resistance, while concrete strength does not significantly alter the shear effects of steel ratio or shear span-to-depth ratio [4]."
+            },
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. Source 3 does not discuss a model's inability to verify shear adequacy or long-term serviceability; it only analyzes test results in relation to dowel action.",
+              "evidence": "Consequently, the model cannot verify shear adequacy or long-term serviceability on its own, particularly where longitudinal bars resist shear through dowel action [3]."
+            },
+            {
+              "sectionId": "s3.4",
+              "page": 11,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "3.5",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [2]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "Designers are extra careful about shear, especially in beams, and consequently higher safety factors are used in shear design [2]."
+            },
+            {
+              "sectionId": "s4.3",
+              "page": 12,
+              "section": "2.2 Need for the study",
+              "block": "4.4",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [2]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "In experimental research on beams without web reinforcement, compressive strength, percentage of tension steel, and shear span-to-depth ratio were considered and equations were developed for shear strength prediction [2]."
+            },
+            {
+              "sectionId": "s6.4",
+              "page": 14,
+              "section": "3.2 Principal Model Variables and Assumptions",
+              "block": "6.5",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [4]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "In related shear investigations on reinforced concrete beams, key test variables included longitudinal steel ratio (\u03c1), shear span-to-depth ratio (a/d), and effective depth (d) [4]."
+            },
+            {
+              "sectionId": "s9.3",
+              "page": 17,
+              "section": "4.4 Advantages and limitations",
+              "block": "9.4",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Checking a < d alone does not ensure ductile steel yielding before concrete crushing; a stricter limit on neutral axis depth (e.g., c/d or steel ratio below balanced) is required.",
+              "evidence": "the geometric limit a < d prevent unphysical compression depths and ensure ductile steel yielding before concrete crushing."
+            },
+            {
+              "sectionId": "s3.4",
+              "page": 11,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "3.6",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: Mentions a specific experimental loading setup unrelated to SDG 12 or reducing cement and steel consumption. Remove it or connect it to material efficiency.",
+              "evidence": "In experimental testing of high-strength concrete beams without web reinforcement, all beams were loaded with two equal concentrated loads [4]."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "10.0",
+            "10.1",
+            "10.2",
+            "3.5",
+            "3.6",
+            "4.1",
+            "4.4",
+            "6.5",
+            "9.4"
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s4.3",
+              "page": 12,
+              "section": "2.2 Need for the study",
+              "block": "4.4",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: this sentence about a specific loading setup is unrelated to the paragraph's focus on why shear and flexural parameters must both be evaluated.",
+              "evidence": "In related shear experiments, researchers applied two equal concentrated loads to each beam [4]."
+            },
+            {
+              "sectionId": "s9.3",
+              "page": 17,
+              "section": "4.4 Advantages and limitations",
+              "block": "9.4",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: this historical experimental detail is unrelated to the advantages and limitations of the equivalent rectangular stress block method.",
+              "evidence": "Early experiments tested three divided beams to measure directly the separate shear contributions of concrete, web reinforcement, and longitudinal reinforcement [3]."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "4.4",
+            "9.4"
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "Clearly summarizes the report's scope, illustrative flexural calculations, sensitivity results, and limitations, matching the analysis and conclusion.",
+          "claims": [
+            {
+              "block": "0.1",
+              "claim": "This mini project applies an analytical framework combining classical simply supported beam statics with the equivalent rectangular stress block method for singly reinforced rectangular sections.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Using illustrative assumed inputs, the worked calculation yields a stress block depth of 0.082353 m, nominal flexural strength of 289059 N\u00b7m, factored design moment capacity of 260153 N\u00b7m, and maximum factored central point load of 173435 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "A one-at-a-time sensitivity check shows that a 10% rise in effective depth, steel area, or concrete strength increases nominal capacity by 10.9%, 9.0%, or 0.8%, respectively.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.3",
+              "claim": "The findings underscore the necessity of treating flexure and shear as coupled limit states in structural concrete design, while noting that all numerical inputs are illustrative assumptions and no physical experiments were performed.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Well-structured overview that introduces beam statics, flexural stress relation, and workflow clearly. Citation [1] matches the supplied passage.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "A rectangular reinforced concrete beam is a primary flexural member that resists transverse loads by mobilizing concrete in compression and embedded steel bars in tension.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "The flexural calculation relies on classical beam theory, where the elastic flexural stress \u03c3 equals the bending moment M multiplied by the distance y from the neutral axis and divided by the second moment of area I, written as \u03c3 = M y / I [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4"
+            },
+            {
+              "block": "1.3",
+              "claim": "All numerical inputs in the flexural example are illustrative assumptions rather than field measurements.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Accurately distinguishes flexural assumptions from shear behavior and includes a clear component taxonomy table. Citation [2] is supported by the abstract.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Under the Euler-Bernoulli hypothesis that plane sections remain plane after bending, longitudinal strains vary linearly with distance from the neutral axis.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.2",
+              "claim": "Shear resistance in reinforced concrete remains difficult to predict fully because it involves multiple interacting parameters [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The problem of shear is not yet fully understood due to involvement of number of parameters."
+            },
+            {
+              "block": "2.2",
+              "claim": "Unlike ductile flexural yielding, shear failure occurs suddenly with little warning, which motivates higher safety factors and dedicated code provisions for web reinforcement.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.4": {
+          "verdict": "pass",
+          "assessment": "Clearly defines section geometry and principal resisting components. The divided-beam test description is accurately supported by source [3].",
+          "claims": [
+            {
+              "block": "2.5",
+              "claim": "A singly reinforced rectangular beam section is defined geometrically by its web width b and its effective depth d measured from the extreme compression fiber to the centroid of the longitudinal tension steel of area As.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.6",
+              "claim": "In those tests, a pre-formed gap followed the expected diagonal tension crack and a mechanical device replaced the compression-zone concrete to record both direct and shear forces [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In these beams a gap was pre-formed on the expected line of the diagonal tension crack and the concrete in the compression zone was replaced by a mechanical device to record direct force and shear force."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Relevant discussion of building and bridge applications tied to the simply supported central load moment formula. Citation [1] is verified.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "Rectangular reinforced concrete beams serve as primary flexural members in residential, commercial, and industrial building frames, transferring gravity loads from slabs to columns and foundations.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "The central moment is given by M = F L / 4 [1], where M is the maximum bending moment in N\u00b7m, F is the applied central concentrated load in N, and L is the simply supported span length in m.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4"
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "Connects beam design to SDG 9 and SDG 12 with appropriate, accurate citations to sources [2] and [3].",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Because engineers exercise particular caution regarding shear behavior in beams, shear design incorporates elevated safety factors [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Designers are extra careful about shear, especially in beams and consequently higher safety factors are used in shear design."
+            },
+            {
+              "block": "3.6",
+              "claim": "In one shear study, researchers compared experimental data against a mathematical model of dowel action in longitudinal bars [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results are examined in relation to a mathematical analysis of the shear force resisted by the dowel action of the longitudinal reinforcement."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Provides a focused literature survey comparing flexural design assumptions with shear resistance research, supported accurately by citation [2].",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Several equations are available in the literature to determine the shear capacity of beams [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Several equations are available in literature to determine the shear capacity of beams, i.e."
+            },
+            {
+              "block": "4.1",
+              "claim": "Comparing these analytical expressions against physical test results remains essential because empirical formulas reflect the specific geometries and material strengths of the specimens used to calibrate them.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Effectively explains why flexural design must be paired with shear evaluation, accurately citing source [2] for parameters and higher safety factors.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "To predict shear strength in beams lacking web reinforcement, researchers formulated equations based on concrete compressive strength, longitudinal tension steel percentage, and shear span-to-depth ratio [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "To verify the application of these equations, extensive experimental study was carried out on rectangular reinforced concrete beams without web reinforcement. Three parameters i.e. compressive strength, percentage of tension steel and shear span to depth ratio were considered and equations were developed for the shear strength prediction."
+            },
+            {
+              "block": "4.4",
+              "claim": "Consequently, engineers exercise heightened caution regarding shear in beams and apply larger safety factors during shear design [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Designers are extra careful about shear, especially in beams and consequently higher safety factors are used in shear design."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Compares shear-capacity equations accurately using source 2 and clearly defines the mini project's scope as treating them as comparative context.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Researchers evaluating shear capacity in rectangular reinforced concrete beams without web reinforcement have examined several established prediction equations, including the ACI equation, the Zsutty equation, and the Kim and White equation [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Several equations are available in literature to determine the shear capacity of beams, i.e. ACI equation, Zsutty equation and KIM & White equation. To verify the application of these equations, extensive experimental study was carried out on rectangular reinforced concrete beams without web reinforcement."
+            },
+            {
+              "block": "5.1",
+              "claim": "Because shear failure involves multiple interacting mechanisms, designers generally apply higher safety factors to shear resistance than to pure flexure.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Consequently, this mini project treats published shear-capacity equations strictly as comparative context rather than substituting them for the flexural equilibrium derivation.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "Reviews experimental and analytical shear methods accurately, cites source 3 faithfully, and appropriately notes the abstract-only limitation of the sources.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "An early theoretical and testing program analyzed shrinkage stresses to predict the loads at which bending and diagonal tension cracks appear, demonstrating that shrinkage stresses may influence ultimate shear resistance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A theoretical analysis of shrinkage stresses is developed to predict the loads at the appearance of bending and diagonal tension cracks, whereby it is shown that the shrinkage stresses may have an effect on the ultimate shear resistance."
+            },
+            {
+              "block": "5.4",
+              "claim": "In addition to crack-initiation theory, divided-beam experiments physically separated the expected crack plane and inserted mechanical devices in the compression zone so that direct compression, shear resistance, and dowel action could be assessed independently.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "Because only abstract-level summaries are available for these studies, detailed specimen dimensions and full regression coefficients remain outside the scope of this mini project.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Correctly presents the equivalent rectangular stress block model, midspan moment formula, block depth equation, and flexural equilibrium architecture diagram.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "Under a central point load F acting on a span L, the maximum bending moment occurs at midspan as M = F L / 4.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "6.1",
+              "claim": "Within the concrete compression zone, the nonlinear compressive stress distribution is replaced by an equivalent rectangular stress block of uniform intensity 0.85 fc acting over depth a.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "a = As \u00d7 fy / (0.85 \u00d7 fc \u00d7 b)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.4": {
+          "verdict": "pass",
+          "assessment": "Defines model variables and illustrative flexural assumptions clearly, with citation [4] accurately reflecting the experimental shear test variables.",
+          "claims": [
+            {
+              "block": "6.5",
+              "claim": "In related shear testing of reinforced concrete beams, researchers varied the effective depth (d), the shear span-to-depth ratio (a/d), and the longitudinal steel ratio (\u03c1) [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Test variables were longitudinal steel ratio (\u03c1), shear span to depth ratio (a/d) and effective depth (d)."
+            },
+            {
+              "block": "6.5",
+              "claim": "This mini project adopts illustrative flexural assumptions only: plane sections remain plane, concrete carries zero tension, tension steel yields prior to concrete crushing, and the strength reduction factor is phi = 0.90.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "6.6",
+              "claim": "M = F \u00d7 L / 4",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Clearly states the horizontal force equilibrium equation, internal lever arm, and summary table of flexural design interfaces and safety constraints.",
+          "claims": [
+            {
+              "block": "7.1",
+              "claim": "Writing this balance explicitly gives As \u00d7 fy = 0.85 \u00d7 fc \u00d7 b \u00d7 a, where As is the tension steel area, fy is the steel yield strength, fc is the specified cylinder compressive strength, b is the beam web width, and a is the equivalent rectangular stress block depth.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "The internal moment arm separating these two equal and opposite resultants is d \u2212 a / 2.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Geometric Limit | a < d | Confirms compression block lies inside section",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.3": {
+          "verdict": "pass",
+          "assessment": "Accurately describes the sequential flexural calculation steps from stress block depth through nominal strength, factored moment capacity, and central point load.",
+          "claims": [
+            {
+              "block": "7.4",
+              "claim": "The sequential flexural calculation begins by solving the horizontal equilibrium relation directly for the equivalent rectangular stress block depth a.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.4",
+              "claim": "Next, the nominal flexural strength Mn is evaluated by multiplying the steel tensile force As \u00d7 fy by the internal lever arm d \u2212 a / 2.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.4",
+              "claim": "Applying the tension-controlled strength reduction factor \u03c6 yields the factored design moment capacity Mu = \u03c6 \u00d7 Mn.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.4",
+              "claim": "Finally, equating Mu to the central bending moment of a simply supported beam, M = F \u00d7 L / 4, determines the maximum factored central point load Fu = 4 \u00d7 Mu / L.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.5": {
+          "verdict": "pass",
+          "assessment": "Concise and accurate summary of equilibrium, geometric limits, higher shear safety factors, and the need for separate shear verification.",
+          "claims": [
+            {
+              "block": "7.6",
+              "claim": "Every flexural calculation must satisfy horizontal force equilibrium between tension steel and compressed concrete alongside the geometric requirement that the stress block depth a remains smaller than the effective depth d.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.6",
+              "claim": "Because brittle diagonal tension failure provides little warning compared with ductile steel yielding, shear design demands higher safety factors than flexure.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.6",
+              "claim": "In addition, shrinkage stresses and early diagonal tension cracking can reduce the effective shear resistance of a beam, requiring designers to verify shear capacity separately rather than assuming flexural adequacy guarantees overall member safety.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "Clearly presents the illustrative flexural model, verified arithmetic, consistency checks, and sensitivity results matching the planned analysis.",
+          "claims": [
+            {
+              "block": "8.1",
+              "claim": "Under a central concentrated load on a simply supported span, external force transfers into peak bending moment at midspan while generating constant shear demand toward each support.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "8.2",
+              "claim": "Singly reinforced rectangular section in pure flexure; plane sections remain plane; tension steel yields prior to concrete crushing; concrete carries zero tension; equivalent rectangular stress block factor 0.85 and strength reduction factor phi = 0.90.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Depth of equivalent rectangular stress block: a = As \u00d7 fy / (0.85 \u00d7 fc \u00d7 b) = 0.0015 \u00d7 420000000 / (0.85 \u00d7 30000000 \u00d7 0.3) = 0.082353 m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Nominal flexural strength: Mn = As \u00d7 fy \u00d7 (d - a / 2) = 0.0015 \u00d7 420000000 \u00d7 (0.5 - 0.082353 / 2) = 289059 N\u00b7m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Factored design moment capacity: Mu = phi \u00d7 Mn = 0.9 \u00d7 289059 = 260153 N\u00b7m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Maximum factored central point load: Fu = 4 \u00d7 Mu / L = 4 \u00d7 260153 / 6 = 173435 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "8.5",
+              "claim": "Sensitivity of nominal flexural strength to a 10% rise in one input at a time: raising effective depth to centroid of tension steel increases it by 10.9%; raising area of longitudinal tension reinforcement increases it by 9.0%; raising specified concrete cylinder compressive strength increases it by 0.8%.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.7": {
+          "verdict": "pass",
+          "assessment": "Concise summary of the worked example scope, accurately noting that transverse web reinforcement is excluded.",
+          "claims": [
+            {
+              "block": "8.8",
+              "claim": "The illustrative calculation applies equivalent rectangular stress block equilibrium to check force balance and compute factored load capacity under idealized assumptions without modeling transverse web reinforcement.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "Explains the physical reasons behind each sensitivity result accurately and properly cites source [4] for the shear comparison.",
+          "claims": [
+            {
+              "block": "9.1",
+              "claim": "In related shear behavior, concrete strength does not significantly alter the influence of the longitudinal steel ratio or shear span-to-depth ratio on shear strength [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "It was shown that the effects of \u03c1 and a/d on the shear strength of beams are not significantly influenced by the concrete strength."
+            },
+            {
+              "block": "9.1",
+              "claim": "Raising the effective depth d to the centroid of tension steel increases Mn by 10.9% because the internal lever arm expands directly relative to the fixed compression block depth.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "9.1",
+              "claim": "Raising the area of longitudinal tension reinforcement As increases Mn by 9.0%, a slightly less than proportional gain because the higher tensile force deepens the equivalent rectangular stress block and slightly reduces the lever arm.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "9.1",
+              "claim": "By contrast, raising the specified concrete cylinder compressive strength fc increases Mn by only 0.8%, since the compression block is already shallow relative to d.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s9.3": {
+          "verdict": "pass",
+          "assessment": "Balanced evaluation of the stress block method's advantages and limitations, accurately citing source [2] on the complexity of shear behavior.",
+          "claims": [
+            {
+              "block": "9.4",
+              "claim": "The equivalent rectangular stress block method offers clear physical equilibrium, straightforward hand calculations, and conservative tension-controlled design margins using the strength reduction factor phi = 0.90.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "9.4",
+              "claim": "Furthermore, the supplied shear literature sources are available as abstracts only, which restricts access to full specimen dimensions and regression coefficients.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "9.4",
+              "claim": "Shear behavior itself is not yet fully understood because it involves multiple interacting parameters [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The problem of shear is not yet fully understood due to involvement of number of parameters."
+            }
+          ],
+          "findings": []
+        },
+        "s10.0": {
+          "verdict": "pass",
+          "assessment": "Concise conclusion that accurately restates the computed flexural values, local sensitivities, and study limitations without overclaiming.",
+          "claims": [
+            {
+              "block": "10.0",
+              "claim": "For the illustrative section, horizontal force equilibrium yields a stress block depth of 0.082353 m, nominal flexural strength of 289059 N\u00b7m, factored design moment capacity of 260153 N\u00b7m, and maximum factored central point load of 173435 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "10.1",
+              "claim": "Increasing effective depth by 10% raises nominal flexural strength by 10.9% because it expands the internal lever arm directly, whereas raising longitudinal tension steel area by 10% increases capacity by 9.0% owing to a deeper compression block.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "10.1",
+              "claim": "Raising concrete cylinder compressive strength by 10% yields only a 0.8% gain in nominal capacity.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "10.2",
+              "claim": "The numerical example relies purely on illustrative assumptions without physical testing, excludes concrete tensile strength, creep, shrinkage, and web reinforcement design, and draws shear comparisons from abstract-only sources lacking full experimental datasets.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Russell C. Hibbeler, Mechanics of Materials.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        },
+        "2": {
+          "title": "Development of Shear Capacity Equations for Rectangular Reinforced Concrete Beams",
+          "authors": [
+            "Ghaffar",
+            "Javed",
+            "Rehman",
+            "Ahmed",
+            "Ilyas"
+          ],
+          "year": 2010,
+          "doi": "10.67635/pjeas.2010.6.1.301",
+          "url": "https://doi.org/10.67635/pjeas.2010.6.1.301",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The problem of shear is not yet fully understood due to involvement of number of parameters. Designers are extra careful about shear, especially in beams and consequently higher safety factors are used in shear design. Several equations are available in literature to determine the shear capacity of beams, i.e. ACI equation, Zsutty equation and KIM & White equation. To verify the application of these equations, extensive experimental study was carried out on rectangular reinforced concrete beams without web reinforcement. Three parameters i.e. compressive strength, percentage of tension steel and shear span to depth ratio were considered and equations were developed for the shear strength prediction. Results of the study show that the concrete shear capacity ranges from 1.7\u221afc\u0384 to 1.8\u221afc\u0384 before any cracking is observed.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "The ultimate strength of reinforced concrete beams in shear",
+          "authors": [
+            "Jones"
+          ],
+          "year": 1956,
+          "doi": "10.1680/macr.1956.8.23.69",
+          "url": "https://doi.org/10.1680/macr.1956.8.23.69",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper summarizes conclusions drawn from tests on a number of beams of identical dimensions but of different concrete strengths and from a re-assessment of tests on beams of various dimensions reported by Sunderland (1) * and Wilby. (2) * The limitations of recently advanced shearcompression moment theories are demonstrated and a new expression is developed on similar principles. A theoretical analysis of shrinkage stresses is developed to predict the loads at the appearance of bending and diagonal tension cracks, whereby it is shown that the shrinkage stresses may have an effect on the ultimate shear resistance. Three divided beams were tested in an attempt to measure directly the separate contributions to shear resistance made by the concrete, the web reinforcement, and the longitudinal reinforcement. In these beams a gap was pre-formed on the expected line of the diagonal tension crack and the concrete in the compression zone was replaced by a mechanical device to record direct force and shear force. The results are examined in relation to a mathematical analysis of the shear force resisted by the dowel action of the longitudinal reinforcement.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Shear strength of reinforced high strength concrete beam without web reinforcement",
+          "authors": [
+            "Jin\u2010Keun Kim",
+            "Yon-Dong Park"
+          ],
+          "year": 1994,
+          "doi": "10.1680/macr.1994.46.166.7",
+          "url": "https://doi.org/10.1680/macr.1994.46.166.7",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Twenty singly reinforced high strength concrete beams without web reinforcement were tested to investigate their behaviour and to determine their ultimate shear capacities. Test variables were longitudinal steel ratio (\u03c1), shear span to depth ratio (a/d) and effective depth (d). The cylinder compressive strength (f\u2032 c ) of concrete used in this study was 53\u00b77MPa. One type of reinforcing bar with yield strength of 477MPa was used. All beams were loaded with two equal concentrated loads. Test results were analysed and compared with the strengths predicted by BS 8110 equation, ACI code equation, CEB\u2013FIP model code equation, Zsutty's equation and Bazant's equation. With regard to the results, the CEB\u2013FIP model code equation predicts shear strength of test beams relatively well, whereas BS 8110 equation is excessively conservative for most test beams and the ACI code equation gives unsafe results for beams with d of 915 mm. It was shown that the effects of \u03c1 and a/d on the shear strength of beams are not significantly influenced by the concrete strength. Within the scope of this study, there was no clear difference in size effect with increasing compressive strength of concrete.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "605bee8cedf8758c73d13b69dbcef24b1f0dd94b0e4052032a16d95fa2fcdf37",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h07-rc-beam-classic.docx",
+    "sha256": "2d7bdb0852e6e7e3d31db61b546c8d8feea062c32752eddf53b8d5025e01831e",
+    "bookmarks": 18,
+    "links": 39
+  },
+  "h07-rc-beam-original": {
+    "ok": true,
+    "pages": 18,
+    "warnings": [],
+    "fill": {
+      "9": 87.9,
+      "10": 91.3,
+      "11": 92.1,
+      "12": 92.0,
+      "13": 92.1,
+      "14": 91.2,
+      "15": 92.3,
+      "16": 91.9,
+      "17": 90.7,
+      "18": 91.9
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 35.18,
+        "largest_internal_gap_pt": 153.4
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 76.02,
+        "band_coverage_pct": 45.95,
+        "largest_internal_gap_pt": 24.5
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 25.35,
+        "largest_internal_gap_pt": 191.6
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 51.52,
+        "band_coverage_pct": 14.3,
+        "largest_internal_gap_pt": 103.5
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.99,
+        "band_coverage_pct": 36.93,
+        "largest_internal_gap_pt": 153.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 93.17,
+        "band_coverage_pct": 70.82,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.51,
+        "band_coverage_pct": 48.08,
+        "largest_internal_gap_pt": 13.5
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 79.78,
+        "band_coverage_pct": 49.73,
+        "largest_internal_gap_pt": 33.1
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 87.95,
+        "band_coverage_pct": 52.4,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 91.33,
+        "band_coverage_pct": 62.74,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 92.1,
+        "band_coverage_pct": 53.84,
+        "largest_internal_gap_pt": 31.4
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 92.04,
+        "band_coverage_pct": 64.41,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 92.1,
+        "band_coverage_pct": 56.99,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 91.16,
+        "band_coverage_pct": 66.96,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 92.3,
+        "band_coverage_pct": 59.42,
+        "largest_internal_gap_pt": 25.8
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 91.94,
+        "band_coverage_pct": 71.37,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 17,
+        "body": true,
+        "vertical_fill_pct": 90.75,
+        "band_coverage_pct": 67.7,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 18,
+        "body": true,
+        "vertical_fill_pct": 91.94,
+        "band_coverage_pct": 55.51,
+        "largest_internal_gap_pt": 26.0
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.1
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 9 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 19 numerical or equation entries were traced.",
+            "1 numerical entries need evidence review."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.1,
+          "status": "assessed",
+          "findings": [
+            "7 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.37,
+      "metrics": {
+        "pages": 18,
+        "ordinary_body_min_span_pct": 87.95,
+        "ordinary_body_avg_span_pct": 91.3,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 31.4,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.4",
+              "page": 11,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "3.6",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "In the verified analysis, Depth of equivalent rectangular stress block (a = As \u00d7 fy / (0.85 \u00d7 fc \u00d7 b)) does not depend on effective depth to centroid of tension steel (d), so attributing Depth of equivalent rectangular stress block to that input contradicts the report's own model. Correct or remove the claim, or state that the simplified model does not capture this effect.",
+              "evidence": "By selecting an appropriate effective depth and reinforcement ratio rather than relying on overly conservative material volumes, engineers can lower embodied carbon and raw material waste while maintaining acceptable structural safety margins."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "2.1 Literature survey",
+              "block": "4.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "In the verified analysis, increasing specified concrete cylinder compressive strength (fc) decreases Depth of equivalent rectangular stress block (a = As \u00d7 fy / (0.85 \u00d7 fc \u00d7 b)), the opposite of what the sentence claims. Correct the direction or remove the claim.",
+              "evidence": "Over subsequent decades, laboratory programs expanded to test higher concrete strengths, larger effective depths, and varied longitudinal steel ratios under controlled loading configurations."
+            },
+            {
+              "sectionId": "s9.3",
+              "page": 17,
+              "section": "4.4 Advantages and limitations",
+              "block": "9.4",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. Source 3 only examines test results in relation to dowel action analysis; it does not conclude that separate shear verification remains necessary.",
+              "evidence": "Consequently, separate shear verification remains necessary, particularly where longitudinal bars also resist shear through dowel action [3]."
+            },
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [2] does not establish this statement. Source 2 does not mention effective depth, flexural equilibrium, or ductile bending; it lists three parameters (not effective depth) and states higher safety factors are used in shear design.",
+              "evidence": "Alongside flexural equilibrium, synthesizing prior shear investigations highlights that concrete shear resistance depends on compressive strength, longitudinal steel ratio, effective depth, and shear span-to-depth ratio, requiring higher safety factors than ductile bending [2]."
+            },
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [4] does not establish this statement. Source 4 only studies shear strength and does not claim that geometric proportioning and reinforcement detailing outweigh concrete grade increases for economical bending resistance.",
+              "evidence": "These trends indicate that geometric proportioning and reinforcement detailing outweigh concrete grade increases for economical bending resistance, while concrete strength does not significantly alter the shear effects of steel ratio or shear span-to-depth ratio [4]."
+            },
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source [3] does not establish this statement. Source 3 does not discuss a model's inability to verify shear adequacy or long-term serviceability; it only analyzes test results in relation to dowel action.",
+              "evidence": "Consequently, the model cannot verify shear adequacy or long-term serviceability on its own, particularly where longitudinal bars resist shear through dowel action [3]."
+            },
+            {
+              "sectionId": "s3.4",
+              "page": 11,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "3.5",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [2]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "Designers are extra careful about shear, especially in beams, and consequently higher safety factors are used in shear design [2]."
+            },
+            {
+              "sectionId": "s4.3",
+              "page": 12,
+              "section": "2.2 Need for the study",
+              "block": "4.4",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [2]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "In experimental research on beams without web reinforcement, compressive strength, percentage of tension steel, and shear span-to-depth ratio were considered and equations were developed for shear strength prediction [2]."
+            },
+            {
+              "sectionId": "s6.4",
+              "page": 14,
+              "section": "3.2 Principal Model Variables and Assumptions",
+              "block": "6.5",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [4]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "In related shear investigations on reinforced concrete beams, key test variables included longitudinal steel ratio (\u03c1), shear span-to-depth ratio (a/d), and effective depth (d) [4]."
+            },
+            {
+              "sectionId": "s9.3",
+              "page": 17,
+              "section": "4.4 Advantages and limitations",
+              "block": "9.4",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Checking a < d alone does not ensure ductile steel yielding before concrete crushing; a stricter limit on neutral axis depth (e.g., c/d or steel ratio below balanced) is required.",
+              "evidence": "the geometric limit a < d prevent unphysical compression depths and ensure ductile steel yielding before concrete crushing."
+            },
+            {
+              "sectionId": "s3.4",
+              "page": 11,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "3.6",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: Mentions a specific experimental loading setup unrelated to SDG 12 or reducing cement and steel consumption. Remove it or connect it to material efficiency.",
+              "evidence": "In experimental testing of high-strength concrete beams without web reinforcement, all beams were loaded with two equal concentrated loads [4]."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "10.0",
+            "10.1",
+            "10.2",
+            "3.5",
+            "3.6",
+            "4.1",
+            "4.4",
+            "6.5",
+            "9.4"
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s4.3",
+              "page": 12,
+              "section": "2.2 Need for the study",
+              "block": "4.4",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: this sentence about a specific loading setup is unrelated to the paragraph's focus on why shear and flexural parameters must both be evaluated.",
+              "evidence": "In related shear experiments, researchers applied two equal concentrated loads to each beam [4]."
+            },
+            {
+              "sectionId": "s9.3",
+              "page": 17,
+              "section": "4.4 Advantages and limitations",
+              "block": "9.4",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "disjoint: this historical experimental detail is unrelated to the advantages and limitations of the equivalent rectangular stress block method.",
+              "evidence": "Early experiments tested three divided beams to measure directly the separate shear contributions of concrete, web reinforcement, and longitudinal reinforcement [3]."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "4.4",
+            "9.4"
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "Clearly summarizes the report's scope, illustrative flexural calculations, sensitivity results, and limitations, matching the analysis and conclusion.",
+          "claims": [
+            {
+              "block": "0.1",
+              "claim": "This mini project applies an analytical framework combining classical simply supported beam statics with the equivalent rectangular stress block method for singly reinforced rectangular sections.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Using illustrative assumed inputs, the worked calculation yields a stress block depth of 0.082353 m, nominal flexural strength of 289059 N\u00b7m, factored design moment capacity of 260153 N\u00b7m, and maximum factored central point load of 173435 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "A one-at-a-time sensitivity check shows that a 10% rise in effective depth, steel area, or concrete strength increases nominal capacity by 10.9%, 9.0%, or 0.8%, respectively.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.3",
+              "claim": "The findings underscore the necessity of treating flexure and shear as coupled limit states in structural concrete design, while noting that all numerical inputs are illustrative assumptions and no physical experiments were performed.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Well-structured overview that introduces beam statics, flexural stress relation, and workflow clearly. Citation [1] matches the supplied passage.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "A rectangular reinforced concrete beam is a primary flexural member that resists transverse loads by mobilizing concrete in compression and embedded steel bars in tension.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "The flexural calculation relies on classical beam theory, where the elastic flexural stress \u03c3 equals the bending moment M multiplied by the distance y from the neutral axis and divided by the second moment of area I, written as \u03c3 = M y / I [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4"
+            },
+            {
+              "block": "1.3",
+              "claim": "All numerical inputs in the flexural example are illustrative assumptions rather than field measurements.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Accurately distinguishes flexural assumptions from shear behavior and includes a clear component taxonomy table. Citation [2] is supported by the abstract.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Under the Euler-Bernoulli hypothesis that plane sections remain plane after bending, longitudinal strains vary linearly with distance from the neutral axis.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.2",
+              "claim": "Shear resistance in reinforced concrete remains difficult to predict fully because it involves multiple interacting parameters [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The problem of shear is not yet fully understood due to involvement of number of parameters."
+            },
+            {
+              "block": "2.2",
+              "claim": "Unlike ductile flexural yielding, shear failure occurs suddenly with little warning, which motivates higher safety factors and dedicated code provisions for web reinforcement.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.4": {
+          "verdict": "pass",
+          "assessment": "Clearly defines section geometry and principal resisting components. The divided-beam test description is accurately supported by source [3].",
+          "claims": [
+            {
+              "block": "2.5",
+              "claim": "A singly reinforced rectangular beam section is defined geometrically by its web width b and its effective depth d measured from the extreme compression fiber to the centroid of the longitudinal tension steel of area As.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.6",
+              "claim": "In those tests, a pre-formed gap followed the expected diagonal tension crack and a mechanical device replaced the compression-zone concrete to record both direct and shear forces [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In these beams a gap was pre-formed on the expected line of the diagonal tension crack and the concrete in the compression zone was replaced by a mechanical device to record direct force and shear force."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Relevant discussion of building and bridge applications tied to the simply supported central load moment formula. Citation [1] is verified.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "Rectangular reinforced concrete beams serve as primary flexural members in residential, commercial, and industrial building frames, transferring gravity loads from slabs to columns and foundations.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "The central moment is given by M = F L / 4 [1], where M is the maximum bending moment in N\u00b7m, F is the applied central concentrated load in N, and L is the simply supported span length in m.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4"
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "Connects beam design to SDG 9 and SDG 12 with appropriate, accurate citations to sources [2] and [3].",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Because engineers exercise particular caution regarding shear behavior in beams, shear design incorporates elevated safety factors [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Designers are extra careful about shear, especially in beams and consequently higher safety factors are used in shear design."
+            },
+            {
+              "block": "3.6",
+              "claim": "In one shear study, researchers compared experimental data against a mathematical model of dowel action in longitudinal bars [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results are examined in relation to a mathematical analysis of the shear force resisted by the dowel action of the longitudinal reinforcement."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Provides a focused literature survey comparing flexural design assumptions with shear resistance research, supported accurately by citation [2].",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Several equations are available in the literature to determine the shear capacity of beams [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Several equations are available in literature to determine the shear capacity of beams, i.e."
+            },
+            {
+              "block": "4.1",
+              "claim": "Comparing these analytical expressions against physical test results remains essential because empirical formulas reflect the specific geometries and material strengths of the specimens used to calibrate them.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Effectively explains why flexural design must be paired with shear evaluation, accurately citing source [2] for parameters and higher safety factors.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "To predict shear strength in beams lacking web reinforcement, researchers formulated equations based on concrete compressive strength, longitudinal tension steel percentage, and shear span-to-depth ratio [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "To verify the application of these equations, extensive experimental study was carried out on rectangular reinforced concrete beams without web reinforcement. Three parameters i.e. compressive strength, percentage of tension steel and shear span to depth ratio were considered and equations were developed for the shear strength prediction."
+            },
+            {
+              "block": "4.4",
+              "claim": "Consequently, engineers exercise heightened caution regarding shear in beams and apply larger safety factors during shear design [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Designers are extra careful about shear, especially in beams and consequently higher safety factors are used in shear design."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Compares shear-capacity equations accurately using source 2 and clearly defines the mini project's scope as treating them as comparative context.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Researchers evaluating shear capacity in rectangular reinforced concrete beams without web reinforcement have examined several established prediction equations, including the ACI equation, the Zsutty equation, and the Kim and White equation [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Several equations are available in literature to determine the shear capacity of beams, i.e. ACI equation, Zsutty equation and KIM & White equation. To verify the application of these equations, extensive experimental study was carried out on rectangular reinforced concrete beams without web reinforcement."
+            },
+            {
+              "block": "5.1",
+              "claim": "Because shear failure involves multiple interacting mechanisms, designers generally apply higher safety factors to shear resistance than to pure flexure.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Consequently, this mini project treats published shear-capacity equations strictly as comparative context rather than substituting them for the flexural equilibrium derivation.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "Reviews experimental and analytical shear methods accurately, cites source 3 faithfully, and appropriately notes the abstract-only limitation of the sources.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "An early theoretical and testing program analyzed shrinkage stresses to predict the loads at which bending and diagonal tension cracks appear, demonstrating that shrinkage stresses may influence ultimate shear resistance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A theoretical analysis of shrinkage stresses is developed to predict the loads at the appearance of bending and diagonal tension cracks, whereby it is shown that the shrinkage stresses may have an effect on the ultimate shear resistance."
+            },
+            {
+              "block": "5.4",
+              "claim": "In addition to crack-initiation theory, divided-beam experiments physically separated the expected crack plane and inserted mechanical devices in the compression zone so that direct compression, shear resistance, and dowel action could be assessed independently.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.5",
+              "claim": "Because only abstract-level summaries are available for these studies, detailed specimen dimensions and full regression coefficients remain outside the scope of this mini project.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Correctly presents the equivalent rectangular stress block model, midspan moment formula, block depth equation, and flexural equilibrium architecture diagram.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "Under a central point load F acting on a span L, the maximum bending moment occurs at midspan as M = F L / 4.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "6.1",
+              "claim": "Within the concrete compression zone, the nonlinear compressive stress distribution is replaced by an equivalent rectangular stress block of uniform intensity 0.85 fc acting over depth a.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "a = As \u00d7 fy / (0.85 \u00d7 fc \u00d7 b)",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.4": {
+          "verdict": "pass",
+          "assessment": "Defines model variables and illustrative flexural assumptions clearly, with citation [4] accurately reflecting the experimental shear test variables.",
+          "claims": [
+            {
+              "block": "6.5",
+              "claim": "In related shear testing of reinforced concrete beams, researchers varied the effective depth (d), the shear span-to-depth ratio (a/d), and the longitudinal steel ratio (\u03c1) [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Test variables were longitudinal steel ratio (\u03c1), shear span to depth ratio (a/d) and effective depth (d)."
+            },
+            {
+              "block": "6.5",
+              "claim": "This mini project adopts illustrative flexural assumptions only: plane sections remain plane, concrete carries zero tension, tension steel yields prior to concrete crushing, and the strength reduction factor is phi = 0.90.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "6.6",
+              "claim": "M = F \u00d7 L / 4",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Clearly states the horizontal force equilibrium equation, internal lever arm, and summary table of flexural design interfaces and safety constraints.",
+          "claims": [
+            {
+              "block": "7.1",
+              "claim": "Writing this balance explicitly gives As \u00d7 fy = 0.85 \u00d7 fc \u00d7 b \u00d7 a, where As is the tension steel area, fy is the steel yield strength, fc is the specified cylinder compressive strength, b is the beam web width, and a is the equivalent rectangular stress block depth.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "The internal moment arm separating these two equal and opposite resultants is d \u2212 a / 2.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Geometric Limit | a < d | Confirms compression block lies inside section",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.3": {
+          "verdict": "pass",
+          "assessment": "Accurately describes the sequential flexural calculation steps from stress block depth through nominal strength, factored moment capacity, and central point load.",
+          "claims": [
+            {
+              "block": "7.4",
+              "claim": "The sequential flexural calculation begins by solving the horizontal equilibrium relation directly for the equivalent rectangular stress block depth a.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.4",
+              "claim": "Next, the nominal flexural strength Mn is evaluated by multiplying the steel tensile force As \u00d7 fy by the internal lever arm d \u2212 a / 2.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.4",
+              "claim": "Applying the tension-controlled strength reduction factor \u03c6 yields the factored design moment capacity Mu = \u03c6 \u00d7 Mn.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.4",
+              "claim": "Finally, equating Mu to the central bending moment of a simply supported beam, M = F \u00d7 L / 4, determines the maximum factored central point load Fu = 4 \u00d7 Mu / L.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.5": {
+          "verdict": "pass",
+          "assessment": "Concise and accurate summary of equilibrium, geometric limits, higher shear safety factors, and the need for separate shear verification.",
+          "claims": [
+            {
+              "block": "7.6",
+              "claim": "Every flexural calculation must satisfy horizontal force equilibrium between tension steel and compressed concrete alongside the geometric requirement that the stress block depth a remains smaller than the effective depth d.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.6",
+              "claim": "Because brittle diagonal tension failure provides little warning compared with ductile steel yielding, shear design demands higher safety factors than flexure.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.6",
+              "claim": "In addition, shrinkage stresses and early diagonal tension cracking can reduce the effective shear resistance of a beam, requiring designers to verify shear capacity separately rather than assuming flexural adequacy guarantees overall member safety.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "Clearly presents the illustrative flexural model, verified arithmetic, consistency checks, and sensitivity results matching the planned analysis.",
+          "claims": [
+            {
+              "block": "8.1",
+              "claim": "Under a central concentrated load on a simply supported span, external force transfers into peak bending moment at midspan while generating constant shear demand toward each support.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "8.2",
+              "claim": "Singly reinforced rectangular section in pure flexure; plane sections remain plane; tension steel yields prior to concrete crushing; concrete carries zero tension; equivalent rectangular stress block factor 0.85 and strength reduction factor phi = 0.90.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Depth of equivalent rectangular stress block: a = As \u00d7 fy / (0.85 \u00d7 fc \u00d7 b) = 0.0015 \u00d7 420000000 / (0.85 \u00d7 30000000 \u00d7 0.3) = 0.082353 m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Nominal flexural strength: Mn = As \u00d7 fy \u00d7 (d - a / 2) = 0.0015 \u00d7 420000000 \u00d7 (0.5 - 0.082353 / 2) = 289059 N\u00b7m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Factored design moment capacity: Mu = phi \u00d7 Mn = 0.9 \u00d7 289059 = 260153 N\u00b7m.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Maximum factored central point load: Fu = 4 \u00d7 Mu / L = 4 \u00d7 260153 / 6 = 173435 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "8.5",
+              "claim": "Sensitivity of nominal flexural strength to a 10% rise in one input at a time: raising effective depth to centroid of tension steel increases it by 10.9%; raising area of longitudinal tension reinforcement increases it by 9.0%; raising specified concrete cylinder compressive strength increases it by 0.8%.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.7": {
+          "verdict": "pass",
+          "assessment": "Concise summary of the worked example scope, accurately noting that transverse web reinforcement is excluded.",
+          "claims": [
+            {
+              "block": "8.8",
+              "claim": "The illustrative calculation applies equivalent rectangular stress block equilibrium to check force balance and compute factored load capacity under idealized assumptions without modeling transverse web reinforcement.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "Explains the physical reasons behind each sensitivity result accurately and properly cites source [4] for the shear comparison.",
+          "claims": [
+            {
+              "block": "9.1",
+              "claim": "In related shear behavior, concrete strength does not significantly alter the influence of the longitudinal steel ratio or shear span-to-depth ratio on shear strength [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "It was shown that the effects of \u03c1 and a/d on the shear strength of beams are not significantly influenced by the concrete strength."
+            },
+            {
+              "block": "9.1",
+              "claim": "Raising the effective depth d to the centroid of tension steel increases Mn by 10.9% because the internal lever arm expands directly relative to the fixed compression block depth.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "9.1",
+              "claim": "Raising the area of longitudinal tension reinforcement As increases Mn by 9.0%, a slightly less than proportional gain because the higher tensile force deepens the equivalent rectangular stress block and slightly reduces the lever arm.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "9.1",
+              "claim": "By contrast, raising the specified concrete cylinder compressive strength fc increases Mn by only 0.8%, since the compression block is already shallow relative to d.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s9.3": {
+          "verdict": "pass",
+          "assessment": "Balanced evaluation of the stress block method's advantages and limitations, accurately citing source [2] on the complexity of shear behavior.",
+          "claims": [
+            {
+              "block": "9.4",
+              "claim": "The equivalent rectangular stress block method offers clear physical equilibrium, straightforward hand calculations, and conservative tension-controlled design margins using the strength reduction factor phi = 0.90.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "9.4",
+              "claim": "Furthermore, the supplied shear literature sources are available as abstracts only, which restricts access to full specimen dimensions and regression coefficients.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "9.4",
+              "claim": "Shear behavior itself is not yet fully understood because it involves multiple interacting parameters [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The problem of shear is not yet fully understood due to involvement of number of parameters."
+            }
+          ],
+          "findings": []
+        },
+        "s10.0": {
+          "verdict": "pass",
+          "assessment": "Concise conclusion that accurately restates the computed flexural values, local sensitivities, and study limitations without overclaiming.",
+          "claims": [
+            {
+              "block": "10.0",
+              "claim": "For the illustrative section, horizontal force equilibrium yields a stress block depth of 0.082353 m, nominal flexural strength of 289059 N\u00b7m, factored design moment capacity of 260153 N\u00b7m, and maximum factored central point load of 173435 N.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "10.1",
+              "claim": "Increasing effective depth by 10% raises nominal flexural strength by 10.9% because it expands the internal lever arm directly, whereas raising longitudinal tension steel area by 10% increases capacity by 9.0% owing to a deeper compression block.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "10.1",
+              "claim": "Raising concrete cylinder compressive strength by 10% yields only a 0.8% gain in nominal capacity.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "10.2",
+              "claim": "The numerical example relies purely on illustrative assumptions without physical testing, excludes concrete tensile strength, creep, shrinkage, and web reinforcement design, and draws shear comparisons from abstract-only sources lacking full experimental datasets.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Russell C. Hibbeler, Mechanics of Materials.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        },
+        "2": {
+          "title": "Development of Shear Capacity Equations for Rectangular Reinforced Concrete Beams",
+          "authors": [
+            "Ghaffar",
+            "Javed",
+            "Rehman",
+            "Ahmed",
+            "Ilyas"
+          ],
+          "year": 2010,
+          "doi": "10.67635/pjeas.2010.6.1.301",
+          "url": "https://doi.org/10.67635/pjeas.2010.6.1.301",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The problem of shear is not yet fully understood due to involvement of number of parameters. Designers are extra careful about shear, especially in beams and consequently higher safety factors are used in shear design. Several equations are available in literature to determine the shear capacity of beams, i.e. ACI equation, Zsutty equation and KIM & White equation. To verify the application of these equations, extensive experimental study was carried out on rectangular reinforced concrete beams without web reinforcement. Three parameters i.e. compressive strength, percentage of tension steel and shear span to depth ratio were considered and equations were developed for the shear strength prediction. Results of the study show that the concrete shear capacity ranges from 1.7\u221afc\u0384 to 1.8\u221afc\u0384 before any cracking is observed.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "The ultimate strength of reinforced concrete beams in shear",
+          "authors": [
+            "Jones"
+          ],
+          "year": 1956,
+          "doi": "10.1680/macr.1956.8.23.69",
+          "url": "https://doi.org/10.1680/macr.1956.8.23.69",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper summarizes conclusions drawn from tests on a number of beams of identical dimensions but of different concrete strengths and from a re-assessment of tests on beams of various dimensions reported by Sunderland (1) * and Wilby. (2) * The limitations of recently advanced shearcompression moment theories are demonstrated and a new expression is developed on similar principles. A theoretical analysis of shrinkage stresses is developed to predict the loads at the appearance of bending and diagonal tension cracks, whereby it is shown that the shrinkage stresses may have an effect on the ultimate shear resistance. Three divided beams were tested in an attempt to measure directly the separate contributions to shear resistance made by the concrete, the web reinforcement, and the longitudinal reinforcement. In these beams a gap was pre-formed on the expected line of the diagonal tension crack and the concrete in the compression zone was replaced by a mechanical device to record direct force and shear force. The results are examined in relation to a mathematical analysis of the shear force resisted by the dowel action of the longitudinal reinforcement.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Shear strength of reinforced high strength concrete beam without web reinforcement",
+          "authors": [
+            "Jin\u2010Keun Kim",
+            "Yon-Dong Park"
+          ],
+          "year": 1994,
+          "doi": "10.1680/macr.1994.46.166.7",
+          "url": "https://doi.org/10.1680/macr.1994.46.166.7",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Twenty singly reinforced high strength concrete beams without web reinforcement were tested to investigate their behaviour and to determine their ultimate shear capacities. Test variables were longitudinal steel ratio (\u03c1), shear span to depth ratio (a/d) and effective depth (d). The cylinder compressive strength (f\u2032 c ) of concrete used in this study was 53\u00b77MPa. One type of reinforcing bar with yield strength of 477MPa was used. All beams were loaded with two equal concentrated loads. Test results were analysed and compared with the strengths predicted by BS 8110 equation, ACI code equation, CEB\u2013FIP model code equation, Zsutty's equation and Bazant's equation. With regard to the results, the CEB\u2013FIP model code equation predicts shear strength of test beams relatively well, whereas BS 8110 equation is excessively conservative for most test beams and the ACI code equation gives unsafe results for beams with d of 915 mm. It was shown that the effects of \u03c1 and a/d on the shear strength of beams are not significantly influenced by the concrete strength. Within the scope of this study, there was no clear difference in size effect with increasing compressive strength of concrete.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "605bee8cedf8758c73d13b69dbcef24b1f0dd94b0e4052032a16d95fa2fcdf37",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h07-rc-beam-original.docx",
+    "sha256": "68335878d29b82737ccb97bceaffa257938c26fa727c979d7cd57ae4f848e145",
+    "bookmarks": 18,
+    "links": 39
+  }
+}

@@ -2,7 +2,8 @@ import gzip, os, re, shutil, sys
 from pathlib import Path
 
 repo = Path(sys.argv[1])
-dest = repo / "docs" / "live-verification-v15" / "checkpoints"
+dest = repo / "docs" / "live-verification-v15" / (sys.argv[3] if len(sys.argv) > 3 else "checkpoints")
+dest.mkdir(parents=True, exist_ok=True)
 forbidden = [v.strip() for v in (
     *(part for name, value in os.environ.items()
       if re.fullmatch(r"(?:GEMINI|GOOGLE|OPENAI)_API_KEYS?(?:_\d+)?", name, re.I)

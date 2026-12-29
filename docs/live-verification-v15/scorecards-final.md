@@ -1,5 +1,39 @@
 # Scorecards
 
+## Milestone 39 — recovery pilot (2026-12-29)
+
+### Automated scores
+
+Re-scored with the checks at `96726c0` (`runNNN/audit.json`).
+
+| Case | Run | Pages | Pres. | Typo. | Pages | Diag. | Num. | Depth | Refs | Min fill | In 88–95% | Below 85% | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| h07-rc-beam | run137 | 18 | 8.5 | 9.5 | 9.5 | 7.5 | 9.5 | 9.5 | 9.1 | 88.0% | 27/30 | 0 | requires-review |
+| h01-base-isolation | run140 | 13 | 8.5 | 9.5 | 9.5 | 9.0 | 6.5 | 7.5 | 9.5 | 90.7% | 10/15 | 0 | requires-review |
+| h03-green-revolution | run142 | 10 | 8.0 | 9.5 | 9.5 | 9.0 | — | 8.0 | 9.5 | 82.2% | 15/21 | 3 | requires-review |
+| **Lowest** | | | 8.0 | 9.5 | 9.5 | 7.5 | 6.5 | 7.5 | 9.1 | | | | |
+| **Mean** | | | 8.33 | 9.50 | 9.50 | 8.50 | 8.00 | 8.33 | 9.37 | | | | |
+
+### Independent assessment
+
+Scores are the auditor's judgement from reading each export against its source passages and recomputing its results.
+
+| Case | Pres. | Typo. | Pages | Diag. | Num. | Depth | Refs | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| h07-rc-beam (run137) | 7 | 9 | 9 | 6 | 8 | 6 | 5 | Not accepted |
+| h01-base-isolation (run140) | 6 | 9 | 9 | 7 | 7 | 6 | 7 | Not accepted |
+| h03-green-revolution (run142) | 5 | 9 | 7 | 7 | 8 | 5 | 6 | Not accepted |
+
+**h07.** a = 0.0824 m, Mn = 289059 N·m, Mu = 260153 N·m, Fu = 173435 N and the sensitivities 10.9%, 9.0% and 0.8% are correct. All three research papers concern shear, so the literature review of a flexure study is mostly about shear and repeats itself. The model applies φ = 0.9 without checking that the section is tension-controlled, and its equilibrium check restates the equation used to find a. One diagram shows a "Shear Check" and another a "Ductile tension-controlled check"; neither was performed. Study details in 2.1 are uncited. The calculation sits under 4.1, and 4.1 and 4.2 have one sentence each. Strengths are printed in Pa.
+
+**h01.** Teff = 2.2943 s, βeff = 0.19947, Fmax = 15 MN, amax = 1.875 m/s² and the sensitivity arithmetic are correct, and the four sources are relevant. The sensitivity raises displacement while holding dissipated energy fixed, which a real bearing does not do. Section 4.2 says period, base shear and acceleration were checked against bounds; only damping was. The conclusion discusses reduced acceleration, which the model never compares with a fixed base. The calculation sits under 4.1 and sections 4.2–4.4 are one or two sentences. Unrelated cited sentences close 3.2, 3.3 and 4.3, 1.5 opens with a truism, and 2.3 compares no outcomes. The comparison diagram gives lead rubber bearings "Fixed horizontal stiffness".
+
+**h03.** The World Bank values match the series and the sources are on topic. Page 8 is 82.2–84.1% full. The second Overview paragraph repeats the first, 5.1 says the same thing three times, 5.2 repeats the yields in 5.0, and 7.0 is empty. Section 3.3 joins unrelated sentences with "Conversely". Irrigation growth from 2001 to 2020 is presented as part of the 1960s gains. The source's error "emergency of … suicides" survives again. run133 had flagged the repetition; the resumed review let the same text through.
+
+**b15 and b12** produced no export. The b15 draft (`milestone39/b15-run141-draft.txt`) fixes the three earlier defects: the objective is stated, results sit in Methodology and the diagram has no feedback loop. Its inputs are repeated in most sections, Benefits overlap Results, and the delay Webster's method minimises is never computed. The b12 draft (`milestone39/b12-run143-draft.txt`) uses relevant sources and names four stories, but analyses none of them and repeats in nearly every section that only abstracts were available.
+
+Compared with milestone 38, source relevance, distortion, objective statements and feedback diagrams improved. Repetition, thin evidence and misplaced evidence did not improve enough to justify expanding the matrix.
+
 ## Milestone 38 continuation — latest exports (2026-12-29)
 
 ### Automated scores
