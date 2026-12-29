@@ -1,0 +1,2183 @@
+{
+  "h03-green-revolution-modern": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [
+      "Reference(s) [1] are never cited in the text."
+    ],
+    "fill": {
+      "2": 91.6,
+      "3": 88.2,
+      "4": 91.9,
+      "5": 88.0,
+      "6": 91.9,
+      "7": 88.0,
+      "8": 90.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 32.13,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 91.58,
+        "band_coverage_pct": 72.28,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 88.21,
+        "band_coverage_pct": 62.56,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.93,
+        "band_coverage_pct": 56.55,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 87.96,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.93,
+        "band_coverage_pct": 56.55,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 87.96,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 90.75,
+        "band_coverage_pct": 55.15,
+        "largest_internal_gap_pt": 23.6
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 3.06,
+        "band_coverage_pct": 3.06,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 44.15,
+        "largest_internal_gap_pt": 186.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "unassessed",
+          "findings": [
+            "No numerical calculations or equations were available to verify."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.2,
+          "status": "assessed",
+          "findings": [
+            "References not cited in the prose: 1.",
+            "21 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.2,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 87.96,
+        "ordinary_body_avg_span_pct": 89.93,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 1
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 9.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.0",
+              "category": "citation placement",
+              "severity": "major",
+              "message": "Citation [2, 3, 5] is attached to a statement about this report's own aims, synthesis, method or limitations, which no source can establish. Attach each citation to the sourced statement it supports, or remove it.",
+              "evidence": "The report further analyzes ecological and socioeconomic challenges linked to decades of intensive cereal-based monoculture, such as reduced crop diversity, groundwater depletion, and agrarian distress [2, 3]. Additionally, the seminar explores prospects for a second Green Revolution by reviewing emerging research on root architecture and crop tolerance to low-fertility soils [5]."
+            },
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications and Conclusion",
+              "block": "7.0",
+              "category": "heading-content mismatch",
+              "severity": "major",
+              "message": "Replace generic recommendations with a specific synthesis of the report's own findings on ecological costs and productivity gains.",
+              "evidence": "Section 7.0 consists of generic recommendations that do not synthesize the findings presented in Sections 5.0 or 6.0."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "redundancy",
+              "severity": "minor",
+              "message": "The summary of the report's purpose and trajectory is repetitive of the introduction and objectives sections.",
+              "evidence": "This seminar report has traced the dual trajectory of the Green Revolution in Punjab, examining how the initial adoption..."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Summary accurately reflects agricultural policies, HYV introduction, and subsequent socio-economic challenges.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report evaluates agricultural modernization and its outcomes. In response to food shortages and dependence on grain imports, agricultural policy focused on the introduction of high-yielding crop varieties [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This article provides a comprehensive, multi-dimensional analysis of India\u2019s Green Revolution (1966-present) across six analytical dimensions. Pre-Revolution context: India\u2019s 1965 foodgrain production at approximately 72 million tonnes; dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes; Bengal Famine 1943 (2-3 million deaths); global food security pessimism (Ehrlich 1968, The Population Bomb)."
+            },
+            {
+              "block": "1.0",
+              "claim": "This approach, particularly in regions such as Punjab, involved the use of semi-dwarf wheat and rice genotypes, increased chemical fertilizer application, expanded irrigation, and the establishment of minimum support price and procurement systems [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Technology package: HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice); chemical fertiliser (nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23); irrigation expansion (net irrigated area from 22.6 Mha 1950-51 to 68.2 Mha 2022-23); MSP and procurement system."
+            },
+            {
+              "block": "1.0",
+              "claim": "These strategies contributed to increased production levels and helped establish national self-sufficiency in wheat and rice [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Production gains: Foodgrain 72 MT (1964-65) to 291 MT (2022-23); wheat 11 MT (1965) to 108 MT (2022); rice 35 MT (1965) to 130 MT (2022); India from food importer to world\u2019s largest rice exporter (22 MT, 2022-23)."
+            },
+            {
+              "block": "1.1",
+              "claim": "The adoption of intensive cereal monoculture within a continuous wheat-rice cycle displaced traditional crop rotations, while reliance on expensive chemical inputs, mechanization, and irrigation increased cultivation costs, reduced profit margins, and contributed to farmer indebtedness [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on. Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds."
+            },
+            {
+              "block": "1.1",
+              "claim": "The report also examines potential future directions, including research on root-architectural traits aimed at improving crop productivity in infertile soils [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "We now need a second Green Revolution, to improve the yield of crops grown in infertile soils by farmers with little access to fertiliser, who represent the majority of third-world farmers. Just as the Green Revolution was based on crops responsive to high soil fertility, the second Green Revolution will be based on crops tolerant of low soil fertility."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear overview and a proposed experimental framework that remains explicitly identified as a proposal rather than a completed study.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Agricultural policy sought to increase productivity by introducing high-yielding dwarf wheat and rice genotypes to address food shortages [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice (Peter Jennings & Henry Beachell, 1966); CIMMYT Mexico semi-dwarf wheat (Borlaug)."
+            },
+            {
+              "block": "2.0",
+              "claim": "This transition improved national grain yields while simultaneously shifting the agrarian sector toward intensive cereal cultivation, a process associated with significant environmental and socio-economic challenges [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives and proposed protocol are clearly formulated, outlining variables and stratification methods appropriately.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "Comparative mean-difference testing can then assess whether specific root-architectural traits and regenerative modifications provide stable productivity across variable soil fertility regimes [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Genetic variation in these traits is associated with substantial yield gains in low-fertility soils, as illustrated by the case of phosphorus efficiency in bean and soybean. In breeding crops for low-fertility soils, selection for specific root traits through direct phenotypic evaluation or molecular markers is likely to be more productive than conventional field screening."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately covers historical actors, technological origins, and socioeconomic impacts with valid source citations.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "In 1965, domestic foodgrain production remained vulnerable, necessitating heavy reliance on US grain shipments under Public Law 480 [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes"
+            },
+            {
+              "block": "4.0",
+              "claim": "Key actors associated with this period include M.S. Swaminathan, Agriculture Minister C. Subramaniam, Lal Bahadur Shastri, and Norman Borlaug, alongside institutional efforts deploying high-yielding variety packages, chemical fertilizers, and expanded irrigation infrastructure [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Key actors: Norman Borlaug (Nobel Peace Prize 1970); M.S. Swaminathan; C. Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice... CIMMYT Mexico semi-dwarf wheat"
+            },
+            {
+              "block": "4.1",
+              "claim": "semi-dwarf wheat varieties, such as Kalyan Sona and Sonalika, and high-yielding rice varieties like IR-8, which were introduced through institutional partnerships [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice)"
+            },
+            {
+              "block": "4.2",
+              "claim": "The adoption of this technological package transformed national grain availability and enabled India to become a major grain exporter, including supplying significant volumes of rice globally [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "India from food importer to world\u2019s largest rice exporter (22 MT, 2022-23)"
+            },
+            {
+              "block": "4.2",
+              "claim": "Wheat and rice output expanded substantially above pre-Revolution baselines [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "wheat 11 MT (1965) to 108 MT (2022); rice 35 MT (1965) to 130 MT (2022)"
+            },
+            {
+              "block": "4.2",
+              "claim": "However, the predominance of cereal monoculture led to the abandonment of traditional crops such as pulses, mustard, and vegetables in primary production belts like Punjab [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section accurately synthesizes literature on the Green Revolution's benefits and limitations, with citations correctly mapped to supplied abstracts.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The integration of high-yielding variety crop packages into agricultural planning generated production gains across developing nations, shifting vulnerable economies from chronic food deficits toward grain self-sufficiency [3, 4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This article provides a comprehensive, multi-dimensional analysis of India\u2019s Green Revolution (1966-present) across six analytical dimensions."
+            },
+            {
+              "block": "5.0",
+              "claim": "The integration of high-yielding variety crop packages into agricultural planning generated production gains across developing nations, shifting vulnerable economies from chronic food deficits toward grain self-sufficiency [3, 4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "We find that HYVs increased yields by 44% between 1965 and 2010, with further gains coming through reallocation of inputs."
+            },
+            {
+              "block": "5.0",
+              "claim": "Empirical estimates indicate that high-yielding varieties increased crop yields by 44 percent between 1965 and 2010 [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "We find that HYVs increased yields by 44% between 1965 and 2010, with further gains coming through reallocation of inputs."
+            },
+            {
+              "block": "5.0",
+              "claim": "The deployment of dwarf wheat and rice genotypes responsive to chemical fertilisation, alongside the expansion of net irrigated area, underpinned these national gains [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice (Peter Jennings & Henry Beachell, 1966); CIMMYT Mexico semi-dwarf wheat (Borlaug)."
+            },
+            {
+              "block": "5.1",
+              "claim": "At the core of this technological transition were specific cereal varieties, notably Kalyan Sona and Sonalika wheat alongside IR-8 rice, which possessed the genetic capacity to withstand heavy applications of nitrogenous fertilisers without lodging [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice (Peter Jennings & Henry Beachell, 1966); CIMMYT Mexico semi-dwarf wheat (Borlaug)."
+            },
+            {
+              "block": "5.1",
+              "claim": "Nitrogenous fertiliser consumption increased significantly from the early 1950s to the 2020s, providing the soil nutrient loading required to sustain high-density grain production [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23"
+            },
+            {
+              "block": "5.1",
+              "claim": "Consequently, national foodgrain output expanded over the same period, driven by increases in wheat and rice production [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Foodgrain 72 MT (1964-65) to 291 MT (2022-23); wheat 11 MT (1965) to 108 MT (2022); rice 35 MT (1965) to 130 MT (2022)"
+            },
+            {
+              "block": "5.1",
+              "claim": "This massive surplus enabled India to transition from a famine-vulnerable food importer into a major global rice exporter [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "India from food importer to world\u2019s largest rice exporter (22 MT, 2022-23)."
+            },
+            {
+              "block": "5.1",
+              "claim": "By facilitating this unprecedented caloric accessibility, the state managed to address critical food availability concerns during a period of global post-war cereal trade volatility [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Pre-Revolution context: India\u2019s 1965 foodgrain production at approximately 72 million tonnes; dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes; Bengal Famine 1943 (2-3 million deaths); global food security pessimism (Ehrlich 1968, The Population Bomb)."
+            },
+            {
+              "block": "5.2",
+              "claim": "Regional data show that these achievements were focused in northwestern agricultural heartlands, with significant proportions of minimum support price wheat and rice procurement originating from Punjab and Haryana [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "80%+ of MSP wheat-rice procurement from Punjab-Haryana; Bihar, Eastern UP, North-East largely excluded"
+            },
+            {
+              "block": "5.2",
+              "claim": "The combined use of high-yielding variety seeds, chemical fertilizers, expanded irrigation, and procurement systems provided the basis for higher grain output [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Technology package: HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice); chemical fertiliser (nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23); irrigation expansion (net irrigated area from 22.6 Mha 1950-51 to 68.2 Mha 2022-23); MSP and procurement system."
+            },
+            {
+              "block": "5.2",
+              "claim": "Research by Gollin, Hansen, and Wingender (2021) suggests that a ten-year delay in this technological shift in developing nations would have reduced 2010 GDP per capita by 17 percent and increased the developing-world population by 223 million [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "A 10-year delay of the Green Revolution would in 2010 have cost 17% of GDP (gross domestic product) per capita and added 223 million people to the developing-world population."
+            },
+            {
+              "block": "5.0",
+              "claim": "The integration of high-yielding variety crop packages into agricultural planning generated production gains across developing nations, shifting vulnerable economies from chronic food deficits toward grain self-sufficiency [3, 4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "India\u2019s 1965 foodgrain production at approximately 72 million tonnes; dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes"
+            },
+            {
+              "block": "5.0",
+              "claim": "Empirical estimates indicate that high-yielding varieties increased crop yields by 44 percent between 1965 and 2010 [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "We find that HYVs increased yields by 44% between 1965 and 2010"
+            },
+            {
+              "block": "5.0",
+              "claim": "The deployment of dwarf wheat and rice genotypes responsive to chemical fertilisation, alongside the expansion of net irrigated area, underpinned these national gains [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Technology package: HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice); chemical fertiliser (nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23); irrigation expansion (net irrigated area from 22.6 Mha 1950-51 to 68.2 Mha 2022-23)"
+            },
+            {
+              "block": "5.0",
+              "claim": "Empirical estimates indicate that high-yielding varieties increased crop yields by 44 percent between 1965 and 2010 [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "We find that HYVs increased yields by 44% between 1965 and 2010"
+            },
+            {
+              "block": "5.2",
+              "claim": "Research by Gollin, Hansen, and Wingender (2021) suggests that a ten-year delay in this technological shift in developing nations would have reduced 2010 GDP per capita by 17 percent and increased the developing-world population by 223 million [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "A 10-year delay of the Green Revolution would in 2010 have cost 17% of GDP (gross domestic product) per capita and added 223 million people to the developing-world population."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Conclusion correctly encapsulates the productivity gains, ecological costs, and proposed management solutions for the Green Revolution.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "This seminar report has evaluated the agricultural modernization of Punjab, highlighting both the substantial productivity gains achieved through high-yielding cereal varieties and the severe ecological and socio-economic challenges that followed.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Synthesis correctly integrates plant breeding traits and reflects on source limitations without overstating empirical verification.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "Research into root architectural and physiological traits indicates that basal-root gravitropism enhances topsoil foraging for phosphorus, root hair length and density support the acquisition of immobile nutrients such as phosphorus and potassium, and root cortical aerenchyma formation reduces the metabolic costs of root growth and soil exploration [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Architectural traits that enhance topsoil foraging are important for acquisition of phosphorus from infertile soils. Genetic variation in the length and density of root hairs is important for the acquisition of immobile nutrients such as phosphorus and potassium. Genetic variation in root cortical aerenchyma formation and secondary development (\u2018root etiolation\u2019) are important in reducing the metabolic costs of root growth and soil exploration."
+            },
+            {
+              "block": "7.2",
+              "claim": "Selection for these traits in breeding programmes offers a pathway toward improved crop productivity in infertile soils with reduced reliance on chemical fertilisation [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "In breeding crops for low-fertility soils, selection for specific root traits through direct phenotypic evaluation or molecular markers is likely to be more productive than conventional field screening. Crop genotypes with greater yield in infertile soils will substantially improve the productivity and sustai"
+            },
+            {
+              "block": "7.2",
+              "claim": "Complementing policy reforms, the concept of a second Green Revolution focuses on breeding crop genotypes tolerant of low soil fertility for farmers with little access to fertiliser [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "We now need a second Green Revolution, to improve the yield of crops grown in infertile soils by farmers with little access to fertiliser, who represent the majority of third-world farmers. Just as the Green Revolution was based on crops responsive to high soil fertility, the second Green Revolution will be based on crops tolerant of low soil fertility."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Section 6 evaluates disadvantages of the Green Revolution accurately using supported citations.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "The post-modernization period has been marked by economic and environmental crises associated with vast cereal-based monocropping in a continuous wheat-rice cycle [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            },
+            {
+              "block": "6.0",
+              "claim": "In the Punjab-Haryana region, the groundwater table is estimated to be falling at 0.5 to 1 meter annually, with critical districts projected by the Central Ground Water Board to face groundwater exhaustion by 2039 [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Punjab-Haryana groundwater table falling 0.5-1m/year; projected zero groundwater in critical districts by 2039 (CGWB)"
+            },
+            {
+              "block": "6.0",
+              "claim": "This environmental stress is compounded by soil degradation and the loss of traditional rice varieties to standardized monoculture [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "100,000+ traditional rice varieties lost to monoculture."
+            },
+            {
+              "block": "6.0",
+              "claim": "The abandonment of multiple cropping\u2014including pulses, mustard, and vegetables\u2014has further characterized this agrarian transition [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "abandoning other crops like pulses, mustard, vegetables, and so on."
+            },
+            {
+              "block": "6.1",
+              "claim": "The increased cost of cultivation, necessitated by the constant need for expensive chemical inputs like pesticides and weedicides, has placed a heavy financial burden on small and marginal landholders [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds."
+            },
+            {
+              "block": "6.1",
+              "claim": "As production growth stagnated in the late 1990s, the resulting compression of profit margins forced many farmers into credit arrangements involving both formal banks and informal moneylenders, known locally as arhtiyas (commission agents in grain markets) [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money."
+            },
+            {
+              "block": "6.1",
+              "claim": "Studies have indicated significantly higher cancer incidences in these areas compared to national averages, with organochlorine residues detected in local groundwater and maternal milk supplies [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "4-7x higher cancer incidence vs national average (PGI Chandigarh studies); organochlorine pesticide residues in groundwater and breast milk (Greenpeace India 2009)."
+            },
+            {
+              "block": "6.2",
+              "claim": "Stagnation in production, rising input costs, reduced profit margins, and high debt levels have impacted farmers in regions such as Punjab [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s."
+            },
+            {
+              "block": "6.0",
+              "claim": "The post-modernization period has been marked by economic and environmental crises associated with vast cereal-based monocropping in a continuous wheat-rice cycle [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Green Revolution was India\u2019s first industrial agricultural revolution that replaced the traditional farming system completely. But the adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s... The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle)"
+            },
+            {
+              "block": "6.0",
+              "claim": "In the Punjab-Haryana region, the groundwater table is estimated to be falling at 0.5 to 1 meter annually, with critical districts projected by the Central Ground Water Board to face groundwater exhaustion by 2039 [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Ecological costs: Punjab-Haryana groundwater table falling 0.5-1m/year; projected zero groundwater in critical districts by 2039 (CGWB)"
+            },
+            {
+              "block": "6.0",
+              "claim": "The abandonment of multiple cropping\u2014including pulses, mustard, and vegetables\u2014has further characterized this agrarian transition [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Rajanna K (2026). Green Revolution in India's Five-Year Plans: Productivity Gains and Ecological Consequences.",
+          "url": "",
+          "metadataStatus": "unverified",
+          "evidenceScope": "none",
+          "passage": ""
+        },
+        "2": {
+          "title": "Green Revolution Revisited: The Contemporary Agrarian Situation in Punjab, India",
+          "authors": [
+            "Dutta"
+          ],
+          "year": 2012,
+          "doi": "10.1177/004908571204200205",
+          "url": "https://doi.org/10.1177/004908571204200205",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The Green Revolution was India\u2019s first industrial agricultural revolution that replaced the traditional farming system completely. But the adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s. The late 1990s witnessed an emergency of debt-driven suicides and rapid indebtedness that had taken hold of the countryside across the nation. Being the epicentre, the Green Revolution in Punjab did not sustain for a long time, as it started losing its charm and was followed by a series of \u2018crises\u2019, especially in its economy and environment. The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on. Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds. Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money. But due to repeated stagnation, the net output and subsequent profit margin reduced drastically. As a result, farmers could not repay the loan and eventually got entrapped into the vicious cycle of debt. On the other hand, after the liberalised economic policy of the government, the farmers received marginal importance and they could not cope up with the free and open market system. As a result, the incidence of indebtedness increased at an alarming rate. To get rid of indebtedness, many farmers across the state committed suicide. On the basis of empirical data, the present article will show the real picture of the contemporary agrarian situation in India\u2019s most-developed state, Punjab.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Is the Green Revolution India's Greatest Policy Success? What Six Decades of Evidence Reveal About What Was Gained, What Was Lost, and What Must Come Next",
+          "authors": [
+            "Narayan Rout"
+          ],
+          "year": 2026,
+          "doi": "10.5281/zenodo.21859269",
+          "url": "https://doi.org/10.5281/zenodo.21859269",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This article provides a comprehensive, multi-dimensional analysis of India\u2019s Green Revolution (1966-present) across six analytical dimensions. Pre-Revolution context: India\u2019s 1965 foodgrain production at approximately 72 million tonnes; dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes; Bengal Famine 1943 (2-3 million deaths); global food security pessimism (Ehrlich 1968, The Population Bomb). Key actors: Norman Borlaug (Nobel Peace Prize 1970); M.S. Swaminathan; C. Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice (Peter Jennings & Henry Beachell, 1966); CIMMYT Mexico semi-dwarf wheat (Borlaug). Production gains: Foodgrain 72 MT (1964-65) to 291 MT (2022-23); wheat 11 MT (1965) to 108 MT (2022); rice 35 MT (1965) to 130 MT (2022); India from food importer to world\u2019s largest rice exporter (22 MT, 2022-23). Technology package: HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice); chemical fertiliser (nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23); irrigation expansion (net irrigated area from 22.6 Mha 1950-51 to 68.2 Mha 2022-23); MSP and procurement system. Ecological costs: Punjab-Haryana groundwater table falling 0.5-1m/year; projected zero groundwater in critical districts by 2039 (CGWB); 14.3 Mha salt-affected soils; soil organic carbon decline from approximately 0.5% to 0.3% in Green Revolution districts; 100,000+ traditional rice varieties lost to monoculture. Human health costs: Punjab\u2019s cancer corridor (Malwa region \u2014 Bathinda, Faridkot, Mansa, Muktsar); 4-7x higher cancer incidence vs national average (PGI Chandigarh studies); organochlorine pesticide residues in groundwater and breast milk (Greenpeace India 2009). Socio-economic costs: 300,000+ farmer suicides 1995-2020 (NCRB); inter-regional disparity (80%+ of MSP wheat-rice procurement from Punjab-Haryana; Bihar, Eastern UP, North-East largely excluded); nutritional paradox (India food-secure but 35.5% children stunted, NFHS-5). Swaminathan Commission (2004-2006) recommendations; Evergreen Revolution framework; current reforms (PM-KISAN, PMKSY, Soil Health Cards, Zero Budget Natural Farming, India International Year of Millets 2023, regenerative agriculture transition).",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it. This source is a preprint. A national or official total yields to official statistics when they differ.",
+          "issues": []
+        },
+        "4": {
+          "title": "Two Blades of Grass: The Impact of the Green Revolution",
+          "authors": [
+            "Gollin",
+            "Hansen",
+            "Wingender"
+          ],
+          "year": 2021,
+          "doi": "10.1086/714444",
+          "url": "https://doi.org/10.1086/714444",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "We estimate the impact of the Green Revolution in the developing world by exploiting exogenous heterogeneity in the timing and extent of the benefits derived from high-yielding crop varieties (HYVs). We find that HYVs increased yields by 44% between 1965 and 2010, with further gains coming through reallocation of inputs. Higher yields increased income and reduced population growth. A 10-year delay of the Green Revolution would in 2010 have cost 17% of GDP (gross domestic product) per capita and added 223 million people to the developing-world population. The cumulative GDP loss over 45 years would have been US$83 trillion, corresponding to approximately one year of current global GDP.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "5": {
+          "title": "Roots of the Second Green Revolution",
+          "authors": [
+            "Lynch"
+          ],
+          "year": 2007,
+          "doi": "10.1071/bt06118",
+          "url": "https://doi.org/10.1071/bt06118",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The Green Revolution boosted crop yields in developing nations by introducing dwarf genotypes of wheat and rice capable of responding to fertilisation without lodging. We now need a second Green Revolution, to improve the yield of crops grown in infertile soils by farmers with little access to fertiliser, who represent the majority of third-world farmers. Just as the Green Revolution was based on crops responsive to high soil fertility, the second Green Revolution will be based on crops tolerant of low soil fertility. Substantial genetic variation in the productivity of crops in infertile soil has been known for over a century. In recent years we have developed a better understanding of the traits responsible for this variation. Root architecture is critically important by determining soil exploration and therefore nutrient acquisition. Architectural traits under genetic control include basal-root gravitropism, adventitious-root formation and lateral branching. Architectural traits that enhance topsoil foraging are important for acquisition of phosphorus from infertile soils. Genetic variation in the length and density of root hairs is important for the acquisition of immobile nutrients such as phosphorus and potassium. Genetic variation in root cortical aerenchyma formation and secondary development (\u2018root etiolation\u2019) are important in reducing the metabolic costs of root growth and soil exploration. Genetic variation in rhizosphere modification through the efflux of protons, organic acids and enzymes is important for the mobilisation of nutrients such as phosphorus and transition metals, and the avoidance of aluminum toxicity. Manipulation of ion transporters may be useful for improving the acquisition of nitrate and for enhancing salt tolerance. With the noteworthy exceptions of rhizosphere modification and ion transporters, most of these traits are under complex genetic control. Genetic variation in these traits is associated with substantial yield gains in low-fertility soils, as illustrated by the case of phosphorus efficiency in bean and soybean. In breeding crops for low-fertility soils, selection for specific root traits through direct phenotypic evaluation or molecular markers is likely to be more productive than conventional field screening. Crop genotypes with greater yield in infertile soils will substantially improve the productivity and sustai",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "d020da2f0fb2dcc36f212374312230f7a307d2f7cfa73de99905a4b678856ae5",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h03-green-revolution-modern.docx",
+    "sha256": "d3394c04d6459417afc7080b227c6580137e9fd80a356f20e3da4a534be32484",
+    "bookmarks": 10,
+    "links": 4
+  },
+  "h03-green-revolution-classic": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [
+      "Reference(s) [1] are never cited in the text."
+    ],
+    "fill": {
+      "2": 93.4,
+      "3": 87.6,
+      "4": 91.3,
+      "5": 87.4,
+      "6": 91.3,
+      "7": 87.4,
+      "8": 92.4
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 43.19,
+        "largest_internal_gap_pt": 172.2
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.43,
+        "band_coverage_pct": 72.19,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 87.61,
+        "band_coverage_pct": 60.85,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.27,
+        "band_coverage_pct": 54.93,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 87.36,
+        "band_coverage_pct": 48.36,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.27,
+        "band_coverage_pct": 54.93,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 87.36,
+        "band_coverage_pct": 48.36,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 92.36,
+        "band_coverage_pct": 53.56,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.33,
+        "band_coverage_pct": 2.33,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 42.9,
+        "largest_internal_gap_pt": 201.8
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "unassessed",
+          "findings": [
+            "No numerical calculations or equations were available to verify."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.2,
+          "status": "assessed",
+          "findings": [
+            "References not cited in the prose: 1.",
+            "21 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.2,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 87.36,
+        "ordinary_body_avg_span_pct": 89.72,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 1
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 9.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.0",
+              "category": "citation placement",
+              "severity": "major",
+              "message": "Citation [2, 3, 5] is attached to a statement about this report's own aims, synthesis, method or limitations, which no source can establish. Attach each citation to the sourced statement it supports, or remove it.",
+              "evidence": "The report further analyzes ecological and socioeconomic challenges linked to decades of intensive cereal-based monoculture, such as reduced crop diversity, groundwater depletion, and agrarian distress [2, 3]. Additionally, the seminar explores prospects for a second Green Revolution by reviewing emerging research on root architecture and crop tolerance to low-fertility soils [5]."
+            },
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications and Conclusion",
+              "block": "7.0",
+              "category": "heading-content mismatch",
+              "severity": "major",
+              "message": "Replace generic recommendations with a specific synthesis of the report's own findings on ecological costs and productivity gains.",
+              "evidence": "Section 7.0 consists of generic recommendations that do not synthesize the findings presented in Sections 5.0 or 6.0."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "redundancy",
+              "severity": "minor",
+              "message": "The summary of the report's purpose and trajectory is repetitive of the introduction and objectives sections.",
+              "evidence": "This seminar report has traced the dual trajectory of the Green Revolution in Punjab, examining how the initial adoption..."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Summary accurately reflects agricultural policies, HYV introduction, and subsequent socio-economic challenges.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report evaluates agricultural modernization and its outcomes. In response to food shortages and dependence on grain imports, agricultural policy focused on the introduction of high-yielding crop varieties [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This article provides a comprehensive, multi-dimensional analysis of India\u2019s Green Revolution (1966-present) across six analytical dimensions. Pre-Revolution context: India\u2019s 1965 foodgrain production at approximately 72 million tonnes; dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes; Bengal Famine 1943 (2-3 million deaths); global food security pessimism (Ehrlich 1968, The Population Bomb)."
+            },
+            {
+              "block": "1.0",
+              "claim": "This approach, particularly in regions such as Punjab, involved the use of semi-dwarf wheat and rice genotypes, increased chemical fertilizer application, expanded irrigation, and the establishment of minimum support price and procurement systems [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Technology package: HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice); chemical fertiliser (nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23); irrigation expansion (net irrigated area from 22.6 Mha 1950-51 to 68.2 Mha 2022-23); MSP and procurement system."
+            },
+            {
+              "block": "1.0",
+              "claim": "These strategies contributed to increased production levels and helped establish national self-sufficiency in wheat and rice [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Production gains: Foodgrain 72 MT (1964-65) to 291 MT (2022-23); wheat 11 MT (1965) to 108 MT (2022); rice 35 MT (1965) to 130 MT (2022); India from food importer to world\u2019s largest rice exporter (22 MT, 2022-23)."
+            },
+            {
+              "block": "1.1",
+              "claim": "The adoption of intensive cereal monoculture within a continuous wheat-rice cycle displaced traditional crop rotations, while reliance on expensive chemical inputs, mechanization, and irrigation increased cultivation costs, reduced profit margins, and contributed to farmer indebtedness [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on. Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds."
+            },
+            {
+              "block": "1.1",
+              "claim": "The report also examines potential future directions, including research on root-architectural traits aimed at improving crop productivity in infertile soils [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "We now need a second Green Revolution, to improve the yield of crops grown in infertile soils by farmers with little access to fertiliser, who represent the majority of third-world farmers. Just as the Green Revolution was based on crops responsive to high soil fertility, the second Green Revolution will be based on crops tolerant of low soil fertility."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear overview and a proposed experimental framework that remains explicitly identified as a proposal rather than a completed study.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Agricultural policy sought to increase productivity by introducing high-yielding dwarf wheat and rice genotypes to address food shortages [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice (Peter Jennings & Henry Beachell, 1966); CIMMYT Mexico semi-dwarf wheat (Borlaug)."
+            },
+            {
+              "block": "2.0",
+              "claim": "This transition improved national grain yields while simultaneously shifting the agrarian sector toward intensive cereal cultivation, a process associated with significant environmental and socio-economic challenges [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives and proposed protocol are clearly formulated, outlining variables and stratification methods appropriately.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "Comparative mean-difference testing can then assess whether specific root-architectural traits and regenerative modifications provide stable productivity across variable soil fertility regimes [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Genetic variation in these traits is associated with substantial yield gains in low-fertility soils, as illustrated by the case of phosphorus efficiency in bean and soybean. In breeding crops for low-fertility soils, selection for specific root traits through direct phenotypic evaluation or molecular markers is likely to be more productive than conventional field screening."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately covers historical actors, technological origins, and socioeconomic impacts with valid source citations.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "In 1965, domestic foodgrain production remained vulnerable, necessitating heavy reliance on US grain shipments under Public Law 480 [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes"
+            },
+            {
+              "block": "4.0",
+              "claim": "Key actors associated with this period include M.S. Swaminathan, Agriculture Minister C. Subramaniam, Lal Bahadur Shastri, and Norman Borlaug, alongside institutional efforts deploying high-yielding variety packages, chemical fertilizers, and expanded irrigation infrastructure [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Key actors: Norman Borlaug (Nobel Peace Prize 1970); M.S. Swaminathan; C. Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice... CIMMYT Mexico semi-dwarf wheat"
+            },
+            {
+              "block": "4.1",
+              "claim": "semi-dwarf wheat varieties, such as Kalyan Sona and Sonalika, and high-yielding rice varieties like IR-8, which were introduced through institutional partnerships [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice)"
+            },
+            {
+              "block": "4.2",
+              "claim": "The adoption of this technological package transformed national grain availability and enabled India to become a major grain exporter, including supplying significant volumes of rice globally [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "India from food importer to world\u2019s largest rice exporter (22 MT, 2022-23)"
+            },
+            {
+              "block": "4.2",
+              "claim": "Wheat and rice output expanded substantially above pre-Revolution baselines [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "wheat 11 MT (1965) to 108 MT (2022); rice 35 MT (1965) to 130 MT (2022)"
+            },
+            {
+              "block": "4.2",
+              "claim": "However, the predominance of cereal monoculture led to the abandonment of traditional crops such as pulses, mustard, and vegetables in primary production belts like Punjab [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section accurately synthesizes literature on the Green Revolution's benefits and limitations, with citations correctly mapped to supplied abstracts.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The integration of high-yielding variety crop packages into agricultural planning generated production gains across developing nations, shifting vulnerable economies from chronic food deficits toward grain self-sufficiency [3, 4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This article provides a comprehensive, multi-dimensional analysis of India\u2019s Green Revolution (1966-present) across six analytical dimensions."
+            },
+            {
+              "block": "5.0",
+              "claim": "The integration of high-yielding variety crop packages into agricultural planning generated production gains across developing nations, shifting vulnerable economies from chronic food deficits toward grain self-sufficiency [3, 4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "We find that HYVs increased yields by 44% between 1965 and 2010, with further gains coming through reallocation of inputs."
+            },
+            {
+              "block": "5.0",
+              "claim": "Empirical estimates indicate that high-yielding varieties increased crop yields by 44 percent between 1965 and 2010 [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "We find that HYVs increased yields by 44% between 1965 and 2010, with further gains coming through reallocation of inputs."
+            },
+            {
+              "block": "5.0",
+              "claim": "The deployment of dwarf wheat and rice genotypes responsive to chemical fertilisation, alongside the expansion of net irrigated area, underpinned these national gains [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice (Peter Jennings & Henry Beachell, 1966); CIMMYT Mexico semi-dwarf wheat (Borlaug)."
+            },
+            {
+              "block": "5.1",
+              "claim": "At the core of this technological transition were specific cereal varieties, notably Kalyan Sona and Sonalika wheat alongside IR-8 rice, which possessed the genetic capacity to withstand heavy applications of nitrogenous fertilisers without lodging [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice (Peter Jennings & Henry Beachell, 1966); CIMMYT Mexico semi-dwarf wheat (Borlaug)."
+            },
+            {
+              "block": "5.1",
+              "claim": "Nitrogenous fertiliser consumption increased significantly from the early 1950s to the 2020s, providing the soil nutrient loading required to sustain high-density grain production [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23"
+            },
+            {
+              "block": "5.1",
+              "claim": "Consequently, national foodgrain output expanded over the same period, driven by increases in wheat and rice production [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Foodgrain 72 MT (1964-65) to 291 MT (2022-23); wheat 11 MT (1965) to 108 MT (2022); rice 35 MT (1965) to 130 MT (2022)"
+            },
+            {
+              "block": "5.1",
+              "claim": "This massive surplus enabled India to transition from a famine-vulnerable food importer into a major global rice exporter [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "India from food importer to world\u2019s largest rice exporter (22 MT, 2022-23)."
+            },
+            {
+              "block": "5.1",
+              "claim": "By facilitating this unprecedented caloric accessibility, the state managed to address critical food availability concerns during a period of global post-war cereal trade volatility [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Pre-Revolution context: India\u2019s 1965 foodgrain production at approximately 72 million tonnes; dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes; Bengal Famine 1943 (2-3 million deaths); global food security pessimism (Ehrlich 1968, The Population Bomb)."
+            },
+            {
+              "block": "5.2",
+              "claim": "Regional data show that these achievements were focused in northwestern agricultural heartlands, with significant proportions of minimum support price wheat and rice procurement originating from Punjab and Haryana [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "80%+ of MSP wheat-rice procurement from Punjab-Haryana; Bihar, Eastern UP, North-East largely excluded"
+            },
+            {
+              "block": "5.2",
+              "claim": "The combined use of high-yielding variety seeds, chemical fertilizers, expanded irrigation, and procurement systems provided the basis for higher grain output [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Technology package: HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice); chemical fertiliser (nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23); irrigation expansion (net irrigated area from 22.6 Mha 1950-51 to 68.2 Mha 2022-23); MSP and procurement system."
+            },
+            {
+              "block": "5.2",
+              "claim": "Research by Gollin, Hansen, and Wingender (2021) suggests that a ten-year delay in this technological shift in developing nations would have reduced 2010 GDP per capita by 17 percent and increased the developing-world population by 223 million [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "A 10-year delay of the Green Revolution would in 2010 have cost 17% of GDP (gross domestic product) per capita and added 223 million people to the developing-world population."
+            },
+            {
+              "block": "5.0",
+              "claim": "The integration of high-yielding variety crop packages into agricultural planning generated production gains across developing nations, shifting vulnerable economies from chronic food deficits toward grain self-sufficiency [3, 4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "India\u2019s 1965 foodgrain production at approximately 72 million tonnes; dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes"
+            },
+            {
+              "block": "5.0",
+              "claim": "Empirical estimates indicate that high-yielding varieties increased crop yields by 44 percent between 1965 and 2010 [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "We find that HYVs increased yields by 44% between 1965 and 2010"
+            },
+            {
+              "block": "5.0",
+              "claim": "The deployment of dwarf wheat and rice genotypes responsive to chemical fertilisation, alongside the expansion of net irrigated area, underpinned these national gains [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Technology package: HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice); chemical fertiliser (nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23); irrigation expansion (net irrigated area from 22.6 Mha 1950-51 to 68.2 Mha 2022-23)"
+            },
+            {
+              "block": "5.0",
+              "claim": "Empirical estimates indicate that high-yielding varieties increased crop yields by 44 percent between 1965 and 2010 [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "We find that HYVs increased yields by 44% between 1965 and 2010"
+            },
+            {
+              "block": "5.2",
+              "claim": "Research by Gollin, Hansen, and Wingender (2021) suggests that a ten-year delay in this technological shift in developing nations would have reduced 2010 GDP per capita by 17 percent and increased the developing-world population by 223 million [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "A 10-year delay of the Green Revolution would in 2010 have cost 17% of GDP (gross domestic product) per capita and added 223 million people to the developing-world population."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Conclusion correctly encapsulates the productivity gains, ecological costs, and proposed management solutions for the Green Revolution.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "This seminar report has evaluated the agricultural modernization of Punjab, highlighting both the substantial productivity gains achieved through high-yielding cereal varieties and the severe ecological and socio-economic challenges that followed.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Synthesis correctly integrates plant breeding traits and reflects on source limitations without overstating empirical verification.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "Research into root architectural and physiological traits indicates that basal-root gravitropism enhances topsoil foraging for phosphorus, root hair length and density support the acquisition of immobile nutrients such as phosphorus and potassium, and root cortical aerenchyma formation reduces the metabolic costs of root growth and soil exploration [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Architectural traits that enhance topsoil foraging are important for acquisition of phosphorus from infertile soils. Genetic variation in the length and density of root hairs is important for the acquisition of immobile nutrients such as phosphorus and potassium. Genetic variation in root cortical aerenchyma formation and secondary development (\u2018root etiolation\u2019) are important in reducing the metabolic costs of root growth and soil exploration."
+            },
+            {
+              "block": "7.2",
+              "claim": "Selection for these traits in breeding programmes offers a pathway toward improved crop productivity in infertile soils with reduced reliance on chemical fertilisation [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "In breeding crops for low-fertility soils, selection for specific root traits through direct phenotypic evaluation or molecular markers is likely to be more productive than conventional field screening. Crop genotypes with greater yield in infertile soils will substantially improve the productivity and sustai"
+            },
+            {
+              "block": "7.2",
+              "claim": "Complementing policy reforms, the concept of a second Green Revolution focuses on breeding crop genotypes tolerant of low soil fertility for farmers with little access to fertiliser [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "We now need a second Green Revolution, to improve the yield of crops grown in infertile soils by farmers with little access to fertiliser, who represent the majority of third-world farmers. Just as the Green Revolution was based on crops responsive to high soil fertility, the second Green Revolution will be based on crops tolerant of low soil fertility."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Section 6 evaluates disadvantages of the Green Revolution accurately using supported citations.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "The post-modernization period has been marked by economic and environmental crises associated with vast cereal-based monocropping in a continuous wheat-rice cycle [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            },
+            {
+              "block": "6.0",
+              "claim": "In the Punjab-Haryana region, the groundwater table is estimated to be falling at 0.5 to 1 meter annually, with critical districts projected by the Central Ground Water Board to face groundwater exhaustion by 2039 [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Punjab-Haryana groundwater table falling 0.5-1m/year; projected zero groundwater in critical districts by 2039 (CGWB)"
+            },
+            {
+              "block": "6.0",
+              "claim": "This environmental stress is compounded by soil degradation and the loss of traditional rice varieties to standardized monoculture [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "100,000+ traditional rice varieties lost to monoculture."
+            },
+            {
+              "block": "6.0",
+              "claim": "The abandonment of multiple cropping\u2014including pulses, mustard, and vegetables\u2014has further characterized this agrarian transition [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "abandoning other crops like pulses, mustard, vegetables, and so on."
+            },
+            {
+              "block": "6.1",
+              "claim": "The increased cost of cultivation, necessitated by the constant need for expensive chemical inputs like pesticides and weedicides, has placed a heavy financial burden on small and marginal landholders [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds."
+            },
+            {
+              "block": "6.1",
+              "claim": "As production growth stagnated in the late 1990s, the resulting compression of profit margins forced many farmers into credit arrangements involving both formal banks and informal moneylenders, known locally as arhtiyas (commission agents in grain markets) [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money."
+            },
+            {
+              "block": "6.1",
+              "claim": "Studies have indicated significantly higher cancer incidences in these areas compared to national averages, with organochlorine residues detected in local groundwater and maternal milk supplies [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "4-7x higher cancer incidence vs national average (PGI Chandigarh studies); organochlorine pesticide residues in groundwater and breast milk (Greenpeace India 2009)."
+            },
+            {
+              "block": "6.2",
+              "claim": "Stagnation in production, rising input costs, reduced profit margins, and high debt levels have impacted farmers in regions such as Punjab [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s."
+            },
+            {
+              "block": "6.0",
+              "claim": "The post-modernization period has been marked by economic and environmental crises associated with vast cereal-based monocropping in a continuous wheat-rice cycle [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Green Revolution was India\u2019s first industrial agricultural revolution that replaced the traditional farming system completely. But the adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s... The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle)"
+            },
+            {
+              "block": "6.0",
+              "claim": "In the Punjab-Haryana region, the groundwater table is estimated to be falling at 0.5 to 1 meter annually, with critical districts projected by the Central Ground Water Board to face groundwater exhaustion by 2039 [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Ecological costs: Punjab-Haryana groundwater table falling 0.5-1m/year; projected zero groundwater in critical districts by 2039 (CGWB)"
+            },
+            {
+              "block": "6.0",
+              "claim": "The abandonment of multiple cropping\u2014including pulses, mustard, and vegetables\u2014has further characterized this agrarian transition [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Rajanna K (2026). Green Revolution in India's Five-Year Plans: Productivity Gains and Ecological Consequences.",
+          "url": "",
+          "metadataStatus": "unverified",
+          "evidenceScope": "none",
+          "passage": ""
+        },
+        "2": {
+          "title": "Green Revolution Revisited: The Contemporary Agrarian Situation in Punjab, India",
+          "authors": [
+            "Dutta"
+          ],
+          "year": 2012,
+          "doi": "10.1177/004908571204200205",
+          "url": "https://doi.org/10.1177/004908571204200205",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The Green Revolution was India\u2019s first industrial agricultural revolution that replaced the traditional farming system completely. But the adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s. The late 1990s witnessed an emergency of debt-driven suicides and rapid indebtedness that had taken hold of the countryside across the nation. Being the epicentre, the Green Revolution in Punjab did not sustain for a long time, as it started losing its charm and was followed by a series of \u2018crises\u2019, especially in its economy and environment. The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on. Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds. Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money. But due to repeated stagnation, the net output and subsequent profit margin reduced drastically. As a result, farmers could not repay the loan and eventually got entrapped into the vicious cycle of debt. On the other hand, after the liberalised economic policy of the government, the farmers received marginal importance and they could not cope up with the free and open market system. As a result, the incidence of indebtedness increased at an alarming rate. To get rid of indebtedness, many farmers across the state committed suicide. On the basis of empirical data, the present article will show the real picture of the contemporary agrarian situation in India\u2019s most-developed state, Punjab.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Is the Green Revolution India's Greatest Policy Success? What Six Decades of Evidence Reveal About What Was Gained, What Was Lost, and What Must Come Next",
+          "authors": [
+            "Narayan Rout"
+          ],
+          "year": 2026,
+          "doi": "10.5281/zenodo.21859269",
+          "url": "https://doi.org/10.5281/zenodo.21859269",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This article provides a comprehensive, multi-dimensional analysis of India\u2019s Green Revolution (1966-present) across six analytical dimensions. Pre-Revolution context: India\u2019s 1965 foodgrain production at approximately 72 million tonnes; dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes; Bengal Famine 1943 (2-3 million deaths); global food security pessimism (Ehrlich 1968, The Population Bomb). Key actors: Norman Borlaug (Nobel Peace Prize 1970); M.S. Swaminathan; C. Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice (Peter Jennings & Henry Beachell, 1966); CIMMYT Mexico semi-dwarf wheat (Borlaug). Production gains: Foodgrain 72 MT (1964-65) to 291 MT (2022-23); wheat 11 MT (1965) to 108 MT (2022); rice 35 MT (1965) to 130 MT (2022); India from food importer to world\u2019s largest rice exporter (22 MT, 2022-23). Technology package: HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice); chemical fertiliser (nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23); irrigation expansion (net irrigated area from 22.6 Mha 1950-51 to 68.2 Mha 2022-23); MSP and procurement system. Ecological costs: Punjab-Haryana groundwater table falling 0.5-1m/year; projected zero groundwater in critical districts by 2039 (CGWB); 14.3 Mha salt-affected soils; soil organic carbon decline from approximately 0.5% to 0.3% in Green Revolution districts; 100,000+ traditional rice varieties lost to monoculture. Human health costs: Punjab\u2019s cancer corridor (Malwa region \u2014 Bathinda, Faridkot, Mansa, Muktsar); 4-7x higher cancer incidence vs national average (PGI Chandigarh studies); organochlorine pesticide residues in groundwater and breast milk (Greenpeace India 2009). Socio-economic costs: 300,000+ farmer suicides 1995-2020 (NCRB); inter-regional disparity (80%+ of MSP wheat-rice procurement from Punjab-Haryana; Bihar, Eastern UP, North-East largely excluded); nutritional paradox (India food-secure but 35.5% children stunted, NFHS-5). Swaminathan Commission (2004-2006) recommendations; Evergreen Revolution framework; current reforms (PM-KISAN, PMKSY, Soil Health Cards, Zero Budget Natural Farming, India International Year of Millets 2023, regenerative agriculture transition).",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it. This source is a preprint. A national or official total yields to official statistics when they differ.",
+          "issues": []
+        },
+        "4": {
+          "title": "Two Blades of Grass: The Impact of the Green Revolution",
+          "authors": [
+            "Gollin",
+            "Hansen",
+            "Wingender"
+          ],
+          "year": 2021,
+          "doi": "10.1086/714444",
+          "url": "https://doi.org/10.1086/714444",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "We estimate the impact of the Green Revolution in the developing world by exploiting exogenous heterogeneity in the timing and extent of the benefits derived from high-yielding crop varieties (HYVs). We find that HYVs increased yields by 44% between 1965 and 2010, with further gains coming through reallocation of inputs. Higher yields increased income and reduced population growth. A 10-year delay of the Green Revolution would in 2010 have cost 17% of GDP (gross domestic product) per capita and added 223 million people to the developing-world population. The cumulative GDP loss over 45 years would have been US$83 trillion, corresponding to approximately one year of current global GDP.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "5": {
+          "title": "Roots of the Second Green Revolution",
+          "authors": [
+            "Lynch"
+          ],
+          "year": 2007,
+          "doi": "10.1071/bt06118",
+          "url": "https://doi.org/10.1071/bt06118",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The Green Revolution boosted crop yields in developing nations by introducing dwarf genotypes of wheat and rice capable of responding to fertilisation without lodging. We now need a second Green Revolution, to improve the yield of crops grown in infertile soils by farmers with little access to fertiliser, who represent the majority of third-world farmers. Just as the Green Revolution was based on crops responsive to high soil fertility, the second Green Revolution will be based on crops tolerant of low soil fertility. Substantial genetic variation in the productivity of crops in infertile soil has been known for over a century. In recent years we have developed a better understanding of the traits responsible for this variation. Root architecture is critically important by determining soil exploration and therefore nutrient acquisition. Architectural traits under genetic control include basal-root gravitropism, adventitious-root formation and lateral branching. Architectural traits that enhance topsoil foraging are important for acquisition of phosphorus from infertile soils. Genetic variation in the length and density of root hairs is important for the acquisition of immobile nutrients such as phosphorus and potassium. Genetic variation in root cortical aerenchyma formation and secondary development (\u2018root etiolation\u2019) are important in reducing the metabolic costs of root growth and soil exploration. Genetic variation in rhizosphere modification through the efflux of protons, organic acids and enzymes is important for the mobilisation of nutrients such as phosphorus and transition metals, and the avoidance of aluminum toxicity. Manipulation of ion transporters may be useful for improving the acquisition of nitrate and for enhancing salt tolerance. With the noteworthy exceptions of rhizosphere modification and ion transporters, most of these traits are under complex genetic control. Genetic variation in these traits is associated with substantial yield gains in low-fertility soils, as illustrated by the case of phosphorus efficiency in bean and soybean. In breeding crops for low-fertility soils, selection for specific root traits through direct phenotypic evaluation or molecular markers is likely to be more productive than conventional field screening. Crop genotypes with greater yield in infertile soils will substantially improve the productivity and sustai",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "d020da2f0fb2dcc36f212374312230f7a307d2f7cfa73de99905a4b678856ae5",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h03-green-revolution-classic.docx",
+    "sha256": "5e23497b9c04769faf71db990067f909c36fb584388f5de20a3bd8e300503ab2",
+    "bookmarks": 10,
+    "links": 4
+  },
+  "h03-green-revolution-original": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [
+      "Reference(s) [1] are never cited in the text."
+    ],
+    "fill": {
+      "2": 92.6,
+      "3": 86.3,
+      "4": 92.2,
+      "5": 86.0,
+      "6": 92.2,
+      "7": 86.0,
+      "8": 91.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 87.79,
+        "band_coverage_pct": 37.4,
+        "largest_internal_gap_pt": 140.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.6,
+        "band_coverage_pct": 72.05,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 86.28,
+        "band_coverage_pct": 60.71,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.19,
+        "band_coverage_pct": 54.79,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 86.02,
+        "band_coverage_pct": 48.22,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 92.19,
+        "band_coverage_pct": 54.79,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 86.02,
+        "band_coverage_pct": 48.22,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.02,
+        "band_coverage_pct": 53.42,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.19,
+        "band_coverage_pct": 2.19,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 42.79,
+        "largest_internal_gap_pt": 217.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "unassessed",
+          "findings": [
+            "No numerical calculations or equations were available to verify."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.2,
+          "status": "assessed",
+          "findings": [
+            "References not cited in the prose: 1.",
+            "21 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.2,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 86.02,
+        "ordinary_body_avg_span_pct": 89.22,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 29.1,
+        "errors": 0,
+        "warnings": 1
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 9.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.0",
+              "category": "citation placement",
+              "severity": "major",
+              "message": "Citation [2, 3, 5] is attached to a statement about this report's own aims, synthesis, method or limitations, which no source can establish. Attach each citation to the sourced statement it supports, or remove it.",
+              "evidence": "The report further analyzes ecological and socioeconomic challenges linked to decades of intensive cereal-based monoculture, such as reduced crop diversity, groundwater depletion, and agrarian distress [2, 3]. Additionally, the seminar explores prospects for a second Green Revolution by reviewing emerging research on root architecture and crop tolerance to low-fertility soils [5]."
+            },
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications and Conclusion",
+              "block": "7.0",
+              "category": "heading-content mismatch",
+              "severity": "major",
+              "message": "Replace generic recommendations with a specific synthesis of the report's own findings on ecological costs and productivity gains.",
+              "evidence": "Section 7.0 consists of generic recommendations that do not synthesize the findings presented in Sections 5.0 or 6.0."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "redundancy",
+              "severity": "minor",
+              "message": "The summary of the report's purpose and trajectory is repetitive of the introduction and objectives sections.",
+              "evidence": "This seminar report has traced the dual trajectory of the Green Revolution in Punjab, examining how the initial adoption..."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Summary accurately reflects agricultural policies, HYV introduction, and subsequent socio-economic challenges.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report evaluates agricultural modernization and its outcomes. In response to food shortages and dependence on grain imports, agricultural policy focused on the introduction of high-yielding crop varieties [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This article provides a comprehensive, multi-dimensional analysis of India\u2019s Green Revolution (1966-present) across six analytical dimensions. Pre-Revolution context: India\u2019s 1965 foodgrain production at approximately 72 million tonnes; dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes; Bengal Famine 1943 (2-3 million deaths); global food security pessimism (Ehrlich 1968, The Population Bomb)."
+            },
+            {
+              "block": "1.0",
+              "claim": "This approach, particularly in regions such as Punjab, involved the use of semi-dwarf wheat and rice genotypes, increased chemical fertilizer application, expanded irrigation, and the establishment of minimum support price and procurement systems [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Technology package: HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice); chemical fertiliser (nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23); irrigation expansion (net irrigated area from 22.6 Mha 1950-51 to 68.2 Mha 2022-23); MSP and procurement system."
+            },
+            {
+              "block": "1.0",
+              "claim": "These strategies contributed to increased production levels and helped establish national self-sufficiency in wheat and rice [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Production gains: Foodgrain 72 MT (1964-65) to 291 MT (2022-23); wheat 11 MT (1965) to 108 MT (2022); rice 35 MT (1965) to 130 MT (2022); India from food importer to world\u2019s largest rice exporter (22 MT, 2022-23)."
+            },
+            {
+              "block": "1.1",
+              "claim": "The adoption of intensive cereal monoculture within a continuous wheat-rice cycle displaced traditional crop rotations, while reliance on expensive chemical inputs, mechanization, and irrigation increased cultivation costs, reduced profit margins, and contributed to farmer indebtedness [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on. Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds."
+            },
+            {
+              "block": "1.1",
+              "claim": "The report also examines potential future directions, including research on root-architectural traits aimed at improving crop productivity in infertile soils [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "We now need a second Green Revolution, to improve the yield of crops grown in infertile soils by farmers with little access to fertiliser, who represent the majority of third-world farmers. Just as the Green Revolution was based on crops responsive to high soil fertility, the second Green Revolution will be based on crops tolerant of low soil fertility."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear overview and a proposed experimental framework that remains explicitly identified as a proposal rather than a completed study.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Agricultural policy sought to increase productivity by introducing high-yielding dwarf wheat and rice genotypes to address food shortages [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice (Peter Jennings & Henry Beachell, 1966); CIMMYT Mexico semi-dwarf wheat (Borlaug)."
+            },
+            {
+              "block": "2.0",
+              "claim": "This transition improved national grain yields while simultaneously shifting the agrarian sector toward intensive cereal cultivation, a process associated with significant environmental and socio-economic challenges [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives and proposed protocol are clearly formulated, outlining variables and stratification methods appropriately.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "Comparative mean-difference testing can then assess whether specific root-architectural traits and regenerative modifications provide stable productivity across variable soil fertility regimes [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Genetic variation in these traits is associated with substantial yield gains in low-fertility soils, as illustrated by the case of phosphorus efficiency in bean and soybean. In breeding crops for low-fertility soils, selection for specific root traits through direct phenotypic evaluation or molecular markers is likely to be more productive than conventional field screening."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately covers historical actors, technological origins, and socioeconomic impacts with valid source citations.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "In 1965, domestic foodgrain production remained vulnerable, necessitating heavy reliance on US grain shipments under Public Law 480 [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes"
+            },
+            {
+              "block": "4.0",
+              "claim": "Key actors associated with this period include M.S. Swaminathan, Agriculture Minister C. Subramaniam, Lal Bahadur Shastri, and Norman Borlaug, alongside institutional efforts deploying high-yielding variety packages, chemical fertilizers, and expanded irrigation infrastructure [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Key actors: Norman Borlaug (Nobel Peace Prize 1970); M.S. Swaminathan; C. Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice... CIMMYT Mexico semi-dwarf wheat"
+            },
+            {
+              "block": "4.1",
+              "claim": "semi-dwarf wheat varieties, such as Kalyan Sona and Sonalika, and high-yielding rice varieties like IR-8, which were introduced through institutional partnerships [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice)"
+            },
+            {
+              "block": "4.2",
+              "claim": "The adoption of this technological package transformed national grain availability and enabled India to become a major grain exporter, including supplying significant volumes of rice globally [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "India from food importer to world\u2019s largest rice exporter (22 MT, 2022-23)"
+            },
+            {
+              "block": "4.2",
+              "claim": "Wheat and rice output expanded substantially above pre-Revolution baselines [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "wheat 11 MT (1965) to 108 MT (2022); rice 35 MT (1965) to 130 MT (2022)"
+            },
+            {
+              "block": "4.2",
+              "claim": "However, the predominance of cereal monoculture led to the abandonment of traditional crops such as pulses, mustard, and vegetables in primary production belts like Punjab [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section accurately synthesizes literature on the Green Revolution's benefits and limitations, with citations correctly mapped to supplied abstracts.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The integration of high-yielding variety crop packages into agricultural planning generated production gains across developing nations, shifting vulnerable economies from chronic food deficits toward grain self-sufficiency [3, 4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This article provides a comprehensive, multi-dimensional analysis of India\u2019s Green Revolution (1966-present) across six analytical dimensions."
+            },
+            {
+              "block": "5.0",
+              "claim": "The integration of high-yielding variety crop packages into agricultural planning generated production gains across developing nations, shifting vulnerable economies from chronic food deficits toward grain self-sufficiency [3, 4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "We find that HYVs increased yields by 44% between 1965 and 2010, with further gains coming through reallocation of inputs."
+            },
+            {
+              "block": "5.0",
+              "claim": "Empirical estimates indicate that high-yielding varieties increased crop yields by 44 percent between 1965 and 2010 [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "We find that HYVs increased yields by 44% between 1965 and 2010, with further gains coming through reallocation of inputs."
+            },
+            {
+              "block": "5.0",
+              "claim": "The deployment of dwarf wheat and rice genotypes responsive to chemical fertilisation, alongside the expansion of net irrigated area, underpinned these national gains [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice (Peter Jennings & Henry Beachell, 1966); CIMMYT Mexico semi-dwarf wheat (Borlaug)."
+            },
+            {
+              "block": "5.1",
+              "claim": "At the core of this technological transition were specific cereal varieties, notably Kalyan Sona and Sonalika wheat alongside IR-8 rice, which possessed the genetic capacity to withstand heavy applications of nitrogenous fertilisers without lodging [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice (Peter Jennings & Henry Beachell, 1966); CIMMYT Mexico semi-dwarf wheat (Borlaug)."
+            },
+            {
+              "block": "5.1",
+              "claim": "Nitrogenous fertiliser consumption increased significantly from the early 1950s to the 2020s, providing the soil nutrient loading required to sustain high-density grain production [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23"
+            },
+            {
+              "block": "5.1",
+              "claim": "Consequently, national foodgrain output expanded over the same period, driven by increases in wheat and rice production [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Foodgrain 72 MT (1964-65) to 291 MT (2022-23); wheat 11 MT (1965) to 108 MT (2022); rice 35 MT (1965) to 130 MT (2022)"
+            },
+            {
+              "block": "5.1",
+              "claim": "This massive surplus enabled India to transition from a famine-vulnerable food importer into a major global rice exporter [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "India from food importer to world\u2019s largest rice exporter (22 MT, 2022-23)."
+            },
+            {
+              "block": "5.1",
+              "claim": "By facilitating this unprecedented caloric accessibility, the state managed to address critical food availability concerns during a period of global post-war cereal trade volatility [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Pre-Revolution context: India\u2019s 1965 foodgrain production at approximately 72 million tonnes; dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes; Bengal Famine 1943 (2-3 million deaths); global food security pessimism (Ehrlich 1968, The Population Bomb)."
+            },
+            {
+              "block": "5.2",
+              "claim": "Regional data show that these achievements were focused in northwestern agricultural heartlands, with significant proportions of minimum support price wheat and rice procurement originating from Punjab and Haryana [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "80%+ of MSP wheat-rice procurement from Punjab-Haryana; Bihar, Eastern UP, North-East largely excluded"
+            },
+            {
+              "block": "5.2",
+              "claim": "The combined use of high-yielding variety seeds, chemical fertilizers, expanded irrigation, and procurement systems provided the basis for higher grain output [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Technology package: HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice); chemical fertiliser (nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23); irrigation expansion (net irrigated area from 22.6 Mha 1950-51 to 68.2 Mha 2022-23); MSP and procurement system."
+            },
+            {
+              "block": "5.2",
+              "claim": "Research by Gollin, Hansen, and Wingender (2021) suggests that a ten-year delay in this technological shift in developing nations would have reduced 2010 GDP per capita by 17 percent and increased the developing-world population by 223 million [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "A 10-year delay of the Green Revolution would in 2010 have cost 17% of GDP (gross domestic product) per capita and added 223 million people to the developing-world population."
+            },
+            {
+              "block": "5.0",
+              "claim": "The integration of high-yielding variety crop packages into agricultural planning generated production gains across developing nations, shifting vulnerable economies from chronic food deficits toward grain self-sufficiency [3, 4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "India\u2019s 1965 foodgrain production at approximately 72 million tonnes; dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes"
+            },
+            {
+              "block": "5.0",
+              "claim": "Empirical estimates indicate that high-yielding varieties increased crop yields by 44 percent between 1965 and 2010 [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "We find that HYVs increased yields by 44% between 1965 and 2010"
+            },
+            {
+              "block": "5.0",
+              "claim": "The deployment of dwarf wheat and rice genotypes responsive to chemical fertilisation, alongside the expansion of net irrigated area, underpinned these national gains [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Technology package: HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice); chemical fertiliser (nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23); irrigation expansion (net irrigated area from 22.6 Mha 1950-51 to 68.2 Mha 2022-23)"
+            },
+            {
+              "block": "5.0",
+              "claim": "Empirical estimates indicate that high-yielding varieties increased crop yields by 44 percent between 1965 and 2010 [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "We find that HYVs increased yields by 44% between 1965 and 2010"
+            },
+            {
+              "block": "5.2",
+              "claim": "Research by Gollin, Hansen, and Wingender (2021) suggests that a ten-year delay in this technological shift in developing nations would have reduced 2010 GDP per capita by 17 percent and increased the developing-world population by 223 million [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "A 10-year delay of the Green Revolution would in 2010 have cost 17% of GDP (gross domestic product) per capita and added 223 million people to the developing-world population."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Conclusion correctly encapsulates the productivity gains, ecological costs, and proposed management solutions for the Green Revolution.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "This seminar report has evaluated the agricultural modernization of Punjab, highlighting both the substantial productivity gains achieved through high-yielding cereal varieties and the severe ecological and socio-economic challenges that followed.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Synthesis correctly integrates plant breeding traits and reflects on source limitations without overstating empirical verification.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "Research into root architectural and physiological traits indicates that basal-root gravitropism enhances topsoil foraging for phosphorus, root hair length and density support the acquisition of immobile nutrients such as phosphorus and potassium, and root cortical aerenchyma formation reduces the metabolic costs of root growth and soil exploration [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Architectural traits that enhance topsoil foraging are important for acquisition of phosphorus from infertile soils. Genetic variation in the length and density of root hairs is important for the acquisition of immobile nutrients such as phosphorus and potassium. Genetic variation in root cortical aerenchyma formation and secondary development (\u2018root etiolation\u2019) are important in reducing the metabolic costs of root growth and soil exploration."
+            },
+            {
+              "block": "7.2",
+              "claim": "Selection for these traits in breeding programmes offers a pathway toward improved crop productivity in infertile soils with reduced reliance on chemical fertilisation [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "In breeding crops for low-fertility soils, selection for specific root traits through direct phenotypic evaluation or molecular markers is likely to be more productive than conventional field screening. Crop genotypes with greater yield in infertile soils will substantially improve the productivity and sustai"
+            },
+            {
+              "block": "7.2",
+              "claim": "Complementing policy reforms, the concept of a second Green Revolution focuses on breeding crop genotypes tolerant of low soil fertility for farmers with little access to fertiliser [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "We now need a second Green Revolution, to improve the yield of crops grown in infertile soils by farmers with little access to fertiliser, who represent the majority of third-world farmers. Just as the Green Revolution was based on crops responsive to high soil fertility, the second Green Revolution will be based on crops tolerant of low soil fertility."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Section 6 evaluates disadvantages of the Green Revolution accurately using supported citations.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "The post-modernization period has been marked by economic and environmental crises associated with vast cereal-based monocropping in a continuous wheat-rice cycle [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            },
+            {
+              "block": "6.0",
+              "claim": "In the Punjab-Haryana region, the groundwater table is estimated to be falling at 0.5 to 1 meter annually, with critical districts projected by the Central Ground Water Board to face groundwater exhaustion by 2039 [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Punjab-Haryana groundwater table falling 0.5-1m/year; projected zero groundwater in critical districts by 2039 (CGWB)"
+            },
+            {
+              "block": "6.0",
+              "claim": "This environmental stress is compounded by soil degradation and the loss of traditional rice varieties to standardized monoculture [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "100,000+ traditional rice varieties lost to monoculture."
+            },
+            {
+              "block": "6.0",
+              "claim": "The abandonment of multiple cropping\u2014including pulses, mustard, and vegetables\u2014has further characterized this agrarian transition [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "abandoning other crops like pulses, mustard, vegetables, and so on."
+            },
+            {
+              "block": "6.1",
+              "claim": "The increased cost of cultivation, necessitated by the constant need for expensive chemical inputs like pesticides and weedicides, has placed a heavy financial burden on small and marginal landholders [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds."
+            },
+            {
+              "block": "6.1",
+              "claim": "As production growth stagnated in the late 1990s, the resulting compression of profit margins forced many farmers into credit arrangements involving both formal banks and informal moneylenders, known locally as arhtiyas (commission agents in grain markets) [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money."
+            },
+            {
+              "block": "6.1",
+              "claim": "Studies have indicated significantly higher cancer incidences in these areas compared to national averages, with organochlorine residues detected in local groundwater and maternal milk supplies [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "4-7x higher cancer incidence vs national average (PGI Chandigarh studies); organochlorine pesticide residues in groundwater and breast milk (Greenpeace India 2009)."
+            },
+            {
+              "block": "6.2",
+              "claim": "Stagnation in production, rising input costs, reduced profit margins, and high debt levels have impacted farmers in regions such as Punjab [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s."
+            },
+            {
+              "block": "6.0",
+              "claim": "The post-modernization period has been marked by economic and environmental crises associated with vast cereal-based monocropping in a continuous wheat-rice cycle [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Green Revolution was India\u2019s first industrial agricultural revolution that replaced the traditional farming system completely. But the adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s... The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle)"
+            },
+            {
+              "block": "6.0",
+              "claim": "In the Punjab-Haryana region, the groundwater table is estimated to be falling at 0.5 to 1 meter annually, with critical districts projected by the Central Ground Water Board to face groundwater exhaustion by 2039 [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Ecological costs: Punjab-Haryana groundwater table falling 0.5-1m/year; projected zero groundwater in critical districts by 2039 (CGWB)"
+            },
+            {
+              "block": "6.0",
+              "claim": "The abandonment of multiple cropping\u2014including pulses, mustard, and vegetables\u2014has further characterized this agrarian transition [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Rajanna K (2026). Green Revolution in India's Five-Year Plans: Productivity Gains and Ecological Consequences.",
+          "url": "",
+          "metadataStatus": "unverified",
+          "evidenceScope": "none",
+          "passage": ""
+        },
+        "2": {
+          "title": "Green Revolution Revisited: The Contemporary Agrarian Situation in Punjab, India",
+          "authors": [
+            "Dutta"
+          ],
+          "year": 2012,
+          "doi": "10.1177/004908571204200205",
+          "url": "https://doi.org/10.1177/004908571204200205",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The Green Revolution was India\u2019s first industrial agricultural revolution that replaced the traditional farming system completely. But the adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s. The late 1990s witnessed an emergency of debt-driven suicides and rapid indebtedness that had taken hold of the countryside across the nation. Being the epicentre, the Green Revolution in Punjab did not sustain for a long time, as it started losing its charm and was followed by a series of \u2018crises\u2019, especially in its economy and environment. The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on. Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds. Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money. But due to repeated stagnation, the net output and subsequent profit margin reduced drastically. As a result, farmers could not repay the loan and eventually got entrapped into the vicious cycle of debt. On the other hand, after the liberalised economic policy of the government, the farmers received marginal importance and they could not cope up with the free and open market system. As a result, the incidence of indebtedness increased at an alarming rate. To get rid of indebtedness, many farmers across the state committed suicide. On the basis of empirical data, the present article will show the real picture of the contemporary agrarian situation in India\u2019s most-developed state, Punjab.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Is the Green Revolution India's Greatest Policy Success? What Six Decades of Evidence Reveal About What Was Gained, What Was Lost, and What Must Come Next",
+          "authors": [
+            "Narayan Rout"
+          ],
+          "year": 2026,
+          "doi": "10.5281/zenodo.21859269",
+          "url": "https://doi.org/10.5281/zenodo.21859269",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This article provides a comprehensive, multi-dimensional analysis of India\u2019s Green Revolution (1966-present) across six analytical dimensions. Pre-Revolution context: India\u2019s 1965 foodgrain production at approximately 72 million tonnes; dependence on PL-480 (Public Law 480) US grain imports of approximately 10 million tonnes; Bengal Famine 1943 (2-3 million deaths); global food security pessimism (Ehrlich 1968, The Population Bomb). Key actors: Norman Borlaug (Nobel Peace Prize 1970); M.S. Swaminathan; C. Subramaniam (Agriculture Minister); Lal Bahadur Shastri; International Rice Research Institute (IRRI) IR-8 miracle rice (Peter Jennings & Henry Beachell, 1966); CIMMYT Mexico semi-dwarf wheat (Borlaug). Production gains: Foodgrain 72 MT (1964-65) to 291 MT (2022-23); wheat 11 MT (1965) to 108 MT (2022); rice 35 MT (1965) to 130 MT (2022); India from food importer to world\u2019s largest rice exporter (22 MT, 2022-23). Technology package: HYV seeds (Kalyan Sona, Sonalika wheat; IR-8, IR-36 rice); chemical fertiliser (nitrogenous fertiliser consumption from 0.07 MT 1951-52 to 17.5 MT 2022-23); irrigation expansion (net irrigated area from 22.6 Mha 1950-51 to 68.2 Mha 2022-23); MSP and procurement system. Ecological costs: Punjab-Haryana groundwater table falling 0.5-1m/year; projected zero groundwater in critical districts by 2039 (CGWB); 14.3 Mha salt-affected soils; soil organic carbon decline from approximately 0.5% to 0.3% in Green Revolution districts; 100,000+ traditional rice varieties lost to monoculture. Human health costs: Punjab\u2019s cancer corridor (Malwa region \u2014 Bathinda, Faridkot, Mansa, Muktsar); 4-7x higher cancer incidence vs national average (PGI Chandigarh studies); organochlorine pesticide residues in groundwater and breast milk (Greenpeace India 2009). Socio-economic costs: 300,000+ farmer suicides 1995-2020 (NCRB); inter-regional disparity (80%+ of MSP wheat-rice procurement from Punjab-Haryana; Bihar, Eastern UP, North-East largely excluded); nutritional paradox (India food-secure but 35.5% children stunted, NFHS-5). Swaminathan Commission (2004-2006) recommendations; Evergreen Revolution framework; current reforms (PM-KISAN, PMKSY, Soil Health Cards, Zero Budget Natural Farming, India International Year of Millets 2023, regenerative agriculture transition).",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it. This source is a preprint. A national or official total yields to official statistics when they differ.",
+          "issues": []
+        },
+        "4": {
+          "title": "Two Blades of Grass: The Impact of the Green Revolution",
+          "authors": [
+            "Gollin",
+            "Hansen",
+            "Wingender"
+          ],
+          "year": 2021,
+          "doi": "10.1086/714444",
+          "url": "https://doi.org/10.1086/714444",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "We estimate the impact of the Green Revolution in the developing world by exploiting exogenous heterogeneity in the timing and extent of the benefits derived from high-yielding crop varieties (HYVs). We find that HYVs increased yields by 44% between 1965 and 2010, with further gains coming through reallocation of inputs. Higher yields increased income and reduced population growth. A 10-year delay of the Green Revolution would in 2010 have cost 17% of GDP (gross domestic product) per capita and added 223 million people to the developing-world population. The cumulative GDP loss over 45 years would have been US$83 trillion, corresponding to approximately one year of current global GDP.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "5": {
+          "title": "Roots of the Second Green Revolution",
+          "authors": [
+            "Lynch"
+          ],
+          "year": 2007,
+          "doi": "10.1071/bt06118",
+          "url": "https://doi.org/10.1071/bt06118",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The Green Revolution boosted crop yields in developing nations by introducing dwarf genotypes of wheat and rice capable of responding to fertilisation without lodging. We now need a second Green Revolution, to improve the yield of crops grown in infertile soils by farmers with little access to fertiliser, who represent the majority of third-world farmers. Just as the Green Revolution was based on crops responsive to high soil fertility, the second Green Revolution will be based on crops tolerant of low soil fertility. Substantial genetic variation in the productivity of crops in infertile soil has been known for over a century. In recent years we have developed a better understanding of the traits responsible for this variation. Root architecture is critically important by determining soil exploration and therefore nutrient acquisition. Architectural traits under genetic control include basal-root gravitropism, adventitious-root formation and lateral branching. Architectural traits that enhance topsoil foraging are important for acquisition of phosphorus from infertile soils. Genetic variation in the length and density of root hairs is important for the acquisition of immobile nutrients such as phosphorus and potassium. Genetic variation in root cortical aerenchyma formation and secondary development (\u2018root etiolation\u2019) are important in reducing the metabolic costs of root growth and soil exploration. Genetic variation in rhizosphere modification through the efflux of protons, organic acids and enzymes is important for the mobilisation of nutrients such as phosphorus and transition metals, and the avoidance of aluminum toxicity. Manipulation of ion transporters may be useful for improving the acquisition of nitrate and for enhancing salt tolerance. With the noteworthy exceptions of rhizosphere modification and ion transporters, most of these traits are under complex genetic control. Genetic variation in these traits is associated with substantial yield gains in low-fertility soils, as illustrated by the case of phosphorus efficiency in bean and soybean. In breeding crops for low-fertility soils, selection for specific root traits through direct phenotypic evaluation or molecular markers is likely to be more productive than conventional field screening. Crop genotypes with greater yield in infertile soils will substantially improve the productivity and sustai",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "d020da2f0fb2dcc36f212374312230f7a307d2f7cfa73de99905a4b678856ae5",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h03-green-revolution-original.docx",
+    "sha256": "a5e3b96b82e383b8afeddfce3433310769c2d700d2879036f7f845073bfd0188",
+    "bookmarks": 10,
+    "links": 4
+  }
+}

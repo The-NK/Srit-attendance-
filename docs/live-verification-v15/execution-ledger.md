@@ -312,3 +312,12 @@ Low-fill pages (below 85%) in the final exports:
 | b15 page 6 | 85.0 | 84.4 | 91.7 | One text serves three styles: lifting Classic to the 89% aim overfills Original past 95% | `64a3335` targets 86% (1.019× needed, 1.036× allowed); not re-exported |
 | h07 page 10 (run64) | 88.0 | 84.8 | 83.5 | The polish asked for 269–273 words from 253 and the model returned 390 and 316, both rejected | `7a45f98`: offline, the same page then gained 13 words and was accepted; not re-exported |
 | h05 last body page | 84.0 | 83.4 | 82.1 | The final body page is exempt from the fill gate by design (the report ends where its content ends) | Exempt |
+
+## Pause — 28 Dec 19:08 (milestone 36)
+
+No live generation is running. The release is not accepted. Application head before the pause note: `53b4440`.
+
+- h03 run93 on `e63413d` exported 10 pages and is not accepted. h03 run94 on `53b4440` resumed the checkpoint and failed HTTP 503 with 2 saved findings on page 2. The checkpoint is `C:\tmp\srit-v15\checkpoints\h03-green-revolution.json`.
+- h01 remains the run75 export and is not accepted. b15 and h07 remain the run66 exports.
+- CI on `53b4440`: `reports` succeeded; Ubuntu and Windows tests each failed 3 quote-support tests (1075 passed, 3 failed, 63 subtests passed).
+- The run94 h03 checkpoint gzip is 187,126,292 bytes and was not committed. Resume from the VM checkpoint file.

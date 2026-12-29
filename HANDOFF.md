@@ -2,6 +2,81 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Do not merge or deploy until the user approves.
 
+## Milestone 36 — paused at a safe checkpoint (2026-12-28 evening)
+
+Work is paused. No live generation, no automatic retry, and no background render is running. Nothing has been merged or deployed, and `main` is untouched. The release is not accepted.
+
+### Latest commit
+
+- Application and test head before this handoff note: `53b4440` (`Keep a refreshed reference linked to its ledger passage and require official passages for board figures`) on `cursor/student-tools-reliability-895f`.
+- That commit is pushed. The branch head after this note is the commit that adds milestone 36.
+- `53b4440` keeps the ledger URL when an initial-only author is refreshed, restores a missing reference URL on resume, matches a saved reference to its ledger passage when the printable line lost the URL, and rejects a measured figure attributed to a named board, bureau, authority, or commission unless a cited official passage states that figure. Regression tests: canal seepage (URL and passage restored) and a River Basin Authority reservoir drawdown.
+- Local targeted pytest on `53b4440`: 57 passed (`tests/test_v15_saved_research_width.py`, `tests/test_v15_statistic_check.py`, `tests/test_v15_missing_quote.py`, `tests/test_v15_named_citation.py`). That suite is not release acceptance. A full local pytest was not re-run for this pause.
+- CI on `53b4440`: `reports` succeeded. Ubuntu tests and Windows tests each failed the same 3 tests: 1075 passed, 3 failed, 63 subtests passed. The failures are `test_review_retry_uses_indexed_report_statements`, `test_grouped_review_citations_check_each_source`, and `test_inferred_published_claim_still_needs_a_supporting_quote`. Each expects an unsupported reviewer quote to fail, and the current review returns pass. The same 3 failures were already present on `e63413d` (1073 passed, 3 failed, 63 subtests passed). The last successful CI run on this branch is `0e1be2a`.
+
+### Runtime secrets and keys
+
+Values are not written here.
+
+- `GEMINI_API_KEY` and `GEMINI_API_KEY_1` through `GEMINI_API_KEY_12` are present. Each value is length 53. SHA-256 prefixes: `044cc0f0`, `5ee8d98a`, `05680534`, `c5f4a248`, `21841c72`, `5b17f241`, `e2dd7393`, `686771b9`, `09161122`, `dcc3aa10`, `3783a7f1`, `54840101`, `72313d9e`. `GEMINI_API_KEY_13` and higher are absent.
+- During run94, `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite` returned HTTP 200. `gemini-helium` and `gemini-3.8-flash` returned some HTTP 200 responses and some timeouts. `gemini-3-flash-preview` returned daily quota errors. `gemini-2.5-flash` returned 404. Not every serving key is exhausted.
+- The verification signing secret is present (64 bytes) at `C:\cursor\stores\self\srit-v15\verification-session-secret` and at `C:\cursor\stores\user\srit-v15\verification-session-secret`. It is not in git. Secret scan of `docs/live-verification-v15/pause-2026-12-28-evening/`: 6 files, no key or signing-secret value.
+
+### Checkpoints and evidence
+
+- Live checkpoints remain in `C:\tmp\srit-v15\checkpoints`. h03 was rewritten by run94 at 19:08 on 2026-12-28 and is 274,760,457 bytes. The other 15 checkpoint files were not rewritten in this continuation.
+- The gzip archive of that h03 checkpoint is 187,126,292 bytes, above GitHub's 100 MB file limit, so it was not committed. `docs/live-verification-v15/checkpoints/h03-green-revolution.json.gz` is still the earlier milestone 35 archive (99,377,368 bytes). Resume on this VM from `C:\tmp\srit-v15\checkpoints\h03-green-revolution.json`. Do not replace that file with the older gzip.
+- Small run records: `docs/live-verification-v15/pause-2026-12-28-evening/`.
+- Full run93 PDFs remain under `C:\tmp\srit-v15\run93`. run75 h01 PDFs remain under `C:\tmp\srit-v15\run75`.
+
+### Latest live results
+
+Automated export success is not acceptance. Do not report 46/48 as the present result.
+
+| Case | Latest live result | Accepted |
+| --- | --- | --- |
+| h03 | run93 on `e63413d` exported 10 pages in all three styles: the 9-page seminar plus 1 exhibit page. Reference [1] prints `Rajanna K (2026)` and is never cited. The printed reference omitted the DOI. The cover prints CAD / Computer Science and Engineering (AI&DS); the case course is History, and the harness left the synthetic default branch because History is not in the live course map. Modern body fill: page 2 91.58, page 3 88.21, page 4 91.93, page 5 87.96, page 6 91.93, page 7 87.96, page 8 90.75. Classic fill includes 87.6, 87.4 and 87.4. Original fill includes 86.3, 86.0 and 86.0. The export still states dated claims without a retrieved official passage, including 1965 foodgrain stagnation, India as a major exporter, groundwater falling 0.5 to 1 meter a year with exhaustion by 2039, and elevated Malwa cancer rates. Pages 3 and 4 propose an experimental field-monitoring protocol that the seminar did not carry out. run94 on `53b4440` resumed 1438 stages and failed HTTP 503. The saved draft has 2 blocking findings on page 2: citation [1] is attached to a statement about the report's own aims, and "making India a major agricultural exporter" is not established by the cited passages. The saved draft still contains the 0.5 to 1 meter and 2039 groundwater sentence, cited to [3], the exporter claims, and the proposed field protocol. Reference [1] in that saved draft again includes `https://doi.org/10.37648/ijrssh.v16i01.014`. | No |
+| h01 | Latest export remains run75. It has not been re-exported on `53b4440`. The earlier audit defects are still open on that export: CAD cover for a Civil Engineering course, duplicated unit rows, `FLOW` legend, unsupported damping claim, reference [3] never cited by number, and low fill on the lists page. Code checks for units, the Flow legend, undeclared damping claims, and the Civil Engineering course map are already on the branch and have not been verified on a fresh h01 export. | No |
+| b15 | Last export remains run66. Not re-exported in this continuation. | Not re-accepted |
+| h07 | Last export remains run66. Not re-exported in this continuation. | Not re-accepted |
+| b02, h02 | Original page 2 was not rechecked in this continuation. | Not rechecked |
+
+Live student tools were not run in this continuation. The full offline regression was not re-run for this pause.
+
+### Completed in this continuation
+
+Pushed on the branch: `3846437`, `cbb66c1`, `0e1be2a`, `f85b48a`, `ad69bd3`, `42974aa`, `e63413d`, `53b4440`. Those commits reject unsourced national shares, refresh an initial-only author, recover a cited claim from its passage, drop unofficial national figures from mixed interpretive summaries, ignore fiscal-year suffixes, keep a refreshed reference linked to its ledger passage, and require an official passage for a figure attributed to a named board or authority.
+
+Stopped: h03 run94. The saved review is unresolved. No retry was started after the pause request.
+
+### Remaining
+
+1. Fix the 3 review tests that currently accept an unsupported quote. Do not lower the quote requirement.
+2. Resume h03 from `C:\tmp\srit-v15\checkpoints\h03-green-revolution.json`. Do not accept it while a dated national or official figure lacks a retrieved official passage, while the page 2 findings remain, while the field protocol remains unsupported, or while the History cover still prints the CAD department.
+3. Re-export h01 on the current head and finish the independent audit.
+4. Re-export or re-audit b15 and h07. Recheck b02 and h02 Original page 2.
+5. Run live student tools, the full offline regression, Windows and Ubuntu CI, and secret scans on the final candidate.
+6. Update scorecards, the execution ledger, and this handoff from the new evidence.
+
+### Resume
+
+Do not merge or deploy. Do not restart cases whose checkpoints restore. Do not start this resume until the user asks to continue.
+
+1. `git fetch origin cursor/student-tools-reliability-895f` and check out that branch. Confirm the head is the milestone 36 commit or a later descendant.
+2. If `C:\cursor\stores\self\srit-v15\verification-session-secret` is missing, copy it from `C:\cursor\stores\user\srit-v15\verification-session-secret`. Do not print it or commit it.
+3. Confirm `GEMINI_API_KEY` and `GEMINI_API_KEY_1` through `GEMINI_API_KEY_12` are set. Refer to keys only by label or 8-character SHA-256 prefix.
+4. Confirm `C:\tmp\srit-v15\checkpoints\h03-green-revolution.json` is the run94 file. If that file is missing, the gzip in `docs/` is older than run94 and will not restore the latest saved review.
+5. Resume h03 only:
+
+```powershell
+New-Item -ItemType Directory -Force C:\tmp\srit-v15\run95 | Out-Null
+Copy-Item C:\tmp\srit-v15\custom.json C:\tmp\srit-v15\run95\custom.json
+Copy-Item docs\live-verification-v15\runner\run.py C:\tmp\srit-v15\run.py
+python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\run95 h03-green-revolution
+```
+
+The runner prints `RESUMED h03-green-revolution` and a stage count when the saved checkpoint matches. If the secret differs, stages rebuild.
+
 ## Milestone 35 — paused at a safe checkpoint (2026-12-28)
 
 Work is paused. No live generation, no automatic retry, and no background render is running. Nothing has been merged or deployed, and `main` is untouched. The release is not accepted.
