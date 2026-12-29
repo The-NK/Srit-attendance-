@@ -39,8 +39,10 @@ its section heading.
 - Meaning comes first. A new cited sentence states the same fact as one statement in sourceMaterial, with the
   same subject, direction, certainty and setting. Keep the hedges ("may", "usually") and, for a study's result,
   say that it comes from that study and name its setting. Never apply a study's result to this report's case.
-  Never write "this study", "this work", "the article" or "the proposed method" for a cited author's work; write
-  "researchers found" or "one study of ... reported".
+  Never write "this study", "this work", "the article" or "the proposed method" for a cited author's work.
+  State an established fact directly with its citation. Attribute a particular study's result or opinion in
+  varied, natural wording, at most once in a paragraph. Present an official statistic as data, never as a study.
+  Keep the direction of every change ("from A to B") and keep hedges such as "supports the hypothesis".
 - Word a cited sentence freshly: keep three or four of the statement's keepTerms and use your own natural
   sentence. Do not shuffle the source's words. Never copy eight or more consecutive words. One citation [n] at
   the end of the sentence. Put your own reasoning in a separate uncited sentence. Add no citation the paragraph
@@ -473,6 +475,10 @@ def sentence_issue(sentence, sources, analysis):
             re.findall(r"\band\b|,|/", re.sub(r",?\s+respectively.*", "", sentence))) < 2:
         return "dangling reference", "'respectively' pairs two lists, but only one is stated. Remove it."
     label = hollow_statistic(sentence, sources)
+    if _CITE.search(sentence) and re.search(r"\b(?:one|a|another) study\b|\bresearchers (?:found|reported|noted)", sentence, re.I) \
+            and any(_is_official((sources or {}).get(n)) for n in re.findall(r"\d+", " ".join(_CITE.findall(sentence)))):
+        return "unsupported claim", ("An official statistical series is presented as a study. State the value, "
+                                     "year and place directly, with the citation.")
     if label:
         return "unsupported claim", (f"This sentence dates {label} but states no value. Give the exact official "
                                      "value with its citation, or remove the sentence.")
@@ -737,7 +743,7 @@ def material_for(plan, key, heading, text, sources, pool, must=(), taken=(), wid
             and m["statement"] not in taken]
     rows.sort(key=lambda m: (m["citation"].strip("[]") not in must, -len(own & set(concept_tokens(m["statement"])))))
     lead = [m for n in must for m in rows if m["citation"] == f"[{n}]"][:2 * len(must)]
-    own_rows = [m for m in own_rows if suits(heading, m["statement"])]
+    own_rows = [m for m in own_rows if suits(heading, m["statement"]) and not procedural(m["statement"])]
     fitting = [m for m in rows if suits(heading, m["statement"])]
     lead = [m for m in lead if m in fitting] or lead
     fitting.sort(key=lambda m: (procedural(m["statement"]), len(m["statement"].split()) > 40))
@@ -1010,7 +1016,7 @@ _PROCEDURE = re.compile(
     r"(?:is|are|was|were) (?:also )?(?:compared and analy[sz]ed|performed|conducted|carried out|tested|presented)|"
     r"(?:is|are|was|were) used to (?:compare|test|evaluate|assess|simulate|examine)|"
     r"(?:has|have) resulted in \w+ (?:major |main |key )?findings|the conclusion is drawn|"
-    r"(?:test|experimental) results? includes?|the present (?:experiment|research|work)|in this research)\b", re.I)
+    r"(?:has|have) (?:resulted in|yielded|produced|led to) (?:\w+ ){0,2}findings|(?:test|experimental) results? includes?|the present (?:experiment|research|work)|in this research)\b", re.I)
 
 
 def procedural(statement):

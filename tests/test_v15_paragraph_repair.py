@@ -533,3 +533,9 @@ def test_balance_does_not_offer_a_failed_statement_again():
     asyncio.run(review.balance_pages(plan, D, call, {1: 30}, sources(), None))
     first = FIRST.split(". ")[0] + "."
     assert first in seen[0] and first not in seen[1] and seen[1]
+
+
+def test_official_data_is_not_framed_as_a_study():
+    text = "One study of forestry reported that forest area in Peru was 60.5% in 1990 [1]."
+    assert "official statistical series" in pr.sentence_issue(text, official(), None)[1]
+    assert not pr.sentence_issue("Forest area in Peru was 60.5% in 1990 [1].", official(), None)
