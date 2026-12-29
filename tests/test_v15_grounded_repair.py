@@ -210,7 +210,7 @@ def test_unrepaired_sentence_is_withdrawn_and_length_restored_from_sources():
         plan, result = asyncio.run(review.enforce(rail_plan(), D, call, rerender=rerender, grounded=True))
     text = plan["body"][0][2][1][1]
     assert result["status"] == "passed" and BAD not in text and filler in text
-    assert order == ["repair", "render", "balance", "render"]
+    assert order == ["repair", "balance", "balance", "render", "balance", "render"]
 
 
 def test_corrected_draft_survives_a_layout_failure():

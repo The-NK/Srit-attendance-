@@ -210,7 +210,10 @@ Each new sentence must continue that paragraph's own argument and answer its sec
 - a statement from that block's sourceMaterial that the report does not already make, written in your own
   words with that statement's key terms and ending with its single citation [n]. Cite nothing else.
 When a block's sourceMaterial is empty, add no citations and no new names or facts to that block.
-When undevelopedRequirements is present and one fits this paragraph, develop it.
+With verifiedResults, explain what the results or the stated assumptions mean for this paragraph, or which
+plannedLimitations apply to it. Do not claim a sensitivity study or any result that was not calculated.
+When undevelopedRequirements is present and one fits this paragraph, develop it in explicit terms
+(for limitations, say what limits the model or what it cannot show).
 Do not add numbers, dates, measurements, named people or places absent from the cited statement, new studies,
 experiments, protocols or safety claims. Do not restore anything in removedStatements. Do not write general
 commentary, restate the paragraph, or name a reference in prose.
@@ -250,8 +253,8 @@ def _retracted(message):
 
 
 _COMPARATIVE_CLAIM = re.compile(
-    r"\b(?:sensitivity|parametric)\s+(?:analysis|study|studies|calculations?|results?)\s+"
-    r"(?:indicates?|shows?|demonstrates?|reveals?|confirms?|establish(?:es)?|suggests?)\b"
+    r"\b(?:sensitivity|parametric)\s+(?:analys[ie]s|study|studies|calculations?|results?|evaluations?|assessments?)\s+"
+    r"(?:indicate[sd]?|show(?:s|ed|n)?|demonstrate[sd]?|reveal(?:s|ed)?|confirm(?:s|ed)?|establish(?:es|ed)?|suggest(?:s|ed)?)\b"
     r"|\b(?:the\s+)?(?:calculated|computed|worked)\s+comparison\s+(?:indicates?|shows?|demonstrates?|reveals?)\b",
     re.I,
 )
@@ -3663,13 +3666,16 @@ def _addition_issue(addition, sources, topic, removed):
     return ""
 
 
-async def balance_pages(plan, d, call, needs, sources, analysis, protected=frozenset(), removed=(), prefer=()):
+async def balance_pages(plan, d, call, needs, sources, analysis, protected=frozenset(), removed=(), prefer=(), reasoning=False):
     """Append source-grounded sentences to pages that need ``needs[group]`` more words."""
     inventory = sections(plan, d["kind"])
     owner = {key: s for s in inventory.values() for key in s["blocks"]}
     prose = _prose(plan)
     request = {}
     material = source_material(plan, sources, limit=200, unused_only=True)
+    # A source whose statements were withdrawn repeatedly is not used to fill space.
+    withdrawn = [n for old in dict.fromkeys(removed) for n in set(citation_numbers(old, sources))]
+    material = [m for m in material if withdrawn.count(m["citation"].strip("[]")) < 3]
     allowed = {}
     common = set(concept_tokens(f"{d.get('input', '')} {plan.get('title', '')}"))
     contract = evidence.trusted(plan.get("evidenceContract")) or {}
@@ -3690,7 +3696,12 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
             allowed[key] = scope
             heading = owner[key]["section"]
             own = set(concept_tokens(f"{heading} {prose[key]}")) - common
-            local = [] if re.search(r"\bobjectives?\b", heading, re.I) else [
+            # Objectives and conclusions introduce no new evidence, and a report built on a
+            # verified analysis develops its own results.
+            reasoning_only = reasoning or analysis or re.search(
+                r"\bobjectives?\b|abstract|summary|conclusion|synthesis", f"{heading} {owner[key]['chapter']}", re.I,
+            )
+            local = [] if reasoning_only else [
                 m for m in material
                 if (m["citation"].strip("[]") in scope if scope else own & set(concept_tokens(m["statement"])))
             ]
@@ -3716,6 +3727,10 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
         )
         if analysis:
             payload["verifiedResults"] = (analysis.get("table") or {}).get("rows")
+            payload["verifiedAssumptions"] = (analysis.get("paragraphs") or [""])[0]
+            planned = (plan.get("academicPlan") or {}).get("limitations")
+            if planned:
+                payload["plannedLimitations"] = planned
         if uncovered:
             payload["undevelopedRequirements"] = uncovered
         if problem:
@@ -3867,13 +3882,39 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                 baseline={str(k): v for k, v in baseline.items()},
             ))
 
-    async def fit(candidate, prefer=(), required_only=False):
+    async def fit(candidate, prefer=(), last=False):
         now = _page_words(candidate)
         needs = {g: baseline[g] - now[g] for g in now if g in baseline and baseline[g] - now[g] > max(12, baseline[g] * 0.06)}
-        if required_only and rerender is not None:
-            needs = {}
+        prefer = set(prefer)
+        unfitted, developed = candidate, False
+        if analysis and contract.get("disciplines") and "limitations" in {
+            name for name, present in evidence.coverage(candidate, contract).items() if not present
+        }:
+            # A correction removed the only discussion of the model's limitations.
+            closing = [
+                k for s in sections(candidate, d["kind"]).values()
+                if re.search(r"conclusion|limitation", s["section"], re.I) for k in s["blocks"]
+                if k in _prose(candidate) and k not in protected and not k.startswith("0.")
+            ]
+            if closing:
+                group = int(closing[-1].split(".")[0])
+                needs[group] = max(needs.get(group, 0), 30)
+                prefer = {k for k in prefer if not k.startswith(f"{group}.")} | {closing[-1]}
+                developed = True
         if needs:
-            candidate = await balance_pages(candidate, d, call, needs, sources, analysis, protected, removed, prefer)
+            # After the last correction, added text only reasons from what the page already states.
+            candidate = await balance_pages(
+                candidate, d, call, needs, sources, analysis, protected, removed, prefer, reasoning=last,
+            )
+            if developed and rerender is not None:
+                try:
+                    return await rerender(candidate)
+                except RecoverableAcademicError:
+                    raise
+                except SparseLayout:
+                    pass
+                except ValueError:
+                    candidate = unfitted  # The optional addition did not fit; the corrected text stands.
         if rerender is None:
             return candidate
         for round_ in range(3):
@@ -4162,8 +4203,7 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                 retire_objectives(candidate)
                 corrected = candidate
                 try:
-                    # After the last correction, add text only where the pages require it.
-                    candidate = await fit(candidate, changed, required_only=attempt == max_repairs - 1)
+                    candidate = await fit(candidate, changed, last=attempt == max_repairs - 1)
                 except RecoverableAcademicError:
                     raise
                 except SparseLayout as exc:

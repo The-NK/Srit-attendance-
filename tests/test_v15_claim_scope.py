@@ -3,7 +3,7 @@
 import asyncio
 from unittest.mock import patch
 
-from portal.pdf_engine import analysis_chain, checkpoints, independent_review as review
+from portal.pdf_engine import analysis_chain, checkpoints, evidence, independent_review as review
 from tests.test_v15_grounded_repair import BAD, D, GOOD, TARIFF, answer, job, rail_plan, sources
 from tests.test_v15_quantitative_requirements import WALL, WALL_COMPARED
 
@@ -144,6 +144,51 @@ def test_repair_is_not_offered_rejected_figures_or_fragments():
     assert review._whole_sentences("The harbour was planned by A.B. Okoro in the dry season. Trade grew.")[0].endswith("season.")
     assert review._removable({"category": "academic content", "message": "This repeats block 2.1."})
     assert not review._removable({"category": "academic content", "message": "The section lacks a method."})
+
+
+def test_conclusions_and_calculated_reports_are_balanced_by_reasoning():
+    assert review._COMPARATIVE_CLAIM.search("Sensitivity evaluations revealed that thickness dominates.")
+    seen = []
+
+    async def call(prompt, payload):
+        seen.append(payload["blocks"])
+        return {"additions": {"3.1": TARIFF}}
+
+    with job():
+        plan = rail_plan(GOOD)
+        assert asyncio.run(review.balance_pages(plan, D, call, {3: 30}, sources(), None)) == plan
+        asyncio.run(review.balance_pages(plan, D, call, {1: 30}, sources(), analysis_chain.solve(WALL)))
+    assert all(not row["sourceMaterial"] for blocks in seen for row in blocks.values())
+
+
+def test_lost_limitations_are_developed_again():
+    plan = rail_plan(GOOD)
+    limit = "The steady conduction assumption limits this model, which cannot describe transient heating."
+    contract = dict(evidence.trusted(plan["evidenceContract"]), disciplines=["quantitative"],
+                    requirements={"limitations": "Explain the limits of the model."})
+    analysis = analysis_chain.solve(WALL)
+
+    async def call(prompt, payload):
+        if prompt == review.BALANCE_PROMPT:
+            assert list(payload["blocks"]) == ["3.1"] and payload["undevelopedRequirements"]
+            return {"additions": {"3.1": limit}}
+        return answer(payload)
+
+    async def fits(candidate):
+        return candidate
+
+    async def overflows(candidate):
+        if limit in candidate["body"][2][2][1][1]:
+            raise ValueError("Page overflow.")
+        return candidate
+
+    for rerender, expected in ((fits, True), (overflows, False)):
+        with job() as saved, patch.object(review, "source_evidence", return_value=(contract, sources(), analysis)), \
+                patch.object(evidence, "trusted", return_value=contract), \
+                patch.object(review, "deterministic", return_value=[]):
+            review.record_passed(saved, review.content_digest(plan), plan, "origin")
+            done, result = asyncio.run(review.enforce(plan, D, call, rerender=rerender, grounded=True))
+        assert result["status"] == "passed" and (limit in done["body"][2][2][1][1]) is expected
 
 
 def test_an_accepted_correction_is_resumed():
