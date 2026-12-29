@@ -63,6 +63,21 @@ def test_missing_quote_uses_a_passage_that_states_the_claim():
     assert "south-facing" in review["claims"][0]["quote"].casefold()
 
 
+def test_quote_from_another_source_is_replaced_from_the_cited_passage():
+    sentence = (
+        "South-facing glacier slopes lost more ice than north-facing slopes "
+        "during the sampled melt season [1]."
+    )
+    accepted, errors = _review(
+        glacier_plan(sentence), sentence,
+        "Lined canal reaches lost less water than unlined reaches on the sampled clay soils.",
+    )
+    assert not errors
+    review = accepted[next(iter(accepted))]
+    assert review["verdict"] == "pass"
+    assert "glacier" in review["claims"][0]["quote"].casefold()
+
+
 def test_missing_quote_still_fails_a_fact_the_passage_omits():
     sentence = "Night closure reduced glacier seepage on the sampled clay soils [1]."
     accepted, errors = _review(glacier_plan(sentence), sentence)

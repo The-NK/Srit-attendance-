@@ -112,8 +112,18 @@ def test_quote_copied_from_the_report_uses_the_supporting_passage():
     assert "[1]" not in review["claims"][0]["quote"]
 
 
-def test_quote_absent_from_the_source_still_fails_the_claim():
+def test_quote_absent_from_the_source_is_replaced_when_the_passage_states_the_claim():
     sentence = "Shade trees lowered peak leaf temperature on the sampled coffee plots [1]."
+    plan = coffee_plan(sentence)
+    accepted, errors = _review(plan, "An invented quotation that is absent from this source.", sentence)
+    assert not errors
+    review = accepted[next(iter(accepted))]
+    assert review["verdict"] == "pass"
+    assert "peak leaf temperature" in review["claims"][0]["quote"]
+
+
+def test_quote_absent_from_the_source_still_fails_an_unsupported_claim():
+    sentence = "Shade trees stabilize root temperature during a drought and change the harvest date [1]."
     plan = coffee_plan(sentence)
     accepted, errors = _review(plan, "An invented quotation that is absent from this source.", sentence)
     assert not errors

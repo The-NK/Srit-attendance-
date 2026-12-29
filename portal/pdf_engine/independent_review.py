@@ -484,10 +484,11 @@ def refresh_saved_review(review, d, analysis, section=None, interpretive=False, 
             citation = str(claim.get("citation") or "").strip("[] ")
             quote = claim.get("quote")
             source = sources.get(citation)
-            if (
-                claim.get("basis") != "published" or not isinstance(text, str) or not source
-                or (isinstance(quote, str) and len(quote.strip()) >= 12)
-            ):
+            quote_in_passage = bool(
+                isinstance(quote, str) and len(quote.strip()) >= 12
+                and _quote_matches(quote, source.get("passage") or "")
+            ) if source else False
+            if claim.get("basis") != "published" or not isinstance(text, str) or not source or quote_in_passage:
                 continue
             old = next((
                 f for f in findings
@@ -1456,20 +1457,12 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     )
                     if valid and not quote_supports_claim(text, quote, source, d.get("input", "")):
                         valid = False
-                    copied = (
-                        isinstance(quote, str) and len(quote.strip()) >= 12
-                        and _norm(quote) in _norm(content_text)
-                        and not (source and _quote_matches(quote, source.get("passage") or ""))
+                    quote_in_passage = bool(
+                        source and isinstance(quote, str) and len(quote.strip()) >= 12
+                        and _quote_matches(quote, source.get("passage") or "")
                     )
-                    if not valid and copied:
-                        recovered = supporting_passage_quote(text, source, d.get("input", ""))
-                        if recovered:
-                            quote = recovered
-                            valid = True
-                    missing_quote = not isinstance(quote, str) or len(quote.strip()) < 12
                     if (
-                        not valid and missing_quote and source
-                        and not _SELF_DESCRIPTION.search(text)
+                        not valid and source and not quote_in_passage and not _SELF_DESCRIPTION.search(text)
                         and passage_covers_claim(text, source, d.get("input", ""))
                     ):
                         recovered = supporting_passage_quote(text, source, d.get("input", ""))
