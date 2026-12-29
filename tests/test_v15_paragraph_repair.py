@@ -469,3 +469,54 @@ def test_withdrawing_a_sentence_leaves_no_author_fragment():
     kept, gone = review.withdraw_unrepaired(text, [dict(category="unsupported claim", message="x", evidence=bad)], {})
     assert gone == [bad] and "Okafor" not in kept
     assert len(pr.sentences("This was shown by Okafor et al. Later work disagreed.")) == 2
+
+
+def test_author_year_citations_resolve_by_surname():
+    src = {"1": dict(authors=["Amara Okafor", "Li Wei"], year=2019), "2": dict(authors=["Novak", "Berg"], year=2021),
+           "3": dict(authors=[], year=None, title="Helen R. Marsh, Coastal Engineering.")}
+    assert review.named_citations("Dredging helps (Okafor et al., 2019).", src) == ["1"]
+    assert review.named_citations("Dredging helps (Novak & Berg, 2021).", src) == ["2"]
+    assert review.named_citations("Dredging helps (Marsh, n.d.).", src) == ["3"]
+    assert review.named_citations("Okafor visited the port in 2019.", src) == []
+
+
+def test_exact_restated_figures_regain_their_citation():
+    from portal.pdf_engine.claim_recovery import verify_generated
+
+    entry = dict(official()["1"], citation=1)
+    paper = dict(citation=2, url="https://doi.org/10.1234/h", metadataStatus="verified", title="Dredging",
+                 passage="Dredging costs rose by 12% in the northern fishing harbours after the storm.")
+    contract = {"coherence": pr.VERSION, "researchExpansion": 3, "researchLedger": [entry, paper]}
+    exact = "In 1990, forest area in Peru was 60.5% of land area."
+    wrong = "In 2020, forest area in Peru was 60.5% of land area."
+    study = "After the storm, dredging costs in the northern fishing harbours rose by 12%."
+    plan = {"title": "Harbours", "abstract": [("p", exact)], "refs": [entry["url"], paper["url"]],
+            "body": [["Trends", "", [("p", f"{exact} {study}")]], ["Conclusion", "", [("p", exact)]]]}
+    pr.cite_restated_figures(plan, contract)
+    assert plan["body"][0][2][0][1] == f"{exact[:-1]} [1]. {study[:-1]} [2]."
+    assert plan["abstract"][0][1] == exact and plan["body"][1][2][0][1] == exact
+    other = {"title": "Harbours", "body": [["Trends", "", [("p", wrong)]]]}
+    pr.cite_restated_figures(other, contract)
+    assert other["body"][0][2][0][1] == wrong
+    plan["abstract"], plan["body"] = [], plan["body"][:1]
+
+    async def call(*args):
+        raise AssertionError("No recovery call is needed.")
+    token = evidence.active.set(contract)
+    try:
+        asyncio.run(verify_generated(plan, "", "", [], "", call))
+    finally:
+        evidence.active.reset(token)
+    assert pr.sentence_issue("In 1990, forest area in Peru was recorded.", official(), None)[0] == "unsupported claim"
+    assert not pr.sentence_issue("In 1990, forest area in Peru was recorded at 60.5% [1].", official(), None)
+
+
+def test_allocation_prefers_findings_over_procedure():
+    assert pr.plain_statement("Third, silt narrowed the channel.") == "Silt narrowed the channel."
+    passage = ("Various curves are developed for harbour dredging cost planning. "
+               "Regular dredging keeps fishing harbours open through winter storms.")
+    research = {"entries": [dict(citation=1, passage=passage, url="https://doi.org/10.1234/h")]}
+    pre = {"sections": [dict(id="a", heading="Harbour dredging cost planning", requirement="", sources=[1])]}
+    given = pr.allocate(pre, research)["a"]
+    assert len(given) == 1 and given[0].startswith("Regular dredging")
+    assert pr.dangling_reference(["Third, silt narrowed the channel."], 0)

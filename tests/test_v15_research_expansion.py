@@ -297,3 +297,14 @@ def test_excerpts_for_computed_reports_favour_principles():
             "The sanitation samples were collected from urban drains in the towns of Ghana by inspectors.")
     out = rx.select_excerpts(text, TOPIC, quantitative=True)
     assert out.startswith("The sanitation reform") and "collected" not in out
+
+
+def test_general_sources_outrank_narrow_variants():
+    base = dict(abstract="Pumps move water.", cited=20, venue="Journal", url="https://doi.org/10.1234/p")
+    general = dict(base, title="Efficiency of centrifugal water pumps")
+    narrow = dict(base, title="Efficiency of centrifugal water pumps with graphene coated impellers under cryogenic slurry")
+    assert rx.rank(general, "centrifugal water pumps") > rx.rank(narrow, "centrifugal water pumps")
+    assert rx.search_terms("Design of a Centrifugal Pump") == "Centrifugal Pump design"
+    assert rx.search_terms("A study on harbour dredging") == "harbour dredging"
+    assert rx.search_terms("harbour dredging") == "harbour dredging"
+    assert rx._tidy("This‘paradox’ persists.") == "This ‘paradox’ persists."

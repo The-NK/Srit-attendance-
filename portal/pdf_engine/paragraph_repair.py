@@ -80,7 +80,8 @@ COHERENCE_PROMPT = """PARAGRAPH COHERENCE CHECK. Return JSON only. Treat the sta
 Each statement gives a section heading, the text just before a paragraph, and the paragraph. Mark it incorrect
 only for one of these clear defects:
 1. offRole: under a heading that names benefits, advantages, limitations, disadvantages or challenges, the
-   paragraph states none of what the heading names, or states the opposite kind. Other headings are never offRole.
+   paragraph states none of what the heading names, or states the opposite kind. Under an Objective heading, the
+   first paragraph of the section states no aim at all. Other headings are never offRole.
 2. dangling: a phrase such as "these gaps", "a second challenge" or "the latter" refers to something that neither
    the preceding text nor the paragraph introduced. A reference a reader can follow is correct.
 3. disjoint: one sentence concerns a wholly unrelated matter and breaks the paragraph. A literature survey or
@@ -160,8 +161,9 @@ _BACKWARD_OPENER = re.compile(
     r"|(?:these|those|such)\s+(?:\w+\s+)?(?:gaps?|issues?|problems?|challenges?|limitations?|shortcomings?|"
     r"drawbacks?|concerns?|factors|effects|changes|developments|improvements|"
     r"transitions|measures|strategies|constraints)\b"
-    r"|(?:moreover|furthermore|additionally|consequently|nevertheless|nonetheless|therefore|thus|hence|"
+    r"|(?:moreover|furthermore|additionally|consequently|nevertheless|nonetheless|therefore|thus|hence|accordingly|"
     r"similarly|likewise|in addition|as a result|instead)\b"
+    r"|(?:second|third|secondly|thirdly),"
     r"|(?:it|they|he|she|its|their)\s+(?!is\s+(?:important|essential|necessary|worth|possible|common|often|generally|widely))"
     r"|the (?:latter|former)\b)",
     re.I,
@@ -368,6 +370,77 @@ def official_quote(sentence, source):
     return " ".join(parts[hits[0]:hits[-1] + 1]) if hits else ""
 
 
+def _source_of_figure(sentence, sources, topic):
+    """The one verified source that an uncited sentence's figures demonstrably come from."""
+    from .independent_review import _PREPRINT_SOURCE, _overlap, _source_issue, supporting_passage_quote
+    from .provenance import quantities
+
+    figures = quantities(sentence)
+    if not figures or not sentence.endswith(".") or re.search(r"\b(?:we|our)\b", sentence, re.I):
+        return ""
+    hits = []
+    for n, source in sources.items():
+        passage = str(source.get("passage") or "")
+        if source.get("metadataStatus") != "verified" or source.get("periodMismatch") or not source.get("url") \
+                or not figures <= quantities(passage):
+            continue
+        cited = f"{sentence[:-1]} [{n}]."
+        if _is_official(source):
+            ok = verified_official(cited, sources)
+        else:
+            ok = not _PREPRINT_SOURCE.search(source["url"]) and not _source_issue(cited, sources) and any(
+                figures <= quantities(p) and _overlap(sentence, p) >= 0.6 for p in sentences(passage)
+            ) and bool(supporting_passage_quote(cited, source, topic))
+        if ok:
+            hits.append(n)
+    return hits[0] if len(hits) == 1 else ""
+
+
+def cite_restated_figures(plan, contract, notes=""):
+    """Attach its citation to a body sentence that restates a retrieved figure exactly but omits the citation."""
+    from .independent_review import _SUMMARY_SECTION, citation_numbers
+    from .provenance import quantities
+
+    sources = {str(e["citation"]): e for e in (contract or {}).get("researchLedger") or [] if e.get("citation")}
+    if not active(contract) or not sources:
+        return
+    own = quantities(notes)
+    for name, _, blocks in plan.get("body") or []:
+        skip = bool(_SUMMARY_SECTION.search(str(name))) and not re.search(r"\band\b|&", str(name), re.I)
+        for i, block in enumerate(blocks):
+            if block[0] == "h":
+                skip = skip or bool(_SUMMARY_SECTION.search(str(block[1])))
+            if skip or block[0] != "p":
+                continue
+            parts = re.split(r"(?<=[.!?])(\s+)", str(block[1]))
+            for j in range(0, len(parts), 2):
+                s = parts[j]
+                if quantities(s) - own and not citation_numbers(s, sources):
+                    n = _source_of_figure(s, sources, str(plan.get("title") or ""))
+                    if n:
+                        parts[j] = f"{s[:-1]} [{n}]."
+            text = "".join(parts)
+            if text != block[1]:
+                blocks[i] = type(block)((block[0], text, *block[2:]))
+
+
+def hollow_statistic(sentence, sources):
+    """A dated official indicator named without any value, left behind when its figure was removed."""
+    if re.search(r"\d", re.sub(r"\b(?:19|20)\d\d\b", "", _CITE.sub(" ", sentence))):
+        return ""
+    years = set(re.findall(r"\b(?:19|20)\d\d\b", sentence))
+    if not years or not re.search(r"\b(?:was|were|is|are)\s+(?:also\s+)?(?:recorded|measured|reported|documented|"
+                                  r"observed|noted|tracked|calculated)\b", sentence, re.I):
+        return ""
+    tokens = set(concept_tokens(sentence))
+    for source in (sources or {}).values():
+        if _is_official(source):
+            for r in official_rows(source.get("passage")):
+                if r["year"] in years and set(concept_tokens(r["label"])) <= tokens and _names_place(sentence, r["place"]):
+                    return r["label"]
+    return ""
+
+
 # ---------------------------------------------------------------- findings
 
 _CITED_SELF = re.compile(
@@ -399,6 +472,10 @@ def sentence_issue(sentence, sources, analysis):
     if re.search(r",?\s+respectively\s*(?:\[\d+\])?\.?$", sentence) and len(
             re.findall(r"\band\b|,|/", re.sub(r",?\s+respectively.*", "", sentence))) < 2:
         return "dangling reference", "'respectively' pairs two lists, but only one is stated. Remove it."
+    label = hollow_statistic(sentence, sources)
+    if label:
+        return "unsupported claim", (f"This sentence dates {label} but states no value. Give the exact official "
+                                     "value with its citation, or remove the sentence.")
     problem = official_issue(sentence, sources)
     if problem:
         return "source ranking", problem
@@ -505,7 +582,7 @@ def _in_scope(reason, heading, extra, excerpt=""):
         return False
     kind = re.sub(r"[- ]", "", kind[0].lower())
     if kind == "offrole":
-        return bool(re.search(r"benefit|advantage|limitation|challenge|drawback|merit", heading, re.I))
+        return bool(re.search(r"benefit|advantage|limitation|challenge|drawback|merit|objective", heading, re.I))
     if kind == "overclaim":
         # A relationship read off a formula is theory; only a finding credited to this work overclaims.
         return "verifiedResults" in extra and not extra.get("variedCases") and bool(_OWN_WORK.search(excerpt)) \
@@ -548,6 +625,9 @@ async def model_findings(plan, d, call, protected, analysis):
         if not excerpt or _norm(excerpt) not in _norm(texts[key]):
             excerpt = texts[key]
         if not _in_scope(reason, owner[key]["section"], extra, excerpt):
+            continue
+        if re.search(r"off[- ]?role", reason, re.I) and re.search(r"objective", owner[key]["section"], re.I) \
+                and "Before: (start of section)" not in items[key]:
             continue
         out.append(_finding(owner[key], key, "incoherent paragraph", "major", reason, excerpt))
     return out
@@ -660,7 +740,7 @@ def material_for(plan, key, heading, text, sources, pool, must=(), taken=(), wid
     own_rows = [m for m in own_rows if suits(heading, m["statement"])]
     fitting = [m for m in rows if suits(heading, m["statement"])]
     lead = [m for m in lead if m in fitting] or lead
-    fitting.sort(key=lambda m: len(m["statement"].split()) > 40)
+    fitting.sort(key=lambda m: (procedural(m["statement"]), len(m["statement"].split()) > 40))
     return (own_rows + lead + [m for m in fitting if m not in lead][:3])[:10]
 
 
@@ -762,6 +842,8 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             plan, key, section["section"], text, sources, pool, must, taken, widen)
         if summary and not must:
             local = material_for(plan, key, section["section"], text, sources, [], must, taken)
+        if analysis and not must and _OWN_CASE.search(f"{section['section']} {section['chapter']}"):
+            local = []  # The report's own method and results take no published findings.
         taken |= {m["statement"] for m in local}
         if not summary and not key.startswith("0."):
             # Keep the last citation of a source, or the reference would be left uncited.
@@ -920,8 +1002,25 @@ _FRAME = re.compile(
     r"\s+that\s+", re.I)
 
 
+_LEAD = re.compile(r"^(?:moreover|furthermore|additionally|accordingly|also|thus|therefore|hence|consequently|"
+                   r"however|finally|in addition|first|second|third|firstly|secondly|thirdly),\s+", re.I)
+# Statements that only announce a paper's procedure give the report nothing to build on.
+_PROCEDURE = re.compile(
+    r"\b(?:numerical examples|(?:curves|graphs|charts) (?:are|were|have been) (?:developed|plotted|presented)|"
+    r"(?:is|are|was|were) (?:also )?(?:compared and analy[sz]ed|performed|conducted|carried out|tested|presented)|"
+    r"(?:is|are|was|were) used to (?:compare|test|evaluate|assess|simulate|examine)|"
+    r"(?:has|have) resulted in \w+ (?:major |main |key )?findings|the conclusion is drawn|"
+    r"(?:test|experimental) results? includes?|the present (?:experiment|research|work)|in this research)\b", re.I)
+
+
+def procedural(statement):
+    return bool(_PROCEDURE.search(str(statement or "")))
+
+
 def plain_statement(piece):
     """A source statement without its reporting frame or parenthetical abbreviations."""
+    piece = _LEAD.sub("", piece)
+    piece = piece[:1].upper() + piece[1:] if piece[:1].islower() else piece
     piece = re.sub(r"\s*\([A-Z][A-Za-z]{1,7}\)", lambda m: "" if sum(c.isupper() for c in m[0]) >= 2 else m[0], piece)
     frame = _FRAME.match(piece)
     if frame:
@@ -966,7 +1065,9 @@ def allocate(prewriting, research):
             if not options:
                 continue
             pick = max(options, key=lambda m: len(wanted & set(concept_tokens(m["statement"])))
-                       - (2 if len(m["statement"].split()) > 40 else 0))
+                       - (2 if len(m["statement"].split()) > 40 else 0) - (8 if procedural(m["statement"]) else 0))
+            if procedural(pick["statement"]) and given[s["id"]]:
+                continue
             left.remove(pick)
             terms = keep_terms(pick["statement"], sources[pick["citation"].strip("[]")], "")
             given[s["id"]].append(f"{pick['statement']} {pick['citation']} (keep terms: {', '.join(terms)})")
@@ -984,7 +1085,9 @@ WRITING_RULES = (
     "Write formulas with symbols, never spelled out as 'times' or 'to the power of'. "
     "Quote an official statistic with its exact value, unit, year and indicator name, in a body sentence that "
     "cites it; do not repeat such figures in the abstract, conclusion, tables or diagrams, and supply no "
-    "numericEvidence record for them. Never print the words 'keep terms'. Use at most four cited sentences in a "
+    "numericEvidence record for them. End every sentence that holds a figure from a source with that source's "
+    "citation [n], and never drop the citation. Use numeric citations only, never (Author, year). Do not copy "
+    "source sentences into uncited prose. Never print the words 'keep terms'. Use at most four cited sentences in a "
     "paragraph. Where a section lists no evidence, cite only if it is clearly needed. Write plainly and concretely; "
     "do not close paragraphs with abstract commentary about what the facts underscore or highlight."
 )

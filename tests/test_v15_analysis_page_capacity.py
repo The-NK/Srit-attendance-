@@ -109,3 +109,16 @@ def test_sentence_fallback_removes_the_requested_amount_and_keeps_evidence():
     many = list(blocks)
     assert planner._trim_overflow_blocks_sentence_safe(many, words=100)
     assert [b[1] for b in many] == [first, load]
+
+
+def test_case_study_calculation_stays_with_its_methodology():
+    _, analysis = analysis_plan()
+    specs = []
+    for i, (tasks, draw) in enumerate([(["Introduction"], False), (["Background"], True), (["Scope"], False),
+                                        (["Methodology", "Results & Benefits"], True), (["Conclusion"], False)]):
+        specs.append(dict(page_spec(tasks + tasks, 280), pageId=i, requirements=tasks, draw=draw,
+                          diagramType="flow" if draw else "", diagramSubject=tasks[0] if draw else ""))
+    planner._assign_academic_analysis(specs, dict(analysis=analysis), "caseStudy", 3)
+    assert [s["pageId"] for s in specs if "analysisSection" in s] == [3]
+    assert specs[3]["analysisSection"] == 0 and not specs[3]["draw"]
+    assert specs[2]["draw"] and specs[2]["diagramType"] == "flow" and specs[2]["diagramSubject"] == "Scope"

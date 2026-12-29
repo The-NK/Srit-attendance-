@@ -54,9 +54,11 @@ fit "peripheral": the text only shares keywords, studies a specialised or extrem
 ask about, concerns another field, country or period, proposes a future successor to the subject, or is too thin.
 A text that only announces what a paper examines and reports no finding or principle is peripheral.
 A laboratory, animal or clinical study is peripheral to a social, economic or historical topic.
+For a general design or principles topic, a study of one unusual material, retrofit or loading is at most
+supporting. Judge the whole supplied text.
 credible: false for fringe or pseudoscientific work, promotional text, a paper in a venue unrelated to its
-subject, an incoherent compilation of figures from other bodies, or text so garbled that its findings are
-unclear. Peer review is not required.
+subject, an incoherent compilation of figures from other bodies, or text so poorly written that its findings
+are unclear or would read badly when cited. Peer review is not required.
 aspect: two to four words naming what the source contributes, so that different aspects can be chosen.
 Return {"results":[{"id":"ID","fit":"core|supporting|peripheral","credible":true or false,"aspect":"...",
 "reason":"under 20 words"}]} with one result for every candidate."""
@@ -115,7 +117,7 @@ def _tidy(text, abstract=True):
     text = re.sub(r"\s*\((?:see\s+)?(?:e\.g\.,?\s*)?[A-Z][^()]{0,80}?(?:19|20)\d\d[a-z]?\)", "", text)
     text = re.sub(r"https?://\S+", "", text)
     text = re.sub(r"\bSource \[\d+\]", "Source", text)
-    text = " ".join(text.split())
+    text = re.sub(r"(?<=[a-z:,])(?=‘[a-z])", " ", " ".join(text.split()))
     if abstract and text and not re.search(r"[.!?)\"”’']$", text):
         # Registries sometimes cut an abstract mid-sentence.
         end = max(text.rfind(". "), text.rfind("? "), text.rfind("! "))
@@ -455,13 +457,25 @@ def rank(candidate, focus):
         r"\b(?:review|overview|survey|introduction|fundamentals|principles)\b", candidate["title"], re.I
     ):
         score += 2
-    score += 5 if candidate.get("open") else 0
+    score += 4 if candidate.get("open") else 0
+    # Long titles crowded with other terms usually describe a narrow variant of the subject.
+    extra = len({_stem(w) for w in terms(candidate["title"])} - wanted)
+    score -= 0.5 * max(0, extra - 4)
+    score -= 3 * min(2, len(re.findall(r"[a-z]{3,}\.\s+(?:the|all|when|this|it|in|we)\b", candidate["abstract"])))
     score += min(4, len(candidate["abstract"]) / 400)
     if ledger.is_preprint(candidate["url"]):
         score -= 6
     if not candidate.get("venue"):
         score -= 2
     return score
+
+
+def search_terms(query):
+    """A search query without the assignment wording that precedes its subject."""
+    m = re.match(r"(?i)(?:an?\s+)?(design|study|analysis|case study|report|seminar)\s+(?:of|on)\s+(?:an?\s+|the\s+)?(.{8,})", query)
+    if not m:
+        return query
+    return m[2] + (" design" if m[1].lower() == "design" else "")
 
 
 async def gather_candidates(client, queries, topic):
@@ -731,6 +745,7 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
     if plan is None:
         return _fallback(original, need, "unscreened")
     queries = [" ".join(re.findall(r"[\w'-]+", q))[:90] for q in plan["queries"] if isinstance(q, str)]
+    queries = [search_terms(q) for q in queries]
     queries = [q for q in dict.fromkeys(queries) if len(q) > 3][:3]
     if not queries:
         queries = [" ".join(terms(canonical_topic(topic)))] + [" ".join(p) for p in fallback_phrases(topic)[:2]]
@@ -771,7 +786,7 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
         async def screen():
             ids = {c["id"] for c in pool}
             return await _ask(call, SCREEN_PROMPT, dict(topic=topic, course=str(d.get("course") or ""), candidates=[
-                dict(id=c["id"], title=c["title"], venue=c["venue"], year=c["year"], text=_cut(c["abstract"], 650))
+                dict(id=c["id"], title=c["title"], venue=c["venue"], year=c["year"], text=_cut(c["abstract"], 900))
                 for c in pool]),
                 lambda a: isinstance(a.get("results"), list) and len(
                     ids & {str(r.get("id")) for r in a["results"] if isinstance(r, dict)}) >= len(ids) * 0.8)

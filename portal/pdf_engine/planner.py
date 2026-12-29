@@ -1999,6 +1999,15 @@ def _assign_academic_analysis(specs, prewriting, kind, worked_index):
         if kind == "seminar":
             preferred = min(3, len(specs) - 1)
         analysis_index = choose(preferred)
+        if kind == "caseStudy" and analysis_index < preferred and preferred in eligible:
+            # Results must not precede the method that produces them: the diagram moves forward instead.
+            early, late = specs[analysis_index], specs[preferred]
+            if late["draw"] and not early["draw"] and len(late["requirements"]) <= 3:
+                early.update(draw=True, diagramType=late["diagramType"], diagramSubject=early["requirements"][0])
+                late.update(draw=False, diagramType="", diagramSubject="")
+                _set_words(early, early["targetWords"] - (60 if early.get("includeTable") else 110))
+                _set_words(late, late["targetWords"] + 110)
+                analysis_index = preferred
         sp = specs[analysis_index]
         tasks = sp["requirements"]
         section = next(
@@ -3396,6 +3405,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         )
     if prewriting is not None and analysis:
         _remove_unsupported_extra_equations(plan, supplied_notes, teaching)
+    if prewriting is not None and research_record.get("expansion"):
+        from . import paragraph_repair
+
+        paragraph_repair.cite_restated_figures(plan, subject_contract, " ".join([supplied_notes, teaching or ""]))
     await verify_generated(plan, supplied_notes, teaching, src, facts, _cached_call)
     from .display_consistency import normalize_generated_display
 

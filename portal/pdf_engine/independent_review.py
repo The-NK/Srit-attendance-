@@ -2754,22 +2754,36 @@ def citation_numbers(text, sources=None):
     return found
 
 
+def _surname(author):
+    author = str(author or "").strip()
+    if "," in author:
+        return author.split(",")[0].strip()
+    parts = [p for p in author.split() if p.rstrip(".").lower() not in ("jr", "sr", "ii", "iii")]
+    return parts[-1] if parts else ""
+
+
 def named_citations(text, sources):
     """Source numbers named by an author and year, such as 'Rao et al., 2021'."""
     found = []
     blob = str(text or "")
+    if not re.search(r"(?:19|20)\d\d|n\.d", blob):
+        return found
     for sid, source in (sources or {}).items():
         year = str(source.get("year") or "").strip()
         authors = [str(author).strip() for author in (source.get("authors") or []) if str(author).strip()]
-        if not re.fullmatch(r"(?:19|20)\d{2}", year) or not authors:
+        dated = bool(re.fullmatch(r"(?:19|20)\d{2}", year))
+        if not dated and not authors:
+            # A textbook reference is recorded as "Given Surname, Title." without separate authors.
+            head = re.match(r"((?:[A-Z][\w.'-]*\s+){1,3}[A-Z][\w'-]+),", str(source.get("title") or ""))
+            authors = [head[1]] if head else []
+        if not authors or len(authors[0]) < 3:
             continue
-        name = authors[0]
-        if len(name) < 3:
-            continue
-        pattern = (
-            rf"\b{re.escape(name)}(?:\s+et\s+al\.?)?,?\s*\(?{re.escape(year)}\)?"
-        )
-        if re.search(pattern, blob, re.I):
+        names = {authors[0]} | ({_surname(authors[0])} if len(_surname(authors[0])) >= 3 else set())
+        who = "(?:" + "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)) + ")"
+        others = r"(?:\s+et\s+al\.?|(?:,\s*[A-Z][\w'-]+)*,?\s*(?:&|and)\s+[A-Z][\w'-]+)?"
+        when = re.escape(year) if dated else r"n\.\s?d\.?"
+        pattern = rf"\b(?i:{who}){others},?\s*\(?{when}" + (r"\)?" if dated else "")
+        if re.search(pattern, blob):
             found.append(str(sid))
     return found
 
