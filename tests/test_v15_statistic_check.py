@@ -258,6 +258,111 @@ def test_a_secondary_passage_cannot_stand_in_for_an_official_rate():
     ) == ""
 
 
+def test_a_later_repair_cannot_restore_an_unofficial_canal_figure():
+    sentence = "National canal rice production reached 48 million tonnes in 2019 [1]."
+    removed = (
+        "National canal rice production rose after the lined reaches were completed [1]. "
+        "The survey calendar is still unresolved."
+    )
+    finished = "National canal rice production rose after the lined reaches were completed [1]."
+    passage = (
+        "National canal rice production reached 48 million tonnes in 2019. "
+        "National canal rice production rose after the lined reaches were completed. "
+        "Canal lining changes how much water reaches the fields. "
+        "The lined canal serves the downstream rice plots."
+    )
+    repairs = []
+
+    def canal_plan():
+        plan = report_plan()
+        plan["title"] = "Canal rice production"
+        plan["body"][0][2][1][1] = "Canal lining changes how much water reaches the fields [1]."
+        plan["body"][1][2][1][1] = "The lined canal serves the downstream rice plots. " + sentence
+        ledger = [{
+            "citation": 1, "title": "Canal rice production",
+            "url": "https://doi.org/10.1234/canal-rice", "authors": ["Meera"], "year": 2019,
+            "passage": passage, "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }]
+        plan["refs"] = ["Meera (2019). Canal rice production. https://doi.org/10.1234/canal-rice"]
+        plan["evidenceContract"] = evidence.seal({
+            "academicVersion": 15, "disciplines": ["interpretive"], "researchLedger": ledger,
+        })
+        return plan
+
+    def canal_review(payload):
+        reviews = {}
+        for sid, section in payload["sections"].items():
+            claims = []
+            findings = []
+            for block, content in section["blocks"].items():
+                if not isinstance(content, str):
+                    continue
+                if "[1]" in content:
+                    excerpt = next(
+                        part.strip() for part in content.split(". ")
+                        if "[1]" in part
+                    )
+                    if not excerpt.endswith("."):
+                        excerpt += "."
+                    quote = (
+                        "Canal lining changes how much water reaches the fields."
+                        if "lined reaches" not in excerpt and "48 million" not in excerpt
+                        else (
+                            "National canal rice production reached 48 million tonnes in 2019."
+                            if "48 million" in excerpt
+                            else "National canal rice production rose after the lined reaches were completed."
+                        )
+                    )
+                    claims.append(dict(
+                        block=block, claim=excerpt, basis="published", citation=1, quote=quote,
+                    ))
+                else:
+                    claims.append(dict(block=block, claim=content, basis="foundational"))
+                if "still unresolved" in content:
+                    findings.append(independent_review._finding(
+                        section, block, "unsupported claim", "major",
+                        "The cited source passage does not establish this published claim.",
+                        "The survey calendar is still unresolved.",
+                    ))
+            reviews[sid] = dict(
+                verdict="fail" if findings else "pass",
+                assessment="The section addresses its heading.",
+                claims=claims, findings=findings,
+            )
+        return {"reviews": reviews}
+
+    async def call(prompt, payload):
+        if prompt == independent_review.STATISTIC_PROMPT:
+            return {"results": [dict(id=s["id"], correct=True, figures=[]) for s in payload["statements"]]}
+        if "statements" in payload:
+            return {"results": [dict(id=s["id"], correct=True) for s in payload["statements"]]}
+        if prompt == independent_review.REPAIR_PROMPT:
+            repairs.append(payload)
+            block = next(
+                key for key, value in payload["blocks"].items()
+                if "48 million" in str(value) or "lined reaches" in str(value) or "still unresolved" in str(value)
+            )
+            prefix = "The lined canal serves the downstream rice plots. "
+            if len(repairs) == 1:
+                return {"changes": {block: prefix + removed}}
+            if len(repairs) == 2:
+                return {"changes": {block: prefix + sentence + " The survey calendar is still unresolved."}}
+            return {"changes": {block: prefix + finished}}
+        return canal_review(payload)
+
+    canal_d = dict(D, input="Canal rice production")
+    with tempfile.TemporaryDirectory() as tmp:
+        with patch("portal.db.get_db_path", return_value=str(Path(tmp) / "fixture.db")):
+            with checkpoints.scope("test-restored-canal-figure", {"topic": "canal"}):
+                plan, result = asyncio.run(
+                    independent_review.enforce(canal_plan(), canal_d, call, max_repairs=3)
+                )
+    assert result["status"] == "passed"
+    assert "48 million" not in plan["body"][1][2][1][1]
+    assert len(repairs) == 3
+    assert "restored a national or official figure" in repairs[2]["previousRepairRejected"]
+
+
 def test_undated_national_coffee_production_needs_an_official_passage():
     sentence = "National coffee production reached 48 million tonnes [1]."
     journal = {"1": {

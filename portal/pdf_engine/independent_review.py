@@ -2871,6 +2871,17 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None):
             candidate = validate_content(candidate, d)
             if rerender is not None:
                 candidate = await rerender(candidate)
+            restored = [
+                finding for finding in deterministic(candidate, d, sources, analysis)
+                if finding.get("message") == _MISSING_OFFICIAL
+                or "official source passage" in str(finding.get("message") or "")
+                or "official passage" in str(finding.get("message") or "")
+            ]
+            if restored:
+                raise ValueError(
+                    "The repair restored a national or official figure that no official source passage states. "
+                    "Remove the figure. Do not copy a figure from a secondary passage or from the finding."
+                )
         except RecoverableAcademicError:
             raise
         except (ValueError, asyncio.TimeoutError) as exc:
