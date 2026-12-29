@@ -321,6 +321,56 @@ async def verify_source(client, index, citation, url, record, topic, disciplines
     return result
 
 
+def incomplete_author_name(authors):
+    """A bibliography name that is only an initial is not a usable citation."""
+    return any(len(re.sub(r"[^A-Za-z]", "", str(author))) <= 1 for author in authors or [])
+
+
+async def refresh_incomplete_authors(plan, lookup=None):
+    """Replace an initial-only author with the registry name, without rewriting the report."""
+    from . import evidence
+
+    contract = evidence.trusted(plan.get("evidenceContract"))
+    if not contract:
+        return plan
+    ledger = contract.get("researchLedger") or []
+    if not any(isinstance(entry, dict) and incomplete_author_name(entry.get("authors")) for entry in ledger):
+        return plan
+    lookup = lookup or _crossref
+    changed = False
+    own_client = lookup is _crossref
+    client = httpx.AsyncClient(timeout=8) if own_client else None
+    try:
+        for entry in ledger:
+            if not isinstance(entry, dict) or not incomplete_author_name(entry.get("authors")):
+                continue
+            doi = str(entry.get("doi") or "")
+            url = str(entry.get("url") or "")
+            if not doi and url.startswith("https://doi.org/"):
+                doi = unquote(url[len("https://doi.org/"):])
+            if not doi:
+                continue
+            try:
+                metadata = await lookup(client, doi) if own_client else await lookup(doi)
+            except (httpx.HTTPError, ValueError, KeyError, TypeError, asyncio.TimeoutError):
+                continue
+            authors = [author for author in (metadata or {}).get("authors") or [] if author]
+            if not authors or incomplete_author_name(authors):
+                continue
+            entry["authors"] = authors
+            citation = entry.get("citation")
+            refs = plan.get("refs")
+            if isinstance(refs, list) and isinstance(citation, int) and 1 <= citation <= len(refs):
+                refs[citation - 1] = bibliography(entry)
+            changed = True
+    finally:
+        if client is not None:
+            await client.aclose()
+    if changed:
+        plan["evidenceContract"] = evidence.seal(contract)
+    return plan
+
+
 def bibliography(entry):
     authors = [a for a in entry.get("authors", []) if a]
     if len(authors) > 3:

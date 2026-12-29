@@ -40,6 +40,34 @@ def test_initial_only_author_rebuilds_saved_research():
     assert research_ledger.saved_research_issue(kept) == ""
 
 
+def test_registry_refresh_replaces_an_initial_only_author():
+    import asyncio
+    from portal.pdf_engine import evidence
+
+    plan = {
+        "refs": ["S (2014). Canal seepage on clay soils. https://doi.org/10.1234/canal"],
+        "evidenceContract": evidence.seal({
+            "researchLedger": [{
+                "citation": 1,
+                "title": "Canal seepage on clay soils",
+                "authors": ["S"],
+                "year": 2014,
+                "doi": "10.1234/canal",
+                "url": "https://doi.org/10.1234/canal",
+            }],
+        }),
+    }
+
+    async def lookup(doi):
+        assert doi == "10.1234/canal"
+        return {"authors": ["Meera S"]}
+
+    refreshed = asyncio.run(research_ledger.refresh_incomplete_authors(plan, lookup=lookup))
+    assert refreshed["refs"][0].startswith("Meera S (2014).")
+    sealed = evidence.trusted(refreshed["evidenceContract"])
+    assert sealed["researchLedger"][0]["authors"] == ["Meera S"]
+
+
 def test_fresh_bibliography_entries_always_fit():
     entry = {"authors": ["A. Author"], "year": 2001, "title": "Long title words " * 30, "url": URL}
     record = {"sources": [(research_ledger.bibliography(entry), URL)]}

@@ -1840,6 +1840,13 @@ async def _render_impl(
 
                 restore_generated_signs(plan)
                 align_unit_rows(plan, (plan.get("academicPlan") or {}).get("analysis"))
+                from .pdf_engine.research_ledger import refresh_incomplete_authors
+
+                plan = await refresh_incomplete_authors(plan)
+                pending = job.get("independent-review-unresolved-v15") if job is not None else None
+                if isinstance(pending, dict) and isinstance(pending.get("plan"), dict):
+                    pending["plan"] = await refresh_incomplete_authors(pending["plan"])
+                    job.put("independent-review-unresolved-v15", pending)
 
         plan["generatedFor"] = context
         _emit("Step 4/4: Typesetting & auditing Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)
