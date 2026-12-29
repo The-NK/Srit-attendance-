@@ -1,0 +1,118 @@
+"""Claims stay within what the analysis and the cited passages cover, and repairs converge."""
+
+import asyncio
+from unittest.mock import patch
+
+from portal.pdf_engine import analysis_chain, checkpoints, independent_review as review
+from tests.test_v15_grounded_repair import BAD, D, GOOD, TARIFF, answer, job, rail_plan, sources
+from tests.test_v15_quantitative_requirements import WALL, WALL_COMPARED
+
+TOPIC = "Pump scheduling for municipal reservoirs"
+PUMP = {"1": {"title": "Adaptive pumping", "passage": (
+    "In a simulated three-reservoir network, the adaptive controller reduces pumping energy by 17.4% "
+    "compared with the fixed schedule. Reservoir levels stayed within their operating limits."
+)}}
+
+
+def scope(sentence, src=PUMP, analysis=None, interpretive=False):
+    return review._claim_scope_issue(sentence, src, interpretive, analysis, TOPIC)
+
+
+def test_a_limit_check_or_ratio_is_not_a_sensitivity_analysis():
+    single = dict(WALL, steps=WALL["steps"] + [
+        {"symbol": "r", "label": "Flux ratio", "expression": "q / qMax", "unit": "1"},
+    ], inputs=dict(WALL["inputs"], qMax={"value": 20, "unit": "W/m^2", "meaning": "maximum heat flux"}))
+    result = analysis_chain.solve(single)
+    assert analysis_chain.has_comparison(result) and not analysis_chain.has_sensitivity(result)
+    assert analysis_chain.has_sensitivity(analysis_chain.solve(WALL_COMPARED))
+    plan = {"title": "Wall conduction", "abstract": [], "body": [("Analysis", "", [
+        ("h", "2.1 Sensitivity of Heat Loss"),
+        ("p", "Sensitivity analysis shows that thicker insulation lowers the heat flux through the wall."),
+    ])]}
+    d = dict(input="Wall conduction", kind="caseStudy", notes="")
+    found = {f["category"] for f in review.deterministic(plan, d, {}, result)}
+    assert {"unsupported calculation", "heading mismatch"} <= found
+    found = {f["category"] for f in review.deterministic(plan, d, {}, analysis_chain.solve(WALL_COMPARED))}
+    assert not found & {"unsupported calculation", "heading mismatch"}
+
+
+def test_a_unit_in_the_symbol_column_becomes_its_quantity():
+    plan = {"units": [["L", "m", "insulation thickness"], ["W/m²", "watts per square metre", "heat flow"]]}
+    result = analysis_chain.solve(WALL)
+    plan["units"][1][0] = analysis_chain.display_unit(analysis_chain._unit("W/m^2")[1])
+    analysis_chain.align_unit_rows(plan, result)
+    assert plan["units"][1][0] == "q" and plan["units"][1][2] == "Heat flux"
+
+
+def test_saved_diagrams_are_redrawn_after_an_engine_change():
+    class Canvas:
+        def __init__(self):
+            self.drawn = []
+
+        def stringWidth(self, *args):
+            return 1
+
+        def drawString(self, x, y, text):
+            self.drawn.append(text)
+
+    with job() as saved:
+        saved.put("diagrams[" + checkpoints.digest((("pump",), {})) + "]", [("drawString", (0, 0, "DATA"), {})])
+        canvas = Canvas()
+        checkpoints.diagram(lambda c, name: c.drawString(0, 0, "Data"))(canvas, "pump")
+        checkpoints.diagram(lambda c, name: c.drawString(0, 0, "unused"))(canvas, "pump")
+        assert canvas.drawn == ["Data", "Data"]
+        with patch.object(checkpoints, "_renderer", "next"):
+            checkpoints.diagram(lambda c, name: c.drawString(0, 0, "Signals"))(canvas, "pump")
+        assert canvas.drawn[-1] == "Signals"
+
+
+def test_every_cited_sentence_needs_support():
+    assert scope("The adaptive controller reduces pumping energy compared with the fixed schedule [1].") is None
+    assert scope("Operators replaced corroded valves throughout the northern district [1].")[0] == "unsupported claim"
+    assert review._UNSUPPORTED_REVIEW.search("Source 2 does not discuss valve corrosion.")
+
+
+def test_overreaching_claims_are_flagged():
+    analysis = analysis_chain.solve(WALL)
+    assert scope("The controller ensures that the supply network remains operational during outages.")
+    assert scope("The controller is designed to help the supply network remain operational.") is None
+    assert scope("Soft mounts lengthen the natural period of the frame beyond the dominant frequency range.")[0] == "technical error"
+    assert scope("Soft mounts lengthen the natural period of the frame beyond the dominant period of the excitation.") is None
+    assert scope("Recent studies show that adaptive pumping halves maintenance spending.", analysis=analysis)
+    assert scope("The adaptive controller reduces pumping energy by 17.4% compared to this fixed baseline [1].", analysis=analysis)
+    assert scope("In that simulation the adaptive controller reduces pumping energy by 17.4% compared with the fixed schedule [1].", analysis=analysis) is None
+
+
+def test_an_official_share_written_with_a_percent_sign_needs_an_official_passage():
+    assert review.unverified_national_figure("Public procurement covered 64% of the barley crop [1].", PUMP)
+    assert review.unverified_national_figure("Public procurement covered 64 percent of the barley crop [1].", PUMP)
+
+
+def test_a_cited_aim_keeps_the_aim_without_its_citation():
+    aim = "This report aims to trace how indentured labourers from Punjab laid the track [1]."
+    assert "citation placement" in {f["category"] for f in review.deterministic(rail_plan(aim + " " + GOOD), D, sources(), None)}
+
+    async def call(prompt, payload):
+        assert prompt != review.REPAIR_PROMPT
+        return answer(payload)
+
+    with job():
+        plan, _ = asyncio.run(review.enforce(rail_plan(aim + " " + GOOD), D, call, grounded=True))
+    assert aim.replace(" [1]", "") in plan["body"][0][2][1][1]
+
+
+def test_repair_does_not_reintroduce_failing_material():
+    weak = "Harbour cranes were electrified by municipal engineers [1]."
+    text, dropped = review.screen_repair(GOOD + " " + BAD, f"{GOOD} {weak}", sources(), D["input"], [BAD])
+    assert text == GOOD and dropped == [weak]
+    assert review.screen_repair(GOOD, f"{GOOD} {TARIFF}", sources(), D["input"], [], [TARIFF]) == (GOOD, [TARIFF])
+    assert review._removable({"category": "citation mismatch"}) and not review._removable({"category": "missing analysis"})
+
+
+def test_an_accepted_correction_is_resumed():
+    with job() as saved:
+        original, accepted = rail_plan(), rail_plan(GOOD)
+        review.record_passed(saved, review.content_digest(accepted), accepted, review.content_digest(original))
+        assert review.review_input(original, saved)["body"][0][2][1][1] == GOOD
+        other = rail_plan(TARIFF)
+        assert review.review_input(other, saved) is other

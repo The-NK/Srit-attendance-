@@ -16,7 +16,7 @@ TOPIC = "Railway expansion in colonial Kenya"
 D = {"kind": "caseStudy", "input": TOPIC, "notes": "", "course": "History"}
 FIRST = (
     "Indentured labourers from Punjab laid most of the track across the dry interior. "
-    "Missionary stations near the line opened schools for railway families. "
+    "Missionary stations near the track opened schools for children of labourers. "
     "Settlers lobbied the colonial office for branch lines into the highlands; "
     "traders followed the stations and founded permanent market towns."
 )
@@ -186,7 +186,7 @@ def test_a_stale_mismatched_review_is_reviewed_once_more():
 
 def test_unrepaired_sentence_is_withdrawn_and_length_restored_from_sources():
     order = []
-    filler = "Missionary stations near the line opened schools for railway families [1]."
+    filler = "Missionary stations near the track opened schools for children of labourers [1]."
 
     async def call(prompt, payload):
         if prompt == review.REPAIR_PROMPT:
@@ -202,13 +202,15 @@ def test_unrepaired_sentence_is_withdrawn_and_length_restored_from_sources():
 
     async def rerender(candidate):
         order.append("render")
+        if filler not in candidate["body"][0][2][1][1]:
+            raise review.SparseLayout("Page 2: sparse body", {2: (0.7, 0.75)})
         return candidate
 
     with job():
         plan, result = asyncio.run(review.enforce(rail_plan(), D, call, rerender=rerender, grounded=True))
     text = plan["body"][0][2][1][1]
     assert result["status"] == "passed" and BAD not in text and filler in text
-    assert order == ["repair", "repair", "balance", "render"]
+    assert order == ["repair", "render", "balance", "render"]
 
 
 def test_corrected_draft_survives_a_layout_failure():

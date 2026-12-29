@@ -195,9 +195,14 @@ def diagram(fn):
         job = current.get()
         if job is None:
             return fn(canvas, *args, **kwargs)
-        key = "diagrams[" + digest((args, kwargs)) + "]"
+        # Saved drawing commands are valid only for the engine revision that produced them.
+        suffix = "]:" + renderer_fingerprint()
+        key = "diagrams[" + digest((args, kwargs)) + suffix
         ops = job.get(key)
         if ops is None:
+            with job.lock:
+                for old in [k for k in job.data if k.startswith("diagrams[") and not k.endswith(suffix)]:
+                    job.data.pop(old, None)
             recorder = Drawing(canvas)
             fn(recorder, *args, **kwargs)
             ops = job.put(key, recorder.ops)

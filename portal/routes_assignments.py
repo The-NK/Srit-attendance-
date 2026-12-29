@@ -2097,7 +2097,7 @@ async def _render_impl(
                 binaries, primary_qa, qa_by_style, strict_audit = await run_render(
                     _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
                 )
-            independent_review.record_passed(job, final_hash)
+            independent_review.record_passed(job, final_hash, plan, original_review_hash)
         except asyncio.CancelledError:
             raise
         except asyncio.TimeoutError:

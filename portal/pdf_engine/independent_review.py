@@ -190,11 +190,13 @@ or adding a hedge leaves it wrong. Source passages may lose fraction bars, roots
 if the supplied material does not establish the correct formula or value, remove that formula or value and
 describe the relationship in words.
 When mustRemove is present, delete every listed sentence or rewrite it completely; it may not remain.
+Sentences in removedStatements failed an earlier review. Do not write them or close variants again.
 When sourceMaterial is present, build each new cited sentence from one listed statement of one source, keep
 that statement's key terms, and end the sentence with that single citation [n]. Do not group citations.
 Use only material that answers the block's own section heading, and prefer the citations in plannedSources.
 Write in your own words. Never present a cited author's method or purpose ("this paper examines") as this
 report's own. Statements of this report's aims carry no citation.
+When you delete the report's only discussion of a limitation, keep a supported statement of that limitation.
 Keep sentences that no finding concerns. Do not add general commentary to make up length: a separate step
 restores page balance after this repair.
 """
@@ -204,9 +206,10 @@ Factual corrections shortened these paragraphs. For each listed block, write onl
 about addWords words in total. Do not repeat or rewrite the existing paragraph.
 Each new sentence must continue that paragraph's own argument and answer its section heading:
 - specific reasoning about what the paragraph's existing statements or the verified results imply, how they
-  relate to one another, or what they cannot establish; or
+  relate to one another, or what they cannot establish, naming the cause, contrast or consequence; or
 - a statement from that block's sourceMaterial that the report does not already make, written in your own
-  words with that statement's key terms and ending with its single citation [n].
+  words with that statement's key terms and ending with its single citation [n]. Cite nothing else.
+When undevelopedRequirements is present and one fits this paragraph, develop it.
 Do not add numbers, dates, measurements, named people or places absent from the cited statement, new studies,
 experiments, protocols or safety claims. Do not restore anything in removedStatements. Do not write general
 commentary, restate the paragraph, or name a reference in prose.
@@ -218,7 +221,9 @@ _UNSUPPORTED_REVIEW = re.compile(
     r"\b(?:source|abstract|passage|citation|reference|study|paper)s?\b[^.!?]{0,100}?"
     r"\b(?:does not|do not|doesn't|don't|fails? to|cannot|can't)\s+"
     r"(?:explicitly\s+|fully\s+|directly\s+)?"
-    r"(?:support|confirm|establish|mention|state|justify|substantiate|provide evidence)\b"
+    r"(?:support|confirm|establish|mention|state|justify|substantiate|provide evidence|"
+    r"discuss|address|document|cover|contain|include|specify)\b"
+    r"|\b(?:is|are)\s+(?:only|solely)\s+supported\s+by\b|\b(?:is|are)\s+supported\s+only\s+by\b"
     r"|\b(?:claim|statement|assertion|conclusion|finding)\s+(?:is|remains)\s+"
     r"(?:unsupported|unsubstantiated|incorrect|fabricated)\b"
     r"|\bwithout\s+(?:presenting|providing|showing|reporting|any)\s+(?:the\s+|any\s+|supporting\s+)?"
@@ -996,6 +1001,100 @@ def uncorroborated_preprint_figure(sentence, sources):
     )
 
 
+_ASSURED_OUTCOME = re.compile(
+    r"\b(?:ensur(?:e|es|ing)|guarante(?:e|es|eing))\s+(?:that\s+)?[^.!?;]{0,80}?"
+    r"\b(?:remains?|stays?|keeps?)\s+(?:fully\s+)?(?:functional|operational|intact|undamaged)\b"
+    r"|\b(?:ensur(?:e|es|ing)|guarante(?:e|es|eing))\s+(?:that\s+)?[^.!?;]{0,80}?"
+    r"\b(?:maintains?|preserves?)\s+operational continuity\b"
+    r"|\b(?:function|operate|remain|survive)s?\s+without\s+(?:any\s+)?(?:harm|damage)\b",
+    re.I,
+)
+_ASSURANCE_HEDGE = re.compile(r"\b(?:aims?|aimed|intended|designed|seeks?|helps?|may|might|could|can|whether|not|cannot)\b", re.I)
+_PERIOD_AGAINST_FREQUENCY = re.compile(
+    r"\b(?:lengthen|extend|increas|rais|shift|mov|shorten|reduc|lower)\w*\s+(?:the\s+)?(?:[\w-]+\s+){0,3}periods?\b"
+    r"[^.;]{0,60}?\b(?:beyond|above|below|outside|away from|past)\s+(?:the\s+)?(?:[\w-]+\s+){0,2}frequenc(?:y|ies)\b",
+    re.I,
+)
+_UNCITED_FINDING = re.compile(
+    r"\b(?:prototype (?:designs?|tests?|analys[ie]s)|(?:recent|several|numerous|empirical|field|experimental) "
+    r"(?:studies|trials|surveys|investigations))\s+(?:have\s+)?(?:indicate|show|shown|suggest|reveal|demonstrate)d?\b",
+    re.I,
+)
+_OWN_BASELINE = re.compile(
+    r"\b(?:compared (?:to|with)|relative to|over|than|against)\s+(?:this|our)\s+(?:[\w-]+\s+){0,3}?"
+    r"(?:baseline|case|design|scheme|model|result|analysis|plan|timing)\b",
+    re.I,
+)
+_SHARE = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:%|percent\b)", re.I)
+_OWN_AIM = re.compile(
+    r"^\s*(?:(?:furthermore|moreover|additionally|also|finally),?\s+)?(?:the\s+objectives?\s+of\s+)?"
+    r"(?:this|the)\s+(?:seminar(?:\s+report)?|report|mini[- ]?project|case\s+study)\s+"
+    r"(?:also\s+)?(?:aims?|seeks?|includes?|addresses|references|intends?|examines|evaluates|traces|explores)\b"
+    r"|^\s*it\s+concludes\s+by\b",
+    re.I,
+)
+
+
+_CITED_AIM = (
+    "A citation is attached to a statement of this report's own aims. State the aim without a "
+    "citation, or state the source's finding on its own."
+)
+
+
+def uncite_aims(text, findings):
+    """Remove the citation from statements of the report's own aims, keeping the aims."""
+    for finding in findings:
+        sentence = _flagged_sentence(text, finding) if finding.get("message") == _CITED_AIM else ""
+        if sentence and not _measurement_tokens(sentence):
+            text = text.replace(sentence, re.sub(r"\s*\[\d+(?:\s*,\s*\d+)*\]", "", sentence))
+    return text
+
+
+def _claim_scope_issue(sentence, sources, interpretive, analysis, topic):
+    """(category, message) for a statement that claims more than its evidence covers."""
+    cited = list(dict.fromkeys(citation_numbers(sentence, sources)))
+    if _PERIOD_AGAINST_FREQUENCY.search(sentence):
+        return "technical error", (
+            "A period is compared with a frequency range. Period and frequency are reciprocals: "
+            "compare the period with periods, or the frequency with frequencies."
+        )
+    assured = _ASSURED_OUTCOME.search(sentence)
+    if assured and not _ASSURANCE_HEDGE.search(sentence[:assured.start()]):
+        return "unsupported claim", (
+            "The sentence assures continued operation or freedom from damage, which no retrieved evidence "
+            "guarantees. State the intended or likely reduction in risk."
+        )
+    if not cited:
+        if analysis and _UNCITED_FINDING.search(sentence):
+            return "unsupported claim", (
+                "The sentence reports findings of an unidentified study. State only what one cited passage "
+                "says and cite it, or remove the sentence."
+            )
+        return None
+    if analysis and _OWN_BASELINE.search(sentence) and any(
+        v in _SHARE.findall(str((sources.get(n) or {}).get("passage") or ""))
+        for v in _SHARE.findall(sentence) for n in cited
+    ):
+        return "unsupported claim", (
+            "A percentage measured in the cited study is presented as relative to this report's own case. "
+            "Attribute the figure to that study and its own test case, or remove it."
+        )
+    if interpretive and _OWN_AIM.search(sentence):
+        return "citation placement", _CITED_AIM
+    for n in cited:
+        source = sources.get(n) or {}
+        if not source.get("passage") or source.get("metadataStatus") == "mismatch":
+            continue
+        if _SELF_DESCRIPTION.search(sentence) or len(sentence.split()) < 6:
+            continue
+        if not supporting_passage_quote(sentence, source, topic):
+            return "unsupported claim", (
+                f"The passage of source [{n}] does not establish this statement. State only what one "
+                f"sentence of that passage says, keeping its key terms, or remove citation [{n}] with the claim."
+            )
+    return None
+
+
 def _method_and_reference_findings(plan, d, inventory, sources, analysis, protected):
     """Check that a planned report keeps its method and cites its references in the standard form."""
     academic = plan.get("academicPlan") or {}
@@ -1023,6 +1122,14 @@ def _method_and_reference_findings(plan, d, inventory, sources, analysis, protec
                 ))
                 continue
         for sentence in sentences(value):
+            scoped = _claim_scope_issue(sentence, sources, interpretive, analysis, d.get("input", ""))
+            if scoped and not (
+                _PROSE_CITATION.search(sentence) or (interpretive and (
+                    uncorroborated_preprint_figure(sentence, sources) or borrowed_voice(sentence, sources)
+                ))
+            ):
+                findings.append(_finding(section, key, scoped[0], "major", scoped[1], sentence))
+                continue
             if _PROSE_CITATION.search(sentence):
                 findings.append(_finding(
                     section, key, "citation form", "major",
@@ -1216,7 +1323,12 @@ def deterministic(plan, d, sources, analysis):
                         section, key, "filler", "minor",
                         "Use a specific explanation instead of a general phrase.", sentence,
                     ))
-                if _COMPARATIVE_CLAIM.search(sentence) and not analysis_chain.has_comparison(analysis):
+                claimed = _COMPARATIVE_CLAIM.search(sentence)
+                if claimed and not (
+                    analysis_chain.has_sensitivity(analysis)
+                    if re.match(r"sensitivity|parametric", claimed[0], re.I)
+                    else analysis_chain.has_comparison(analysis)
+                ):
                     findings.append(_finding(
                         section, key, "unsupported calculation", "major",
                         "The report claims a sensitivity or comparative result that its verified analysis "
@@ -1617,6 +1729,19 @@ def deterministic(plan, d, sources, analysis):
             value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
             for value in section["blocks"].values()
         )
+        if (
+            isinstance(analysis, dict) and analysis.get("type") == "chain"
+            and re.search(r"\b(?:sensitivity|parametric)\b", heading_text, re.I)
+            and not re.search(r"limit|scope", heading_text, re.I)
+            and not analysis_chain.has_sensitivity(analysis)
+            and any(b[0] == "h" and str(b[1]) == heading_text for page in plan.get("body", []) for b in page[2])
+        ):
+            findings.append(_finding(
+                section, next(iter(section["blocks"])), "heading mismatch", "major",
+                f'The heading "{heading_text}" promises a sensitivity study, but the verified analysis '
+                "evaluates a single case. Rename the heading to describe what this section discusses.",
+                heading_text,
+            ))
         for subject, pattern in specialized.items():
             if re.search(r"\b(?:" + pattern + r")\b", heading_text, re.I):
                 if not re.search(r"\b(?:" + pattern + r")\b", content_text, re.I):
@@ -2716,7 +2841,7 @@ def cited_figure_conflict(sentence, sources):
     return ""
 
 
-_PERCENT_FIGURE = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:percent|%)\b", re.I)
+_PERCENT_FIGURE = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:percent\b|%)", re.I)
 _MISSING_OFFICIAL = (
     "This national or official figure is not stated in a retrieved official source passage. "
     "Cite the official source that reports the figure, or remove the figure."
@@ -3259,19 +3384,43 @@ def review_input(plan, job):
     """Resume from the draft an unsuccessful review saved; drafts can predate unit-table alignment."""
     previous = job.get(PENDING_REVIEW) if job is not None else None
     if not (isinstance(previous, dict) and isinstance(previous.get("plan"), dict)):
-        return plan
-    draft = previous["plan"]
+        draft = _accepted_plan(plan, job)
+        if draft is None:
+            return plan
+    else:
+        draft = previous["plan"]
     analysis_chain.align_unit_rows(draft, (draft.get("academicPlan") or {}).get("analysis"))
     return draft
 
 
-def record_passed(job, content_hash):
-    """A passed review supersedes any saved draft, so a later resume starts from the accepted plan."""
+PASSED_REVIEW = "independent-review-passed-v15"
+
+
+def _accepted_plan(plan, job):
+    """The corrected plan an earlier review accepted for this same generated content."""
+    saved = job.get(PASSED_REVIEW) if job is not None else None
+    if not isinstance(saved, dict) or not isinstance(saved.get("plan"), dict):
+        return None
+    if saved.get("origin") != content_digest(plan):
+        return None
+    accepted = saved["plan"]
+    return accepted if content_digest(accepted) == saved.get("contentHash") else None
+
+
+def record_passed(job, content_hash, plan=None, origin=None):
+    """A passed review supersedes any saved draft, so a later resume starts from the accepted plan.
+
+    With ``plan`` and the digest ``origin`` of the generated content, the corrected plan is kept,
+    so a later run reviews it again instead of repeating the same repairs.
+    """
     if job is None:
         return
     with job.lock:
         job.data.pop(PENDING_REVIEW, None)
-    job.put("independent-review-passed-v15", dict(contentHash=content_hash))
+    record = dict(contentHash=content_hash)
+    if plan is not None and origin and origin != content_hash:
+        record.update(origin=origin, plan={k: v for k, v in plan.items() if k != "independentReview"})
+    job.put(PASSED_REVIEW, record)
 
 
 class SparseLayout(ValueError):
@@ -3312,12 +3461,12 @@ def _overlap(a, b):
     return len(x & y) / min(len(x), len(y)) if x and y else 0.0
 
 
-def source_material(plan, sources, limit=40):
+def source_material(plan, sources, limit=40, unused_only=False):
     """Usable source statements the report has not used yet, least used first."""
     used = [s for text in _prose(plan).values() for s in sentences(text) if citation_numbers(s)]
     rows = []
     for n, source in (sources or {}).items():
-        if source.get("metadataStatus") == "mismatch":
+        if source.get("metadataStatus") == "mismatch" or "relations only" in str(source.get("evidenceScope") or ""):
             continue
         parts = sentences(source.get("passage") or "")
         if len(parts) > 1 and not re.search(r"[.!?)]$", parts[-1]):
@@ -3336,6 +3485,8 @@ def source_material(plan, sources, limit=40):
                     continue
                 rows.append((max((_overlap(piece, s) for s in used), default=0.0), n, piece))
     rows.sort(key=lambda row: row[0])
+    if unused_only:
+        rows = [row for row in rows if row[0] < 0.5]
     return [dict(citation=f"[{n}]", statement=piece) for _, n, piece in rows[:limit]]
 
 
@@ -3372,11 +3523,23 @@ def _flagged_sentence(text, finding):
     return hits[0] if len(hits) == 1 else ""
 
 
+def _removable(finding):
+    """Whether deleting the flagged sentence resolves the finding."""
+    category = str(finding.get("category") or "").casefold()
+    if "experimental protocol" in str(finding.get("message")):
+        return False
+    if category in _REMOVABLE:
+        return True
+    return bool(re.search(r"citation|unsupported|incorrect|inaccura|overstat|overgenerali|repeat|repetit|redundan|"
+                          r"factual|misattribut|misrepresent|filler|irrelevant|unrelated", category)) and not re.search(
+        r"missing", category)
+
+
 def withdraw_unrepaired(text, findings, sources):
     """Remove sentences whose defect a repair left in place. Returns the text and what was removed."""
     removed = []
     for finding in findings:
-        if finding.get("category") not in _REMOVABLE or "experimental protocol" in str(finding.get("message")):
+        if not _removable(finding):
             continue
         sentence = _flagged_sentence(text, finding)
         if not sentence:
@@ -3395,6 +3558,31 @@ def withdraw_unrepaired(text, findings, sources):
                 text = " ".join(kept)
                 removed.append(sentence)
     return text, removed
+
+
+def screen_repair(original, text, sources, topic, removed, elsewhere=()):
+    """Drop sentences a repair introduced that the review would reject again.
+
+    Returns the screened text and the dropped sentences. Nothing is dropped when too little
+    of the paragraph would remain; the review then judges it.
+    """
+    before = {_norm(s) for s in sentences(original)}
+    kept, dropped = [], []
+    for sentence in sentences(text):
+        if _norm(sentence) in before:
+            kept.append(sentence)
+            continue
+        cited = list(dict.fromkeys(citation_numbers(sentence, sources)))
+        weak = any(
+            (sources.get(n) or {}).get("passage") and not supporting_passage_quote(sentence, sources[n], topic)
+            for n in cited
+        ) or any(similarity(sentence, old) >= 0.75 for old in removed) or (
+            len(concept_tokens(sentence)) >= 8 and any(similarity(sentence, old) >= 0.6 for old in elsewhere)
+        )
+        (dropped if weak else kept).append(sentence)
+    if not dropped or len(" ".join(kept).split()) < 12:
+        return text, []
+    return " ".join(kept), dropped
 
 
 def _page_words(plan):
@@ -3436,20 +3624,32 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
     owner = {key: s for s in inventory.values() for key in s["blocks"]}
     prose = _prose(plan)
     request = {}
-    material = source_material(plan, sources, limit=200)
+    material = source_material(plan, sources, limit=200, unused_only=True)
     allowed = {}
+    common = set(concept_tokens(f"{d.get('input', '')} {plan.get('title', '')}"))
+    contract = evidence.trusted(plan.get("evidenceContract")) or {}
+    uncovered = []
+    if contract.get("disciplines") and contract.get("requirements"):
+        uncovered = [
+            contract["requirements"].get(name, name)
+            for name, present in evidence.coverage(plan, contract).items() if not present and name != "code"
+        ]
     for group, words in needs.items():
         keys = [k for k in prose if k.startswith(f"{group}.") and k not in protected and k in owner]
         if not keys or words < 8:
             continue
         chosen = [k for k in keys if k in prefer] or sorted(keys, key=lambda k: len(prose[k].split()))[:2]
         chosen = chosen[:3]
-        page_text = " ".join(prose[k] for k in keys)
         for key in chosen:
             scope = planned_sources(plan, key)
             allowed[key] = scope
-            local = [m for m in material if not scope or m["citation"].strip("[]") in scope]
-            local.sort(key=lambda m: _overlap(m["statement"], page_text))
+            heading = owner[key]["section"]
+            own = set(concept_tokens(f"{heading} {prose[key]}")) - common
+            local = [] if re.search(r"\bobjectives?\b", heading, re.I) else [
+                m for m in material
+                if (m["citation"].strip("[]") in scope if scope else own & set(concept_tokens(m["statement"])))
+            ]
+            local.sort(key=lambda m: -len(own & set(concept_tokens(m["statement"]))))
             request[key] = dict(
                 section=owner[key]["section"], paragraph=prose[key], addWords=max(8, words // len(chosen)),
                 sourceMaterial=local[:8],
@@ -3466,6 +3666,8 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
         )
         if analysis:
             payload["verifiedResults"] = (analysis.get("table") or {}).get("rows")
+        if uncovered:
+            payload["undevelopedRequirements"] = uncovered
         if problem:
             payload["previousAttemptRejected"] = problem
         try:
@@ -3485,8 +3687,15 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
             good, count = [], 0
             for sentence in sentences(addition):
                 issue = _addition_issue(sentence, sources, d.get("input", ""), removed)
-                if not issue and allowed[key] and set(citation_numbers(sentence, sources)) - allowed[key]:
+                offered = {m["citation"].strip("[]") for m in row["sourceMaterial"]}
+                if not issue and set(citation_numbers(sentence, sources)) - offered:
                     issue = "Use only the sources listed for this block."
+                if not issue and any(
+                    _overlap(sentence, old) >= 0.6
+                    for other, body in _prose(result).items() if other != key and other not in protected
+                    for old in sentences(body) if len(old.split()) >= 8
+                ):
+                    issue = "This repeats another paragraph: " + sentence[:160]
                 if not issue and any(
                     _overlap(sentence, old) >= 0.6 for old in sentences(_prose(result)[key]) + good
                 ):
@@ -3580,6 +3789,10 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
             layout_pending = bool(saved.get("layoutPending"))
             if isinstance(saved.get("baseline"), dict):
                 baseline = {int(k): v for k, v in saved["baseline"].items()}
+        elif job is not None and rerender is not None:
+            passed = job.get(PASSED_REVIEW)
+            # A plan accepted earlier is fitted again in case the layout has changed since.
+            layout_pending = isinstance(passed, dict) and "plan" in passed and passed.get("contentHash") == content_digest(working)
 
     def retire_objectives(candidate):
         academic = candidate.get("academicPlan")
@@ -3602,9 +3815,11 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                 baseline={str(k): v for k, v in baseline.items()},
             ))
 
-    async def fit(candidate, prefer=()):
+    async def fit(candidate, prefer=(), required_only=False):
         now = _page_words(candidate)
         needs = {g: baseline[g] - now[g] for g in now if g in baseline and baseline[g] - now[g] > max(12, baseline[g] * 0.06)}
+        if required_only and rerender is not None:
+            needs = {}
         if needs:
             candidate = await balance_pages(candidate, d, call, needs, sources, analysis, protected, removed, prefer)
         if rerender is None:
@@ -3754,19 +3969,43 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
             if earlier_error and "previousRepairRejected" not in repair_payload:
                 repair_payload["previousRepairRejected"] = earlier_error
             repair_payload["sourceMaterial"] = source_material(working, sources)
+            if removed:
+                repair_payload["removedStatements"] = removed[-30:]
             repair_payload["plannedSources"] = {
                 key: sorted(planned_sources(working, key)) for key in targets if planned_sources(working, key)
             }
             repair_payload["mustRemove"] = {
                 key: listed for key, rows in targets.items()
                 if isinstance(repair_payload["blocks"][key], str) and (listed := [
-                    s for f in rows if f["category"] in _REMOVABLE and f["category"] != "method mismatch"
+                    s for f in rows if _removable(f) and f["category"] != "method mismatch" and f["message"] != _CITED_AIM
                     and (s := _flagged_sentence(repair_payload["blocks"][key], f))
                 ])
             }
+        settled = {}
+        if grounded:
+            # The last attempt withdraws flagged sentences instead of writing new claims that
+            # would have no further chance of correction.
+            for key, rows in targets.items():
+                text = repair_payload["blocks"][key]
+                if not isinstance(text, str):
+                    continue
+                if all(f["message"] == _CITED_AIM for f in rows) and uncite_aims(text, rows) != text:
+                    settled[key] = uncite_aims(text, rows)
+                elif attempt == max_repairs - 1 and all("promises a sensitivity study" in f["message"] for f in rows):
+                    number = re.match(r"^(?:\d+(?:\.\d+)*\.?\s+)?", text)[0]
+                    settled[key] = number + "Scope of the Analysis"
+                elif attempt == max_repairs - 1 and all(_removable(f) for f in rows):
+                    _, gone = withdraw_unrepaired(text, rows, sources)
+                    if len(gone) >= len({_flagged_sentence(text, f) for f in rows}):
+                        settled[key] = text
+        if settled:
+            repair_payload["blocks"] = {k: v for k, v in repair_payload["blocks"].items() if k not in settled}
+            repair_payload["findings"] = [f for f in blocking if f["block"] not in settled]
         try:
             try:
-                if grounded and len(targets) > 4:
+                if settled and not repair_payload["blocks"]:
+                    answer = {"changes": {}}
+                elif grounded and len(repair_payload["blocks"]) > 4:
                     answer = await _chunked_repair(call, repair_payload)
                 else:
                     answer = await call(REPAIR_PROMPT, repair_payload)
@@ -3775,6 +4014,8 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                     raise
                 answer = {}
             changes = answer.get("changes") if isinstance(answer, dict) else None
+            if settled:
+                changes = {**(changes if isinstance(changes, dict) else {}), **settled}
             if final and not (isinstance(changes, dict) and set(changes) & allowed):
                 changes = {key: repair_payload["blocks"][key] for key in targets}
             if not isinstance(changes, dict) or not changes:
@@ -3824,7 +4065,25 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                     group, index = _locate(candidate, key)
                     if group[index][0] != "p":
                         continue
-                    text, gone = withdraw_unrepaired(str(group[index][1]), rows if final else [], sources)
+                    text = uncite_aims(str(group[index][1]), rows)
+                    if text != group[index][1]:
+                        group[index] = ("p", text, *group[index][2:])
+                        changed.add(key)
+                    text, gone = withdraw_unrepaired(
+                        text, [f for f in rows if f["message"] != _CITED_AIM] if final else [], sources,
+                    )
+                    old_group, old_index = _locate(working, key)
+                    if old_group[old_index][0] == "p" and key in changed and key not in settled:
+                        summary = bool(_SUMMARY_SECTION.search(" ".join(f["section"] for f in rows)))
+                        elsewhere = [] if summary else [
+                            s for other, body in _prose(candidate).items()
+                            if other != key and other not in protected and not other.startswith("0.")
+                            for s in sentences(body) if len(concept_tokens(s)) >= 8
+                        ]
+                        text, screened = screen_repair(
+                            str(old_group[old_index][1]), text, sources, d.get("input", ""), removed, elsewhere,
+                        )
+                        gone = gone + screened
                     if gone:
                         group[index] = ("p", text, *group[index][2:])
                         changed.add(key)
@@ -3845,7 +4104,8 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                 retire_objectives(candidate)
                 corrected = candidate
                 try:
-                    candidate = await fit(candidate, changed)
+                    # After the last correction, add text only where the pages require it.
+                    candidate = await fit(candidate, changed, required_only=attempt == max_repairs - 1)
                 except RecoverableAcademicError:
                     raise
                 except SparseLayout as exc:

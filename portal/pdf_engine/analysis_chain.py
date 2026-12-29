@@ -1289,6 +1289,20 @@ def align_unit_rows(plan, result):
             for other in plan["units"]
         ):
             continue
+        if symbol not in declared and declared:
+            # A unit written in the symbol column stands for the quantity measured in that unit.
+            owners = [
+                (name, unit, meaning) for name, (_, unit, meaning) in declared.items()
+                if unit and unit == symbol and meaning
+            ]
+            if owners:
+                listed = {str(r[0]).strip() for r in plan["units"] + kept if isinstance(r, (list, tuple)) and r}
+                free = [o for o in owners if o[0] not in listed]
+                if not free:
+                    continue
+                computed = {str(step.get("symbol")) for step in result.get("steps") or []}
+                best = max(free, key=lambda o: (len(_keywords(row[2]) & _keywords(o[2])), o[0] in computed))
+                row = tuple(best) if isinstance(row, tuple) else list(best)
         kept.append(row)
     plan["units"] = kept
 
@@ -1335,6 +1349,39 @@ def has_comparison(result):
         shapes.setdefault(key, []).append(names)
         earlier.add(step.get("symbol"))
     return any(re.search(r"[<>≤≥]", str(check)) for check in result.get("checks") or [])
+
+
+_VARIATION_LABEL = re.compile(
+    r"\b(?:sensitiv\w*|parametric|reduction|saving|improvement|alternative|baseline|revised|modified|"
+    r"doubled|halved|thicker|thinner|increased|decreased|reduced|higher|lower|varied|change|scenario|"
+    r"versus|vs)\b|\d+\s*%",
+    re.I,
+)
+
+
+def has_sensitivity(result):
+    """Whether a verified chain evaluates a result under changed conditions.
+
+    Comparing one result with a limit, or expressing it as a ratio of an input, shows nothing
+    about how that result responds when an input varies.
+    """
+    if not isinstance(result, dict) or result.get("type") != "chain":
+        return False
+    earlier = set()
+    shapes: dict = {}
+    for step in result.get("steps") or []:
+        expression = str(step.get("expression") or "")
+        names = set(re.findall(r"\b[A-Za-z][A-Za-z0-9]*\b(?!\s*\()", expression))
+        if len(names & earlier) >= 2 and re.search(r"[/-]", expression):
+            return True
+        if _VARIATION_LABEL.search(str(step.get("label") or "")):
+            return True
+        key = (_skeleton(expression), step.get("unit"))
+        if any(other != names and other & names for other in shapes.get(key, [])):
+            return True
+        shapes.setdefault(key, []).append(names)
+        earlier.add(step.get("symbol"))
+    return False
 
 
 _RISE = re.compile(
