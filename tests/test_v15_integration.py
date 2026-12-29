@@ -11,9 +11,12 @@ from tests.test_pdf_contracts import _create_and_fill, _mock_ai_provider
 
 @pytest.mark.parametrize("kind,total,variant", [
     ("caseStudy", 6, ""), ("caseStudy", 7, ""), ("seminar", 9, ""), ("seminar", 9, "formula"),
+    ("seminar", 9, "expanded"),
 ])
 def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, total, variant):
     rebuild = variant == "formula"
+    expanded = variant == "expanded"
+    offered = []
     from portal.pdf_engine import planner, research_ledger
 
     calls = []
@@ -32,17 +35,34 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
                 limitation="Use only the statements established by the supplied passage.",
                 issues=[],
             ))
+        if expanded:
+            for e in entries:
+                e.update(doi=f"10.1234/survey{e['citation']}", metadataStatus="verified")
         return dict(
             sources=list(sources),
             reading=" ".join(
                 f'Source [{e["citation"]}] (retrieved passage): {e["passage"]}' for e in entries
             ),
-            entries=entries, excluded=[], limitations=[],
+            entries=entries, excluded=[], limitations=[], **({"officialRank": 1} if expanded else {}),
         )
 
     async def provider(instruction, payload, search=False):
         calls.append(instruction[:60])
         prompts.append(instruction)
+        if expanded:
+            if instruction.startswith("RESEARCH SEARCH PLAN"):
+                return {"queries": ["trigonometric surveying"]}
+            if instruction.startswith("SOURCE RELEVANCE SCREEN"):
+                return {"results": [
+                    {"id": c["id"], "fit": "core" if c["title"] != "Unrelated work" else "peripheral",
+                     "credible": True, "aspect": c["title"]} for c in payload["candidates"]]}
+            if instruction.startswith("ANALYSIS VALIDITY CHECK"):
+                return {"sound": True, "problem": ""}
+            if instruction.startswith("PARAGRAPH COHERENCE CHECK"):
+                return {"results": [{"id": x["id"], "correct": True} for x in payload["statements"]]}
+            if isinstance(payload, dict) and isinstance(payload.get("pages"), list):
+                offered.extend(o["evidence"] for page in payload["pages"]
+                               for o in page.get("sectionObjectives") or [] if o.get("evidence"))
         if rebuild and instruction.startswith("ANALYSIS FORMULA CHECK") and payload["steps"][1]["label"] == "Total height":
             return {"results": [
                 {"symbol": "h", "correct": True},
@@ -129,6 +149,18 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
         return await _mock_ai_provider(instruction, payload, search=search)
 
     monkeypatch.setattr(research_ledger, "build", research)
+    if expanded:
+        from portal.pdf_engine import research_expansion
+
+        async def unrelated(client, queries, topic):
+            return [dict(doi="10.1234/other", url="https://doi.org/10.1234/other", title="Unrelated work",
+                         abstract="Unrelated.", year=2020, cited=0, type="article", venue="V")]
+
+        async def no_text(client, candidate):
+            return ""
+
+        monkeypatch.setattr(research_expansion, "gather_candidates", unrelated)
+        monkeypatch.setattr(research_expansion, "_full_text", no_text)
     monkeypatch.setattr(planner, "provider_call", provider)
     did = _create_and_fill(
         client, kind, contentSource="ai", inputMode="topic", topicInput="Trigonometry",
@@ -185,6 +217,13 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
         assert len(plans) == 2 and "Label the sum as the height above ground." in plans[1]
         assert response.json()["reportPlan"]["academicPlan"]["analysis"]["steps"][1]["label"] == "Height above ground"
     assert response.status_code == 200, response.text
+    if expanded:
+        contract = response.json()["reportPlan"]["evidenceContract"]
+        assert contract["researchExpansion"] == 1 and contract["coherence"] == 1 and offered
+        for name in ("RESEARCH SEARCH PLAN", "SOURCE RELEVANCE SCREEN", "ANALYSIS VALIDITY CHECK", "PARAGRAPH COHERENCE CHECK"):
+            assert any(c.startswith(name) for c in calls), name
+        assert any("keep terms" in text for text in prompts)
+        assert all(e.get("fit") == "core" for e in contract["researchLedger"])
     data = response.json()
     assert data["qa"]["academicReview"]["status"] == "passed"
     assert data["reportPlan"]["academicPlan"]["version"] == 15

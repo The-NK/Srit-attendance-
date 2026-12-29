@@ -336,6 +336,14 @@ def verify_claims(plan, notes, teaching=""):
             (re.findall(r"https://\S+", ref) or [""])[-1]
             for ref in plan.get("refs", [])
         ]
+    if contract and contract.get("researchExpansion") and isinstance(plan.get("numericEvidence"), list):
+        # The signed ledger already establishes figures cited from these passages. Dropping the
+        # model's own record grants nothing: each figure still needs its citation in the sentence.
+        held = {e.get("url") for e in contract.get("researchLedger") or [] if e.get("url") and e.get("passage")}
+        plan["numericEvidence"] = [
+            r for r in plan["numericEvidence"]
+            if not (isinstance(r, dict) and r.get("basis") == "cited" and r.get("url") in held and not r.get("equation"))
+        ]
     for record in plan.get("numericEvidence", []):
         if not isinstance(record, dict):
             raise ValueError("Invalid evidence record.")

@@ -9,7 +9,7 @@ import re
 from portal.claim_checks import (
     _FILLER, claim_issues, concept_tokens, duplicate_label, sentences, similarity,
 )
-from . import analysis_chain, checkpoints, evidence
+from . import analysis_chain, checkpoints, evidence, paragraph_repair
 from .academic_plan import RecoverableAcademicError, quotation_text
 
 logger = logging.getLogger(__name__)
@@ -446,10 +446,12 @@ def supporting_passage_quote(claim, source, topic=""):
     parts = sentences(passage)
     candidates = list(parts)
     # A claim can combine facts that the passage states across neighbouring sentences.
-    for width in range(2, len(parts) + 1):
+    # In a long passage, terms scattered over distant sentences do not establish one claim.
+    bounded = bool((source or {}).get("bounded"))
+    for width in range(2, min(len(parts), 3) + 1 if bounded else len(parts) + 1):
         for index in range(0, len(parts) - width + 1):
             candidates.append(" ".join(parts[index:index + width]))
-    if passage not in candidates:
+    if passage not in candidates and not (bounded and len(parts) > 3):
         candidates.append(passage)
     for sentence in candidates:
         if len(sentence) >= 12 and _quote_matches(sentence, passage) and quote_supports_claim(
@@ -658,6 +660,8 @@ def source_evidence(plan, d):
                     "evidenceScope", "passage", "limitation", "issues",
                 )
             }
+            if contract.get("researchExpansion") and len(str(match.get("passage") or "")) > 1500:
+                sources[str(i)]["bounded"] = True
         else:
             sources[str(i)] = dict(
                 title=title, url=url, metadataStatus="unverified",
@@ -1671,6 +1675,8 @@ def deterministic(plan, d, sources, analysis):
     academic = plan.get("academicPlan") or {}
     if academic:
         findings.extend(_method_and_reference_findings(plan, d, inventory, sources, analysis, protected))
+    if paragraph_repair.active(evidence.trusted(plan.get("evidenceContract"))):
+        findings.extend(paragraph_repair.findings(plan, d, inventory, sources, analysis, protected))
 
     # In interpretive reports, a named historical example should not be retold in several sections.
     if (academic.get("disciplines") or [])[:1] == ["interpretive"]:
@@ -2131,6 +2137,8 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     )
                     if valid and not quote_supports_claim(text, quote, source, d.get("input", "")):
                         valid = False
+                    if valid and source.get("bounded") and len(sentences(quote)) > 3:
+                        valid = False
                     supplied_quote = isinstance(quote, str) and bool(quote.strip())
                     quote_in_passage = bool(
                         supplied_quote and source and source.get("passage")
@@ -2451,10 +2459,15 @@ async def technical_findings(plan, d, call, protected=frozenset(), analysis=None
         finding for finding in findings
         if not cited_passage_supports_technical_excerpt(plan, finding, d.get("input", ""))
     ]
+    contract = evidence.trusted(plan.get("evidenceContract"))
+    coherent = []
+    if paragraph_repair.active(contract):
+        coherent = await paragraph_repair.model_findings(plan, d, call, protected, analysis)
     return (
         findings
         + await absolute_claim_findings(plan, d, call, statements, owner, job)
         + await statistic_findings(plan, call, statements, owner, job)
+        + coherent
     )
 
 
@@ -2714,7 +2727,7 @@ _PREPRINT_SOURCE = re.compile(
     r"doi\.org/10\.(?:21203|48550|1101|2139|31219|5281)/",
     re.I,
 )
-_OFFICIAL_SOURCE = re.compile(r"(?:^|\.)gov(?:\.|$)|gov\.in|\.nic\.in", re.I)
+_OFFICIAL_SOURCE = re.compile(r"(?:^|\.)gov(?:\.|$)|gov\.in|\.nic\.in|^https://data\.worldbank\.org/indicator/", re.I)
 
 
 def citation_numbers(text, sources=None):
@@ -3149,6 +3162,12 @@ async def statistic_findings(plan, call, statements, owner, job):
     wrong national total, so each such figure is checked against official statistics on its own.
     """
     candidates = statistic_candidates(statements)
+    contract = evidence.trusted(plan.get("evidenceContract")) if candidates else None
+    if paragraph_repair.active(contract):
+        # A value quoted exactly, with its year and indicator, from a retrieved official series
+        # outranks a value recalled by the model.
+        ledger = {str(e.get("citation")): e for e in contract.get("researchLedger") or []}
+        candidates = {k: v for k, v in candidates.items() if not paragraph_repair.verified_official(v, ledger)}
     if not candidates:
         return []
 
@@ -3187,7 +3206,7 @@ async def statistic_findings(plan, call, statements, owner, job):
     return findings
 
 
-async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None):
+async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None, batch=None):
     """Judge texts in small batches, reusing saved verdicts; fail closed when any verdict stays missing."""
     verdicts, pending = {}, []
     for item in items:
@@ -3197,9 +3216,10 @@ async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None):
         else:
             pending.append(item)
     batches, current, size = [], [], 0
+    most, chars = batch or (TECHNICAL_BATCH_STATEMENTS, TECHNICAL_BATCH_CHARS)
     for item in pending:
         if current and (
-            len(current) >= TECHNICAL_BATCH_STATEMENTS or size + len(items[item]) > TECHNICAL_BATCH_CHARS
+            len(current) >= most or size + len(items[item]) > chars
         ):
             batches.append(current)
             current, size = [], 0
@@ -3394,6 +3414,8 @@ def review_input(plan, job):
         draft = _accepted_plan(plan, job)
         if draft is None:
             return plan
+        if paragraph_repair.active(evidence.trusted(plan.get("evidenceContract"))):
+            draft = paragraph_repair.adopt(draft)
     else:
         draft = previous["plan"]
     analysis_chain.align_unit_rows(draft, (draft.get("academicPlan") or {}).get("analysis"))
@@ -3471,6 +3493,11 @@ def _overlap(a, b):
 def source_material(plan, sources, limit=40, unused_only=False):
     """Usable source statements the report has not used yet, least used first."""
     used = [s for text in _prose(plan).values() for s in sentences(text) if citation_numbers(s)]
+    used_tokens = [set(concept_tokens(s)) for s in used]
+
+    def reuse(piece):
+        mine = set(concept_tokens(piece))
+        return max((len(mine & t) / min(len(mine), len(t)) for t in used_tokens if mine and t), default=0.0)
     rows = []
     for n, source in (sources or {}).items():
         if source.get("metadataStatus") == "mismatch" or "relations only" in str(source.get("evidenceScope") or ""):
@@ -3492,7 +3519,7 @@ def source_material(plan, sources, limit=40, unused_only=False):
                     continue
                 if re.search(r"\((?:[^)]*\b(?:studies|study|survey)\b[^)]*|[A-Z]{2,8})\)", piece):
                     continue
-                rows.append((max((_overlap(piece, s) for s in used), default=0.0), n, piece))
+                rows.append((reuse(piece), n, piece))
     rows.sort(key=lambda row: row[0])
     if unused_only:
         rows = [row for row in rows if row[0] < 0.5]
@@ -3626,7 +3653,7 @@ def drop_digression(original, text, findings, sources):
     return text, dropped
 
 
-def screen_repair(original, text, sources, topic, removed, elsewhere=(), analysis=None):
+def screen_repair(original, text, sources, topic, removed, elsewhere=(), analysis=None, coherent=False):
     """Drop sentences a repair introduced that the review would reject again.
 
     Returns the screened text and the dropped sentences. Nothing is dropped when too little
@@ -3643,6 +3670,8 @@ def screen_repair(original, text, sources, topic, removed, elsewhere=(), analysi
             (sources.get(n) or {}).get("passage") and not supporting_passage_quote(sentence, sources[n], topic)
             for n in cited
         ) or any(similarity(sentence, old) >= 0.75 for old in removed) or (
+            coherent and bool(paragraph_repair.sentence_issue(sentence, sources, analysis))
+        ) or (
             len(concept_tokens(sentence)) >= 8 and any(similarity(sentence, old) >= 0.6 for old in elsewhere)
         )
         (dropped if weak else kept).append(sentence)
@@ -3698,6 +3727,7 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
     common = set(concept_tokens(f"{d.get('input', '')} {plan.get('title', '')}"))
     contract = evidence.trusted(plan.get("evidenceContract")) or {}
     uncovered = []
+    coherent = paragraph_repair.active(contract)
     if contract.get("disciplines") and contract.get("requirements"):
         uncovered = [
             contract["requirements"].get(name, name)
@@ -3726,7 +3756,7 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
             local.sort(key=lambda m: -len(own & set(concept_tokens(m["statement"]))))
             request[key] = dict(
                 section=owner[key]["section"], paragraph=prose[key], addWords=max(8, words // len(chosen)),
-                sourceMaterial=local[:8],
+                sourceMaterial=paragraph_repair.with_terms(local[:8], sources, d.get("input", "")) if coherent else local[:8],
             )
             if not local:
                 request[key]["citations"] = (
@@ -3754,7 +3784,7 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
         if problem:
             payload["previousAttemptRejected"] = problem
         try:
-            answer = await call(BALANCE_PROMPT, payload)
+            answer = await call(BALANCE_PROMPT + (paragraph_repair.BALANCE_RULES if coherent else ""), payload)
         except (ValueError, asyncio.TimeoutError) as exc:
             problem = str(exc) or "The request timed out."
             continue
@@ -3772,6 +3802,8 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                 issue = _addition_issue(sentence, sources, d.get("input", ""), removed)
                 if not issue and (len(sentence.split()) < 7 or not re.match(r"[A-Z]", sentence)):
                     issue = "Write complete sentences."
+                if not issue and coherent and (extra := paragraph_repair.sentence_issue(sentence, sources, analysis)):
+                    issue = extra[1]
                 offered = {m["citation"].strip("[]") for m in row["sourceMaterial"]}
                 if not issue and set(citation_numbers(sentence, sources)) - offered:
                     issue = "Use only the sources listed for this block."
@@ -3851,6 +3883,31 @@ async def _chunked_repair(call, payload, size=4):
     return {"changes": changes}
 
 
+def _without_invalid(working, candidate, changed, d, rejected):
+    """Keep the repaired blocks that validate together and restore the others."""
+    result = copy.deepcopy(working)
+    for key in sorted(changed):
+        trial = copy.deepcopy(result)
+        group, index = _locate(trial, key)
+        new_group, new_index = _locate(candidate, key)
+        group[index] = new_group[new_index]
+        try:
+            validate_content(trial, d)
+        except ValueError as exc:
+            changed.discard(key)
+            rejected.append(f"{key}: {exc}")
+            continue
+        result = trial
+    return validate_content(result, d)
+
+
+def _leaves_gap(original, text):
+    parts = sentences(text)
+    return bool(paragraph_repair.mend(original, text)[1]) or any(
+        paragraph_repair.dangling_reference(parts, i) for i in range(len(parts))
+    )
+
+
 async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False):
     """Review, repair affected blocks and return only a completely reviewed plan.
 
@@ -3859,6 +3916,7 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
     layout failure so that a later run does not regenerate the same repair.
     """
     contract, sources, analysis = source_evidence(plan, d)
+    coherent = grounded and paragraph_repair.active(contract)
     working = copy.deepcopy(plan)
     history = []
     removed, earlier_error, earlier_failures, layout_pending = [], "", 0, False
@@ -4112,25 +4170,39 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                     number = re.match(r"^(?:\d+(?:\.\d+)*\.?\s+)?", text)[0]
                     settled[key] = number + "Scope of the Analysis"
                 elif attempt == max_repairs - 1 and all(_removable(f) for f in rows):
-                    _, gone = withdraw_unrepaired(text, rows, sources)
+                    left, gone = withdraw_unrepaired(text, rows, sources)
                     if len(gone) >= len({_flagged_sentence(text, f) for f in rows}):
+                        if coherent and _leaves_gap(text, left):
+                            continue  # Deleting alone would break this paragraph; rewrite it whole.
                         settled[key] = text
+        rewritten = {}
+        if coherent:
+            rewritten = await paragraph_repair.rewrite(
+                working, d, call, {k: v for k, v in targets.items() if k not in settled},
+                sources, analysis, protected, removed, inventory,
+            )
+            if rewritten:
+                history[-1]["rewrittenParagraphs"] = sorted(rewritten)
+                repair_payload["blocks"] = {k: v for k, v in repair_payload["blocks"].items() if k not in rewritten}
+                repair_payload["findings"] = [f for f in repair_payload["findings"] if f["block"] not in rewritten]
         if settled:
             repair_payload["blocks"] = {k: v for k, v in repair_payload["blocks"].items() if k not in settled}
-            repair_payload["findings"] = [f for f in blocking if f["block"] not in settled]
+            repair_payload["findings"] = [f for f in blocking if f["block"] not in settled and f["block"] not in rewritten]
         try:
             try:
-                if settled and not repair_payload["blocks"]:
+                if (settled or rewritten) and not repair_payload["blocks"]:
                     answer = {"changes": {}}
                 elif grounded and len(repair_payload["blocks"]) > 4:
                     answer = await _chunked_repair(call, repair_payload)
                 else:
                     answer = await call(REPAIR_PROMPT, repair_payload)
             except (ValueError, asyncio.TimeoutError):
-                if not final:
+                if not final and not rewritten:
                     raise
                 answer = {}
             changes = answer.get("changes") if isinstance(answer, dict) else None
+            if rewritten:
+                changes = {**(changes if isinstance(changes, dict) else {}), **rewritten}
             if settled:
                 changes = {**(changes if isinstance(changes, dict) else {}), **settled}
             if final and not (isinstance(changes, dict) and set(changes) & allowed):
@@ -4197,13 +4269,21 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                             if other != key and other not in protected and not other.startswith("0.")
                             for s in sentences(body) if len(concept_tokens(s)) >= 8
                         ]
+                        unrepaired = text
                         text, screened = screen_repair(
                             str(old_group[old_index][1]), text, sources, d.get("input", ""), removed, elsewhere, analysis,
+                            coherent,
                         )
                         gone = gone + screened
+                        if coherent and screened:
+                            text, orphans = paragraph_repair.mend(unrepaired, text)
+                            gone = gone + orphans
                     if old_group[old_index][0] == "p":
                         text, aside = drop_digression(str(old_group[old_index][1]), text, rows, sources)
                         gone = gone + aside
+                        if coherent and gone and key not in rewritten:
+                            text, orphans = paragraph_repair.mend(str(old_group[old_index][1]), text)
+                            gone = gone + orphans
                     if gone:
                         group[index] = ("p", text, *group[index][2:])
                         changed.add(key)
@@ -4219,7 +4299,15 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                 raise ValueError(
                     history[-1].get("repairError") or "The repair did not change the affected content."
                 )
-            candidate = validate_content(candidate, d)
+            try:
+                candidate = validate_content(candidate, d)
+            except ValueError:
+                if not rewritten:
+                    raise
+                candidate = _without_invalid(working, candidate, changed, d, rejected_blocks)
+                if not changed:
+                    raise
+                history[-1]["repairError"] = "; ".join(rejected_blocks)[:700]
             if grounded:
                 retire_objectives(candidate)
                 corrected = candidate

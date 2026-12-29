@@ -419,6 +419,10 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
             raise ValueError("Provide at least two connected calculation steps.")
         if result["type"] == "chain" and len(result["steps"]) > 5:
             spec, result = analysis_chain.compact_chain(spec, limit=5)
+        from .analysis_validity import issue as validity_issue
+
+        if validity_issue(result):
+            raise ValueError(validity_issue(result))
         if (
             result["type"] == "chain" and not proof and needs_comparison(topic, disciplines)
             and not analysis_chain.has_comparison(result)
@@ -684,6 +688,13 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
         standardEquations=contract.get("standardEquations", []),
     )
     primary = disciplines[0] if disciplines else "interpretive"
+    if research.get("expansion"):
+        payload["guidance"] = guidance + [
+            "These sources were screened for relevance. Assign each source to at least one body section and "
+            "spread different parts of long passages over different sections. Base objectives only on what the "
+            "passages establish. Name assumptions that match the model actually computed, and choose input "
+            "values accepted for the named material or system."
+        ]
     if needs_truss(d["input"], disciplines):
         payload["requiredAnalysis"] = "truss"
     elif primary == "quantitative":
@@ -822,7 +833,9 @@ def saved_plan_issue(plan, topic, disciplines):
         and needs_comparison(topic, disciplines) and not analysis_chain.has_comparison(result)
     ):
         return COMPARISON_REQUIREMENT
-    return ""
+    from .analysis_validity import issue as validity_issue
+
+    return validity_issue(result)
 
 
 def screening_issue(plan):

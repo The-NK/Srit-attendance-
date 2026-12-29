@@ -1425,6 +1425,11 @@ def _matched_rows(phrase, rows, field):
         return named
     stems = {_stem(word) for word in phrase if len(_stem(word)) >= 4}
     hits = [row for row in rows if _keywords(row.get(field)) & stems]
+    if len(hits) == 1 and not named:
+        # "Ordering cost per order": a word found only in the denominator does not name the cost.
+        head, _, basis = str(hits[0].get(field) or "").partition(" per ")
+        if basis and not _keywords(head) & stems and _keywords(head):
+            return []
     if len(hits) == 1:
         return hits
     return named

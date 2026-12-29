@@ -19,7 +19,7 @@ _PREPRINT_URL = re.compile(
     r"doi\.org/10\.(?:21203|48550|1101|2139|31219|5281)/",
     re.I,
 )
-_OFFICIAL_URL = re.compile(r"(?:^|\.)gov(?:\.|$)|gov\.in|\.nic\.in", re.I)
+_OFFICIAL_URL = re.compile(r"(?:^|\.)gov(?:\.|$)|gov\.in|\.nic\.in|^https://data\.worldbank\.org/indicator/", re.I)
 _PREPRINT_LIMIT = (
     "This source is a preprint. A national or official total yields to official statistics when they differ."
 )

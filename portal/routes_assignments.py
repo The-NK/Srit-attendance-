@@ -1789,7 +1789,24 @@ async def _render_impl(
                 saved_plan = job.get("validated_plan")
                 if isinstance(saved_plan, dict) and saved_plan.get("academicPlan"):
                     from .pdf_engine.analysis_chain import validate_plan_tables
+                    from .pdf_engine import evidence as saved_evidence, research_expansion
 
+                    # Outside the block below, so that an outage does not discard the saved draft.
+                    stale_adoption = ""
+                    held = saved_evidence.trusted(saved_plan.get("evidenceContract"))
+                    if held and held.get("researchExpansion") != research_expansion.VERSION and any(
+                        key.startswith("verified-research-v15:") and research_expansion.applicable(job.get(key))
+                        for key in list(job.data)
+                    ) and not research_expansion.saved_issue(held, job.get("independent-review-unresolved-v15")) \
+                            and get_ai_provider_status().get("configured"):
+                        from .pdf_engine.planner import provider_call as adoption_call
+
+                        verdict = await checkpoints.stage(
+                            "adoption-screen-v1:" + checkpoints.digest((d["input"], held.get("researchLedger"),
+                                                                        held.get("analysisSpec"))),
+                            research_expansion.adoption_issue, saved_plan, held, d, adoption_call,
+                        )
+                        stale_adoption = verdict.get("issue", "")
                     try:
                         from .pdf_engine import evidence as saved_evidence
 
@@ -1837,6 +1854,11 @@ async def _render_impl(
                                 if pending is not None:
                                     job.put("independent-review-unresolved-v15", dict(pending, plan=pending_plan))
                                 stale_issue = ""
+                        if not stale_issue:
+                            from .pdf_engine.research_expansion import saved_issue
+
+                            stale_issue = stale_adoption or saved_issue(
+                                saved_contract, job.get("independent-review-unresolved-v15"))
                         if stale_issue:
                             raise ValueError(stale_issue)
                         saved_code = saved_plan["academicPlan"].get("code")
@@ -1867,11 +1889,21 @@ async def _render_impl(
                 from .pdf_engine.research_ledger import refresh_incomplete_authors, restore_reference_links
 
                 plan = restore_reference_links(await refresh_incomplete_authors(plan))
+                from .pdf_engine import paragraph_repair, research_expansion
+
+                adopt = job is not None and research_expansion.enabled() and any(
+                    key.startswith("verified-research-v15:") and research_expansion.applicable(job.get(key))
+                    for key in list(job.data)
+                )
+                if adopt:
+                    plan = paragraph_repair.adopt(plan)
                 pending = job.get("independent-review-unresolved-v15") if job is not None else None
                 if isinstance(pending, dict) and isinstance(pending.get("plan"), dict):
                     pending["plan"] = restore_reference_links(
                         await refresh_incomplete_authors(pending["plan"])
                     )
+                    if adopt:
+                        pending["plan"] = paragraph_repair.adopt(pending["plan"])
                     job.put("independent-review-unresolved-v15", pending)
 
         plan["generatedFor"] = context

@@ -1,0 +1,310 @@
+"""Coherence checks, whole-paragraph repair and validity of calculations."""
+
+import asyncio
+
+import pytest
+
+from portal.pdf_engine import (academic_plan, analysis_chain, analysis_validity as av, evidence,
+                               independent_review as review, paragraph_repair as pr, research_expansion as rx)
+from tests.test_v15_effect_claims import SPRING
+from tests.test_v15_grounded_repair import answer, job
+
+TOPIC = "Mangrove restoration"
+D = {"kind": "caseStudy", "input": TOPIC, "notes": ""}
+FIRST = ("Seedlings planted on sheltered tidal mudflats survive monsoon storms far more often than seedlings "
+         "exposed to open waves along the outer estuary. Village cooperatives guard young plantations against "
+         "grazing livestock during the dry season. Reopening blocked tidal creeks restores natural recruitment "
+         "of propagules without nursery planting.")
+SECOND = ("Aquaculture ponds abandoned after disease outbreaks leave compacted saline soils behind. "
+          "Carbon payments rarely reach the fishers who depend on estuary resources.")
+COPIED = FIRST.split(". ")[0] + " [1]."
+REWORDED = "Along the outer estuary, seedlings on sheltered tidal mudflats survive monsoon storms more often than those exposed to open waves [1]."
+OTHER = "Compacted saline soils remain where aquaculture ponds were abandoned after disease outbreaks [2]."
+SERIES = " ".join(rx.statistic_sentences("Peru", "Forest area (% of land area)", [(1990, 60.5), (2020, 56.2)])
+                  + rx.statistic_sentences("Peru", "Fish production (metric tons)", [(1990, 6800000), (2020, 5600000)]))
+
+
+def ledger():
+    rows = [dict(citation=i, title=t, url=f"https://doi.org/10.1234/m{i}", authors=[a], year=2018, passage=p,
+                 metadataStatus="verified", evidenceScope="abstract only")
+            for i, (t, a, p) in enumerate([("Planting outcomes", "Rahman", FIRST), ("Ponds and payments", "Silva", SECOND)], 1)]
+    return rows
+
+
+def plan_for(text, heading="Establishment", coherent=True, **extra):
+    contract = {"academicVersion": 15, "disciplines": ["interpretive"], "researchLedger": ledger(), **extra}
+    if coherent:
+        contract["coherence"] = pr.VERSION
+    return {
+        "title": TOPIC, "abstract": [], "academicPlan": {"disciplines": ["interpretive"]},
+        "body": [[heading, "", [["h", heading], ["p", text]]],
+                 ["Economy", "", [["h", "Economy"], ["p", OTHER]]],
+                 ["Conclusion", "", [["h", "Conclusion"], ["p", "Site choice shapes the outcome of planting."]]]],
+        "refs": [f"{e['authors'][0]} (2018). {e['title']}. {e['url']}" for e in ledger()],
+        "evidenceContract": evidence.seal(contract),
+    }
+
+
+def sources():
+    return review.source_evidence(plan_for(REWORDED), D)[1]
+
+
+def found(plan):
+    return {f["category"] for f in review.deterministic(plan, D, sources(), None)}
+
+
+def official():
+    return {"1": dict(title="World Development Indicators for Peru", authors=["World Bank"], year=2025,
+                      url="https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=PE",
+                      metadataStatus="verified", evidenceScope="official statistical series", passage=SERIES)}
+
+
+def test_copied_wording_is_rejected_and_paraphrase_passes():
+    assert pr.copied_from(COPIED, sources()) == "1"
+    assert pr.copied_from(REWORDED, sources()) == ""
+    assert pr.copied_from(f'"{COPIED[:-5]}" [1].', sources()) == ""
+    assert "copied wording" in found(plan_for(COPIED))
+    assert "copied wording" not in found(plan_for(COPIED, coherent=False))
+
+
+@pytest.mark.parametrize("parts, index, bad", [
+    (["To overcome these limitations, cooperatives fence the plots."], 0, True),
+    (["Moreover, cooperatives fence the plots."], 0, True),
+    (["Cooperatives fence the plots.", "A second challenge is grazing by livestock."], 1, True),
+    (["To ease the issues of grazing, cooperatives fence plots.", "A secondary challenge is theft of timber."], 1, True),
+    (["The first challenge is grazing.", "A second challenge is theft of timber."], 1, False),
+    (["This report examines planting on mudflats."], 0, False),
+    (["Planting leaves gaps in cover.", "Cooperatives close these gaps by hand."], 1, False),
+])
+def test_dangling_references(parts, index, bad):
+    assert bool(pr.dangling_reference(parts, index)) is bad
+
+
+def test_section_must_answer_its_role():
+    assert pr.role_issue("4.2 Advantages", "Volunteers count seedlings on each plot in March.")
+    assert not pr.role_issue("4.2 Advantages", "Fencing reduces losses to grazing.")
+    assert pr.role_issue("Limitations", "Volunteers count seedlings on each plot in March.")
+    assert not pr.role_issue("Establishment", "Volunteers count seedlings.")
+
+
+def test_claims_beyond_the_computed_case():
+    chain = analysis_chain.solve(SPRING)
+    claim = "The analysis confirmed that the response is highly sensitive to spring stiffness."
+    assert pr.sentence_issue(claim, {}, chain)[0] == "unsupported calculation"
+    assert not pr.sentence_issue("In general the response depends on spring stiffness.", {}, chain)
+    assert pr.sentence_issue("Deflection is x = F divided by kS for the mount.", {}, chain)[0] == "notation"
+    assert pr.sentence_issue("The mount prevents severe damage to the machine.", {}, chain)
+    assert not pr.sentence_issue("The mount is designed to prevent severe damage.", {}, chain)
+
+
+@pytest.mark.parametrize("text, ok", [
+    ("In 1990, forest area in Peru was 60.5% of land area [1].", True),
+    ("Forest area in Peru fell from 60.5% in 1990 to 56.2% in 2020 [1].", True),
+    ("Between 1990 and 2020, fish production in Peru fell from 6.8 to 5.6 million tonnes [1].", True),
+    ("Fish production in Peru fell from 6.8 million tonnes in 1990 to 5.6 million tonnes in 2020 [1].", True),
+    ("In 1990, forest area in Peru was 61.5% of land area [1].", False),
+    ("In 2020, forest area in Peru was 60.5% of land area [1].", False),
+    ("Forest area in Peru rose from 56.2% in 1990 to 60.5% in 2020 [1].", False),
+    ("In 1990, mangrove cover in Peru was 60.5% [1].", False),
+    ("In 1990, fish production in Peru was 6.8 billion tonnes [1].", False),
+    ("Forest area in Peru was 60.5% [1].", False),
+])
+def test_official_figures_keep_value_year_indicator_and_unit(text, ok):
+    assert (not pr.official_issue(text, official())) is ok
+    assert pr.verified_official(text, official()) is ok
+
+
+def test_exact_official_figure_skips_the_recalled_statistic_check():
+    entry = dict(official()["1"], citation=1)
+    plan = {"title": "t", "evidenceContract": evidence.seal({"coherence": 1, "researchLedger": [entry]})}
+    asked = []
+
+    async def call(prompt, payload):
+        asked.extend(s["text"] for s in payload["statements"])
+        return {"results": [dict(id=s["id"], figures=[]) for s in payload["statements"]]}
+    exact = "In 1990, forest area in Peru was 60.5% of land area [1]."
+    other = "In 1990, forest area in Chile was 60.5% of land area [1]."
+    asyncio.run(review.statistic_findings(plan, call, {"1.0": exact, "2.0": other}, {}, None))
+    assert asked == [other]
+
+
+def test_long_passages_need_nearby_support():
+    filler = " ".join(f"Observers recorded ordinary weather during visit number {w}." for w in "abcdefghijklmnop")
+    passage = f"Herons colonise the canopy. {filler} Crabs burrow through sediment. {filler}"
+    claim = "Herons colonise sediment where crabs gather [1]."
+    source = dict(title="x", passage=passage)
+    assert review.supporting_passage_quote(claim, source)
+    assert not review.supporting_passage_quote(claim, dict(source, bounded=True))
+
+
+def test_deleting_a_sentence_also_removes_its_dependants():
+    keep = "Cooperatives guard young plantations against grazing livestock during the whole dry season."
+    gone = "A donor funded fences in the north."
+    follower = "This allowed planting to continue."
+    assert pr.mend(f"{keep} {gone} {follower}", f"{keep} {follower}") == (keep, [follower])
+
+
+def test_coherence_verdicts_outside_scope_are_ignored():
+    text = REWORDED + " Cooperatives therefore choose sheltered ground before ordering nursery stock."
+
+    def run(reason, heading="Establishment"):
+        async def call(prompt, payload):
+            return {"results": [dict(id=s["id"], correct=False, evidence="", reason=reason) for s in payload["statements"]]}
+        return asyncio.run(pr.model_findings(plan_for(text, heading), D, call, set(), None))
+    assert run("disjoint: unrelated closing sentence.")
+    assert not run("offRole: not about establishment.")
+    assert run("offRole: no benefit.", "Benefits")
+    assert not run("overclaim: nothing computed.") and not run("The prose is dull.")
+
+    async def broken(prompt, payload):
+        return {"results": "none"}
+    with pytest.raises(academic_plan.RecoverableAcademicError):
+        asyncio.run(pr.model_findings(plan_for(text), D, broken, set(), None))
+
+
+def test_affected_paragraph_is_rewritten_whole():
+    fixed = REWORDED + " Sheltered ground is therefore the safer choice for a first planting."
+    seen = []
+
+    async def call(prompt, payload):
+        assert prompt != review.REPAIR_PROMPT
+        if prompt == pr.REWRITE_PROMPT:
+            row = payload["paragraphs"]["1.1"]
+            seen.append(row)
+            assert row["sourceMaterial"][0]["keepTerms"] and row["mustCite"] == ["[1]"]
+            return {"changes": {"1.1": COPIED if len(seen) == 1 else fixed}}
+        return answer(payload)
+    with job():
+        plan, result = asyncio.run(review.enforce(plan_for(COPIED), D, call, grounded=True))
+    assert result["status"] == "passed" and plan["body"][0][2][1][1] == fixed
+    assert result["history"][0]["rewrittenParagraphs"] == ["1.1"]
+    assert seen[1]["previousAttempt"] == COPIED
+
+
+def test_an_unrepaired_copy_is_never_accepted():
+    async def call(prompt, payload):
+        if prompt in (pr.REWRITE_PROMPT, review.REPAIR_PROMPT):
+            return {"changes": {"1.1": COPIED}}
+        return answer(payload)
+    with job() as saved:
+        with pytest.raises(academic_plan.RecoverableAcademicError):
+            asyncio.run(review.enforce(plan_for(COPIED), D, call, grounded=True))
+        assert saved.get(review.PENDING_REVIEW)["findings"]
+
+
+def test_rewrite_propagates_exhausted_capacity():
+    async def call(prompt, payload):
+        error = ValueError("quota")
+        error.provider_failure = True
+        raise error
+    plan = plan_for(COPIED)
+    inv = review.sections(plan, "caseStudy")
+    f = pr.findings(plan, D, inv, sources(), None, set())
+    with pytest.raises(ValueError):
+        asyncio.run(pr.rewrite(plan, D, call, {"1.1": f}, sources(), None, set(), [], inv))
+
+
+def test_saved_drafts_adopt_the_checks():
+    old = plan_for(COPIED, coherent=False)
+    with job() as saved:
+        accepted = plan_for(REWORDED, coherent=False)
+        review.record_passed(saved, review.content_digest(accepted), accepted, review.content_digest(old))
+        draft = review.review_input(pr.adopt(old), saved)
+    assert draft["body"][0][2][1][1] == REWORDED
+    assert pr.active(evidence.trusted(draft["evidenceContract"]))
+
+
+def test_evidence_is_spread_without_reuse():
+    rows = [dict(id=f"{i}.0", requirement="Body", heading=h, objective=h, sources=[1], example="")
+            for i, h in enumerate(["Seedling survival", "Grazing livestock"])]
+    given = pr.allocate({"sections": rows}, {"entries": ledger()})
+    items = [x for v in given.values() for x in v]
+    assert len(items) == len(set(items)) and any("[2]" in x for x in items)
+
+
+def chain(inputs, steps):
+    return dict(type="chain", assumptions="Illustrative.",
+                inputs={k: dict(value=v, unit="1", meaning=m) for k, (v, m) in inputs.items()},
+                steps=[dict(symbol=s, label=l, expression=e, unit="1") for s, l, e in steps])
+
+
+def interval(n, z=1.96):
+    return chain({"mu": (20, "mean germination days"), "sd": (4, "standard deviation of germination days"),
+                  "n": (n, "sample size"), "z": (z, "critical value")},
+                 [("se", "Standard error", "sd / sqrt(n)"), ("hi", "Upper confidence bound", "mu + z * se")])
+
+
+def test_misleading_calculations_are_rejected():
+    assert "2.306" in av.issue(analysis_chain.solve(interval(9)))
+    assert not av.issue(analysis_chain.solve(interval(9, 2.306))) and not av.issue(analysis_chain.solve(interval(60)))
+    folds = interval(50)
+    folds["inputs"]["n"]["meaning"] = "number of folds over repeated runs"
+    assert "repeated" in av.issue(analysis_chain.solve(folds))
+    rate = chain({"lam": (3, "arrival rate"), "t": (2, "window")},
+                 [("m", "Expected arrivals", "lam * t"), ("q", "Doubled arrivals", "2 * m")])
+    assert "dimensionless" in av.issue(analysis_chain.solve(rate))
+    prob = chain({"a": (3, "hits"), "b": (2, "trials")},
+                 [("p", "Probability of a hit", "a / b"), ("q", "Half share", "p / 2")])
+    assert "outside" in av.issue(analysis_chain.solve(prob))
+    assert not av.issue(analysis_chain.solve(SPRING))
+    solved = analysis_chain.solve(interval(9))
+    assert av.issue(solved) == academic_plan.saved_plan_issue({"analysis": solved}, "Germination", ["experimental"])
+
+
+def test_validity_check_reports_and_fails_closed():
+    def run(reply):
+        async def call(prompt, payload):
+            assert payload["results"]
+            return reply
+        return asyncio.run(av.check(SPRING, "Spring mount", call))
+    assert run({"sound": True, "problem": ""}) == {"issue": ""}
+    assert "too stiff" in run({"sound": False, "problem": "The spring is too stiff."})["issue"]
+    with pytest.raises(academic_plan.RecoverableAcademicError):
+        run({"sound": "maybe"})
+
+
+def test_denominator_word_does_not_name_an_input():
+    spec = chain({"c": (5, "Fare per passenger"), "k": (100, "Daily trips")},
+                 [("r", "Revenue", "c * k"), ("s", "Surplus", "r - 50")])
+    solved = analysis_chain.solve(spec)
+    assert analysis_chain.contradicted_effect("More passenger volume reduces revenue on the route.", solved) is None
+    assert analysis_chain.contradicted_effect("Increasing the fare reduces revenue on the route.", solved)
+
+
+def test_rewrite_stays_with_the_paragraphs_own_evidence():
+    plan = plan_for(COPIED)
+    pool = review.source_material({}, sources())
+    rows = pr.material_for(plan, "1.1", "Establishment", COPIED, sources(), pool)
+    assert rows[0]["statement"] == FIRST.split(". ")[0] + "."
+    assert {r["citation"] for r in rows} == {"[1]"}
+    assert pr.material_for(plan, "1.1", "Establishment", "Planting needs care.", sources(), pool) == []
+    assert pr.material_for(plan, "1.1", "Establishment", "Planting needs care.", sources(), pool, ["2"])
+    left = pr.problems_in("The load is 40 kN.", "The load is forty kilonewtons on the span.", {}, "", None, [], [], [], set())
+    assert left and "digits" in left[0]
+
+
+def test_last_attempt_drops_only_a_failing_sentence():
+    good = ("Cooperatives choose sheltered ground before they order nursery stock for the season. "
+            "Fencing keeps grazing animals away from the youngest plants along the creek banks.")
+    bad = "Moreover this fails."
+    check = lambda t: ["x"] if bad in t else []
+    assert pr._salvage(f"{good} {bad}", ["x"], check) == (good, [])
+    assert pr._salvage(bad, ["x"], check) == (bad, ["x"])
+
+
+def test_overclaim_needs_a_finding_of_this_work():
+    extra = {"verifiedResults": [1], "variedCases": False}
+    assert pr._in_scope("overclaim", "H", extra, "The evaluation assesses how varying stiffness affects sway.")
+    assert not pr._in_scope("overclaim", "H", extra, "Reducing stiffness lowers the natural frequency.")
+
+
+def test_old_drafts_with_mostly_peripheral_sources_are_rebuilt():
+    contract = {"researchLedger": [dict(e, doi=f"10.1234/m{e['citation']}") for e in ledger()]}
+
+    def run(fits):
+        async def call(prompt, payload):
+            return {"results": [dict(id=c["id"], fit=fit, credible=True) for c, fit in zip(payload["candidates"], fits)]}
+        return asyncio.run(rx.adoption_issue({}, contract, D, call))["issue"]
+    assert run(["peripheral", "peripheral"]) and not run(["core", "peripheral"])
+    with pytest.raises(academic_plan.RecoverableAcademicError):
+        run([])
