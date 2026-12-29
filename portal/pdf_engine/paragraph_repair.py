@@ -109,6 +109,8 @@ When strategy is "renew", the paragraph repeats others or says nothing specific.
 point that neither sameSection nor otherParagraphs makes. Develop one or two offered statements and explain a
 concrete mechanism, trade-off or consequence. Without sourceMaterial, reason concretely from facts the report
 has already established. Do not open with "This report" and do not call for holistic or balanced approaches.
+When sectionDuty is given, the whole paragraph serves it under every strategy. Ignore offered statements that
+do not serve it.
 A cited sentence states one fact. Split a compound claim so that each cited sentence rests on one statement.
 An official statistic names its country or region in the same sentence."""
 
@@ -943,13 +945,51 @@ def is_used(row, used):
     return any(c == row["citation"] and core in q for c, q in used)
 
 
-def fresh_material(heading, text, pool, used, taken, must=(), limit=5):
+_ROLE_AIM = re.compile(r"^\s*(?:\d+(?:\.\d+)*\.?\s+)?(?:(?:study|project|research|report)\s+)?(?:aims?|objectives?)"
+                       r"(?:\s+of\s+the\s+\w+(?:\s+\w+)?)?\s*$", re.I)
+_QUALIFIER = re.compile(r"\b(?:uneven\w*|unequal\w*|disparit\w*|backlash|paradox\w*|bias\w*|trade-?offs?|"
+                        r"unsustainab\w*|distress\w*|little|lowest|burden\w*)\b", re.I)
+
+
+def section_duty(heading, first=True):
+    """What any replacement paragraph under a fixed-role heading has to do."""
+    heading = str(heading or "")
+    if _ROLE_BENEFIT.match(heading):
+        return ("Explain only specific advantages or gains. Leave out drawbacks, unequal distribution, trade-offs "
+                "and disputes about measurement; other sections cover them.")
+    if _ROLE_LIMIT.match(heading):
+        return "Explain only specific limitations or drawbacks. Leave out praise and advantages."
+    if first and _ROLE_AIM.match(heading):
+        return "State the specific aims of this report. Do not present findings or discuss the evidence base."
+    return ""
+
+
+def _fit(heading, statement):
+    """Higher when a statement clearly serves a fixed-role heading."""
+    bad = len(_NEGATIVE.findall(statement)) + len(_QUALIFIER.findall(statement))
+    good = len(_POSITIVE.findall(statement))
+    if _ROLE_BENEFIT.match(str(heading or "")):
+        return -1 if bad else min(good, 1)
+    if _ROLE_LIMIT.match(str(heading or "")):
+        return 1 if bad > good else 0 if not good else -1
+    return 0
+
+
+def fresh_material(heading, text, pool, used, taken, must=(), limit=5, said=()):
     """Unused evidence for a paragraph that has to say something new."""
     own = set(concept_tokens(f"{heading} {text}"))
     rows = [m for m in pool if m["statement"] not in taken and not procedural(m["statement"])
             and not _is_official_text(m["statement"]) and suits(heading, m["statement"])
-            and (not is_used(m, used) or m["citation"].strip("[]") in must)]
-    rows.sort(key=lambda m: (m["citation"].strip("[]") not in must, is_used(m, used),
+            and (m["citation"].strip("[]") in must or (not is_used(m, used) and _fit(heading, m["statement"]) >= 0))]
+    # Evidence close to what the report already says would only restate it.
+    covered = [set(concept_tokens(s)) for body in [text, *said] for s in sentences(body)] if said else []
+
+    def restates(m):
+        words = set(concept_tokens(m["statement"]))
+        return bool(said) and bool(words) and any(len(words & c) / len(words) >= 0.5 for c in covered)
+
+    rows.sort(key=lambda m: (m["citation"].strip("[]") not in must, is_used(m, used), restates(m),
+                             -_fit(heading, m["statement"]),
                              len(m["statement"].split()) > 40, -len(own & set(concept_tokens(m["statement"])))))
     return rows[:limit]
 
@@ -992,7 +1032,9 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             if not summary:
                 keep = [n for n in dict.fromkeys(citation_numbers(text, sources))
                         if not any(n in citation_numbers(b, sources) for k, b in prose.items() if k != key)]
-                local = fresh_material(section["section"], text, pool, used, taken, list(must) + keep) or local
+                said = [b for k, b in prose.items() if k != key and not k.startswith("0.")]
+                local = fresh_material(section["section"], text, pool, used, taken, list(must) + keep,
+                                       said=said) or local
         elif entailment.active() and local:
             local = [m for m in local if not is_used(m, used) or m["citation"].strip("[]") in must
                      or any(m["statement"] in (entailment.verdict(s, sources.get(m["citation"].strip("[]"))) or {})
@@ -1001,6 +1043,12 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             local = material_for(plan, key, section["section"], text, sources, [], must, taken)
         if analysis and not must and _OWN_CASE.search(f"{section['section']} {section['chapter']}"):
             local = []  # The report's own method and results take no published findings.
+        duty = section_duty(section["section"], next((k for k in section["blocks"] if k in prose), key) == key) \
+            if entailment.active() else ""
+        if duty and not must and _ROLE_AIM.match(section["section"]) and not any(
+                n not in {c for k, b in prose.items() if k != key for c in citation_numbers(b, sources)}
+                for n in citation_numbers(text, sources)):
+            local = []  # Aims are the report's own.
         taken |= {m["statement"] for m in local}
         if not summary and not key.startswith("0."):
             # Keep the last citation of a source, or the reference would be left uncited.
@@ -1019,6 +1067,8 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                 f["category"] in ("missing analysis", "incoherent paragraph") for f in rows) else words,
             problems=[f["message"] for f in rows][:6], mustRemove=gone, sourceMaterial=local,
         )
+        if duty:
+            requests[key]["sectionDuty"] = duty
         if renew:
             requests[key]["strategy"] = "renew"
             requests[key]["sameSection"] = neighbours[key]
@@ -1062,10 +1112,12 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                 for k, row in pending.items():
                     offered, _, must = meta[k]
                     spare = [m for m in pool if m["statement"] not in taken and suits(row["section"], m["statement"])
-                             and not procedural(m["statement"]) and not is_used(m, used)]
+                             and not procedural(m["statement"]) and not is_used(m, used)
+                             and _fit(row["section"], m["statement"]) >= 0]
                     if row["sourceMaterial"] and spare:
                         own = set(concept_tokens(f"{row['section']} {row['paragraph']}"))
                         spare.sort(key=lambda m: (m["citation"].strip("[]") not in must,
+                                                  -_fit(row["section"], m["statement"]),
                                                   -len(own & set(concept_tokens(m["statement"])))))
                         fresh = spare[:5] + [m for m in row["sourceMaterial"] if m["citation"].strip("[]") in must]
                         taken.update(m["statement"] for m in fresh)
@@ -1157,7 +1209,9 @@ async def _unfaithful(call, texts, requests, sources, topic):
         evidence_text = "\n".join(
             f"[{n}] {nearest_context(text, sources[n]) if entailment.active() else str(sources[n]['passage'])[:2500]}"
             for n in cited)
-        items.append(dict(id=k, text=f"Heading: {requests[k]['section']}\nProblems: {' '.join(requests[k]['problems'])}"
+        duty = requests[k].get("sectionDuty")
+        problems = list(requests[k]["problems"]) + ([f"The repaired paragraph must do this: {duty}"] if duty else [])
+        items.append(dict(id=k, text=f"Heading: {requests[k]['section']}\nProblems: {' '.join(problems)}"
                                      f"\nParagraph: {text}\nSources:\n{evidence_text or '(none)'}"
                                      + ("\nSame section, which it must not repeat:\n" + "\n".join(requests[k]["sameSection"])
                                         if requests[k].get("sameSection") else "")))

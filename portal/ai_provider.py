@@ -1363,6 +1363,7 @@ async def answer_academic_question(
         calculation_report, decode_reply, notice_source, private_payload,
         python_syntax_issues, question_calculations,
     )
+    from portal.assistant_notation import readable_formulas, scaling_term_issues
     from portal.reliability import backoff, metrics, unsafe_detail
 
     is_college = is_college_specific_question(message)
@@ -1445,6 +1446,9 @@ async def answer_academic_question(
         "1. Deliver accurate, student-friendly explanations formatted in clean Markdown.\n"
         "   - Use clear `###` subheadings, concise bullet points, bold key terms, Unicode formulas (θ, π, Σ, ≤, ≥, ×), "
         "and fenced code blocks (```python, ```c, ```sql) whenever code or algorithms help.\n"
+        "   - The chat view does not render LaTeX, so write formulas in plain Unicode (v², ∝) without $ delimiters.\n"
+        "   - Name scaling laws exactly: dependence on a fixed power is quadratic, cubic or a power law, "
+        "and only dependence on a variable exponent is exponential.\n"
         "   - Include a concrete example and numbered steps when they help explain the topic. "
         "For programming questions, provide correct code and explain its output and complexity where relevant.\n"
         "   - For numerical questions, show formulas, substitution, units, and the final result. Check every calculation.\n"
@@ -1539,7 +1543,9 @@ async def answer_academic_question(
                 timeout=timeout,
             )
             parsed = decode_reply(raw)
+            parsed["reply"] = readable_formulas(parsed["reply"], message)
             verified, errors = calculation_report(parsed["reply"], parsed.get("calculations"))
+            errors = [*errors, *scaling_term_issues(parsed["reply"], message)]
             code_issues = python_syntax_issues(parsed["reply"])
             from portal.pdf_engine.academic_plan import enabled as academic_enabled
 

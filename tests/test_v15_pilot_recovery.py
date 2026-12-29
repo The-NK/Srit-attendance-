@@ -327,3 +327,54 @@ def test_unsupported_chart_falls_back_to_the_calculation_order():
     assert fig[1] == "flow" and fig[3][1] == "Static deflection"
     plain = analysis_chain.solve(spec)
     assert planner._recover_analysis_chart({"sections": []}, {"diagramType": "bar"}, "mini", [3], "", set(), plain, {})[0] is None
+
+
+@pytest.mark.parametrize("heading, word", [("Advantages", "advantages"), ("4. Benefits", "advantages"),
+                                           ("Limitations", "limitations"), ("Objectives", "aims")])
+def test_fixed_role_sections_state_their_duty(heading, word):
+    assert word in pr.section_duty(heading)
+
+
+@pytest.mark.parametrize("heading", ["Historical background", "Benefits and costs of dredging", ""])
+def test_open_sections_have_no_fixed_duty(heading):
+    assert pr.section_duty(heading) == "" and pr.section_duty("Objectives", first=False) == ""
+
+
+@pytest.mark.parametrize("mixed, plain, clear", [
+    ("The gains from canal irrigation were unevenly distributed among farmers.",
+     "Canal irrigation began in the upper valley.", "Canal irrigation improved farm incomes in the valley."),
+    ("The benefits of bus lanes were unequal across districts.",
+     "Bus lanes were painted along the main avenue.", "Bus lanes improved journey reliability for commuters."),
+])
+def test_benefit_sections_prefer_clear_gains(mixed, plain, clear):
+    pool = [dict(citation="[1]", statement=s) for s in (mixed, plain, clear)]
+    assert [m["statement"] for m in pr.fresh_material("Advantages", "", pool, set(), set())] == [clear, plain]
+    assert len(pr.fresh_material("Background", "", pool, set(), set())) == 3
+
+
+def test_renewal_avoids_evidence_the_report_already_covers():
+    old = "Copper wiring in older substations overheats during summer peaks."
+    new = "Battery storage shifts evening demand away from substations."
+    pool = [dict(citation="[1]", statement=s) for s in (old, new)]
+    said = ["During summer peaks the copper wiring of older substations overheats."]
+    assert pr.fresh_material("Grid", "Copper wiring overheats.", pool, set(), set(), said=said)[0]["statement"] == new
+
+
+def test_aim_repairs_carry_their_duty_to_the_checker():
+    text = "The evidence for this subject comes from several published coastal surveys of planting."
+    plan = plan_for(text, heading="Objectives", **ON)
+    inv = review.sections(plan, "caseStudy")
+    section = next(s for s in inv.values() if "1.1" in s["blocks"])
+    f = review._finding(section, "1.1", "incoherent paragraph", "major", "No aim is stated.", text)
+    seen, checked = [], []
+    inner = engine(lambda row: seen.append(dict(row)) or
+                   "This report aims to compare planting outcomes on sheltered and exposed shores of the estuary.")
+
+    async def call(prompt, payload):
+        if prompt == pr.FIDELITY_PROMPT:
+            checked.extend(s["text"] for s in payload["statements"])
+        return await inner(prompt, payload)
+    with entailment.scope(ON):
+        asyncio.run(pr.rewrite(plan, D, call, {"1.1": [f]}, sources(), None, set(), [], inv))
+    assert "aims" in seen[0]["sectionDuty"] and seen[0]["sourceMaterial"] == []
+    assert "specific aims" in checked[0]
