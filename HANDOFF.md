@@ -2,6 +2,100 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 38 — facts repaired before page balance; h03 blocked on thin evidence (2026-12-29)
+
+Live calls are stopped. No generator is running. Nothing has been merged or deployed, and `main` is untouched. **The release is not accepted.**
+
+### Latest commit and checks
+
+- Application and test head: `8b27ed7` on `cursor/quote-support-fixtures-1b4e`. Commits since milestone 37: `8fcbe1d`, `1487b85`, `1ab8fec`, `0ef26f7`, `d0a9792`, `c2b5045`, `8b27ed7`.
+- Full offline regression on `8b27ed7` (`docs/live-verification-v15/regression38/`): unittest 164 OK, pytest 1130 passed and 63 subtests passed, frontend syntax, frontend tests 11/11, offline PDF/DOCX matrix 14/14, offline student tools. All exit 0.
+- CI on `8b27ed7` (run 52521159876): Windows and Ubuntu tests each 1130 passed and 63 subtests passed; `reports` succeeded.
+- Live student tools (`scripts/verify_student_tools.py --live`, 04:10–04:13): 5/5 passed. Results replaced `docs/live-verification-v15/student-tools-live/`.
+- Secret scan: 1,876 files under `docs/` and every tracked text file, 14 secret values, no hits.
+- Pull request #2 remains open at `c21240b`, where 5 tests fail. Pull request #3 remains open.
+
+### Fresh acceptance counts
+
+An output with an open major defect is not accepted. Only exports produced and audited in this milestone count.
+
+| Set | Audited fresh | Accepted | Not accepted | Not re-verified |
+| --- | --- | --- | --- | --- |
+| Ten-case matrix | 0 | 0 | — | 10 |
+| Benchmark | 1 | 0 | b15 | 22 |
+| Metamorphic | 0 | 0 | — | 5 |
+| Holdout | 3 | 1 (h01) | h03, h07 | 7 |
+| **Total** | **4** | **1** | **3** | **44** |
+
+The earlier 46/48 is not a current result. Applying the current deterministic checks to the 38 earlier exports in `scorecards-final.md` finds 262 blocking findings in 37 of them; only b12 is clear (`milestone38/earlier-exports-scan.json`). 232 are cited sentences that the cited passage does not establish. In b02 and h02 most of these are genuine loose citations; some, such as the m03 direction finding, are false positives. The scan is a screen and has not been adjudicated case by case.
+
+### Results by case
+
+| Case | Latest result | Accepted |
+| --- | --- | --- |
+| h03 | run117 on `d0a9792` failed review with 3 major findings, down from 19. No export. | No, blocked |
+| h01 | run116 on `d0a9792`, 13 pages in three styles. | Yes, with minors |
+| b15 | run119 on `c2b5045`, 8 pages in three styles. | No |
+| h07 | run120 on `8b27ed7`, 18 pages in three styles. | No |
+| b02, h02 | Offline re-render of the saved plans. Original page 2 layout passes. | Layout only |
+
+The h01 and b15 exports have no blocking finding under the checks on `8b27ed7`. `audit.json` in run116, run119 and run120 shows no audit errors, no unembedded fonts and matching DOCX text.
+
+**h03.** run111 resumed 2185 checkpoints from the run110 file. Four attempts followed (run111, run112, run114, run117). In the saved draft (`milestone38/h03-draft-audit.json`):
+
+- The unsupported statistics are gone, including the 4–7× Malwa cancer figure. None of the 19 earlier findings remains.
+- The method is interpretive only. The proposed field-monitoring protocol and its seven protocol sentences are gone.
+- All five references are cited and keep their DOIs. "Citation 3" prose is gone.
+- Intermediate renders in run117 have 10 pages (9 plus the exhibit) and print "Department of History". The Original cover prints that department twice. These renders are not an accepted export.
+
+The three remaining findings all concern source [5], a paper on root architecture for a "second Green Revolution", which now fills the summary, the Objectives page and the conclusion. My own reading also found repeated sentences on debt, monoculture and the same historical actors, disadvantages listed under Advantages, "genetic modification" for conventional breeding, and "soil salinisation" in the conclusion without support in the body.
+
+**h01.** Closed: Civil Engineering cover; units table m, Vb, T, kEff with no duplicates; legend "Flow"; damping is stated as outside the model; [3] is cited; body fill 90.6–97.6%. T = 2π√(5×10⁶/1.25×10⁷) = 3.974 s, Vb = 5.886 MN and ratio 0.12 are correct, and the abstract says T and Vb are independent. Minors: "viscous damping" for lead rubber bearings; "these examined codes" has no antecedent; "storeys shear"; the conclusion repeats source [3]'s unqualified claim that isolation increases storey drift and turns its "usually" into "Designers must verify"; "prevents major structural damage"; the code-differences sentence appears three times; the ratio step is tautological; "Flow" is a weak legend for a structural stack.
+
+**b15.** C0 = 44.444 s, g1 = 18.788 s, g2 = 15.657 s are correct. The 21.8% delay reduction is now attributed to the cited four-phase simulation, and a limitation statement was restored (depth 7.2 → 8.0). Open major: section 7.2 Benefits contains only two sentences about traffic counts and states no benefit. Also: "To mitigate the issues" and "A secondary challenge" follow a deleted first challenge; "These plans must rely on the sampling interval of counts" is unrelated to its paragraph; Modern page 6 is 83.9% (Classic 91.7, Original 91.4). Page 7 (82.1–84.0%) is the exempt final body page.
+
+**h07.** M = 50 kN·m, I = 0.003125 m⁴, σ = 4000 kPa are correct. Blast material left the conclusion, the sensitivity heading was renamed, and fill is 89.6–97.1%. Open majors: sections 2.1 and 2.3 copy abstract sentences verbatim, including their errors; section 2.2 opens "By addressing these gaps" after the gaps were deleted; the conclusion says "the investigation confirmed that structural performance is highly sensitive to total depth variations" and the abstract table lists "Parametric Scaling", although one case was calculated. Minors: 50 MPa allowable stress, "uncracked transformed section", "I = b times h to the power of 3". Most of run120's calls were served by `gemini-3.1-flash-lite`.
+
+**b02 and h02.** Their checkpoints were signed with an earlier secret, so a live run would rebuild them. The saved plans were re-rendered offline (`milestone38/b02-h02-rerender.json`). All six renders pass the strict audit and show "Course details". Original page 2: b02 89.45% (was 83.3), h02 85.2% (was 79.0). The current checks flag 3 cited sentences in b02 and 9 in h02, so their content is not re-accepted.
+
+### What changed
+
+Each change has a regression test on another subject in `tests/test_v15_grounded_repair.py`, `tests/test_v15_claim_scope.py` or `tests/test_v15_effect_claims.py`. No threshold was lowered and no topic answer is hard-coded.
+
+- **Repair and layout are separate.** Repair used to correct facts and keep page length in one rewrite, and a layout failure discarded the correction. Facts are now corrected first. Lost length is then restored by appending checked sentences. A corrected draft survives a layout failure, and an accepted correction is kept for the next run.
+- **Failing material is not regenerated.** Withdrawn sentences are remembered across runs, rejected figures are removed from the passages offered to repair, new repair sentences that would fail again are dropped, and the last attempt withdraws flagged sentences. A source withdrawn repeatedly is not used to fill space.
+- **Balance content.** Summaries, objectives, conclusions and reports with a verified analysis are balanced by reasoning about their own content. If a correction removes the only limitation statement, one is developed again.
+- **Method.** Humanities courses keep historical topics interpretive, and saved experimental framing is removed in place.
+- **Claims.** Every cited sentence needs support in its passage. Also flagged: sensitivity claims without a varied case, a period compared with a frequency, assured freedom from damage, a study's percentage applied to this report's case, and cited statements of the report's own aims. Official shares written with "%" are now caught.
+- Saved diagrams are redrawn after an engine change, which also pruned stale entries from checkpoints. Humanities verification cases get their own department, and the harness carries a checkpoint across that change.
+
+### Blockers
+
+1. **h03 needs more evidence.** Its five sources are abstracts. Source [3] is a Zenodo compilation whose statistics cannot be used, [4] is mostly statistics, and [5] is peripheral. The usable material cannot fill about 2,000 words, so each repair repeats or imports off-topic text. Fixing this requires retrieving more on-topic sources, including an official statistical source, and regenerating the plan and body. That restarts completed stages, which this continuation was told not to do. **Decision needed:** allow a fresh h03 generation with broader retrieval.
+2. **Sentence-level repair degrades coherence.** Deleting single sentences leaves dangling references, and the lexical support check rewards copying source wording. b15 and h07 show both. The next general fix should rewrite an affected paragraph as a whole under the same support checks, reject verbatim copying, and check that a section answers its heading.
+3. **Re-verifying the other 44 cases exceeds the available quota.** Runs 111–120 made 308 calls for four cases. `gemini-3-flash-preview` served 211 of about 260 daily requests (20 per project, 13 keys), and two keys reached their daily limit in run119. The reset is 08:00 UTC. Other models often returned 503 or timed out. Most earlier checkpoints predate the current secret and would rebuild.
+
+### Checkpoints
+
+- `C:\tmp\srit-v15\checkpoints\`. h03 is 20,532,334 bytes, written 04:23:41 by run117. It is smaller than the run110 file because stale diagram entries were pruned.
+- Backups: `h03-green-revolution.run110.json`, `b15-webster.run118.json`, `C:\tmp\srit-v15\checkpoints-before-m38\`.
+- `docs/live-verification-v15/checkpoints/` now holds the current h01, h03, b15 and h07 checkpoints.
+- The signing secret is unchanged at `C:\cursor\stores\self\srit-v15\verification-session-secret` and `C:\cursor\stores\user\srit-v15\verification-session-secret`.
+
+### Resume
+
+Do not merge or deploy. Do not retry h03 on the same evidence.
+
+1. `git fetch origin cursor/quote-support-fixtures-1b4e` and check out that branch. Restore the signing secret if it is missing, without printing it.
+2. Get the user's decision on regenerating h03, and address blocker 2 before spending more quota.
+3. After the 08:00 UTC reset, start at run121:
+
+```powershell
+New-Item -ItemType Directory -Force C:\tmp\srit-v15\run121 | Out-Null
+Copy-Item C:\tmp\srit-v15\run120\custom.json C:\tmp\srit-v15\run121\custom.json
+python -u C:\tmp\srit-v15\run.py C:\agent\repos\Srit-attendance- C:\tmp\srit-v15\run121 <case>
+```
+
 ## Milestone 37 — paused at a safe checkpoint (2026-12-28 late evening)
 
 Work is paused. The live request that was already running, h03 run110, finished at 22:52:39 and failed. No later retry was started. No Python generator is running. Nothing has been merged or deployed, and `main` is untouched. The release is not accepted.

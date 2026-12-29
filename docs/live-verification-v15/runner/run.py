@@ -125,6 +125,22 @@ original_init = checkpoints.Job.__init__
 original_save = checkpoints.Job.save
 active_case = [None]
 
+# A checkpoint saved under the harness's former default department may continue when every other
+# input is identical. The saved work is still reviewed and rendered under the corrected department.
+original_key = routes_assignments._checkpoint_key
+former_keys = {}
+def carry_key(existing, req):
+    key = original_key(existing, req)
+    draft = dict(existing["draft"])
+    if draft.get("branchCode") != "CAD":
+        draft.update(branchCode="CAD", customBranch="", customDepartment="")
+        try:
+            former_keys[key] = original_key(dict(existing, draft=draft), req)
+        except ValueError:
+            pass
+    return key
+routes_assignments._checkpoint_key = carry_key
+
 def resume_init(self, job_id, inputs, force=False):
     original_init(self, job_id, inputs, force)
     case = active_case[0]
@@ -132,6 +148,10 @@ def resume_init(self, job_id, inputs, force=False):
         saved = shared / (case + ".json")
         if saved.exists():
             state = json.loads(saved.read_text())
+            former = former_keys.get(inputs)
+            if former and state.get("input") == checkpoints.digest(former):
+                print("CARRIED OVER", case, "from the former default department", flush=True)
+                state["input"] = self.key
             if state.get("input") == self.key:
                 self.data = state["outputs"]
                 print("RESUMED", case, len(self.data), "checkpoints", flush=True)

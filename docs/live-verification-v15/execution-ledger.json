@@ -5991,6 +5991,676 @@
      "seconds": 64794
     }
    ]
+  },
+  "run111": {
+   "commit": "8fcbe1d363d01bf27a1e6648abd0da30c8cf5946",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T03:59:28-0800",
+   "cases": [
+    {
+     "case": "h03-green-revolution",
+     "http": 503,
+     "seconds": 233.47,
+     "failure": "The report did not pass independent academic review. Your work is saved for recovery. Page 4, Objectives: Statement 3.1#2 is a verbatim repetition of 3.0#1. Consolidate objectives to avoid redundancy.; Page 4, Objectives: The cited source p"
+    }
+   ],
+   "reviewRetries": {
+    "h03-green-revolution": 11
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3-flash-preview text 200": 3
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3-flash-preview text 200": 2
+    }
+   },
+   "keyPauses": []
+  },
+  "run112": {
+   "commit": "1487b85c145f221c80301fb21b42cb72796ef413",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T04:05:11-0800",
+   "cases": [
+    {
+     "case": "h03-green-revolution",
+     "http": 503,
+     "seconds": 187.38,
+     "failure": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Introduction: Source 5 discusses the biological traits of dwarf varieties generally, but does not document the 'institutional transformation' or s"
+    }
+   ],
+   "reviewRetries": {
+    "h03-green-revolution": 13
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text 503": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3-flash-preview text 200": 3
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3-flash-preview text 200": 2
+    }
+   },
+   "keyPauses": []
+  },
+  "run113": {
+   "commit": "1487b85c145f221c80301fb21b42cb72796ef413",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T04:05:14-0800",
+   "cases": [
+    {
+     "case": "h01-base-isolation",
+     "http": 200,
+     "seconds": 128.2,
+     "failure": ""
+    },
+    {
+     "case": "h07-rc-beam",
+     "http": 503,
+     "seconds": 117.42,
+     "failure": "The report did not pass independent academic review. Your work is saved for recovery. Page 12, 2.1 Literature survey: This sentence repeats content from 1.5 Sustainable development goals addressed (3.5).; Page 13, 2.3 Comparison of Existing"
+    },
+    {
+     "case": "b15-webster",
+     "http": 200,
+     "seconds": 46.98,
+     "failure": ""
+    }
+   ],
+   "reviewRetries": {
+    "h01-base-isolation": 2,
+    "h07-rc-beam": 4,
+    "b15-webster": 3
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3-flash-preview text 200": 5
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-3.8-flash text ReadTimeout": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3-flash-preview text 200": 5
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3-flash-preview text 200": 5
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3-flash-preview text 200": 5
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3-flash-preview text 200": 5
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3-flash-preview text 200": 5
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3-flash-preview text 200": 7
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3-flash-preview text 200": 6
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3-flash-preview text 200": 6
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3-flash-preview text 200": 5
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3-flash-preview text 200": 5
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3-flash-preview text 200": 5
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3-flash-preview text 200": 5
+    }
+   },
+   "keyPauses": []
+  },
+  "run114": {
+   "commit": "1ab8fec2b115c2d03772ca25f644590c1652649d",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T04:14:20-0800",
+   "cases": [
+    {
+     "case": "h03-green-revolution",
+     "http": 503,
+     "seconds": 151.87,
+     "failure": "The corrected report could not be fitted to its pages. Your work is saved; retry to continue. Quality check failed (modern): Page 4: sparse or imbalanced body (span 79.6%, bands 44.8%, internal gap 25 pt). Retry to continue from your saved "
+    }
+   ],
+   "reviewRetries": {
+    "h03-green-revolution": 8
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3-flash-preview text 200": 3
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3-flash-preview text 200": 1
+    }
+   },
+   "keyPauses": []
+  },
+  "run115": {
+   "commit": "0ef26f764b466a4d3feac2233c115ec1e2782fae",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T04:15:28-0800",
+   "cases": [
+    {
+     "case": "h01-base-isolation",
+     "http": 503,
+     "seconds": 127.76,
+     "failure": "The report did not pass independent academic review. Your work is saved for recovery. Page 12, 4.3 Key Parameters and Model Limitations: The text gives 4.2 for maximum allowable isolation period (TLimit), but the verified value 4 rounds to "
+    }
+   ],
+   "reviewRetries": {
+    "h01-base-isolation": 3
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text 200": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-helium text 200": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-helium text 200": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-helium text 200": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-helium text 200": 1
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-helium text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3-flash-preview text 200": 1
+    }
+   },
+   "keyPauses": []
+  },
+  "run116": {
+   "commit": "d0a97923df5896b572d50bf417be1b243e988e41",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T04:18:43-0800",
+   "cases": [
+    {
+     "case": "h01-base-isolation",
+     "http": 200,
+     "seconds": 90.97,
+     "failure": ""
+    }
+   ],
+   "reviewRetries": {
+    "h01-base-isolation": 1
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text 200": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-helium text 200": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-helium text ReadTimeout": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.5-flash-lite text 503": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3-flash-preview text 200": 1
+    }
+   },
+   "keyPauses": []
+  },
+  "run117": {
+   "commit": "d0a97923df5896b572d50bf417be1b243e988e41",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T04:18:44-0800",
+   "cases": [
+    {
+     "case": "h03-green-revolution",
+     "http": 503,
+     "seconds": 297.01,
+     "failure": "The report did not pass independent academic review. Your work is saved for recovery. Page 2, Summary of the Seminar: The summary introduces technical physiological traits for a 'second green revolution' which does not align with the histor"
+    }
+   ],
+   "reviewRetries": {
+    "h03-green-revolution": 7
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text 503": 1,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-3.8-flash text 503": 1,
+     "gemini-2.5-flash text 404": 1,
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3-flash-preview text 503": 1
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3.5-flash text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-helium text 200": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3-flash-preview text ReadTimeout": 1,
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.5-flash text 503": 1,
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3.1-flash-lite text CancelledError": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3-flash-preview text 200": 3
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3-flash-preview text 200": 2
+    }
+   },
+   "keyPauses": []
+  },
+  "run118": {
+   "commit": "d0a97923df5896b572d50bf417be1b243e988e41",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T04:20:52-0800",
+   "cases": [
+    {
+     "case": "h07-rc-beam",
+     "http": 503,
+     "seconds": 106.2,
+     "failure": "The report did not pass independent academic review. Your work is saved for recovery. Page 18, Conclusion: Blast mechanics are irrelevant to the report's stated focus on service loads and elastic design; these sentences should be removed.; "
+    },
+    {
+     "case": "b15-webster",
+     "http": 200,
+     "seconds": 38.54,
+     "failure": ""
+    }
+   ],
+   "reviewRetries": {
+    "h07-rc-beam": 1,
+    "b15-webster": 1
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text 200": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-helium text 200": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3-flash-preview text 200": 1,
+     "gemini-3.5-flash text 200": 1
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3-flash-preview text 200": 1,
+     "gemini-3.5-flash text 200": 1
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3-flash-preview text 200": 1,
+     "gemini-3.5-flash text 200": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.5-flash-lite text 200": 2,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3-flash-preview text 200": 3
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3-flash-preview text 200": 1,
+     "gemini-3-flash-preview text 503": 1
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3-flash-preview text 200": 1,
+     "gemini-3.5-flash text 200": 2
+    }
+   },
+   "keyPauses": []
+  },
+  "run119": {
+   "commit": "c2b50455301200915cc156a9860d88bcb0d84ccb",
+   "workingTreeDirty": false,
+   "started": "2026-12-29T04:25:51-0800",
+   "cases": [
+    {
+     "case": "h07-rc-beam",
+     "http": 503,
+     "seconds": 108.3,
+     "failure": "The report did not pass independent academic review. Your work is saved for recovery. Page 18, Conclusion: The citation of explosive cratering is unrelated to the report's focus on service-load elastic flexural design. Retry to continue fro"
+    },
+    {
+     "case": "b15-webster",
+     "http": 200,
+     "seconds": 42.7,
+     "failure": ""
+    }
+   ],
+   "reviewRetries": {
+    "h07-rc-beam": 2,
+    "b15-webster": 4
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.5-flash-lite text 200": 2,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3-flash-preview text 429": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3-flash-preview text 200": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3-flash-preview text 429": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3-flash-preview text 200": 2
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3-flash-preview text 200": 3
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3-flash-preview text 200": 2
+    }
+   },
+   "keyPauses": [
+    {
+     "keySha256_8": "c5f4a248",
+     "model": "gemini-3-flash-preview",
+     "seconds": 70338
+    },
+    {
+     "keySha256_8": "e2dd7393",
+     "model": "gemini-3-flash-preview",
+     "seconds": 70326
+    }
+   ]
+  },
+  "run120": {
+   "commit": "8b27ed778e1bbb3cb1c9d66ee420c22b64e0962b",
+   "workingTreeDirty": true,
+   "started": "2026-12-29T04:29:10-0800",
+   "cases": [
+    {
+     "case": "h07-rc-beam",
+     "http": 200,
+     "seconds": 185.95,
+     "failure": ""
+    }
+   ],
+   "reviewRetries": {
+    "h07-rc-beam": 2
+   },
+   "apiCallsByKeyLabel": {
+    "GEMINI_API_KEY": {
+     "gemini-helium text ReadTimeout": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_1": {
+     "gemini-3.8-flash text 503": 1,
+     "gemini-3.5-flash-lite text 503": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_10": {
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_11": {
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_12": {
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_2": {
+     "gemini-3.5-flash-lite text 200": 1,
+     "gemini-3-flash-preview text 503": 1,
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_3": {
+     "gemini-3.5-flash text ReadTimeout": 1,
+     "gemini-2.5-flash text 404": 1,
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_4": {
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_5": {
+     "gemini-3.1-flash-lite text 200": 1
+    },
+    "GEMINI_API_KEY_6": {
+     "gemini-helium text 503": 1,
+     "gemini-3.8-flash text 200": 1
+    },
+    "GEMINI_API_KEY_7": {
+     "gemini-3.8-flash text 200": 1,
+     "gemini-3.8-flash text 503": 1
+    },
+    "GEMINI_API_KEY_8": {
+     "gemini-3.1-flash-lite text 200": 2
+    },
+    "GEMINI_API_KEY_9": {
+     "gemini-3.1-flash-lite text 200": 1
+    }
+   },
+   "keyPauses": []
   }
  }
 }

@@ -1,3 +1,27 @@
+# Scorecards
+
+## Milestone 38 — fresh exports (2026-12-29)
+
+| Case | Run | Pages | Pres. | Typo. | Pages | Diag. | Num. | Depth | Refs | Min fill | In 88–95% | Below 85% | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| h01-base-isolation | run116 | 13 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.5 | 9.5 | 90.6% | 10/15 | 0 | requires-review |
+| b15-webster | run119 | 8 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 8.0 | 9.5 | 82.1% | 9/18 | 4 | requires-review |
+| h07-rc-beam | run120 | 18 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 9.3 | 89.6% | 28/30 | 0 | requires-review |
+| **Lowest** | | | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 8.0 | 9.3 | | | | |
+| **Mean** | | | 9.50 | 9.50 | 9.50 | 9.17 | 9.50 | 9.00 | 9.43 | | | | |
+
+| Case | Independent verdict |
+| --- | --- |
+| h01-base-isolation | Accepted with minor defects |
+| b15-webster | Not accepted: the Benefits section states no benefit; Modern page 6 is 83.9% and page 7 is the exempt final page |
+| h07-rc-beam | Not accepted: verbatim abstract text, a dangling reference and an unperformed sensitivity investigation |
+
+h03 produced no export. b02 and h02 were re-rendered offline for layout only. The automated scores do not detect the open defects. See milestone 38 in `HANDOFF.md`.
+
+## Earlier exports (not re-verified)
+
+37 of these 38 exports have blocking findings under the checks on `8b27ed7` (`milestone38/earlier-exports-scan.json`).
+
 | Case | Run | Pages | Pres. | Typo. | Pages | Diag. | Num. | Depth | Refs | Min fill | In 88–95% | Below 85% | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | b03-corrosion | run42 | 10 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.5 | 8.6 | 86.0% | 18/21 | 0 | requires-review |

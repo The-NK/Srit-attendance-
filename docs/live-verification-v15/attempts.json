@@ -3828,5 +3828,205 @@
     "reference": "7553998ca9ba"
    }
   }
+ },
+ {
+  "run": "run111",
+  "case": "h03-green-revolution",
+  "commit": "8fcbe1d363d01bf27a1e6648abd0da30c8cf5946",
+  "status": 503,
+  "seconds": 233.47,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 4, Objectives: Statement 3.1#2 is a verbatim repetition of 3.0#1. Consolidate objectives to avoid redundancy.; Page 4, Objectives: The cited source passage does not establish this published claim.; Page 8, Applications and Conclusion: The conclusion omits health consequences and pesticide-linked illness (cancer corridor) mentioned in Source 3 and required by the planned objectives. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 4, Objectives: Statement 3.1#2 is a verbatim repetition of 3.0#1. Consolidate objectives to avoid redundancy.; Page 4, Objectives: The cited source passage does not establish this published claim.; Page 8, Applications and Conclusion: The conclusion omits health consequences and pesticide-linked illness (cancer corridor) mentioned in Source 3 and required by the planned objectives.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "095a1a6ce2ed"
+   }
+  }
+ },
+ {
+  "run": "run112",
+  "case": "h03-green-revolution",
+  "commit": "1487b85c145f221c80301fb21b42cb72796ef413",
+  "status": 503,
+  "seconds": 187.38,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Introduction: Source 5 discusses the biological traits of dwarf varieties generally, but does not document the 'institutional transformation' or specific 'deployment' in India's history mentioned in this sentence.; Page 7, Disadvantages: The citation [2] is used to support the replacement of traditional systems, but it appears as a restatement of the introductory premise already covered. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 5, Introduction: Source 5 discusses the biological traits of dwarf varieties generally, but does not document the 'institutional transformation' or specific 'deployment' in India's history mentioned in this sentence.; Page 7, Disadvantages: The citation [2] is used to support the replacement of traditional systems, but it appears as a restatement of the introductory premise already covered.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "3a6f0e74980e"
+   }
+  }
+ },
+ {
+  "run": "run113",
+  "case": "b15-webster",
+  "commit": "1487b85c145f221c80301fb21b42cb72796ef413",
+  "status": 200,
+  "seconds": 46.97,
+  "exported": true
+ },
+ {
+  "run": "run113",
+  "case": "h01-base-isolation",
+  "commit": "1487b85c145f221c80301fb21b42cb72796ef413",
+  "status": 200,
+  "seconds": 128.19,
+  "exported": true
+ },
+ {
+  "run": "run113",
+  "case": "h07-rc-beam",
+  "commit": "1487b85c145f221c80301fb21b42cb72796ef413",
+  "status": 503,
+  "seconds": 117.42,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 12, 2.1 Literature survey: This sentence repeats content from 1.5 Sustainable development goals addressed (3.5).; Page 13, 2.3 Comparison of Existing Approaches: The cited source passage does not establish this published claim.; Page 18, Conclusion: The cited source passage does not establish this published claim. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 12, 2.1 Literature survey: This sentence repeats content from 1.5 Sustainable development goals addressed (3.5).; Page 13, 2.3 Comparison of Existing Approaches: The cited source passage does not establish this published claim.; Page 18, Conclusion: The cited source passage does not establish this published claim.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "8eef4be5a3e2"
+   }
+  }
+ },
+ {
+  "run": "run114",
+  "case": "h03-green-revolution",
+  "commit": "1ab8fec2b115c2d03772ca25f644590c1652649d",
+  "status": 503,
+  "seconds": 151.87,
+  "exported": false,
+  "error": {
+   "detail": "The corrected report could not be fitted to its pages. Your work is saved; retry to continue. Quality check failed (modern): Page 4: sparse or imbalanced body (span 79.6%, bands 44.8%, internal gap 25 pt). Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The corrected report could not be fitted to its pages. Your work is saved; retry to continue. Quality check failed (modern): Page 4: sparse or imbalanced body (span 79.6%, bands 44.8%, internal gap 25 pt).",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "fcfeb31ed0fe"
+   }
+  }
+ },
+ {
+  "run": "run115",
+  "case": "h01-base-isolation",
+  "commit": "0ef26f764b466a4d3feac2233c115ec1e2782fae",
+  "status": 503,
+  "seconds": 127.76,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 12, 4.3 Key Parameters and Model Limitations: The text gives 4.2 for maximum allowable isolation period (TLimit), but the verified value 4 rounds to 4.0. Quote the correctly rounded value. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 12, 4.3 Key Parameters and Model Limitations: The text gives 4.2 for maximum allowable isolation period (TLimit), but the verified value 4 rounds to 4.0. Quote the correctly rounded value.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "cb7259ed804e"
+   }
+  }
+ },
+ {
+  "run": "run116",
+  "case": "h01-base-isolation",
+  "commit": "d0a97923df5896b572d50bf417be1b243e988e41",
+  "status": 200,
+  "seconds": 90.96,
+  "exported": true
+ },
+ {
+  "run": "run117",
+  "case": "h03-green-revolution",
+  "commit": "d0a97923df5896b572d50bf417be1b243e988e41",
+  "status": 503,
+  "seconds": 297.01,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 2, Summary of the Seminar: The summary introduces technical physiological traits for a 'second green revolution' which does not align with the historical/ecological focus on Punjab stated in the report's purpose.; Page 4, Objectives: These technical biological objectives are misplaced in a report primarily focused on the socioeconomic and ecological history of Punjab's agriculture.; Page 8, Synthesis and Conclusion: The inclusion of specific root trait breeding (Source 5) in a report on Punjab's socio-economic history is a mismatch found in multiple sections. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 2, Summary of the Seminar: The summary introduces technical physiological traits for a 'second green revolution' which does not align with the historical/ecological focus on Punjab stated in the report's purpose.; Page 4, Objectives: These technical biological objectives are misplaced in a report primarily focused on the socioeconomic and ecological history of Punjab's agriculture.; Page 8, Synthesis and Conclusion: The inclusion of specific root trait breeding (Source 5) in a report on Punjab's socio-economic history is a mismatch found in multiple sections.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "e6ece33c41d4"
+   }
+  }
+ },
+ {
+  "run": "run118",
+  "case": "b15-webster",
+  "commit": "d0a97923df5896b572d50bf417be1b243e988e41",
+  "status": 200,
+  "seconds": 38.52,
+  "exported": true
+ },
+ {
+  "run": "run118",
+  "case": "h07-rc-beam",
+  "commit": "d0a97923df5896b572d50bf417be1b243e988e41",
+  "status": 503,
+  "seconds": 106.2,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 18, Conclusion: Blast mechanics are irrelevant to the report's stated focus on service loads and elastic design; these sentences should be removed.; Page 18, Conclusion: Calculation of damaged areas from explosions is outside the scope of rectangular beam serviceability design. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 18, Conclusion: Blast mechanics are irrelevant to the report's stated focus on service loads and elastic design; these sentences should be removed.; Page 18, Conclusion: Calculation of damaged areas from explosions is outside the scope of rectangular beam serviceability design.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "fa089bcf46f5"
+   }
+  }
+ },
+ {
+  "run": "run119",
+  "case": "b15-webster",
+  "commit": "c2b50455301200915cc156a9860d88bcb0d84ccb",
+  "status": 200,
+  "seconds": 42.7,
+  "exported": true
+ },
+ {
+  "run": "run119",
+  "case": "h07-rc-beam",
+  "commit": "c2b50455301200915cc156a9860d88bcb0d84ccb",
+  "status": 503,
+  "seconds": 108.3,
+  "exported": false,
+  "error": {
+   "detail": "The report did not pass independent academic review. Your work is saved for recovery. Page 18, Conclusion: The citation of explosive cratering is unrelated to the report's focus on service-load elastic flexural design. Retry to continue from your saved work.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "The report did not pass independent academic review. Your work is saved for recovery. Page 18, Conclusion: The citation of explosive cratering is unrelated to the report's focus on service-load elastic flexural design.",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "510f3d2eae47"
+   }
+  }
+ },
+ {
+  "run": "run120",
+  "case": "h07-rc-beam",
+  "commit": "8b27ed778e1bbb3cb1c9d66ee420c22b64e0962b",
+  "status": 200,
+  "seconds": 185.93,
+  "exported": true
  }
 ]

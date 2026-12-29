@@ -7,17 +7,17 @@
   "notes": {
     "status": "passed",
     "detail": "PDF upload, search, shared download, preview, page rendering, rating, invalid upload rejection and owner-only deletion.",
-    "seconds": 0.19
+    "seconds": 0.22
   },
   "attendance": {
     "status": "passed",
     "detail": "Homepage, tool pages, origin protection, synthetic attendance response and restricted diagnostics.",
-    "seconds": 0.06
+    "seconds": 0.17
   },
   "assistant": {
     "status": "passed",
     "detail": "Live calculation, contextual follow-up, college-information question, private history and clearing.",
-    "seconds": 54.44
+    "seconds": 60.69
   },
   "presentations": {
     "status": "passed",
@@ -37,6 +37,6 @@
         "aiUsed": true
       }
     ],
-    "seconds": 85.19
+    "seconds": 79.84
   }
 }

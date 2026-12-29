@@ -313,6 +313,29 @@ Low-fill pages (below 85%) in the final exports:
 | h07 page 10 (run64) | 88.0 | 84.8 | 83.5 | The polish asked for 269–273 words from 253 and the model returned 390 and 316, both rejected | `7a45f98`: offline, the same page then gained 13 words and was accepted; not re-exported |
 | h05 last body page | 84.0 | 83.4 | 82.1 | The final body page is exempt from the fill gate by design (the report ends where its content ends) | Exempt |
 
+## Milestone 38 — 29 Dec 03:59–04:32 (runs 111–120)
+
+All runs resumed saved checkpoints. 308 API calls: `gemini-3-flash-preview` 211 OK, `gemini-3.1-flash-lite` 17, `gemini-3.5-flash-lite` 15, `gemini-helium` 10, `gemini-3.5-flash` 5, `gemini-3.8-flash` 2. `GEMINI_API_KEY_3` (c5f4a248) and `GEMINI_API_KEY_6` (e2dd7393) reached the daily `gemini-3-flash-preview` limit in run119. Per-key counts are in `execution-ledger.json`.
+
+| Run | Commit | Case | HTTP | Outcome |
+| --- | --- | --- | --- | --- |
+| run111 | `8fcbe1d` | h03 | 503 | Resumed 2185 checkpoints; review unresolved |
+| run112 | `1487b85` | h03 | 503 | Review unresolved |
+| run113 | `1487b85` | h01 | 200 | Exported; superseded by run116 |
+| run113 | `1487b85` | h07 | 503 | Review unresolved |
+| run113 | `1487b85` | b15 | 200 | Exported; superseded by run119 |
+| run114 | `1ab8fec` | h03 | 503 | Objectives page 79.6%; corrected draft kept |
+| run115 | `0ef26f7` | h01 | 503 | Review unresolved |
+| run116 | `d0a9792` | h01 | 200 | **Accepted** with minors |
+| run117 | `d0a9792` | h03 | 503 | 3 findings remain; blocked on thin evidence |
+| run118 | `d0a9792` | h07 | 503 | Blast material reintroduced in the conclusion |
+| run118 | `d0a9792` | b15 | 200 | No limitation statement; superseded by run119 |
+| run119 | `c2b5045` | h07 | 503 | One blast sentence left |
+| run119 | `c2b5045` | b15 | 200 | Not accepted: Benefits section states no benefit |
+| run120 | `8b27ed7` | h07 | 200 | Not accepted: copied abstract text, dangling reference, unperformed sensitivity |
+
+run120 is marked dirty only because evidence files under `docs/` were being written. Fresh acceptance: 1 of 4 audited cases; 44 not re-verified. Live student tools 5/5. Offline regression and CI on `8b27ed7` green. Details are in milestone 38 of `HANDOFF.md`.
+
 ## Pause — 28 Dec 22:52 (milestone 37)
 
 No live generation is running. The release is not accepted. Application head before the pause note: `2374544` on `cursor/quote-support-fixtures-1b4e`.

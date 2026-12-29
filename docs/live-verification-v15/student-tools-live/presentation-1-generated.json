@@ -1,8 +1,8 @@
 {
   "ok": true,
   "aiUsed": true,
-  "notice": "Generated with gemini (gemini-helium). Repaired 1 individual slide. No source citations were available for these slides; add references before presenting.",
-  "id": "7954d742b66146c8",
+  "notice": "Generated with gemini (gemini-helium). No source citations were available for these slides; add references before presenting.",
+  "id": "d2d4c06bde31438a",
   "sourceDraftId": null,
   "title": "Tidal stream turbines",
   "slideCount": 6,
@@ -20,54 +20,60 @@
     "theme": "cobalt",
     "slides": [
       {
-        "title": "Tidal Stream Turbines: Mechanics and Implementation",
-        "subtitle": "Analysis of kinetic energy extraction from marine currents for renewable grid integration.",
+        "title": "Tidal Stream Turbines",
+        "subtitle": "Principles, Hydrodynamics, and Offshore Energy Conversion Systems",
         "layout": "title",
         "bullets": [],
-        "speakerNotes": "Welcome to this presentation on tidal stream turbines. Unlike conventional tidal barrage systems that rely on potential energy from head height differences, tidal stream turbines harvest kinetic energy from moving water masses. This technology is gaining traction due to the high density of seawater and the inherent predictability of lunar cycles, offering a reliable alternative to intermittent renewables like wind and solar."
+        "speakerNotes": "Welcome to this technical presentation on tidal stream turbines. Today, we will examine how kinetic energy from ocean currents and tidal flows is captured, converted into electrical power, and integrated into offshore energy networks."
       },
       {
-        "title": "Principles of Marine Energy Extraction",
-        "subtitle": "",
+        "title": "Fundamentals of Hydrokinetic Energy",
+        "subtitle": "Harnessing dense kinetic flow in marine environments",
         "layout": "content",
         "bullets": [
-          "Power availability is proportional to the cube of the flow velocity and water density.",
-          "Seawater is approximately 800 times denser than air, allowing for smaller rotor diameters.",
-          "Operation occurs at lower rotational speeds to minimize cavitation and acoustic impact.",
-          "Predictability of tides enables precise grid-load scheduling years in advance."
+          "Tidal stream systems extract kinetic energy from fast-moving water bodies driven by gravitational tides.",
+          "Seawater density is approximately 800 times greater than air, yielding high power density at lower fluid velocities.",
+          "Resource availability is predictable years in advance compared to weather-dependent wind or solar inputs.",
+          "Power extraction follows hydrodynamic principles analogous to the Betz limit in aerodynamic wind turbines.",
+          "Key design parameters include tip-speed ratio, blade pitch control, and cavitation thresholds."
         ],
-        "speakerNotes": "The fundamental physics of tidal energy follow the power law P = 0.5 * rho * A * v^3. Because water density (rho) is so high compared to air, the energy flux is immense even at moderate flow speeds. This high power density means megawatt-scale outputs can be achieved with smaller physical footprints than onshore wind farms. However, engineers must carefully manage the heavy hydrodynamic loads and mechanical stresses associated with dense fluid forces.",
-        "example": "Illustrative example: A 1-meter diameter tidal turbine generates substantially more power than a similarly sized wind turbine at equivalent fluid velocities."
+        "speakerNotes": "Tidal streams operate on hydrokinetic principles. Because seawater is hundreds of times denser than atmospheric air, a smaller swept rotor area can intercept substantial kinetic energy, though high structural loadings must be accommodated.",
+        "example": "Narrow straits and estuaries with constrained bathymetry typically yield the highest flow velocities."
       },
       {
-        "title": "Turbine Architectures and Deployment",
-        "subtitle": "",
+        "title": "Tidal Turbine Architecture & Conversion Chain",
+        "subtitle": "Sequential energy conversion from hydrokinetic flow to electrical export",
         "layout": "diagram",
         "bullets": [],
-        "speakerNotes": "The system design typically follows a linear conversion path. Horizontal Axis Tidal Turbines (HATTs) are the most common, utilizing lift-based foils similar to wind turbines. Vertical Axis designs are also explored for their ability to capture flow from any direction without yaw mechanisms. The 'Power Take-Off' system is the most critical failure point, requiring robust sealing to prevent seawater ingress into the electrical generator components.",
+        "speakerNotes": "This flow outlines the energy path. Ocean flow acts across hydrofoil blades creating torque, which rotates the drive shaft, drives an induction or permanent-magnet generator, and conditions power for subsea transmission.",
         "diagram": {
-          "type": "blocks",
-          "title": "Energy Conversion Chain",
+          "type": "flow",
+          "title": "Power Take-Off Stages",
           "nodes": [
             {
               "id": "n1",
-              "label": "Hydrodynamic Flow",
-              "sublabel": "Tidal currents"
+              "label": "Hydrokinetic Flow",
+              "sublabel": "Tidal current velocities"
             },
             {
               "id": "n2",
               "label": "Rotor Assembly",
-              "sublabel": "Lift-based blades"
+              "sublabel": "Hydrofoil lift & mechanical torque"
             },
             {
               "id": "n3",
-              "label": "Power Take-Off",
-              "sublabel": "Gearbox/Generator"
+              "label": "Drive Train",
+              "sublabel": "Gearbox or direct-drive shaft"
             },
             {
               "id": "n4",
-              "label": "Subsea Cable",
-              "sublabel": "Grid connection"
+              "label": "Generator",
+              "sublabel": "Electromechanical conversion"
+            },
+            {
+              "id": "n5",
+              "label": "Power Conditioning",
+              "sublabel": "Inverters & subsea export cable"
             }
           ],
           "edges": [
@@ -82,76 +88,87 @@
             {
               "from": "n3",
               "to": "n4"
+            },
+            {
+              "from": "n4",
+              "to": "n5"
             }
           ]
         }
       },
       {
-        "title": "Comparison of Foundation Strategies",
-        "subtitle": "",
+        "title": "Turbine Architecture Comparison",
+        "subtitle": "Trade-offs across primary mechanical configurations",
         "layout": "table",
         "bullets": [],
-        "speakerNotes": "Choosing a foundation is a balance between water depth and soil composition. Gravity bases are essentially heavy concrete or steel blocks that sit on the floor. Monopiles provide more stability in sandy substrates but require specialized drilling vessels. Floating platforms represent the future of the industry, as they allow for deployment in deeper, high-velocity channels where bottom-fixed structures are not economically viable.",
-        "example": "Illustrative choice: Gravity bases are often preferred for rocky seabeds where piling is geologically difficult.",
+        "speakerNotes": "This table compares key architectures. Horizontal-axis turbines dominate current deployments due to higher efficiency, while vertical-axis and ducted concepts offer alternative benefits for specific bathymetric profiles.",
         "table": {
           "headers": [
-            "Method",
-            "Depth Suitability",
-            "Seabed Impact",
-            "Stability Mechanism"
+            "Configuration",
+            "Primary Advantages",
+            "Technical Constraints",
+            "Typical Foundation"
           ],
           "rows": [
             [
-              "Gravity Base",
-              "Shallow",
-              "High Footprint",
-              "Structural Weight"
+              "Horizontal Axis",
+              "High hydrodynamic efficiency, proven aerodynamic scaling",
+              "Yaw mechanism required, complex offshore maintenance",
+              "Gravity base, monopile, or floating"
             ],
             [
-              "Monopile",
-              "Intermediate",
-              "Localized",
-              "Drilled/Driven Pile"
+              "Vertical Axis",
+              "Omnidirectional operation, generator placed above waterline",
+              "Lower power coefficient, high cyclic fatigue stress",
+              "Floating tethered or seabed frame"
             ],
             [
-              "Floating",
-              "Deep",
-              "Minimal",
-              "Mooring/Anchors"
+              "Ducted / Venturi",
+              "Flow acceleration through rotor, compact swept area",
+              "Increased structural drag, fouling within duct shroud",
+              "Fixed gravity structure or floating platform"
+            ],
+            [
+              "Oscillating Hydrofoil",
+              "Operates across shallow water depths without high tip speeds",
+              "Complex mechanical linkages, lower overall conversion factor",
+              "Seabed anchoring frame"
             ]
           ]
         }
       },
       {
-        "title": "Technical Challenges and Environmental Constraints",
-        "subtitle": "",
+        "title": "Operational Challenges and Environmental Interactions",
+        "subtitle": "Engineering constraints in harsh marine environments",
         "layout": "two_column",
         "bullets": [],
-        "speakerNotes": "While the energy is clean, the environment is hostile. Biofouling—the growth of algae and barnacles—changes the foil shape and adds drag. Furthermore, the industry must prove that turbine arrays do not significantly disrupt local ecosystems. Monitoring programs often use active sonar and underwater cameras to observe animal behavior around rotating blades to ensure strike risks remain within acceptable qualitative thresholds.",
+        "speakerNotes": "Deploying hardware offshore presents harsh conditions. Saltwater corrosion, cyclic fatigue from wave-current interactions, and restricted access for maintenance represent key operational risks alongside local ecological considerations.",
         "leftBullets": [
-          "Biofouling on blades reduces hydrodynamic efficiency.",
-          "Saltwater corrosion necessitates advanced coatings.",
-          "High maintenance costs for subsea interventions."
+          "Intense cyclic hydrodynamic loading accelerates material fatigue.",
+          "Electrochemical corrosion and biofouling require specialized antifouling coatings.",
+          "Subsea electrical interconnection necessitates specialized wet-mate connectors.",
+          "Maintenance operations require specialized, weather-dependent support vessels."
         ],
         "rightBullets": [
-          "Acoustic signatures may affect marine mammal sonar.",
-          "Potential for strike risk with local megafauna.",
-          "Alteration of local sediment transport regimes."
+          "Local hydrodynamics alter sediment transport and benthic morphology.",
+          "Acoustic emissions during operation must be evaluated for marine fauna.",
+          "Turbine blade strike risks require continuous environmental monitoring.",
+          "Flow deceleration downstream may influence localized nutrient mixing."
         ],
-        "leftHeading": "Engineering Barriers",
-        "rightHeading": "Environmental Risks"
+        "leftHeading": "Mechanical & Marine Engineering",
+        "rightHeading": "Environmental & Ecological Factors"
       },
       {
-        "title": "Summary and Future Outlook",
-        "subtitle": "",
+        "title": "Conclusions and Future Outlook",
+        "subtitle": "Advancing hydrokinetic power towards commercial integration",
         "layout": "closing",
         "bullets": [
-          "Tidal stream energy offers unmatched predictability in the renewable sector.",
-          "Current focus remains on LCOE reduction through array scaling.",
-          "Advancements in materials science are mitigating corrosion and fouling.",
-          "Integration with battery storage maximizes the value of cyclic power."
+          "Tidal stream turbines offer a deterministic and high-density renewable energy source.",
+          "Horizontal-axis architectures lead commercialization, supported by floating platform innovations.",
+          "Overcoming levelized cost of energy (LCOE) challenges relies on durable materials and streamlined deployment methods.",
+          "Ongoing array testing will establish long-term grid integration and ecosystem co-existence models."
         ],
-        "speakerNotes": "In conclusion, tidal stream turbines are a sophisticated engineering solution to carbon-free power generation. While the Levelized Cost of Energy (LCOE) is currently higher than wind, the reliability of the resource provides significant value to grid stability. As we move from single prototypes to multi-megawatt arrays, economies of scale and improved subsea robotics for maintenance will be the primary drivers of commercial viability."
+        "speakerNotes": "To summarize, tidal stream turbines provide a predictable, energy-dense alternative for marine renewables. Continued design refinement, reliable drive trains, and reduced operational costs remain critical for widespread adoption."
       }
     ],
     "sources": [],
@@ -159,7 +176,7 @@
     "chartEvidence": [],
     "version": 1
   },
-  "createdAt": 1798431026,
-  "updatedAt": 1798431026,
-  "revision": "1cea23d33188a0f65a9dd328db7210cb7ec4797421c2630a5dc870c47a24e1d8"
+  "createdAt": 1798546338,
+  "updatedAt": 1798546338,
+  "revision": "3d43da149a9834f4acbc0e81b38bf7eba2de15724307daa469c56e8ddb51b08d"
 }
