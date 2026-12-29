@@ -484,3 +484,19 @@ def test_audit_flags_sparse_citation_in_source_based_reports(every, flagged):
     found = str(sa.audit(report(("Guilds", body)), contract))
     assert ("cite evidence" in found) is flagged
     assert "cite evidence" not in str(sa.audit(report(("Guilds", body)), dict(contract, disciplines=["quantitative"])))
+
+@pytest.mark.parametrize("words, moves", [(150, True), (20, False)])
+def test_crowded_calculation_leaves_room_for_results(words, moves):
+    from portal.pdf_engine import academic_plan, planner
+    layout = planner.section_plan("caseStudy", 8)
+    heads = [f"Section {i}" for i in range(9)]
+    plan = {"sections": academic_plan.outline("caseStudy", layout, [], heads, [])}
+    analysis = {"paragraphs": ["word " * words], "table": {"rows": [[]] * 6}}
+    new, moved = planner.room_for_results(layout, plan, analysis)
+    assert (new != layout) is moves and len(new) == len(layout)
+    assert [x for g in new for x in g] == list(range(9))
+    assert moved["sections"] == academic_plan.outline("caseStudy", new, [], heads, [])
+    assert plan["sections"] == academic_plan.outline("caseStudy", layout, [], heads, [])
+    for pages in (7, 9, 10, 12):
+        other = planner.section_plan("caseStudy", pages)
+        assert planner.room_for_results(other, plan, analysis)[0] == other

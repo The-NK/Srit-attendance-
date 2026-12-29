@@ -365,6 +365,32 @@ def section_plan(kind: str, count: int) -> list[Any]:
     return [[i] for i in range(7)]
 
 
+def room_for_results(layout, prewriting, analysis):
+    """Give a crowded case-study calculation its own page, so Results & Benefits keeps room for prose.
+
+    Returns (layout, prewriting). The page count and section order stay the same: one framing section
+    moves to the page before it.
+    """
+    if not analysis or [g for g in layout if 5 in g] != [[5, 6]]:
+        return layout, prewriting
+    used = sum(len(t.split()) for t in analysis["paragraphs"]) + 35 + 18 * (len(analysis["table"]["rows"]) - 1)
+    at = layout.index([5, 6])
+    if 390 - used >= 180 or at < 4 or layout[at - 1] != [4] or len(layout[at - 2]) > 2:
+        return layout, prewriting
+    moved = [list(g) for g in layout]
+    moved[at - 2:at + 1] = [layout[at - 2] + [4], [5], [6]]
+    rows = prewriting.get("sections") or []
+    slots = [(i, z) for i, g in enumerate(moved) for z in range(len(g))]
+    if len(rows) != len(slots):
+        return layout, prewriting
+    prewriting = copy.deepcopy(prewriting)
+    chapters = {}
+    for row, (i, z) in zip(prewriting["sections"], slots):
+        chapters.setdefault(i, row.get("requirement", ""))
+        row.update(id=f"{i}.{z}", page=i, chapter=chapters[i])
+    return moved, prewriting
+
+
 MINI_TOPICS = [
     [
         "Overview",
@@ -2416,6 +2442,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 from . import entailment
 
                 subject_contract["entailment"] = entailment.VERSION
+                if k == "caseStudy" and analysis and not prewriting.get("code"):
+                    layout, prewriting = room_for_results(layout, prewriting, analysis)
         for source, entry in zip(subject_contract["sources"], research_record["entries"]):
             if entry.get("type") in ("archival text", "official statistics", "open textbook",
                                      "reference overview") and entry.get("passage"):
