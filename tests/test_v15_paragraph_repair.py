@@ -447,3 +447,17 @@ def test_unitless_table_values_need_evidence():
     assert not pr.unsupported_cells([["Step", "Count"], ["A", "3"]], {}, src, None)
     extra = {"verifiedResults": [1], "variedCases": False}
     assert not pr._in_scope("overclaim", "H", extra, "Calculations indicate that the pump meets its pressure limit.")
+
+
+def test_findings_in_author_voice_remain_available():
+    passage = ("This paper examines harbour dredging in coastal ports. The findings demonstrate that regular "
+               "dredging of the outer channel (ROC) kept fishing harbours open through winter storms. "
+               "The study argues that harbour boards should share the cost of dredging equipment. "
+               "Dredging costs rose by 12% between 2001 and 2009 in the northern ports.")
+    src = {"1": dict(passage=passage, url="https://doi.org/10.1234/h", metadataStatus="verified")}
+    assert not review.source_material({}, src)
+    wide = [m["statement"] for m in review.source_material({}, src, widen=True)]
+    assert wide[0].startswith("Regular dredging of the outer channel kept") and wide[1].startswith("Researchers argue")
+    assert len(wide) == 2 and len(review.source_material({}, src, widen="figures")) == 3
+    src["1"]["url"] = "https://doi.org/10.5281/zenodo.1"
+    assert len(review.source_material({}, src, widen="figures")) == 2

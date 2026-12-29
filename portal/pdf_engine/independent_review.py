@@ -3499,7 +3499,7 @@ def _overlap(a, b):
     return len(x & y) / min(len(x), len(y)) if x and y else 0.0
 
 
-def source_material(plan, sources, limit=40, unused_only=False):
+def source_material(plan, sources, limit=40, unused_only=False, widen=False):
     """Usable source statements the report has not used yet, least used first."""
     used = [s for text in _prose(plan).values() for s in sentences(text) if citation_numbers(s)]
     used_tokens = [set(concept_tokens(s)) for s in used]
@@ -3517,10 +3517,16 @@ def source_material(plan, sources, limit=40, unused_only=False):
         for part in parts:
             pieces = [p.strip() for p in part.split(";")] if len(part) > 320 else [part]
             for piece in pieces:
+                if widen:
+                    piece = paragraph_repair.plain_statement(piece)
                 if len(piece.split()) < 6:
                     continue
                 probe = piece.rstrip(" .") + f" [{n}]."
-                if _source_issue(probe, sources) or _measurement_tokens(probe):
+                if _source_issue(probe, sources):
+                    continue
+                figures = _measurement_tokens(probe)
+                if figures and not (widen == "figures" and len(figures) <= 2 and not _PREPRINT_SOURCE.search(
+                        str(source.get("url") or "")) and source.get("metadataStatus") == "verified"):
                     continue
                 if _ASSURED_OUTCOME.search(piece):
                     continue
@@ -3728,7 +3734,8 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
     owner = {key: s for s in inventory.values() for key in s["blocks"]}
     prose = _prose(plan)
     request = {}
-    material = source_material(plan, sources, limit=200, unused_only=True)
+    material = source_material(plan, sources, limit=200, unused_only=True, widen=paragraph_repair.active(
+        evidence.trusted(plan.get("evidenceContract"))))
     # A source whose statements were withdrawn repeatedly is not used to fill space.
     withdrawn = [n for old in dict.fromkeys(removed) for n in set(citation_numbers(old, sources))]
     material = [m for m in material if withdrawn.count(m["citation"].strip("[]")) < 3]
