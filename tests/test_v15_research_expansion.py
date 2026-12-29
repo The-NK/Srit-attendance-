@@ -173,8 +173,12 @@ def test_full_text_hosts_are_allowlisted(url, ok):
     assert rx.allowed_host(url) is ok
 
 
-def test_redirect_to_another_host_is_not_followed():
+def test_redirect_to_another_host_is_not_followed(monkeypatch):
     seen = []
+
+    async def public(url):
+        return True
+    monkeypatch.setattr(rx, "_public", public)
 
     def redirect(request):
         seen.append(request.url.host)
@@ -228,3 +232,12 @@ def test_official_figure_needs_its_citation_and_no_model_record():
             provenance.verify_claims(plan("In 2000, access to basic sanitation in Ghana was 10.0% of population."), "")
     finally:
         evidence.active.reset(token)
+
+
+def test_entities_units_and_agreement_are_cleaned():
+    assert rx._tidy("Loss&amp;nbsp; of soil") == "Loss of soil"
+    lines = rx.statistic_sentences("Peru", "Freshwater withdrawals (kilograms per day)", [(1990, 20), (2000, 30)])
+    assert lines[0] == "In 1990, freshwater withdrawals in Peru were 20.0 kg per day."
+    assert " was " in rx.statistic_sentences("Peru", "Access to electricity (% of population)", [(1990, 20), (2000, 30)])[0]
+    assert rx.allowed_host("https://repository.example.edu/a.pdf") and not rx.allowed_host("https://example.com/a.pdf")
+    assert not asyncio.run(rx._public("https://127.0.0.1/a.pdf"))

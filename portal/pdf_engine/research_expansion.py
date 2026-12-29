@@ -8,10 +8,13 @@ text retrieved by the server; the model only proposes queries and judges relevan
 
 import asyncio
 import copy
+import html
+import ipaddress
 import logging
 import math
 import os
 import re
+import socket
 from urllib.parse import quote, urljoin, urlparse
 
 import httpx
@@ -21,7 +24,7 @@ from .research import _centuries, _stem, canonical_topic, clean_text, fallback_p
 
 logger = logging.getLogger(__name__)
 
-VERSION = 1
+VERSION = 2
 MAX_SOURCES = 5
 OFFICIAL_TYPE = "official statistics"
 _ERRORS = (httpx.HTTPError, httpx.InvalidURL, ValueError, KeyError, TypeError, IndexError, AttributeError,
@@ -49,6 +52,7 @@ principles, evidence or interpretation the report can use.
 fit "supporting": the text concerns a narrower or neighbouring case but supplies clearly usable evidence.
 fit "peripheral": the text only shares keywords, studies a specialised or extreme application the topic does not
 ask about, concerns another field, country or period, proposes a future successor to the subject, or is too thin.
+A text that only announces what a paper examines and reports no finding or principle is peripheral.
 A laboratory, animal or clinical study is peripheral to a social, economic or historical topic.
 credible: false for fringe or pseudoscientific work, promotional text, a paper in a venue unrelated to its
 subject, or an incoherent compilation of figures from other bodies. Peer review is not required.
@@ -102,7 +106,7 @@ def _split(text):
 
 def _tidy(text, abstract=True):
     """Remove extraction artefacts and embedded citations that would leak into report prose."""
-    text = clean_text(text).replace("‐", "-").replace("‑", "-")
+    text = clean_text(html.unescape(str(text or ""))).replace("‐", "-").replace("‑", "-")
     if abstract:
         text = re.sub(r"^(?:abstract|summary)[\s.:—-]+", "", text, flags=re.I)
         text = re.sub(r"\s*(?:©|\(c\)\s*\d{4}|copyright\b).*$", "", text, flags=re.I)
@@ -196,7 +200,14 @@ FULL_TEXT_HOSTS = (
     "e3s-conferences.org", "matec-conferences.org", "shs-conferences.org", "aclanthology.org",
     "jmlr.org", "proceedings.mlr.press", "econstor.eu", "ageconsearch.umn.edu", "eprints.lse.ac.uk",
     "documents.worldbank.org", "documents1.worldbank.org", "ncbi.nlm.nih.gov",
+    "scielo.br", "scielo.org.co", "scielo.cl", "scielo.org.mx", "scielo.org.za", "jstage.jst.go.jp",
+    "koreascience.or.kr", "link.springer.com", "biomedcentral.com", "nature.com", "peer.asee.org",
+    "nber.org", "oar.icrisat.org", "krishi.icar.gov.in", "epubs.icar.org.in", "cgspace.cgiar.org",
+    "openknowledge.fao.org", "iris.who.int", "journals.openedition.org", "doaj.org",
+    "journals.sagepub.com", "onlinelibrary.wiley.com", "tandfonline.com",
 )
+# Institutional repositories of universities.
+_ACADEMIC_HOST = re.compile(r"\.(?:edu|ac\.(?:uk|in|jp|nz|za|kr|at|il|ir|th|bd)|edu\.(?:au|in|cn|sg|my|pk|br|mx|tr|eg|ng))$")
 
 
 def allowed_host(url):
@@ -207,13 +218,23 @@ def allowed_host(url):
             return False
     except ValueError:
         return False
-    return any(host == h or host.endswith("." + h) for h in FULL_TEXT_HOSTS)
+    return any(host == h or host.endswith("." + h) for h in FULL_TEXT_HOSTS) or bool(_ACADEMIC_HOST.search(host))
+
+
+async def _public(url):
+    """Whether every address of the host is publicly routable."""
+    host = urlparse(url).hostname
+    try:
+        found = await asyncio.get_running_loop().getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+        return bool(found) and all(ipaddress.ip_address(row[4][0].split("%")[0]).is_global for row in found)
+    except (OSError, ValueError, UnicodeError):
+        return False
 
 
 async def _download(client, url, cap=12_000_000):
     """Fetch an open-access document from an allowed host, checking every redirect."""
     for _ in range(4):
-        if not allowed_host(url):
+        if not allowed_host(url) or not await _public(url):
             return b""
         async with client.stream("GET", url, follow_redirects=False) as response:
             if response.status_code in (301, 302, 303, 307, 308):
@@ -382,7 +403,7 @@ def rank(candidate, focus):
     ):
         score += 2
     score += 5 if candidate.get("open") else 0
-    score += min(2, len(candidate["abstract"]) / 800)
+    score += min(4, len(candidate["abstract"]) / 400)
     if ledger.is_preprint(candidate["url"]):
         score -= 6
     if not candidate.get("venue"):
@@ -481,6 +502,7 @@ def statistic_sentences(country, name, series):
     label = label[0].lower() + label[1:] if label[1:2].islower() else label
     unit = {"current US$": "US dollars at current prices"}.get(unit, unit)
     unit = unit.replace("metric tons", "tonnes").replace("sq. km", "square kilometres")
+    unit = re.sub(r"^kilograms?\b", "kg", unit)
     if "$" in unit:
         return []
     place = "the world" if country == "World" else country.split(",")[0].strip()
@@ -499,7 +521,10 @@ def statistic_sentences(country, name, series):
         else:
             number, scale = _scaled(value, max(abs(v) for _, v in series))
             shown = " ".join(x for x in (number, scale, unit) if x)
-        out.append(f"In {year}, {label} in {place} was {shown}.")
+        head = re.split(r",| (?:of|in|to|from|with|for|at|on|per|by) ", label)[0].split()[-1].lower()
+        verb = "were" if re.search(r"[a-z]{3}s$", head) and not re.search(r"(?:ss|us|is|ics)$", head) \
+            or head in ("people", "children", "women", "men") else "was"
+        out.append(f"In {year}, {label} in {place} {verb} {shown}.")
     return out
 
 
@@ -812,7 +837,7 @@ async def adoption_issue(plan, contract, d, call):
             raise RecoverableAcademicError("The saved sources could not be screened. Retry to continue.")
         verdicts = [r for r in answer["results"] if isinstance(r, dict) and str(r.get("id")) in ids]
         weak = [r for r in verdicts if str(r.get("fit")).lower() == "peripheral" or r.get("credible") is False]
-        if len(weak) * 2 > len(ids):
+        if weak:
             return dict(issue="The saved draft relies on sources that are peripheral to the topic.")
     spec = contract.get("analysisSpec")
     if isinstance(spec, dict) and spec.get("type") == "chain":

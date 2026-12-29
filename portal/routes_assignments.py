@@ -1802,7 +1802,7 @@ async def _render_impl(
                         from .pdf_engine.planner import provider_call as adoption_call
 
                         verdict = await checkpoints.stage(
-                            "adoption-screen-v1:" + checkpoints.digest((d["input"], held.get("researchLedger"),
+                            "adoption-screen-v2:" + checkpoints.digest((d["input"], held.get("researchLedger"),
                                                                         held.get("analysisSpec"))),
                             research_expansion.adoption_issue, saved_plan, held, d, adoption_call,
                         )

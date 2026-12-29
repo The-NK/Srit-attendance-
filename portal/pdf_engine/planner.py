@@ -2231,7 +2231,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 from . import analysis_validity
 
                 verdict = await stage(
-                    "analysis-validity-v1:" + digest((raw, spec, analysis_validity.PROMPT)),
+                    "analysis-validity-v1:" + digest((raw, spec, analysis_validity.PROMPT, analysis_validity.RANGE_PROMPT)),
                     analysis_validity.check, spec, raw, provider_call, supplied_notes,
                 )
                 issue = verdict.get("issue", "") if isinstance(verdict, dict) else ""

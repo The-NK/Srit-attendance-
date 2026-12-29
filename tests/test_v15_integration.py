@@ -219,7 +219,7 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
     assert response.status_code == 200, response.text
     if expanded:
         contract = response.json()["reportPlan"]["evidenceContract"]
-        assert contract["researchExpansion"] == 1 and contract["coherence"] == 1 and offered
+        assert contract["researchExpansion"] == research_expansion.VERSION and contract["coherence"] == 1 and offered
         for name in ("RESEARCH SEARCH PLAN", "SOURCE RELEVANCE SCREEN", "ANALYSIS VALIDITY CHECK", "PARAGRAPH COHERENCE CHECK"):
             assert any(c.startswith(name) for c in calls), name
         assert any("keep terms" in text for text in prompts)

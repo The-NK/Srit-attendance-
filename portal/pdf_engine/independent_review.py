@@ -443,6 +443,10 @@ def supporting_passage_quote(claim, source, topic=""):
     passage = str((source or {}).get("passage") or "")
     if not passage:
         return ""
+    if "official statistical" in str(source.get("evidenceScope") or ""):
+        exact = paragraph_repair.official_quote(claim, source)
+        if exact:
+            return exact
     parts = sentences(passage)
     candidates = list(parts)
     # A claim can combine facts that the passage states across neighbouring sentences.

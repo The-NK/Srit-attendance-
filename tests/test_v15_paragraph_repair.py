@@ -298,13 +298,61 @@ def test_overclaim_needs_a_finding_of_this_work():
     assert not pr._in_scope("overclaim", "H", extra, "Reducing stiffness lowers the natural frequency.")
 
 
-def test_old_drafts_with_mostly_peripheral_sources_are_rebuilt():
+def test_old_drafts_with_peripheral_sources_are_rebuilt():
     contract = {"researchLedger": [dict(e, doi=f"10.1234/m{e['citation']}") for e in ledger()]}
 
     def run(fits):
         async def call(prompt, payload):
             return {"results": [dict(id=c["id"], fit=fit, credible=True) for c, fit in zip(payload["candidates"], fits)]}
         return asyncio.run(rx.adoption_issue({}, contract, D, call))["issue"]
-    assert run(["peripheral", "peripheral"]) and not run(["core", "peripheral"])
+    assert run(["peripheral", "peripheral"]) and run(["core", "peripheral"]) and not run(["core", "supporting"])
     with pytest.raises(academic_plan.RecoverableAcademicError):
         run([])
+
+
+def test_grouped_digits_of_an_official_value_are_supported():
+    passage = " ".join(rx.statistic_sentences("Peru", "Maize yield (kg per hectare)", [(1990, 1200), (2020, 3400)]))
+    source = dict(official()["1"], passage=passage)
+    good = "Maize yield in Peru rose from 1,200 kg per hectare in 1990 to 3,400 kg per hectare in 2020 [1]."
+    assert review.supporting_passage_quote(good, source) == passage
+    assert not review.supporting_passage_quote(good.replace("3,400", "3,500"), source)
+
+
+def test_distorted_attributions_are_rejected():
+    chain = analysis_chain.solve(SPRING)
+    assert pr.sentence_issue("We further investigate how geometric parameters influence sway.", {}, chain)
+    assert not pr.sentence_issue("Future work could investigate how parameters influence sway.", {}, chain)
+    assert pr.sentence_issue("For growers, this study compares two planting seasons [1].", {}, None)
+    assert pr.sentence_issue("Crews planted in wet and dry plots, respectively [1].", {}, None)
+    assert not pr.sentence_issue("Crews A and B planted wet and dry plots, respectively.", {}, None)
+
+
+def test_unfaithful_rewrite_is_sent_back():
+    bad = REWORDED + " Sheltered ground therefore guarantees a full harvest every year."
+    good = REWORDED + " Sheltered ground is therefore the safer choice for a first planting."
+    seen = []
+
+    async def call(prompt, payload):
+        if prompt == pr.REWRITE_PROMPT:
+            seen.append(dict(payload["paragraphs"]["1.1"]))
+            return {"changes": {"1.1": bad if len(seen) == 1 else good}}
+        wrong = "guarantees" in payload["statements"][0]["text"]
+        return {"results": [dict(id="1.1", correct=not wrong, reason="It guarantees a harvest." if wrong else "")]}
+    plan = plan_for(COPIED)
+    inv = review.sections(plan, "caseStudy")
+    f = pr.findings(plan, D, inv, sources(), None, set())
+    assert asyncio.run(pr.rewrite(plan, D, call, {"1.1": f}, sources(), None, set(), [], inv)) == {"1.1": good}
+    assert "guarantees a harvest" in seen[1]["previousAttemptRejected"]
+
+
+def test_assumed_property_outside_accepted_range_is_rejected():
+    spec = chain({"eta": (1.8, "pump efficiency"), "q": (4, "units")},
+                 [("a", "Output", "eta * q"), ("b", "Twice output", "2 * a")])
+
+    async def call(prompt, payload):
+        if prompt == av.RANGE_PROMPT:
+            assert "value" not in payload["inputs"][0]
+            return {"results": [dict(symbol="eta", low=0.5, high=0.9, basis="Centrifugal pumps.")]}
+        return {"sound": True}
+    assert "accepted range" in asyncio.run(av.check(spec, "Pump", call))["issue"]
+    assert not asyncio.run(av.check(spec, "Pump", call, "efficiency 1.8"))["issue"]
