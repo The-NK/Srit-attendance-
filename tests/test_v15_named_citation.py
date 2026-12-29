@@ -290,6 +290,17 @@ def test_short_author_token_is_not_a_named_citation():
     assert independent_review.named_citations("Plot K yielded more in 2019.", sources) == []
 
 
+def test_a_quote_about_the_same_place_does_not_support_an_unstated_method():
+    source = {"authors": ["Rao"], "year": 2019, "title": "Canal plots"}
+    claim = (
+        "Experimental plots would use a randomized block design on the sampled canal reaches [1]."
+    )
+    quote = "Night closure reduced seepage on the sampled canal reaches."
+    assert not independent_review.quote_supports_claim(claim, quote, source, "Canal seepage")
+    supported = "Night closure reduced seepage on the sampled canal reaches [1]."
+    assert independent_review.quote_supports_claim(supported, quote, source, "Canal seepage")
+
+
 def test_source_quote_must_share_the_claim_terms():
     source = {"authors": ["Rao"], "year": 2019}
     supported = "Shade trees lowered peak leaf temperature on the sampled coffee plots (Rao, 2019)."

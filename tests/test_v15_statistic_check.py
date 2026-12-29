@@ -202,6 +202,73 @@ def test_repair_prompt_prefers_the_established_figure_over_a_conflicting_passage
     assert "supplied official source passage" in prompt
 
 
+def test_a_finding_attributed_to_an_unretrieved_survey_is_rejected():
+    sentence = "Night closure reduced seepage on the lined reaches [1]."
+    journal = {"1": {
+        "url": "https://doi.org/10.1234/canal",
+        "title": "Canal seepage review",
+        "passage": "Night closure reduced seepage on the lined reaches (District laboratory survey).",
+    }}
+    retrieved = {
+        "1": journal["1"],
+        "2": {
+            "url": "https://doi.org/10.1234/laboratory",
+            "title": "District laboratory survey of canal seepage",
+            "passage": "Night closure reduced seepage on the lined reaches.",
+        },
+    }
+    assert independent_review.secondary_attributed_finding(sentence, journal)
+    assert independent_review.secondary_attributed_finding(sentence, retrieved) == ""
+    plain = {"1": {
+        "url": "https://doi.org/10.1234/canal",
+        "title": "Canal seepage review",
+        "passage": "Night closure reduced seepage on the lined reaches.",
+    }}
+    assert independent_review.secondary_attributed_finding(sentence, plain) == ""
+
+
+def test_a_secondary_passage_cannot_stand_in_for_an_official_rate():
+    sentence = (
+        "The canal gauge fell 0.4 to 0.9 meters a year, with dry reaches expected by 2040 [1]."
+    )
+    passage = (
+        "The canal gauge fell 0.4 to 0.9 meters a year, with dry reaches expected by 2040 (Basin Authority)."
+    )
+    journal = {"1": {"url": "https://doi.org/10.1234/canal-gauge", "passage": passage}}
+    official = {"1": {"url": "https://statistics.gov.in/canal-gauge", "passage": passage}}
+    assert independent_review.secondary_official_figure(sentence, journal)
+    assert independent_review.secondary_official_figure(sentence, official) == ""
+    study = {"1": {
+        "url": "https://doi.org/10.1234/canal-gauge",
+        "passage": "The surveyed canal gauge fell 0.4 to 0.9 meters a year on the sampled reaches.",
+    }}
+    assert independent_review.secondary_official_figure(
+        "The surveyed canal gauge fell 0.4 to 0.9 meters a year on the sampled reaches [1].",
+        study,
+    ) == ""
+
+
+def test_national_export_status_and_dated_production_need_an_official_passage():
+    export = "The 2019 reforms made the country a major coffee exporter [1]."
+    production = "By 2019, national coffee production had stagnated [1]."
+    journal = {"1": {
+        "url": "https://doi.org/10.1234/coffee-trade",
+        "passage": "National coffee production stagnated in 2019, and the country became a major coffee exporter.",
+    }}
+    official = {"1": {
+        "url": "https://statistics.gov.in/coffee-trade",
+        "passage": "National coffee production stagnated in 2019, and the country became a major coffee exporter.",
+    }}
+    assert independent_review.unverified_national_figure(export, journal)
+    assert independent_review.unverified_national_figure(production, journal)
+    assert independent_review.unverified_national_figure(export, official) == ""
+    assert independent_review.unverified_national_figure(production, official) == ""
+    assert independent_review.unverified_national_figure(
+        "Shade trees increased sampled yields by 12 percent between 2010 and 2018 [1].",
+        journal,
+    ) == ""
+
+
 def test_an_official_board_figure_needs_an_official_passage():
     sentence = (
         "The River Basin Authority recorded a reservoir drawdown of 1.4 meters in 2019 [1]."

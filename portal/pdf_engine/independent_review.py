@@ -244,8 +244,33 @@ def quote_supports_claim(claim, quote, source=None, topic=""):
     if len(claim_tokens) < 2:
         return True
     shared = claim_tokens & set(concept_tokens(quote))
-    needed = 1 if len(citation_numbers(claim)) > 1 else 2
-    return len(shared) >= needed
+    grouped = len(citation_numbers(claim)) > 1
+    needed = 1 if grouped else 2
+    if len(shared) < needed:
+        return False
+    if grouped:
+        return True
+    # A single cited sentence needs more than two shared words. A passage about the same
+    # place can share those words and still leave the stated method or result unstated.
+    long_tokens = []
+    seen = set()
+    for token in concept_tokens(claim):
+        if token in ignore or token.isdigit() or len(token) < 6 or token in seen:
+            continue
+        seen.add(token)
+        long_tokens.append(token)
+    if len(long_tokens) >= 3:
+        quote_tokens = set(concept_tokens(quote))
+        covered = sum(1 for token in long_tokens if token in quote_tokens)
+        if covered < 2 or covered / len(long_tokens) < 0.5:
+            return False
+    claim_numbers = _measurement_tokens(claim)
+    if claim_numbers and not all(
+        re.search(rf"(?<![\d.]){re.escape(token)}(?![\d])", str(quote or ""))
+        for token in claim_numbers
+    ):
+        return False
+    return True
 
 
 def passage_covers_claim(claim, source, topic=""):
@@ -741,6 +766,19 @@ def deterministic(plan, d, sources, analysis):
                         section, key, "source ranking", "major", official_issue, sentence,
                     )
                     finding["rejectedFigures"] = _measurement_tokens(sentence)
+                    findings.append(finding)
+                attributed_issue = secondary_attributed_finding(sentence, sources)
+                if attributed_issue:
+                    findings.append(_finding(
+                        section, key, "source ranking", "major", attributed_issue, sentence,
+                    ))
+                secondary_issue = secondary_official_figure(sentence, sources)
+                if secondary_issue:
+                    finding = _finding(
+                        section, key, "source ranking", "major", secondary_issue, sentence,
+                    )
+                    bare = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", " ", sentence)
+                    finding["rejectedFigures"] = re.findall(r"\d+(?:\.\d+)?", bare)
                     findings.append(finding)
                 national_issue = unverified_national_figure(sentence, sources)
                 if national_issue:
@@ -2133,6 +2171,21 @@ def unverified_national_figure(sentence, sources):
         sentence, re.I,
     ):
         shares = [float(raw) for raw in _PERCENT_FIGURE.findall(sentence)]
+    status = bool(
+        re.search(r"\b(?:exporters?|importers?)\b", sentence, re.I)
+        and (national or re.search(r"\b(?:India|country|nation)\b", sentence, re.I))
+    )
+    dated_production = bool(
+        _STATISTIC_PERIOD.search(sentence)
+        and re.search(r"\bfood ?grains?\b|\bnational\b.{0,48}\b(?:production|output)\b", sentence, re.I)
+    )
+    if not stated and not shares and not status and not dated_production:
+        return ""
+    passages = _official_passages(sources)
+    if status and not any(re.search(r"\b(?:exporters?|importers?)\b", passage, re.I) for passage in passages):
+        return _MISSING_OFFICIAL
+    if dated_production and not stated and not passages:
+        return _MISSING_OFFICIAL
     if not stated and not shares:
         return ""
     passages = _official_passages(sources)
@@ -2149,6 +2202,64 @@ def unverified_national_figure(sentence, sources):
     for value in shares:
         if not any(abs(value - other) <= STATISTIC_TOLERANCE * max(abs(other), 1e-9) for other in official_shares):
             return _MISSING_OFFICIAL
+    return ""
+
+
+_PASSAGE_AUTHORITY = re.compile(
+    r"\((?:[A-Z]{2,8})\)|\b(?:CGWB|NCRB|NFHS|Census)\b",
+)
+
+
+def secondary_official_figure(sentence, sources):
+    """A measured figure that a secondary passage attributes to an official body needs that body's passage."""
+    tokens = _measurement_tokens(sentence)
+    if not tokens:
+        return ""
+    official = _official_passages(sources)
+    if official and all(
+        any(re.search(rf"(?<![\d.]){re.escape(token)}(?![\d])", passage) for passage in official)
+        for token in tokens
+    ):
+        return ""
+    for number in citation_numbers(sentence, sources):
+        source = (sources or {}).get(str(number)) or {}
+        if research_ledger_official(source.get("url")):
+            continue
+        passage = str(source.get("passage") or "")
+        if not (_OFFICIAL_ATTRIBUTION.search(passage) or _PASSAGE_AUTHORITY.search(passage)):
+            continue
+        if all(re.search(rf"(?<![\d.]){re.escape(token)}(?![\d])", passage) for token in tokens):
+            return _MISSING_OFFICIAL
+    return ""
+
+
+def secondary_attributed_finding(sentence, sources):
+    """A finding that the cited passage attributes to an unrecovered study or authority is not established."""
+    cited = [str(n) for n in citation_numbers(sentence, sources)]
+    if not cited:
+        return ""
+    titles = " ".join(str((sources or {}).get(n, {}).get("title") or "") for n in (sources or {}))
+    for number in cited:
+        source = (sources or {}).get(number) or {}
+        passage = str(source.get("passage") or "")
+        for part in sentences(passage) or [passage]:
+            if not quote_supports_claim(sentence, part, source):
+                continue
+            for attribution in re.findall(r"\(([^)]{3,80})\)", part):
+                named = re.search(
+                    r"\b(?:studies|study|survey|authority|board|institute|laboratory)\b",
+                    attribution, re.I,
+                ) or re.search(r"\b[A-Z]{2,8}\b", attribution)
+                if not named:
+                    continue
+                if attribution.casefold() in titles.casefold():
+                    continue
+                if any(attribution.casefold() in str(item.get("title") or "").casefold() for item in (sources or {}).values()):
+                    continue
+                return (
+                    "This claim is attributed to a study or authority that was not retrieved. "
+                    "Cite the source that reports the finding, or remove the claim."
+                )
     return ""
 
 
