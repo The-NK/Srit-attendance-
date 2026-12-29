@@ -64,8 +64,39 @@ def test_registry_refresh_replaces_an_initial_only_author():
 
     refreshed = asyncio.run(research_ledger.refresh_incomplete_authors(plan, lookup=lookup))
     assert refreshed["refs"][0].startswith("Meera S (2014).")
+    assert "https://doi.org/10.1234/canal" in refreshed["refs"][0]
     sealed = evidence.trusted(refreshed["evidenceContract"])
     assert sealed["researchLedger"][0]["authors"] == ["Meera S"]
+
+
+def test_a_saved_reference_recovers_its_ledger_url_and_passage():
+    from portal.pdf_engine import evidence, independent_review
+
+    plan = {
+        "refs": ["Meera S (2014). Canal seepage on clay soils."],
+        "body": [["References", "", [
+            ["ref", "[1]", "Meera S (2014). Canal seepage on clay soils.", ""],
+        ]]],
+        "evidenceContract": evidence.seal({
+            "researchLedger": [{
+                "citation": 1,
+                "title": "Canal seepage on clay soils",
+                "authors": ["Meera S"],
+                "year": 2014,
+                "url": "https://doi.org/10.1234/canal",
+                "passage": "Lined canal reaches lost less water than unlined reaches.",
+                "metadataStatus": "verified",
+                "evidenceScope": "abstract only",
+            }],
+        }),
+    }
+    restored = research_ledger.restore_reference_links(plan)
+    assert restored["refs"][0].endswith("https://doi.org/10.1234/canal")
+    assert restored["body"][0][2][0][3] == "https://doi.org/10.1234/canal"
+    _, sources, _ = independent_review.source_evidence(
+        restored, {"kind": "caseStudy", "input": "Canal seepage", "notes": ""},
+    )
+    assert sources["1"]["passage"].startswith("Lined canal")
 
 
 def test_fresh_bibliography_entries_always_fit():

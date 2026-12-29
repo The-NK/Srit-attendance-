@@ -1840,12 +1840,14 @@ async def _render_impl(
 
                 restore_generated_signs(plan)
                 align_unit_rows(plan, (plan.get("academicPlan") or {}).get("analysis"))
-                from .pdf_engine.research_ledger import refresh_incomplete_authors
+                from .pdf_engine.research_ledger import refresh_incomplete_authors, restore_reference_links
 
-                plan = await refresh_incomplete_authors(plan)
+                plan = restore_reference_links(await refresh_incomplete_authors(plan))
                 pending = job.get("independent-review-unresolved-v15") if job is not None else None
                 if isinstance(pending, dict) and isinstance(pending.get("plan"), dict):
-                    pending["plan"] = await refresh_incomplete_authors(pending["plan"])
+                    pending["plan"] = restore_reference_links(
+                        await refresh_incomplete_authors(pending["plan"])
+                    )
                     job.put("independent-review-unresolved-v15", pending)
 
         plan["generatedFor"] = context

@@ -361,13 +361,65 @@ async def refresh_incomplete_authors(plan, lookup=None):
             citation = entry.get("citation")
             refs = plan.get("refs")
             if isinstance(refs, list) and isinstance(citation, int) and 1 <= citation <= len(refs):
-                refs[citation - 1] = bibliography(entry)
+                refs[citation - 1] = _reference_line(entry)
             changed = True
     finally:
         if client is not None:
             await client.aclose()
     if changed:
         plan["evidenceContract"] = evidence.seal(contract)
+    return plan
+
+
+def _reference_line(entry):
+    """Citation text plus the ledger URL, matching the planner's printable reference."""
+    citation = bibliography(entry)
+    url = str(entry.get("url") or "").strip()
+    if url and url not in citation:
+        return f"{citation}  {url}"
+    return citation
+
+
+def restore_reference_links(plan):
+    """Put a ledger URL back on a saved reference that lost it when the author line was refreshed."""
+    from . import evidence
+    from .quality_gate import REFERENCE_WIDTH
+
+    contract = evidence.trusted(plan.get("evidenceContract"))
+    if not contract:
+        return plan
+    ledger = [entry for entry in (contract.get("researchLedger") or []) if isinstance(entry, dict)]
+    refs = plan.get("refs")
+    if isinstance(refs, list):
+        for entry in ledger:
+            citation = entry.get("citation")
+            url = str(entry.get("url") or "").strip()
+            title = str(entry.get("title") or "").strip()
+            if not (isinstance(citation, int) and 1 <= citation <= len(refs) and url and title):
+                continue
+            current = str(refs[citation - 1])
+            if url in current or title not in current:
+                continue
+            restored = f"{current}  {url}"
+            if len(restored) <= REFERENCE_WIDTH:
+                refs[citation - 1] = restored
+    for _, _, group in evidence.blocks(plan):
+        for position, block in enumerate(group):
+            if not block or block[0] != "ref" or len(block) < 3:
+                continue
+            number = re.search(r"\d+", str(block[1]))
+            if not number:
+                continue
+            index = int(number.group())
+            entry = next((row for row in ledger if row.get("citation") == index), None)
+            if not entry:
+                continue
+            url = str(entry.get("url") or "").strip()
+            title = str(entry.get("title") or "").strip()
+            citation_text = str(block[2])
+            current_url = str(block[3]).strip() if len(block) > 3 else ""
+            if url and title and title in citation_text and not current_url and isinstance(group, list):
+                group[position] = [block[0], block[1], block[2], url]
     return plan
 
 

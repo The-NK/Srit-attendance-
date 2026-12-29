@@ -202,6 +202,25 @@ def test_repair_prompt_prefers_the_established_figure_over_a_conflicting_passage
     assert "supplied official source passage" in prompt
 
 
+def test_an_official_board_figure_needs_an_official_passage():
+    sentence = (
+        "The River Basin Authority recorded a reservoir drawdown of 1.4 meters in 2019 [1]."
+    )
+    journal = {"1": {
+        "url": "https://doi.org/10.1234/reservoir",
+        "passage": "The River Basin Authority recorded a reservoir drawdown of 1.4 meters in 2019.",
+    }}
+    official = {"1": {
+        "url": "https://statistics.gov.in/reservoir-2019",
+        "passage": "The River Basin Authority recorded a reservoir drawdown of 1.4 meters in 2019.",
+    }}
+    assert independent_review.unofficial_official_figure(sentence, journal)
+    assert independent_review.unofficial_official_figure(sentence, official) == ""
+    assert independent_review.unofficial_official_figure(
+        "The River Basin Authority reported its findings in 2019 [1].", journal,
+    ) == ""
+
+
 def test_missing_figures_fail_closed():
     async def call(prompt, payload):
         if prompt == independent_review.STATISTIC_PROMPT:

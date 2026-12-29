@@ -398,9 +398,14 @@ def source_evidence(plan, d):
             (
                 e for e in stored
                 if (url and e.get("url") == url)
-                or (not url and not e.get("url") and (
-                    e.get("title") == title or str(e.get("title", "")) in title
-                ))
+                or (
+                    not url
+                    and e.get("title")
+                    and (e.get("title") == title or str(e.get("title")) in title)
+                )
+                or (
+                    not url and not e.get("url") and e.get("title") == title
+                )
             ),
             None,
         )
@@ -730,9 +735,11 @@ def deterministic(plan, d, sources, analysis):
                     ))
                 official_issue = unofficial_official_figure(sentence, sources)
                 if official_issue:
-                    findings.append(_finding(
+                    finding = _finding(
                         section, key, "source ranking", "major", official_issue, sentence,
-                    ))
+                    )
+                    finding["rejectedFigures"] = _measurement_tokens(sentence)
+                    findings.append(finding)
                 national_issue = unverified_national_figure(sentence, sources)
                 if national_issue:
                     finding = _finding(
@@ -1995,8 +2002,8 @@ def named_citations(text, sources):
 
 
 _OFFICIAL_ATTRIBUTION = re.compile(
-    r"\b(?:ministry|government of|official statistics|official statistical|department of)\b",
-    re.I,
+    r"(?i:\b(?:ministry|government of|official statistics|official statistical|department of)\b)"
+    r"|\b(?:[A-Z][\w'-]+(?:\s+(?:of|and|the|[A-Z][\w'-]+)){0,6}\s+)?(?:Board|Bureau|Authority|Commission)\b",
 )
 _FIGURE_UNIT = re.compile(
     r"(?<![\d.])(\d+(?:\.\d+)?)\s*"
@@ -2027,15 +2034,35 @@ def _scaled_figures(text):
     return figures
 
 
+def _measurement_tokens(sentence):
+    """Non-year numbers stated in a sentence, excluding citation markers and fiscal-year suffixes."""
+    bare = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", " ", str(sentence or ""))
+    bare = re.sub(r"\b(?:1[5-9]\d\d|20\d\d)\s*[-–/]\s*\d{2}\b", " ", bare)
+    return [
+        token for token in re.findall(r"\d+(?:\.\d+)?", bare)
+        if not re.fullmatch(r"(?:1[5-9]\d\d|20\d\d)", token)
+    ]
+
+
 def unofficial_official_figure(sentence, sources):
-    """A figure attributed to a ministry or government must cite a retrieved official source."""
-    if not _OFFICIAL_ATTRIBUTION.search(sentence) or not _scaled_figures(sentence):
+    """A figure attributed to an official authority must be stated in a cited official passage."""
+    if not _OFFICIAL_ATTRIBUTION.search(sentence):
+        return ""
+    tokens = _measurement_tokens(sentence)
+    if not tokens and not _scaled_figures(sentence):
         return ""
     cited = citation_numbers(sentence, sources)
-    if any(
-        research_ledger_official((sources or {}).get(str(n), {}).get("url"))
+    official = [
+        (sources or {}).get(str(n)) or {}
         for n in cited
+        if research_ledger_official((sources or {}).get(str(n), {}).get("url"))
+    ]
+    if official and tokens and all(
+        any(re.search(rf"(?<![\d.]){re.escape(token)}(?![\d])", str(source.get("passage") or "")) for source in official)
+        for token in tokens
     ):
+        return ""
+    if official and not tokens:
         return ""
     return (
         "This figure is attributed to an official statistical authority, but no cited source is an "
