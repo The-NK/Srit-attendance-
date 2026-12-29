@@ -93,3 +93,46 @@ def label_issue(labels):
         return (f"Replace the generic diagram labels {', '.join(empty)} with specific components or steps "
                 "of this subject.")
     return ""
+
+
+_CHECK_LABEL = re.compile(r"^(?P<what>[\w\s-]{3,40}?)\s+(?:checks?|verification)$|^(?:check|verify)\s+(?P<then>[\w\s-]{3,40})$", re.I)
+_ANY_CHECK = re.compile(r"^(?:final|design|consistency|sanity|safety|limit|limits|bounds?|range|validity|validation|"
+                        r"results?|model|code|compliance|acceptance|adequacy|performance|criteria|criterion|"
+                        r"constraints?|all|the|and|for|of|with|against|explicit|simple|clear|built)$", re.I)
+_OWN_SIDE = re.compile(r"\b(?:advantages?|benefits?|strengths?|merits?|pros|this (?:study|model|method|analysis)|"
+                       r"proposed|present (?:study|model|method))\b", re.I)
+
+
+def _stems(text):
+    return {w[:5] for w in re.findall(r"[a-z]{3,}", str(text).casefold()) if not _ANY_CHECK.match(w)}
+
+
+def unperformed_check(kind, data, analysis):
+    """A diagram entry that shows a check the verified calculation never makes."""
+    if not isinstance(analysis, dict) or analysis.get("type") != "chain":
+        return ""
+    if kind == "flow" and isinstance(data, (list, tuple)):
+        labels = list(data)
+    elif kind == "compare" and isinstance(data, dict):
+        labels = [p for side in ("left", "right") if _OWN_SIDE.search(str(data.get(side + "Title") or ""))
+                  for p in data.get(side + "Points") or []]
+    else:
+        return ""
+    checks = " ".join(map(str, analysis.get("checks") or []))
+    used = set(re.findall(r"[A-Za-z]\w*", checks))
+    checks += " " + " ".join(str(r.get("label") or r.get("meaning") or "")
+                             for r in (analysis.get("steps") or []) + (analysis.get("inputs") or [])
+                             if r.get("symbol") in used)
+    if analysis.get("sensitivity"):
+        checks += " sensitivity parametric"
+    named = _stems(checks)
+    for label in map(str, labels):
+        match = _CHECK_LABEL.match(label.strip())
+        if not match or re.search(r"\b(?:no|without|lacks?|omits?|needs?|requires?|future)\b", label, re.I):
+            continue
+        what = _stems(match["what"] or match["then"])
+        if what and not what & named:
+            done = "; ".join(map(str, analysis.get("checks") or [])) or "none"
+            return (f'The diagram shows "{label}", but the worked analysis makes no such check. '
+                    f"Checks performed: {done[:200]}. Show only steps the analysis performs.")
+    return ""

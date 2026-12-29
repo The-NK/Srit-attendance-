@@ -989,6 +989,18 @@ def with_sensitivity(spec, earlier=None):
     return base
 
 
+def without_coupled(spec, coupled):
+    """The specification with inputs that cannot vary on their own removed from its sensitivity request."""
+    wanted = spec.get("sensitivity") if isinstance(spec, dict) else None
+    if not coupled or not isinstance(wanted, dict):
+        return spec
+    kept = [n for n in wanted.get("inputs") or [] if n not in coupled]
+    out = {k: v for k, v in spec.items() if k != "sensitivity"}
+    if kept:
+        out["sensitivity"] = dict(wanted, inputs=kept)
+    return out
+
+
 def _subscript_map(symbols):
     """Show indexed variables renamed away from unit notation (mIndex2) and their siblings
     (m1) with subscripts (m₂, m₁)."""
@@ -1885,11 +1897,48 @@ def unsupported_confirmation(sentence, result):
     return None
 
 
+_BOUND_CLAIM = re.compile(
+    r"\b(?:check(?:s|ing|ed)?|verif(?:y|ies|ying|ied)|compar(?:es|ing|ed)|test(?:s|ing|ed)?)\s+"
+    r"(?P<what>[^.;:]{3,120}?)\s+(?:against|with respect to)\s+(?:[\w-]+\s+){0,4}?(?:bounds?|limits?|thresholds?)\b", re.I)
+_OWN_WORK = re.compile(r"\b(?:this|the present|our|the illustrative|the worked)\s+(?:[\w-]+\s+){0,2}"
+                       r"(?:analysis|calculation|example|study|project|model|procedure|report)\b", re.I)
+
+
+def unperformed_bound_check(sentence, result):
+    """Reject a claim that this analysis checked results against limits it never applies."""
+    if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence) \
+            or re.search(r"\[\d|\b(?:should|would|could|can|may|future|further|engineers?)\b", sentence, re.I) \
+            or not _OWN_WORK.search(sentence):
+        return None
+    match = _BOUND_CLAIM.search(" ".join(str(sentence).split()))
+    if not match:
+        return None
+    checks = " ".join(map(str, result.get("checks") or []))
+    used = set(re.findall(r"[A-Za-z]\w*", checks))
+    steps = [s for s in result.get("steps") or [] if isinstance(s, dict) and s.get("symbol")]
+    loose = []
+    for part in re.split(r",|\band\b", match["what"]):
+        rows = _matched_rows(re.findall(r"[A-Za-z]+", part), steps, "label")
+        if len(rows) == 1 and rows[0]["symbol"] not in used and not _named(
+                re.findall(r"[A-Za-z]+", checks), _keywords(rows[0]["label"])):
+            loose.append(rows[0]["label"])
+    if not loose:
+        return None
+    return (f"The verified analysis applies no limit to {', '.join(loose)}. "
+            f"Checks performed: {checks[:200] or 'none'}. Name only the checks that were made.")
+
+
 def unsupported_relation(sentence, result):
     """Reject a claimed relationship between two results when neither calculation uses the other."""
     if not isinstance(result, dict) or result.get("type") != "chain" or _NEGATION.search(sentence) \
             or _computed_sensitivity(sentence, result):
         return None
+    from . import entailment
+
+    if entailment.active():
+        claimed = unperformed_bound_check(sentence, result)
+        if claimed:
+            return claimed
     match = _RELATION.search(" ".join(str(sentence).split()))
     if not match:
         return None

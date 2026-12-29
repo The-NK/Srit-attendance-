@@ -25,6 +25,7 @@ _AIM = re.compile(
     r"^(?:first(?:ly)?|second(?:ly)?|third(?:ly)?|finally|also)?,?\s*to\s+\w+", re.I)
 _METHOD_HEADING = re.compile(r"^\s*(?:chapter\s+)?(?:\d+(?:\.\d+)*[.:]?\s+)?(?:research\s+|proposed\s+|design\s+)?"
                              r"(?:methodology|methods?)\b", re.I)
+_WORKED = re.compile(r"\bworked (?:numerical |calculation |design )?example\b", re.I)
 _CITE = re.compile(r"\s*\[\d+(?:\s*,\s*\d+)*\]")
 
 
@@ -132,6 +133,16 @@ def audit(plan, contract=None):
                                           for w, h, _ in rows[:placed + 1]) \
                 and any(_METHOD_HEADING.match(h) for h in order):
             add("academic_presentation", 1.0, "Calculated results appear before the methodology section.")
+        home = next((h for _, h, t in rows if t[:40] in fixed), "")
+        later = order[order.index(home) + 1:] if home in order else []
+        if home and not _WORKED.search(home) and any(_WORKED.search(h) for h in later):
+            add("academic_presentation", 1.0,
+                f'The worked calculation sits under "{home}" while a later section is set aside for it.')
+    thin_sections = [h for (w, h), texts in sections.items()
+                     if not _SUMMARY.search(w) and sum(len(t.split()) for t in texts) < 30]
+    if len(sections) >= 6 and len(thin_sections) >= 3:
+        add("technical_depth", min(2.5, 0.5 * len(thin_sections)),
+            f'{len(thin_sections)} sections hold fewer than 30 words, for example "{thin_sections[0]}".')
 
     subject = f"{plan.get('title', '')}. {(plan.get('generatedFor') or {}).get('input', '')}"
     method = str((plan.get("academicPlan") or {}).get("method") or "")
@@ -141,6 +152,9 @@ def audit(plan, contract=None):
             if not b or b[0] != "fig" or len(b) < 4:
                 continue
             data = b[3]
+            missing = diagram_semantics.unperformed_check(b[1], data, analysis)
+            if missing:
+                add("diagrams_and_charts", 1.5, missing)
             if b[1] == "architecture" and isinstance(data, dict):
                 if any(isinstance(e, dict) and e.get("type") == "feedback" for e in data.get("edges") or []) \
                         and not diagram_semantics.loop_supported(subject, method, prose):
@@ -163,6 +177,10 @@ def audit(plan, contract=None):
             if clash:
                 add("numerical_accuracy", 2.0, f"The prose contradicts the calculation: {clash}")
                 break
+        claimed = next((c for _, _, text in rows for s in pr.sentences(text)
+                        if (c := analysis_chain.unperformed_bound_check(s, analysis))), None)
+        if claimed:
+            add("numerical_accuracy", 1.5, claimed)
 
     if sources:
         copied = [s for _, _, text in rows for s in pr.sentences(text) if pr.copied_from(s, sources)]

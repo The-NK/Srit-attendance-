@@ -929,6 +929,13 @@ async def _checked_figure(page, spec, kind, group, subject, notes, used, analysi
                 issue = diagram_semantics.label_issue(fig[3])
                 if issue:
                     raise ValueError(issue)
+            if prewriting is not None and analysis and attempt < max_repairs and len(fig) > 3:
+                from . import diagram_semantics, evidence as contract_state
+
+                if analysis.get("sensitivity") or (contract_state.active.get() or {}).get("entailment"):
+                    issue = diagram_semantics.unperformed_check(fig[1], fig[3], analysis)
+                    if issue:
+                        raise ValueError(issue)
             if sig in used:
                 raise ValueError("Duplicate figure. Use a distinct subject-specific illustration.")
             if expected in ("bar", "line"):
@@ -2099,6 +2106,11 @@ def _assign_academic_analysis(specs, prewriting, kind, worked_index):
              if re.search(r"worked example|methodology|procedure|operation", task, re.I)),
             len(tasks) - 1,
         )
+        from . import evidence as contract_state
+
+        if analysis.get("sensitivity") or (contract_state.active.get() or {}).get("entailment"):
+            # A section set aside for the worked example takes precedence over an earlier one on operation.
+            section = next((j for j, task in enumerate(tasks) if re.search(r"worked example", task, re.I)), section)
         if kind == "caseStudy" and "Results & Benefits" in tasks and len(tasks) > 1:
             # Results are split into separate headings during assembly.
             section = next(j for j, task in enumerate(tasks) if task != "Results & Benefits")
@@ -2342,10 +2354,16 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             )
             if not issue and (research_record.get("expansion") or 0) >= 4:
                 method = str(prewriting.get("method") or "")
-                issue = await judged(
-                    "analysis-validity-v2:" + digest((raw, spec, method, analysis_validity.METHOD_PROMPT)),
-                    analysis_validity.check, supplied_notes, method,
-                )
+                validity_key = "analysis-validity-v2:" + digest((raw, spec, method, analysis_validity.METHOD_PROMPT))
+                issue = await judged(validity_key, analysis_validity.check, supplied_notes, method)
+                if not issue and spec.get("sensitivity"):
+                    verdict = await stage(validity_key, analysis_validity.check, spec, raw, provider_call,
+                                          supplied_notes, method)
+                    coupled = verdict.get("coupled") if isinstance(verdict, dict) else None
+                    if coupled:
+                        from .analysis_chain import without_coupled
+
+                        prewriting = dict(prewriting, analysisSpec=without_coupled(spec, coupled))
             elif not issue and research_record.get("expansion"):
                 issue = await judged(
                     "analysis-validity-v1:" + digest((raw, spec, analysis_validity.PROMPT, analysis_validity.RANGE_PROMPT)),

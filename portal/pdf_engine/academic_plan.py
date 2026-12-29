@@ -676,7 +676,8 @@ DEPTH_GUIDANCE = (
 SENSITIVITY_GUIDANCE = (
     'Add "sensitivity":{"output":"step symbol of the main result","inputs":["one to three input symbols"]} to a '
     "chain analysis. Choose inputs a designer or analyst could realistically vary by 10%, never physical "
-    "constants, counts or code factors. The server recomputes the result for each, so do not spend steps on "
+    "constants, counts or code factors, and only inputs that can change while the others stay fixed. When "
+    "one quantity follows from another, compute it in a step. The server recomputes the result for each, so do not spend steps on "
     "that. Every step must add new information: never add a step that merely recovers an input. "
     "Compute the standard textbook calculation for this exact topic, including the quantities that define it, "
     "and make the declared method match what the steps compute. A short list of general relations supplied as "
