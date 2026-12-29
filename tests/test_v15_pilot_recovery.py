@@ -244,7 +244,7 @@ def test_strict_mode_waits_briefly_after_overload(monkeypatch):
         router = Router()
         route(router, entailment.PROMPT, scripted({CAPABLE[0]: lambda: status(503)})[0])
         waits.append(router.health[CAPABLE[0]].cooldown_until - time.monotonic())
-    assert waits[0] > 50 and 5 < waits[1] <= 10
+    assert waits[0] > 50 and 5 < waits[1] <= 10.001  # Float rounding can exceed 10.
 
 
 # ---------------------------------------------------------------- second pilot round
