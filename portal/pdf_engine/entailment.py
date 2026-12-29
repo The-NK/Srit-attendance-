@@ -348,3 +348,35 @@ async def judge_plan(plan, sources, call, topic="", protected=()):
     from .independent_review import _prose
 
     await judge([t for k, t in _prose(plan).items() if k not in protected], sources, call, topic)
+
+
+def sealed(plan, sources):
+    """The verdicts behind this plan's citations, signed so that a later audit can apply them."""
+    from . import evidence
+    from .independent_review import _prose
+
+    state = _active.get()
+    if not state:
+        return None
+    kept = {}
+    for sid, key in _claims(list(_prose(plan).values()), sources):
+        row = (state.get(sid) or {}).get(key)
+        if row:
+            kept.setdefault(sid, {})[key] = row
+    return evidence.seal({"verdicts": kept}) if kept else None
+
+
+@contextmanager
+def replay(contract, record):
+    """Apply signed verdicts outside the job that recorded them. Yields whether any were available."""
+    from . import evidence
+
+    trusted = evidence.trusted(record) if enabled_for(contract) else None
+    if not trusted or not isinstance(trusted.get("verdicts"), dict):
+        yield False
+        return
+    token = _active.set(dict(trusted["verdicts"]))
+    try:
+        yield True
+    finally:
+        _active.reset(token)

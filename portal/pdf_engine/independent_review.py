@@ -4085,8 +4085,13 @@ def _leaves_gap(original, text):
 
 async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False):
     contract = evidence.trusted(plan.get("evidenceContract")) if grounded else None
-    with entailment.scope(contract):
-        return await _enforce(plan, d, call, max_repairs=max_repairs, rerender=rerender, grounded=grounded)
+    with entailment.scope(contract) as judged:
+        out, result = await _enforce(plan, d, call, max_repairs=max_repairs, rerender=rerender, grounded=grounded)
+        if judged and isinstance(result, dict):
+            record = entailment.sealed(out, source_evidence(out, d)[1])
+            if record:
+                result = dict(result, citationVerdicts=record)
+        return out, result
 
 
 async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False):

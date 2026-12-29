@@ -56,17 +56,21 @@ def audit(root):
             notes=generated.get("notes") or "",
         )
         try:
-            _, sources, analysis = independent_review.source_evidence(plan, data)
+            contract, sources, analysis = independent_review.source_evidence(plan, data)
         except (ValueError, KeyError, TypeError):
             entry["currentChecks"] = dict(
                 status="incomplete",
                 reason="The signed source evidence could not be read in this process.",
             )
         else:
-            entry["currentChecks"] = dict(
-                status="completed",
-                findings=independent_review.deterministic(plan, data, sources, analysis),
-            )
+            from portal.pdf_engine import entailment
+
+            with entailment.replay(contract, review.get("citationVerdicts")) as judged:
+                entry["currentChecks"] = dict(
+                    status="completed",
+                    citationSupport="recorded meaning verdicts" if judged else "shared wording",
+                    findings=independent_review.deterministic(plan, data, sources, analysis),
+                )
         for pdf in sorted((root / case / "reports").glob("*.pdf")):
             binary = pdf.read_bytes()
             style = pdf.stem[len(case) + 1:]

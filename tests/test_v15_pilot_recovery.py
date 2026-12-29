@@ -12,7 +12,7 @@ from tests import test_v15_research_expansion as research
 from tests.test_router_capacity import ok, scripted, status
 from tests.test_v15_effect_claims import SPRING
 from tests.test_v15_grounded_repair import answer, job
-from tests.test_v15_meaning_recovery import CAPABLE, ON, engine, research_rows, route, src
+from tests.test_v15_meaning_recovery import CAPABLE, GOOD, ON, engine, research_rows, route, src
 from tests.test_v15_paragraph_repair import D, REWORDED, chain, plan_for, sources
 
 TRANSIT = chain({"c": (5, "fare per passenger"), "k": (80, "daily trips"), "w": (3, "depot wage")},
@@ -516,3 +516,16 @@ def test_computed_sensitivity_is_not_judged_as_a_claim(noun):
     altered = own.replace("increases", "decreases")
     assert not analysis_chain._computed_sensitivity(altered, out)
     assert analysis_chain.contradicted_effect(f"Increasing total setup time per batch increases the sum of {noun}s.", out)
+
+def test_signed_verdicts_reach_a_later_audit():
+    with job():
+        plan, result = asyncio.run(review.enforce(plan_for(GOOD, **ON), D, engine(None), grounded=True))
+    contract, srcs, _ = review.source_evidence(plan, D)
+    record = result["citationVerdicts"]
+    with entailment.replay(contract, record) as judged:
+        assert judged and entailment.verdict(REWORDED, srcs["1"])["ok"]
+    forged = copy.deepcopy(record)
+    forged["verdicts"]["x"] = {}
+    for c, r in ((contract, forged), (contract, None), ({}, record)):
+        with entailment.replay(c, r) as judged:
+            assert not judged and not entailment.active()
