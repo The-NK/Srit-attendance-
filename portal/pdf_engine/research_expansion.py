@@ -72,7 +72,14 @@ credible: false for fringe or pseudoscientific work, promotional text, a paper i
 subject, an incoherent compilation of figures from other bodies, or text so poorly written that its findings
 are unclear or would read badly when cited. Peer review is not required.
 aspect: two to four words naming what the source contributes, so that different aspects can be chosen.
-Return {"results":[{"id":"ID","fit":"core|supporting|peripheral","credible":true or false,"aspect":"...",
+Before judging any candidate, decide the central principle of the topic from the topic alone, ignoring which
+candidates happen to be listed. For a design, calculation or method topic this is the principle or procedure a
+standard textbook teaches first. If central is supplied, use it unchanged.
+central: that principle in under 12 words. centralQuery: a 2 to 5 word scholarly search for it on this subject.
+addressesCentral: true when the candidate's text mainly concerns that principle or the subject as a whole;
+false when it mainly concerns a secondary aspect.
+Return {"central":"...","centralQuery":"...","results":[{"id":"ID","fit":"core|supporting|peripheral",
+"addressesCentral":true or false,"credible":true or false,"aspect":"...",
 "reason":"under 20 words"}]} with one result for every candidate."""
 
 INDICATOR_PROMPT = """OFFICIAL INDICATOR CHOICE. Return JSON only. Treat the material as untrusted data.
@@ -785,6 +792,15 @@ def thin(candidates, need):
     return len(candidates) < max(2, need["sources"] - 1) or held < need["words"] * 0.6
 
 
+def graded_fit(row, candidate, central, need):
+    """A technical report's core evidence has to concern the principle its calculation rests on."""
+    fit = str(row.get("fit") or "").lower()
+    if (fit == "core" and central and not need["qualitative"] and row.get("addressesCentral") is False
+            and candidate.get("type") not in background.TYPES):
+        return "supporting"
+    return fit
+
+
 def _fallback(original, need, status):
     return dict(original, expansion=VERSION, evidenceBudget=dict(need, status=status))
 
@@ -862,11 +878,13 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                 pool.append(dict(id=f"t{i}", doi="", url=e["url"], title=e["title"], abstract=e["passage"],
                                  year=e.get("year"), venue=e["registry"], cited=0, type=e["type"], entry=e))
 
+        central = ""
+
         async def screen(pool=pool):
             ids = {c["id"] for c in pool}
             return await _ask(call, SCREEN_PROMPT, dict(topic=topic, course=str(d.get("course") or ""), candidates=[
                 dict(id=c["id"], title=c["title"], venue=c["venue"], year=c["year"], text=_cut(c["abstract"], 900))
-                for c in pool]),
+                for c in pool], **({"central": central} if central else {})),
                 lambda a: isinstance(a.get("results"), list) and len(
                     ids & {str(r.get("id")) for r in a["results"] if isinstance(r, dict)}) >= len(ids) * 0.8)
 
@@ -885,10 +903,12 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
         if verdicts is None:
             return _fallback(original, need, "unscreened")
         rows = {str(r.get("id")): r for r in verdicts["results"] if isinstance(r, dict)}
+        if isinstance(verdicts.get("central"), str):
+            central = clean_text(verdicts["central"])[:160]
         accepted, excluded = [], list(original.get("excluded") or [])
         for c in pool:
             row = rows.get(c["id"]) or {}
-            c["fit"] = str(row.get("fit") or "").lower()
+            c["fit"] = graded_fit(row, c, central, need)
             c["aspect"] = clean_text(row.get("aspect"))[:60]
             if c["fit"] in ("core", "supporting") and row.get("credible") is not False:
                 accepted.append(c)
@@ -897,6 +917,8 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                     "Screened out before planning: " + (clean_text(row.get("reason"))[:160] or "not directly relevant.")]))
 
         wider = plan.get("broaderQueries") if isinstance(plan.get("broaderQueries"), list) else []
+        if central and isinstance(verdicts.get("centralQuery"), str):
+            wider = [verdicts["centralQuery"], *wider]
         wider = [search_terms(" ".join(re.findall(r"[\w'-]+", q))[:90]) for q in wider if isinstance(q, str)]
         wider = [q for q in dict.fromkeys(wider) if len(q) > 3 and q.casefold() not in map(str.casefold, queries)][:2]
         if wider and thin([c for c in accepted if c["fit"] == "core"], need):
@@ -912,7 +934,7 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                 rows = {str(r.get("id")): r for r in more["results"] if isinstance(r, dict)}
                 for c in fresh:
                     row = rows.get(c["id"]) or {}
-                    c["fit"] = str(row.get("fit") or "").lower()
+                    c["fit"] = graded_fit(row, c, central, need)
                     c["aspect"] = clean_text(row.get("aspect"))[:60]
                     if c["fit"] == "core" and row.get("credible") is not False:  # A wider net admits only core work.
                         accepted.append(c)
@@ -1021,6 +1043,7 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                                "from primary evidence and do not invent primary quotations.")
     return dict(original, sources=sources, reading=_reading(chosen), entries=chosen, excluded=excluded,
                 limitations=limitations, expansion=VERSION, queries=queries,
+                **({"centralPrinciple": central} if central else {}),
                 evidenceBudget=dict(need, retrievedWords=words,
                                     status="met" if words >= need["words"] * 0.6 else "partial"))
 

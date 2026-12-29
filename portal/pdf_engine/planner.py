@@ -1190,15 +1190,20 @@ async def _provider_call(instruction: str, payload: Any, search: bool = False, t
             ]
         encoded = json.dumps(payload, ensure_ascii=False)
         waited = 0.0
-        for attempt in range(5):
+        # Without a lightweight fallback, outlasting a demand spike is the only way forward.
+        from portal import model_tiers
+
+        patient = model_tiers.strict() and model_tiers.tier() == model_tiers.CAPABLE
+        for attempt in range(10 if patient else 5):
             try:
                 return await _call_llm_json(instruction, encoded, timeout=timeout)
             except AIProviderError as exc:
-                if exc.code not in ("AI_RATE_LIMIT", "AI_HIGH_DEMAND", "AI_UNAVAILABLE", "AI_TIMEOUT", "AI_NETWORK", "AI_INVALID_SCHEMA") or attempt == 4:
+                last = 9 if patient and exc.code in ("AI_HIGH_DEMAND", "AI_UNAVAILABLE") else 4
+                if exc.code not in ("AI_RATE_LIMIT", "AI_HIGH_DEMAND", "AI_UNAVAILABLE", "AI_TIMEOUT", "AI_NETWORK", "AI_INVALID_SCHEMA") or attempt >= last:
                     raise
                 from portal import ai_provider
 
-                delay = float(2 ** (attempt + 1))
+                delay = float(2 ** (attempt + 1)) if attempt < 4 else 25.0
                 if ai_provider.get_ai_provider_status().get("provider") == "gemini":
                     r = ai_provider.router
                     if not r.allowed or not r.eligible(ai_provider._get_gemini_api_keys()):

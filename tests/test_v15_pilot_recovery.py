@@ -378,3 +378,65 @@ def test_aim_repairs_carry_their_duty_to_the_checker():
         asyncio.run(pr.rewrite(plan, D, call, {"1.1": [f]}, sources(), None, set(), [], inv))
     assert "aims" in seen[0]["sectionDuty"] and seen[0]["sourceMaterial"] == []
     assert "specific aims" in checked[0]
+
+@pytest.mark.parametrize("central", ["steady-state heat conduction", "open-channel uniform flow"])
+def test_secondary_aspects_are_not_core_for_technical_reports(central):
+    need = dict(qualitative=False)
+    assert rx.graded_fit(dict(fit="core", addressesCentral=False), {}, central, need) == "supporting"
+    assert rx.graded_fit(dict(fit="core", addressesCentral=True), {}, central, need) == "core"
+    assert rx.graded_fit(dict(fit="core"), {}, central, need) == "core"
+    assert rx.graded_fit(dict(fit="core", addressesCentral=False), {}, "", need) == "core"
+    assert rx.graded_fit(dict(fit="peripheral", addressesCentral=False), {}, central, need) == "peripheral"
+    assert rx.graded_fit(dict(fit="core", addressesCentral=False), {}, central, dict(qualitative=True)) == "core"
+
+
+def test_second_search_targets_the_central_principle(monkeypatch):
+    import httpx
+    real, asked, screens = rx.gather_candidates, [], []
+
+    async def gather(client, queries, topic, cited=()):
+        asked.append(queries)
+        return await real(client, queries, topic)
+
+    async def call(prompt, payload):
+        out = await research.model(prompt, payload)
+        if prompt != rx.SCREEN_PROMPT:
+            return out
+        screens.append(payload)
+        return dict(central="gravity sewer sizing", centralQuery="sewer pipe sizing",
+                    results=[dict(r, addressesCentral=len(screens) > 1) for r in out["results"]])
+
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(research.handler)) as client:
+            return await rx.expand(research.D, research.record(), ["quantitative"], call, client)
+    monkeypatch.setattr(rx, "gather_candidates", gather)
+    out = asyncio.run(go())
+    assert asked[1][0] == "sewer pipe sizing" and out["centralPrinciple"] == "gravity sewer sizing"
+    assert all(e.get("fit") != "core" for e in out["entries"])
+
+@pytest.mark.parametrize("mode, code, failures, expected", [
+    ("1", "AI_UNAVAILABLE", 6, 7), ("1", "AI_HIGH_DEMAND", 20, 10), ("0", "AI_UNAVAILABLE", 6, 5),
+    ("1", "AI_INVALID_SCHEMA", 6, 5)])
+def test_strict_mode_outlasts_overload_within_bounds(monkeypatch, mode, code, failures, expected):
+    from portal import ai_provider
+    from portal.pdf_engine import planner
+    calls, waits = [], []
+
+    async def call(*a, **k):
+        calls.append(1)
+        if len(calls) <= failures:
+            raise ai_provider.AIProviderError("busy", code, 503)
+        return {"ok": True}
+
+    async def sleep(t):
+        waits.append(t)
+    monkeypatch.setenv("SRIT_REQUIRE_CAPABLE_MODELS", mode)
+    monkeypatch.setattr(planner, "get_ai_provider_status", lambda: {"configured": True})
+    monkeypatch.setattr(ai_provider, "get_ai_provider_status", lambda: {"provider": "test"})
+    monkeypatch.setattr(planner, "_call_llm_json", call)
+    monkeypatch.setattr(planner.asyncio, "sleep", sleep)
+    try:
+        asyncio.run(planner.provider_call(entailment.PROMPT, {}))
+    except ValueError:
+        assert failures >= expected
+    assert len(calls) == expected and sum(waits) <= 240
