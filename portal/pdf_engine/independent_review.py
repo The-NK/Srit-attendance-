@@ -510,6 +510,8 @@ def refresh_saved_review(review, d, analysis, section=None, interpretive=False, 
                 )
                 changed = True
                 continue
+            if isinstance(quote, str) and quote.strip():
+                continue
             recovered = supporting_passage_quote(text, source, d.get("input", ""))
             if not recovered:
                 continue
@@ -1464,11 +1466,14 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     )
                     if valid and not quote_supports_claim(text, quote, source, d.get("input", "")):
                         valid = False
-                    quote_in_passage = bool(
-                        source and isinstance(quote, str) and len(quote.strip()) >= 12
-                        and _quote_matches(quote, source.get("passage") or "")
-                    )
-                    if not valid and source and not quote_in_passage and not _SELF_DESCRIPTION.search(text):
+                    supplied_quote = isinstance(quote, str) and bool(quote.strip())
+                    # An omitted quote may be judged from the cited passage. A supplied quote
+                    # that is absent from that passage, or that does not support the claim,
+                    # stays unsupported. Replacing it would let an unsupported quote pass.
+                    if (
+                        not valid and source and not supplied_quote
+                        and not _SELF_DESCRIPTION.search(text)
+                    ):
                         recovered = supporting_passage_quote(text, source, d.get("input", ""))
                         if recovered:
                             quote = recovered

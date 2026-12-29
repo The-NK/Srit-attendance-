@@ -101,25 +101,20 @@ def test_author_year_citation_passes_with_a_source_quote():
     assert accepted[sid]["verdict"] == "pass"
 
 
-def test_quote_copied_from_the_report_uses_the_supporting_passage():
+def test_quote_copied_from_the_report_does_not_pass():
     sentence = "Shade trees lowered peak leaf temperature on the sampled coffee plots [1]."
     plan = coffee_plan(sentence)
     accepted, errors = _review(plan, sentence, sentence)
     assert not errors
-    review = accepted[next(iter(accepted))]
-    assert review["verdict"] == "pass"
-    assert "peak leaf temperature" in review["claims"][0]["quote"]
-    assert "[1]" not in review["claims"][0]["quote"]
+    assert accepted[next(iter(accepted))]["verdict"] == "fail"
 
 
-def test_quote_absent_from_the_source_is_replaced_when_the_passage_states_the_claim():
+def test_quote_absent_from_the_source_does_not_pass():
     sentence = "Shade trees lowered peak leaf temperature on the sampled coffee plots [1]."
     plan = coffee_plan(sentence)
     accepted, errors = _review(plan, "An invented quotation that is absent from this source.", sentence)
     assert not errors
-    review = accepted[next(iter(accepted))]
-    assert review["verdict"] == "pass"
-    assert "peak leaf temperature" in review["claims"][0]["quote"]
+    assert accepted[next(iter(accepted))]["verdict"] == "fail"
 
 
 def test_quote_absent_from_the_source_still_fails_an_unsupported_claim():

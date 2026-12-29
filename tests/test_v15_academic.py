@@ -553,8 +553,8 @@ class ReviewTests(unittest.TestCase):
         accepted, errors = independent_review._validate_reviews(
             answer, inventory, {"1": ENTRIES[0]}, D, None
         )
-        self.assertEqual(accepted[first]["verdict"], "pass")
-        self.assertIn("regional markets", accepted[first]["claims"][0]["quote"])
+        self.assertEqual(accepted[first]["verdict"], "fail")
+        self.assertEqual(accepted[first]["claims"][0]["supported"], False)
         answer["reviews"][first]["claims"][0]["quote"] = ""
         accepted, errors = independent_review._validate_reviews(
             answer, inventory, {"1": ENTRIES[0]}, D, None
@@ -603,8 +603,8 @@ class ReviewTests(unittest.TestCase):
         accepted, _ = independent_review._validate_reviews(
             answer, inventory, {"1": ENTRIES[0]}, D, None
         )
-        self.assertEqual(accepted[first]["verdict"], "pass")
-        self.assertIn("regional markets", accepted[first]["claims"][0]["quote"])
+        self.assertEqual(accepted[first]["verdict"], "fail")
+        self.assertEqual(accepted[first]["claims"][0]["supported"], False)
 
     def test_duplicate_content_and_missing_conclusion(self):
         plan = report_plan()

@@ -63,7 +63,7 @@ def test_missing_quote_uses_a_passage_that_states_the_claim():
     assert "south-facing" in review["claims"][0]["quote"].casefold()
 
 
-def test_quote_from_another_source_is_replaced_from_the_cited_passage():
+def test_quote_from_another_source_does_not_pass():
     sentence = (
         "South-facing glacier slopes lost more ice than north-facing slopes "
         "during the sampled melt season [1]."
@@ -74,8 +74,29 @@ def test_quote_from_another_source_is_replaced_from_the_cited_passage():
     )
     assert not errors
     review = accepted[next(iter(accepted))]
-    assert review["verdict"] == "pass"
-    assert "glacier" in review["claims"][0]["quote"].casefold()
+    assert review["verdict"] == "fail"
+    assert review["claims"][0]["supported"] is False
+
+
+def test_supplied_quote_absent_from_the_canal_passage_does_not_pass():
+    sentence = "Night closure reduced seepage on the lined reaches [1]."
+    plan = glacier_plan(sentence)
+    plan["title"] = "Canal seepage on lined reaches"
+    plan["evidenceContract"] = evidence.seal({
+        "academicVersion": 15,
+        "disciplines": ["interpretive"],
+        "researchLedger": [{
+            "citation": 1, "title": "Canal seepage on lined reaches",
+            "url": "https://doi.org/10.1234/canal", "authors": ["Meera"], "year": 2018,
+            "passage": CANAL, "metadataStatus": "verified", "evidenceScope": "abstract only",
+        }],
+    })
+    plan["refs"] = ["Meera (2018). Canal seepage on lined reaches. https://doi.org/10.1234/canal"]
+    accepted, errors = _review(plan, sentence, "An invented quotation that is absent from this source.")
+    assert not errors
+    review = accepted[next(iter(accepted))]
+    assert review["verdict"] == "fail"
+    assert review["findings"][0]["category"] == "unsupported claim"
 
 
 def test_missing_quote_still_fails_a_fact_the_passage_omits():
