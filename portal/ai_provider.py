@@ -57,7 +57,7 @@ _loop_semaphores: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.
 TRANSIENT_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
 
 DEFAULT_GEMINI_MODEL = "gemini-helium"
-from . import model_tiers
+from . import llm_providers, model_tiers
 from .gemini_router import Router, MODELS
 GEMINI_FALLBACK_MODELS = MODELS
 router = Router()
@@ -87,7 +87,7 @@ def is_provider_key_variable(name: str) -> bool:
     for singles, multi, prefix in _PROVIDER_KEY_FAMILIES.values():
         if upper in singles or upper == multi or (upper.startswith(prefix) and upper[len(prefix):].isdigit()):
             return True
-    return False
+    return llm_providers.is_key_variable(name)
 
 
 def provider_key_sources(family: str = "gemini", environ: Optional[dict[str, str]] = None) -> list[tuple[str, str]]:
@@ -128,9 +128,16 @@ def provider_key_sources(family: str = "gemini", environ: Optional[dict[str, str
     return ordered
 
 
+def _family_keys(family: str) -> list[str]:
+    env = llm_providers._env()
+    foreign = llm_providers.rerouted(family, env=env)
+    keys = [key for _, key in provider_key_sources(family) if key not in foreign]
+    return list(dict.fromkeys(keys + [key for _, key in llm_providers._routed(env, None).get(family, [])]))
+
+
 def _get_gemini_api_keys() -> list[str]:
     """Every configured Gemini key: GEMINI_API_KEY, GOOGLE_API_KEY, GEMINI_API_KEYS and GEMINI_API_KEY_<n>."""
-    return [key for _, key in provider_key_sources("gemini")]
+    return _family_keys("gemini")
 
 
 def _get_gemini_api_key() -> str:
@@ -140,7 +147,12 @@ def _get_gemini_api_key() -> str:
 
 def _get_openai_api_keys() -> list[str]:
     """Every configured OpenAI-compatible key: OPENAI_API_KEY, OPENAI_API_KEYS and OPENAI_API_KEY_<n>."""
-    return [key for _, key in provider_key_sources("openai")]
+    return _family_keys("openai")
+
+
+def all_provider_keys() -> list[str]:
+    return _get_gemini_api_keys() + _get_openai_api_keys() + [
+        key for p in llm_providers.discover() for _, key in p.keys]
 
 
 def _get_max_concurrent() -> int:
@@ -151,7 +163,7 @@ def _get_max_concurrent() -> int:
         except ValueError:
             pass
     # Scale smoothly with number of configured keys while avoiding 9+ simultaneous burst 429 storms on free-tier keys
-    total_keys = max(1, len(_get_gemini_api_keys()) + len(_get_openai_api_keys()))
+    total_keys = max(1, len(all_provider_keys()))
     return max(4, min(6, total_keys * 2))
 
 
@@ -231,7 +243,7 @@ def _extract_upstream_error_detail(resp: httpx.Response, api_key: str) -> str:
         return ""
     if api_key:
         msg = msg.replace(api_key, "[REDACTED]")
-    msg = re.sub(r"\b(?:AQ\.|AIza|sk-)[A-Za-z0-9._-]{8,}", "[REDACTED]", msg)
+    msg = re.sub(r"\b(?:AQ\.|AIza|sk-|" + llm_providers.SECRET_PATTERN + r")[A-Za-z0-9._-]{8,}", "[REDACTED]", msg)
     msg = re.sub(r"\s+", " ", msg).strip()
     return msg[:160]
 
@@ -274,6 +286,16 @@ def get_ai_provider_status() -> dict[str, Any]:
         elif has_openai:
             active = "openai"
 
+    extra = {p.name: p for p in llm_providers.discover()}
+    order = [p for p in (active, backup) if p]
+    if pref == "auto":
+        order += list(extra)
+    elif not order and ("," in pref or llm_providers.canonical(pref) in extra):
+        usable = {"gemini": has_gemini, "openai": has_openai, **dict.fromkeys(extra, True)}
+        order = [p for p in dict.fromkeys(map(llm_providers.canonical, pref.split(","))) if usable.get(p)]
+    active = order[0] if order else None
+    backup = order[1] if len(order) > 1 else None
+
     active_model = None
     if active == "gemini":
         candidates = [(h.last_success_at, m) for m,h in router.health.items()
@@ -292,8 +314,11 @@ def get_ai_provider_status() -> dict[str, Any]:
             if active == "gemini"
             else (os.getenv("OPENAI_MODEL") or "gpt-4o-mini").strip()
             if active == "openai"
+            else llm_providers.configured_model(extra[active]) if active in extra
             else None
         ),
+        "providers": order,
+        "providerKeyCounts": {name: len(p.keys) for name, p in extra.items()},
         "activeModel": active_model,
         "geminiCapacity": router.capacity(gemini_keys) if has_gemini else None,
     }
@@ -474,7 +499,9 @@ async def _openai_attempts(
     total_budget: float = 48.0,
 ) -> tuple[Optional[httpx.Response], str]:
     keys = _get_openai_api_keys()
-    url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1/chat/completions")
+    url = os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1/chat/completions"
+    if re.search(r"/v\d+/?$", url):
+        url = url.rstrip("/") + "/chat/completions"
     deadline = time.monotonic() + max(10.0, total_budget)
     last_resp: Optional[httpx.Response] = None
     last_key = keys[0] if keys else ""
@@ -894,7 +921,26 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
 
             text = ""
             last_error: Optional[AIProviderError] = None
-            for active_prov in providers_order:
+            extra = {p.name: p for p in llm_providers.discover()} if status.get("providerKeyCounts") else {}
+            if extra:
+                providers_order = [p for p in status["providers"] if p in extra or p in ("gemini", "openai")]
+            deadline = time.monotonic() + total_budget
+            for position, active_prov in enumerate(providers_order):
+                later = providers_order[position + 1:]
+                more = bool(extra) and bool(later)
+                share = total_budget
+                if extra:
+                    left = max(1.0, deadline - time.monotonic())
+                    spare = any(p not in extra or llm_providers.ready(extra[p]) for p in later)
+                    share = left * 0.6 if spare else left
+                if active_prov in extra:
+                    try:
+                        return await llm_providers.generate(client, extra[active_prov], system_prompt, user_prompt, share)
+                    except AIProviderError as exc:
+                        # A misconfigured backup must not hide an earlier failure worth retrying.
+                        if last_error is None or exc.code != "AI_UPSTREAM_ERROR":
+                            last_error = exc
+                        continue
                 if active_prov == "gemini":
                     body = {
                         "systemInstruction": {"parts": [{"text": system_prompt}]},
@@ -903,9 +949,15 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                             "responseMimeType": "application/json",
                         },
                     }
-                    resp, used_gw, used_model, used_key = await _call_gemini_resilient(
-                        client, body, total_budget=total_budget
-                    )
+                    try:
+                        resp, used_gw, used_model, used_key = await _call_gemini_resilient(
+                            client, body, total_budget=share
+                        )
+                    except (asyncio.TimeoutError, httpx.HTTPError, AIProviderError):
+                        if not more:
+                            raise
+                        last_error = AIProviderError("AI generation timed out.", "AI_TIMEOUT", 504)
+                        continue
                     if resp is not None and resp.status_code == 200:
                         try:
                             return _gemini_object(resp)
@@ -944,9 +996,27 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                         last_error = AIProviderError(router.availability_message(_get_gemini_api_keys()), "AI_UNAVAILABLE", 503)
                     continue
                 else:
-                    resp, used_key = await _call_openai_resilient(
-                        client, system_prompt, user_prompt, openai_model, retry_rounds=2, total_budget=total_budget
-                    )
+                    try:
+                        resp, used_key = await _call_openai_resilient(
+                            client, system_prompt, user_prompt, openai_model, retry_rounds=2, total_budget=share
+                        )
+                        if more and resp is not None and resp.status_code >= 400:
+                            raise AIProviderError("The AI provider is unavailable.", "AI_UPSTREAM_ERROR", 502)
+                        if more and resp is not None:
+                            try:
+                                choice = resp.json()["choices"][0]
+                                parsed = _parse_llm_json_lenient(choice["message"]["content"])
+                                if choice.get("finish_reason") in (None, "stop") and isinstance(parsed, dict) and parsed:
+                                    return parsed
+                            except (ValueError, KeyError, IndexError, TypeError, AttributeError, RecursionError):
+                                pass
+                            raise AIProviderError("The AI returned an incomplete section.", "AI_INVALID_SCHEMA", 502)
+                    except (asyncio.TimeoutError, httpx.HTTPError, AIProviderError) as exc:
+                        if not more:
+                            raise
+                        last_error = exc if isinstance(exc, AIProviderError) else AIProviderError(
+                            "AI generation timed out.", "AI_TIMEOUT", 504)
+                        continue
                     if resp is not None and resp.status_code == 200:
                         try:
                             data = resp.json()
@@ -1017,13 +1087,24 @@ async def call_llm_grounded_sources(topic: str, timeout: float = 16.0):
     if (
         time.monotonic() < _grounding_unavailable_until
         and get_ai_provider_status().get("provider") == "gemini"
-        and not get_ai_provider_status().get("backupProvider")
+        and not ("openai" in (get_ai_provider_status().get("providers") or []) and _openai_search_allowed())
     ):
         return [], ""
     try:
         return await asyncio.wait_for(_grounded(topic, timeout), min(60, timeout))
     except asyncio.TimeoutError:
         return [], ""
+
+
+def _openai_search_allowed() -> bool:
+    """Web search exists only at OpenAI itself, so a key meant for another address never goes there."""
+    from urllib.parse import urlparse
+
+    base = os.getenv("OPENAI_BASE_URL", "").strip()
+    try:
+        return not base or urlparse(base).hostname == "api.openai.com"
+    except ValueError:
+        return False
 
 
 async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], str]:
@@ -1069,6 +1150,10 @@ async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], 
             providers_order = [provider]
             if backup_provider and backup_provider not in providers_order:
                 providers_order.append(backup_provider)
+            if status.get("providers"):
+                providers_order = [p for p in status["providers"] if p in ("gemini", "openai")]
+            if not _openai_search_allowed():
+                providers_order = [p for p in providers_order if p == "gemini"]
 
             for active_prov in providers_order:
                 if active_prov == "gemini":

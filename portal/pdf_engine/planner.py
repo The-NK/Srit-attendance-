@@ -1248,7 +1248,13 @@ async def _provider_call(instruction: str, payload: Any, search: bool = False, t
                 from portal import ai_provider
 
                 delay = float(2 ** (attempt + 1)) if attempt < 4 else 25.0
-                if ai_provider.get_ai_provider_status().get("provider") == "gemini":
+                now = ai_provider.get_ai_provider_status()
+                others = [p for p in now.get("providers") or [] if p not in ("gemini", "openai")]
+                fallback = False
+                if others and now.get("provider") == "gemini":
+                    r, keys = ai_provider.router, ai_provider._get_gemini_api_keys()
+                    fallback = not r.allowed or not r.eligible(keys) or r.wait_seconds(keys) > 20
+                if now.get("provider") == "gemini" and not fallback:
                     r = ai_provider.router
                     if not r.allowed or not r.eligible(ai_provider._get_gemini_api_keys()):
                         raise

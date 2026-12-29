@@ -70,7 +70,7 @@ _UNSAFE = re.compile(
     r"Traceback \(most recent call last\)|File \"[^\"]+\", line \d+|"
     r"\[Errno \d+\]|\[WinError \d+\]|sqlite3?\.|database is locked|"
     r"no such (?:table|column)|UNIQUE constraint|FOREIGN KEY constraint|"
-    r"\b(?:AIza|AQ\.)[A-Za-z0-9._-]{12,}|\bsk-[A-Za-z0-9_-]{12,}|"
+    r"\b(?:AIza|AQ\.)[A-Za-z0-9._-]{12,}|\b(?:sk-|xai-|gsk_|csk-|pplx-|nvapi-|tgp_v1_)[A-Za-z0-9_-]{12,}|"
     r"[A-Za-z]:\\[^\s]+|/(?:tmp|home|var|opt|usr|app|mnt)/[^\s]+|"
     r"object has no attribute|unsupported operand|list index out of range|"
     r"Expecting value: line \d+|codec can't (?:decode|encode)",

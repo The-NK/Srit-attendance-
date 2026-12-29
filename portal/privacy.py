@@ -10,7 +10,7 @@ from typing import Any
 from portal.reliability import metrics, trace
 
 _EMAIL = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
-_SECRET = re.compile(r"\b(?:AIza[A-Za-z0-9_-]{20,}|AQ\.[A-Za-z0-9._-]{20,}|sk-[A-Za-z0-9_-]{20,})\b")
+_SECRET = re.compile(r"\b(?:AIza[A-Za-z0-9_-]{20,}|AQ\.[A-Za-z0-9._-]{20,}|sk-[A-Za-z0-9_-]{20,}|(?:xai-|gsk_|csk-|pplx-|nvapi-|tgp_v1_)[A-Za-z0-9_-]{20,})\b")
 _ROLL = re.compile(
     r"\b((?:roll(?:\s*(?:no|number))?|hall\s*ticket(?:\s*(?:no|number))?|student\s*id)"
     r"\s*(?:is\s*)?[:=#-]?\s*)([A-Z0-9][A-Z0-9_-]{2,31})\b",

@@ -1,0 +1,194 @@
+import asyncio
+import json
+
+import httpx
+import pytest
+
+from portal import ai_provider as ai, llm_providers as llm, reliability
+from portal.pdf_engine import planner
+
+
+@pytest.fixture(autouse=True)
+def clean(monkeypatch):
+    monkeypatch.setenv("AI_PROVIDER", "auto")
+    for name in ("OPENAI_BASE_URL", "GEMINI_BASE_URL", "AI_CUSTOM_PROVIDERS"):
+        monkeypatch.delenv(name, raising=False)
+    llm.reset()
+    reliability._gates.clear()
+    ai._grounded_source_cache.clear()
+    yield
+    llm.reset()
+    reliability._gates.clear()
+
+
+@pytest.fixture
+def upstream(monkeypatch):
+    """Route every provider request to a handler and record what was sent."""
+    state = {"seen": [], "handler": lambda req, body: answer(req)}
+    real = httpx.AsyncClient
+
+    def handle(req):
+        body = json.loads(req.content) if req.content else {}
+        state["seen"].append((req, body))
+        return state["handler"](req, body)
+
+    monkeypatch.setattr(ai.httpx, "AsyncClient", lambda **kw: real(transport=httpx.MockTransport(handle), **kw))
+    return state
+
+
+def answer(req, text='{"ok": true}', finish="stop"):
+    if req.method == "GET":
+        return httpx.Response(404)
+    if req.url.path.endswith("/messages"):
+        return httpx.Response(200, json={"stop_reason": "end_turn", "content": [{"type": "text", "text": text}]})
+    return httpx.Response(200, json={"choices": [{"finish_reason": finish, "message": {"content": text}}]})
+
+
+def call():
+    return asyncio.run(ai._call_llm_json("system", "question", timeout=10))
+
+
+def posts(upstream):
+    return [(r, b) for r, b in upstream["seen"] if r.method == "POST"]
+
+
+@pytest.mark.parametrize("spec", llm.SPECS, ids=lambda s: s.name)
+def test_each_builtin_provider(spec, monkeypatch, upstream):
+    monkeypatch.setenv(f"{spec.env[-1]}_API_KEY", "synthetic-secret-value")
+    status = ai.get_ai_provider_status()
+    assert status["configured"] and status["provider"] == spec.name
+    assert status["providerKeyCounts"] == {spec.name: 1}
+    assert "synthetic-secret-value" not in json.dumps(status)
+    assert call() == {"ok": True}
+    req, body = posts(upstream)[0]
+    assert str(req.url).startswith(spec.base + "/") and body["model"] == spec.fallback
+    if spec.name == "anthropic":
+        assert req.headers["x-api-key"] == "synthetic-secret-value" and body["system"].startswith("system")
+    else:
+        assert req.headers["authorization"] == "Bearer synthetic-secret-value"
+
+
+def test_multiple_keys_and_selection(monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "one")
+    monkeypatch.setenv("GROQ_API_KEYS", "two,one")
+    monkeypatch.setenv("GROQ_API_KEY_3", "three")
+    monkeypatch.setenv("CLAUDE_API_KEY", "four")
+    monkeypatch.setenv("GEMINI_API_KEY", "five")
+    assert ai.get_ai_provider_status()["providers"] == ["gemini", "anthropic", "groq"]
+    assert ai.get_ai_provider_status()["providerKeyCounts"]["groq"] == 3
+    monkeypatch.setenv("AI_PROVIDER", "groq,claude,gemini")
+    assert ai.get_ai_provider_status()["providers"] == ["groq", "anthropic", "gemini"]
+    monkeypatch.setenv("AI_PROVIDER", "gemini")
+    assert ai.get_ai_provider_status()["providers"] == ["gemini"]
+    assert ai.is_provider_key_variable("groq_api_key_3")
+
+
+def test_generic_and_misfiled_keys(monkeypatch):
+    monkeypatch.setenv("AI_API_KEYS", "gsk_synthetic1,sk-or-synthetic2,AIzaSynthetic3,sk-proj-synthetic4,sk-ambiguous")
+    monkeypatch.setenv("GEMINI_API_KEY", "xai-synthetic5")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-ant-synthetic6")
+    assert ai._get_gemini_api_keys() == ["AIzaSynthetic3"]
+    assert ai._get_openai_api_keys() == ["sk-proj-synthetic4"]
+    assert {p.name for p in llm.discover()} == {"groq", "openrouter", "xai", "anthropic"}
+    assert "sk-ambiguous" not in ai.all_provider_keys()
+
+
+def test_custom_providers(monkeypatch, upstream):
+    env = {"AP_KEY": "k1", "AP_BASE_URL": "https://ai.example.org/v1/",
+           "MY_LLM_API_KEY": "k2", "MY_LLM_BASE_URL": "http://localhost:11434/v1",
+           "ACME_KEY": "k3", "ACME_BASE_URL": "https://acme.example.org/v1",
+           "STRIPE_KEY": "k4", "STRIPE_BASE_URL": "https://pay.example.org/openai/v1",
+           "CUSTOM_AI_API_KEY": "k5", "CUSTOM_AI_BASE_URL": "http://insecure.example.org/v1"}
+    assert [p.name for p in llm.discover(env)] == ["ap", "my_llm"]
+    assert "acme" in [p.name for p in llm.discover({**env, "AI_CUSTOM_PROVIDERS": "acme"})]
+    assert [p.name for p in llm.discover({"AI_API_KEY": "k", "AI_BASE_URL": "https://x.example.org/v1"})] == ["ai"]
+    monkeypatch.setenv("AP_KEY", "k1")
+    monkeypatch.setenv("AP_BASE_URL", "https://ai.example.org/v1/chat/completions")
+    assert ai.is_provider_key_variable("AP_KEY")
+    upstream["handler"] = lambda req, body: (httpx.Response(200, json={"data": [{"id": "text-embedding-3"}, {"id": "house-1"}]})
+                                             if req.method == "GET" else answer(req))
+    assert call() == {"ok": True}
+    req, body = posts(upstream)[0]
+    assert str(req.url) == "https://ai.example.org/v1/chat/completions" and body["model"] == "house-1"
+
+
+def test_model_choice_prefers_newest_full_model():
+    ids = ["grok-2-1212", "grok-3-mini", "grok-4.5", "grok-4", "grok-imagine-image"]
+    assert llm.choose(llm.BY_NAME["xai"], ids) == ["grok-4.5", "grok-4", "grok-2-1212"]
+    ids = ["nvidia/nemotron-3.5-bolt-e4b", "z-ai/glm-5.3", "moonshotai/kimi-k3.1-pro"]
+    assert llm.choose(llm.BY_NAME["nvidia"], ids) == ["moonshotai/kimi-k3.1-pro", "z-ai/glm-5.3"]
+
+
+def test_openrouter_without_credit(monkeypatch, upstream):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-synthetic")
+    upstream["handler"] = lambda req, body: httpx.Response(402) if body["model"] == "openrouter/auto" else answer(req)
+    assert call() == {"ok": True}
+    assert posts(upstream)[-1][1]["model"] == "openrouter/free"
+
+
+def test_failover_across_providers(monkeypatch, upstream):
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyntheticFailover")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-synthetic")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "synthetic-ds")
+
+    async def slow(*a, **k):
+        raise asyncio.TimeoutError()
+
+    monkeypatch.setattr(ai, "_call_gemini_resilient", slow)
+    upstream["handler"] = lambda req, body: httpx.Response(401) if req.url.host == "api.openai.com" else answer(req)
+    assert call() == {"ok": True}
+    assert [r.url.host for r, _ in posts(upstream)] == ["api.openai.com", "api.deepseek.com"]
+
+
+def test_rejected_options_and_bad_keys(monkeypatch, upstream):
+    monkeypatch.setenv("MISTRAL_API_KEYS", "bad,good")
+    monkeypatch.setenv("MISTRAL_MODEL", "m")
+    llm._turn = 0
+
+    def handler(req, body):
+        if req.headers["authorization"] == "Bearer bad":
+            return httpx.Response(401)
+        if "response_format" in body:
+            return httpx.Response(400, json={"error": "response_format unsupported"})
+        return answer(req, '<think>hm</think>```json\n{"ok": 1}\n```')
+
+    upstream["handler"] = handler
+    assert call() == {"ok": 1}
+    assert "temperature" in posts(upstream)[-1][1]
+
+
+def test_truncated_output_is_rejected(monkeypatch, upstream):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "k")
+    upstream["handler"] = lambda req, body: answer(req, finish="length")
+    with pytest.raises(ai.AIProviderError) as err:
+        call()
+    assert err.value.code == "AI_INVALID_SCHEMA" and len(posts(upstream)) == 2
+
+
+def test_web_search_never_leaks_foreign_keys(monkeypatch, upstream):
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_synthetic")
+    assert asyncio.run(ai.call_llm_grounded_sources("topic one")) == ([], "")
+    monkeypatch.setenv("OPENAI_API_KEY", "third-party")
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://other.example.org/v1/chat/completions")
+    assert asyncio.run(ai.call_llm_grounded_sources("topic two")) == ([], "")
+    assert upstream["seen"] == []
+
+
+def test_planner_retries_backup_when_gemini_is_out(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyntheticPlanner")
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_synthetic")
+    monkeypatch.setattr(ai.router, "wait_seconds", lambda keys=None: 9999.0)
+    results = [ai.AIProviderError("busy", "AI_HIGH_DEMAND", 503), {"ok": True}]
+
+    async def fake(*a, **k):
+        r = results.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+    async def no_sleep(_):
+        pass
+
+    monkeypatch.setattr(planner, "_call_llm_json", fake)
+    monkeypatch.setattr(planner.asyncio, "sleep", no_sleep)
+    assert asyncio.run(planner._provider_call("x", {})) == {"ok": True}

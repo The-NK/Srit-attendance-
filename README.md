@@ -87,12 +87,20 @@ Copy `.env.example` to `.env` (or configure in Render Dashboard -> Environment):
 | `ENABLE_STUDENT_TOOLS` | No | `true` | Set `false` to disable all Student Tools and run Attendance-only mode |
 | `PORTAL_SESSION_SECRET` | Recommended | derived | Secret for signing guest and Student Account `HttpOnly` cookies |
 | `PORTAL_DB_PATH` | No | `./data/portal.db` | SQLite database path (mount a persistent disk in production if keeping drafts/notes across redeploys) |
-| `AI_PROVIDER` | No | `auto` | `auto`, `gemini`, or `openai` |
+| `AI_PROVIDER` | No | `auto` | `auto`, one provider name such as `gemini`, `openai`, `claude` or `groq`, or an ordered list such as `groq,gemini,claude` |
 | `GEMINI_API_KEY` | For AI drafting/chat | — | Google Gemini API key |
 | `GEMINI_API_KEY_<n>`, `GEMINI_API_KEYS`, `GOOGLE_API_KEY` | No | — | Extra Gemini keys for failover: any number of numbered variables (read in numeric order, any letter case), or a comma- or newline-separated list. Empty and duplicate values are skipped. Keys only add capacity when they belong to separate Google Cloud projects. |
 | `GEMINI_MODEL` | No | `gemini-helium` | Gemini model ID |
 | `OPENAI_API_KEY` | For AI drafting/chat | — | OpenAI API key |
 | `OPENAI_MODEL` | No | `gpt-4o-mini` | OpenAI model ID |
+| `<PROVIDER>_API_KEY` | For AI drafting/chat | — | `ANTHROPIC` (or `CLAUDE`), `XAI` (or `GROK`), `GROQ`, `DEEPSEEK`, `OPENROUTER`, `MISTRAL`, `TOGETHER`, `CEREBRAS`, `FIREWORKS`, `PERPLEXITY`, `NVIDIA`, `SAMBANOVA`, `MOONSHOT` (or `KIMI`), `COHERE`, `HUGGINGFACE` |
+| `<PROVIDER>_API_KEYS`, `<PROVIDER>_API_KEY_<n>` | No | — | Extra keys for any provider above |
+| `<PROVIDER>_MODEL`, `<PROVIDER>_LIGHT_MODEL` | No | chosen automatically | Model ID, or a comma-separated list, for the providers above. `LIGHT_MODEL` serves simple report stages |
+| `<PROVIDER>_BASE_URL`, `<PROVIDER>_MAX_TOKENS` | No | — | Override the endpoint or cap output length |
+| `AI_API_KEY`, `AI_API_KEYS` | No | — | Keys whose provider is recognised from the key format (Claude, OpenRouter, Grok, Groq, Cerebras, Perplexity, NVIDIA, Fireworks, Together, Gemini, OpenAI `sk-proj-`). Other keys need a named variable or `AI_BASE_URL` |
+| `CUSTOM_AI_API_KEY`, `CUSTOM_AI_BASE_URL`, `CUSTOM_AI_MODEL` | No | — | Any other OpenAI-compatible service. `LLM_` and `AI_` work the same way. For several, set `AI_CUSTOM_PROVIDERS=ONE,TWO` with `ONE_API_KEY` and `ONE_BASE_URL` |
+
+With `AI_PROVIDER=auto`, the engine tries Gemini, then OpenAI, then the other configured providers, and moves to the next one when a provider fails. Custom endpoints must use HTTPS unless they run on localhost. Built-in web search uses Gemini or OpenAI only.
 
 ---
 
