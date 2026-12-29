@@ -57,6 +57,7 @@ _loop_semaphores: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.
 TRANSIENT_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
 
 DEFAULT_GEMINI_MODEL = "gemini-helium"
+from . import model_tiers
 from .gemini_router import Router, MODELS
 GEMINI_FALLBACK_MODELS = MODELS
 router = Router()
@@ -192,7 +193,9 @@ def _with_fast_thinking_config(model: str, body: dict[str, Any]) -> dict[str, An
     out = dict(body)
     gen_cfg = dict(out.get("generationConfig") or {})
     if "thinkingConfig" not in gen_cfg:
-        if m_low in ("gemini-3.7-flash", "gemini-3.8-flash"):
+        if model_tiers.reasoned() and not model_tiers.is_light(m_low) and ("helium" in m_low or "gemini-3" in m_low):
+            gen_cfg["thinkingConfig"] = {"thinkingLevel": "LOW"}
+        elif m_low in ("gemini-3.7-flash", "gemini-3.8-flash"):
             gen_cfg["thinkingConfig"] = {"thinkingLevel": "LOW"}
         elif "helium" in m_low or ("gemini-3" in m_low and "pro" not in m_low):
             gen_cfg["thinkingConfig"] = {"thinkingLevel": "MINIMAL"}
@@ -415,7 +418,7 @@ async def _call_gemini_resilient(
             selected_router.allowed.intersection_update(router.allowed)
     result = await asyncio.wait_for(
         selected_router.run(_order_keys_round_robin(keys), gateways, body, post, _with_fast_thinking_config, validate=validate),
-        min(total_budget, 60),
+        min(total_budget, model_tiers.budget()[1]),
     )
     return result
 
@@ -851,7 +854,7 @@ def _valid_gemini_object(response):
 
 async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 60.0):
     try:
-        return await asyncio.wait_for(_generate_json(system_prompt, user_prompt, timeout), min(timeout, 60))
+        return await asyncio.wait_for(_generate_json(system_prompt, user_prompt, timeout), min(timeout, model_tiers.budget()[1]))
     except asyncio.TimeoutError:
         raise AIProviderError("AI generation timed out.", "AI_TIMEOUT", 504) from None
 
@@ -881,9 +884,10 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
             status_code=503,
         )
 
-    total_budget = min(60.0, float(timeout))
+    read_limit, cap = model_tiers.budget()
+    total_budget = min(cap, float(timeout))
     try:
-        async with httpx.AsyncClient(timeout=httpx.Timeout(25, connect=5)) as client:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(read_limit, connect=5)) as client:
             providers_order = [provider]
             if backup_provider and backup_provider not in providers_order:
                 providers_order.append(backup_provider)

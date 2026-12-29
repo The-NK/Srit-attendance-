@@ -847,6 +847,18 @@ async def _checked_figure(page, spec, kind, group, subject, notes, used, analysi
                 explained = _FEEDBACK_EXPLANATION.search(
                     " ".join([_page_prose(page), str(page.get("caption") or ""), *labels])
                 )
+                if prewriting is not None:
+                    from . import diagram_semantics
+
+                    method = str(prewriting.get("method") or "")
+                    if passive and not controlled:
+                        method = "open-loop"
+                    corrected, removed = diagram_semantics.correct_edges(data, subject, method, _page_prose(page))
+                    if corrected != data:
+                        caption = diagram_semantics.caption_without_loop(fig[2], corrected) if removed else fig[2]
+                        fig = (fig[0], fig[1], caption, corrected, *fig[4:])
+                        sig = (fig[1], json.dumps(corrected, sort_keys=True))
+                    explained, passive = True, None
                 if ((passive and not controlled) or not explained) and any(
                     isinstance(e, dict) and e.get("type") == "feedback" for e in data.get("edges", [])
                 ):
@@ -869,6 +881,13 @@ async def _checked_figure(page, spec, kind, group, subject, notes, used, analysi
                             raise ValueError("Remove feedback from this passive structure and show its load path.") from exc
                     fig = (*fig[:3], corrected, *fig[4:])
                     sig = (fig[1], json.dumps(corrected, sort_keys=True))
+            if prewriting is not None and expected == "flow" and attempt < max_repairs and len(fig) > 3 \
+                    and isinstance(fig[3], (list, tuple)):
+                from . import diagram_semantics
+
+                issue = diagram_semantics.label_issue(fig[3])
+                if issue:
+                    raise ValueError(issue)
             if sig in used:
                 raise ValueError("Duplicate figure. Use a distinct subject-specific illustration.")
             if expected in ("bar", "line"):
@@ -1123,6 +1142,17 @@ async def _cached_call(instruction, payload, search=False):
 async def provider_call(instruction: str, payload: Any, search: bool = False, timeout: float = 60.0) -> Any:
     """Async AI provider adapter using configured server Gemini or OpenAI credentials.
     Can be monkeypatched in unit tests without consuming provider quota."""
+    from portal import model_tiers
+
+    if search:
+        return await _provider_call(instruction, payload, search, timeout)
+    with model_tiers.scope(instruction):
+        if model_tiers.tier() == model_tiers.CAPABLE and timeout == 60.0:
+            timeout = model_tiers.budget()[1]
+        return await _provider_call(instruction, payload, search, timeout)
+
+
+async def _provider_call(instruction: str, payload: Any, search: bool = False, timeout: float = 60.0) -> Any:
     status = get_ai_provider_status()
     if not status["configured"]:
         raise ValueError(
@@ -1156,7 +1186,7 @@ async def provider_call(instruction: str, payload: Any, search: bool = False, ti
                 delay = float(2 ** (attempt + 1))
                 if ai_provider.get_ai_provider_status().get("provider") == "gemini":
                     r = ai_provider.router
-                    if not r.allowed:
+                    if not r.allowed or not r.eligible(ai_provider._get_gemini_api_keys()):
                         raise
                     earliest = r.wait_seconds(ai_provider._get_gemini_api_keys())
                     if earliest > 0:
@@ -1414,6 +1444,11 @@ def _sanitize_citations(text: str, max_src: int) -> str:
     merged = merge_citations(text)
     seen_in_para: set[int] = set()
     kept_total = 0
+    # Evidence-led reports check support sentence by sentence, so each sentence keeps its own citation.
+    from . import evidence
+
+    per_sentence = bool((evidence.active.get() or {}).get("entailment"))
+    last_end = [0]
 
     from .quality_gate import mask_program_lists
 
@@ -1429,11 +1464,14 @@ def _sanitize_citations(text: str, max_src: int) -> str:
             return ""
         nums = [int(n) for n in re.findall(r"\d+", match.group(2))]
         kept: list[int] = []
+        if per_sentence and re.search(r"[.!?]", merged[last_end[0]:match.start()]):
+            seen_in_para.clear()
+        last_end[0] = match.end()
         for num in nums:
             if not 1 <= num <= max_src:
                 raise ValueError("Citation outside the supplied reference list. Regenerate the affected section.")
             mapped = num
-            if mapped in seen_in_para or kept_total >= 3:
+            if mapped in seen_in_para or (not per_sentence and kept_total >= 3):
                 continue
             seen_in_para.add(mapped)
             kept.append(mapped)
@@ -2348,8 +2386,13 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
 
             subject_contract["researchExpansion"] = research_record["expansion"]
             subject_contract["coherence"] = paragraph_repair.VERSION
+            if research_record["expansion"] >= 4:
+                from . import entailment
+
+                subject_contract["entailment"] = entailment.VERSION
         for source, entry in zip(subject_contract["sources"], research_record["entries"]):
-            if entry.get("type") in ("archival text", "official statistics") and entry.get("passage"):
+            if entry.get("type") in ("archival text", "official statistics", "open textbook",
+                                     "reference overview") and entry.get("passage"):
                 source.update(status="retrieved", passage=entry["passage"])
             elif entry.get("metadataStatus") == "mismatch":
                 source.update(status="mismatch", passage="")
@@ -2707,7 +2750,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         if research_record.get("expansion"):
             from . import paragraph_repair
 
-            allotted = paragraph_repair.allocate(prewriting, research_record)
+            allotted = paragraph_repair.allocate(prewriting, research_record,
+                                                 meaning=bool(subject_contract.get("entailment")))
             for sp in specs:
                 rows = [row for row in prewriting["sections"] if row["page"] == sp["pageId"]]
                 for row, shown in zip(rows, sp["sectionObjectives"]):
@@ -2831,7 +2875,11 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         if research_record.get("expansion"):
             from . import analysis_chain, paragraph_repair
 
-            instruction += paragraph_repair.WRITING_RULES
+            instruction += (paragraph_repair.MEANING_WRITING_RULES if subject_contract.get("entailment")
+                            else paragraph_repair.WRITING_RULES)
+            if subject_contract.get("entailment") and k == "caseStudy":
+                instruction += (" In Results & Benefits, only the first paragraph reports results; every later "
+                                "paragraph explains a specific benefit.")
             if analysis:
                 instruction += paragraph_repair.COMPUTED_RULE
             if analysis and analysis.get("type") == "chain" and not analysis_chain.has_sensitivity(analysis):

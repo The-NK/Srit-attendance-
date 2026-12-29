@@ -3,6 +3,8 @@ from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
 import httpx
 
+from . import model_tiers
+
 log = logging.getLogger("srit-portal.ai")
 MODELS = (
     "gemini-helium",
@@ -227,23 +229,43 @@ class Router:
             for scope in (model, "*")
         )
 
+    def eligible(self, keys=None):
+        """Models the active stage may use."""
+        models = set(self.allowed)
+        if model_tiers.tier() != model_tiers.CAPABLE:
+            return models
+        capable = {m for m in models if not model_tiers.is_light(m)}
+        if model_tiers.strict():
+            return capable
+        now = time.monotonic()
+        # Outside strict mode a lightweight model serves only when every capable model is out of
+        # quota or has failed repeatedly.
+        for m in capable:
+            if keys and all(self._daily_blocked(m, k, now) for k in keys):
+                continue
+            if self.health[m].consecutive_failures < 2 and self.health[m].cooldown_until <= now:
+                return capable
+        return models
+
     def daily_exhausted(self, keys):
         """True when every key is out of daily quota (or rejected) for every available model."""
         now = time.monotonic()
-        return bool(keys and self.allowed) and all(
-            self._daily_blocked(m, k, now) for m in self.allowed for k in keys
+        models = self.eligible(keys)
+        return bool(keys and models) and all(
+            self._daily_blocked(m, k, now) for m in models for k in keys
         )
 
     def wait_seconds(self, keys=None):
         """Seconds until some available model has a usable key; 0 when one is ready now."""
         now = time.monotonic()
-        if not self.allowed:
+        models = self.eligible(keys)
+        if not models:
             return 0.0
         ready = [
             max(self.health[m].cooldown_until, min((self.key_ready_at(m, k) for k in keys), default=0))
             if keys
             else self.health[m].cooldown_until
-            for m in self.allowed
+            for m in models
         ]
         return max(0.0, min(ready) - now)
 
@@ -323,8 +345,13 @@ class Router:
         return "Gemini did not complete this request. Please retry to resume generation."
 
     async def run(self, keys, gateways, body, post, tune, *, validate=None):
+        tried = self.eligible(keys)
         result = await self._run(keys, gateways, body, post, tune, validate=validate)
         response = result[0]
+        if (response is None or response.status_code in (404, 429) or response.status_code >= 500) \
+                and self.eligible(keys) - tried:
+            result = await self._run(keys, gateways, body, post, tune, validate=validate)
+            response = result[0]
         if response is not None and response.status_code == 200:
             return result
         if response is not None and response.status_code in (400, 401, 403):
@@ -338,7 +365,7 @@ class Router:
             now = time.monotonic()
             available = any(
                 not self.health[m].probing and self.health[m].cooldown_until <= now
-                for m in self.allowed
+                for m in self.eligible(keys)
             )
             if available:
                 return await self._run(keys, gateways, body, post, tune, validate=validate)
@@ -354,6 +381,8 @@ class Router:
         invalid_responses = 0
         route = self.gateway if self.gateway in gateways else gateways[0]
         now = time.monotonic()
+        tier = model_tiers.tier()
+        models = self.eligible(keys)
 
         def priority(model):
             # Avoid immediately returning to a model that recently failed while
@@ -362,12 +391,15 @@ class Router:
             alternatives = any(
                 m != model and self.health[m].healthy and self.health[m].last_success_at
                 and self.health[m].cooldown_until <= now
-                for m in self.allowed
+                for m in models
             )
             deferred = bool(failed and now - failed < 300 and alternatives)
-            return (1 if deferred else 0, MODELS.index(model))
+            if tier is None:
+                return (1 if deferred else 0, MODELS.index(model))
+            mismatch = model_tiers.is_light(model) != (tier == model_tiers.LIGHT)
+            return (1 if mismatch else 0, 1 if deferred else 0, MODELS.index(model))
 
-        for model in sorted(self.allowed, key=priority):
+        for model in sorted(models, key=priority):
             h = self.health[model]
             if h.probing or h.cooldown_until > time.monotonic():
                 continue
@@ -392,7 +424,13 @@ class Router:
                 switches = 0
                 while attempt < 2:
                     attempt += 1
-                    r = await post(base, model, key, payload)
+                    began = time.monotonic()
+                    try:
+                        r = await post(base, model, key, payload)
+                    except (httpx.HTTPError, TimeoutError, asyncio.CancelledError):
+                        model_tiers.record(model, False, time.monotonic() - began)
+                        raise
+                    model_tiers.record(model, r.status_code == 200, time.monotonic() - began)
                     last = (r, gw, model, key)
                     code = r.status_code
                     if code == 200:
@@ -435,7 +473,9 @@ class Router:
                         self.pause_key(model, key, r, single_gateway=len(gateways) == 1)
                         switches += 1
                         remaining = self.ready_keys(model, ready, time.monotonic())
-                        if remaining and switches <= MAX_KEY_SWITCHES:
+                        # A rejected request consumes no quota, and the pause is remembered.
+                        limit = len(keys) if tier is not None else MAX_KEY_SWITCHES
+                        if remaining and switches <= limit:
                             key = remaining[0]
                             attempt = 0
                             continue

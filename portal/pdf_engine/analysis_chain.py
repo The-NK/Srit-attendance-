@@ -883,7 +883,7 @@ def solve_chain(spec):
     def display(text):
         return re.sub(r"\b[A-Za-z][A-Za-z0-9]*\b", lambda m: shown.get(m[0], m[0]), str(text))
 
-    return dict(
+    solved = dict(
         type="chain", assumptions=display(assumptions), inputs=input_rows, steps=results,
         checks=[display(c) for c in checks],
         paragraphs=[display(p) for p in paragraphs],
@@ -892,6 +892,59 @@ def solve_chain(spec):
             rows=[[display(cell) for cell in row] for row in rows],
         ),
     )
+    if isinstance(spec.get("sensitivity"), dict):
+        rows, text = _sensitivity(spec, solved)
+        if rows:
+            solved["sensitivity"] = rows
+            solved["paragraphs"].append(display(text))
+    return solved
+
+
+_FIXED_INPUT = re.compile(
+    r"\b(?:constant|gravit\w*|planck|boltzmann|avogadro|elementary charge|speed of light|conver\w*|pi|π|"
+    r"number of|count|index|year|code|partial safety|safety factor|reduction factor)\b", re.I)
+
+
+def _sensitivity(spec, solved, change=0.10):
+    """Recompute one result with each chosen input raised in turn, holding the others fixed."""
+    wanted = spec["sensitivity"]
+    steps = {s["symbol"]: s for s in solved["steps"]}
+    target = steps.get(str(wanted.get("output"))) or solved["steps"][-1]
+    inputs = {r["symbol"]: r for r in solved["inputs"]}
+    names = wanted.get("inputs") if isinstance(wanted.get("inputs"), list) else []
+    if not target["value"] or target["unit"] == "dB" or re.search(r"°|deg|celsius", str(target["unit"]), re.I):
+        return [], ""
+    rows = []
+    for name in dict.fromkeys(n for n in names if isinstance(n, str)):
+        row = inputs.get(name)
+        if not row or row["value"] <= 0 or _FIXED_INPUT.search(row["meaning"]) or len(rows) == 3:
+            continue
+        if re.search(r"°|deg|celsius", str(row["unit"]), re.I) or row["unit"] == "dB":
+            continue  # A percentage change of an interval or logarithmic scale has no meaning.
+        if not _step_depends_on(solved, target["symbol"], name):
+            continue
+        trial = {k: copy.deepcopy(v) for k, v in spec.items() if k != "sensitivity"}
+        trial["inputs"][name]["value"] = float(_input_value(name, trial["inputs"][name]["value"])) * (1 + change)
+        try:
+            again = {s["symbol"]: s["value"] for s in solve_chain(trial)["steps"]}[target["symbol"]]
+        except (ValueError, TypeError, KeyError, ArithmeticError):
+            continue  # The varied case leaves the model's valid range or breaks a stated check.
+        percent = round(100 * (again - target["value"]) / abs(target["value"]), 1)
+        if abs(percent) < 0.1 or abs(percent) > 500:
+            continue
+        rows.append(dict(input=name, output=target["symbol"], value=again, percent=percent))
+    if not rows:
+        return [], ""
+    rows.sort(key=lambda r: -abs(r["percent"]))
+
+    def lower(text):
+        return text[:1].lower() + text[1:] if text[1:2].islower() else text
+
+    parts = [f"raising {lower(inputs[r['input']]['meaning'])} "
+             f"{'increases' if r['percent'] > 0 else 'decreases'} it by {abs(r['percent']):.1f}%" for r in rows]
+    text = (f"Sensitivity of {lower(target['label'])} to a {round(change * 100)}% rise in one input at a time: "
+            + "; ".join(parts) + ". These local changes hold only near the assumed values.")
+    return rows, text
 
 
 def _subscript_map(symbols):
@@ -1367,6 +1420,8 @@ def has_sensitivity(result):
     """
     if not isinstance(result, dict) or result.get("type") != "chain":
         return False
+    if result.get("sensitivity"):
+        return True
     earlier = {}
     shapes: dict = {}
     for step in result.get("steps") or []:

@@ -9,7 +9,7 @@ import re
 from portal.claim_checks import (
     _FILLER, claim_issues, concept_tokens, duplicate_label, sentences, similarity,
 )
-from . import analysis_chain, checkpoints, evidence, paragraph_repair
+from . import analysis_chain, checkpoints, entailment, evidence, paragraph_repair
 from .academic_plan import RecoverableAcademicError, quotation_text
 
 logger = logging.getLogger(__name__)
@@ -402,7 +402,16 @@ def _grouped_clause_supports(clause, quote, source=None, topic=""):
 
 
 def quote_supports_claim(claim, quote, source=None, topic=""):
-    """A source quote supports a claim only when they share the claim's distinctive terms."""
+    """A source quote supports a claim only when they share the claim's distinctive terms.
+
+    A recorded meaning-based verdict for the claim decides instead of shared terms.
+    """
+    judged = entailment.verdict(claim, source) if source else None
+    if judged is not None:
+        if not judged.get("ok"):
+            return False
+        return _norm(quote).strip(" .") in _norm(judged["quote"]) or any(
+            len(part) >= 12 and _norm(part) in _norm(quote) for part in sentences(judged["quote"]))
     if len(citation_numbers(claim)) <= 1:
         return _single_quote_supports(claim, quote, source, topic)
     # A grouped citation may support one clause. One shared topic word is not enough,
@@ -447,6 +456,12 @@ def supporting_passage_quote(claim, source, topic=""):
         exact = paragraph_repair.official_quote(claim, source)
         if exact:
             return exact
+    judged = entailment.verdict(claim, source)
+    if judged is not None:
+        if not judged.get("ok"):
+            return ""
+        if _quote_matches(judged["quote"], passage):
+            return judged["quote"]
     parts = sentences(passage)
     candidates = list(parts)
     # A claim can combine facts that the passage states across neighbouring sentences.
@@ -1100,6 +1115,9 @@ def _claim_scope_issue(sentence, sources, interpretive, analysis, topic):
         if _SELF_DESCRIPTION.search(sentence) or len(sentence.split()) < 6:
             continue
         if not supporting_passage_quote(sentence, source, topic):
+            judged = entailment.verdict(sentence, source) or {}
+            if judged.get("reason"):
+                return "unsupported claim", f"Source [{n}] does not establish this statement. {judged['reason']}"
             return "unsupported claim", (
                 f"The passage of source [{n}] does not establish this statement. State only what one "
                 f"sentence of that passage says, keeping its key terms, or remove citation [{n}] with the claim."
@@ -2243,6 +2261,8 @@ async def review_sections(plan, d, call, selected=None):
     inventory = sections(plan, d["kind"])
     if not inventory:
         raise RecoverableAcademicError("There is no academic content to review.")
+    if entailment.active():
+        await entailment.judge_plan(plan, sources, call, d.get("input", ""), protected_blocks(plan, analysis))
     interpretive = "interpretive" in list(contract.get("disciplines") or []) and not analysis
     selected_ids = list(inventory) if selected is None else [s for s in inventory if s in set(selected)]
     code_results = {}
@@ -3239,7 +3259,7 @@ async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None, bat
         else:
             pending.append(item)
     batches, current, size = [], [], 0
-    most, chars = batch or (TECHNICAL_BATCH_STATEMENTS, TECHNICAL_BATCH_CHARS)
+    most, chars = batch or ((12, 6500) if entailment.active() else (TECHNICAL_BATCH_STATEMENTS, TECHNICAL_BATCH_CHARS))
     for item in pending:
         if current and (
             len(current) >= most or size + len(items[item]) > chars
@@ -3251,7 +3271,7 @@ async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None, bat
     if current:
         batches.append(current)
 
-    for batch in batches:
+    async def one(batch):
         payload = dict(extra or {}, statements=[dict(id=item, text=items[item]) for item in batch])
         results = {}
         for _ in range(2):
@@ -3281,6 +3301,14 @@ async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None, bat
                 verdicts[item]["rejectedFigures"] = row["rejectedFigures"]
             if job is not None:
                 job.put(saved_key(item), verdicts[item])
+
+    if entailment.active():
+        for result in await asyncio.gather(*(one(b) for b in batches), return_exceptions=True):
+            if isinstance(result, BaseException):
+                raise result
+    else:
+        for b in batches:
+            await one(b)
     return verdicts
 
 
@@ -3735,7 +3763,8 @@ def _addition_issue(addition, sources, topic, removed):
         if cited:
             source = sources.get(cited[0]) or {}
             if not source.get("passage") or not supporting_passage_quote(sentence, source, topic):
-                return f"This sentence is not established by source [{cited[0]}]: {sentence[:200]}"
+                why = (entailment.verdict(sentence, source) or {}).get("reason", "")
+                return f"This sentence is not established by source [{cited[0]}]: {sentence[:200]}" + (f" {why}" if why else "")
             issue = _source_issue(sentence, sources) or uncorroborated_preprint_figure(sentence, sources)
             if issue:
                 return issue
@@ -3778,7 +3807,11 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
             own = set(concept_tokens(f"{heading} {prose[key]}")) - common
             # Objectives and conclusions introduce no new evidence, and a report built on a
             # verified analysis develops its own results.
-            reasoning_only = reasoning or analysis or re.search(
+            # Background sections of a calculation-led report may still develop published evidence.
+            own_case = analysis and not (entailment.active() and re.search(
+                r"background|literature|review|theor|principle|fundamental|related work|prior",
+                f"{heading} {owner[key]['chapter']}", re.I) and not paragraph_repair._OWN_CASE.search(heading))
+            reasoning_only = reasoning or own_case or re.search(
                 r"\bobjectives?\b|abstract|summary|conclusion|synthesis", f"{heading} {owner[key]['chapter']}", re.I,
             )
             local = [] if reasoning_only else [
@@ -3820,6 +3853,8 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
         if analysis:
             payload["verifiedResults"] = (analysis.get("table") or {}).get("rows")
             payload["verifiedAssumptions"] = (analysis.get("paragraphs") or [""])[0]
+            if analysis.get("sensitivity"):
+                payload["verifiedSensitivity"] = analysis["paragraphs"][-1]
             planned = (plan.get("academicPlan") or {}).get("limitations")
             if planned:
                 payload["plannedLimitations"] = planned
@@ -3828,13 +3863,19 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
         if problem:
             payload["previousAttemptRejected"] = problem
         try:
-            answer = await call(BALANCE_PROMPT + (paragraph_repair.BALANCE_RULES if coherent else ""), payload)
+            rules = paragraph_repair.BALANCE_RULES if coherent else ""
+            if entailment.active():
+                rules = paragraph_repair.MEANING_BALANCE_RULES
+            answer = await call(BALANCE_PROMPT + rules, payload)
         except (ValueError, asyncio.TimeoutError) as exc:
             problem = str(exc) or "The request timed out."
             continue
         additions = answer.get("additions") if isinstance(answer, dict) else None
         additions = additions if isinstance(additions, dict) else {}
         problems = []
+        if entailment.active():
+            await entailment.judge([a for a in additions.values() if isinstance(a, str)], sources, call,
+                                   d.get("input", ""))
         for key, row in list(pending.items()):
             addition = additions.get(key)
             if not isinstance(addition, str) or not addition.strip():
@@ -3958,6 +3999,12 @@ def _leaves_gap(original, text):
 
 
 async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False):
+    contract = evidence.trusted(plan.get("evidenceContract")) if grounded else None
+    with entailment.scope(contract):
+        return await _enforce(plan, d, call, max_repairs=max_repairs, rerender=rerender, grounded=grounded)
+
+
+async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False):
     """Review, repair affected blocks and return only a completely reviewed plan.
 
     With ``grounded``, factual repair and page balance are separate steps: facts are corrected
@@ -4074,6 +4121,7 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
 
     reviews = await review_sections(working, d, call)
     protected = protected_blocks(working, analysis)
+    examined, substance = None, []
 
     for attempt in range(max_repairs + 1):
         local = deterministic(working, d, sources, analysis)
@@ -4088,6 +4136,15 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                     finding["severity"] = "major"
                     reviewed["verdict"] = "fail"
         technical = await technical_findings(working, d, call, protected, analysis)
+        if entailment.active():
+            # Later rounds judge only changed blocks. A defect left untouched stays open.
+            now = {k: v for s in sections(working, d["kind"]).values() for k, v in s["blocks"].items()}
+            only = None if examined is None else {k for k, v in now.items() if examined.get(k) != v}
+            substance = [f for f in substance if only is not None and f["block"] in now and f["block"] not in only]
+            substance = substance + await paragraph_repair.substance_findings(
+                working, d, call, protected, analysis, only)
+            technical = technical + substance
+            examined = now
         findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
         blocking = _blocking(findings)
         inventory = sections(working, d["kind"])
@@ -4301,6 +4358,8 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                 if list(replacement) != list(group[index]):
                     group[index] = replacement
                     changed.add(key)
+            if entailment.active():
+                await entailment.judge_plan(candidate, sources, call, d.get("input", ""), protected)
             if grounded:
                 withdrawn = []
                 for key, rows in targets.items():
@@ -4426,7 +4485,7 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
 
     local = deterministic(working, d, sources, analysis)
     technical = await technical_findings(working, d, call, protected, analysis)
-    unresolved = _blocking(_combine(local, technical, *(r["findings"] for r in reviews.values())))
+    unresolved = _blocking(_combine(local, technical, substance, *(r["findings"] for r in reviews.values())))
     job = checkpoints.current.get()
     if grounded:
         save_draft(unresolved, layout_pending)

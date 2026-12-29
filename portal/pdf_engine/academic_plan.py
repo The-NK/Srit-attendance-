@@ -668,6 +668,19 @@ async def credibility_check(entries, topic, call):
     )
 
 
+DEPTH_GUIDANCE = (
+    "Give every section a different question to answer, so that no two sections explain the same idea. "
+    "For literature and history, assign specific works, characters, events or places named in the passages. "
+    "State the method exactly as the standard procedure works."
+)
+SENSITIVITY_GUIDANCE = (
+    'Add "sensitivity":{"output":"step symbol of the main result","inputs":["one to three input symbols"]} to a '
+    "chain analysis. Choose inputs a designer or analyst could realistically vary by 10%, never physical "
+    "constants, counts or code factors. The server recomputes the result for each, so do not spend steps on "
+    "that. Every step must add new information: never add a step that merely recovers an input."
+)
+
+
 async def create(d, layout, contract, research, call, mini_topics, heads, chapters, correction=""):
     sections = outline(d["kind"], layout, mini_topics, heads, chapters)
     disciplines = list(contract["disciplines"])
@@ -699,6 +712,9 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
             "passages establish. Name assumptions that match the model actually computed, and choose input "
             "values accepted for the named material or system."
         ]
+        if research["expansion"] >= 4:
+            payload["guidance"] = payload["guidance"] + [DEPTH_GUIDANCE] + (
+                [SENSITIVITY_GUIDANCE] if primary == "quantitative" else [])
     if needs_truss(d["input"], disciplines):
         payload["requiredAnalysis"] = "truss"
     elif primary == "quantitative":

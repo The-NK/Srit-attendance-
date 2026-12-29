@@ -1,0 +1,192 @@
+[
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-helium",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": 200,
+  "served": "gemini-helium",
+  "seconds": 2.0
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-4-helium",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": "ReadTimeout",
+  "seconds": 45.1
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-3.8-flash",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": 503,
+  "kind": "overload",
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "quota": [],
+  "seconds": 4.5
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-3.7-flash",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": "ReadTimeout",
+  "seconds": 45.1
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-3.6-flash",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": "ReadTimeout",
+  "seconds": 45.1
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-3.5-flash",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": 503,
+  "kind": "overload",
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "quota": [],
+  "seconds": 9.3
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-2.5-flash",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": 404,
+  "kind": "model_unavailable",
+  "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the ",
+  "quota": [],
+  "seconds": 0.1
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-2.5-pro",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": 404,
+  "kind": "model_unavailable",
+  "message": "This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest ",
+  "quota": [],
+  "seconds": 0.1
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-3.1-pro-preview",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": 429,
+  "kind": "daily_quota",
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "quota": [
+   [
+    "GenerateContentInputTokensPerModelPerDay-FreeTier",
+    null,
+    "gemini-3.1-pro"
+   ],
+   [
+    "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+    null,
+    "gemini-3.1-pro"
+   ],
+   [
+    "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+    null,
+    "gemini-3.1-pro"
+   ],
+   [
+    "GenerateContentInputTokensPerModelPerMinute-FreeTier",
+    null,
+    "gemini-3.1-pro"
+   ]
+  ],
+  "seconds": 0.1
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-4-hydrogen",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": 200,
+  "served": "gemini-4-hydrogen",
+  "seconds": 11.6
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-4-neon",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": 429,
+  "kind": "daily_quota",
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "quota": [
+   [
+    "GenerateContentInputTokensPerModelPerMinute-FreeTier",
+    null,
+    "gemini-4-neon"
+   ],
+   [
+    "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+    null,
+    "gemini-4-neon"
+   ],
+   [
+    "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+    null,
+    "gemini-4-neon"
+   ],
+   [
+    "GenerateContentInputTokensPerModelPerDay-FreeTier",
+    null,
+    "gemini-4-neon"
+   ]
+  ],
+  "seconds": 0.2
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-4-argon",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": 404,
+  "kind": "model_unavailable",
+  "message": "This model models/gemini-4-argon is no longer available to new users. Please update your code to use models/gemini-4-carbon for the latest f",
+  "quota": [],
+  "seconds": 0.1
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-4-carbon",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": 429,
+  "kind": "daily_quota",
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "quota": [
+   [
+    "GenerateContentInputTokensPerModelPerDay-FreeTier",
+    null,
+    "gemini-4-carbon"
+   ],
+   [
+    "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+    null,
+    "gemini-4-carbon"
+   ],
+   [
+    "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+    null,
+    "gemini-4-carbon"
+   ],
+   [
+    "GenerateContentInputTokensPerModelPerMinute-FreeTier",
+    null,
+    "gemini-4-carbon"
+   ]
+  ],
+  "seconds": 0.2
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemma-4-31b-it",
+  "at_utc": "2026-12-29T15:15:53Z",
+  "http": 503,
+  "kind": "overload",
+  "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "quota": [],
+  "seconds": 0.3
+ }
+]

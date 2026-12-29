@@ -1,0 +1,98 @@
+{
+ "b02-powerfactor": {
+  "stages": 71,
+  "signaturesValid": 0,
+  "signaturesInvalid": 1,
+  "badChecksums": 0
+ },
+ "b15-webster": {
+  "stages": 498,
+  "signaturesValid": 2,
+  "signaturesInvalid": 0,
+  "badChecksums": 0
+ },
+ "bayes": {
+  "stages": 158,
+  "signaturesValid": 0,
+  "signaturesInvalid": 1,
+  "badChecksums": 0
+ },
+ "bloom": {
+  "stages": 216,
+  "signaturesValid": 0,
+  "signaturesInvalid": 1,
+  "badChecksums": 0
+ },
+ "dijkstra": {
+  "stages": 296,
+  "signaturesValid": 0,
+  "signaturesInvalid": 2,
+  "badChecksums": 0
+ },
+ "enzyme": {
+  "stages": 240,
+  "signaturesValid": 0,
+  "signaturesInvalid": 2,
+  "badChecksums": 0
+ },
+ "h01-base-isolation": {
+  "stages": 698,
+  "signaturesValid": 2,
+  "signaturesInvalid": 0,
+  "badChecksums": 0
+ },
+ "h02-huffman": {
+  "stages": 102,
+  "signaturesValid": 0,
+  "signaturesInvalid": 1,
+  "badChecksums": 0
+ },
+ "h03-green-revolution": {
+  "stages": 182,
+  "signaturesValid": 2,
+  "signaturesInvalid": 0,
+  "badChecksums": 0
+ },
+ "h07-rc-beam": {
+  "stages": 103,
+  "signaturesValid": 1,
+  "signaturesInvalid": 0,
+  "badChecksums": 0
+ },
+ "heat": {
+  "stages": 243,
+  "signaturesValid": 0,
+  "signaturesInvalid": 1,
+  "badChecksums": 0
+ },
+ "lichen": {
+  "stages": 238,
+  "signaturesValid": 0,
+  "signaturesInvalid": 1,
+  "badChecksums": 0
+ },
+ "printing": {
+  "stages": 112,
+  "signaturesValid": 0,
+  "signaturesInvalid": 1,
+  "badChecksums": 0
+ },
+ "salt": {
+  "stages": 208,
+  "signaturesValid": 0,
+  "signaturesInvalid": 2,
+  "badChecksums": 0
+ },
+ "tidal": {
+  "stages": 234,
+  "signaturesValid": 0,
+  "signaturesInvalid": 1,
+  "badChecksums": 0
+ },
+ "truss": {
+  "stages": 398,
+  "signaturesValid": 0,
+  "signaturesInvalid": 2,
+  "badChecksums": 0
+ }
+}

@@ -360,6 +360,21 @@ def assess(pdf_bytes, *, kind=None, style=None, plan=None, audit=None, review=No
             findings.append(f"All {len(refs)} references are cited and have traceable supporting material.")
         record("research_and_references", score, findings)
 
+    from . import substance_audit
+
+    try:
+        flaws = substance_audit.audit(plan, signed)
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError):
+        flaws = {}
+    for name, items in flaws.items():
+        row = categories[name]
+        if row["score"] is None:
+            continue
+        row["score"] = round(max(0.0, row["score"] - sum(p for p, _ in items)), 1)
+        row["findings"] = [f for f in row["findings"] if not re.match(
+            r"The report has an organized|The discussion covers the subject|\d+ figures have captions|"
+            r"All \d+ references are cited", f)] + [m for _, m in items]
+
     # Include defects identified by the separate content review.
     content_review = review if isinstance(review, dict) and "sections" in review else plan.get("independentReview")
     if isinstance(content_review, dict) and content_review.get("version") == 15:
