@@ -2,22 +2,22 @@
   "authentication": {
     "status": "passed",
     "detail": "Registration, duplicate isolation, logout, revoked-session rejection, wrong-password rejection and login.",
-    "seconds": 0.33
+    "seconds": 0.34
   },
   "notes": {
     "status": "passed",
     "detail": "PDF upload, search, shared download, preview, page rendering, rating, invalid upload rejection and owner-only deletion.",
-    "seconds": 0.22
+    "seconds": 0.2
   },
   "attendance": {
     "status": "passed",
     "detail": "Homepage, tool pages, origin protection, synthetic attendance response and restricted diagnostics.",
-    "seconds": 0.17
+    "seconds": 0.09
   },
   "assistant": {
     "status": "passed",
     "detail": "Live calculation, contextual follow-up, college-information question, private history and clearing.",
-    "seconds": 60.69
+    "seconds": 32.83
   },
   "presentations": {
     "status": "passed",
@@ -37,6 +37,6 @@
         "aiUsed": true
       }
     ],
-    "seconds": 79.84
+    "seconds": 85.78
   }
 }

@@ -3786,7 +3786,8 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                 if (m["citation"].strip("[]") in scope if scope else own & set(concept_tokens(m["statement"])))
                 and not (coherent and not paragraph_repair.suits(heading, m["statement"]))
             ]
-            local.sort(key=lambda m: -len(own & set(concept_tokens(m["statement"]))))
+            local.sort(key=lambda m: (bool(coherent and paragraph_repair.procedural(m["statement"])),
+                                      -len(own & set(concept_tokens(m["statement"])))))
             request[key] = dict(
                 section=owner[key]["section"], paragraph=prose[key], addWords=max(8, words // len(chosen)),
                 sourceMaterial=paragraph_repair.with_terms(local[:8], sources, d.get("input", "")) if coherent else local[:8],
@@ -3800,6 +3801,16 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
         return plan
     result = copy.deepcopy(plan)
     pending, problem = dict(request), ""
+    spent = set()
+
+    def without_spent(row):
+        left = [m for m in row["sourceMaterial"] if m["statement"] not in spent]
+        row = dict(row, sourceMaterial=left)
+        if not left:
+            row["citations"] = ("none: write only uncited reasoning about this paragraph's own statements, "
+                                "with no [n] and no new names or facts")
+        return row
+
     for _ in range(2):
         payload = dict(
             title=plan.get("title"), topic=d.get("input", ""), blocks=pending,
@@ -3850,6 +3861,9 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                     _overlap(sentence, old) >= 0.6 for old in sentences(_prose(result)[key]) + good
                 ):
                     issue = "This repeats the paragraph: " + sentence[:160]
+                if coherent and row["sourceMaterial"] and citation_numbers(sentence, sources):
+                    # A statement already used, or one the writer could not restate, is not offered again.
+                    spent.add(max(row["sourceMaterial"], key=lambda m: _overlap(sentence, m["statement"]))["statement"])
                 if issue:
                     problems.append(f"{key}: {issue}")
                     continue
@@ -3884,6 +3898,8 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                 pending.pop(key)
         if not pending:
             break
+        if spent:
+            pending = {k: without_spent(row) for k, row in pending.items()}
         problem = "; ".join(problems)[:900] or "Add the remaining words."
     return result
 
@@ -4048,6 +4064,10 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
                     others = [k for k in _prose(candidate) if k not in prefer]
                     if prefer and others:
                         balanced = await balance_pages(candidate, d, call, needs, sources, analysis, protected, removed, others)
+                    if content_digest(balanced) == content_digest(candidate) and paragraph_repair.active(
+                            evidence.trusted(candidate.get("evidenceContract"))):
+                        balanced = await balance_pages(candidate, d, call, needs, sources, analysis, protected,
+                                                       removed, (), reasoning=True)
                 if content_digest(balanced) == content_digest(candidate):
                     raise
                 candidate = balanced

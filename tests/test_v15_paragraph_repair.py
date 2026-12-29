@@ -520,3 +520,16 @@ def test_allocation_prefers_findings_over_procedure():
     given = pr.allocate(pre, research)["a"]
     assert len(given) == 1 and given[0].startswith("Regular dredging")
     assert pr.dangling_reference(["Third, silt narrowed the channel."], 0)
+
+
+def test_balance_does_not_offer_a_failed_statement_again():
+    seen = []
+
+    async def call(prompt, payload):
+        seen.append([m["statement"] for m in payload["blocks"]["1.1"]["sourceMaterial"]])
+        return {"additions": {"1.1": COPIED}}
+
+    plan = plan_for("Cooperatives choose where mangrove seedlings go before the monsoon season begins.")
+    asyncio.run(review.balance_pages(plan, D, call, {1: 30}, sources(), None))
+    first = FIRST.split(". ")[0] + "."
+    assert first in seen[0] and first not in seen[1] and seen[1]

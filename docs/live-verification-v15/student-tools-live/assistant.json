@@ -2,13 +2,13 @@
   {
     "question": "Calculate the kinetic energy of a 4 kg object moving at 3 m/s. Show the formula and units.",
     "ok": true,
-    "reply": "### Calculation of Kinetic Energy\n\nTo find the kinetic energy of a moving object, we use the standard classical mechanics formula.\n\n### Formula\n$$\\text{KE} = \\frac{1}{2} m v^2$$\n\nWhere:\n* **$m$** = mass of the object in kilograms (kg)\n* **$v$** = velocity of the object in meters per second (m/s)\n* **$\\text{KE}$** = kinetic energy in Joules (J), where $1\\text{ J} = 1\\text{ kg}\\cdot\\text{m}^2/\\text{s}^2$\n\n---\n\n### Step-by-Step Solution\n\n1. **Given Data:**\n   * Mass, $m = 4\\text{ kg}$\n   * Velocity, $v = 3\\text{ m/s}$\n\n2. **Substitution:**\n   $$\\text{KE} = \\frac{1}{2} \\times 4\\text{ kg} \\times (3\\text{ m/s})^2$$\n\n3. **Calculation:**\n   $$\\text{KE} = \\frac{1}{2} \\times 4 \\times 9$$\n   $$\\text{KE} = 2 \\times 9 = 18\\text{ J}$$\n\n### Final Answer\nThe kinetic energy of the object is **$18\\text{ Joules (J)}$**.",
+    "reply": "### Given Data\n* **Mass (m)** = 4 kg\n* **Velocity (v)** = 3 m/s\n\n### Formula\nThe **kinetic energy (KE)** of an object in motion is given by:\n\n**KE = ½ × m × v²**\n\n### Step-by-Step Calculation\n1. **Substitute the given values** into the formula:\n   * KE = ½ × 4 kg × (3 m/s)²\n2. **Square the velocity**:\n   * (3 m/s)² = 9 m²/s²\n3. **Multiply the terms**:\n   * KE = 0.5 × 4 × 9 kg·m²/s²\n   * KE = 2 × 9 J\n   * **KE = 18 J**\n\n### Final Answer\nThe kinetic energy of the object is **18 Joules (J)**.\n\n*(Note: 1 Joule = 1 kg·m²/s²)*",
     "sources": [],
     "aiUsed": true,
     "contentType": "ai_generated",
     "verifiedCalculations": [
       {
-        "expression": "0.5 * 4 * (3^2)",
+        "expression": "0.5 * 4 * (3 ^ 2)",
         "result": "18"
       }
     ],
@@ -26,7 +26,7 @@
   {
     "question": "What happens to that energy if the speed of the same object doubles?",
     "ok": true,
-    "reply": "### Effect of Doubling Speed on Kinetic Energy\n\nKinetic energy (KE) depends on the square of the velocity ($v$):\n$$\\text{KE} = \\frac{1}{2} m v^2$$\n\nBecause velocity is squared, doubling the speed increases the kinetic energy by a factor of **$4$** ($2^2 = 4$).\n\n---\n\n### Mathematical Derivation\n\n1. **Initial State:**\n   * $v_1 = 3\\text{ m/s}$\n   * $\\text{KE}_1 = 18\\text{ J}$\n\n2. **New Velocity:**\n   * $v_2 = 2 \\times v_1 = 2 \\times 3 = 6\\text{ m/s}$\n\n3. **New Kinetic Energy:**\n   $$\\text{KE}_2 = \\frac{1}{2} m (v_2)^2 = \\frac{1}{2} m (2v_1)^2 = 4 \\times \\left(\\frac{1}{2} m v_1^2\\right) = 4 \\times \\text{KE}_1$$\n\n4. **Substitution:**\n   $$\\text{KE}_2 = \\frac{1}{2} \\times 4\\text{ kg} \\times (6\\text{ m/s})^2 = 2 \\times 36 = 72\\text{ J}$$\n   Alternatively:\n   $$\\text{KE}_2 = 4 \\times 18\\text{ J} = 72\\text{ J}$$\n\n### Conclusion\nWhen the speed doubles, the kinetic energy **quadruples** (increases by a factor of 4), becoming **$72\\text{ Joules (J)}$**.",
+    "reply": "### Impact of Doubling Speed on Kinetic Energy\n\nWhen the velocity (speed) of an object doubles while its mass remains constant, the kinetic energy increases by a factor of **four**. This is because kinetic energy is proportional to the **square of the velocity** (v²).\n\n### Updated Calculation\n*   **Original Mass (m):** 4 kg\n*   **New Velocity (v_new):** 2 × 3 m/s = 6 m/s\n\n**Step-by-Step:**\n1.  **Formula:** KE = ½ × m × v²\n2.  **Substitution:** KE = ½ × 4 kg × (6 m/s)²\n3.  **Calculation:** KE = 0.5 × 4 × 36\n4.  **Result:** **KE = 72 J**\n\n### Relationship Analysis\n| Velocity Change | Factor Change in KE | Calculation (Relative) |\n| :--- | :--- | :--- |\n| Original (v) | 1x (18 J) | 1² = 1 |\n| Doubled (2v) | 4x (72 J) | 2² = 4 |\n| Tripled (3v) | 9x (162 J) | 3² = 9 |\n\n**Conclusion:** If the speed doubles, the kinetic energy becomes **72 Joules**, which is exactly 4 times the original 18 Joules.",
     "sources": [],
     "aiUsed": true,
     "contentType": "ai_generated",
@@ -36,8 +36,8 @@
         "result": "72"
       },
       {
-        "expression": "4 * 18",
-        "result": "72"
+        "expression": "72 / 18",
+        "result": "4"
       }
     ],
     "preferences": {

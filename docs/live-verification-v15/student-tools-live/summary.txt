@@ -1,5 +1,5 @@
-﻿authentication passed 0.33
-notes passed 0.22
-attendance passed 0.17
-assistant passed 60.69
-presentations passed 79.84
+authentication passed 0.34
+notes passed 0.2
+attendance passed 0.09
+assistant passed 32.83
+presentations passed 85.78
