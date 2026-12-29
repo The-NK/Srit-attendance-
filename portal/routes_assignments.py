@@ -1490,8 +1490,9 @@ def _prune_render_jobs() -> None:
 class _QualityAuditError(ValueError):
     """Internal error carrying per-style audit failures so the bounded repair loop can inspect every sparse page."""
 
-    def __init__(self, failures: list[tuple[str, str]]) -> None:
+    def __init__(self, failures: list[tuple[str, str]], fills: Optional[dict[int, list[float]]] = None) -> None:
         self.failures = failures
+        self.fills = fills or {}
         st, err = failures[0]
         super().__init__(f"Quality check failed ({st}): {err}")
 
@@ -1573,7 +1574,11 @@ def _render_binaries_sync(
             for err in qa.get("errors") or ["Quality gate rejected the rendered PDF."]:
                 failures.append((st, err))
     if failures:
-        raise _QualityAuditError(failures)
+        fills: dict[int, list[float]] = {}
+        for qa in qa_by_style.values():
+            for page, pct in (qa.get("fill") or {}).items():
+                fills.setdefault(int(page), []).append(float(pct) / 100)
+        raise _QualityAuditError(failures, fills)
     primary_qa = qa_by_style.get(d["style"]) or next(iter(qa_by_style.values()))
     return binaries, primary_qa, qa_by_style, strict
 
@@ -1806,13 +1811,32 @@ async def _render_impl(
                         stale_issue = stale_analysis_issue(saved_plan["academicPlan"], saved_contract) or saved_plan_issue(
                             saved_plan["academicPlan"], d["input"],
                             saved_plan["academicPlan"].get("disciplines") or [],
-                        ) or screening_issue(saved_plan["academicPlan"]) or classification_issue(
-                            saved_plan["academicPlan"],
-                            saved_evidence.classify(
-                                d["input"], str(d.get("course") or ""), str(d.get("branch") or ""),
-                                str(d.get("notes") or ""),
-                            )[0],
+                        ) or screening_issue(saved_plan["academicPlan"])
+                        current_disciplines, current_basis = saved_evidence.classify(
+                            d["input"], str(d.get("course") or ""), str(d.get("branch") or ""),
+                            str(d.get("notes") or ""),
                         )
+                        if not stale_issue:
+                            stale_issue = classification_issue(saved_plan["academicPlan"], current_disciplines)
+                        if stale_issue and stale_issue == classification_issue(
+                            saved_plan["academicPlan"], current_disciplines,
+                        ):
+                            from .pdf_engine.academic_plan import drop_experimental_framing
+
+                            corrected = drop_experimental_framing(saved_plan, current_disciplines, current_basis)
+                            pending = job.get("independent-review-unresolved-v15")
+                            pending_plan = None
+                            if isinstance(pending, dict) and isinstance(pending.get("plan"), dict):
+                                pending_plan = drop_experimental_framing(
+                                    pending["plan"], current_disciplines, current_basis,
+                                )
+                            else:
+                                pending = None
+                            if corrected is not None and (pending is None or pending_plan is not None):
+                                job.put("validated_plan", corrected)
+                                if pending is not None:
+                                    job.put("independent-review-unresolved-v15", dict(pending, plan=pending_plan))
+                                stale_issue = ""
                         if stale_issue:
                             raise ValueError(stale_issue)
                         saved_code = saved_plan["academicPlan"].get("code")
@@ -2034,16 +2058,17 @@ async def _render_impl(
                     rendered[independent_review.content_digest(candidate)] = output
                     return candidate
                 except _QualityAuditError as exc:
-                    if layout_attempt == 2:
-                        raise ValueError(str(exc)) from exc
                     pages = []
                     for _, message in exc.failures:
                         match = _sparse_pat.search(message)
                         if not match:
                             raise ValueError(str(exc)) from exc
                         pages.append(int(match[1]))
-                    if not await repair_density_async(d["kind"], candidate, sorted(set(pages)), d["pages"]):
-                        raise ValueError(str(exc)) from exc
+                    # Reviewed content is lengthened only from its evidence, by the review step.
+                    raise independent_review.SparseLayout(str(exc), {
+                        pg: (min(exc.fills[pg]), max(exc.fills[pg])) if exc.fills.get(pg) else (0.75, 0.75)
+                        for pg in set(pages)
+                    }) from exc
                 except FieldOverflow:
                     raise
                 except ValueError as exc:
@@ -2061,7 +2086,7 @@ async def _render_impl(
             review_input = independent_review.review_input(plan, job)
             plan, academic_review = await asyncio.wait_for(
                 independent_review.enforce(
-                    review_input, d, provider_call, rerender=rerender_reviewed,
+                    review_input, d, provider_call, rerender=rerender_reviewed, grounded=True,
                 ),
                 timeout=600,
             )

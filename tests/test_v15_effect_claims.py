@@ -116,6 +116,28 @@ def test_a_sensitivity_claim_needs_a_declared_parameter():
     ) is None
 
 
+def test_a_second_listed_cause_is_not_treated_as_the_result():
+    solved = analysis_chain.solve(SPRING)
+    assert analysis_chain.unsupported_attribution(
+        "The choice of mount is determined by the applied force and the natural frequency.", solved,
+    ) is None
+    message = analysis_chain.unsupported_attribution(
+        "The static deflection is determined by the machine mass and the natural frequency.", solved,
+    )
+    assert message and "Static deflection" in message and "does not depend" in message
+
+
+def test_a_qualifier_on_a_declared_parameter_is_not_an_undeclared_one():
+    solved = analysis_chain.solve(SPRING)
+    assert analysis_chain.undeclared_parameter_claim(
+        "Variations in coil stiffness affect the static deflection.", solved,
+    ) is None
+    message = analysis_chain.undeclared_parameter_claim(
+        "Ride comfort is sensitive to variations in machine mass and spring friction.", solved,
+    )
+    assert message and "does not declare friction" in message
+
+
 def test_a_result_name_is_not_read_as_a_limit_input():
     chain = {
         "type": "chain",

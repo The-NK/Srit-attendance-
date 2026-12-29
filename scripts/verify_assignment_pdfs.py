@@ -232,6 +232,18 @@ def select_cases(parser, selected, live=False, custom=()):
     return names
 
 
+HUMANITIES_DEPARTMENTS = {
+    "History", "Sociology", "Political Science", "Economics", "English Literature", "Psychology", "Geography",
+}
+
+
+def custom_department(course):
+    """Give a humanities course its own department on the cover of a live verification report."""
+    if course not in HUMANITIES_DEPARTMENTS:
+        return {}
+    return dict(branchCode="CUSTOM", customBranch=course, customDepartment=f"Department of {course}")
+
+
 def verify(root, live, selected=None, custom=None):
     from main import app
     from portal.ai_provider import get_ai_provider_status
@@ -374,6 +386,8 @@ def verify(root, live, selected=None, custom=None):
                 }
                 if course in branches and "branchCode" not in extra:
                     extra["branchCode"] = branches[course]
+                elif (key in EXTRA_CASES or key in custom) and "branchCode" not in extra:
+                    extra.update(custom_department(course))
             did = _create_and_fill(
                 client,
                 kind,

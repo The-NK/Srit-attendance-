@@ -843,6 +843,67 @@ def classification_issue(plan, current):
     return ""
 
 
+def _without_protocol(text):
+    """Drop the clause of a planning sentence that adds an experimental protocol."""
+    from .evidence import PROTOCOL_WORDING
+
+    text = str(text or "")
+    if not PROTOCOL_WORDING.search(text):
+        return text
+    kept = []
+    for clause in re.split(
+        r"(?:,?\s+(?:paired with|combined with|alongside|together with|supplemented by|and)\s+|;\s*|,\s+)", text,
+    ):
+        if PROTOCOL_WORDING.search(clause):
+            break
+        kept.append(clause)
+    if not kept:
+        return ""
+    end = text.find(kept[-1]) + len(kept[-1])
+    return text[:end].rstrip(" ,;") + "."
+
+
+def drop_experimental_framing(report, current, basis="topic"):
+    """Correct a saved interpretive report that was wrongly planned as experimental work.
+
+    Returns the corrected report, or None when the saved plan cannot be kept. The retrieved
+    evidence and the written draft stay; review then replaces any protocol prose in the draft.
+    """
+    from . import evidence
+
+    plan = (report or {}).get("academicPlan")
+    contract = evidence.trusted((report or {}).get("evidenceContract"))
+    if not isinstance(plan, dict) or not contract or list(current or []) != ["interpretive"]:
+        return None
+    saved = list(plan.get("disciplines") or [])
+    if set(saved) != {"experimental", "interpretive"}:
+        return None
+    if plan.get("analysis") or plan.get("code") or contract.get("analysisSpec"):
+        return None
+    report = copy.deepcopy(report)
+    plan = report["academicPlan"]
+    plan["disciplines"] = ["interpretive"]
+    for field in ("objectives", "limitations"):
+        items = [item for item in plan.get(field) or [] if not evidence.PROTOCOL_WORDING.search(str(item))]
+        if items:
+            plan[field] = items
+    for field, fallback in (
+        ("method", "Interpretive synthesis of the retrieved sources, comparing their accounts and limits."),
+        ("researchQuestion", f"What do the retrieved sources establish about {contract.get('topic') or 'this subject'}?"),
+    ):
+        plan[field] = _without_protocol(plan.get(field)) or fallback
+    for section in plan.get("sections") or []:
+        if not isinstance(section, dict):
+            continue
+        section["objective"] = _without_protocol(section.get("objective")) or (
+            f"Address {section.get('heading') or 'this section'} from the retrieved sources."
+        )
+        if evidence.PROTOCOL_WORDING.search(str(section.get("example") or "")):
+            section["example"] = ""
+    report["evidenceContract"] = evidence.reclassify(contract, ["interpretive"], basis)
+    return report
+
+
 def stale_analysis_issue(plan, contract):
     """A saved plan must print the analysis exactly as the current solver writes its signed specification."""
     spec = (contract or {}).get("analysisSpec")

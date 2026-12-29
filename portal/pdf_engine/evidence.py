@@ -221,6 +221,27 @@ def classify(topic, course="", branch="", notes=""):
     return disciplines, basis
 
 
+_HUMANITIES_COURSE = re.compile(
+    r"\b(?:history|historical|historiography|humanities|sociology|anthropology|political science|"
+    r"public policy|literature|philosophy)\b",
+    re.I,
+)
+_EXPLICIT_EXPERIMENT = re.compile(
+    r"\b(?:experiment\w*|laborator\w*|lab|assays?|titration\w*|clinical trials?)\b", re.I,
+)
+
+# Wording that belongs to a proposed experimental protocol.
+PROTOCOL_WORDING = re.compile(
+    r"\b(?:experimental|monitoring|field[- ]monitoring|laboratory|testing)\s+(?:[\w-]+\s+){0,2}protocol\b"
+    r"|\bproposed\s+(?:[\w-]+\s+){0,2}(?:protocol|experiment)\b"
+    r"|\b(?:independent|dependent|controlled)\s+variables?\b"
+    r"|\b(?:structured\s+)?experimental\s+design\b|\brepeated trials\b|\btest plots\b"
+    r"|\b(?:proposes?|outlines?)\s+(?:a|an)\s+(?:[\w-]+\s+){0,3}protocol\b"
+    r"|\bpilot plot\b",
+    re.I,
+)
+
+
 def _classify(topic, course="", branch="", notes=""):
     """Classify from the subject first; course and department resolve unfamiliar titles."""
     topic = topic or ""
@@ -232,6 +253,14 @@ def _classify(topic, course="", branch="", notes=""):
         topic, re.I,
     )
     if framing and "interpretive" in scores:
+        return ["interpretive"], "topic"
+    # In a humanities course, a scientific subject named beside a historical or social one is the
+    # object of an interpretive study. Only an explicit experiment makes that study experimental.
+    if (
+        "experimental" in scores and "interpretive" in scores
+        and _HUMANITIES_COURSE.search(course or "")
+        and not _EXPLICIT_EXPERIMENT.search(topic)
+    ):
         return ["interpretive"], "topic"
     if scores:
         # Explicit experiments take priority over the underlying physical discipline.
@@ -367,6 +396,16 @@ def build_contract(d, sources=None, reading="", inferred=None):
         "sources": source_records(sources or [], reading, d.get("userRefs")),
         "standardEquations": standard_laws(topic),
     }
+
+
+def reclassify(contract, disciplines, basis):
+    """Reseal a trusted contract under corrected disciplines, keeping its retrieved evidence."""
+    requirements = {}
+    for name in disciplines:
+        requirements.update(DISCIPLINES[name]["requirements"])
+    if "interpretive" in disciplines and len(disciplines) > 1:
+        requirements["qualitative"] = "Keep interpretive arguments qualitative unless a documented quantity is necessary."
+    return seal(dict(contract, disciplines=list(disciplines), classification=basis, requirements=requirements))
 
 
 CLASSIFY_PROMPT = (

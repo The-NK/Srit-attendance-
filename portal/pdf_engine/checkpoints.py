@@ -139,7 +139,15 @@ def render(fn, d, plan, template):
     value = job.get(key)
     if isinstance(value, bytes) and value.startswith(b"%PDF"):
         return value
-    return job.put(key, fn(d, plan, template=template))
+    rendered = fn(d, plan, template=template)
+    with job.lock:
+        # Renders from another engine revision can never be reused, and every save rewrites them.
+        suffix = ":" + renderer_fingerprint()
+        renders = [k for k in job.data if k.startswith("render_pdf:")]
+        live = [k for k in renders if k.endswith(suffix)]
+        for old in [k for k in renders if not k.endswith(suffix)] + live[:max(0, len(live) - 23)]:
+            job.data.pop(old, None)
+    return job.put(key, rendered)
 
 
 class Drawing:

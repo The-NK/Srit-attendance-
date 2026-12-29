@@ -1448,9 +1448,15 @@ def undeclared_parameter_claim(sentence, result):
         word for word in re.findall(r"[a-z]{4,}", cause.casefold())
         if word not in {"effective", "building"}
     ]
-    if not cause_words or all(word in declared_words for word in cause_words):
+    # The last word of each coordinated phrase names the parameter; earlier words only qualify it.
+    heads = []
+    for part in re.split(r"\b(?:and|or)\b", cause, flags=re.I):
+        part_words = [word for word in re.findall(r"[a-z]{4,}", part.casefold()) if word in cause_words]
+        if part_words:
+            heads.append(part_words[-1])
+    if not heads or all(word in declared_words for word in heads):
         return None
-    missing = next(word for word in cause_words if word not in declared_words)
+    missing = next(word for word in heads if word not in declared_words)
     cause = missing
     return (
         f"The verified analysis does not declare {cause}, so the report cannot claim that changing "
@@ -1606,7 +1612,11 @@ def unsupported_attribution(sentence, result):
     if not inputs or not steps:
         return None
     causes = []
+    target_text = sentence
     for match in _ATTRIBUTION_CAUSE.finditer(sentence):
+        if match.group("cause3"):
+            # In "X is determined by A and B", B is a second cause. The result is named before the verb.
+            target_text = sentence[:match.start()]
         phrase = next((match.group(name) for name in ("cause1", "cause2", "cause3", "cause4", "cause5") if match.group(name)), "")
         # An "informs" clause can name every input that precedes the verb, including after "which".
         if match.group("cause5"):
@@ -1621,7 +1631,7 @@ def unsupported_attribution(sentence, result):
                 causes.append(row)
     if not causes:
         return None
-    targets = _rows_in_text(sentence, steps, "label")
+    targets = _rows_in_text(target_text, steps, "label")
     if not targets:
         return None
     for row in causes:
