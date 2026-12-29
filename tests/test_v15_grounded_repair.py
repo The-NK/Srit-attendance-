@@ -240,3 +240,27 @@ def test_corrected_draft_survives_a_layout_failure():
 def test_humanities_verification_case_gets_its_own_department():
     assert custom_department("Sociology")["customDepartment"] == "Department of Sociology"
     assert custom_department("Civil Engineering") == {}
+
+
+def test_a_cited_authors_purpose_is_not_this_reports_own():
+    src = {"1": {"passage": "This paper examines how harbour dues shaped the settlement of fishing villages."}}
+    assert review.borrowed_voice("This seminar report examines how harbour dues shaped the settlement of fishing villages [1].", src)
+    assert not review.borrowed_voice("Okoro argues that harbour dues shaped the settlement of fishing villages [1].", src)
+
+
+def test_figures_from_a_compiling_preprint_need_corroboration():
+    passage = "Harbour dues rose (HPA); 12,000 boats left the coast; catches fell (Coastal Board studies)."
+    src = {"1": {"url": "https://doi.org/10.5281/zenodo.1", "passage": passage}}
+    sentence = "Some 12,000 boats left the coast after dues rose [1]."
+    assert review.uncorroborated_preprint_figure(sentence, src)
+    assert not review.uncorroborated_preprint_figure("Boats left the coast after 1990 [1].", src)
+    src["2"] = {"url": "https://doi.org/10.1234/boats", "passage": "About 12,000 boats left."}
+    assert not review.uncorroborated_preprint_figure(sentence, src)
+
+
+def test_an_objective_resting_on_a_withdrawn_claim_is_retired():
+    src = {"1": {"passage": "Elevated chloride rates in the Molo district versus the basin average (Water laboratory studies)."}}
+    gone = ["Monitoring recorded elevated chloride rates in the Molo district [1]."]
+    aims = ["Trace construction.", "Examine chloride exposure in the Molo district."]
+    assert review.objectives_without(aims, gone, rail_plan(), src) == ["Trace construction."]
+    assert review.objectives_without(aims, [BAD], rail_plan(), src) == aims
