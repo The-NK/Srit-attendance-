@@ -152,7 +152,7 @@ def _get_openai_api_keys() -> list[str]:
 
 def all_provider_keys() -> list[str]:
     return _get_gemini_api_keys() + _get_openai_api_keys() + [
-        key for p in llm_providers.discover() for _, key in p.keys]
+        key for p in llm_providers.discover() for _, key in p.keys] + [key for _, key in llm_providers.pending()]
 
 
 def _get_max_concurrent() -> int:
@@ -293,6 +293,9 @@ def get_ai_provider_status() -> dict[str, Any]:
     elif not order and ("," in pref or llm_providers.canonical(pref) in extra):
         usable = {"gemini": has_gemini, "openai": has_openai, **dict.fromkeys(extra, True)}
         order = [p for p in dict.fromkeys(map(llm_providers.canonical, pref.split(","))) if usable.get(p)]
+    waiting = llm_providers.pending() if pref == "auto" else []
+    if waiting:
+        order.append(llm_providers.PENDING)
     active = order[0] if order else None
     backup = order[1] if len(order) > 1 else None
 
@@ -315,10 +318,12 @@ def get_ai_provider_status() -> dict[str, Any]:
             else (os.getenv("OPENAI_MODEL") or "gpt-4o-mini").strip()
             if active == "openai"
             else llm_providers.configured_model(extra[active]) if active in extra
+            else "auto" if active == llm_providers.PENDING
             else None
         ),
         "providers": order,
-        "providerKeyCounts": {name: len(p.keys) for name, p in extra.items()},
+        "providerKeyCounts": {**{name: len(p.keys) for name, p in extra.items()},
+                              **({llm_providers.PENDING: len(waiting)} if waiting else {})},
         "activeModel": active_model,
         "geminiCapacity": router.capacity(gemini_keys) if has_gemini else None,
     }
@@ -448,8 +453,18 @@ async def _call_gemini_resilient(
     return result
 
 
+async def _detect_providers(limit: float = 25.0) -> None:
+    try:
+        await asyncio.wait_for(llm_providers.detect(), limit)
+    except asyncio.TimeoutError:
+        logger.warning("AI provider detection is taking longer than expected")
+    except Exception as exc:
+        logger.warning("AI provider detection failed: %s", type(exc).__name__)
+
+
 async def refresh_models():
     while True:
+        await _detect_providers(120.0)
         keys = _get_gemini_api_keys()
         if keys:
             await router.discover(os.getenv("GEMINI_BASE_URL") or GEMINI_STUDIO_BASE, keys[0])
@@ -888,6 +903,11 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
 
 async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 60.0) -> dict[str, Any]:
     status = get_ai_provider_status()
+    if llm_providers.PENDING in (status.get("providers") or []):
+        began = time.monotonic()
+        await _detect_providers(max(1.0, min(20.0, timeout * 0.3)))
+        timeout = max(1.0, timeout - (time.monotonic() - began))
+        status = get_ai_provider_status()
     if not status["configured"]:
         raise AIProviderError(
             "AI provider API key is not configured on the server. Set GEMINI_API_KEY or OPENAI_API_KEY in environment variables. "
@@ -924,6 +944,10 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
             extra = {p.name: p for p in llm_providers.discover()} if status.get("providerKeyCounts") else {}
             if extra:
                 providers_order = [p for p in status["providers"] if p in extra or p in ("gemini", "openai")]
+                if not providers_order:
+                    last_error = AIProviderError(
+                        "The AI provider could not be reached. Your inputs are saved; please retry shortly.",
+                        "AI_HIGH_DEMAND", 503)
             deadline = time.monotonic() + total_budget
             for position, active_prov in enumerate(providers_order):
                 later = providers_order[position + 1:]

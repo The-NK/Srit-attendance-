@@ -9,8 +9,9 @@ from portal.pdf_engine import planner
 
 
 @pytest.fixture(autouse=True)
-def clean(monkeypatch):
+def clean(monkeypatch, tmp_path):
     monkeypatch.setenv("AI_PROVIDER", "auto")
+    monkeypatch.setattr(llm, "_cache_file", lambda: tmp_path / "found.json")
     for name in ("OPENAI_BASE_URL", "GEMINI_BASE_URL", "AI_CUSTOM_PROVIDERS"):
         monkeypatch.delenv(name, raising=False)
     llm.reset()
@@ -90,7 +91,7 @@ def test_generic_and_misfiled_keys(monkeypatch):
     assert ai._get_gemini_api_keys() == ["AIzaSynthetic3"]
     assert ai._get_openai_api_keys() == ["sk-proj-synthetic4"]
     assert {p.name for p in llm.discover()} == {"groq", "openrouter", "xai", "anthropic"}
-    assert "sk-ambiguous" not in ai.all_provider_keys()
+    assert [k for _, k in llm.pending()] == ["sk-ambiguous"]
 
 
 def test_custom_providers(monkeypatch, upstream):
@@ -99,8 +100,10 @@ def test_custom_providers(monkeypatch, upstream):
            "ACME_KEY": "k3", "ACME_BASE_URL": "https://acme.example.org/v1",
            "STRIPE_KEY": "k4", "STRIPE_BASE_URL": "https://pay.example.org/openai/v1",
            "CUSTOM_AI_API_KEY": "k5", "CUSTOM_AI_BASE_URL": "http://insecure.example.org/v1"}
-    assert [p.name for p in llm.discover(env)] == ["ap", "my_llm"]
-    assert "acme" in [p.name for p in llm.discover({**env, "AI_CUSTOM_PROVIDERS": "acme"})]
+    assert [p.name for p in llm.discover(env)] == ["acme", "ap", "my_llm"]
+    other = {"ACME_KEY": "k", "ACME_BASE_URL": "https://acme.example.org/api"}
+    assert not llm.discover(other)
+    assert [p.name for p in llm.discover({**other, "AI_CUSTOM_PROVIDERS": "acme"})] == ["acme"]
     assert [p.name for p in llm.discover({"AI_API_KEY": "k", "AI_BASE_URL": "https://x.example.org/v1"})] == ["ai"]
     monkeypatch.setenv("AP_KEY", "k1")
     monkeypatch.setenv("AP_BASE_URL", "https://ai.example.org/v1/chat/completions")
@@ -192,3 +195,49 @@ def test_planner_retries_backup_when_gemini_is_out(monkeypatch):
     monkeypatch.setattr(planner, "_call_llm_json", fake)
     monkeypatch.setattr(planner.asyncio, "sleep", no_sleep)
     assert asyncio.run(planner._provider_call("x", {})) == {"ok": True}
+
+
+def test_unknown_keys_are_detected(monkeypatch, upstream, tmp_path):
+    deepseek, mistral = "sk-" + "a" * 32, "M" * 32
+    monkeypatch.setenv("AI_API_KEYS", f"{deepseek}\n{mistral} {'Z' * 30}")
+    assert ai.get_ai_provider_status()["providers"] == [llm.PENDING]
+    owners = {"api.deepseek.com": deepseek, "api.mistral.ai": mistral}
+
+    def handler(req, body):
+        if req.headers.get("authorization") != f"Bearer {owners.get(req.url.host)}":
+            return httpx.Response(401)
+        return httpx.Response(200, json={"data": []}) if req.method == "GET" else answer(req)
+
+    upstream["handler"] = handler
+    assert call() == {"ok": True}
+    assert ai.get_ai_provider_status()["providers"] == ["deepseek", "mistral"]
+    saved = (tmp_path / "found.json").read_text()
+    assert deepseek not in saved and "deepseek" in saved
+    llm.reset()
+    assert [p.name for p in llm.discover()] == ["deepseek", "mistral"]
+
+
+def test_inline_entries_and_other_names():
+    stray = "gsk_" + "s" * 30
+    env = {"API_KEYS": "deepseek:k1,k2|https://gw.example.org/v1|house,k3@https://gw.example.org/v1,sk_live_abc",
+           "MY_KEY": stray, "MAPS_API_KEY": "AIza" + "m" * 30, "CHAT_API_KEY": "cohere:k4"}
+    found = {p.name: p for p in llm.discover(env)}
+    assert set(found) == {"deepseek", "groq", "cohere", "custom_gw_example_org"}
+    custom = found["custom_gw_example_org"]
+    assert [k for _, k in custom.keys] == ["k2", "k3"] and custom.models == ("house",)
+    assert not llm.pending(env)
+
+
+def test_detection_can_be_skipped(monkeypatch):
+    assert [p.name for p in llm.discover({"AI_API_KEY": "k", "AI_PROVIDER": "mistral"})] == ["mistral"]
+    assert not llm.pending({"AI_API_KEY": "k", "AI_AUTO_DETECT": "0"})
+    monkeypatch.setenv("GEMINI_API_KEY", "sk-" + "b" * 32)
+    assert ai._get_gemini_api_keys() == [] and len(llm.pending()) == 1
+
+
+def test_unrecognised_key(monkeypatch, upstream):
+    monkeypatch.setenv("AI_API_KEY", "sk-" + "c" * 32)
+    upstream["handler"] = lambda req, body: httpx.Response(401)
+    with pytest.raises(ai.AIProviderError) as err:
+        call()
+    assert err.value.code == "AI_KEY_MISSING"
