@@ -242,6 +242,25 @@ def _quote_ignore(source=None, topic=""):
     return ignore
 
 
+def _unsupported_coordination(claim, quote):
+    """A three-part list is unsupported when two of its item heads are absent from the quote."""
+    text = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", " ", str(claim or ""))
+    match = re.search(
+        r"([^,]{1,70}),\s+([^,]{1,70}),\s+and\s+([^,.;]{1,70})",
+        text,
+        flags=re.I,
+    )
+    if not match:
+        return False
+    quote_tokens = set(concept_tokens(quote))
+    missing = 0
+    for group in match.groups():
+        tokens = [token for token in concept_tokens(group) if len(token) >= 5 and not token.isdigit()]
+        if tokens and tokens[-1] not in quote_tokens:
+            missing += 1
+    return missing >= 2
+
+
 def _single_quote_supports(claim, quote, source=None, topic=""):
     """Whether a quote supports a claim that is judged as one citation."""
     ignore = _quote_ignore(source, topic)
@@ -266,8 +285,12 @@ def _single_quote_supports(claim, quote, source=None, topic=""):
     if len(long_tokens) >= 3:
         quote_tokens = set(concept_tokens(quote))
         covered = sum(1 for token in long_tokens if token in quote_tokens)
-        if covered < 2 or covered / len(long_tokens) < 0.5:
+        # Three distinctive terms can support a paraphrased claim. Two shared terms
+        # still need to cover half of the claim.
+        if covered < 2 or (covered < 3 and covered / len(long_tokens) < 0.5):
             return False
+    if _unsupported_coordination(claim, quote):
+        return False
     claim_numbers = _measurement_tokens(claim)
     if claim_numbers and not all(
         re.search(rf"(?<![\d.]){re.escape(token)}(?![\d])", str(quote or ""))
