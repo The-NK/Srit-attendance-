@@ -2,6 +2,21 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 47 — Wave 1A (5/5) complete, cumulative 10/48 accepted w/ caveats, and M44–M46 general fixes (2026-12-30 10:10 UTC)
+
+**Wave 1A COMPLETE (5/5 exported, audited across Modern/Classic/Original, independently math/fact-verified, visually inspected): `tidal_r2`, `truss_r3`, `lichen_r3`, `printing_r3`, `bloom_r6`. Cumulative release progress: `10/48` accepted with honest minor caveats (`0/48` strict unqualified 10/10), `38/48` remaining (Wave 1B: 5, Benchmark: 21, Metamorphic: 5, Holdout: 7).** `main` (`e6d789c`) and production remain untouched.
+
+### General engine fixes committed & pushed on `cursor/quote-support-fixtures-1b4e`
+
+1. **Milestone 44 (`b8b47e9`) — `portal/pdf_engine/planner.py`**: extracted shared comma-aware `_norm_tokens()` regex (`[-+]?\d+(?:,\d{3})*(?:\.\d+)?`, stripping commas on non-citation tokens) for both Case 1 and Case 2 inside `repair_length_async()`, and added `(do not exceed N words)` to Case 2 prompt (+1 regression test in `tests/test_v16_diamond_fixes.py`).
+2. **Milestone 45 (`daa370c`) — `portal/pdf_engine/semantic_v9.py` & `portal/pdf_engine/paragraph_repair.py`**: `performance_claim_issues()` now preserves table row citations and verifies cited quantities against the trusted signed `researchLedger` when `provenance.py` strips redundant model-supplied `basis=="cited"` records; `MEANING_REWRITE_PROMPT` overrides `"Change as little as needed"` under `renew`/`rebuild`; `fresh_material()` filters out restated statements unless sole uncovered `must` fallback and sorts non-restating candidates first (+2 regression tests; `148/148` targeted pytest passed). Cleared `printing` repetition loop and `bloom` `15%` false semantic rejection on first live retry.
+3. **Milestone 46 (`2df1981`) — `portal/pdf_engine/quality_gate.py`**: `audit_pdf_bytes()` strips planned code blocks *before* URL/email scrubbing so code literals (e.g., `"http://test.com"`) do not break stripping and expose Python `**` to prose markup checks (+1 regression test; `44/44` targeted pytest passed). Cleared `bloom_r5` false positive on `bloom_r6`.
+
+- Expected pytest baseline after M44–M46: **`1,402`** (`1,398` M43 + `4` new tests in `tests/test_v16_diamond_fixes.py`; full suite to run at final release gate).
+- Artifacts under `/tmp/srit-v15/wave1a/`: `tidal_r2` (12p, `20/20`, 0 findings), `truss_r3` (17p, `20/20`, 1 minor), `lichen_r3` (6p, `10/10`, 0 findings), `printing_r3` (10p, `8/8`, 1 minor), `bloom_r6` (6p, `10/10`, 1 minor). See `docs/live-verification-v15/scorecards-final.md` for SHA-256 prefixes, per-style fills, and honest caveats.
+- Active daily pauses on `gemini-3-flash-preview` after `bloom_r6`: **`12/58`** (`46/58` fresh free-tier keys remaining; `SRIT_ALLOW_PAID_PROVIDERS=0 SRIT_REQUIRE_CAPABLE_MODELS=1`).
+- **Next:** Wave 1B (`dijkstra`, `bayes`, `enzyme`, `salt`, `heat` from `docs/live-verification-v15/custom.json`).
+
 ## Milestone 43 — 5/5 pilot gate PASSED, post-reset model inventory, and 2 general engine fixes (2026-12-30 08:58 UTC)
 
 **Pilot Gate PASSED: 5/5 pilot cases exported, audited across Modern/Classic/Original, independently verified, and accepted with honest minor caveats (`0/48` strict unqualified 10/10; `43/48` remaining cases ready for Wave 1A).** `main` (`e6d789c`) and production remain untouched. Base commit: `60ba1c34fde510c56db89c43a22b372bbe2593e5`.
