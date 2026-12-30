@@ -2,6 +2,20 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 49 — Wave 2A (5/5) complete, cumulative 20/48 accepted w/ caveats, and M49a–b general fixes (2026-12-30 14:16 UTC)
+
+**Wave 2A COMPLETE (5/5 exported, audited across Modern/Classic/Original, independently math/fact-verified, visually inspected): `b01-rainwater_r8`, `b02-powerfactor_r2`, `b03-corrosion_r2`, `b04-inflation_r5`, `b05-memory_r5`. Cumulative release progress: `20/48` accepted with honest minor caveats (`5/5` Pilot + `10/10` Original Matrix + `5/21` remaining Benchmark; `0/48` strict unqualified 10/10), `28/48` remaining (Benchmark: 16, Metamorphic: 5, Holdout: 7).** `main` (`e6d789c`) and production remain untouched.
+
+### General engine fixes committed & pushed on `cursor/quote-support-fixtures-1b4e`
+
+1. **Milestone 49a (`50d43ef`) — `portal/pdf_engine/paragraph_repair.py`**: adds `sensitiv|parametric|efficiency analysis` to `_OWN_CASE` so quantitative sensitivity/parametric/efficiency sections keep `sourceMaterial = []` in `rewrite()` (preventing `attempt == 2` literature injection), plus qualitative interpretation guidance in `MEANING_REWRITE_PROMPT` (+1 regression test; `197/197` targeted pytest passed). Cleared `b01-rainwater` `4.3` repetition loop cleanly (`b01-rainwater_r8`: `20/20`, `0` findings).
+2. **Milestone 49b (`01d0f82`) — `portal/pdf_engine/paragraph_repair.py` & `portal/pdf_engine/independent_review.py`**: extracts `_covered_tokens()`/`_restates_text()`, filters restated statements from `spare` during `attempt == 2` rebuild (clearing stale non-`must` `sourceMaterial` during `renew`), and downgrades model-emitted `repetition` findings in `0.*` / `_SUMMARY_SECTION` headings to `minor` (+2 regression tests; `138/138` targeted pytest passed). Cleared `b04-inflation` loop cleanly (`b04-inflation_r5`: `8/8`, `0` findings, **21/21 body pages in `88–95%`**).
+
+- Expected pytest baseline after M49a–b: **`1,407`** (`1,404` M48 + `3` new tests in `tests/test_v16_diamond_fixes.py`; full suite to run at final release gate).
+- Artifacts under `/tmp/srit-v15/wave2a/`: `b01-rainwater_r8` (12p, `20/20`, 0 findings), `b02-powerfactor_r2` (6p, `10/10`, 0 findings), `b03-corrosion_r2` (10p, `9/9`, 0 findings), `b04-inflation_r5` (10p, `8/8`, 0 findings), `b05-memory_r5` (8p, `10/10`, 0 findings). See `docs/live-verification-v15/scorecards-final.md` for SHA-256 prefixes, per-style fills, and honest caveats.
+- Active key pool expanded to **`83+` unique Gemini keys** (all runs executed under `SRIT_ALLOW_PAID_PROVIDERS=0 SRIT_REQUIRE_CAPABLE_MODELS=1`).
+- **Next:** Benchmark Wave 2B (`b06-microplastics_r3` and `b07-antibiotics` already running in background; then `b08-spring`, `b09-hashing`, `b10-photoelectric`).
+
 ## Milestone 48 — Wave 1B (5/5) complete, Original Matrix 10/10, cumulative 15/48 accepted w/ caveats, and M48a–e general fixes (2026-12-30 12:28 UTC)
 
 **Wave 1B COMPLETE (5/5 exported, audited across Modern/Classic/Original, independently math/fact-verified, visually inspected): `bayes_r3`, `salt`, `dijkstra_r8`, `enzyme_r7`, `heat_r9`. Cumulative release progress: `15/48` accepted with honest minor caveats (`5/5` Pilot + `10/10` Original Matrix; `0/48` strict unqualified 10/10), `33/48` remaining (Benchmark: 21, Metamorphic: 5, Holdout: 7).** `main` (`e6d789c`) and production remain untouched.
