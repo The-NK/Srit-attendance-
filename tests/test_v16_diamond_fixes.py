@@ -950,6 +950,7 @@ def test_fresh_material_excludes_restated_statements_during_renewal():
         "If no offered statement in sourceMaterial genuinely supports sectionDuty, omit citations"
         in pr.MEANING_REWRITE_PROMPT
     )
+    assert "When mustCite requires keeping a thin or general source statement" in pr.MEANING_REWRITE_PROMPT
 
 
 def test_audit_strips_code_block_containing_url_before_markup_scan(monkeypatch):

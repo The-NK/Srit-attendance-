@@ -114,6 +114,7 @@ Ignore "Change as little as needed" under "renew" or "rebuild": discard the repe
 When sectionDuty is given, the whole paragraph serves it under every strategy. Ignore offered statements that
 do not serve it.
 If no offered statement in sourceMaterial genuinely supports sectionDuty, omit citations rather than stretching a background sentence into a benefit or limitation, and reason concretely from standard textbook principles and verifiedResults.
+When mustCite requires keeping a thin or general source statement, anchor that single sentence cleanly and devote the rest of the paragraph to concrete domain mechanics, design trade-offs, or verifiedResults interpretations rather than vague filler.
 A cited sentence states one fact. Split a compound claim so that each cited sentence rests on one statement.
 An official statistic names its country or region in the same sentence."""
 
