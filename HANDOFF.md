@@ -2,6 +2,68 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 51b — SAFE PAUSE CHECKPOINT (32/48 accepted w/ caveats, 16/48 remaining; 2026-12-30 17:38 UTC)
+
+**STATUS: PAUSED SAFELY BY USER REQUEST.** All live API requests, background workers, and scheduled retries are stopped (`NO_LIVE_WORKERS_CONFIRMED`; `task-6336` cancelled and child processes terminated). PR #3 (`cursor/quote-support-fixtures-1b4e`) is pushed cleanly; `origin/main` (`e6d789c`) and production remain untouched. **Do NOT merge, deploy, overwrite checkpoints, or lower quality gates.**
+
+### Exact progress snapshot (`32/48` accepted w/ honest minor caveats; `0/48` strict unqualified `10/10`)
+
+- **Pilot (`5/5` complete):** `h01-base-isolation` (`run155`), `b15-webster` (`run157`), `b12-narayan` (`run159b`), `h03-green-revolution` (`run161c`), `h07-rc-beam` (`run165c`).
+- **Original Matrix (`10/10` COMPLETE — Waves 1A–1B):** `tidal_r2`, `truss_r3`, `lichen_r3`, `printing_r3`, `bloom_r6`, `bayes_r3`, `salt`, `dijkstra_r8`, `enzyme_r7`, `heat_r9`.
+- **Benchmark (`19/23` complete total — `b12`, `b15` in Pilot + Wave 2A–2C `15` + Wave 2D `2`):**
+  - Wave 2A (`5/5`): `b01-rainwater_r8`, `b02-powerfactor_r2`, `b03-corrosion_r2`, `b04-inflation_r5`, `b05-memory_r5`.
+  - Wave 2B (`5/5`): `b06-microplastics_r5`, `b07-antibiotics_r6`, `b08-spring_r3`, `b09-hashing_r7`, `b10-photoelectric_r7`.
+  - Wave 2C (`5/5`): `b11-irrigation_r2`, `b13-tunnelling_r3`, `b14-rooftop-solar_r2`, `b16-overfitting`, `b17-crispr_r4`.
+  - **Wave 2D (`2/6` newly finalized & audited offline in this pause milestone):**
+    - **`b18-rcfilter_r5`** (`/tmp/srit-v15/wave2d/b18-rcfilter_r5/`, 12p ECE Mini Project, `36/36p` inspected): `20/20` sections, `0` findings, `0` errors, `b85=0/0/0`, SHA-256 `595eb9cdf9fc` (M) / `af8999a3e492` (C) / `9974d392fa8d` (O), exact RC math & 4 DOI refs (`Açar` intact).
+    - **`b19-eoq_r3`** (`/tmp/srit-v15/wave2d/b19-eoq_r3/`, 7p Case Study, `21/21p` inspected; completed `EXIT=0` in `518.2 s` just before stop, audited offline with zero extra API calls): `10/10` sections, `0` findings, `0` errors, `b85=0/0/1` (Original p.4 `84.88%`), SHA-256 `789ec87c79c4` (M) / `0e3b952521b2` (C) / `a097e154cb5e` (O), exact EOQ math & 3 DOI refs, DOCX clean.
+  - See `docs/live-verification-v15/scorecards-final.md` for full per-style metrics, fills, and honest caveats.
+- **Unseen Holdout (`3/10` in Pilot, `7` remaining)** | **Metamorphic (`0/5`, `5` remaining)**
+
+### Exact remaining cases (`16/48`)
+
+- **Wave 2D Benchmark (`4` remaining):** `b20-monsoon` (**paused cleanly at `82` checkpoint outputs**, `/tmp/srit-v15/checkpoints/b20-monsoon.json`, `2,496,356` bytes — NOT accepted), `b21-newton` (18p), `b22-refrigeration` (24p), `b23-privacy` (9/10p).
+- **Wave 3 Metamorphic (`5` remaining):** `m01-photo-paraphrase`, `m02-photo-numeric`, `m03-eoq-type`, `m04-eoq-pages`, `m05-eoq-paraphrase`.
+- **Wave 4 Holdout (`7` remaining):** `h02-huffman`, `h04-osmosis`, `h05-pendulum`, `h06-consensus`, `h08-nudges`, `h09-resistors`, `h10-bhakti`.
+
+### Preserved runtime state & key/model availability snapshot (`2026-12-30 17:38 UTC`, zero secrets printed)
+
+- **Signing secret:** `/tmp/srit-v15/verification-session-secret` verified present (`mode=0o600`, `64` bytes — **never print, commit, or overwrite**).
+- **Signed checkpoints:** `/tmp/srit-v15/checkpoints/` contains **`35/35` valid JSON files** (`0` corrupt), including `b18-rcfilter.json` (`158` outputs, `4,180,143` B), `b19-eoq.json` (`88` outputs, `3,984,899` B), and `b20-monsoon.json` (`82` outputs, `2,496,356` B). Committed `docs/live-verification-v15/checkpoints/` and `milestone39/checkpoints/` remain untouched.
+- **Exports & helpers:** `/tmp/srit-v15/{wave1a,wave1b,wave2a,wave2b,wave2c,wave2d}/`, `/tmp/srit-v15/run155`..`run165c`, `/tmp/srit-v15/daily-pauses.json`, `/tmp/srit-v15/custom.json`, `/tmp/srit-v15/inspect_case.py`. Note: untracked `data/backups/portal-before-v2-1798645908001301696.db` was left untouched and uncommitted.
+- **Configured providers:** **`83` unique Gemini keys** (`0` keys for OpenAI, Claude, Grok, Groq, DeepSeek, Mistral, OpenRouter). Paid usage remains disabled (`SRIT_ALLOW_PAID_PROVIDERS=0`).
+- **Gemini daily quota snapshot (`/tmp/srit-v15/daily-pauses.json`, out of `83` keys):**
+  - `gemini-3-flash-preview`: `83/83` paused (`0/83` fresh)
+  - `gemini-helium`: `49/83` paused (`34/83` fresh)
+  - `gemini-3.8-flash`: `13/83` paused (`70/83` fresh)
+  - `gemini-3.5-flash`: `18/83` paused (`65/83` fresh)
+  - `gemini-2.5-flash`: `404` unavailable to new users (do not rely on it)
+
+### Pending minor polish & Final Certification Gate (deferred until after `48/48`)
+
+- Expected pytest baseline: **`1,410`** (`1,407` M49 + `3` new tests in M50a–c `tests/test_v16_diamond_fixes.py`); full `pytest` + `unittest` (`164/164`) + `14/14` offline PDF/DOCX + `11/11` frontend + `5/5` live student tools + CI + secret scan are scheduled for the Final Certification Gate at `48/48`.
+- Known minor caveats (non-blocking): `portal/pdf_engine/analysis_chain.py:865` still emits generic `"(such as nm or eV)"` on non-physics SI-substitution reports (`b11-irrigation` 1 minor finding); unrounded `π` display (`3.141592653589793`) in `b08-spring` and `b18-rcfilter`; standalone `audit.py` flags Python `**` exponentiation in `bloom_r6` (fixed in `quality_gate.py` M46).
+
+### Exact resume instructions (from `/home/antigravity/Srit-attendance-` on `cursor/quote-support-fixtures-1b4e`)
+
+1. Confirm signing secret & checkpoint integrity (do NOT print secret value):
+   `stat -c '%a %s' /tmp/srit-v15/verification-session-secret` (expect `600 64`).
+2. Resume `b20-monsoon` first (reuses all `82` saved outputs; **always copy `/tmp/srit-v15/custom.json` into `<run_dir>/custom.json`** before running custom case IDs):
+   ```bash
+   mkdir -p /tmp/srit-v15/wave2d/b20-monsoon_r4
+   cp /tmp/srit-v15/custom.json /tmp/srit-v15/wave2d/b20-monsoon_r4/custom.json
+   timeout 540 env SRIT_ALLOW_PAID_PROVIDERS=0 SRIT_REQUIRE_CAPABLE_MODELS=1 \
+     /tmp/srit_venv/bin/python3 docs/live-verification-v15/runner/run.py \
+     /home/antigravity/Srit-attendance- /tmp/srit-v15/wave2d/b20-monsoon_r4 b20-monsoon
+   ```
+3. Audit & render contact sheets offline (do NOT redirect `audit.py` stdout):
+   ```bash
+   /tmp/srit_venv/bin/python3 docs/live-verification-v15/runner/audit.py /tmp/srit-v15/wave2d/b20-monsoon_r4 b20-monsoon
+   /tmp/srit_venv/bin/python3 /tmp/srit-v15/inspect_case.py /tmp/srit-v15/wave2d/b20-monsoon_r4 b20-monsoon
+   ```
+4. Proceed through remaining Wave 2D (`b21-newton`, `b22-refrigeration`, `b23-privacy`), Wave 3 (`m01`–`m05`), Wave 4 (`h02`, `h04`, `h05`, `h06`, `h08`, `h09`, `h10`), then run the Final Certification Gate (full regression, student tools, CI, secret scan).
+- Base commit before this pause docs commit: `b3d9d81` (Milestone 51).
+
 ## Milestone 51 — Wave 2C (5/5) complete, cumulative 30/48 accepted w/ caveats (2026-12-30 17:10 UTC)
 
 **Wave 2C COMPLETE (5/5 exported, audited across Modern/Classic/Original, independently math/code/fact-verified, visually inspected): `b11-irrigation_r2`, `b13-tunnelling_r3`, `b14-rooftop-solar_r2`, `b16-overfitting`, `b17-crispr_r4`. Cumulative release progress: `30/48` accepted with honest minor caveats (`5/5` Pilot + `10/10` Original Matrix + `15/21` remaining Benchmark; `0/48` strict unqualified 10/10), `18/48` remaining (Benchmark: 6, Metamorphic: 5, Holdout: 7).** `main` (`e6d789c`) and production remain untouched.

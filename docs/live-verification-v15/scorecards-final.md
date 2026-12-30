@@ -148,6 +148,26 @@ From clean `audit.py` runs across Modern, SRIT Classic, and SRIT Original (`/tmp
 | `b16-overfitting` (`b16-overfitting`, 6p, 18/18p inspected) | `a24a300f7e37` / `25ae2fe8dbf4` / `bf3b4a7680c5` | Accepted with minor caveats | **0 audit findings (`10/10` sections; first-try pass).** `M:93.45–96.07%` (`3/4`), `C:92.76–97.26%` (`2/4`), `O:91.43–96.85%` (`2/4`), `b85=0/0/0`. Python `kfold_splits`/`mean_cv_score` snippet executes cleanly (`CODE=PASS`), exact runtime math (`nTrainK=400`, `tKfold=2.5 s`, `tRepK=25 s`, `tLoocv=250 s`, `ratio=100`), 3 authentic refs (`OpenStax`, `Frontiers in AI 2026`, `AJTAS 2024`). Caveats: `Fig 1` legend `"Data"`/`"Flow"`/`"Relation"`; `"Dr."` prefix on `[1]` and omitted first names on `[2]`/`[3]`; slightly dense `96–97%` fill on p.3. |
 | `b17-crispr` (`b17-crispr_r4`, 10p, 30/30p inspected) | `990f295bceff` / `9db78abe2bd7` / `c682b42b2d1b` | Accepted with minor caveats | **0 audit findings (`8/8` sections).** `M:87.96–92.81%` (`6/7`), `C:87.36–93.66%` (`5/7`), `O:86.02–96.95%` (`4/7`), `b85=0/0/0`, 5 authentic DOI refs (incl. `Zhou & Yao 2023`, `Al Shakaki 2022`). Caveats: p.9 synthetic oral-history seminar attachment; `[2]` Crossref metadata author `"ijar et al."` & ALL CAPS title; omitted first names on `[1]`/`[3]`–`[5]`; 1 figure in 10p Seminar. |
 
+## Wave 2D (Benchmark 18–23) — Paused safely (2/6 complete, 32/48 cumulative accepted w/ caveats; Milestone 51b, 2026-12-30)
+
+### Automated scores
+
+From clean `audit.py` runs across Modern, SRIT Classic, and SRIT Original (`/tmp/srit-v15/wave2d/<run>/audit.json`; zero audit errors, zero unembedded fonts, zero missing DOCX paragraphs, zero ASCII `<=`/`>=` or replacement/tofu glyphs in DOCX on both completed exports).
+
+| Case | Run | Pages | Pres. | Typo. | Pages | Diag. | Num. | Depth | Refs | Min fill (Modern) | In 88–95% (Modern) | Below 85% (M/C/O) | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| b18-rcfilter | b18-rcfilter_r5 | 12 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.5 | 9.5 | 91.09% | 4/5 | 0 / 0 / 0 | accepted w/ caveats |
+| b19-eoq | b19-eoq_r3 | 7 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.5 | 9.3 | 86.79% | 3/5 | 0 / 0 / 1 | accepted w/ caveats |
+| b20-monsoon | b20-monsoon_r3 (paused) | — | — | — | — | — | — | — | — | — | — | — | paused (`82` checkpoint outputs saved, NOT accepted) |
+
+### Independent assessment (Wave 2D partial: 2/6 accepted with honest minor caveats; cumulative 32/48 accepted w/ caveats, 0/48 strict unqualified 10/10; 16/48 remaining)
+
+| Case | SHA-256 (M / C / O) | Verdict | Key verified strengths & honest caveats |
+| --- | --- | --- | --- |
+| `b18-rcfilter` (`b18-rcfilter_r5`, 12p, 36/36p inspected) | `595eb9cdf9fc` / `af8999a3e492` / `9974d392fa8d` | Accepted with minor caveats | **0 audit findings (`20/20` sections; `371.96 s`).** `M:91.09–95.90%` (`4/5`), `C:91.96–96.27%` (`4/5`), `O:90.63–98.37%` (`3/5`), `b85=0/0/0`. Exact RC filter math (`τ=0.001 s`, `fc=159.15 Hz` [`159.1549`], `|H(1 kHz)|=0.15718` [`0.157177`], `attDB=16.072 dB` [`16.0722`], `R/C +10% → -9.1%`), 4 authentic DOI refs (`Açar` diacritic intact in DOCX/PDF). Caveats: unrounded `π` (`3.141592653589793`) in Table 2 & `4.2`; `Table 1` under Abstract p.6; generic `Fig 3` `"Flow"` legend; omitted first names on `[2]`/`[3]`; Original p.11 at `98.37%`. |
+| `b19-eoq` (`b19-eoq_r3`, 7p, 21/21p inspected) | `789ec87c79c4` / `0e3b952521b2` / `a097e154cb5e` | Accepted with minor caveats | **0 audit findings (`10/10` sections; completed `EXIT=0` in `518.2 s` before pause stop).** `M:86.79–95.79%` (`3/5`), `C:86.22–96.88%` (`3/5`), `O:84.88–95.54%` (`3/5`, `b85=0/0/1`). Exact EOQ math (`D=12000/yr`, `S=500 INR`, `H=20 INR/(unit·yr)`: `Qopt=774.6` [`774.5967`], `Norders=15.492 / yr` [`15.4919`], `Corder=7746 INR/yr` [`7745.97`], `Chold=7746 INR/yr` [`7745.97`], `Ctotal=15492 INR/yr` [`15491.93`], `S/D +10% → +4.9%` [`+4.8809%`]), 3 authentic DOI refs (`Teunter, Zied Babai, Syntetos 2025`, `Raju 2022`, `Erlenkotter 1990`), DOCX clean (`le/ge/fffd/box=0`). Caveats: Original p.4 at `84.88%`; generic `Fig 1` `"Data"`/`"Flow"` legend; `[1]`–`[3]` omit author first names in Crossref metadata; concise 1-sentence `7.1 Results`. |
+| `b20-monsoon` (`b20-monsoon_r3`, stopped cleanly) | — | **Paused (not accepted)** | Cancelled cleanly per user pause request (`NO_LIVE_WORKERS_CONFIRMED`). Valid signed checkpoint saved at `/tmp/srit-v15/checkpoints/b20-monsoon.json` (`82` outputs, `2,496,356` bytes; resumed from `50` checkpoints and saved `32` new outputs before stop). Resume as `b20-monsoon_r4` before `b21-newton`, `b22-refrigeration`, `b23-privacy`. |
+
 ## Milestone 39 — recovery pilot (2026-12-29)
 
 ### Automated scores
