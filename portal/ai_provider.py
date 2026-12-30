@@ -1097,7 +1097,9 @@ async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], 
                         h.rate_limited and h.cooldown_until > time.monotonic()
                         for h in grounding_router.health.values()
                     )
-                    if grounding_limited or (resp is not None and resp.status_code in (403, 429)):
+                    if (resp is None or resp.status_code != 200) and (
+                        grounding_limited or (resp is not None and resp.status_code in (403, 429))
+                    ):
                         _grounding_unavailable_until = time.monotonic() + 300
                     if resp is not None and resp.status_code == 200:
                         data = resp.json()

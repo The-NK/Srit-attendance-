@@ -29,27 +29,32 @@ async def _probe_live(names: list[str]) -> dict[str, dict]:
             if not providers.is_authorized(spec, explicit=False):
                 results[name] = {"status": "skipped_paid_unauthorized"}
                 continue
-            if name == "gemini":
-                body = {
-                    "contents": [{"role": "user", "parts": [{"text": 'Return {"ok":true}'}]}],
-                    "generationConfig": {"responseMimeType": "application/json"},
-                }
-                resp, _gw, model, _key = await ai_provider._call_gemini_resilient(client, body, total_budget=15.0)
-                results[name] = {
-                    "status": "ok" if resp is not None and resp.status_code == 200 else "unavailable",
-                    "http": resp.status_code if resp is not None else None,
-                    "model": model,
-                }
-            else:
-                adapter = providers.ADAPTERS[name]
-                resp, model, _key = await adapter.complete_json(
-                    client, "Return JSON only.", 'Return {"ok":true}', total_budget=15.0, retry_rounds=1
-                )
-                results[name] = {
-                    "status": "ok" if resp is not None and resp.status_code == 200 else "unavailable",
-                    "http": resp.status_code if resp is not None else None,
-                    "model": model,
-                }
+            try:
+                if name == "gemini":
+                    body = {
+                        "contents": [{"role": "user", "parts": [{"text": 'Return {"ok":true}'}]}],
+                        "generationConfig": {"responseMimeType": "application/json"},
+                    }
+                    resp, _gw, model, _key = await ai_provider._call_gemini_resilient(client, body, total_budget=15.0)
+                    results[name] = {
+                        "status": "ok" if resp is not None and resp.status_code == 200 else "unavailable",
+                        "http": resp.status_code if resp is not None else None,
+                        "model": model,
+                    }
+                else:
+                    adapter = providers.ADAPTERS[name]
+                    resp, model, _key = await adapter.complete_json(
+                        client, "Return JSON only.", 'Return {"ok":true}', total_budget=15.0, retry_rounds=1
+                    )
+                    results[name] = {
+                        "status": "ok" if resp is not None and resp.status_code == 200 else "unavailable",
+                        "http": resp.status_code if resp is not None else None,
+                        "model": model,
+                    }
+            except TimeoutError:
+                results[name] = {"status": "timeout", "http": None, "model": spec.capable_model}
+            except httpx.HTTPError:
+                results[name] = {"status": "network_error", "http": None, "model": spec.capable_model}
     return results
 
 

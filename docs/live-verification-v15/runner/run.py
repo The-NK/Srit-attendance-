@@ -13,10 +13,17 @@ os.environ.setdefault("SRIT_REQUIRE_CAPABLE_MODELS", "1")
 os.environ.update(PORTAL_DATA_DIR=str(tmp), PORTAL_DB_PATH=str(tmp/"fixture.db"), ENABLE_STUDENT_TOOLS="true", PYTHONIOENCODING="utf-8")
 # Keep signatures valid when separate verification processes resume saved checkpoints.
 import secrets
-_secret_file = Path(r"C:\cursor\stores\self\srit-v15\verification-session-secret")
+_run_root = Path(os.environ.get("SRIT_RUN_ROOT") or (r"C:\tmp\srit-v15" if os.name == "nt" else "/tmp/srit-v15"))
+_run_root.mkdir(parents=True, exist_ok=True)
+_secret_file = Path(os.environ.get("SRIT_SECRET_FILE") or (r"C:\cursor\stores\self\srit-v15\verification-session-secret" if os.name == "nt" else str(_run_root / "verification-session-secret")))
 if not os.environ.get("PORTAL_SESSION_SECRET") and not os.environ.get("ADMIN_SECRET"):
     if not _secret_file.exists():
+        _secret_file.parent.mkdir(parents=True, exist_ok=True)
         _secret_file.write_text(secrets.token_hex(32), encoding="utf8")
+        try:
+            os.chmod(_secret_file, 0o600)
+        except OSError:
+            pass
     os.environ["PORTAL_SESSION_SECRET"] = _secret_file.read_text(encoding="utf8").strip()
 key = os.environ.get("GEMINI_API_KEY", "")
 from portal.ai_provider import provider_key_sources
@@ -45,7 +52,7 @@ from portal import ai_provider
 # Remember daily-quota pauses (fingerprints only) so later runs do not probe exhausted keys again.
 import re as _re
 from portal import gemini_router as _gr
-_pauses = Path(r"C:\tmp\srit-v15\daily-pauses.json")
+_pauses = _run_root / "daily-pauses.json"
 def _load_pauses():
     try:
         return json.loads(_pauses.read_text())
@@ -148,8 +155,8 @@ def traced_audit(pdf_bytes, *args, **kwargs):
     return out
 routes_assignments.audit_pdf_bytes = traced_audit
 
-shared = Path(r"C:\tmp\srit-v15\checkpoints")
-shared.mkdir(exist_ok=True)
+shared = _run_root / "checkpoints"
+shared.mkdir(parents=True, exist_ok=True)
 original_init = checkpoints.Job.__init__
 original_save = checkpoints.Job.save
 active_case = [None]

@@ -1210,6 +1210,12 @@ def _method_and_reference_findings(plan, d, inventory, sources, analysis, protec
             if not key.startswith("0.")
             and not _SUMMARY_SECTION.search(section["section"] + " " + section["chapter"])
         ] or [row for row in prose if not row[1].startswith("0.")]
+        preferred = [
+            row for row in body
+            if not paragraph_repair._ROLE_AIM.match(row[0]["section"])
+            and not (analysis and not (paragraph_repair._ROLE_BENEFIT.match(row[0]["section"]) or paragraph_repair._ROLE_LIMIT.match(row[0]["section"])) and paragraph_repair._OWN_CASE.search(f"{row[0]['section']} {row[0]['chapter']}"))
+        ]
+        candidates = preferred or body
         taken = set()
         for n in usable:
             planned = {
@@ -1217,7 +1223,7 @@ def _method_and_reference_findings(plan, d, inventory, sources, analysis, protec
                 if isinstance(row, dict) and isinstance(row.get("page"), int)
                 and n in {str(c) for c in row.get("sources") or []}
             }
-            options = [row for row in body if row[1] not in taken] or body
+            options = [row for row in candidates if row[1] not in taken] or candidates
             if not options:
                 break
             section, key, value = max(options, key=lambda row: (
@@ -4427,7 +4433,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 elif attempt == max_repairs - 1 and all("promises a sensitivity study" in f["message"] for f in rows):
                     number = re.match(r"^(?:\d+(?:\.\d+)*\.?\s+)?", text)[0]
                     settled[key] = number + "Scope of the Analysis"
-                elif attempt == max_repairs - 1 and all(_removable(f) for f in rows):
+                elif attempt == max_repairs - 1 and all(_removable(f) for f in rows) and not (coherent and entailment.active() and any(f["category"] == "repetition" for f in rows)):
                     left, gone = withdraw_unrepaired(text, rows, sources)
                     if len(gone) >= len({_flagged_sentence(text, f) for f in rows}):
                         if coherent and _leaves_gap(text, left):

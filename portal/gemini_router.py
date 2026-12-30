@@ -518,8 +518,8 @@ class Router:
             # remaining supported models. The outer request deadline still applies.
             response = last[0]
             if response is not None and (
-                response.status_code == 404
-                or (response.status_code in (429, 503) and not body.get("tools"))
+                response.status_code in (404, 429)
+                or (response.status_code == 503 and not body.get("tools"))
             ):
                 count -= 1
             self.recent_failures[model] = time.monotonic()

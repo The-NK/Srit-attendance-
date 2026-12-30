@@ -212,6 +212,18 @@ async def broader_scholarly_sources(topic):
     ]
     if context_words and len(head) >= 5:
         queries.insert(1, " ".join([phrases[0][-1], *context_words]))
+    poss = re.search(
+        r"((?:[A-Z]\.\s*)*[A-Z][\w-]*(?:\s+[A-Z][\w-]*){0,2})\s*['’]s\s+([A-Z][\w-]*(?:\s+[A-Z][\w-]*){0,4})",
+        topic,
+    )
+    anchor = tuple(terms(f"{poss.group(1)} {poss.group(2)}")) if poss else ()
+    if len(anchor) < 2:
+        anchor = ()
+    anchor_stems = {_stem(w) for w in anchor}
+    if anchor:
+        if anchor_stems not in [{_stem(w) for w in p} for p in phrases]:
+            phrases.insert(0, anchor)
+        queries = list(dict.fromkeys([" ".join(anchor), *queries]))
     async with httpx.AsyncClient(timeout=9) as client:
         async def crossref(query):
             response = await client.get("https://api.crossref.org/works", params={
@@ -227,7 +239,7 @@ async def broader_scholarly_sources(topic):
             ]
 
         tasks = [_openalex(client, q) for q in dict.fromkeys([full] + queries)]
-        tasks += [crossref(q) for q in queries[:2]]
+        tasks += [crossref(q) for q in queries[:3]]
         results = await asyncio.gather(
             *(asyncio.wait_for(task, 11) for task in tasks), return_exceptions=True
         )
@@ -251,6 +263,9 @@ async def broader_scholarly_sources(topic):
             ]
             # A shared period or application does not make a paper about the main subject.
             matched = [p for p in matched if {_stem(w) for w in p} & primary]
+            anchor_hit = bool(anchor_stems) and len(heading & anchor_stems) >= min(2, len(anchor_stems))
+            if anchor_hit and anchor not in matched:
+                matched.append(anchor)
             if not matched and len(head) >= 5 and head in heading and (
                 (heading | body) & {_stem(w) for w in context_words}
             ):
@@ -272,12 +287,14 @@ async def broader_scholarly_sources(topic):
                 )
             score = 2 * len(heading & keywords) + 2 * len((body - heading) & keywords)
             score += 2 * max(len(p) for p in matched)
+            if anchor_hit:
+                score += 12
             # Prefer papers that also address the context or period named in the request.
             context = keywords - {_stem(w) for w in phrases[0]} - {_stem(w) for w in _FRAMING}
             score += 2 * len((heading | body) & context)
             score += 3 * len(heading & context)
             # A paper about the same subject in a different period or setting is weaker evidence.
-            if context and not ((heading | body) & context):
+            if context and not anchor_hit and not ((heading | body) & context):
                 score -= 100
             requested_centuries = _centuries(topic)
             if requested_centuries:

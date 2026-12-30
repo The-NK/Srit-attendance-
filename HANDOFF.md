@@ -2,6 +2,58 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 41 — live multi-provider activation, root-cause fixes, and 5-case controlled pilot (2026-12-30 05:47 UTC)
+
+**4/5 pilot cases exported & audited across all 3 styles (Modern, Classic, Original); 0/48 independently accepted without caveats yet (see honest per-case critiques below).** Remaining 43 cases have **not** started. `main` (`e6d789c`) and production remain untouched. Base commit: `e1b2b27e3c3243bf48ca81452f1a43d914b10dd7`.
+
+### Full offline verification (all green on Milestone 41 code)
+
+- `python -m unittest discover -v`: **164/164 OK** (57.3s)
+- `python -m pytest -q --tb=short --disable-warnings -p no:cacheprovider tests/`: **1,391 passed, 63 subtests passed, 0 failed** (437.89s, 1 Starlette deprecation warning) — preserves all 1,382 Milestone 40 tests + **9** new tests in `tests/test_v16_diamond_fixes.py`
+- Offline PDF/DOCX matrix (`scripts/verify_assignment_pdfs.py --cases all`): **14/14 passed** (Modern, SRIT Classic, SRIT Original; matching preview, download, and DOCX exports)
+- Secret scan on modified files: **0 hits**
+
+### Live provider capacity (never exposing key values)
+
+- **58 unique Gemini keys** detected: `GEMINI_API_KEY` and `GEMINI_API_KEY_1` through `GEMINI_API_KEY_57` (0 keys configured for Groq, OpenAI, Claude, Grok, DeepSeek, Mistral, OpenRouter).
+- Initial `key_inventory.py gemini-3-flash-preview` (at 26 keys): **26/26 HTTP 200** (0x 401/403/429/503).
+- Current `daily-pauses.json` on `gemini-3-flash-preview`: **41/58 paused** until `2026-12-30 08:00 UTC` (`13:30 IST`), **17/58 fresh/active** right now.
+- Observed: all free-tier Gemini keys returned HTTP 429 on `google_search` grounding; `gemini-2.5-flash` returned HTTP 404 (`"no longer available to new users"`).
+- All live runs used `SRIT_ALLOW_PAID_PROVIDERS=0` and `SRIT_REQUIRE_CAPABLE_MODELS=1`.
+
+### Live student tools (`scripts/verify_student_tools.py --live /tmp/srit-v15/student-tools-live`)
+
+- **5/5 PASSED**: `authentication`, `notes`, `attendance`, `assistant`, `presentations` (~73s).
+- **Assistant:** verified `0.5 * 4 * 3^2 = 18 J`, doubled speed → `72 J` (`4×`), and honestly declined to invent the next SRIT semester exam date (`contentType: "unconfirmed"`).
+- **Tidal stream turbines deck:** clean of unsourced `10–15%` ranges and hyperbolic buzzwords (`"stabilizing cornerstone"`, `"unmatched predictability"`, etc.); closing speaker notes caveat daily cyclic intermittency. Minor note: Slide 2's `20 m @ 2.5 m/s` water vs `80 m @ 12 m/s` wind comparison is ~1:2.1 in raw ρD²v³ power; Slide 4 repeats part of Slide 2's conversion chain.
+- **Printing press deck:** historically sound overall; minor nuance that Luther's 1522 translation was the New Testament (complete Bible 1534) and 1470 Sorbonne printers wording is slightly loose.
+
+### Milestone 41 engine & runner fixes (general, no hardcoded topic exceptions)
+
+- **`docs/live-verification-v15/runner/run.py` & `audit.py`**: OS-aware default paths via `SRIT_RUN_ROOT` / `SRIT_SECRET_FILE` (`0o600` secret creation, dynamic repo root) preserving Windows compatibility.
+- **`portal/pdf_engine/independent_review.py`**: avoid assigning `uncited reference` findings to `Objective`/`Aim` or computed `_OWN_CASE` sections when normal body sections exist; keep `Benefits`/`Limitations` subsections eligible even under combined `Results & Benefits` chapters; route final-attempt `repetition` findings through `paragraph_repair.rewrite(..., strategy="renew")` instead of single-sentence deletion.
+- **`portal/pdf_engine/paragraph_repair.py`**: refined `REWRITE_PROMPT` and `FIDELITY_PROMPT` guarantee rules (judge **only** repaired `Paragraph`, never raw `Sources` wording); guarded `_unfaithful()` against rejecting candidates whose `evidence` appears only in `Sources` and not in `Paragraph`; cleared `_ROLE_AIM` `sectionDuty` when `mustCite` is required; kept `Benefits`/`Limitations` `sourceMaterial` under combined chapters; instructed `renew` not to re-list already-stated numbers; clarified `SUBSTANCE_PROMPT` that brief prose framing `fixedBlocks` calculations/tables is legitimate academic framing; updated `_in_scope()` `offRole` check to allow combined `"Advantages and limitations"` headings.
+- **`portal/gemini_router.py` & `portal/ai_provider.py`**: grounded-search HTTP 429 no longer consumes the model-switch budget (verified live walking all 6 active Gemini models); `_grounding_unavailable_until` only engages when the final fallback response is non-200.
+- **`portal/pdf_engine/research.py`**: general possessive author/work anchor query & ranking in `broader_scholarly_sources()` (queries Crossref for `queries[:3]` and boosts/exempts anchor heading matches from context penalty even when OpenAlex returns 429). Verified live on `b12-narayan` — flipped from 10 s zero-source failure to 5 relevant R.K. Narayan / *Malgudi Days* Crossref sources.
+- **`scripts/probe_providers.py`**: clean `TimeoutError` / `httpx.HTTPError` handling in `--live`.
+- **`tests/test_v16_diamond_fixes.py`**: +9 regression tests covering every fix above.
+
+### 5-case controlled pilot results (`/tmp/srit-v15/`)
+
+| Case | Run ID | Status | Pages | `audit.py` (Modern/Classic/Original) | DOCX parity | Independent manual & visual review (honest caveats) |
+| --- | --- | --- | ---: | --- | --- | --- |
+| `h01-base-isolation` | `run155` | **Exported (200)** | 13 | 0 errors, 0 issues, 0 sparse, 0 unembedded (`9.0–9.5`) | 0 missing (`Öztürk` intact) | Exact math (`T_iso=3.1416 s`, `F_base=1,962,000 N`, `d_iso=0.981 m`; `+10.0%` `mTotal`, `-9.1%` `kIso`), 4 DOI refs, crisp visuals. Caveats: unhedged `"ensuring"` p.13; minor physics overstatement on stiffness degradation raising force transmission; `"superior story displacement"` phrasing; `Table 1` under Abstract p.6; `Fig 3` legend `"Relation"`. |
+| `b15-webster` | `run157` | **Exported (200)** | 8 | 0 errors, 0 issues, 0 sparse, 0 unembedded (`9.1–9.5`) | 0 missing | Exact Webster math (`Y=0.55`, `C0=44.444 s`, `gTot=34.444 s`, `g1=18.788 s`, `g2=15.657 s`; `+7.5%`/`+7.1%`/`+5.9%`), clean `4. Objective`, 3 DOI refs (Xi'an figures properly attributed), crisp visuals (`Original` p.2 `Course details` intact, `Fig 3` exact). Caveats: abrupt trailing `[2]` sentence in `8. Challenges & Solutions`; `Fig 1` 2×2 grid; `"15.657 / s."` wrap p.6. |
+| `b12-narayan` | `run159b` | **Exported (200)** | 10 | 0 errors, 0 issues, 0 sparse, 0 unembedded (`7.9–9.5`, num N/A) | 0 missing | 4 genuine DOI-backed R.K. Narayan / *Malgudi Days* refs, zero abstract-meta filler, crisp visuals. Caveats: thematic analysis without naming individual stories/characters (reflecting Crossref abstracts); `"pleasure and sadness"` / sacralization motifs recur p.3/5/7/8; `6.1` loosely paraphrases `[3]` (flagged minor by `audit.py`); p.9 synthetic seminar attachment placeholder (labeled); `[3]` `"Dr."` prefix. |
+| `h03-green-revolution` | `run161c` | **Exported (200)** | 10 | 0 errors, 0 issues, 0 sparse, 0 unembedded (`9.0–9.5`, num N/A) | 0 missing | 5 DOI-backed refs incl. Cambridge Univ. Press `Kumar 2025`, zero era-mismatched stats, coherent narrative (*Famine 1975*, Gaud, CIMMYT/IRRI, *arhtiyas*), on-role `Advantages`/`Disadvantages`, crisp visuals. Caveats: secondary-abstract disclosure repeats p.4/5/8; p.5 `83%`/`22% GSDP [4]` omits year; p.9 labeled synthetic attachment; minor typos (`"expenses manifolds"`, `"develop development models"`). |
+| `h07-rc-beam` | `run162b` | **HTTP 503** (`8.9 MB` ckpt) | — | Not exported | — | Cleared Eurocode 2 `leverZ` check, `2.3`, and `3.1` elastic-vs-ULS finding. **1 residual finding:** `Page 17, 4.3 Sensitivity and Performance Analysis` repetition of Heaviside/equilibrium points from `2.6`, `6.1`, `7.2`. |
+
+### Saved checkpoints (`/tmp/srit-v15/checkpoints/`) & next steps
+
+- Saved: `b12-narayan.json` (13M), `b15-webster.json` (4.6M), `h01-base-isolation.json` (2.7M), `h03-green-revolution.json` (18M), `h07-rc-beam.json` (8.9M).
+- Do **not** overwrite `docs/live-verification-v15/checkpoints/` or `milestone39/checkpoints/`.
+- Next: finish exporting `h07-rc-beam` (1 finding left, 17/58 keys active now; full reset at `2026-12-30 08:00 UTC` / `13:30 IST`), review the 5-case pilot decision gate, then run the remaining 43 cases in waves.
+
 ## Milestone 40 — multi-provider readiness, general root-cause fixes, and offline certification (2026-12-29 18:19 UTC)
 
 **NOT ACCEPTED (0/48 live cases).** No live generation is running. Nothing has been merged or deployed, and `main` (`e6d789c`) and production remain untouched. Base commit: `00a460bdd9f78ede167dcc6a59c37cb1d6bfcac9`.
