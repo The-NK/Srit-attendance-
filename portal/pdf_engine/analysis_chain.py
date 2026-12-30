@@ -2003,6 +2003,9 @@ def unsupported_relation(sentence, result):
 
 
 _DECIMAL = re.compile(r"(?<![\w.,])(\d+\.\d+)(?![\w]|\.\d)(\s*%)?")
+_SCI_TAIL = re.compile(
+    r"^\s*[×xX*·⋅]\s*10(?:\s*(?:\^|\*\*)\s*\(?[+\-−]?\d+\)?|[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)"
+)
 
 
 def misrounded_values(text, result):
@@ -2027,6 +2030,8 @@ def misrounded_values(text, result):
     known += [(r.get("output"), r.get("output"), r["value"], "") for r in varied
               if isinstance(r.get("value"), (int, float)) and r["value"]]
     for match in _DECIMAL.finditer(text):
+        if _SCI_TAIL.match(text[match.end(1):]):
+            continue
         shown = match[1]
         quoted = float(shown)
         if quoted in limits or (match[2] and quoted in shares):

@@ -1280,3 +1280,30 @@ def test_parse_llm_json_rejects_unquoted_trailing_property_leakage():
         "ok": True,
     }
 
+
+def test_misrounded_values_ignores_scientific_notation_mantissa():
+    from portal.pdf_engine import analysis_chain
+
+    spec = {
+        "type": "chain",
+        "assumptions": "Ideal photoelectric emission in vacuum.",
+        "inputs": {
+            "lambdaVal": {"value": 4e-7, "unit": "m", "meaning": "incident light wavelength"},
+            "phi": {"value": 2.3, "unit": "eV", "meaning": "work function of metal"},
+            "h": {"value": 6.62607e-34, "unit": "J*s", "meaning": "Planck constant"},
+            "c": {"value": 299792458, "unit": "m/s", "meaning": "speed of light"},
+            "q": {"value": 1.602176634e-19, "unit": "C", "meaning": "elementary charge"},
+        },
+        "steps": [
+            {"symbol": "Ephoton", "label": "photon energy", "expression": "h * c / lambdaVal", "unit": "eV"},
+            {"symbol": "Kmax", "label": "maximum kinetic energy", "expression": "Ephoton - phi", "unit": "eV"},
+        ],
+    }
+    solved = analysis_chain.solve(spec)
+    assert analysis_chain.misrounded_values(
+        "Constants h = 6.6261×10^(-34) J·s, c = 2.99792458×10⁸ m/s, q = 1.6022×10⁻¹⁹ C, and Ephoton = 3.0996 eV.",
+        solved,
+    ) == []
+    issues = analysis_chain.misrounded_values("The photon energy is 3.05 eV.", solved)
+    assert any(i["symbol"] == "Ephoton" and i["shown"] == "3.05" for i in issues)
+
