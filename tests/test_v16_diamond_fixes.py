@@ -822,5 +822,68 @@ def test_long_technical_mini_project_gets_five_source_budget():
     assert long_mini["words"] > case["words"] > short_mini["words"]
 
 
+def test_overflow_repair_accepts_comma_normalized_numbers(monkeypatch):
+    import asyncio
+    from portal.pdf_engine import planner
+
+    original_text = (
+        "This case study evaluates 1,000,000 URLs across a distributed crawler queue "
+        "to measure indexing overhead and deduplication behavior in detail [3]."
+    )
+    shortened_same = (
+        "This study evaluates 1000000 URLs to test deduplication overhead [3]."
+    )
+    shortened_wrong_num = (
+        "This study evaluates 900000 URLs to test deduplication overhead [3]."
+    )
+
+    async def fake_same(prompt, payload):
+        assert "do not exceed" in prompt
+        return {"paragraphs": [shortened_same]}
+
+    async def fake_wrong(prompt, payload):
+        return {"paragraphs": [shortened_wrong_num]}
+
+    # kind="caseStudy" maps page 3 -> body[1] (idx = num - 2).
+    plan_a = {
+        "body": [(2, "Overview", [("p", "Lead text.")]), (3, "Intro", [("p", original_text)])],
+        "title": "Bloom Filters",
+    }
+    monkeypatch.setattr(planner, "_cached_call", fake_same)
+    repaired_a = asyncio.run(
+        planner.repair_length_async(
+            "caseStudy",
+            plan_a,
+            "Content on page 3 is too long. Shorten it and regenerate.",
+            allow_sentence_fallback=False,
+            allow_ai=True,
+            prose_ratio=0.8,
+        )
+    )
+    assert repaired_a is True
+    assert plan_a["body"][1][2][0][1] == shortened_same
+
+    # Actual value altered 1,000,000 -> 900000 -> rejected
+    plan_b = {
+        "body": [(2, "Overview", [("p", "Lead text.")]), (3, "Intro", [("p", original_text)])],
+        "title": "Bloom Filters",
+    }
+    monkeypatch.setattr(planner, "_cached_call", fake_wrong)
+    repaired_b = asyncio.run(
+        planner.repair_length_async(
+            "caseStudy",
+            plan_b,
+            "Content on page 3 is too long. Shorten it and regenerate.",
+            allow_sentence_fallback=False,
+            allow_ai=True,
+            prose_ratio=0.8,
+        )
+    )
+    assert repaired_b is False
+    assert plan_b["body"][1][2][0][1] == original_text
+
+
+
+
 
 
