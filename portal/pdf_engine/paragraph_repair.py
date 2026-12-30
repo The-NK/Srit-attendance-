@@ -110,6 +110,7 @@ point that neither sameSection nor otherParagraphs makes. Develop one or two off
 concrete mechanism, trade-off or consequence. Without sourceMaterial, reason concretely from facts the report
 has already established. Do not open with "This report" and do not call for holistic or balanced approaches.
 Do not re-list numerical results already stated in sameSection or otherParagraphs; explain a distinct mechanism, operational consequence, or practical advantage instead.
+When sourceMaterial is empty in a sensitivity, results, or analysis section, interpret the physical scaling, operational trade-offs, or design implications of verifiedResults/verifiedSensitivity qualitatively without computing new unverified intermediate figures or re-listing raw numbers already stated in sameSection.
 In an overview, background, scope, or challenges section under "renew", do not restate worked numbers or input counts already given elsewhere; explain a distinct boundary condition, mechanism, failure mode, or implementation assumption instead.
 Ignore "Change as little as needed" under "renew" or "rebuild": discard the repeated episode, example or argument entirely instead of rewording it, and introduce a distinct point from sourceMaterial (or concrete reasoning from established facts when sourceMaterial is empty).
 When sectionDuty is given, the whole paragraph serves it under every strategy. Ignore offered statements that
@@ -1353,7 +1354,8 @@ def official_material(n, source):
 
 
 _OWN_CASE = re.compile(r"methodolog|implementation|procedure|results?\b|worked|calculat|scope|case study overview|"
-                       r"problem statement|operation of|performance check|validation check|constraints", re.I)
+                       r"problem statement|operation of|performance check|validation check|constraints|"
+                       r"sensitiv|parametric|efficiency analysis", re.I)
 
 
 _FRAME = re.compile(

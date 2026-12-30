@@ -1089,3 +1089,48 @@ def test_effective_planned_objectives_strips_uncomputed_sensitivity():
 
     # Case D: empty academic dict -> None.
     assert review._effective_planned_objectives({}, two_case) is None
+
+
+def test_sensitivity_section_keeps_source_material_empty_in_rewrite(monkeypatch):
+    import asyncio
+    from portal.pdf_engine import entailment, independent_review as review, paragraph_repair as pr
+    from tests.test_v15_meaning_recovery import ON, engine
+    from tests.test_v15_paragraph_repair import D, REWORDED, plan_for, sources
+
+    monkeypatch.setattr(pr.analysis_chain, "evidence_text", lambda _a: "")
+    monkeypatch.setattr(pr.analysis_chain, "table_quantities", lambda _a: "")
+    analysis = {
+        "type": "chain",
+        "table": {"rows": [["Capital cost", "13500 USD"]]},
+        "paragraphs": ["Assumptions: 100 L/day.", "Sensitivity: +10% demand raises cost by 10.0%."],
+        "sensitivity": [{"input": "demand", "percent": 10.0}],
+    }
+    pool_rows = [{"citation": "[1]", "statement": "Rainwater harvesting addresses erratic municipal supplies."}]
+    monkeypatch.setattr(review, "source_material", lambda *a, **k: list(pool_rows))
+    monkeypatch.setattr(pr, "material_for", lambda *a, **k: list(pool_rows))
+    monkeypatch.setattr(pr, "fresh_material", lambda *a, **k: list(pool_rows))
+
+    def run_for(heading):
+        plan = plan_for(REWORDED, heading=heading, **ON)
+        inv = review.sections(plan, "mini")
+        sec = next(s for s in inv.values() if "1.1" in s["blocks"])
+        finding = review._finding(sec, "1.1", "repetition", "major", "Repeats block 1.0.", REWORDED)
+        seen = []
+        base = engine(lambda row: row["paragraph"])
+
+        async def call(prompt, payload):
+            if "WHOLE-PARAGRAPH REPAIR" in prompt:
+                seen.append(payload["paragraphs"]["1.1"]["sourceMaterial"])
+            return await base(prompt, payload)
+
+        with entailment.scope(ON):
+            asyncio.run(pr.rewrite(plan, D, call, {"1.1": [finding]}, sources(), analysis, set(), [], inv))
+        return seen
+
+    sens_mats = run_for("4.3 Sensitivity and Efficiency Analysis")
+    assert sens_mats and all(m == [] for m in sens_mats)
+
+    lit_mats = run_for("2.1 Literature Review")
+    assert lit_mats and len(lit_mats[0]) >= 1
+    assert "When sourceMaterial is empty in a sensitivity, results, or analysis section" in pr.MEANING_REWRITE_PROMPT
+
