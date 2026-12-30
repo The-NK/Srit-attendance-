@@ -113,6 +113,7 @@ Do not re-list numerical results already stated in sameSection or otherParagraph
 Ignore "Change as little as needed" under "renew" or "rebuild": discard the repeated episode, example or argument entirely instead of rewording it, and introduce a distinct point from sourceMaterial (or concrete reasoning from established facts when sourceMaterial is empty).
 When sectionDuty is given, the whole paragraph serves it under every strategy. Ignore offered statements that
 do not serve it.
+If no offered statement in sourceMaterial genuinely supports sectionDuty, omit citations rather than stretching a background sentence into a benefit or limitation, and reason concretely from standard textbook principles and verifiedResults.
 A cited sentence states one fact. Split a compound claim so that each cited sentence rests on one statement.
 An official statistic names its country or region in the same sentence."""
 

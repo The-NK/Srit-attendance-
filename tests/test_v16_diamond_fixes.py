@@ -946,6 +946,10 @@ def test_fresh_material_excludes_restated_statements_during_renewal():
 
     # Prompt explicitly overrides "Change as little as needed" under renew/rebuild.
     assert 'Ignore "Change as little as needed" under "renew" or "rebuild"' in pr.MEANING_REWRITE_PROMPT
+    assert (
+        "If no offered statement in sourceMaterial genuinely supports sectionDuty, omit citations"
+        in pr.MEANING_REWRITE_PROMPT
+    )
 
 
 def test_audit_strips_code_block_containing_url_before_markup_scan(monkeypatch):
