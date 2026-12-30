@@ -1263,3 +1263,20 @@ def test_coherent_substitution_escalates_precision_for_si_units():
     assert "≈" not in joined
     assert steps["Ephoton"]["substitution"] == "6.6261e-34 * 299792458 / 4e-07"
 
+
+def test_parse_llm_json_rejects_unquoted_trailing_property_leakage():
+    import json
+    import pytest
+    from portal.ai_provider import _parse_llm_json_lenient
+
+    with pytest.raises(json.JSONDecodeError):
+        _parse_llm_json_lenient('{"changes": {"4.9": "Balanced allocation [1]." profile: "rebuild"}}')
+
+    with pytest.raises(json.JSONDecodeError):
+        _parse_llm_json_lenient('{"changes": {"4.9": "Balanced allocation [1]." rational: "Uses [1]."}}')
+
+    assert _parse_llm_json_lenient('{"text": "The "Adaptive" relay trips at 12 ms.", "ok": true}') == {
+        "text": 'The "Adaptive" relay trips at 12 ms.',
+        "ok": True,
+    }
+

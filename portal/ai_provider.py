@@ -790,6 +790,11 @@ def _parse_llm_json_basic(text: str) -> Any:
                     candidate = left + "," + right
                     continue
                 raise
+            if left.endswith('"') and re.match(
+                r'[A-Za-z_]\w*\s*:\s*(?:"|\{|\[|-?\d|true\b|false\b|null\b)',
+                right,
+            ):
+                raise
             return json.loads(_escape_inner_json_quotes(candidate), strict=False)
     return json.loads(candidate, strict=False)
 
