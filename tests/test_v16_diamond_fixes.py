@@ -1032,8 +1032,8 @@ def test_renew_in_non_results_section_omits_verified_results_payload(monkeypatch
     assert "verifiedSensitivity" in results_payloads[0]
 
 
-def test_effective_planned_objectives_strips_uncomputed_sensitivity(monkeypatch):
-    from portal.pdf_engine import independent_review as review
+def test_effective_planned_objectives_strips_uncomputed_sensitivity():
+    from portal.pdf_engine import analysis_chain, independent_review as review
 
     academic = {
         "researchQuestion": "How does composite wall insulation reduce conductive heat loss?",
@@ -1047,20 +1047,45 @@ def test_effective_planned_objectives_strips_uncomputed_sensitivity(monkeypatch)
         ),
         "limitations": "Assumes steady 1D conduction with constant properties.",
     }
-    analysis = {"type": "formula", "steps": [{"label": "q", "value": 12.5}]}
-
-    monkeypatch.setattr(review.analysis_chain, "has_sensitivity", lambda _a: False)
-    stripped = review._effective_planned_objectives(academic, analysis)
+    # Case A: two-case comparison chain where has_sensitivity() is True, but no parametric sweep exists.
+    two_case = {
+        "type": "chain",
+        "sensitivity": None,
+        "steps": [
+            {"symbol": "Rbase", "expression": "1/hIn + dIns/kIns", "label": "Baseline total resistance", "unit": "m^2*K/W"},
+            {"symbol": "Qbase", "expression": "area * dT / Rbase", "label": "Baseline heat loss rate", "unit": "W"},
+            {"symbol": "Rthick", "expression": "1/hIn + (2 * dIns)/kIns", "label": "Doubled-insulation total resistance", "unit": "m^2*K/W"},
+            {"symbol": "Qthick", "expression": "area * dT / Rthick", "label": "Doubled-insulation heat loss rate", "unit": "W"},
+            {"symbol": "lossRatio", "expression": "Qthick / Qbase", "label": "Heat loss ratio (thick to base)", "unit": "1"},
+        ],
+    }
+    assert analysis_chain.has_sensitivity(two_case) is True
+    stripped = review._effective_planned_objectives(academic, two_case)
     assert len(stripped["objectives"]) == 1
     assert "sensitivity" not in stripped["objectives"][0].lower()
     assert "sensitivity" not in stripped["method"].lower()
     assert "parametric" not in stripped["method"].lower()
-    assert "note" in stripped
+    assert stripped["note"] == (
+        "No parametric or percentage sensitivity sweep was computed in calculatedAnalysis; "
+        "do not require sensitivity percentages or sensitivity results."
+    )
 
-    monkeypatch.setattr(review.analysis_chain, "has_sensitivity", lambda _a: True)
-    kept = review._effective_planned_objectives(academic, analysis)
+    # Case B: single-sentence method containing a trailing sensitivity clause.
+    single_method = dict(
+        academic,
+        method="Compute baseline and doubled-insulation heat loss, and perform a 10% sensitivity analysis on conductivity.",
+    )
+    cleaned = review._effective_planned_objectives(single_method, two_case)
+    assert cleaned["method"].startswith("Compute baseline and doubled-insulation heat loss")
+    assert "sensitivity" not in cleaned["method"].lower()
+    assert "note" in cleaned
+
+    # Case C: explicit sensitivity sweep present -> preserved unchanged.
+    with_sweep = dict(two_case, sensitivity=[{"input": "k", "delta": 10}])
+    kept = review._effective_planned_objectives(academic, with_sweep)
     assert kept["objectives"] == academic["objectives"]
     assert kept["method"] == academic["method"]
     assert "note" not in kept
 
-    assert review._effective_planned_objectives({}, analysis) is None
+    # Case D: empty academic dict -> None.
+    assert review._effective_planned_objectives({}, two_case) is None

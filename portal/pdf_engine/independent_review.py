@@ -3718,6 +3718,18 @@ def planned_sources(plan, key):
     }
 
 
+def _has_parametric_sensitivity(analysis):
+    """True only when calculatedAnalysis actually evaluated a sensitivity or percentage sweep."""
+    if not isinstance(analysis, dict) or analysis.get("type") != "chain":
+        return False
+    if analysis.get("sensitivity"):
+        return True
+    return any(
+        re.search(r"sensitiv|\d+\s*%", str(step.get("label") or ""), re.I)
+        for step in analysis.get("steps") or []
+    )
+
+
 def _effective_planned_objectives(academic, analysis):
     """Build plannedObjectives for the reviewer, omitting uncomputed sensitivity promises."""
     if not isinstance(academic, dict) or not academic:
@@ -3726,7 +3738,7 @@ def _effective_planned_objectives(academic, analysis):
         k: academic.get(k)
         for k in ("researchQuestion", "objectives", "method", "limitations")
     }
-    if analysis and not analysis_chain.has_sensitivity(analysis):
+    if analysis and not _has_parametric_sensitivity(analysis):
         pattern = re.compile(r"\b(?:sensitivity|parametric)\b", re.I)
         stripped = False
         objs = planned.get("objectives")
@@ -3742,9 +3754,19 @@ def _effective_planned_objectives(academic, analysis):
             if kept_parts and len(kept_parts) < len(parts):
                 planned["method"] = " ".join(kept_parts)
                 stripped = True
+            elif not kept_parts:
+                cleaned = re.sub(
+                    r",?\s*(?:and\s+)?(?:perform|conduct|evaluate|include|run)\s+[^.;]*\b(?:sensitivity|parametric)\b[^.;]*",
+                    "",
+                    method,
+                    flags=re.I,
+                ).strip()
+                if cleaned and cleaned != method.strip():
+                    planned["method"] = cleaned
+                    stripped = True
         if stripped:
             planned["note"] = (
-                "No parametric or sensitivity variation was computed in calculatedAnalysis; "
+                "No parametric or percentage sensitivity sweep was computed in calculatedAnalysis; "
                 "do not require sensitivity percentages or sensitivity results."
             )
     return planned
