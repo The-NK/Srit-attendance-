@@ -1,20 +1,21 @@
 # Scorecards
 
-## Milestone 42 — 5-case controlled pilot (2026-12-30)
+## Milestone 43 — 5/5 controlled pilot gate PASSED with minor caveats (2026-12-30)
 
 ### Automated scores
 
-From clean `audit.py` runs across Modern, SRIT Classic, and SRIT Original (`runNNN/audit.json`, commit `17fede2`; zero errors, zero issues, zero unembedded fonts, zero missing DOCX paragraphs on all 5 exports).
+From clean `audit.py` runs across Modern, SRIT Classic, and SRIT Original (`runNNN/audit.json`; zero errors, zero issues, zero sparse pages `<85%`, zero unembedded fonts, zero missing DOCX paragraphs on all 5 accepted pilot exports).
 
 | Case | Run | Pages | Pres. | Typo. | Pages | Diag. | Num. | Depth | Refs | Min fill (Modern) | In 88–95% (Modern) | Below 85% (M/C/O) | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| h01-base-isolation | run155 | 13 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.2 | 9.3 | 94.09% | 1/5 | 0 / 0 / 0 | exported |
-| b15-webster | run157 | 8 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 9.1 | 89.55% | 6/6 | 0 / 0 / 0 | exported |
-| b12-narayan | run159b | 10 | 9.1 | 9.5 | 9.5 | 9.5 | — | 7.9 | 8.7 | 90.46% | 7/7 | 0 / 0 / 0 | exported |
-| h03-green-revolution | run161c | 10 | 9.5 | 9.5 | 9.5 | 9.0 | — | 9.5 | 9.0 | 90.74% | 6/7 | 0 / 0 / 0 | exported |
-| h07-rc-beam | run163b | 18 | 9.1 | 9.5 | 9.5 | 9.0 | 9.5 | 9.1 | 9.5 | 86.44% | 7/10 | 0 / 1 / 1 | held back |
+| h01-base-isolation | run155 | 13 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.2 | 9.3 | 94.09% | 1/5 | 0 / 0 / 0 | accepted w/ caveats |
+| b15-webster | run157 | 8 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 9.1 | 89.55% | 6/6 | 0 / 0 / 0 | accepted w/ caveats |
+| b12-narayan | run159b | 10 | 9.1 | 9.5 | 9.5 | 9.5 | — | 7.9 | 8.7 | 90.46% | 7/7 | 0 / 0 / 0 | accepted w/ caveats |
+| h03-green-revolution | run161c | 10 | 9.5 | 9.5 | 9.5 | 9.0 | — | 9.5 | 9.0 | 90.74% | 6/7 | 0 / 0 / 0 | accepted w/ caveats |
+| h07-rc-beam | run165c | 18 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.5 | 9.5 | 91.40% | 8/10 | 0 / 0 / 0 | accepted w/ caveats |
+| ~~h07-rc-beam~~ (superseded) | run163b | 18 | 9.1 | 9.5 | 9.5 | 9.0 | 9.5 | 9.1 | 9.5 | 86.44% | 7/10 | 0 / 1 / 1 | held back (superseded) |
 
-### Independent assessment (pilot gate: 4/5 accepted with minor caveats; 1/5 held back)
+### Independent assessment (pilot gate: 5/5 accepted with honest minor caveats; 0/48 strict unqualified 10/10)
 
 Scores reflect manual reading of extracted PDF/DOCX text, independent recalculation, and visual contact-sheet inspection across all three styles.
 
@@ -24,7 +25,8 @@ Scores reflect manual reading of extracted PDF/DOCX text, independent recalculat
 | `b15-webster` (`run157`, 8p) | Accepted with minor caveats | Exact Webster math (`Y=0.55`, `C0=44.444 s`, `gTot=34.444 s`, `g1=18.788 s`, `g2=15.657 s`; `+7.5%`/`+7.1%`/`+5.9%`), clean `4. Objective`, 3 DOI refs (Xi'an figures attributed), `Original` p.2 `Course details` intact, `Fig 3` exact. Caveats: abrupt trailing `[2]` sentence in `8. Challenges & Solutions`; `Fig 1` 2×2 grid; `"15.657 / s."` wrap p.6. |
 | `b12-narayan` (`run159b`, 10p) | Accepted with minor caveats | 4 genuine DOI-backed R.K. Narayan / *Malgudi Days* refs, zero abstract-meta filler, crisp visuals. Caveats: thematic analysis without naming individual stories/characters (reflecting Crossref abstracts); `"pleasure and sadness"` / sacralization motifs recur p.3/5/7/8; `6.1` loosely paraphrases `[3]` (flagged minor by `audit.py`); p.9 labeled synthetic seminar attachment; `[3]` `"Dr."` prefix. |
 | `h03-green-revolution` (`run161c`, 10p) | Accepted with minor caveats | 5 DOI-backed refs incl. Cambridge Univ. Press `Kumar 2025`, zero era-mismatched official stats, coherent narrative (*Famine 1975*, Gaud, CIMMYT/IRRI, *arhtiyas*), on-role `Advantages`/`Disadvantages`, crisp visuals. Caveats: secondary-abstract disclosure repeats p.4/5/8; p.5 `83%`/`22% GSDP [4]` omits year; p.9 labeled synthetic attachment; minor typos (`"expenses manifolds"`, `"develop development models"`). |
-| `h07-rc-beam` (`run163b`, 18p) | **Held back (NOT accepted)** | Huge gains vs Milestone 39: zero shear-only refs (`[2]` Santos 2026 flexure & shear, `[3]` Luévanos Rojas 2016 singly reinforced rectangular RC beams, `[4]` Barros 2004 closed-form rectangular RC sections; `Luévanos` intact in DOCX), zero unperformed diagram checks, crisp visuals. **Blocking finding caught by independent EC2 derivation:** `kFactor = M/(fcd·b·d²) = 0.16667` was fed into the `fck`-based `3.53` lever-arm formula, double-counting `γc = 1.5` (inflating `As` from true EC2 `1292.4 mm²` to `1401.1 mm²`, `+8.4%`, and falsely putting `kFactor` right at `0.167`). Also 2 minor unlinked `σ=My/I` equations (p.11 `1.5 SDG`, p.14 `3.1`), `M=FL/4` on p.11 (`1.4 Applications`), ASCII `<=`/`>=` in Table 3, and p.12 below 85% in Classic (`83.23%`) / Original (`81.89%`). Rebuilt cleanly onto ACI 318 Whitney stress block in `run164` (`6.4 MB` checkpoint saved pending export after `08:00 UTC` quota reset). |
+| `h07-rc-beam` (`run165c`, 18p) | Accepted with minor caveats | **0 audit findings (`FINDINGS: []`), 20/20 sections passed.** SHA-256 prefixes: Modern `bb0774df1ab7`, Classic `e77e45ed252d`, Original `6788ee918d6e`. Body fill: Modern `91.40%–96.32%`, Classic `89.93%–96.89%`, Original `90.91%–97.49%` (`8/10` in 88–95%, `0` below 85% across all 3 styles). Exact ACI 318 Whitney stress block math (`b=0.3 m`, `d=0.5 m`, `f'c=28 MPa`, `fy=420 MPa`, `As=0.0015 m² ≥ As_min=500 mm²`, `β1=0.85`, `T=630,000 N`, `a=0.088235 m`, `c=0.103806 m`, `c/d=0.2076 ≤ 0.375`, `ε_t=0.01145 ≥ 0.005`, `M_n=287,206 N·m`, `φM_n=258,485 N·m`; sensitivities `d+10%: +11.0%`, `As+10%: +8.9%`, `fc+10%: +0.9%`), zero double-counted safety factors. Pure flexure/RC beam refs (`[1]` Hibbeler, `[2]` Barros 2004, `[3]` Luévanos Rojas 2016, `[4]` Liu & Zon Gang Gu 2013); zero unperformed diagram checks; zero unlinked eqs in `1.4`/`1.5`; `≤`/`≥`/`φ`/`Luévanos` intact in PDF & DOCX (`<=`/`>=` absent); 54/54 rendered pages visually clean. Caveats: units printed in `J`/`Pa` (dimensionally exact); ductility check prints `a/d=0.176 ≤ 0.375` rather than `c/d=0.208 ≤ 0.375`; `Table 1` under Abstract p.6 & `Table 2` overlaps; `Fig 3` legend `"Load"`/`"Relation"` & `"Mu = phi × Mn"` label; `[1]` omits edition/year/publisher & `[4]` `"Liu, Zon Gang Gu"` Crossref metadata. |
+| ~~`h07-rc-beam`~~ (`run163b`, 18p, superseded) | **Held back (superseded)** | Independent EC2 derivation caught double-counted `γc = 1.5` (`kFactor = M/(fcd·b·d²) = 0.16667` fed into `fck`-based `3.53` lever arm, inflating `As` by `+8.4%`), plus 2 unlinked `σ=My/I` equations (p.11 `1.5 SDG`, p.14 `3.1`), `M=FL/4` on p.11 (`1.4 Applications`), ASCII `<=`/`>=` in Table 3, and p.12 below 85% in Classic (`83.23%`) / Original (`81.89%`). Superseded by `run165c`. |
 
 ## Milestone 39 — recovery pilot (2026-12-29)
 

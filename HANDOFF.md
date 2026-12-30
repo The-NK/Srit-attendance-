@@ -2,6 +2,38 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 43 — 5/5 pilot gate PASSED, post-reset model inventory, and 2 general engine fixes (2026-12-30 08:58 UTC)
+
+**Pilot Gate PASSED: 5/5 pilot cases exported, audited across Modern/Classic/Original, independently verified, and accepted with honest minor caveats (`0/48` strict unqualified 10/10; `43/48` remaining cases ready for Wave 1A).** `main` (`e6d789c`) and production remain untouched. Base commit: `60ba1c34fde510c56db89c43a22b372bbe2593e5`.
+
+### Post-reset model readiness (Packet 02: 1 minimal request per model on `GEMINI_API_KEY`, zero secrets)
+
+| Model | Tier (`model_tiers.is_light`) | Status | Latency | Post-reset state |
+| --- | --- | --- | ---: | --- |
+| `gemini-3-flash-preview` | capable | `200` | 0.61 s | serving (served 52/52 succeeded calls in `run165c`) |
+| `gemini-helium` | capable | TIMEOUT (>15 s probe) | 15.90 s | works under 55 s live timeout |
+| `gemini-3.8-flash` | capable | TIMEOUT (>15 s probe) | 15.03 s | works under 55 s live timeout (used in `run165`) |
+| `gemini-3.5-flash` | capable | TIMEOUT (>15 s probe) | 15.02 s | probe timeout |
+| `gemini-2.5-flash` | capable | `404` | 0.06 s | unavailable (`no longer available to new users`) |
+| `gemini-3.1-flash-lite` | light | `200` | 0.31 s | serving |
+| `gemini-3.5-flash-lite` | light | `200` | 11.86 s | serving |
+
+- Active daily pauses at `08:56 UTC`: **`ACTIVE PAUSES: {}`** (all 58 unique Gemini keys fresh post-reset; 0 keys configured for Groq, OpenAI, Claude, Grok, DeepSeek, Mistral, OpenRouter). Always run with `SRIT_ALLOW_PAID_PROVIDERS=0 SRIT_REQUIRE_CAPABLE_MODELS=1`.
+
+### `h07-rc-beam` (`run165c`, 18p, ACI 318 Whitney stress block)
+
+- `audit.py`: **0 findings (`FINDINGS: []`), 20/20 sections passed, 0 errors, 0 issues, 0 sparse pages, 0 unembedded fonts, 0 missing DOCX paragraphs.**
+- Scores (Modern / Classic / Original): `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.5 / 9.5`.
+- Body fill: Modern `91.40%–96.32%`, Classic `89.93%–96.89%`, Original `90.91%–97.49%` (`8/10` in 88–95%, `0` below 85% across all 3 styles).
+- Independent ACI 318 check: `T=630,000 N`, `a=0.088235 m`, `c=a/β1=0.103806 m` (`c/d=0.2076 ≤ 0.375`, `ε_t=0.01145 ≥ 0.005`), `M_n=287,206 N·m`, `φM_n=258,485 N·m`, sensitivities `d+10%: +11.0%`, `As+10%: +8.9%`, `fc+10%: +0.9%` — exact match, zero double-counted safety factors.
+- Pure flexure references (`[1]` Hibbeler, `[2]` Barros 2004, `[3]` Luévanos Rojas 2016, `[4]` Liu & Zon Gang Gu 2013); zero unperformed diagram checks; zero unlinked eqs in `1.4`/`1.5`; `≤`/`≥`/`φ`/`Luévanos` intact in PDF & DOCX (`<=`/`>=` absent); 54/54 rendered pages visually inspected.
+- Honest minor caveats: units printed in `J`/`Pa` (dimensionally exact); ductility check prints `a/d=0.176 ≤ 0.375` instead of `c/d=0.208 ≤ 0.375`; `Table 1` under Abstract p.6 & `Table 2` overlaps; `Fig 3` legend `"Load"`/`"Relation"` & `"Mu = phi × Mn"` label; `[1]` omits edition/year/publisher & `[4]` `"Liu, Zon Gang Gu"` Crossref metadata.
+
+### Milestone 43 general engine fixes (+2 regression tests in `tests/test_v16_diamond_fixes.py`)
+
+1. **`portal/pdf_engine/independent_review.py` (`fit()`)**: defers pre-emptive `balance_pages()` until `rerender()` actually raises `SparseLayout` when `entailment` is active and no required closing limitation was dropped (eliminated all `page-balance` filler oscillation calls: 4 → 0 in `run164j` and `run165c`).
+2. **`portal/pdf_engine/research_expansion.py` (`budget()`)**: raises quantitative long Mini-Project (`body_pages >= 8`) budget to `count = 5` and `words = min(1600, max(600, body_pages * 130))` so 16–24 page technical reports do not recycle 1–2 abstracts.
+
 ## Milestone 42 — 5/5 pilot exported, independent EC2 catch, and 5 general engine fixes (2026-12-30 07:20 UTC)
 
 **Pilot status: 5/5 exported & audited across Modern, SRIT Classic, and SRIT Original; 4/5 accepted with honest minor caveats (`h01-base-isolation`, `b15-webster`, `b12-narayan`, `h03-green-revolution`); 1/5 (`h07-rc-beam`) held back pending ACI 318 re-export (`6.4 MB` checkpoint saved).** Remaining 43 release cases have **not** started yet. `main` (`e6d789c`) and production remain untouched. Base commit: `17fede2d23a0da7988591b4b07471ecec8811a80`.

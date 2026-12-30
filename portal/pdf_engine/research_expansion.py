@@ -114,8 +114,8 @@ def budget(d, disciplines):
         count = 5 if body_pages >= 6 else 4
         words = min(2200, max(1000, body_pages * 220))
     else:
-        count = 4 if kind == "mini" else 3
-        words = min(1200, max(600, body_pages * 110))
+        count = 5 if (kind == "mini" and body_pages >= 8) else (4 if kind == "mini" else 3)
+        words = min(1600, max(600, body_pages * 130))
     return dict(sources=min(MAX_SOURCES, count), words=words, minimum=3 if kind == "mini" else 1,
                 qualitative=qualitative)
 

@@ -705,5 +705,122 @@ def test_renew_does_not_recycle_exhausted_source_material():
     assert [m["citation"] for m in sole_seen[0]["sourceMaterial"]] == ["[1]"]
 
 
+def test_fit_defers_page_balance_until_actual_sparse_layout():
+    import asyncio
+    from portal.pdf_engine import independent_review as review
+    from tests.test_v15_grounded_repair import job
+    from tests.test_v15_meaning_recovery import ON, engine
+    from tests.test_v15_paragraph_repair import D, REWORDED, plan_for
+
+    verbose = (
+        f"{REWORDED} "
+        "Reopening blocked tidal creeks restores natural recruitment of propagules without nursery planting. "
+        "Additional repetitive context repeats that blocked tidal creeks impede propagule movement across the shoreline."
+    )
+    tightened = f"{REWORDED}"
+    filler = "Coordinated drainage checks help sustain young plantings through seasonal tidal cycles."
+
+    # Case 1: rerender succeeds after tightening -> BALANCE_PROMPT must NOT be called.
+    events_ok = []
+
+    def rw_ok(row):
+        return tightened
+
+    def wrap_ok(base):
+        async def call(prompt, payload):
+            if "SOURCE-GROUNDED PAGE BALANCE" in prompt:
+                events_ok.append("balance")
+                return {"additions": {"1.1": filler}}
+            return await base(prompt, payload)
+        return call
+
+    async def render_ok(candidate):
+        events_ok.append("render")
+        return candidate
+
+    first_defect_ok = True
+
+    def defects_ok(payload):
+        nonlocal first_defect_ok
+        if first_defect_ok:
+            first_defect_ok = False
+            return [{
+                "block": "1.1",
+                "kind": "repetition",
+                "evidence": "Additional repetitive context repeats that blocked tidal creeks impede propagule movement across the shoreline.",
+                "reason": "Repeats the earlier tidal creek statement in the same paragraph.",
+            }]
+        return []
+
+    with job():
+        _, res_ok = asyncio.run(review.enforce(
+            plan_for(verbose, heading="2.1 Background", **ON),
+            D,
+            wrap_ok(engine(rw_ok, defects=defects_ok)),
+            rerender=render_ok,
+            grounded=True,
+            max_repairs=1,
+        ))
+    assert res_ok["status"] == "passed"
+    assert "balance" not in events_ok
+    assert "render" in events_ok
+
+    # Case 2: rerender raises SparseLayout -> BALANCE_PROMPT IS called to restore fill.
+    events_sparse = []
+
+    def wrap_sparse(base):
+        async def call(prompt, payload):
+            if "SOURCE-GROUNDED PAGE BALANCE" in prompt:
+                events_sparse.append("balance")
+                return {"additions": {"1.1": filler}}
+            return await base(prompt, payload)
+        return call
+
+    async def render_sparse(candidate):
+        events_sparse.append("render")
+        if filler not in candidate["body"][0][2][1][1]:
+            raise review.SparseLayout("Page 2: sparse body", {2: (0.7, 0.75)})
+        return candidate
+
+    first_defect_sparse = True
+
+    def defects_sparse(payload):
+        nonlocal first_defect_sparse
+        if first_defect_sparse:
+            first_defect_sparse = False
+            return [{
+                "block": "1.1",
+                "kind": "repetition",
+                "evidence": "Additional repetitive context repeats that blocked tidal creeks impede propagule movement across the shoreline.",
+                "reason": "Repeats the earlier tidal creek statement in the same paragraph.",
+            }]
+        return []
+
+    with job():
+        out_sparse, res_sparse = asyncio.run(review.enforce(
+            plan_for(verbose, heading="2.1 Background", **ON),
+            D,
+            wrap_sparse(engine(rw_ok, defects=defects_sparse)),
+            rerender=render_sparse,
+            grounded=True,
+            max_repairs=1,
+        ))
+    assert res_sparse["status"] == "passed"
+    assert "balance" in events_sparse
+    assert filler in out_sparse["body"][0][2][1][1]
+
+
+def test_long_technical_mini_project_gets_five_source_budget():
+    from portal.pdf_engine import research_expansion as rx
+
+    long_mini = rx.budget(dict(kind="mini", pages=18), ["quantitative"])
+    short_mini = rx.budget(dict(kind="mini", pages=13), ["quantitative"])
+    case = rx.budget(dict(kind="caseStudy", pages=8), ["quantitative"])
+    assert long_mini["sources"] == 5
+    assert short_mini["sources"] == 4
+    assert case["sources"] == 3
+    assert long_mini["words"] > case["words"] > short_mini["words"]
+
+
 
 

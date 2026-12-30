@@ -4178,7 +4178,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 needs[group] = max(needs.get(group, 0), 30)
                 prefer = {k for k in prefer if not k.startswith(f"{group}.")} | {closing[-1]}
                 developed = True
-        if needs:
+        if needs and (rerender is None or developed or not entailment.active()):
             # After the last correction, added text only reasons from what the page already states.
             candidate = await balance_pages(
                 candidate, d, call, needs, sources, analysis, protected, removed, prefer, reasoning=last,
