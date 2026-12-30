@@ -1866,27 +1866,28 @@ def audit_pdf_bytes(
 
     words: dict[int, int] = {}
     for idx, pg in enumerate(pages, 1):
-        txt = re.sub(r"https?://\S+|\S+@\S+", "", _norm_ws(pg["text"]))
+        raw_ws = _norm_ws(pg["text"])
+        txt = _norm_ws(re.sub(r"https?://\S+|\S+@\S+", "", raw_ws))
         words[idx] = len(txt.split())
         code_snips = planned_code_by_page.get(idx, [])
         for code_snip in code_snips:
             m_cb = code_markup_artifact(code_snip)
             if m_cb:
                 errors.append(f'Page {idx} code block contains raw LaTeX / markup: "{code_snip[max(0, m_cb.start() - 15): m_cb.end() + 15]}".')
+        raw_no_code = raw_ws
+        for code_snip in code_snips:
+            raw_no_code = raw_no_code.replace(_norm_ws(code_snip), "")
+        txt_no_code = _norm_ws(re.sub(r"https?://\S+|\S+@\S+", "", raw_no_code)) if code_snips else txt
         for label, pat in _RAW_PATTERNS:
             if label == "snake_case artefact":
                 scanned = re.sub(
                     r"\b(?:CREATE TABLE|INSERT INTO|SELECT|PRAGMA|UPDATE|DELETE FROM|ALTER TABLE)\b[^;]*;",
                     "",
-                    txt,
+                    txt_no_code,
                     flags=re.I,
                 )
-                for code_snip in code_snips:
-                    scanned = scanned.replace(_norm_ws(code_snip), "")
             elif label in ("raw LaTeX / markup", "broken punctuation") and code_snips:
-                scanned = txt
-                for code_snip in code_snips:
-                    scanned = scanned.replace(_norm_ws(code_snip), "")
+                scanned = txt_no_code
             else:
                 scanned = txt
             m = pat.search(scanned)

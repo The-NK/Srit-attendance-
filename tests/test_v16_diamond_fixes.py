@@ -948,6 +948,45 @@ def test_fresh_material_excludes_restated_statements_during_renewal():
     assert 'Ignore "Change as little as needed" under "renew" or "rebuild"' in pr.MEANING_REWRITE_PROMPT
 
 
+def test_audit_strips_code_block_containing_url_before_markup_scan(monkeypatch):
+    from portal.pdf_engine import quality_gate as qg
+
+    code = (
+        'def demo(s):\n'
+        '    h2 = sum(ord(c) * (i + 1)**2 for i, c in enumerate(s))\n'
+        '    return "http://test.com" in s\n'
+    )
+    rendered = f"Intro prose sentence. {code} Closing prose sentence."
+    cover = {"text": "Cover page", "words": [], "height": 842.0, "width": 595.0, "content_bottom": 400.0, "content_top": 60.0}
+    body_ok = {"text": rendered, "words": [], "height": 842.0, "width": 595.0, "content_bottom": 700.0, "content_top": 60.0}
+    body_bad = {"text": f"Intro **bold** prose. {code} Closing prose sentence.", "words": [], "height": 842.0, "width": 595.0, "content_bottom": 700.0, "content_top": 60.0}
+
+    monkeypatch.setattr(qg, "_page_texts_and_geometry", lambda _b: [cover, body_ok])
+    monkeypatch.setattr(qg, "_density_metrics", lambda *a, **k: ({}, []))
+    monkeypatch.setattr(qg, "_audit_glyphs", lambda *a, **k: None)
+    monkeypatch.setattr(qg, "_audit_geometry", lambda *a, **k: None)
+    monkeypatch.setattr(qg, "_audit_captions", lambda *a, **k: None)
+    monkeypatch.setattr(qg, "_audit_footers", lambda *a, **k: None)
+    monkeypatch.setattr(qg, "_audit_references", lambda *a, **k: None)
+    monkeypatch.setattr(qg, "_audit_duplicates", lambda *a, **k: None)
+    monkeypatch.setattr(qg, "_audit_plan_content", lambda *a, **k: None)
+    monkeypatch.setattr("portal.pdf_engine.semantic_v9.semantic_issues", lambda _p: [])
+
+    plan = {
+        "kind": "caseStudy",
+        "body": [("1. Intro", "", [("p", "Intro prose sentence."), ("code", code), ("p", "Closing prose sentence.")])],
+    }
+    res = qg.audit_pdf_bytes(b"%PDF-1.4", expected_pages=2, plan=plan, kind="caseStudy", strict_fill=False)
+    markup_errs = [e for e in res["errors"] if "raw LaTeX / markup" in e]
+    assert markup_errs == []
+
+    # Actual ** markup in prose outside the code block must still be flagged.
+    monkeypatch.setattr(qg, "_page_texts_and_geometry", lambda _b: [cover, body_bad])
+    res_bad = qg.audit_pdf_bytes(b"%PDF-1.4", expected_pages=2, plan=plan, kind="caseStudy", strict_fill=False)
+    assert any("raw LaTeX / markup" in e for e in res_bad["errors"])
+
+
+
 
 
 
