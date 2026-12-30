@@ -1028,6 +1028,15 @@ def _fit(heading, statement):
     return 0
 
 
+def _covered_tokens(texts):
+    return [set(concept_tokens(s)) for body in texts for s in sentences(body)]
+
+
+def _restates_text(statement, covered):
+    words = set(concept_tokens(statement))
+    return bool(covered) and bool(words) and any(len(words & c) / len(words) >= 0.5 for c in covered)
+
+
 def fresh_material(heading, text, pool, used, taken, must=(), limit=5, said=()):
     """Unused evidence for a paragraph that has to say something new."""
     own = set(concept_tokens(f"{heading} {text}"))
@@ -1035,11 +1044,10 @@ def fresh_material(heading, text, pool, used, taken, must=(), limit=5, said=()):
             and not _is_official_text(m["statement"]) and suits(heading, m["statement"])
             and (m["citation"].strip("[]") in must or (not is_used(m, used) and _fit(heading, m["statement"]) >= 0))]
     # Evidence close to what the report already says would only restate it.
-    covered = [set(concept_tokens(s)) for body in [text, *said] for s in sentences(body)] if said else []
+    covered = _covered_tokens([text, *said]) if said else []
 
     def restates(m):
-        words = set(concept_tokens(m["statement"]))
-        return bool(said) and bool(words) and any(len(words & c) / len(words) >= 0.5 for c in covered)
+        return bool(said) and _restates_text(m["statement"], covered)
 
     if said:
         non_restating = [m for m in rows if not restates(m)]
@@ -1198,9 +1206,12 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                 # Repeating the same edit has failed twice: rebuild from different evidence.
                 for k, row in pending.items():
                     offered, _, must = meta[k]
+                    said = [b for j, b in prose.items() if j != k and not j.startswith("0.")]
+                    covered = _covered_tokens([prose[k], *said])
                     spare = [m for m in pool if m["statement"] not in taken and suits(row["section"], m["statement"])
                              and not procedural(m["statement"]) and not is_used(m, used)
-                             and _fit(row["section"], m["statement"]) >= 0]
+                             and _fit(row["section"], m["statement"]) >= 0
+                             and not _restates_text(m["statement"], covered)]
                     if row["sourceMaterial"] and spare:
                         own = set(concept_tokens(f"{row['section']} {row['paragraph']}"))
                         spare.sort(key=lambda m: (m["citation"].strip("[]") not in must,
@@ -1210,6 +1221,10 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                         taken.update(m["statement"] for m in fresh)
                         offered.update(m["citation"].strip("[]") for m in fresh)
                         row["sourceMaterial"] = fresh
+                    elif row.get("strategy") == "renew":
+                        row["sourceMaterial"] = [
+                            m for m in row["sourceMaterial"] if m["citation"].strip("[]") in must
+                        ]
                     row.pop("previousAttempt", None)
                     row["strategy"] = "rebuild"
             try:

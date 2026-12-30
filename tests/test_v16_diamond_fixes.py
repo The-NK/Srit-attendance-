@@ -1134,3 +1134,95 @@ def test_sensitivity_section_keeps_source_material_empty_in_rewrite(monkeypatch)
     assert lit_mats and len(lit_mats[0]) >= 1
     assert "When sourceMaterial is empty in a sensitivity, results, or analysis section" in pr.MEANING_REWRITE_PROMPT
 
+
+def test_rebuild_attempt_excludes_restated_statements_and_clears_stale_renew_material(monkeypatch):
+    import asyncio
+    from portal.pdf_engine import entailment, independent_review as review, paragraph_repair as pr
+    from tests.test_v15_meaning_recovery import ON, engine
+    from tests.test_v15_paragraph_repair import D, REWORDED, plan_for, sources
+
+    restated = "Inflation targeting countries achieve lower basic interest rate levels and reduced rate volatility."
+    fresh = "Independent central banks communicate policy horizons publicly to strengthen nominal anchoring."
+    monkeypatch.setattr(pr, "fresh_material", lambda *a, **k: [{"citation": "[1]", "statement": restated}])
+    monkeypatch.setattr(pr, "material_for", lambda *a, **k: [{"citation": "[1]", "statement": restated}])
+
+    def run_with_pool(pool_rows):
+        plan = plan_for(REWORDED, heading="5.2 Advantages", **ON)
+        # Add another paragraph in same report stating the restated finding and holding [1].
+        plan["body"][0][2].append(("p", f"{restated} [1]"))
+        inv = review.sections(plan, "seminar")
+        sec = next(s for s in inv.values() if "1.1" in s["blocks"])
+        finding = review._finding(sec, "1.1", "repetition", "major", "Repeats block 1.2.", REWORDED)
+        monkeypatch.setattr(review, "source_material", lambda *a, **k: list(pool_rows))
+        seen = []
+        base = engine(lambda row: row["paragraph"])
+
+        async def call(prompt, payload):
+            if "WHOLE-PARAGRAPH REPAIR" in prompt:
+                row = payload["paragraphs"]["1.1"]
+                seen.append((row.get("strategy"), list(row["sourceMaterial"])))
+                # Return empty/invalid on attempts 0 and 1 so attempt 2 (rebuild) runs.
+                if len(seen) <= 2:
+                    return {"changes": {"1.1": "too short"}}
+            return await base(prompt, payload)
+
+        with entailment.scope(ON):
+            asyncio.run(pr.rewrite(plan, D, call, {"1.1": [finding]}, sources(), None, set(), [], inv))
+        return seen
+
+    # Case A: spare has one restated and one fresh statement -> rebuild keeps only fresh.
+    seen_a = run_with_pool([
+        {"citation": "[1]", "statement": restated},
+        {"citation": "[2]", "statement": fresh},
+    ])
+    rebuild_a = [s for s in seen_a if s[0] == "rebuild"]
+    assert rebuild_a
+    assert all(fresh in m["statement"] for m in rebuild_a[0][1])
+    assert all(restated not in m["statement"] for m in rebuild_a[0][1])
+
+    # Case B: spare has only restated statement during renew -> rebuild clears stale sourceMaterial.
+    seen_b = run_with_pool([{"citation": "[1]", "statement": restated}])
+    rebuild_b = [s for s in seen_b if s[0] == "rebuild"]
+    assert rebuild_b
+    assert rebuild_b[0][1] == []
+
+
+def test_review_downgrades_summary_section_repetition_to_minor():
+    from portal.pdf_engine import independent_review as review
+
+    def validate(sec_name):
+        section = {
+            "id": "s7.0",
+            "page": 8,
+            "section": sec_name,
+            "chapter": "",
+            "blocks": {"7.0": "Inflation targeting improves monetary predictability across policy horizons."},
+            "codeBlocks": [],
+        }
+        answer = {
+            "reviews": {
+                "s7.0": {
+                    "verdict": "fail",
+                    "assessment": "Restates earlier empirical result.",
+                    "claims": [{"block": "7.0", "claim": "Inflation targeting improves monetary predictability across policy horizons.", "basis": "scope"}],
+                    "findings": [{
+                        "block": "7.0",
+                        "severity": "major",
+                        "category": "repetition",
+                        "message": "Already stated in section 5.1.",
+                        "evidence": "Inflation targeting improves monetary predictability across policy horizons.",
+                    }],
+                }
+            }
+        }
+        valid, errors = review._validate_reviews(answer, {"s7.0": section}, {}, {"input": "inflation targeting"}, None, False)
+        assert not errors
+        return valid["s7.0"]
+
+    summary = validate("Synthesis and Conclusion")
+    assert summary["verdict"] == "pass"
+    assert summary["findings"][0]["severity"] == "minor"
+
+    body = validate("Advantages")
+    assert body["verdict"] == "fail"
+    assert body["findings"][0]["severity"] == "major"

@@ -2022,6 +2022,11 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     severity = "major"
                 if entailment.active() and _REPEATED_CITATION.search(message) and not _UNSUPPORTED_REVIEW.search(message):
                     severity = "minor"  # Each sentence carries its own citation by design.
+                if (
+                    category.strip().lower() == "repetition"
+                    and (block.startswith("0.") or _SUMMARY_SECTION.search(f"{section['section']} {section['chapter']}"))
+                ):
+                    severity = "minor"
                 findings.append(_finding(
                     section, block, category,
                     severity, message, proof,
@@ -2276,7 +2281,12 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
             if not claims and not findings:
                 raise ValueError(_NO_CLAIM)
             blocking = any(f["severity"] in BLOCKING for f in findings)
-            if verdict == "fail" and not blocking and not (entailment.active() and any(
+            downgraded_summary_rep = any(
+                f["category"].strip().lower() == "repetition"
+                and (f["block"].startswith("0.") or _SUMMARY_SECTION.search(f"{section['section']} {section['chapter']}"))
+                for f in findings
+            )
+            if verdict == "fail" and not blocking and not downgraded_summary_rep and not (entailment.active() and any(
                     _REPEATED_CITATION.search(f["message"]) for f in findings)):
                 raise ValueError("failed review has no critical or major finding")
             accepted[sid] = dict(
