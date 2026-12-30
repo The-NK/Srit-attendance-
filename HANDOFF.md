@@ -2,6 +2,21 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 50 — Wave 2B (5/5) complete, cumulative 25/48 accepted w/ caveats, and M50a–c general fixes (2026-12-30 16:09 UTC)
+
+**Wave 2B COMPLETE (5/5 exported, audited across Modern/Classic/Original, independently math/code/fact-verified, visually inspected): `b06-microplastics_r5`, `b07-antibiotics_r6`, `b08-spring_r3`, `b09-hashing_r7`, `b10-photoelectric_r7`. Cumulative release progress: `25/48` accepted with honest minor caveats (`5/5` Pilot + `10/10` Original Matrix + `10/21` remaining Benchmark; `0/48` strict unqualified 10/10), `23/48` remaining (Benchmark: 11, Metamorphic: 5, Holdout: 7).** `main` (`e6d789c`) and production remain untouched.
+
+### General engine fixes committed & pushed on `cursor/quote-support-fixtures-1b4e`
+
+1. **Milestone 50a (`40688a5`) — `portal/pdf_engine/analysis_chain.py`**: escalates significant-digit precision `(0, 6, 7, 8, 9, 10, 12)` in `coherent_substitution()` so prefixed/non-SI unit conversions (`eV → J`) reproduce the coherent SI result and pass `check_inline_arithmetic` without falling back to unconverted operands (+1 regression test; `59/59` targeted pytest passed). Cleared `b10-photoelectric` `2.3 / 6.6261e-34` mismatch cleanly.
+2. **Milestone 50b (`b3a5977`) — `portal/ai_provider.py`**: rejects malformed unquoted trailing JSON properties (`[A-Za-z_]\w*\s*:\s*(?:"|\{|\[|-?\d|true\b|false\b|null\b)`) in `_parse_llm_json_basic()` before calling `_escape_inner_json_quotes()` so metadata like `profile: "rebuild"` / `rational: "..."` cannot leak into prose (+1 regression test; `95/95` targeted pytest + `32` subtests passed). Cleared `b09-hashing` block `4.9` corruption cleanly (`b09-hashing_r7`: `10/10`, `0` findings, **15/15 body pages in `88–95%`**).
+3. **Milestone 50c (`485b58e`) — `portal/pdf_engine/analysis_chain.py`**: skips bare mantissas followed by Unicode/ASCII scientific-notation tails (`×10⁸`, `×10^(-34)`, `×10⁻¹⁹`) in `misrounded_values()` so constants like `c = 2.99792458×10⁸ m/s` are not falsely compared against unrelated variables (`Ephoton = 3.0996 eV`) (+1 regression test; `56/56` targeted pytest passed). Cleared `b10-photoelectric_r6` false-positive rounding block (`b10-photoelectric_r7`: `10/10`, `0` findings, `11/12` body pages in `88–95%`).
+
+- Expected pytest baseline after M50a–c: **`1,410`** (`1,407` M49 + `3` new tests in `tests/test_v16_diamond_fixes.py`; full suite to run at final release gate).
+- Artifacts under `/tmp/srit-v15/wave2b/`: `b06-microplastics_r5` (10p, `10/10`), `b07-antibiotics_r6` (10p, `9/9`), `b08-spring_r3` (16p, `20/20`), `b09-hashing_r7` (7p, `10/10`), `b10-photoelectric_r7` (6p, `10/10`). All `0` findings, `147/147` rendered pages visually inspected. See `docs/live-verification-v15/scorecards-final.md` for SHA-256 prefixes, per-style fills, and honest caveats.
+- Active key pool: **`83` unique Gemini keys** (all runs executed under `SRIT_ALLOW_PAID_PROVIDERS=0 SRIT_REQUIRE_CAPABLE_MODELS=1`).
+- **Next:** Benchmark Wave 2C (`b11-irrigation` and `b13-tunnelling` already running in background; then `b14-rooftop-solar`, `b16-overfitting`, `b17-crispr`).
+
 ## Milestone 49 — Wave 2A (5/5) complete, cumulative 20/48 accepted w/ caveats, and M49a–b general fixes (2026-12-30 14:16 UTC)
 
 **Wave 2A COMPLETE (5/5 exported, audited across Modern/Classic/Original, independently math/fact-verified, visually inspected): `b01-rainwater_r8`, `b02-powerfactor_r2`, `b03-corrosion_r2`, `b04-inflation_r5`, `b05-memory_r5`. Cumulative release progress: `20/48` accepted with honest minor caveats (`5/5` Pilot + `10/10` Original Matrix + `5/21` remaining Benchmark; `0/48` strict unqualified 10/10), `28/48` remaining (Benchmark: 16, Metamorphic: 5, Holdout: 7).** `main` (`e6d789c`) and production remain untouched.
