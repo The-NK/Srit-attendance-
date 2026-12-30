@@ -991,6 +991,48 @@ def test_audit_strips_code_block_containing_url_before_markup_scan(monkeypatch):
     assert any("raw LaTeX / markup" in e for e in res_bad["errors"])
 
 
+def test_renew_in_non_results_section_omits_verified_results_payload(monkeypatch):
+    import asyncio
+    from portal.pdf_engine import entailment, independent_review as review, paragraph_repair as pr
+    from tests.test_v15_meaning_recovery import ON, engine
+    from tests.test_v15_paragraph_repair import D, REWORDED, plan_for, sources
+
+    monkeypatch.setattr(pr.analysis_chain, "evidence_text", lambda _a: "")
+    monkeypatch.setattr(pr.analysis_chain, "table_quantities", lambda _a: "")
+    analysis = {
+        "type": "formula",
+        "table": {"rows": [["Total ops", "3986.3"]]},
+        "paragraphs": ["Assumptions: 100 vertices, 500 edges.", "Sensitivity: +10% edges raises ops."],
+        "sensitivity": True,
+    }
+
+    def run_for(heading):
+        plan = plan_for(REWORDED, heading=heading, **ON)
+        inv = review.sections(plan, "caseStudy")
+        sec = next(s for s in inv.values() if "1.1" in s["blocks"])
+        finding = review._finding(sec, "1.1", "repetition", "major", "Repeats block 1.0.", REWORDED)
+        seen_payloads = []
+        base = engine(lambda row: row["paragraph"])
+
+        async def call(prompt, payload):
+            if "WHOLE-PARAGRAPH REPAIR" in prompt:
+                seen_payloads.append(payload)
+            return await base(prompt, payload)
+
+        with entailment.scope(ON):
+            asyncio.run(pr.rewrite(plan, D, call, {"1.1": [finding]}, sources(), analysis, set(), [], inv))
+        return seen_payloads
+
+    scope_payloads = run_for("5. Scope")
+    assert scope_payloads and "verifiedResults" not in scope_payloads[0]
+    assert "verifiedSensitivity" not in scope_payloads[0]
+
+    results_payloads = run_for("7.1 Results")
+    assert results_payloads and results_payloads[0]["verifiedResults"] == [["Total ops", "3986.3"]]
+    assert "verifiedSensitivity" in results_payloads[0]
+
+
+
 
 
 

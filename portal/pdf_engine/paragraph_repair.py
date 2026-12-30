@@ -110,6 +110,7 @@ point that neither sameSection nor otherParagraphs makes. Develop one or two off
 concrete mechanism, trade-off or consequence. Without sourceMaterial, reason concretely from facts the report
 has already established. Do not open with "This report" and do not call for holistic or balanced approaches.
 Do not re-list numerical results already stated in sameSection or otherParagraphs; explain a distinct mechanism, operational consequence, or practical advantage instead.
+In an overview, background, scope, or challenges section under "renew", do not restate worked numbers or input counts already given elsewhere; explain a distinct boundary condition, mechanism, failure mode, or implementation assumption instead.
 Ignore "Change as little as needed" under "renew" or "rebuild": discard the repeated episode, example or argument entirely instead of rewording it, and introduce a distinct point from sourceMaterial (or concrete reasoning from established facts when sourceMaterial is empty).
 When sectionDuty is given, the whole paragraph serves it under every strategy. Ignore offered statements that
 do not serve it.
@@ -1179,7 +1180,15 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             payload = dict(title=plan.get("title"), topic=topic, paragraphs=pending,
                            otherParagraphs=context, removedStatements=list(removed)[-25:],
                            studentNotes=str(d.get("notes") or ""))
-            if analysis:
+            _quant_renew_section = re.compile(
+                r"\b(?:method|calculat|analy|result|perform|sensitiv|conclus|summar|eval|worked|example)",
+                re.I,
+            )
+            needs_results = any(
+                row.get("strategy") != "renew" or _quant_renew_section.search(str(row.get("section") or ""))
+                for row in pending.values()
+            )
+            if analysis and needs_results:
                 payload["verifiedResults"] = (analysis.get("table") or {}).get("rows")
                 payload["verifiedAssumptions"] = (analysis.get("paragraphs") or [""])[0]
                 if analysis.get("sensitivity"):
