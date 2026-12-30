@@ -110,6 +110,7 @@ point that neither sameSection nor otherParagraphs makes. Develop one or two off
 concrete mechanism, trade-off or consequence. Without sourceMaterial, reason concretely from facts the report
 has already established. Do not open with "This report" and do not call for holistic or balanced approaches.
 Do not re-list numerical results already stated in sameSection or otherParagraphs; explain a distinct mechanism, operational consequence, or practical advantage instead.
+Ignore "Change as little as needed" under "renew" or "rebuild": discard the repeated episode, example or argument entirely instead of rewording it, and introduce a distinct point from sourceMaterial (or concrete reasoning from established facts when sourceMaterial is empty).
 When sectionDuty is given, the whole paragraph serves it under every strategy. Ignore offered statements that
 do not serve it.
 A cited sentence states one fact. Split a compound claim so that each cited sentence rests on one statement.
@@ -1036,7 +1037,19 @@ def fresh_material(heading, text, pool, used, taken, must=(), limit=5, said=()):
         words = set(concept_tokens(m["statement"]))
         return bool(said) and bool(words) and any(len(words & c) / len(words) >= 0.5 for c in covered)
 
-    rows.sort(key=lambda m: (m["citation"].strip("[]") not in must, is_used(m, used), restates(m),
+    if said:
+        non_restating = [m for m in rows if not restates(m)]
+        if non_restating:
+            covered_must = {m["citation"].strip("[]") for m in non_restating}
+            rows = non_restating + [
+                m for m in rows
+                if restates(m) and m["citation"].strip("[]") in must
+                and m["citation"].strip("[]") not in covered_must
+            ]
+        else:
+            rows = [m for m in rows if m["citation"].strip("[]") in must]
+
+    rows.sort(key=lambda m: (restates(m), m["citation"].strip("[]") not in must, is_used(m, used),
                              -_fit(heading, m["statement"]),
                              len(m["statement"].split()) > 40, -len(own & set(concept_tokens(m["statement"])))))
     return rows[:limit]

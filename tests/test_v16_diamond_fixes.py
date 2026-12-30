@@ -883,6 +883,72 @@ def test_overflow_repair_accepts_comma_normalized_numbers(monkeypatch):
     assert plan_b["body"][1][2][0][1] == original_text
 
 
+def test_performance_claim_issues_accepts_cited_verified_ledger_quantity():
+    from portal.pdf_engine import evidence
+    from portal.pdf_engine.semantic_v9 import performance_claim_issues
+
+    url = "https://doi.org/10.1145/example.vacuum"
+    contract = evidence.seal({
+        "researchLedger": [
+            {
+                "citation": 1,
+                "url": url,
+                "metadataStatus": "verified",
+                "periodMismatch": False,
+                "passage": "Vacuum filters achieve 15% less space and higher throughput than Bloom filters.",
+            }
+        ]
+    })
+
+    def _plan(sentence):
+        return {
+            "abstract": [],
+            "body": [("2. Analysis", "", [("p", sentence)])],
+            "refs": [f"[1] Vacuum Filters. {url}"],
+            "numericEvidence": [],
+            "evidenceContract": contract,
+        }
+
+    # Cited verified quantity passes even when numericEvidence was stripped by provenance.py.
+    assert performance_claim_issues(_plan("Vacuum filters use 15% less space with higher throughput [1].")) == []
+    # Uncited sentence is still rejected.
+    assert performance_claim_issues(_plan("Vacuum filters use 15% less space with higher throughput.")) != []
+    # First-person measured claim is still rejected.
+    assert performance_claim_issues(_plan("We measured 15% lower latency in our throughput test [1].")) != []
+    # Quantity absent from verified passage is still rejected.
+    assert performance_claim_issues(_plan("Vacuum filters use 42% less space with higher throughput [1].")) != []
+
+
+def test_fresh_material_excludes_restated_statements_during_renewal():
+    from portal.pdf_engine import paragraph_repair as pr
+
+    repeated_1 = "Pope Sixtus IV sponsored the 1476 Missale Romanum to advance Franciscan reform and prestige."
+    repeated_2 = "Pope Sixtus IV sponsored the missal for Franciscan reform and prestige in Rome."
+    distinct = "Venetian workshops exported printed law treatises to university towns across Germany."
+    said = ["Pope Sixtus IV sponsored the 1476 Missale Romanum to advance Franciscan reform and prestige."]
+
+    pool_with_distinct = [
+        {"citation": "[1]", "statement": repeated_1},
+        {"citation": "[2]", "statement": distinct},
+    ]
+    out_distinct = pr.fresh_material("Objectives", repeated_2, pool_with_distinct, set(), set(), must=("1",), said=said)
+    # Distinct unused statement comes back; restated [1] is retained only if [1] is required by must and uncovered.
+    assert [m["statement"] for m in out_distinct][0] == distinct
+    assert any(m["citation"] == "[1]" for m in out_distinct)
+
+    # Without must, restated [1] is completely excluded when a distinct candidate exists.
+    out_no_must = pr.fresh_material("Objectives", repeated_2, pool_with_distinct, set(), set(), must=(), said=said)
+    assert [m["statement"] for m in out_no_must] == [distinct]
+
+    # When only restated statements exist and must is empty, return empty so renewal reasons fresh.
+    pool_only_repeat = [{"citation": "[1]", "statement": repeated_1}]
+    assert pr.fresh_material("Objectives", repeated_2, pool_only_repeat, set(), set(), must=(), said=said) == []
+
+    # Prompt explicitly overrides "Change as little as needed" under renew/rebuild.
+    assert 'Ignore "Change as little as needed" under "renew" or "rebuild"' in pr.MEANING_REWRITE_PROMPT
+
+
+
 
 
 
