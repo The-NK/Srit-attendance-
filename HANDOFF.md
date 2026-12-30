@@ -2,6 +2,23 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 48 — Wave 1B (5/5) complete, Original Matrix 10/10, cumulative 15/48 accepted w/ caveats, and M48a–e general fixes (2026-12-30 12:28 UTC)
+
+**Wave 1B COMPLETE (5/5 exported, audited across Modern/Classic/Original, independently math/fact-verified, visually inspected): `bayes_r3`, `salt`, `dijkstra_r8`, `enzyme_r7`, `heat_r9`. Cumulative release progress: `15/48` accepted with honest minor caveats (`5/5` Pilot + `10/10` Original Matrix; `0/48` strict unqualified 10/10), `33/48` remaining (Benchmark: 21, Metamorphic: 5, Holdout: 7).** `main` (`e6d789c`) and production remain untouched.
+
+### General engine fixes committed & pushed on `cursor/quote-support-fixtures-1b4e`
+
+1. **Milestone 48a (`b50b408`) — `portal/pdf_engine/paragraph_repair.py`**: `MEANING_REWRITE_PROMPT` adds uncited textbook/`verifiedResults` reasoning rule under `sectionDuty` when no source statement supports it.
+2. **Milestone 48b (`b7d4e62`) — `portal/pdf_engine/paragraph_repair.py`**: `MEANING_REWRITE_PROMPT` adds thin-`mustCite` anti-filler anchor guidance (`63/63` targeted pytest passed).
+3. **Milestone 48c (`25fdc7b`) — `portal/pdf_engine/paragraph_repair.py`**: adds non-results `renew` guidance and gates `payload["verifiedResults"]`/`verifiedAssumptions`/`verifiedSensitivity` behind `_quant_renew_section` when every chunk block is `strategy=="renew"` (+1 regression test; `142/142` targeted pytest passed). Cleared FC-054 renewal repetition loops on `dijkstra_r8` and `enzyme_r7`.
+4. **Milestone 48d (`8bf15ac`) — `portal/pdf_engine/independent_review.py`**: adds `_effective_planned_objectives(academic, analysis)` and wires into `review_sections()` `scope` and `plannedObjectives` (+1 regression test; `82/82` targeted pytest passed).
+5. **Milestone 48e (`55cee16`) — `portal/pdf_engine/independent_review.py`**: adds `_has_parametric_sensitivity(analysis)` (distinguishing true parametric/`%` sensitivity sweeps from two-case comparison ratios such as `Qthick / Qbase`) and single-sentence trailing-clause stripping for `method` (`82/82` targeted pytest passed). Cleared `heat_r8` deadlock cleanly on `heat_r9` (`20/20`, `0` findings, `6/6` Modern in `88–95%`).
+
+- Expected pytest baseline after M48a–e: **`1,404`** (`1,402` M47 + `2` new tests in `tests/test_v16_diamond_fixes.py`; full suite to run at final release gate).
+- Artifacts under `/tmp/srit-v15/wave1b/`: `bayes_r3` (7p, `10/10`, 0 findings), `salt` (10p, `8/8`, 3 minor), `dijkstra_r8` (8p, `10/10`, 0 findings), `enzyme_r7` (9p, `10/10`, 0 findings), `heat_r9` (14p, `20/20`, 0 findings). See `docs/live-verification-v15/scorecards-final.md` for SHA-256 prefixes, per-style fills, and honest caveats.
+- Active key pool: **`68` unique Gemini keys** discovered (`GEMINI_API_KEY`..`GEMINI_API_KEY_67`, with new keys serving `gemini-3-flash-preview` cleanly in `0.6–11 s` under `SRIT_ALLOW_PAID_PROVIDERS=0 SRIT_REQUIRE_CAPABLE_MODELS=1`).
+- **Next:** Benchmark Wave 2A (`b01-rainwater`–`b05-memory`; `b01-rainwater_r2` already running after first run caught a `meter**3 / year` vs `m^3` dimensional mismatch on `tankSize`).
+
 ## Milestone 47 — Wave 1A (5/5) complete, cumulative 10/48 accepted w/ caveats, and M44–M46 general fixes (2026-12-30 10:10 UTC)
 
 **Wave 1A COMPLETE (5/5 exported, audited across Modern/Classic/Original, independently math/fact-verified, visually inspected): `tidal_r2`, `truss_r3`, `lichen_r3`, `printing_r3`, `bloom_r6`. Cumulative release progress: `10/48` accepted with honest minor caveats (`0/48` strict unqualified 10/10), `38/48` remaining (Wave 1B: 5, Benchmark: 21, Metamorphic: 5, Holdout: 7).** `main` (`e6d789c`) and production remain untouched.
