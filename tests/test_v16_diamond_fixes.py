@@ -1226,3 +1226,40 @@ def test_review_downgrades_summary_section_repetition_to_minor():
     body = validate("Advantages")
     assert body["verdict"] == "fail"
     assert body["findings"][0]["severity"] == "major"
+
+
+def test_coherent_substitution_escalates_precision_for_si_units():
+    from portal.pdf_engine import analysis_chain, quality_gate
+
+    spec = {
+        "type": "chain",
+        "assumptions": "Monochromatic light in vacuum interacting via one-to-one photon-electron collision.",
+        "inputs": {
+            "lambdaVal": {"value": 4e-7, "unit": "m", "meaning": "incident light wavelength"},
+            "phi": {"value": 2.3, "unit": "eV", "meaning": "work function of metal"},
+            "h": {"value": 6.62607e-34, "unit": "J*s", "meaning": "Planck constant"},
+            "c": {"value": 299792458, "unit": "m/s", "meaning": "speed of light"},
+            "q": {"value": 1.602176634e-19, "unit": "C", "meaning": "elementary charge"},
+        },
+        "steps": [
+            {"symbol": "Ephoton", "label": "photon energy", "expression": "h * c / lambdaVal", "unit": "eV"},
+            {"symbol": "Kmax", "label": "maximum kinetic energy", "expression": "Ephoton - phi", "unit": "eV"},
+            {"symbol": "Vstop", "label": "stopping potential", "expression": "Kmax / q", "unit": "V"},
+            {"symbol": "fcut", "label": "cutoff frequency", "expression": "phi / h", "unit": "Hz"},
+        ],
+        "checks": [
+            {"label": "Energy conservation check", "left": "Ephoton", "right": "phi + Kmax", "relation": "="},
+        ],
+    }
+
+    solved = analysis_chain.solve(spec)
+    for paragraph in solved["paragraphs"]:
+        assert quality_gate.check_inline_arithmetic(paragraph) == []
+
+    steps = {s["symbol"]: s for s in solved["steps"]}
+    joined = " ".join(solved["paragraphs"])
+    assert steps["fcut"]["substitution"] == "3.68501e-19 / 6.62607e-34"
+    assert "2.3 / 6.6261e-34" not in joined
+    assert "≈" not in joined
+    assert steps["Ephoton"]["substitution"] == "6.6261e-34 * 299792458 / 4e-07"
+

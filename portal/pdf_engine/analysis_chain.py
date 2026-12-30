@@ -806,19 +806,33 @@ def solve_chain(spec):
         if not names or any(n in degrees for n in names):
             return None
 
-        def value_text(match):
-            if match[0] not in exact:
-                return match[0]
-            text = fmt(_coherent(values[match[0]])[0])
-            return f"({text})" if text.startswith("-") else text
-
-        candidate = re.sub(r"\b[A-Za-z][A-Za-z0-9]*\b", value_text, r["expression"])
         magnitude, unit_text = _coherent(values[r["symbol"]])
-        candidate_display = _display_expression(candidate)
-        if check_inline_arithmetic(f"{candidate_display} = {fmt(magnitude)}"):
-            return None
         same = fmt(magnitude) == fmt(r["value"])
-        return candidate, candidate_display, "" if same else f"{fmt(magnitude)} {unit_text}".strip()
+        coherent_label = "" if same else f"{fmt(magnitude)} {unit_text}".strip()
+
+        def make_candidate(precision=0):
+            def value_text(match):
+                name = match[0]
+                if name not in exact:
+                    return name
+                val = _coherent(values[name])[0]
+                if not precision:
+                    text = fmt(val)
+                else:
+                    text = f"{val:.{precision}g}"
+                    if "e" in text and 1e-4 <= abs(val) < 1e9:
+                        from decimal import Decimal
+                        text = format(Decimal(text), "f")
+                return f"({text})" if text.startswith("-") else text
+
+            return re.sub(r"\b[A-Za-z][A-Za-z0-9]*\b", value_text, r["expression"])
+
+        for precision in (0, 6, 7, 8, 9, 10, 12):
+            candidate = make_candidate(precision)
+            candidate_display = _display_expression(candidate)
+            if not check_inline_arithmetic(f"{candidate_display} = {fmt(magnitude)}"):
+                return candidate, candidate_display, coherent_label
+        return None
 
     approximate = in_si = False
     for r in results:
