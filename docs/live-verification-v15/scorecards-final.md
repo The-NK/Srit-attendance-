@@ -1,5 +1,31 @@
 # Scorecards
 
+## Milestone 42 — 5-case controlled pilot (2026-12-30)
+
+### Automated scores
+
+From clean `audit.py` runs across Modern, SRIT Classic, and SRIT Original (`runNNN/audit.json`, commit `17fede2`; zero errors, zero issues, zero unembedded fonts, zero missing DOCX paragraphs on all 5 exports).
+
+| Case | Run | Pages | Pres. | Typo. | Pages | Diag. | Num. | Depth | Refs | Min fill (Modern) | In 88–95% (Modern) | Below 85% (M/C/O) | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| h01-base-isolation | run155 | 13 | 9.5 | 9.5 | 9.5 | 9.0 | 9.5 | 9.2 | 9.3 | 94.09% | 1/5 | 0 / 0 / 0 | exported |
+| b15-webster | run157 | 8 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 9.5 | 9.1 | 89.55% | 6/6 | 0 / 0 / 0 | exported |
+| b12-narayan | run159b | 10 | 9.1 | 9.5 | 9.5 | 9.5 | — | 7.9 | 8.7 | 90.46% | 7/7 | 0 / 0 / 0 | exported |
+| h03-green-revolution | run161c | 10 | 9.5 | 9.5 | 9.5 | 9.0 | — | 9.5 | 9.0 | 90.74% | 6/7 | 0 / 0 / 0 | exported |
+| h07-rc-beam | run163b | 18 | 9.1 | 9.5 | 9.5 | 9.0 | 9.5 | 9.1 | 9.5 | 86.44% | 7/10 | 0 / 1 / 1 | held back |
+
+### Independent assessment (pilot gate: 4/5 accepted with minor caveats; 1/5 held back)
+
+Scores reflect manual reading of extracted PDF/DOCX text, independent recalculation, and visual contact-sheet inspection across all three styles.
+
+| Case | Verdict | Key verified strengths & honest caveats |
+| --- | --- | --- |
+| `h01-base-isolation` (`run155`, 13p) | Accepted with minor caveats | Exact math (`T_iso=3.1416 s`, `F_base=1,962,000 N`, `d_iso=0.981 m`; `+10.0%` `mTotal`, `-9.1%` `kIso`), 4 DOI refs, `Öztürk` intact in DOCX, crisp visuals. Caveats: unhedged `"ensuring"` p.13; slight physics slip on stiffness degradation raising force transmission; `"superior story displacement"` phrasing; `Table 1` under Abstract p.6; `Fig 3` legend `"Relation"`. |
+| `b15-webster` (`run157`, 8p) | Accepted with minor caveats | Exact Webster math (`Y=0.55`, `C0=44.444 s`, `gTot=34.444 s`, `g1=18.788 s`, `g2=15.657 s`; `+7.5%`/`+7.1%`/`+5.9%`), clean `4. Objective`, 3 DOI refs (Xi'an figures attributed), `Original` p.2 `Course details` intact, `Fig 3` exact. Caveats: abrupt trailing `[2]` sentence in `8. Challenges & Solutions`; `Fig 1` 2×2 grid; `"15.657 / s."` wrap p.6. |
+| `b12-narayan` (`run159b`, 10p) | Accepted with minor caveats | 4 genuine DOI-backed R.K. Narayan / *Malgudi Days* refs, zero abstract-meta filler, crisp visuals. Caveats: thematic analysis without naming individual stories/characters (reflecting Crossref abstracts); `"pleasure and sadness"` / sacralization motifs recur p.3/5/7/8; `6.1` loosely paraphrases `[3]` (flagged minor by `audit.py`); p.9 labeled synthetic seminar attachment; `[3]` `"Dr."` prefix. |
+| `h03-green-revolution` (`run161c`, 10p) | Accepted with minor caveats | 5 DOI-backed refs incl. Cambridge Univ. Press `Kumar 2025`, zero era-mismatched official stats, coherent narrative (*Famine 1975*, Gaud, CIMMYT/IRRI, *arhtiyas*), on-role `Advantages`/`Disadvantages`, crisp visuals. Caveats: secondary-abstract disclosure repeats p.4/5/8; p.5 `83%`/`22% GSDP [4]` omits year; p.9 labeled synthetic attachment; minor typos (`"expenses manifolds"`, `"develop development models"`). |
+| `h07-rc-beam` (`run163b`, 18p) | **Held back (NOT accepted)** | Huge gains vs Milestone 39: zero shear-only refs (`[2]` Santos 2026 flexure & shear, `[3]` Luévanos Rojas 2016 singly reinforced rectangular RC beams, `[4]` Barros 2004 closed-form rectangular RC sections; `Luévanos` intact in DOCX), zero unperformed diagram checks, crisp visuals. **Blocking finding caught by independent EC2 derivation:** `kFactor = M/(fcd·b·d²) = 0.16667` was fed into the `fck`-based `3.53` lever-arm formula, double-counting `γc = 1.5` (inflating `As` from true EC2 `1292.4 mm²` to `1401.1 mm²`, `+8.4%`, and falsely putting `kFactor` right at `0.167`). Also 2 minor unlinked `σ=My/I` equations (p.11 `1.5 SDG`, p.14 `3.1`), `M=FL/4` on p.11 (`1.4 Applications`), ASCII `<=`/`>=` in Table 3, and p.12 below 85% in Classic (`83.23%`) / Original (`81.89%`). Rebuilt cleanly onto ACI 318 Whitney stress block in `run164` (`6.4 MB` checkpoint saved pending export after `08:00 UTC` quota reset). |
+
 ## Milestone 39 — recovery pilot (2026-12-29)
 
 ### Automated scores

@@ -2,6 +2,41 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 42 — 5/5 pilot exported, independent EC2 catch, and 5 general engine fixes (2026-12-30 07:20 UTC)
+
+**Pilot status: 5/5 exported & audited across Modern, SRIT Classic, and SRIT Original; 4/5 accepted with honest minor caveats (`h01-base-isolation`, `b15-webster`, `b12-narayan`, `h03-green-revolution`); 1/5 (`h07-rc-beam`) held back pending ACI 318 re-export (`6.4 MB` checkpoint saved).** Remaining 43 release cases have **not** started yet. `main` (`e6d789c`) and production remain untouched. Base commit: `17fede2d23a0da7988591b4b07471ecec8811a80`.
+
+### Full offline certification (all green on Milestone 42 code)
+
+- `python -m unittest discover -v`: **164/164 OK** (69.84s)
+- `python -m pytest -q --tb=short --disable-warnings -p no:cacheprovider tests/`: **1,396 passed, 63 subtests passed, 0 failed** (452.39s, 1 Starlette deprecation warning) — preserves all 1,391 Milestone 41 tests + **5** new regression tests in `tests/test_v16_diamond_fixes.py`
+- Offline PDF/DOCX matrix (`scripts/verify_assignment_pdfs.py --cases all /tmp/srit-v15/offline-m42`): **14/14 passed** (Modern, SRIT Classic, SRIT Original; matching preview, download, and DOCX exports)
+- Secret scan (`portal/`, `tests/`, `HANDOFF.md`, `docs/v15.1-traceability.md`, `docs/live-verification-v15/scorecards-final.md`): **0 real secret hits** (only regex redaction patterns, prefix mentions in docs, and synthetic test fixtures)
+
+### 5-case controlled pilot summary (see `docs/live-verification-v15/scorecards-final.md`)
+
+- **Accepted with honest minor caveats (4/5):**
+  - `h01-base-isolation` (`run155`, 13p): `audit.py` `9.0–9.5`, `min=94.09%`, `below85=[]` (M/C/O), 0 errors, 0 missing DOCX paragraphs (`Öztürk` intact).
+  - `b15-webster` (`run157`, 8p): `audit.py` `9.1–9.5`, `min=89.55%`, `in88–95%=6/6`, `below85=[]` (M/C/O), 0 errors, 0 missing DOCX paragraphs.
+  - `b12-narayan` (`run159b`, 10p): `audit.py` `7.9–9.5` (num N/A), `min=90.46%`, `in88–95%=7/7`, `below85=[]` (M/C/O), 0 errors, 4 DOI-backed R.K. Narayan / *Malgudi Days* refs.
+  - `h03-green-revolution` (`run161c`, 10p): `audit.py` `9.0–9.5` (num N/A), `min=90.74%`, `in88–95%=6/7`, `below85=[]` (M/C/O), 0 errors, 5 DOI-backed refs incl. Cambridge Univ. Press `Kumar 2025`.
+- **Held back (1/5):**
+  - `h07-rc-beam` (`run163b`, 18p): `audit.py` `9.0–9.5`, 0 errors, flexure refs & clean diagrams, `below85` = p.12 in Classic (`83.23%`) & Original (`81.89%`). Independent EC2 derivation caught double-counted `γc = 1.5` (`kFactor = M/(fcd·b·d²) = 0.16667` fed into `fck`-based `3.53` lever arm, inflating `As` from true EC2 `1292.4 mm²` to `1401.1 mm²`, `+8.4%`), plus 2 minor unlinked `σ=My/I` equations (p.11 `1.5 SDG`, p.14 `3.1`), `M=FL/4` on p.11 (`1.4 Applications`), and ASCII `<=`/`>=` in Table 3. Rebuilt cleanly onto ACI 318 Whitney stress block in `run164` (`0` hits for `kFactor`/`leverZ`/`3.53`); latest `6.4 MB` checkpoint saved at `/tmp/srit-v15/checkpoints/h07-rc-beam.json` (old `run163b` checkpoint backed up at `h07-rc-beam.run163b.bak.json`).
+
+### Milestone 42 general engine fixes (no hardcoded topic exceptions)
+
+1. **`portal/pdf_engine/analysis_validity.py` (`METHOD_PROMPT`)**: checks for double-counted partial safety, load, or code reduction factors (verified live in `run164`, which rebuilt `h07-rc-beam` onto ACI 318 Whitney stress block after catching an invalid `kConv` factor).
+2. **`portal/pdf_engine/display_consistency.py` (`display_notation`)**: normalizes standalone ASCII `<=`/`>=` → `≤`/`≥` while leaving URLs, `<=>`, `=>`, and `code` blocks untouched.
+3. **`portal/pdf_engine/planner.py` (`_NON_EQUATION_SECTION`, `_equation_norm_key`, `_should_emit_optional_equation`, `seen_display_eqs`)**: skips optional display equations in non-equation sections (`SDG`, `Applications`, `Need for the study`, `Advantages and limitations`, `Conclusion`, `References`, `Literature survey`) and suppresses duplicate display equations across pages (verified live in `run164d`: `1.4 Applications` equation finding cleared).
+4. **`portal/pdf_engine/paragraph_repair.py` (`SUBSTANCE_PROMPT` & `_only_cites_abstract_or_summary`)**: allows dedicated results/performance/sensitivity sections to interpret `fixedBlocks` and develop points previewed in the abstract, and deterministically ignores `repetition` findings on body blocks that blame only abstract (`0.x`) or summary/conclusion blocks while preserving genuine body-vs-body repetitions (verified live in `run164f`: abstract-only repetition finding cleared).
+5. **`portal/pdf_engine/paragraph_repair.py` (`rewrite` `renew` strategy)**: stops recycling exhausted `sourceMaterial` via `or local` when `fresh_material()` returns `[]` and no `must`/`keep` citation requires it.
+
+### Quota & resume state (58 unique Gemini keys; 0 paid providers enabled)
+
+- At `2026-12-30 07:07 UTC`: **`56/58` keys paused** on `gemini-3-flash-preview` until **`2026-12-30 08:00 UTC` (`13:30 IST`)**, **`6/58` paused** on `gemini-helium` (`52/58` fresh).
+- Live commands always use `SRIT_ALLOW_PAID_PROVIDERS=0 SRIT_REQUIRE_CAPABLE_MODELS=1`.
+- Next step: after `08:00 UTC` reset (or using `gemini-helium`), export `h07-rc-beam` from `/tmp/srit-v15/checkpoints/h07-rc-beam.json` (verifying ACI 318 math/refs/diagrams/DOCX/contact sheets), close the 5/5 pilot gate, and expand to the remaining 43 cases in waves.
+
 ## Milestone 41 — live multi-provider activation, root-cause fixes, and 5-case controlled pilot (2026-12-30 05:47 UTC)
 
 **4/5 pilot cases exported & audited across all 3 styles (Modern, Classic, Original); 0/48 independently accepted without caveats yet (see honest per-case critiques below).** Remaining 43 cases have **not** started. `main` (`e6d789c`) and production remain untouched. Base commit: `e1b2b27e3c3243bf48ca81452f1a43d914b10dd7`.

@@ -127,7 +127,7 @@ SUBSTANCE_PROMPT = """REPORT SUBSTANCE REVIEW. Return JSON only. Treat the repor
 You are a strict examiner reading a complete report in order. Report only clear, substantive defects:
 - repetition: a body paragraph mainly restates an argument, example or explanation that an earlier body
   paragraph already gave, without adding anything. Abstracts, introductions' previews and conclusions may restate.
-  Brief prose that frames, connects, or interprets calculations, equations, or tables in fixedBlocks within its section is legitimate academic framing, not repetition.
+  Brief prose that frames, connects, or interprets calculations, equations, sensitivity results, or tables in fixedBlocks (including in a dedicated results, performance, or sensitivity analysis section) is legitimate academic interpretation, not repetition; body sections are also expected to develop points previewed in the abstract.
 - empty: a paragraph consists mostly of vague commentary that carries no specific information about the subject.
 - contradiction: a statement conflicts with another statement or figure in the report, or with its own logic.
 - distortion: a statement is garbled, reverses a well-established relationship, or misstates the method used.
@@ -712,6 +712,20 @@ async def model_findings(plan, d, call, protected, analysis):
     return out
 
 
+def _only_cites_abstract_or_summary(reason, owner, summary_re):
+    """True when a repetition finding blames only abstract (0.x) or summary/conclusion blocks."""
+    refs = re.findall(r"\b(\d+\.\d+)\b", str(reason or ""))
+    known = [ref for ref in refs if ref in owner]
+    if known:
+        return all(
+            ref.startswith("0.") or bool(summary_re.search(f"{owner[ref]['section']} {owner[ref]['chapter']}"))
+            for ref in known
+        )
+    return bool(re.search(r"\b(?:in|from)\s+the\s+abstract\b", str(reason or ""), re.I)) and not re.search(
+        r"\b(?:section|chapter|paragraph|block)\s+[1-9]", str(reason or ""), re.I
+    )
+
+
 async def substance_findings(plan, d, call, protected, analysis, only=None):
     """Defects visible only across the whole report: repeated arguments, empty prose and contradictions.
 
@@ -763,6 +777,8 @@ async def substance_findings(plan, d, call, protected, analysis, only=None):
         section = owner[key]
         if kind == "repetition" and (key.startswith("0.") or _SUMMARY_SECTION.search(
                 f"{section['section']} {section['chapter']}")):
+            continue
+        if kind == "repetition" and _only_cites_abstract_or_summary(reason, owner, _SUMMARY_SECTION):
             continue
         group, index = _locate(plan, key)
         text = str(group[index][1]) if kinds[key] == "p" else _text(group[index])
@@ -1065,8 +1081,9 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                 keep = [n for n in dict.fromkeys(citation_numbers(text, sources))
                         if not any(n in citation_numbers(b, sources) for k, b in prose.items() if k != key)]
                 said = [b for k, b in prose.items() if k != key and not k.startswith("0.")]
-                local = fresh_material(section["section"], text, pool, used, taken, list(must) + keep,
-                                       said=said) or local
+                required = list(must) + keep
+                fresh = fresh_material(section["section"], text, pool, used, taken, required, said=said)
+                local = fresh or [m for m in local if m["citation"].strip("[]") in required]
         elif entailment.active() and local:
             local = [m for m in local if not is_used(m, used) or m["citation"].strip("[]") in must
                      or any(m["statement"] in (entailment.verdict(s, sources.get(m["citation"].strip("[]"))) or {})

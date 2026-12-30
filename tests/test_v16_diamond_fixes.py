@@ -351,7 +351,8 @@ def test_fidelity_and_rewrite_prompts_allow_hedged_source_wording():
     assert "Judge ONLY the repaired Paragraph" in pr.FIDELITY_PROMPT
     assert "report it cautiously as capability" in pr.REWRITE_PROMPT
     assert "Do not re-list numerical results already stated" in pr.MEANING_REWRITE_PROMPT
-    assert "Brief prose that frames, connects, or interprets calculations, equations, or tables in fixedBlocks" in pr.SUBSTANCE_PROMPT
+    assert "interprets calculations, equations, sensitivity results, or tables in fixedBlocks" in pr.SUBSTANCE_PROMPT
+    assert "develop points previewed in the abstract" in pr.SUBSTANCE_PROMPT
 
 
 def test_unfaithful_ignores_source_only_excerpt_but_keeps_paragraph_defect():
@@ -539,6 +540,169 @@ def test_broader_scholarly_sources_queries_and_ranks_possessive_work_subject(mon
     titles = [t for t, _, _ in results]
     assert "Provincial Social Structure in Jane Austen's Emma" in titles
     assert titles[0] == "Provincial Social Structure in Jane Austen's Emma"
+
+
+def test_method_prompt_checks_double_counted_safety_factors():
+    from portal.pdf_engine import analysis_validity
+
+    prompt = analysis_validity.METHOD_PROMPT
+    assert "partial safety factor" in prompt
+    assert "applied twice" in prompt
+    assert "numerical constant already embeds" in prompt
+
+
+def test_display_notation_converts_ascii_inequalities_safely():
+    from portal.pdf_engine.display_consistency import display_notation, normalize_generated_display
+
+    assert display_notation("k <= 0.167 and ratio >= 1.00") == "k ≤ 0.167 and ratio ≥ 1.00"
+    assert display_notation("A <=> B and C => D") == "A <=> B and C => D"
+    url = "https://example.org/search?a<=1&b>=2"
+    assert display_notation(url) == url
+
+    plan = {
+        "abstract": [("p", "Check x <= 10 and y >= 2.")],
+        "body": [[
+            "1. Analysis",
+            "",
+            [
+                ("table", [["Limit"], ["x <= 5"], ["y >= 1"]], [100], "Table"),
+                ("code", "if x <= 5 and y >= 1:\n    pass", "python"),
+                ("eq", "eta >= 0.85"),
+            ],
+        ]],
+    }
+    normalize_generated_display(plan, "")
+    assert plan["abstract"][0][1] == "Check x ≤ 10 and y ≥ 2."
+    assert plan["body"][0][2][0][1][1][0] == "x ≤ 5"
+    assert plan["body"][0][2][0][1][2][0] == "y ≥ 1"
+    assert plan["body"][0][2][1][1] == "if x <= 5 and y >= 1:\n    pass"
+    assert plan["body"][0][2][2][1] == "eta ≥ 0.85"
+
+
+def test_optional_equation_guard_skips_non_equation_sections_and_duplicates():
+    from portal.pdf_engine.planner import _equation_norm_key, _should_emit_optional_equation
+
+    seen = {_equation_norm_key("Q = A × v")}
+    assert _should_emit_optional_equation("Sustainable development goals addressed", "P = ρ g h", seen) is False
+    assert _should_emit_optional_equation("Advantages and limitations", "P = ρ g h", seen) is False
+    assert _should_emit_optional_equation("Need for the study", "P = ρ g h", seen) is False
+    assert _should_emit_optional_equation("1.4 Applications", "P = ρ g h", seen) is False
+    assert _should_emit_optional_equation("Governing hydraulic equation", "Q = A v", seen) is False
+    assert _should_emit_optional_equation("Governing hydraulic equation", "P = ρ g h", seen) is True
+    assert _should_emit_optional_equation("Energy head derivation", "P = ρ × g × h", seen) is False
+
+
+def test_substance_repetition_ignores_abstract_and_conclusion_only_refs():
+    from portal.pdf_engine.independent_review import _SUMMARY_SECTION
+    from portal.pdf_engine.paragraph_repair import _only_cites_abstract_or_summary
+
+    owner = {
+        "0.3": {"section": "Abstract", "chapter": "Abstract"},
+        "3.6": {"section": "3.5 Constraint Checks", "chapter": "Chapter 3"},
+        "10.2": {"section": "Conclusion", "chapter": "Conclusion"},
+    }
+    assert _only_cites_abstract_or_summary(
+        "Repeats information already presented in the abstract in block 0.3.", owner, _SUMMARY_SECTION
+    ) is True
+    assert _only_cites_abstract_or_summary(
+        "Restates limitation later repeated in the conclusion (block 10.2).", owner, _SUMMARY_SECTION
+    ) is True
+    assert _only_cites_abstract_or_summary(
+        "Repeats argument previously stated in blocks 0.3 and 3.6.", owner, _SUMMARY_SECTION
+    ) is False
+    assert _only_cites_abstract_or_summary(
+        "Already stated in the abstract.", owner, _SUMMARY_SECTION
+    ) is True
+    assert _only_cites_abstract_or_summary(
+        "Already stated in section 2.", owner, _SUMMARY_SECTION
+    ) is False
+
+
+def test_renew_does_not_recycle_exhausted_source_material():
+    import asyncio
+    from portal.pdf_engine import entailment, evidence, independent_review as review, paragraph_repair as pr
+    from tests.test_v15_meaning_recovery import ON, engine
+
+    passage = "Modular steel joints reduce erection time during multi-story assembly."
+    src_list = [{
+        "citation": 1,
+        "title": "Steel Joint Study",
+        "authors": ["Patel"],
+        "year": 2022,
+        "url": "https://doi.org/10.1234/steel1",
+        "passage": passage,
+        "metadataStatus": "verified",
+        "evidenceScope": "abstract only",
+    }]
+    sources = {"1": dict(src_list[0])}
+    body_other = "Modular steel joints reduce erection time during multi-story assembly [1]."
+    body_target = "Prefabricated connections shorten site schedules during assembly [1]."
+    plan = {
+        "title": "Modular Steel Framing",
+        "abstract": [],
+        "academicPlan": {"disciplines": ["engineering"], "sections": []},
+        "body": [[
+            "1. Structural framing",
+            "",
+            [
+                ("h", "1.1 Overview"),
+                ("p", body_other),
+                ("h", "1.2 Scheduling"),
+                ("p", body_target),
+            ],
+        ]],
+        "evidenceContract": evidence.seal({
+            "academicVersion": 15,
+            "coherence": pr.VERSION,
+            "researchLedger": src_list,
+            **ON,
+        }),
+    }
+    d = {"kind": "caseStudy", "input": "Modular Steel Framing", "notes": ""}
+    inv = review.sections(plan, "caseStudy")
+    sec_target = next(s for s in inv.values() if "1.3" in s["blocks"])
+    finding = review._finding(sec_target, "1.3", "repetition", "major", "Repeats block 1.1.", body_target)
+    seen = []
+
+    def rw(row):
+        seen.append(dict(row))
+        return row["paragraph"]
+
+    with entailment.scope(ON) as state:
+        state[entailment._source_id(sources["1"])] = {
+            entailment._key(body_other): {"ok": True, "quote": passage}
+        }
+        asyncio.run(pr.rewrite(plan, d, engine(rw), {"1.3": [finding]}, sources, None, set(), [], inv))
+    assert seen[0]["strategy"] == "renew"
+    assert seen[0]["sourceMaterial"] == []
+
+    # Sole-citation case: when no other block cites [1], [1]'s material is preserved so it stays cited.
+    sole_plan = {
+        **plan,
+        "body": [[
+            "1. Structural framing",
+            "",
+            [
+                ("h", "1.1 Overview"),
+                ("p", "Modular steel joints reduce erection time during multi-story assembly."),
+                ("h", "1.2 Scheduling"),
+                ("p", body_target),
+            ],
+        ]],
+    }
+    sole_inv = review.sections(sole_plan, "caseStudy")
+    sole_sec = next(s for s in sole_inv.values() if "1.3" in s["blocks"])
+    sole_finding = review._finding(sole_sec, "1.3", "repetition", "major", "Repeats block 1.1.", body_target)
+    sole_seen = []
+
+    def rw_sole(row):
+        sole_seen.append(dict(row))
+        return row["paragraph"]
+
+    with entailment.scope(ON):
+        asyncio.run(pr.rewrite(sole_plan, d, engine(rw_sole), {"1.3": [sole_finding]}, sources, None, set(), [], sole_inv))
+    assert sole_seen[0]["strategy"] == "renew"
+    assert [m["citation"] for m in sole_seen[0]["sourceMaterial"]] == ["[1]"]
 
 
 

@@ -48,6 +48,28 @@ def saved_text_issue(plan: Any) -> str:
     return "The saved plan was written with an earlier text normalization."
 
 
+_NON_EQUATION_SECTION = re.compile(
+    r"\b(?:sustainable\s+development|sdg|need\s+for\s+the\s+study|applications?|"
+    r"advantages?\s+and\s+limitations?|limitations?|conclusion|references?|literature\s+survey)\b",
+    re.I,
+)
+
+
+def _equation_norm_key(eq_txt: str) -> str:
+    return re.sub(r"[\s×·*]+", "", str(eq_txt or "")).casefold()
+
+
+def _should_emit_optional_equation(req_text: str, eq_txt: str, seen: set[str]) -> bool:
+    """Return True when an optional display equation belongs in this section and is not a duplicate."""
+    if not eq_txt or _NON_EQUATION_SECTION.search(req_text or ""):
+        return False
+    key = _equation_norm_key(eq_txt)
+    if not key or key in seen:
+        return False
+    seen.add(key)
+    return True
+
+
 _LATEX_REPLACEMENTS: tuple[tuple[str, Any], ...] = (
     (r"\\?sum_\{([^}]+)\}", r"Σ(\1)"),
     (r"\\?prod_\{([^}]+)\}", r"Π(\1)"),
@@ -3206,6 +3228,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
     body = []
     counts = [0] * 4
     seen: set[str] = set()
+    seen_display_eqs: set[str] = set()
     for index, (group, sp, page) in enumerate(zip(layout, specs, result)):
         parts = _reconcile_page_sections(page, sp, title, max_src)
         blocks: list[Any] = []
@@ -3323,12 +3346,15 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                         lambda match: {"2": "²", "3": "³"}[match[1]],
                         proposal["expression"],
                     )
-                    blocks.append(("eq", proposal["output"] + " = " + displayed))
+                    eq_val = proposal["output"] + " = " + displayed
+                    seen_display_eqs.add(_equation_norm_key(eq_val))
+                    blocks.append(("eq", eq_val))
             elif part.get("equation") and sp.get("includeEquation"):
                 eq_txt = clean_soft(part["equation"], "", is_equation=True)
                 if not eq_txt or len(eq_txt) > 135:
                     raise ValueError("Provide a complete, shorter equation for this section.")
-                if eq_txt:
+                req_text = str(sp["requirements"][z]) if z < len(sp["requirements"]) else ""
+                if _should_emit_optional_equation(req_text, eq_txt, seen_display_eqs):
                     check_topic_relevance(title, eq_txt)
                     blocks.append(("eq", eq_txt))
             if analysis and sp.get("analysisSection") == z:

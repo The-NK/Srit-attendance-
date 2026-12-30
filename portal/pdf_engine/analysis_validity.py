@@ -27,6 +27,7 @@ METHOD_PROMPT = PROMPT.replace(
 - an optimisation method minimizes or maximizes a named performance metric (such as delay, cost, or loss)
   without either computing that metric or explicitly stating that only the closed-form optimal parameter
   equation is applied.
+- a partial safety factor, load factor or code reduction factor is applied twice (for example substituting an already-factored design strength into a code formula or dimensionless limit whose numerical constant already embeds that safety factor);
   First name to yourself the standard textbook calculation for this exact topic, then compare.
 Ordinary simplifications""").replace(
     'Return {"sound"',

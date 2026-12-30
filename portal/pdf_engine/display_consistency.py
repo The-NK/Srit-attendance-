@@ -15,6 +15,8 @@ _BARE_UNIT = re.compile(
 _PAREN_UNIT = re.compile(r"\((mm|cm|km|nm|µm|μm|m)([234])\)")
 _CELL_UNIT = re.compile(r"(mm|cm|km|nm|µm|μm|m)([234])")
 _CARET = re.compile(r"(?<=[A-Za-z0-9)])\^([234])(?![\w.])")
+_LE = re.compile(r"(?<![<=>])<=(?![=>])")
+_GE = re.compile(r"(?<![<=>])>=(?![=>])")
 
 _LIMIT_TERMS = re.compile(
     r"\b(?:allowable|permissible|acceptance|yield strength|design limit)\b", re.I
@@ -53,6 +55,8 @@ def display_notation(text: str) -> str:
         part = _CELL_UNIT.sub(
             lambda m: m[1] + m[2].translate(_SUP), part
         ) if _CELL_UNIT.fullmatch(part.strip()) else part
+        part = _LE.sub("≤", part)
+        part = _GE.sub("≥", part)
         return _CARET.sub(lambda m: m[1].translate(_SUP), part)
 
     return "".join(
