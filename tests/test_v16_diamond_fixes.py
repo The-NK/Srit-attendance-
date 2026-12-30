@@ -1032,10 +1032,35 @@ def test_renew_in_non_results_section_omits_verified_results_payload(monkeypatch
     assert "verifiedSensitivity" in results_payloads[0]
 
 
+def test_effective_planned_objectives_strips_uncomputed_sensitivity(monkeypatch):
+    from portal.pdf_engine import independent_review as review
 
+    academic = {
+        "researchQuestion": "How does composite wall insulation reduce conductive heat loss?",
+        "objectives": [
+            "Compute thermal resistance and steady-state heat flux for baseline and insulated walls.",
+            "Evaluate 10% sensitivity of total resistance to insulation conductivity.",
+        ],
+        "method": (
+            "Apply Fourier's law across each wall layer in series. "
+            "Perform a 10% parametric sensitivity check on conductivity."
+        ),
+        "limitations": "Assumes steady 1D conduction with constant properties.",
+    }
+    analysis = {"type": "formula", "steps": [{"label": "q", "value": 12.5}]}
 
+    monkeypatch.setattr(review.analysis_chain, "has_sensitivity", lambda _a: False)
+    stripped = review._effective_planned_objectives(academic, analysis)
+    assert len(stripped["objectives"]) == 1
+    assert "sensitivity" not in stripped["objectives"][0].lower()
+    assert "sensitivity" not in stripped["method"].lower()
+    assert "parametric" not in stripped["method"].lower()
+    assert "note" in stripped
 
+    monkeypatch.setattr(review.analysis_chain, "has_sensitivity", lambda _a: True)
+    kept = review._effective_planned_objectives(academic, analysis)
+    assert kept["objectives"] == academic["objectives"]
+    assert kept["method"] == academic["method"]
+    assert "note" not in kept
 
-
-
-
+    assert review._effective_planned_objectives({}, analysis) is None

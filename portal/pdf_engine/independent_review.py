@@ -2324,8 +2324,14 @@ async def review_sections(plan, d, call, selected=None):
 
     completed = {}
     academic = plan.get("academicPlan") if isinstance(plan.get("academicPlan"), dict) else {}
-    # Reviews made against an objective that was later retired are not reused.
-    scope = dict(objectives=academic.get("objectives")) if academic.get("retiredObjectives") else {}
+    effective_planned = _effective_planned_objectives(academic, analysis)
+    effective_objs = (effective_planned or {}).get("objectives")
+    # Reviews made against an objective that was later retired or adjusted for uncomputed sensitivity are not reused.
+    scope = (
+        dict(objectives=effective_objs)
+        if academic.get("retiredObjectives") or (effective_planned and effective_objs != academic.get("objectives"))
+        else {}
+    )
     for batch in batches:
         requested = {sid: inventory[sid] for sid in batch}
 
@@ -2377,13 +2383,7 @@ async def review_sections(plan, d, call, selected=None):
                     ],
                     sources=sources,
                     studentNotes=str(d.get("notes") or ""),
-                    plannedObjectives=(
-                        {
-                            k: plan["academicPlan"].get(k)
-                            for k in ("researchQuestion", "objectives", "method", "limitations")
-                        }
-                        if isinstance(plan.get("academicPlan"), dict) else None
-                    ),
+                    plannedObjectives=effective_planned,
                     calculatedAnalysis=(
                         dict(
                             type=analysis["type"],
@@ -3716,6 +3716,38 @@ def planned_sources(plan, key):
         str(c) for row in (plan.get("academicPlan") or {}).get("sections") or []
         if isinstance(row, dict) and row.get("page") == group - 1 for c in row.get("sources") or []
     }
+
+
+def _effective_planned_objectives(academic, analysis):
+    """Build plannedObjectives for the reviewer, omitting uncomputed sensitivity promises."""
+    if not isinstance(academic, dict) or not academic:
+        return None
+    planned = {
+        k: academic.get(k)
+        for k in ("researchQuestion", "objectives", "method", "limitations")
+    }
+    if analysis and not analysis_chain.has_sensitivity(analysis):
+        pattern = re.compile(r"\b(?:sensitivity|parametric)\b", re.I)
+        stripped = False
+        objs = planned.get("objectives")
+        if isinstance(objs, list):
+            kept = [o for o in objs if not pattern.search(str(o))]
+            if kept and len(kept) < len(objs):
+                planned["objectives"] = kept
+                stripped = True
+        method = planned.get("method")
+        if isinstance(method, str) and method.strip():
+            parts = paragraph_repair.sentences(method)
+            kept_parts = [s for s in parts if not pattern.search(s)]
+            if kept_parts and len(kept_parts) < len(parts):
+                planned["method"] = " ".join(kept_parts)
+                stripped = True
+        if stripped:
+            planned["note"] = (
+                "No parametric or sensitivity variation was computed in calculatedAnalysis; "
+                "do not require sensitivity percentages or sensitivity results."
+            )
+    return planned
 
 
 def objectives_without(objectives, removed, plan, sources):
