@@ -2,6 +2,15 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 53 COMPLETE — Wave 3 Metamorphic (5/5) DONE (41/48 accepted w/ caveats; 2026-12-31 08:35 UTC)
+
+- **Wave 3 Metamorphic COMPLETE (`5/5`): `m01-photo-paraphrase_r2`, `m02-photo-numeric_r2`, `m03-eoq-type_r5`, `m04-eoq-pages_r4`, `m05-eoq-paraphrase_r3`.** **`b85 = 0/0/0` across all 15 exported PDFs.** Cumulative accepted with honest minor caveats: **`41/48` (`5/5` Pilot + `10/10` Original Matrix + `23/23` Benchmark + `5/5` Metamorphic complete; `0/48` strict unqualified `10/10`), `7/48` remaining (Wave 4 Unseen Holdout: `h02-huffman`, `h04-osmosis`, `h05-pendulum`, `h06-consensus`, `h08-nudges`, `h09-resistors`, `h10-bhakti`).**
+- **Metamorphic invariants verified independently in Python:**
+  - Photoelectric family (`b10-photoelectric_r7` → `m01-photo-paraphrase_r2` paraphrase / `m02-photo-numeric_r2` `400 nm → 300 nm`): EXACT match on `m01` (`f=7.4948e+14 Hz`, `Eph=3.0996 eV`, `Kmax=0.7996 eV`, `Vs=0.7996 V`, `λ+10% → -35.2%`, `φ+10% → -28.8%`) and exact numeric delta on `m02` (`Eph=6.6215e-19 J = 4.1328 eV` [`+33.33%`], `Vstop=1.8328 V`, `φ+10% → -12.5%`).
+  - EOQ family (`b19-eoq_r3` 7p `caseStudy` → `m03-eoq-type_r5` 12p `mini` / `m04-eoq-pages_r4` 12p `caseStudy` / `m05-eoq-paraphrase_r3` 7p paraphrased `caseStudy`): EXACT match across all 4 (`Q*=774.6` [`774.5967`], `N=15.492 / yr`, `Ctotal=15492 INR/yr`, `ordC+10% → +4.9%`).
+- **Post-`08:00 UTC` quota reset active:** `gemini-3-flash-preview` succeeding at `0.6–2.7 s` (`0` `429`s), supporting 2 parallel cases (`SRIT_ALLOW_PAID_PROVIDERS=0 SRIT_REQUIRE_CAPABLE_MODELS=1`). See `docs/live-verification-v15/scorecards-final.md` for full SHA-256 prefixes, per-style fills, and honest caveats.
+- **In progress:** Wave 4 Unseen Holdout (`h02-huffman_r2` and `h04-osmosis` running in parallel under `/tmp/srit-v15/wave4/`).
+
 ## Milestone 52 COMPLETE — Wave 2D (6/6) & Subject Benchmark (23/23) DONE (36/48 accepted w/ caveats; 2026-12-31 07:27 UTC)
 
 - **Wave 2D COMPLETE (`6/6`): `b18-rcfilter_r5`, `b19-eoq_r3`, `b20-monsoon_r10`, `b21-newton_r5`, `b23-privacy_r22`, `b22-refrigeration_r12`.** Cumulative accepted with honest minor caveats: **`36/48` (`5/5` Pilot + `10/10` Original Matrix + `23/23` Benchmark complete; `0/48` strict unqualified `10/10`), `12/48` remaining (Wave 3 Metamorphic: `5`, Wave 4 Unseen Holdout: `7`).**
