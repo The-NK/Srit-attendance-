@@ -9,7 +9,7 @@ _LOOP = re.compile(
     r"iterat(?:e|es|ed|ing|ion|ions|ive|ively)|until (?:it )?converg\w*|adaptive|actuated|real[- ]time adjust\w*|"
     r"corrective action|homeosta\w*|self[- ]regulat\w*|recycl\w* back|returns? (?:back )?to the|"
     r"converg(?:e|es|ed|ence|ing)|reorder\w*|replenish\w*|reinforc\w* loop|retrain\w*|recurren\w*|"
-    r"back-?propagat\w*|closed (?:cycle|circuit)|circulat\w*|recirculat\w*|loop(?:s)? until|repeat(?:s|ed)? until|"
+    r"back-?propagat\w*|closed cycle|circulat\w*|recirculat\w*|loop(?:s)? until|repeat(?:s|ed)? until|"
     r"thermostat\w*|regulat(?:es|or|ory) (?:loop|mechanism))\b", re.I)
 _NEGATED = re.compile(r"\b(?:no|not|without|lacks?|lacking|unlike|instead of|rather than|nor|never|absence of|"
                       r"as opposed to|in contrast to|compar\w* (?:with|to|against)|against|versus|cannot|"

@@ -2217,7 +2217,7 @@ def test_m56_analysis_chain_catches_radian_trig_prefixed_unit_mismatch():
     # Must substitute coherent 80000 W (NOT raw 80 kW) so printed arithmetic equals ~47221 var!
     assert "80000" in joined
     assert "nm or eV" not in joined
-    assert "coherent SI units before substitution." in joined
+    assert "coherent SI units and substituted in SI units." in joined
 
 
 def test_m56_architecture_v2_fits_long_unseen_node_labels_without_clipping():
@@ -2280,3 +2280,211 @@ def test_m56_research_skips_duplicate_bare_openstax_textbook(monkeypatch):
     titles = [t for t, _ in found]
     assert not any(t.strip() == "OpenStax, University Physics Volume 2." for t in titles)
     assert any("openstax" in t.lower() and "electrical current" in t.lower() for t in titles)
+
+
+def test_phase_a_strips_spurious_feedback_loop_on_passive_circuit_and_keeps_pid():
+    from portal.pdf_engine.display_consistency import normalize_generated_display
+
+    passive_plan = {
+        "title": "Passive Ladder Network Reduction",
+        "generatedFor": {"input": "Series-parallel DC resistor ladder reduction"},
+        "academicPlan": {"method": "Stepwise network reduction in a closed circuit using Ohm's law."},
+        "abstract": [],
+        "body": [[
+            "3. Analysis", "",
+            [
+                ("p", "Current travels around the closed circuit from the DC source through the resistors to ground."),
+                ("fig", "architecture", "Architecture showing feedback return path to source.", {
+                    "title": "Ladder Network",
+                    "nodes": [
+                        {"id": "src", "label": "DC Supply"},
+                        {"id": "ser", "label": "Series Stage"},
+                        {"id": "par", "label": "Parallel Branch"},
+                        {"id": "gnd", "label": "Ground Return"},
+                    ],
+                    "edges": [
+                        {"from": "src", "to": "ser", "type": "power"},
+                        {"from": "ser", "to": "par", "type": "flow"},
+                        {"from": "par", "to": "gnd", "type": "flow"},
+                        {"from": "gnd", "to": "src", "type": "feedback"},
+                    ],
+                }),
+            ],
+        ]],
+    }
+    normalize_generated_display(passive_plan)
+    fig_block = passive_plan["body"][0][2][1]
+    assert not any(e.get("type") == "feedback" for e in fig_block[3]["edges"])
+    assert "feedback" not in fig_block[2].lower()
+
+    # Valid counterexample: closed-loop PID controller keeps its feedback edge.
+    pid_plan = {
+        "title": "PID Temperature Controller",
+        "generatedFor": {"input": "Closed-loop PID control of a thermal chamber"},
+        "academicPlan": {"method": "Proportional-integral-derivative closed-loop feedback control using a thermistor sensor."},
+        "abstract": [],
+        "body": [[
+            "3. Analysis", "",
+            [
+                ("p", "The measured temperature feeds back continuously to compute the error signal."),
+                ("fig", "architecture", "Closed-loop feedback control architecture.", {
+                    "title": "PID Loop",
+                    "nodes": [
+                        {"id": "ctrl", "label": "PID Controller"},
+                        {"id": "heat", "label": "Heater Coil"},
+                        {"id": "sens", "label": "Thermistor"},
+                    ],
+                    "edges": [
+                        {"from": "ctrl", "to": "heat", "type": "power"},
+                        {"from": "heat", "to": "sens", "type": "flow"},
+                        {"from": "sens", "to": "ctrl", "type": "feedback"},
+                    ],
+                }),
+            ],
+        ]],
+    }
+    normalize_generated_display(pid_plan)
+    pid_fig = pid_plan["body"][0][2][1]
+    assert any(e.get("type") == "feedback" for e in pid_fig[3]["edges"])
+
+
+def test_phase_a_display_notation_typos_preserve_urls():
+    from portal.pdf_engine.display_consistency import display_notation
+
+    text = (
+        "Informational self-determination requires a accessible framework to develop development models "
+        "without parasitical expenses manifolds. See https://example.org/self-determination/parasitical."
+    )
+    out = display_notation(text)
+    assert "self-determination" in out
+    assert "\u2011" not in out
+    assert "an accessible" in out
+    assert "develop models" in out
+    assert "parasitic " in out
+    assert "expenses manifold." in out
+    # URLs must remain completely untouched
+    assert "https://example.org/self-determination/parasitical." in out
+    assert display_notation("A accessible method") == "An accessible method"
+
+
+def test_phase_a_audit_allows_python_power_in_mono_and_flags_bold_in_prose():
+    import pymupdf
+    from reportlab.pdfgen import canvas
+    from io import BytesIO
+    from scripts.audit_academic_exports import raw_markup_issues
+
+    # Case 1: valid Python exponentiation in monospace code span
+    buf_code = BytesIO()
+    c = canvas.Canvas(buf_code, pagesize=(400, 200))
+    c.setFont("Courier", 10)
+    c.drawString(40, 140, "prob = (1 - math.exp(-k * n / m)) ** k")
+    c.drawString(40, 120, "x = p**2")
+    c.save()
+    doc = pymupdf.open(stream=buf_code.getvalue(), filetype="pdf")
+    assert raw_markup_issues(doc[0]) == []
+
+    # Case 2: stray markdown ** in prose MUST still be flagged
+    buf_prose = BytesIO()
+    c = canvas.Canvas(buf_prose, pagesize=(400, 200))
+    c.setFont("Helvetica", 10)
+    c.drawString(40, 140, "This is **bold** markdown text.")
+    c.save()
+    doc2 = pymupdf.open(stream=buf_prose.getvalue(), filetype="pdf")
+    assert raw_markup_issues(doc2[0]) == ["**", "**"]
+
+
+def test_phase_a_superscript_minus_roundtrip_and_rich_sup_guard():
+    import pymupdf
+    from io import BytesIO
+    from reportlab.pdfgen import canvas
+    from reportlab.platypus import Paragraph
+    from reportlab.lib.styles import ParagraphStyle
+    from portal.pdf_engine import quality_gate as qg, report as rep
+    from portal.pdf_engine.display_consistency import display_notation
+
+    raw = "Planck constant h = 6.6261×10^(-34) J·s and rate k = 2.5×10^(-8) s⁻¹."
+    rich = display_notation(raw)
+    assert "10⁻³⁴" in rich and "10⁻⁸" in rich
+    # Table-cell mode keeps ASCII caret form so self.txt() never hits missing U+207B/U+2070 glyphs.
+    assert display_notation("10^(-8)", rich_sup=False) == "10^(-8)"
+
+    # Round-trip through _rich_math_html + Liberation Serif matches quality_gate._norm_key
+    rep.require_glyphs(rep._strip_sub_sup_for_glyphs(rich), "Ser")
+    buf = BytesIO()
+    c = canvas.Canvas(buf, pagesize=(500, 120))
+    para = Paragraph(rep._rich_math_html(rich), ParagraphStyle("t", fontName="Ser", fontSize=11, leading=15))
+    _, h = para.wrap(440, 100)
+    para.drawOn(c, 30, 80 - h)
+    c.save()
+    doc = pymupdf.open(stream=buf.getvalue(), filetype="pdf")
+    extracted = doc[0].get_text()
+    assert qg._norm_key(rich) in qg._norm_key(extracted)
+
+
+def test_phase_b_coherent_preserves_nm_for_moments_and_joule_for_energy():
+    from portal.pdf_engine import analysis_chain as ac
+
+    # Unseen cantilever beam bending moment in kN*m -> coherent SI must be N·m (not J)
+    beam_spec = {
+        "type": "chain",
+        "assumptions": "Linear elastic cantilever beam under tip point load.",
+        "inputs": {
+            "P": {"meaning": "Tip point load", "value": 12, "unit": "kN"},
+            "L": {"meaning": "Cantilever span", "value": 2.5, "unit": "m"},
+        },
+        "steps": [
+            {"label": "Root bending moment", "symbol": "Mroot", "expression": "P * L", "unit": "kN*m"},
+        ],
+        "checks": [],
+    }
+    solved = ac.solve(beam_spec)
+    joined = " ".join(solved["paragraphs"])
+    assert "N·m" in joined
+    assert "30000 J" not in joined
+
+    # Direct _coherent check: torque stays N·m, photon/capacitor energy stays J
+    q_torque = ac.registry().Quantity(45, "N*m")
+    assert ac._coherent(q_torque, "N*m", "shaft torque") == (45.0, "N·m")
+    q_energy = ac.registry().Quantity(2.0, "eV")
+    mag_j, unit_j = ac._coherent(q_energy, "eV", "photon energy")
+    assert unit_j == "J" and abs(mag_j - 3.204353e-19) < 1e-22
+
+    # LLM-declared unit="J" on flexural strength renders as N·m; kinetic energy stays J
+    mixed_spec = {
+        "type": "chain",
+        "assumptions": "Illustrative beam and moving mass.",
+        "inputs": {
+            "F": {"meaning": "Force", "value": 100, "unit": "N"},
+            "d": {"meaning": "Lever arm", "value": 2, "unit": "m"},
+        },
+        "steps": [
+            {"label": "Nominal flexural strength", "symbol": "Mn", "expression": "F * d", "unit": "J"},
+            {"label": "Kinetic energy", "symbol": "Ek", "expression": "F * d", "unit": "J"},
+        ],
+        "checks": [],
+    }
+    mixed_text = " ".join(ac.solve(mixed_spec)["paragraphs"])
+    assert "Mn = F × d = 100 × 2 = 200 N·m." in mixed_text
+    assert "Ek = F × d = 100 × 2 = 200 J." in mixed_text
+
+
+def test_phase_b_prompts_and_reference_url_spacing():
+    from portal.pdf_engine import analysis_validity, code_evidence, independent_review
+    from portal.pdf_engine.research_ledger import clean_reference_text
+
+    assert "explicitly requested output" in analysis_validity.METHOD_PROMPT
+    assert "stress-block depth" in analysis_validity.METHOD_PROMPT
+    assert "empty inputs" in code_evidence.SANDBOX_RULES
+    assert "amortized" in independent_review.TECHNICAL_PROMPT
+    assert "empty input" in independent_review.TECHNICAL_PROMPT
+
+    fixed = clean_reference_text(
+        "Baggini, Ricciardelli (2025). Are Item Order and Serial Position Different Processes?https://doi.org/10.3390/brainsci15111179"
+    )
+    assert "Processes? https://doi.org/10.3390/brainsci15111179" in fixed
+    # Valid spaced reference remains unchanged
+    clean = "Helstrup (1984). Serial position phenomena. https://doi.org/10.1111/j.1467-9450.1984.tb01006.x"
+    assert clean_reference_text(clean) == clean
+
+
+

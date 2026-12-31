@@ -2925,7 +2925,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         "- Every A4 page MUST be richly filled (88-95% vertical span, >=45% occupied bands, no blank gap >80pt) — NEVER produce short, sparse, half-empty pages or repeat sentences across pages.\n"
         "- Hit targetWords within ±7% on EVERY page. The budget covers ALL sections combined. On multi-section diagram pages use one compact paragraph per section.\n"
         "- On a single-subsection page (only 1 item in requirements, e.g., 2.1, 2.2, 4.1, or 4.2), write 3 to 4 rich, concrete paragraphs (totaling targetWords ±7%) so the page fills 88-95% of the A4 sheet — NEVER leave the bottom half blank.\n"
-        "- Follow sectionWords in order. Each allowance covers all paragraphs of that section combined. For four or more sections use one paragraph each. Keep headings concise.\n"
+        "- Follow sectionWords in order. Each allowance covers all paragraphs of that section combined. Give every subsection at least 40 words of substantive topic-specific analysis (avoid one-sentence stubs). Keep headings concise.\n"
         "- Use distinct, specific subheadings across mini report pages. Never use generic labels like Topic-Specific Review 1.\n"
         "- In a case study, give Results & Benefits at least 3 paragraphs (paragraphs 1-2 for supported findings, final paragraph(s) for implications). Pair every challenge with a concrete engineering solution.\n"
         '- For includeTable=true, include a 100% UNIQUE, PAGE-SPECIFIC "table" object matching tablePurpose: {"title":"unique short title","rows":[[header...],[row1...],[row2...],[row3...]]} '
@@ -3337,7 +3337,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                     blocks.extend(p(value) for value in closing[1:])
                 else:
                     blocks.extend(p(value) for value in closing)
-            elif k == "caseStudy" and group[z] == 6:
+            elif k == "caseStudy" and group[z] == 6 and not (index and group[z] in layout[index - 1]):
                 if len(paras_clean) < 2:
                     split_rb = _split_into_chunks(paras_clean[0], 2)
                     if len(split_rb) >= 2:

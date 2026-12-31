@@ -59,14 +59,28 @@ _QUALIFIED = re.compile(
 )
 
 
-def display_notation(text: str) -> str:
+_TYPOS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\ba accessible\b", re.I), "an accessible"),
+    (re.compile(r"\bdevelop development\b", re.I), "develop"),
+    (re.compile(r"\bparasitical\b", re.I), "parasitic"),
+    (re.compile(r"\bexpenses manifolds\b", re.I), "expenses manifold"),
+)
+
+
+def _keep_first_case(match: re.Match[str], repl: str) -> str:
+    src = match.group(0)
+    return repl[:1].upper() + repl[1:] if src[:1].isupper() else repl
+
+
+def display_notation(text: str, *, rich_sup: bool = True) -> str:
     def normalize(part):
         part = part.replace(_OLD_SI_NOTE, _NEW_SI_NOTE)
         part = _LONG_PI.sub("3.1416", part)
-        part = _SCI_POWER.sub(
-            lambda m: (m[1] or m[3]) + (m[2] or m[4]).translate(_SUP_INT),
-            part,
-        )
+        if rich_sup:
+            part = _SCI_POWER.sub(
+                lambda m: (m[1] or m[3]) + (m[2] or m[4]).translate(_SUP_INT),
+                part,
+            )
         part = _UNIT.sub(lambda m: m[1] + m[2].translate(_SUP), part)
         part = _BARE_UNIT.sub(
             lambda m: m[1] + m[2] + m[3].translate(_SUP), part
@@ -80,7 +94,10 @@ def display_notation(text: str) -> str:
         part = _NUM_SLASH_UNIT.sub(lambda m: f"{m[1]}\u00a0/\u00a0{m[2]}", part)
         part = _LE.sub("≤", part)
         part = _GE.sub("≥", part)
-        return _CARET.sub(lambda m: m[1].translate(_SUP), part)
+        part = _CARET.sub(lambda m: m[1].translate(_SUP), part)
+        for pat, repl in _TYPOS:
+            part = pat.sub(lambda m, r=repl: _keep_first_case(m, r), part)
+        return part
 
     return "".join(
         part if i % 2 else normalize(part)
@@ -166,7 +183,7 @@ def normalize_generated_display(plan: dict, supplied: str = "") -> None:
     is_non_eng = bool(disciplines.strip()) and not _ENG_DISCIPLINE.search(disciplines)
 
     def clean_table_title(title: str) -> str:
-        t = display_notation(title)
+        t = display_notation(title, rich_sup=False)
         if is_non_eng:
             t = re.sub(r"^Engineering Challenges\b", "Key Challenges", t)
             t = re.sub(r"\bTechnical Mitigations\b", "Practical Mitigations", t)
@@ -184,7 +201,7 @@ def normalize_generated_display(plan: dict, supplied: str = "") -> None:
                 for row in block[1]:
                     for j, cell in enumerate(row):
                         if isinstance(cell, str):
-                            row[j] = display_notation(cell)
+                            row[j] = display_notation(cell, rich_sup=False)
                 if len(block) >= 4 and isinstance(block[3], str):
                     updated = list(block)
                     updated[3] = clean_table_title(block[3])
@@ -205,3 +222,29 @@ def normalize_generated_display(plan: dict, supplied: str = "") -> None:
                 updated = list(row)
                 updated[1] = display_notation(row[1])
                 units[i] = tuple(updated) if isinstance(row, tuple) else updated
+
+    from . import diagram_semantics
+
+    subject = f"{plan.get('title', '')}. {(plan.get('generatedFor') or {}).get('input', '')}"
+    method = str((plan.get("academicPlan") or {}).get("method") or "")
+    for page in plan.get("body", []):
+        if not isinstance(page, (list, tuple)) or len(page) < 3:
+            continue
+        blocks = page[2]
+        page_prose = " ".join(str(b[1]) for b in blocks if b and b[0] == "p")
+        for i, block in enumerate(blocks):
+            if (
+                block
+                and block[0] == "fig"
+                and len(block) >= 4
+                and block[1] == "architecture"
+                and isinstance(block[3], dict)
+                and any(isinstance(e, dict) and e.get("type") == "feedback" for e in block[3].get("edges") or [])
+            ):
+                corrected, removed = diagram_semantics.correct_edges(block[3], subject, method, page_prose)
+                if corrected != block[3]:
+                    caption = diagram_semantics.caption_without_loop(block[2], corrected) if removed else block[2]
+                    updated = list(block)
+                    updated[2] = caption
+                    updated[3] = corrected
+                    blocks[i] = tuple(updated) if isinstance(block, tuple) else updated

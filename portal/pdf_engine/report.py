@@ -52,8 +52,8 @@ for _font_key, _font_suffix in [
     _fn = ENGINE_DIR / "fonts" / ("Liberation" + _font_suffix + ".ttf")
     fm.registerFont(TTFont(_font_key, os.getenv("FONT_" + _font_key.upper(), str(_fn))))
 
-_SUB_MAP = str.maketrans("₀₁₂₃₄₅₆₇₈₉₊₋", "0123456789+-")
-_SUP_MAP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "0123456789+-")
+_SUB_MAP = str.maketrans("₀₁₂₃₄₅₆₇₈₉₊₋", "0123456789+\u2212")
+_SUP_MAP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "0123456789+\u2212")
 # Liberation TTFs natively include ₀–₉ and ¹–⁹; only wrap runs containing missing glyphs (⁰, ₊, ₋, ⁺, ⁻).
 _SUB_RE = re.compile(r"[₀₁₂₃₄₅₆₇₈₉₊₋]*[₊₋][₀₁₂₃₄₅₆₇₈₉₊₋]*")
 _SUP_RE = re.compile(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]*[⁰⁺⁻][⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]*")

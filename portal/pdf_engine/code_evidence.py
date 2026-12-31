@@ -816,5 +816,6 @@ SANDBOX_RULES = (
     "Use plain functions, lists, tuples, dictionaries, sets, comprehensions, lambda sort keys, f-strings and assertions. "
     "You may import only heapq, math and collections (deque, defaultdict, Counter). "
     "Do not use classes, other imports, exceptions, with blocks, hash(), file access or random functions. "
-    "Names may not start with an underscore, so name every loop variable, including unused ones."
+    "Names may not start with an underscore, so name every loop variable, including unused ones. "
+    "Functions that index into lists or sequences should explicitly guard empty inputs (for example `if not items: return None`) and test that boundary case whenever prose claims empty-input handling."
 )

@@ -110,6 +110,7 @@ do mark it incorrect when it presents that result as established general fact. W
 same relationship, do not mark the sentence incorrect merely because another interpretation is possible.
 Check every sentence on its own: a statement is incorrect when
 any one sentence in it is wrong, however correct the rest of the statement is.
+Also mark incorrect any statement that (a) claims a code listing guards an edge case (such as an empty input) when the listing actually raises an indexing or runtime error on that input, or (b) states constant time for heap or priority-queue operations without the required amortized and implementation qualifier (binary heapq is logarithmic; Fibonacci heap decrease-key is amortized constant).
 Return {"results":[{"id":"ID","correct":true or false,"evidence":"exact excerpt of the wrong claim or empty",
 "reason":"why it is wrong and how to correct it, under 35 words, or empty"}]}.
 Every result must include the boolean field correct."""

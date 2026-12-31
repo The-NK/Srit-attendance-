@@ -143,9 +143,23 @@ _COHERENT_UNITS = (
 )
 
 
-def _coherent(quantity):
-    """A quantity's magnitude in coherent SI units and the unit text, preferring a named unit (J for eV)."""
+_MOMENT_UNIT_RE = re.compile(r"^(?:[kMGmµμ]?N\s*[·*]\s*(?:mm|cm|m)|lbf\s*[·*]\s*ft|kgf\s*[·*]\s*m)$", re.I)
+_MOMENT_NAME_RE = re.compile(
+    r"\b(?:moment|torque|flexural\s+(?:strength|capacity|resistance)|bending\s+(?:moment|capacity))\b",
+    re.I,
+)
+
+
+def _coherent(quantity, unit_hint="", name_hint=""):
+    """A quantity's magnitude in coherent SI units and the unit text, preferring N·m for moments/torque and J for energy."""
     base = quantity.to_base_units()
+    try:
+        if base.dimensionality == registry().Quantity(1, "joule").dimensionality:
+            hint_u = str(unit_hint or "").strip()
+            if _MOMENT_UNIT_RE.match(hint_u) or _MOMENT_NAME_RE.search(str(name_hint or "")):
+                return float(base.to("N*m").magnitude), "N·m"
+    except Exception:
+        pass
     for symbol, name in _COHERENT_UNITS:
         try:
             if base.dimensionality == registry().Quantity(1, name).dimensionality:
@@ -558,6 +572,21 @@ def _percentage_label(label, description, expression):
     return label
 
 
+_JOULE_TO_MOMENT = {
+    "J": "N*m", "joule": "N*m", "joules": "N*m",
+    "kJ": "kN*m", "kilojoule": "kN*m", "kilojoules": "kN*m",
+    "MJ": "MN*m", "megajoule": "MN*m", "megajoules": "MN*m",
+}
+
+
+def _moment_label(label, description):
+    """Write a bending moment, torque, or flexural capacity declared in J/kJ/MJ as N·m/kN·m/MN·m."""
+    mapped = _JOULE_TO_MOMENT.get(str(label or "").strip())
+    if mapped and _MOMENT_NAME_RE.search(str(description or "")):
+        return mapped
+    return label
+
+
 def _without_restated_inputs(assumptions, values):
     """Drop assumption sentences that only list input values, which the Inputs list states next."""
     stated = [float(v) for v in values if type(v) in (int, float) and math.isfinite(v)]
@@ -644,7 +673,10 @@ def solve_chain(spec):
         expression = _text(step.get("expression"), 180, "expression")
         expression = re.sub(r"\blog\s*\(", "ln(", expression)
         unit, label = _unit(step.get("unit"))
-        label = _percentage_label(_frequency_label(label, label_text), label_text, expression)
+        label = _moment_label(
+            _percentage_label(_frequency_label(label, label_text), label_text, expression),
+            label_text,
+        )
         result = evaluate(expression, values)
         if _decibel_level(expression, label_text, result, unit, label) is not None:
             unit, label = registry().dimensionless, "dB"
@@ -806,16 +838,23 @@ def solve_chain(spec):
         if not names or any(n in degrees for n in names):
             return None
 
-        magnitude, unit_text = _coherent(values[r["symbol"]])
+        magnitude, unit_text = _coherent(
+            values[r["symbol"]], r.get("unit", ""), f"{r.get('symbol', '')} {r.get('label', '')} {r.get('meaning', '')}"
+        )
         same = fmt(magnitude) == fmt(r["value"])
         coherent_label = "" if same else f"{fmt(magnitude)} {unit_text}".strip()
+
+        meta_by_sym = {row["symbol"]: row for row in input_rows + results}
 
         def make_candidate(precision=0):
             def value_text(match):
                 name = match[0]
                 if name not in exact:
                     return name
-                val = _coherent(values[name])[0]
+                meta = meta_by_sym.get(name) or {}
+                val = _coherent(
+                    values[name], meta.get("unit", ""), f"{name} {meta.get('label', '')} {meta.get('meaning', '')}"
+                )[0]
                 if not precision:
                     text = fmt(val)
                 else:
@@ -855,10 +894,12 @@ def solve_chain(spec):
         relation = "="
         coherent_text = ""
 
+        is_identity = bool(re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", r["expression"].strip()))
+
         def mismatch(sub_disp, sub_raw=""):
             if check_inline_arithmetic(f"{sub_disp} = {fmt(r['value'])}"):
                 return True
-            if sub_raw:
+            if sub_raw and not is_identity:
                 try:
                     expr_rad = re.sub(r"(\d+(?:\.\d+)?)\s*°", r"((\1)*pi/180)", str(sub_raw))
                     got = float(evaluate(expr_rad, {}).to("").magnitude)
@@ -893,7 +934,7 @@ def solve_chain(spec):
                     approximate = True
         label = r["label"][:1].upper() + r["label"][1:]
         result_text = f"{coherent_text} = {shown}" if coherent_text and coherent_text != shown else shown
-        if re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", r["expression"].strip()) and relation == "=":
+        if is_identity and relation == "=":
             lines.append(f"{label}: {r['symbol']} = {expression} = {result_text}.")
         else:
             lines.append(
@@ -901,7 +942,7 @@ def solve_chain(spec):
             )
         rows.append([r["label"], f"{r['symbol']} = {expression}", shown])
     if in_si:
-        lines.append("Inputs given in prefixed or non-SI units are converted to coherent SI units before substitution.")
+        lines.append("Inputs given in prefixed or non-SI units are converted to coherent SI units and substituted in SI units.")
     if approximate:
         lines.append("Subsequent calculations use unrounded intermediate values; displayed results are rounded.")
     assumptions = _without_restated_inputs(

@@ -20,6 +20,30 @@ def norm(text):
     return " ".join(re.findall(r"\w+", str(text).casefold()))
 
 
+_RAW_MARKUP_RE = re.compile(r"\\[A-Za-z]+|\*\*|```|\b(?:TODO|lorem ipsum)\b|\ufffd|[\u25a0\u25aa]", re.I)
+_PY_POW_RE = re.compile(r"(?<=[\w)\]])\s*\*\*\s*(?=[\w(\-+])")
+
+
+def raw_markup_issues(page) -> list[str]:
+    found: list[str] = []
+    for block in page.get_text("dict").get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        for line in block.get("lines", []):
+            for span in line.get("spans", []):
+                text = span.get("text") or ""
+                if not text:
+                    continue
+                font_name = str(span.get("font") or "").lower()
+                is_mono = any(tok in font_name for tok in ("mono", "courier", "consolas", "dejavusansmono"))
+                if is_mono:
+                    cleaned = _PY_POW_RE.sub("  ", text)
+                    found.extend(_RAW_MARKUP_RE.findall(cleaned))
+                else:
+                    found.extend(_RAW_MARKUP_RE.findall(text))
+    return found
+
+
 def audit(root):
     from portal.pdf_engine import evidence, scorecard
 
@@ -105,10 +129,7 @@ def audit(root):
                             or word[3] > page.rect.height - 15
                         ):
                             issues.append("Text near or beyond page edge: " + word[4])
-                    for match in re.findall(
-                        r"\\[A-Za-z]+|\*\*|```|\b(?:TODO|lorem ipsum)\b|\ufffd|[\u25a0\u25aa]",
-                        text, re.I,
-                    ):
+                    for match in raw_markup_issues(page):
                         issues.append("Raw markup or missing glyph: " + match)
                     for font in page.get_fonts(full=True):
                         xref, ext, kind, name = font[:4]

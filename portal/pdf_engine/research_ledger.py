@@ -162,7 +162,8 @@ def clean_reference_text(line: str) -> str:
     """Clean citation formatting artifacts outside URLs while preserving links and order."""
     if not line:
         return ""
-    parts = re.split(r"(https?://\S+)", str(line))
+    line = re.sub(r"([?.!])(https?://)", r"\1 \2", str(line))
+    parts = re.split(r"(https?://\S+)", line)
     out = []
     for idx, part in enumerate(parts):
         if idx % 2 == 1:
@@ -189,7 +190,7 @@ def clean_reference_text(line: str) -> str:
             if letters and sum(ch.isupper() for ch in letters) / len(letters) >= 0.65:
                 p = _clean_reference_title(p)
         out.append(p)
-    return "".join(out)
+    return re.sub(r"([?.!])(https?://)", r"\1 \2", "".join(out))
 
 
 def registry_author(author):

@@ -28,6 +28,8 @@ METHOD_PROMPT = PROMPT.replace(
   without either computing that metric or explicitly stating that only the closed-form optimal parameter
   equation is applied.
 - a partial safety factor, load factor or code reduction factor is applied twice (for example substituting an already-factored design strength into a code formula or dimensionless limit whose numerical constant already embeds that safety factor);
+- every explicitly requested output in the topic or notes (such as each branch current, each phase, or both heat transfer rates) must be computed as a step rather than omitted;
+- every consistency check or design-code limit must compare the exact physical or geometric variable specified by the code or named formula (for example never comparing a stress-block depth against a neutral-axis depth limit, or labeling a simplified illustrative product as a distinct published index formula).
   First name to yourself the standard textbook calculation for this exact topic, then compare.
 Ordinary simplifications""").replace(
     'Return {"sound"',
