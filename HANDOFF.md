@@ -2,6 +2,21 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 52 (partial) — Wave 2D 4/6 complete (34/48 accepted w/ caveats), M52a–c general fixes (2026-12-31 04:14 UTC)
+
+**Resumed from Milestone 51b (`10ddd89`). Wave 2D now `4/6` complete: `b18-rcfilter_r5`, `b19-eoq_r3`, `b20-monsoon_r10`, `b21-newton_r5`. Cumulative progress: `34/48` accepted with honest minor caveats (`5/5` Pilot + `10/10` Original Matrix + `19/21` remaining Benchmark; `0/48` strict unqualified `10/10`), `14/48` remaining (Wave 2D: 2, Metamorphic: 5, Holdout: 7).** `main` (`e6d789c`) and production remain untouched.
+
+### General engine fixes committed & pushed on `cursor/quote-support-fixtures-1b4e`
+
+1. **Milestone 52a (`6c530a4`) — `portal/pdf_engine/paragraph_repair.py`**: preserves non-restated `sourceMaterial` during `renew` `rebuild` attempts and accepts flat block-ID repair dicts when `"changes"` wrapper is omitted (+2 tests; `126/126` targeted pytest passed).
+2. **Milestone 52b (`a53de13`) — `portal/pdf_engine/paragraph_repair.py`**: extends `_PROCEDURE` to filter dissertation/thesis/comparison aim & knowledge-gap meta-announcements and adds `_max_overlap()` novelty-first sorting in `fresh_material()` when `said` is non-empty (+2 tests; `206/206` targeted pytest passed).
+3. **Milestone 52c (`2ad7538`) — `portal/pdf_engine/paragraph_repair.py`**: adds `_sentence_repeats()` with `0.70` concept-token containment in `problems_in()` (catching paraphrased duplicates below `0.60` Jaccard similarity) and single-theme cohesion rule in `MEANING_REWRITE_PROMPT` (+1 test; `207/207` targeted pytest passed).
+
+- Expected full pytest baseline: **`1,415`** (`1,410` M50 + `5` new tests in M52a–c).
+- Newly verified under `/tmp/srit-v15/wave2d/`: **`b20-monsoon_r10`** (10p Seminar, `8/8`, `0` findings, `O: 7/7` in `88–95%`, `30/30p` inspected) and **`b21-newton_r5`** (18p Case Study, `18/18`, `1` minor finding, `C/O: 16/16` in `88–95%`, exact Newton math, `54/54p` inspected). See `docs/live-verification-v15/scorecards-final.md` for SHA-256 prefixes, fills, and honest caveats.
+- Active key pool: **`99` unique Gemini keys** (`gemini-3-flash-preview` `0/99` fresh until `08:00 UTC`, `gemini-helium` `47/99`, `gemini-3.8-flash` `83/99`, `gemini-3.5-flash` `71/99`). Running **1 live case at a time** while `gemini-3-flash-preview` is `0/99`.
+- **In progress / remaining:** `b23-privacy_r4` running (`105` checkpoint outputs); `b22-refrigeration` (`32` outputs) next; then Wave 3 (`m01`–`m05`), Wave 4 (`h02`, `h04`, `h05`, `h06`, `h08`, `h09`, `h10`), and Final Certification Gate.
+
 ## Milestone 51b — SAFE PAUSE CHECKPOINT (32/48 accepted w/ caveats, 16/48 remaining; 2026-12-30 17:38 UTC)
 
 **STATUS: PAUSED SAFELY BY USER REQUEST.** All live API requests, background workers, and scheduled retries are stopped (`NO_LIVE_WORKERS_CONFIRMED`; `task-6336` cancelled and child processes terminated). PR #3 (`cursor/quote-support-fixtures-1b4e`) is pushed cleanly; `origin/main` (`e6d789c`) and production remain untouched. **Do NOT merge, deploy, overwrite checkpoints, or lower quality gates.**
