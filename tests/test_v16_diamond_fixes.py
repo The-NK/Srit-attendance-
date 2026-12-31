@@ -1970,3 +1970,66 @@ def test_flagged_figure_caption_requires_caption_revision():
     assert out_plan["body"][0][2][2][2] == new_cap
 
 
+def test_standard_laws_normalizes_curly_apostrophe():
+    from portal.pdf_engine import evidence
+
+    laws = evidence.standard_laws("Ohm\u2019s law and resistor networks")
+    names = {row["name"] for row in laws}
+    assert "Ohm's law" in names
+    assert any(row["equation"] == "V = I R" and "OpenStax" in row["source"] for row in laws)
+
+    newton = evidence.standard_laws("Newton\u2018s second law of motion")
+    assert any(row["name"] == "Newton's second law" for row in newton)
+
+
+def test_broader_scholarly_sources_coordinate_subjects_and_possessive_query(monkeypatch):
+    import asyncio
+    import httpx
+    from portal.pdf_engine import research
+
+    crossref_queries = []
+    real_async_client = httpx.AsyncClient
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "api.openalex.org" in str(request.url):
+            return httpx.Response(429, json={"error": "rate_limited"})
+        if "api.crossref.org" in str(request.url):
+            q = request.url.params.get("query.bibliographic", "")
+            crossref_queries.append(q)
+            return httpx.Response(
+                200,
+                json={
+                    "message": {
+                        "items": [
+                            {
+                                "title": ["Optimal resistor networks"],
+                                "DOI": "10.1112/mtk.12278",
+                                "abstract": "Analyzes optimal linear resistor networks connecting boundary terminals with equivalent resistance bounds and dissipation calculations.",
+                            },
+                            {
+                                "title": ["The Sponge Resistor Model for Ohm's Law"],
+                                "DOI": "10.1119/1.4872404",
+                                "abstract": "Presents a classroom analog illustrating Ohm's law, resistance, voltage drop, and current flow in simple circuits.",
+                            },
+                            {
+                                "title": ["Judicial Review in Constitutional Law"],
+                                "DOI": "10.1000/unrelated-law",
+                                "abstract": "Discusses judicial review and statutory interpretation across constitutional courts and administrative agencies.",
+                            },
+                        ]
+                    }
+                },
+            )
+        return httpx.Response(404)
+
+    monkeypatch.setattr(
+        httpx,
+        "AsyncClient",
+        lambda *args, **kwargs: real_async_client(*args, transport=httpx.MockTransport(handler), **kwargs),
+    )
+    results = asyncio.run(research.broader_scholarly_sources("Ohm\u2019s law and resistor networks"))
+    assert "Ohm's law" in crossref_queries
+    titles = [t for t, _, _ in results]
+    assert "Optimal resistor networks" in titles
+    assert "The Sponge Resistor Model for Ohm's Law" in titles
+    assert "Judicial Review in Constitutional Law" not in titles

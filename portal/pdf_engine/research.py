@@ -205,9 +205,19 @@ async def broader_scholarly_sources(topic):
     queries = [" ".join(p) for p in phrases[:3]]
     full = " ".join(terms(canonical_topic(topic)))
     primary = {_stem(w) for w in phrases[0]}
+    primary_groups = [primary]
+    topic_canon = canonical_topic(topic)
+    if re.search(r"\band\b", topic_canon, re.I):
+        coord_groups = []
+        for seg in re.split(r"\band\b", topic_canon, flags=re.I):
+            seg_words = [w for w in terms(seg) if w not in _FRAMING]
+            if len(seg_words) >= 2:
+                coord_groups.append({_stem(w) for w in seg_words[:4]})
+        if len(coord_groups) >= 2:
+            primary_groups = coord_groups
     head = _stem(phrases[0][-1])
     context_words = [
-        w for w in terms(canonical_topic(topic))
+        w for w in terms(topic_canon)
         if _stem(w) not in primary and w not in _FRAMING
     ]
     if context_words and len(head) >= 5:
@@ -224,6 +234,17 @@ async def broader_scholarly_sources(topic):
         if anchor_stems not in [{_stem(w) for w in p} for p in phrases]:
             phrases.insert(0, anchor)
         queries = list(dict.fromkeys([" ".join(anchor), *queries]))
+    possessive_queries = []
+    for m in re.finditer(
+        r"\b([A-Za-z]{2,})['’]s\s+([A-Za-z]{2,}(?:\s+(?!(?:and|or|of|in|on|for|with|to|from|by|as|at|the)\b)[A-Za-z]{2,})?)",
+        topic,
+        flags=re.I,
+    ):
+        poss_q = f"{m.group(1)}'s {m.group(2)}"
+        if poss_q not in queries:
+            possessive_queries.append(poss_q)
+    if possessive_queries:
+        queries = list(dict.fromkeys([*possessive_queries, *queries]))
     async with httpx.AsyncClient(timeout=9) as client:
         async def crossref(query):
             response = await client.get("https://api.crossref.org/works", params={
@@ -239,7 +260,7 @@ async def broader_scholarly_sources(topic):
             ]
 
         tasks = [_openalex(client, q) for q in dict.fromkeys([full] + queries)]
-        tasks += [crossref(q) for q in queries[:3]]
+        tasks += [crossref(q) for q in queries[:4]]
         results = await asyncio.gather(
             *(asyncio.wait_for(task, 11) for task in tasks), return_exceptions=True
         )
@@ -262,7 +283,10 @@ async def broader_scholarly_sources(topic):
                 if {_stem(w) for w in p} <= heading
             ]
             # A shared period or application does not make a paper about the main subject.
-            matched = [p for p in matched if {_stem(w) for w in p} & primary]
+            matched = [
+                p for p in matched
+                if any({_stem(w) for w in p} & g for g in primary_groups)
+            ]
             anchor_hit = bool(anchor_stems) and len(heading & anchor_stems) >= min(2, len(anchor_stems))
             if anchor_hit and anchor not in matched:
                 matched.append(anchor)
@@ -294,7 +318,7 @@ async def broader_scholarly_sources(topic):
             score += 2 * len((heading | body) & context)
             score += 3 * len(heading & context)
             # A paper about the same subject in a different period or setting is weaker evidence.
-            if context and not anchor_hit and not ((heading | body) & context):
+            if len(primary_groups) == 1 and context and not anchor_hit and not ((heading | body) & context):
                 score -= 100
             requested_centuries = _centuries(topic)
             if requested_centuries:

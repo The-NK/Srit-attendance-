@@ -287,8 +287,9 @@ def equation_key(value):
 
 def standard_laws(topic):
     out = []
+    normalized = str(topic or "").replace("\u2019", "'").replace("\u2018", "'")
     for pattern, laws in LAWS:
-        if re.search(pattern, topic or "", re.I):
+        if re.search(pattern, normalized, re.I):
             for equation, name, source in laws:
                 out.append(dict(equation=equation, name=name, source=source))
     return out
