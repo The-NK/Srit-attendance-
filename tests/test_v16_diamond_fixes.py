@@ -1825,3 +1825,28 @@ def test_paragraph_repair_tight_groups_caps_words_and_rejects_long_rewrite():
     assert "pageTight" in rw_calls[0]["paragraphs"]["4.1"]
     assert "Shorten to about 22 words." in rw_calls[1]["paragraphs"]["4.1"]["previousAttemptRejected"]
     assert out["4.1"] == concise
+
+
+def test_figure_caption_only_repair_preserves_data_and_prompt_guidance():
+    from portal.pdf_engine import independent_review as review
+
+    assert 'or {"caption":"..."} when only the caption is flagged' in review.REPAIR_PROMPT
+    assert "revise the caption itself so every factual term matches the cited source passage" in review.REPAIR_PROMPT
+
+    data = {
+        "leftTitle": "Acute",
+        "leftPoints": ["Protein synthesis inhibited [1]", "Membrane disruption observed [1]"],
+        "rightTitle": "Adapted",
+        "rightPoints": ["Protein synthesis recovered [1]", "Mitochondria remain intact [1]"],
+    }
+    block = ("fig", "compare", "Comparative indicators in potato tissue.", data)
+    updated = review._replace(
+        block,
+        {"caption": "Comparative indicators in cultured potato cells under PEG treatment."},
+        "caseStudy",
+    )
+    assert updated[0] == "fig"
+    assert updated[1] == "compare"
+    assert updated[2] == "Comparative indicators in cultured potato cells under PEG treatment."
+    assert updated[3] == data
+

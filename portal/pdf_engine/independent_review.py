@@ -169,7 +169,7 @@ For a paragraph or heading, replacement is a string. Preserve heading numbers.
 For a table, replacement is {"rows":[[...]]} with the same number of columns.
 When a finding says a table repeats the verified analysis, replace that table with a paragraph of distinct
 information. A table replacement may be that paragraph string.
-For a figure, replacement is {"caption":"...","data":...}; retain the existing figure type and data schema.
+For a figure, replacement is {"caption":"...","data":...} (or {"caption":"..."} when only the caption is flagged); retain the existing figure type and data schema, and when a finding quotes or flags the caption, revise the caption itself so every factual term matches the cited source passage.
 For code, replacement is a string containing corrected executable code.
 If a dependent summary is affected, update it so it agrees with the corrected analysis.
 If previousRepairRejected is present, automatic validation rejected the previous repair for that reason; make a
