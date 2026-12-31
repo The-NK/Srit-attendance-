@@ -2,6 +2,13 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 54 (partial, 3/7) — h02-huffman_r9, h04-osmosis_r13, h05-pendulum_r4 ACCEPTED (44/48 w/ caveats; 2026-12-31 10:29 UTC)
+
+- **Wave 4 Unseen Holdout now `6/10` complete (`3/7` remaining finalized: `h02-huffman_r9`, `h04-osmosis_r13`, `h05-pendulum_r4`).** Cumulative accepted with honest minor caveats: **`44/48` (`0/48` strict unqualified `10/10`), `4/48` remaining (`h06-consensus`, `h08-nudges`, `h09-resistors`, `h10-bhakti`).**
+- **General engine fixes shipped in Milestone 54:** M54a (`a1847c2`: `tight_groups` cap in `paragraph_repair.rewrite()` + safe Pass-2 `trim_overflow()` fallback; `145/145` targeted pytest), M54b (`fa6855e`: caption-only `REPAIR_PROMPT` guidance; `127/127` targeted pytest), M54c (`dd71b4c`: explicit figure-caption unsupported-claim finding, `mustReviseCaption` payload hint, rejection of unchanged flagged captions; `128/128` targeted pytest). Expected full pytest baseline: **`>= 1,424`** (`regression55` runs at Milestone 55).
+- **Verified highlights:** `h02-huffman_r9` (`CODE=PASS`, prefix-free, Kraft `=1.0`, `H=Lavg=1.75`, `b85=0/0/0`), `h04-osmosis_r13` (**zero fabricated student measurements**, exact van 't Hoff `-731175 Pa=-0.73117 MPa`, M54c revised `Fig 2` caption, `b85=0/0/0`), `h05-pendulum_r4` (exact `T=2.1975 s`, `L+10% → +4.9%`). See `docs/live-verification-v15/scorecards-final.md` for full SHAs, fills, and caveats.
+- **In progress:** `h06-consensus_r2` and `h08-nudges_r2` running in parallel under `/tmp/srit-v15/wave4/`.
+
 ## Milestone 53 COMPLETE — Wave 3 Metamorphic (5/5) DONE (41/48 accepted w/ caveats; 2026-12-31 08:35 UTC)
 
 - **Wave 3 Metamorphic COMPLETE (`5/5`): `m01-photo-paraphrase_r2`, `m02-photo-numeric_r2`, `m03-eoq-type_r5`, `m04-eoq-pages_r4`, `m05-eoq-paraphrase_r3`.** **`b85 = 0/0/0` across all 15 exported PDFs.** Cumulative accepted with honest minor caveats: **`41/48` (`5/5` Pilot + `10/10` Original Matrix + `23/23` Benchmark + `5/5` Metamorphic complete; `0/48` strict unqualified `10/10`), `7/48` remaining (Wave 4 Unseen Holdout: `h02-huffman`, `h04-osmosis`, `h05-pendulum`, `h06-consensus`, `h08-nudges`, `h09-resistors`, `h10-bhakti`).**
