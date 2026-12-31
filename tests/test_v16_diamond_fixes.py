@@ -1589,3 +1589,146 @@ def test_rewrite_rejects_same_section_renew_paragraph_clone():
     rejected_msg = rewrite_calls[1]["paragraphs"]["1.2"].get("previousAttemptRejected", "")
     assert "same point as another paragraph" in rejected_msg
     assert out["1.2"] == distinct
+
+
+def test_resumed_review_persists_examined_substance_without_reopening_settled_blocks(monkeypatch):
+    import asyncio
+    from portal.pdf_engine import academic_plan, independent_review as review, paragraph_repair as pr
+    from tests.test_v15_grounded_repair import job
+    from tests.test_v15_meaning_recovery import ON, engine
+    from tests.test_v15_paragraph_repair import D, REWORDED, plan_for
+
+    base_plan = plan_for(REWORDED, heading="2.1 Background", **ON)
+    base_plan["body"][0][2].append(
+        ("p", "Proper maintenance of intake channels reduces sediment accumulation during seasonal storms.")
+    )
+    defect = {
+        "block": "1.1",
+        "kind": "empty",
+        "evidence": "",
+        "reason": "Paragraph 1.1 lacks specific operational detail.",
+    }
+    fresh = (
+        REWORDED
+        + " Reopening blocked tidal creeks helps restore natural sediment transport across coastal flats."
+    )
+
+    seen_only = []
+    real_sub = pr.substance_findings
+
+    async def spy_substance(plan, d, call, protected, analysis, only=None):
+        seen_only.append(None if only is None else set(only))
+        return await real_sub(plan, d, call, protected, analysis, only=only)
+
+    monkeypatch.setattr(pr, "substance_findings", spy_substance)
+
+    with job() as saved:
+        try:
+            asyncio.run(review.enforce(
+                base_plan, D, engine(lambda row: row["paragraph"], [defect]), grounded=True, max_repairs=0
+            ))
+        except academic_plan.RecoverableAcademicError:
+            pass
+        assert saved.get(review.OPEN_SUBSTANCE)
+        examined_saved = saved.get(review.EXAMINED_SUBSTANCE)
+        assert isinstance(examined_saved, dict) and "1.1" in examined_saved and "1.2" in examined_saved
+
+        # Resume with an unchanged plan: only=set() (empty), settled 1.2 is NOT reopened, open 1.1 stays open.
+        seen_only.clear()
+        try:
+            asyncio.run(review.enforce(
+                base_plan, D, engine(lambda row: row["paragraph"]), grounded=True, max_repairs=0
+            ))
+            raise AssertionError("Expected RecoverableAcademicError for unchanged open defect 1.1")
+        except academic_plan.RecoverableAcademicError as exc:
+            assert "operational detail" in str(exc) or "1.1" in str(exc)
+        assert seen_only == [set()]
+
+        # Resume with ONLY block 1.1 edited: only={'1.1'} is re-examined, settled 1.2 is untouched, review passes.
+        repaired_plan = plan_for(fresh, heading="2.1 Background", **ON)
+        repaired_plan["body"][0][2].append(base_plan["body"][0][2][2])
+        seen_only.clear()
+        _, res = asyncio.run(review.enforce(
+            repaired_plan, D, engine(lambda row: row["paragraph"]), grounded=True, max_repairs=0
+        ))
+        assert res["status"] == "passed"
+        assert seen_only == [{"1.1"}]
+        assert not saved.get(review.OPEN_SUBSTANCE)
+
+
+def test_rewrite_renew_rejects_protected_sentence_and_cross_section_clone():
+    import asyncio
+    import copy
+    from portal.pdf_engine import entailment, evidence, independent_review as review, paragraph_repair as pr
+    from tests.test_v15_meaning_recovery import ON
+
+    protected_block = (
+        "Sensitivity of coefficient of performance to a marginal rise in one input at a time shows "
+        "raising enthalpy at the compressor outlet decreases it substantially during steady operation."
+    )
+    other_section_block = (
+        "Operational policies for digital personal data processing establish mandatory consent rules, "
+        "explicit purpose limits, and strict retention boundaries for private platforms handling citizen "
+        "records across commercial networks."
+    )
+    distinct = (
+        "Excessive superheating downstream of the evaporator coil increases specific suction volume and "
+        "raises compressor discharge temperatures toward lubrication breakdown thresholds. Liquid-line "
+        "subcoolers mitigate throttling flash vapour without adding shaft work demand."
+    )
+    initial_draft = (
+        "Initial draft paragraph summarizing cycle behavior across baseline design points and ambient "
+        "conditions for seasonal cooling equipment without detailed component metrics."
+    )
+    plan = {
+        "title": "Thermal Cycle Analysis",
+        "abstract": [],
+        "academicPlan": {"disciplines": ["engineering"], "sections": []},
+        "body": [
+            ["1. Governance", "", [("h", "1.1 Policies"), ("p", other_section_block)]],
+            ["2. Results", "", [("h", "2.1 Sensitivity"), ("p", protected_block), ("p", initial_draft)]],
+        ],
+        "evidenceContract": evidence.seal({
+            "academicVersion": 15,
+            "coherence": pr.VERSION,
+            "researchLedger": [],
+            **ON,
+        }),
+    }
+    d = {"kind": "caseStudy", "input": "Thermal Cycle Analysis", "notes": ""}
+    inv = review.sections(plan, "caseStudy")
+    sec = next(s for s in inv.values() if "2.2" in s["blocks"])
+    finding = review._finding(sec, "2.2", "repetition", "major", "Repeats prior point.", initial_draft)
+
+    copied_protected = (
+        "Sensitivity of coefficient of performance to a marginal rise in one input at a time shows "
+        "raising enthalpy at the compressor outlet decreases it substantially during steady operation. "
+        "These thermodynamic responses guide component sizing margins."
+    )
+    cloned_cross = (
+        "Operational policies for digital personal data processing establish mandatory consent rules, "
+        "explicit purpose limits, and strict retention boundaries for private platforms handling citizen "
+        "records across commercial networks and public services."
+    )
+    attempts = []
+
+    async def fake_call(prompt, payload):
+        attempts.append(copy.deepcopy(payload))
+        if "PARAGRAPH" in prompt and "REPAIRED PARAGRAPH CHECK" not in prompt:
+            n = len([a for a in attempts if "paragraphs" in a])
+            if n == 1:
+                return {"changes": {"2.2": copied_protected}}
+            if n == 2:
+                return {"changes": {"2.2": cloned_cross}}
+            return {"changes": {"2.2": distinct}}
+        return {"results": []}
+
+    with entailment.scope(ON):
+        out = asyncio.run(pr.rewrite(plan, d, fake_call, {"2.2": [finding]}, {}, None, {"2.1"}, [], inv))
+
+    rw_calls = [a for a in attempts if "paragraphs" in a]
+    assert len(rw_calls) == 3
+    assert "repeats another paragraph" in rw_calls[1]["paragraphs"]["2.2"]["previousAttemptRejected"]
+    assert "repeats" in rw_calls[2]["paragraphs"]["2.2"]["previousAttemptRejected"]
+    assert out["2.2"] == distinct
+

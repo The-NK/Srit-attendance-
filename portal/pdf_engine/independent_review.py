@@ -4162,6 +4162,7 @@ def _leaves_gap(original, text):
 
 
 OPEN_SUBSTANCE = "substance-open-v1"
+EXAMINED_SUBSTANCE = "substance-examined-v1"
 
 
 async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False):
@@ -4325,9 +4326,11 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         if settle_citations(working):
             save_draft([])
     reviews = await review_sections(working, d, call)
-    examined, substance = None, []
+    substance = []
     ledger_job = checkpoints.current.get() if entailment.active() else None
     carried = (ledger_job.get(OPEN_SUBSTANCE) if ledger_job is not None else None) or []
+    saved_examined = ledger_job.get(EXAMINED_SUBSTANCE) if ledger_job is not None else None
+    examined = dict(saved_examined) if isinstance(saved_examined, dict) and saved_examined else None
 
     for attempt in range(max_repairs + 1):
         local = deterministic(working, d, sources, analysis)
@@ -4345,26 +4348,30 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     reviewed["verdict"] = "fail"
         technical = await technical_findings(working, d, call, protected, analysis)
         if entailment.active():
-            # Later rounds judge only changed blocks. A defect left untouched stays open.
+            # Later rounds and resumes judge only changed blocks. A defect left untouched stays open.
             now = {k: v for s in sections(working, d["kind"]).values() for k, v in s["blocks"].items()}
-            only = None if examined is None else {k for k, v in now.items() if examined.get(k) != v}
+            now_digests = {k: checkpoints.digest(v) for k, v in now.items()}
+            first_pass = attempt == 0
+            only = None if examined is None else {k for k, dig in now_digests.items() if examined.get(k) != dig}
             substance = [f for f in substance if only is not None and f["block"] in now and f["block"] not in only]
             substance = substance + await paragraph_repair.substance_findings(
                 working, d, call, protected, analysis, only)
-            if only is None and carried:
+            if first_pass and carried:
                 # Resuming must not clear a defect by asking a more lenient reader about unchanged text.
                 owner = {k: s for s in sections(working, d["kind"]).values() for k in s["blocks"]}
                 held = {f["block"] for f in substance}
                 for row in carried:
                     f = row["finding"]
                     k = f["block"]
-                    if k in now and k not in held and k not in protected and row["content"] == checkpoints.digest(now[k]):
+                    if k in now and k not in held and k not in protected and row["content"] == now_digests[k]:
                         substance.append(_finding(owner[k], k, f["category"], f["severity"], f["message"], f["evidence"]))
-            if ledger_job is not None and (substance or carried):
-                carried = [dict(content=checkpoints.digest(now[f["block"]]), finding=f) for f in substance]
-                ledger_job.put(OPEN_SUBSTANCE, carried)
+            if ledger_job is not None:
+                if substance or carried:
+                    carried = [dict(content=now_digests[f["block"]], finding=f) for f in substance]
+                    ledger_job.put(OPEN_SUBSTANCE, carried)
+                ledger_job.put(EXAMINED_SUBSTANCE, now_digests)
             technical = technical + substance
-            examined = now
+            examined = now_digests
         findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
         blocking = _blocking(findings)
         inventory = sections(working, d["kind"])

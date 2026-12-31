@@ -1180,7 +1180,7 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
         if must:
             requests[key]["mustCite"] = [f"[{n}]" for n in must]
         offered = {m["citation"].strip("[]") for m in local} | set(citation_numbers(text, sources))
-        elsewhere = [] if summary else [s for k, body in prose.items() if k != key and k not in protected
+        elsewhere = [] if summary else [s for k, body in prose.items() if k != key and (renew or k not in protected)
                                         and not k.startswith("0.") for s in sentences(body)]
         meta[key] = (offered, elsewhere, must)
         flagged[key] = change
@@ -1207,13 +1207,21 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             if quoted:
                 issues += [f"Remove the repeated {again} figures." for s in sentences(text)
                            if (again := repeated_figures(s, sources, k, dict(quoted)))]
-        if requests[k].get("sameSection"):
+        if requests[k].get("sameSection") is not None:
             w = set(concept_tokens(text))
+            flagged_clone = False
             if len(w) >= 15:
                 for sib in requests[k]["sameSection"]:
                     sw = set(concept_tokens(sib))
                     if len(sw) >= 15 and max(len(w & sw) / len(w), len(w & sw) / len(sw)) >= 0.55:
                         issues.append("This paragraph repeats the same point as another paragraph in this section; develop a distinct point.")
+                        flagged_clone = True
+                        break
+            if not flagged_clone and len(w) >= 18:
+                for other_body in context:
+                    sw = set(concept_tokens(other_body))
+                    if len(sw) >= 18 and max(len(w & sw) / len(w), len(w & sw) / len(sw)) >= 0.65:
+                        issues.append("This paragraph repeats the same point as another paragraph in this report; develop a distinct point.")
                         break
         role = role_issue(requests[k]["section"], text)
         return issues + ([role] if role else [])
