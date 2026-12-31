@@ -1732,3 +1732,96 @@ def test_rewrite_renew_rejects_protected_sentence_and_cross_section_clone():
     assert "repeats" in rw_calls[2]["paragraphs"]["2.2"]["previousAttemptRejected"]
     assert out["2.2"] == distinct
 
+
+def test_trim_overflow_pass2_trims_safe_repeated_numbers_and_two_sentence_block():
+    from portal.pdf_engine import independent_review as review
+    from tests.test_v15_pilot_recovery import OVERFLOW, plan_for, sources
+
+    # Existing safety guards must still refuse unique numbers, unique citations, and protected blocks.
+    assert review.trim_overflow(plan_for("First sentence here. Stands reach 12 m."), "caseStudy", OVERFLOW, sources(), set()) is None
+    assert review.trim_overflow(plan_for("First sentence here. Second sentence [1]."), "caseStudy", OVERFLOW, sources(), set()) is None
+    assert review.trim_overflow(
+        plan_for("Mangrove stands shelter juvenile fish cleanly. Roots anchor coastal sediment along the shoreline."),
+        "caseStudy", OVERFLOW, sources(), {"1.1"},
+    ) is None
+
+    # A 2-sentence unprotected paragraph with no unique numbers/citations trims via Pass 2.
+    two_sent = (
+        "Coastal surveys record seasonal salinity variation across brackish estuary basins. "
+        "Field crews schedule routine monitoring visits across sheltered mangrove channels throughout the year."
+    )
+    trimmed = review.trim_overflow(plan_for(two_sent), "caseStudy", OVERFLOW, sources(), set())
+    assert trimmed is not None
+    assert trimmed["body"][0][2][1][1] == "Coastal surveys record seasonal salinity variation across brackish estuary basins."
+
+    # A trailing sentence repeating numbers already present in a table on the same page trims safely via Pass 2.
+    plan_with_table = plan_for(
+        "Entropy measures average information content per symbol for a discrete memoryless source. "
+        "Computed entropy equals 1.75 bits with a compressed payload of 1750 bits overall."
+    )
+    plan_with_table["body"][0][2].append(
+        ("table", [["Metric", "Value"], ["Entropy", "1.75 bits"], ["Payload", "1750 bits"]], [100, 100], "Table")
+    )
+    trimmed_tbl = review.trim_overflow(plan_with_table, "caseStudy", OVERFLOW, sources(), set())
+    assert trimmed_tbl is not None
+    assert trimmed_tbl["body"][0][2][1][1] == (
+        "Entropy measures average information content per symbol for a discrete memoryless source."
+    )
+
+
+def test_paragraph_repair_tight_groups_caps_words_and_rejects_long_rewrite():
+    import asyncio
+    import copy
+    from portal.pdf_engine import entailment, evidence, independent_review as review, paragraph_repair as pr
+    from tests.test_v15_meaning_recovery import ON
+
+    short_draft = (
+        "While compact, fixed code lengths still require extra bits compared with variable prefix coding across skewed symbols."
+    )  # 17 words
+    assert len(short_draft.split()) == 17
+    plan = {
+        "title": "Prefix Coding Analysis",
+        "abstract": [],
+        "academicPlan": {"disciplines": ["computing"], "sections": []},
+        "body": [
+            ["1. Intro", "", [("h", "1.1 Overview"), ("p", "Intro context sentence about prefix coding for digital text storage.")]],
+            ["2. Background", "", [("h", "2.1 Theory"), ("p", "Theory context sentence about entropy bounds for discrete memoryless alphabets.")]],
+            ["3. Scope", "", [("h", "3.1 Scope"), ("p", "Scope context sentence about four-symbol illustrative examples without headers.")]],
+            ["4. Results", "", [("h", "4.1 Benefits"), ("p", short_draft)]],
+        ],
+        "evidenceContract": evidence.seal({
+            "academicVersion": 15,
+            "coherence": pr.VERSION,
+            "researchLedger": [],
+            **ON,
+        }),
+    }
+    d = {"kind": "caseStudy", "input": "Prefix Coding Analysis", "notes": ""}
+    inv = review.sections(plan, "caseStudy")
+    sec = next(s for s in inv.values() if "4.1" in s["blocks"])
+    finding = review._finding(sec, "4.1", "missing analysis", "major", "Explain the practical benefit.", short_draft)
+
+    too_long = " ".join(["benefit"] * 50)
+    concise = (
+        "Variable prefix coding lowers storage demand for skewed symbol streams by assigning shorter "
+        "binary strings to frequent characters."
+    )  # 18 words
+    seen = []
+
+    async def fake_call(prompt, payload):
+        seen.append(copy.deepcopy(payload))
+        if "paragraphs" in payload:
+            n = len([a for a in seen if "paragraphs" in a])
+            return {"changes": {"4.1": too_long if n == 1 else concise}}
+        return {"results": []}
+
+    with entailment.scope(ON):
+        out = asyncio.run(
+            pr.rewrite(plan, d, fake_call, {"4.1": [finding]}, {}, None, set(), [], inv, tight_groups={4})
+        )
+
+    rw_calls = [a for a in seen if "paragraphs" in a]
+    assert rw_calls[0]["paragraphs"]["4.1"]["targetWords"] == 22
+    assert "pageTight" in rw_calls[0]["paragraphs"]["4.1"]
+    assert "Shorten to about 22 words." in rw_calls[1]["paragraphs"]["4.1"]["previousAttemptRejected"]
+    assert out["4.1"] == concise

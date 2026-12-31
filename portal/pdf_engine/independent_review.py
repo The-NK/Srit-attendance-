@@ -3602,6 +3602,15 @@ def trim_overflow(plan, kind, message, sources, protected):
         if not key.startswith("0."):
             for n in citation_numbers(text, sources):
                 uses[n] = uses.get(n, 0) + 1
+    def _block_nums(block):
+        if not block:
+            return set()
+        if block[0] == "p":
+            return set(re.findall(r"\d+(?:\.\d+)?", _CITE_MARK.sub("", str(block[1]))))
+        if block[0] == "table" and len(block) > 1:
+            return set(re.findall(r"\d+(?:\.\d+)?", " ".join(str(cell) for row in (block[1] or []) for cell in (row or []))))
+        return set()
+
     goal, cut = max(12, int(_page_words(out).get(group, 0) * 0.08)), 0
     while cut < goal:
         options = []
@@ -3618,6 +3627,27 @@ def trim_overflow(plan, kind, message, sources, protected):
             if any(uses.get(n, 0) < 3 for n in cited):
                 continue
             options.append((not cited, len(str(b[1])), j, tail, cited))
+        if not options and not cut:
+            # Pass 2 fallback: allow 2-sentence unprotected paragraphs or repeated numbers present elsewhere on the page.
+            for j, b in enumerate(blocks):
+                if b[0] != "p" or f"{group}.{j}" in protected:
+                    continue
+                parts = paragraph_repair.sentences(str(b[1]))
+                if len(parts) < 2 or not str(b[1]).rstrip().endswith(parts[-1]):
+                    continue
+                tail = parts[-1]
+                clean_tail = _CITE_MARK.sub("", tail)
+                if re.search(r"[=%]|\b(?:table|figure|limitation|assum|illustrative)", clean_tail, re.I):
+                    continue
+                tail_nums = set(re.findall(r"\d+(?:\.\d+)?", clean_tail))
+                if tail_nums:
+                    other_nums = set().union(*(_block_nums(ob) for idx, ob in enumerate(blocks) if idx != j))
+                    if not (tail_nums <= other_nums):
+                        continue
+                cited = citation_numbers(tail, sources)
+                if any(uses.get(n, 0) < 2 for n in cited):
+                    continue
+                options.append((not cited, len(str(b[1])), j, tail, cited))
         if not options:
             break
         _, _, j, tail, cited = max(options)
@@ -4514,9 +4544,17 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                         settled[key] = text
         rewritten = {}
         if coherent:
+            prev_err = str(repair_payload.get("previousRepairRejected") or "")
+            base_page = page_number(working, d["kind"], 1)
+            body_len = len(working.get("body") or [])
+            tight_groups = {
+                int(pg) - base_page + 1
+                for pg in re.findall(r"Content on page (\d+) is too long", prev_err)
+                if 1 <= int(pg) - base_page + 1 <= body_len
+            }
             rewritten = await paragraph_repair.rewrite(
                 working, d, call, {k: v for k, v in targets.items() if k not in settled},
-                sources, analysis, protected, removed, inventory,
+                sources, analysis, protected, removed, inventory, tight_groups=tight_groups,
             )
             if rewritten:
                 history[-1]["rewrittenParagraphs"] = sorted(rewritten)

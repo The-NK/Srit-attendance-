@@ -1094,11 +1094,12 @@ def fresh_material(heading, text, pool, used, taken, must=(), limit=5, said=()):
     return rows[:limit]
 
 
-async def rewrite(plan, d, call, targets, sources, analysis, protected, removed, inventory):
+async def rewrite(plan, d, call, targets, sources, analysis, protected, removed, inventory, tight_groups=()):
     """Rewrite affected paragraphs whole. Returns {block: text} for the best candidate of each."""
     from .independent_review import (_CITED_AIM, _SUMMARY_SECTION, _flagged_sentence, _locate, _prose, _removable,
                                      citation_numbers, source_material)
 
+    tight = {int(g) for g in tight_groups}
     prose = _prose(plan)
     owner = {k: s for s in inventory.values() for k in s["blocks"]}
     pool = source_material(plan, sources, limit=300, widen=True)
@@ -1165,11 +1166,20 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                   and f["category"] != "missing analysis"]
         local = with_terms(local, sources, topic)
         words = len(text.split())
+        is_tight = int(key.split(".")[0]) in tight
+        if is_tight:
+            target_words = min(words, max(20, int(words * 0.8))) if words >= 28 else max(words, 22)
+        else:
+            target_words = max(words, 45) if any(
+                f["category"] in ("missing analysis", "incoherent paragraph") for f in rows) else words
         requests[key] = dict(
-            section=section["section"], paragraph=text, targetWords=max(words, 45) if any(
-                f["category"] in ("missing analysis", "incoherent paragraph") for f in rows) else words,
+            section=section["section"], paragraph=text, targetWords=target_words,
             problems=[f["message"] for f in rows][:6], mustRemove=gone, sourceMaterial=local,
         )
+        if is_tight:
+            requests[key]["pageTight"] = (
+                f"This page previously overflowed; keep this paragraph concise (at most {target_words + 6} words, 1–2 sentences)."
+            )
         if duty:
             requests[key]["sectionDuty"] = duty
         if renew:
@@ -1294,7 +1304,8 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                 if meaning:
                     text = entailment.settle_text(text, sources, bool(analysis), meta[k][2])
                 issues = check(k, text)
-                if len(text.split()) > requests[k]["targetWords"] * 1.35 + 10:
+                max_words = requests[k]["targetWords"] + 6 if requests[k].get("pageTight") else requests[k]["targetWords"] * 1.35 + 10
+                if len(text.split()) > max_words:
                     issues.append(f"Shorten to about {requests[k]['targetWords']} words.")
                 elif issues and attempt == 2:
                     text, issues = _salvage(text, issues, lambda t: check(k, t))
