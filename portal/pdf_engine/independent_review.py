@@ -2218,9 +2218,16 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                             text,
                         ))
                     elif not valid:
+                        is_caption = isinstance(content, dict) and str(content.get("caption") or "").strip() == text.strip()
+                        msg = (
+                            "The figure caption is not established by the cited source passage; revise the figure "
+                            "caption itself using terminology directly stated in the cited source passage."
+                            if is_caption else
+                            "The cited source passage does not establish this published claim."
+                        )
                         findings.append(_finding(
                             section, block, "unsupported claim", "major",
-                            "The cited source passage does not establish this published claim.", text,
+                            msg, text,
                         ))
                 elif basis == "computed":
                     record["supported"] = bool(analysis) or bool(d.get("notes")) or bool(
@@ -4503,6 +4510,17 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             protectedBlocks=sorted(protected),
             attempt=attempt + 1,
         )
+        must_revise_caption = {
+            key: str(val.get("caption"))
+            for key, val in repair_payload["blocks"].items()
+            if isinstance(val, dict) and val.get("caption") and any(
+                "figure caption" in str(f.get("message") or "").lower()
+                or str(f.get("evidence") or "").strip() == str(val.get("caption")).strip()
+                for f in (targets.get(key) or ())
+            )
+        }
+        if must_revise_caption:
+            repair_payload["mustReviseCaption"] = must_revise_caption
         if len(history) > 1 and history[-2].get("repairError"):
             repair_payload["previousRepairRejected"] = history[-2]["repairError"]
         final = grounded and (attempt == max_repairs - 1 or earlier_failures > 0)
@@ -4602,6 +4620,16 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 except ValueError as exc:
                     # Keep every valid block repair; the invalid block is reviewed again.
                     rejected_blocks.append(f"{key}: {exc}")
+                    continue
+                if group[index][0] == "fig" and replacement[2] == group[index][2] and any(
+                    "figure caption" in str(f.get("message") or "").lower()
+                    or str(f.get("evidence") or "").strip() == str(group[index][2]).strip()
+                    for f in (targets.get(key) or ())
+                ):
+                    rejected_blocks.append(
+                        f"{key}: Figure repair left the flagged caption unchanged; rewrite the caption itself "
+                        "to match the cited source passage."
+                    )
                     continue
                 tokens = [
                     token

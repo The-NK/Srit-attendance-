@@ -1850,3 +1850,123 @@ def test_figure_caption_only_repair_preserves_data_and_prompt_guidance():
     assert updated[2] == "Comparative indicators in cultured potato cells under PEG treatment."
     assert updated[3] == data
 
+
+def test_flagged_figure_caption_requires_caption_revision():
+    import asyncio
+    import copy
+    from portal.pdf_engine import entailment, evidence, independent_review as review
+    from tests.test_v15_grounded_repair import job
+
+    passage = (
+        "We compared long-term adaptation versus short-term or shock response of potato "
+        "( Solanum tuberosum ) cells to polyethylene glycol (PEG)-induced low water potential. "
+        "Shock conditions strongly inhibited protein synthesis, which recovered in adapted cells. "
+        "No appreciable gain in dry weight occurred in shocked cells."
+    )
+    src = {
+        "citation": 1,
+        "title": "Potato Cell Adaptation",
+        "authors": ["Leone"],
+        "year": 1994,
+        "url": "https://doi.org/10.1000/leone1994",
+        "passage": passage,
+        "metadataStatus": "verified",
+        "evidenceScope": "abstract only",
+    }
+    old_cap = "Comparative physiological indicators in potato tissue under sudden versus gradual osmotic shifts."
+    new_cap = "Long-term adaptation versus short-term shock response of cultured potato cells under PEG-induced low water potential."
+    fig_data = {
+        "leftTitle": "Acute",
+        "leftPoints": ["Protein synthesis inhibited [1]", "No dry weight gain [1]"],
+        "rightTitle": "Adapted",
+        "rightPoints": ["Protein synthesis recovered [1]", "Cells grow in PEG [1]"],
+    }
+    plan = {
+        "title": "Osmosis Study",
+        "abstract": [],
+        "refs": ["Leone (1994). Potato Cell Adaptation. https://doi.org/10.1000/leone1994"],
+        "academicPlan": {"disciplines": ["biology"], "sections": []},
+        "body": [[
+            "Results",
+            "",
+            [
+                ("h", "1.1 Conclusion"),
+                ("p", "This section concludes the proposed osmosis comparison without reporting measured student data."),
+                ("fig", "compare", old_cap, fig_data),
+            ],
+        ]],
+        "evidenceContract": evidence.seal({
+            "academicVersion": 15,
+            "researchLedger": [src],
+        }),
+    }
+    d = {"kind": "caseStudy", "input": "Osmosis in potato tissue", "notes": ""}
+
+    # 1. Verify explicit figure-caption message when caption fails quote_supports_claim.
+    inv = review.sections(plan, "caseStudy")
+    sid = next(k for k, s in inv.items() if "1.2" in s["blocks"])
+    raw_review = {
+        "reviews": {
+            sid: {
+                "verdict": "pass",
+                "assessment": "Reviewed section content accurately.",
+                "claims": [
+                    {
+                        "statement": "1.1#1",
+                        "basis": "scope",
+                        "citation": None,
+                        "quote": "",
+                    },
+                    {
+                        "statement": "1.2#1",
+                        "basis": "published",
+                        "citation": "1",
+                        "quote": "We compared long-term adaptation versus short-term or shock response of potato ( Solanum tuberosum ) cells to polyethylene glycol (PEG)-induced low water potential.",
+                    },
+                ],
+                "findings": [],
+            }
+        }
+    }
+    sources = {"1": src}
+    validated, errs = review._validate_reviews(copy.deepcopy(raw_review), inv, sources, d, None, False)
+    assert not errs
+    cap_findings = [f for f in validated[sid]["findings"] if f.get("block") == "1.2"]
+    assert cap_findings and "figure caption" in cap_findings[0]["message"].lower()
+
+    seen_repairs = []
+
+    async def fake_call(prompt, payload):
+        if "statements" in payload:
+            return {
+                "results": [
+                    {"id": s["id"], "correct": True, "evidence": "", "reason": ""}
+                    for s in payload["statements"]
+                ]
+            }
+        if prompt == review.REPAIR_PROMPT:
+            seen_repairs.append(copy.deepcopy(payload))
+            if len(seen_repairs) == 1:
+                # First repair modifies data only and leaves flagged caption untouched -> must be rejected.
+                return {
+                    "changes": {
+                        "1.2": {
+                            "caption": old_cap,
+                            "data": {**fig_data, "leftTitle": "Osmotic Shock"},
+                        }
+                    }
+                }
+            # Second repair revises caption only -> must succeed and preserve data.
+            return {"changes": {"1.2": {"caption": new_cap}}}
+        return copy.deepcopy(raw_review)
+
+    # Verify full repair loop rejects unchanged caption and accepts revised caption.
+    with job(), entailment.scope({}):
+        out_plan, final_res = asyncio.run(review.enforce(copy.deepcopy(plan), d, fake_call, grounded=True, max_repairs=2))
+    assert final_res["status"] == "passed"
+    assert len(seen_repairs) == 2
+    assert seen_repairs[0].get("mustReviseCaption") == {"1.2": old_cap}
+    assert "left the flagged caption unchanged" in seen_repairs[1].get("previousRepairRejected", "")
+    assert out_plan["body"][0][2][2][2] == new_cap
+
+
