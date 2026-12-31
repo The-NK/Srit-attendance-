@@ -1207,6 +1207,14 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             if quoted:
                 issues += [f"Remove the repeated {again} figures." for s in sentences(text)
                            if (again := repeated_figures(s, sources, k, dict(quoted)))]
+        if requests[k].get("sameSection"):
+            w = set(concept_tokens(text))
+            if len(w) >= 15:
+                for sib in requests[k]["sameSection"]:
+                    sw = set(concept_tokens(sib))
+                    if len(sw) >= 15 and max(len(w & sw) / len(w), len(w & sw) / len(sw)) >= 0.55:
+                        issues.append("This paragraph repeats the same point as another paragraph in this section; develop a distinct point.")
+                        break
         role = role_issue(requests[k]["section"], text)
         return issues + ([role] if role else [])
 
@@ -1400,7 +1408,7 @@ def official_material(n, source):
 
 _OWN_CASE = re.compile(r"methodolog|implementation|procedure|results?\b|worked|calculat|scope|case study overview|"
                        r"problem statement|operation of|performance check|validation check|constraints|"
-                       r"sensitiv|parametric|efficiency analysis", re.I)
+                       r"sensitiv|parametric|efficiency analysis|performance(?: and efficiency)? evaluation|efficiency evaluation", re.I)
 
 
 _FRAME = re.compile(
@@ -1422,7 +1430,7 @@ _PROCEDURE = re.compile(
     r"(?:has|have) resulted in \w+ (?:major |main |key )?findings|the conclusion is drawn|"
     r"(?:has|have) (?:resulted in|yielded|produced|led to) (?:\w+ ){0,2}findings|"
     r"(?:the research|this (?:study|paper|dissertation|thesis|work)) addresses(?: some of the)?(?: key| scientific)* knowledge gaps?|"
-    r"^(?:it|this (?:study|paper|article|work|dissertation|thesis|research)|the (?:study|paper|article|dissertation|thesis|research|comparison))\s+(?:further\s+|also\s+)?(?:(?:seeks|aims)\s+to\s+)?(?:evaluates?|analy[sz]es?|applies|apply|suggests? some|examines?|explores?|assesses?|considers?|addresses?)\b|(?:test|experimental) results? includes?|the present (?:experiment|research|work)|in this research)\b", re.I)
+    r"^(?:it|this (?:(?:research|review|scholarly|empirical)\s+)?(?:study|paper|article|work|dissertation|thesis|research|inquiry)|the (?:(?:research|review|scholarly|empirical)\s+)?(?:study|paper|article|dissertation|thesis|research|comparison|inquiry))\s+(?:further\s+|also\s+)?(?:(?:seeks|aims)\s+to\s+)?(?:evaluates?|analy[sz]es?|applies|apply|suggests? some|examines?|explores?|assesses?|considers?|addresses?|investigates?)\b|(?:test|experimental) results? includes?|the present (?:experiment|research|work)|in this research)\b", re.I)
 
 
 def procedural(statement):

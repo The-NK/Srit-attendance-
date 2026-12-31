@@ -981,15 +981,17 @@ _PRIMARY_AS_SECONDARY = re.compile(
 
 
 _AUTHOR_VOICE = re.compile(
-    r"\b(?:this|the present|the current)\s+(?:paper|article|study)\b|\bthe (?:paper|article|study)\s+"
-    r"(?:evaluates|concludes|argues|challenges|examines|provides|assesses)\b|\bthe findings (?:demonstrate|show)\b"
-    r"|\b(?:we|our)\b",
+    r"\b(?:this|the present|the current)\s+(?:research\s+|review\s+|scholarly\s+|empirical\s+)?(?:paper|article|study|inquiry)\b"
+    r"|\bthe (?:research\s+|review\s+|scholarly\s+|empirical\s+)?(?:paper|article|study|inquiry)\s+"
+    r"(?:evaluates|concludes|argues|challenges|examines|provides|assesses|investigates|explores)\b"
+    r"|\bthe findings (?:demonstrate|show)\b|\b(?:we|our)\b",
     re.I,
 )
 _REPORT_VOICE = re.compile(
-    r"\b(?:this|the|our)\s+(?:present\s+|current\s+)?(?:seminar(?: report)?|report|study|article|paper|research|analysis)\s+"
+    r"\b(?:this|the|our)\s+(?:(?:present|current|research|review|scholarly|empirical)\s+)*"
+    r"(?:seminar(?: report)?|report|study|article|paper|research|analysis|inquiry)\s+"
     r"(?:also\s+|critically\s+)?(?:examines|shows|evaluates|provides|assesses|identifies|analy[sz]es|argues|"
-    r"challenges|draws|estimates|uses|reviews)\b|^\s*the findings (?:demonstrate|show)\b",
+    r"challenges|draws|estimates|uses|reviews|investigates|explores)\b|^\s*the findings (?:demonstrate|show)\b",
     re.I,
 )
 

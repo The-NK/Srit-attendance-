@@ -1469,5 +1469,123 @@ def test_problems_in_catches_paraphrased_duplicate_via_concept_containment():
     assert not any("repeats another paragraph" in i for i in issues_ok)
 
 
+def test_borrowed_voice_catches_compound_self_references():
+    from portal.pdf_engine.independent_review import borrowed_voice
+
+    sources = {
+        "4": {
+            "passage": "This research paper examines the shifting equilibrium between surveillance authority and data protection.",
+        },
+        "5": {
+            "passage": "This scholarly inquiry investigates the complexities of legislating privacy in the digital era.",
+        },
+    }
+    assert borrowed_voice(
+        "This research paper examines the shifting equilibrium between surveillance authority and data protection [4].",
+        sources,
+    ) is True
+    assert borrowed_voice(
+        "This scholarly inquiry investigates the complexities of legislating privacy in the digital era [5].",
+        sources,
+    ) is True
+    assert borrowed_voice(
+        "This seminar examines the shifting equilibrium between surveillance authority and data protection.",
+        sources,
+    ) is False
 
 
+def test_procedural_and_own_case_cover_compound_openings_and_eval_headings():
+    from portal.pdf_engine import paragraph_repair as pr
+
+    assert pr.procedural(
+        "This research paper examines the shifting equilibrium between surveillance authority and data protection."
+    )
+    assert pr.procedural(
+        "This scholarly inquiry investigates the complexities of legislating privacy in the digital era."
+    )
+    assert pr.procedural(
+        "This review article explores statutory governance challenges across emerging digital economies."
+    )
+    assert not pr.procedural(
+        "Article 21 protects personal privacy as a fundamental constitutional right in India."
+    )
+    assert pr._OWN_CASE.search("4.3 Performance and Efficiency Evaluation")
+    assert pr._OWN_CASE.search("Performance Evaluation of Cycle")
+    assert pr._OWN_CASE.search("Efficiency Evaluation")
+    assert not pr._OWN_CASE.search("Literature Review and Background")
+
+
+def test_rewrite_rejects_same_section_renew_paragraph_clone():
+    import asyncio
+    from portal.pdf_engine import entailment, evidence, independent_review as review, paragraph_repair as pr
+    from tests.test_v15_meaning_recovery import ON
+
+    sib = (
+        "Specifically, simulation outputs include the refrigerating effect, compressor work input, "
+        "coefficient of performance, and suction vapour flow rate per kW of refrigeration. "
+        "Tracking the suction vapour flow rate per unit of cooling capacity provides a concrete "
+        "mechanism for sizing the mechanical hardware. Lower suction vapour densities demand larger "
+        "swept volumes to circulate the required refrigerant mass, which typically increases "
+        "frictional losses and capital expenditures for the compressor."
+    )
+    clone = (
+        "Operating state variations alter the energy balance across components. "
+        "Numerical models of the cycle evaluate several indicators simultaneously, including the "
+        "refrigerating effect, compressor work input, and suction vapour flow rate per unit of "
+        "refrigeration. Tracking this flow rate establishes a mechanical mechanism for hardware "
+        "sizing, as lower suction densities require larger swept volumes to move the necessary "
+        "mass. These density shifts typically increase both frictional losses and the initial "
+        "capital costs for the compressor."
+    )
+    distinct = (
+        "Elevated condensing temperatures compress the thermal margin available before discharge "
+        "pressure limits trigger safety cut-outs in sealed refrigeration units. Increasing liquid "
+        "subcooling downstream of the condenser widens the latent heat absorption window inside "
+        "the evaporator coil without demanding additional shaft work from the compressor. "
+        "Careful heat-exchanger sizing prevents excessive throttling flash gas during peak ambient "
+        "cooling loads across warm operational seasons."
+    )
+    plan = {
+        "title": "Vapour Compression Cycle",
+        "abstract": [],
+        "academicPlan": {"disciplines": ["engineering"], "sections": []},
+        "body": [[
+            "4. Results",
+            "",
+            [
+                ("h", "4.3 Performance Evaluation"),
+                ("p", sib),
+                ("p", clone),
+            ],
+        ]],
+        "evidenceContract": evidence.seal({
+            "academicVersion": 15,
+            "coherence": pr.VERSION,
+            "researchLedger": [],
+            **ON,
+        }),
+    }
+    d = {"kind": "caseStudy", "input": "Vapour Compression Cycle", "notes": ""}
+    inv = review.sections(plan, "caseStudy")
+    sec = next(s for s in inv.values() if "1.2" in s["blocks"])
+    finding = review._finding(sec, "1.2", "repetition", "major", "Repeats sibling paragraph.", clone)
+
+    import copy
+    calls = []
+
+    async def fake_call(prompt, payload):
+        calls.append(copy.deepcopy(payload))
+        if "PARAGRAPH" in prompt and "REPAIRED PARAGRAPH CHECK" not in prompt:
+            if len([c for c in calls if "paragraphs" in c]) == 1:
+                return {"changes": {"1.2": clone}}
+            return {"changes": {"1.2": distinct}}
+        return {"results": []}
+
+    with entailment.scope(ON):
+        out = asyncio.run(pr.rewrite(plan, d, fake_call, {"1.2": [finding]}, {}, None, set(), [], inv))
+
+    rewrite_calls = [c for c in calls if "paragraphs" in c]
+    assert len(rewrite_calls) >= 2
+    rejected_msg = rewrite_calls[1]["paragraphs"]["1.2"].get("previousAttemptRejected", "")
+    assert "same point as another paragraph" in rejected_msg
+    assert out["1.2"] == distinct
