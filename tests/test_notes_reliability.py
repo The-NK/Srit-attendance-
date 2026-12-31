@@ -16,7 +16,8 @@ URL = "/api/tools/notes"
 
 
 @pytest.fixture(autouse=True)
-def reset_limits():
+def reset_limits(monkeypatch):
+    monkeypatch.setenv("ENABLE_NOTES_SHARING", "true")
     notes._rate_events.clear()
     yield
     notes._rate_events.clear()
@@ -297,7 +298,8 @@ def test_search_filter_pagination_and_literal_wildcards(client):
     assert client.get(URL, params={"sort": "invalid"}).status_code == 400
 
 
-def test_preview_headers_are_scoped_to_pdf(client, second_client):
+def test_preview_headers_are_scoped_to_pdf(client, second_client, monkeypatch):
+    monkeypatch.setenv("ENABLE_AI_ASSISTANT", "true")
     p = upload(client, pdf(), "preview.pdf", "application/pdf").json()["id"]
     t = upload(client).json()["id"]
     preview = second_client.get(f"{URL}/{p}/preview")

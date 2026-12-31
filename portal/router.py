@@ -32,6 +32,16 @@ def is_student_tools_enabled() -> bool:
     return True
 
 
+def is_notes_sharing_enabled() -> bool:
+    """Owner-only server flag: Notes Sharing stays OFF across restarts unless explicitly enabled."""
+    return os.getenv("ENABLE_NOTES_SHARING", "false").strip().lower() in ("1", "true", "yes", "on")
+
+
+def is_ai_assistant_enabled() -> bool:
+    """Owner-only server flag: standalone AI Assistant stays OFF across restarts unless explicitly enabled."""
+    return os.getenv("ENABLE_AI_ASSISTANT", "false").strip().lower() in ("1", "true", "yes", "on")
+
+
 def _require_tools_enabled(request: Request) -> None:
     if is_student_tools_enabled():
         return
@@ -44,13 +54,31 @@ def _require_tools_enabled(request: Request) -> None:
     )
 
 
+def _require_notes_enabled() -> None:
+    if not is_notes_sharing_enabled():
+        raise HTTPException(
+            status_code=404,
+            detail="Notes Sharing is currently disabled.",
+            headers={"Cache-Control": "no-store"},
+        )
+
+
+def _require_assistant_enabled() -> None:
+    if not is_ai_assistant_enabled():
+        raise HTTPException(
+            status_code=404,
+            detail="AI Assistant is currently disabled.",
+            headers={"Cache-Control": "no-store"},
+        )
+
+
 def build_portal_router() -> APIRouter:
     """Build the isolated Student Portal router (lazy DB init only when mounted/used)."""
     init_db()
     root = APIRouter(dependencies=[Depends(_require_tools_enabled)])
     root.include_router(assignments_router)
-    root.include_router(notes_router)
-    root.include_router(assistant_router)
+    root.include_router(notes_router, dependencies=[Depends(_require_notes_enabled)])
+    root.include_router(assistant_router, dependencies=[Depends(_require_assistant_enabled)])
     root.include_router(ppt_router)
     from portal.account_security import router as account_security_router
 
@@ -79,11 +107,11 @@ def build_portal_router() -> APIRouter:
     def serve_assignments_page():
         return FileResponse(TOOLS_STATIC_DIR / "assignments.html", headers={"Cache-Control": "no-cache"})
 
-    @root.get("/tools/notes")
+    @root.get("/tools/notes", dependencies=[Depends(_require_notes_enabled)])
     def serve_notes_page():
         return FileResponse(TOOLS_STATIC_DIR / "notes.html", headers={"Cache-Control": "no-cache"})
 
-    @root.get("/tools/assistant")
+    @root.get("/tools/assistant", dependencies=[Depends(_require_assistant_enabled)])
     def serve_assistant_page():
         return FileResponse(TOOLS_STATIC_DIR / "assistant.html", headers={"Cache-Control": "no-cache"})
 
@@ -96,6 +124,10 @@ def build_portal_router() -> APIRouter:
         safe = Path(filename).name
         if safe != filename or not safe.endswith((".css", ".js")):
             raise HTTPException(status_code=404, detail="Not found.")
+        if safe == "notes.js" and not is_notes_sharing_enabled():
+            raise HTTPException(status_code=404, detail="Not found.", headers={"Cache-Control": "no-store"})
+        if safe == "assistant.js" and not is_ai_assistant_enabled():
+            raise HTTPException(status_code=404, detail="Not found.", headers={"Cache-Control": "no-store"})
         target = TOOLS_STATIC_DIR / safe
         if not target.exists():
             raise HTTPException(status_code=404, detail="Not found.")

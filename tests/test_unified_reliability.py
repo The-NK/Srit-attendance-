@@ -123,6 +123,8 @@ def test_circuit_breaker_half_open():
 def test_unexpected_errors_are_safe(client, monkeypatch, error, status):
     from portal import routes_assistant
 
+    monkeypatch.setenv("ENABLE_AI_ASSISTANT", "true")
+
     def fail(*args, **kwargs):
         raise error
 
@@ -177,7 +179,8 @@ def test_non_ascii_cookie_signature_is_rejected():
     assert auth._verify_token(token.rsplit(".", 1)[0] + ".é", "usr") is None
 
 
-def test_metrics_require_author(client, author_headers):
+def test_metrics_require_author(client, author_headers, monkeypatch):
+    monkeypatch.setenv("ENABLE_AI_ASSISTANT", "true")
     assert client.get("/api/tools/admin/reliability").status_code == 401
     client.get("/api/tools/assistant/notices")
     r = client.get("/api/tools/admin/reliability", headers=author_headers)

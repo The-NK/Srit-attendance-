@@ -63,8 +63,6 @@
       if (!host) return;
       const links = [
         { id: 'assignments', label: 'Assignments', href: '/tools/assignments' },
-        { id: 'notes', label: 'Notes', href: '/tools/notes' },
-        { id: 'assistant', label: 'AI Assistant', href: '/tools/assistant' },
         { id: 'ppt', label: 'PPT Generator', href: '/tools/ppt' },
       ];
       host.innerHTML = `

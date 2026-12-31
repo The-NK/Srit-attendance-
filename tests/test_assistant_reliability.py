@@ -14,6 +14,11 @@ from portal import ai_provider, db, routes_assistant
 URL = "/api/tools/assistant"
 
 
+@pytest.fixture(autouse=True)
+def enable_assistant(monkeypatch):
+    monkeypatch.setenv("ENABLE_AI_ASSISTANT", "true")
+
+
 @pytest.fixture
 def ai(monkeypatch):
     state = {"responses": [], "calls": []}

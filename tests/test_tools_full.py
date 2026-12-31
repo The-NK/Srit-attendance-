@@ -149,7 +149,8 @@ def test_ai_key_missing_mocked_privacy_and_edit_rerender(client, monkeypatch):
 
 
 
-def test_cross_student_data_isolation(client, second_client):
+def test_cross_student_data_isolation(client, second_client, monkeypatch):
+    monkeypatch.setenv("ENABLE_NOTES_SHARING", "true")
     # Student A creates a Seminar draft + private photo + PPT deck
     d_a = client.post("/api/tools/assignments/drafts", json={"reportType": "seminar"}).json()["id"]
     client.put(
@@ -182,7 +183,8 @@ def test_cross_student_data_isolation(client, second_client):
     assert notes_search["notes"] == []
 
 
-def test_notes_sharing_upload_validation_filters_rating_report_delete(client, second_client):
+def test_notes_sharing_upload_validation_filters_rating_report_delete(client, second_client, monkeypatch):
+    monkeypatch.setenv("ENABLE_NOTES_SHARING", "true")
     # 1. Spoofed PDF rejected by magic-byte check
     bad = client.post(
         "/api/tools/notes",
@@ -247,7 +249,8 @@ def test_notes_sharing_upload_validation_filters_rating_report_delete(client, se
     assert rep.status_code == 200
 
 
-def test_ai_assistant_honest_college_guard_and_verified_notices(client, author_headers):
+def test_ai_assistant_honest_college_guard_and_verified_notices(client, author_headers, monkeypatch):
+    monkeypatch.setenv("ENABLE_AI_ASSISTANT", "true")
     # 1. College-specific query with no matching notice honestly declines (no fabrication!)
     q_miss = client.post(
         "/api/tools/assistant/chat",
@@ -846,7 +849,8 @@ def test_ppt_ai_slide_count_reconciliation_and_ai_single_slide_regen(client, mon
     assert any("75%" in b for b in reg_body["slide"]["bullets"])
 
 
-def test_notes_inline_preview_and_download_count_isolation(client):
+def test_notes_inline_preview_and_download_count_isolation(client, monkeypatch):
+    monkeypatch.setenv("ENABLE_NOTES_SHARING", "true")
     """Verify inline preview serves PDF/TXT with Content-Disposition: inline without inflating download counts."""
     r_up = client.post(
         "/api/tools/notes",

@@ -128,10 +128,24 @@ def run(root, live):
             expect(b.get(f"{url}/{nid}/download"), 404)
             return "PDF upload, search, shared download, preview, page rendering, rating, invalid upload rejection and owner-only deletion."
 
+        def disabled_features():
+            home = expect(a.get("/")).text
+            assert 'href="/tools/assignments"' in home and 'href="/tools/ppt"' in home
+            assert 'href="/tools/notes"' not in home and 'href="/tools/assistant"' not in home
+            for path in (
+                "/tools/notes", "/tools/assistant",
+                "/static/tools/notes.js", "/static/tools/assistant.js",
+                "/api/tools/notes", "/api/tools/assistant/history",
+            ):
+                expect(a.get(path), 404)
+            expect(a.post("/api/tools/notes"), 404)
+            expect(a.post("/api/tools/assistant/chat", json={"message": "hello"}), 404)
+            return "Notes Sharing and AI Assistant hidden from menus and return 404 by default."
+
         def attendance():
             home = expect(a.get("/")).text
             assert "Check Attendance" in home
-            for path in ("assignments", "notes", "assistant", "ppt"):
+            for path in ("assignments", "ppt"):
                 expect(a.get(f"/tools/{path}"))
             assert expect(a.get("/api/health")).json() == {"status": "ok"}
             expect(a.post("/api/attendance", json={"rollNumber": "234G1A3299"}), 403)
@@ -148,7 +162,7 @@ def run(root, live):
             assert body["name"] == "SYNTHETIC STUDENT"
             assert body["subjects"][0]["percentage"] == 90.0
             expect(a.get("/api/diagnose"), 401)
-            return "Homepage, tool pages, origin protection, synthetic attendance response and restricted diagnostics."
+            return "Homepage, active tool pages, origin protection, synthetic attendance response and restricted diagnostics."
 
         def presentation():
             decks = []
@@ -234,14 +248,20 @@ def run(root, live):
                                 params={"conversationId": conversation})).json()["messages"] == []
             return "Live calculation, contextual follow-up, college-information question, private history and clearing."
 
+        def notes_reactivated():
+            with patch.dict(os.environ, {"ENABLE_NOTES_SHARING": "true"}):
+                return notes()
+
+        section("disabled_features", disabled_features)
         section("authentication", authentication)
-        section("notes", notes)
+        section("notes", notes_reactivated)
         section("attendance", attendance)
         if live:
             if not get_ai_provider_status()["configured"]:
                 results["live"] = {"status": "failed", "detail": "No configured AI provider."}
             else:
-                section("assistant", assistant)
+                with patch.dict(os.environ, {"ENABLE_AI_ASSISTANT": "true"}):
+                    section("assistant", assistant)
                 section("presentations", presentation)
         else:
             for name in ("assistant", "presentations"):
@@ -250,11 +270,23 @@ def run(root, live):
     return results
 
 
+_PROVIDER_KEY_PREFIXES = (
+    "GEMINI_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY",
+    "ANTHROPIC_API_KEY", "CLAUDE_API_KEY", "XAI_API_KEY",
+    "GROK_API_KEY", "GROQ_API_KEY", "DEEPSEEK_API_KEY",
+    "MISTRAL_API_KEY", "OPENROUTER_API_KEY",
+)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
+    if not args.live:
+        for key in list(os.environ.keys()):
+            if key.startswith(_PROVIDER_KEY_PREFIXES):
+                os.environ.pop(key, None)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         os.environ.update(
             PORTAL_DATA_DIR=tmp,
