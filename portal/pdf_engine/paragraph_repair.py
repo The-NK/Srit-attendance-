@@ -113,6 +113,7 @@ Do not re-list numerical results already stated in sameSection or otherParagraph
 When sourceMaterial is empty in a sensitivity, results, or analysis section, interpret the physical scaling, operational trade-offs, or design implications of verifiedResults/verifiedSensitivity qualitatively without computing new unverified intermediate figures or re-listing raw numbers already stated in sameSection.
 In an overview, background, scope, or challenges section under "renew", do not restate worked numbers or input counts already given elsewhere; explain a distinct boundary condition, mechanism, failure mode, or implementation assumption instead.
 Ignore "Change as little as needed" under "renew" or "rebuild": discard the repeated episode, example or argument entirely instead of rewording it, and introduce a distinct point from sourceMaterial (or concrete reasoning from established facts when sourceMaterial is empty).
+Keep the renewed paragraph cohesive around one unified theme from sourceMaterial; do not mix an unrelated earlier or removed topic into it.
 When sectionDuty is given, the whole paragraph serves it under every strategy. Ignore offered statements that
 do not serve it.
 If no offered statement in sourceMaterial genuinely supports sectionDuty, omit citations rather than stretching a background sentence into a benefit or limitation, and reason concretely from standard textbook principles and verifiedResults.
@@ -917,6 +918,18 @@ _SPELLED_NUMBER = re.compile(
     r"newton|joule|hertz|degree|litre|liter|ampere|ohm|hectare|tonne)\w*", re.I)
 
 
+def _sentence_repeats(sentence, others, jaccard=0.6, containment=0.7):
+    words = set(concept_tokens(sentence))
+    for old in others:
+        if similarity(sentence, old) >= jaccard:
+            return True
+        if containment and len(words) >= 8:
+            ow = set(concept_tokens(old))
+            if ow and len(words & ow) / len(words) >= containment:
+                return True
+    return False
+
+
 def problems_in(original, text, sources, topic, analysis, removed, elsewhere, must_remove, offered, must=()):
     from .independent_review import (_PROSE_CITATION, _claim_scope_issue, _measurement_tokens, _norm, _source_issue,
                                      borrowed_voice, citation_numbers, supporting_passage_quote)
@@ -966,9 +979,9 @@ def problems_in(original, text, sources, topic, analysis, removed, elsewhere, mu
             out.append(f"Do not spell numbers out; keep existing figures in digits: {sentence[:140]}")
         elif not cited and set(_measurement_tokens(sentence)) - known:
             out.append(f"Add no new numbers to an uncited sentence: {sentence[:140]}")
-        elif any(similarity(sentence, old) >= 0.75 for old in [*removed, *must_remove]):
+        elif _sentence_repeats(sentence, [*removed, *must_remove], jaccard=0.75, containment=0.7):
             out.append(f"This restores a removed statement: {sentence[:160]}")
-        elif len(concept_tokens(sentence)) >= 8 and any(similarity(sentence, old) >= 0.6 for old in elsewhere):
+        elif len(concept_tokens(sentence)) >= 8 and _sentence_repeats(sentence, elsewhere, jaccard=0.6, containment=0.7):
             out.append(f"This repeats another paragraph: {sentence[:160]}")
     cited_parts = [s for s in parts if _CITE.search(s)]
     if len(cited_parts) > max(3 if analysis else 4, len(must)) and len(cited_parts) >= len([s for s in sentences(original) if _CITE.search(s)]) \

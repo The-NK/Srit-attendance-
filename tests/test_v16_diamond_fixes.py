@@ -1420,4 +1420,54 @@ def test_fresh_material_prefers_lowest_overlap_novel_statement_during_renewal():
     assert picked[0]["statement"] == novel
 
 
+def test_problems_in_catches_paraphrased_duplicate_via_concept_containment():
+    from portal.claim_checks import similarity
+    from portal.pdf_engine import paragraph_repair as pr
+
+    earlier = (
+        "Per cent available soil moisture (PASM) needs re-evaluation because current criteria "
+        "fail to capture yield losses through ineffective classification [2]."
+    )
+    paraphrase = (
+        "Current available soil moisture criteria in India need re-evaluation as the existing "
+        "classification is unable to capture yield loss [2]."
+    )
+    distinct = (
+        "Radar echo tracking documents northward propagation of the maximum cloud zone from "
+        "equatorial latitudes toward the southern peninsula [5]."
+    )
+    assert similarity(paraphrase, earlier) < 0.6
+
+    sources = {
+        "2": {"passage": "Per cent available soil moisture needs re-evaluation because current criteria cannot capture yield loss due to ineffective classification."},
+        "5": {"passage": "Analysis shows significant northward propagation of the maximum cloud zone from south of equator to the south peninsula."},
+    }
+    issues_dup = pr.problems_in(
+        original="Earlier draft sentence.",
+        text=paraphrase,
+        sources=sources,
+        topic="northeast monsoon drought indices",
+        analysis=None,
+        removed=[],
+        elsewhere=[earlier],
+        must_remove=[],
+        offered={"2", "5"},
+    )
+    assert any("repeats another paragraph" in i for i in issues_dup)
+
+    issues_ok = pr.problems_in(
+        original="Earlier draft sentence.",
+        text=distinct,
+        sources=sources,
+        topic="northeast monsoon drought indices",
+        analysis=None,
+        removed=[],
+        elsewhere=[earlier],
+        must_remove=[],
+        offered={"2", "5"},
+    )
+    assert not any("repeats another paragraph" in i for i in issues_ok)
+
+
+
 
