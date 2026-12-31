@@ -2526,5 +2526,48 @@ def test_aci_ductility_check_rejects_stress_block_depth_ratio_0375():
     assert any("c / d ≤ 0.375" in p for p in out["paragraphs"])
 
 
+def test_offline_dedup_adjacent_sentences_and_continued_headings():
+    from portal.pdf_engine.display_consistency import normalize_generated_display
+
+    dup_sent = "Prefix-free binary codes guarantee unambiguous sequential decoding without delimiters."
+    plan = {
+        "title": "Adaptive Wavelet Compression",
+        "abstract": [],
+        "body": [
+            [
+                "7. Results & Benefits", "",
+                [
+                    ("h", "7.1 Results"),
+                    ("p", f"{dup_sent} {dup_sent} Bitrate drops linearly under smooth signals."),
+                    ("h", "7.2 Benefits"),
+                    ("p", "Decoder state stays bounded across streaming frames."),
+                ],
+            ],
+            [
+                "7. Results & Benefits (continued)", "",
+                [
+                    ("h", "7.1 Results"),
+                    ("p", "Continued numerical sensitivity shows smooth error decay."),
+                    ("h", "7.2 Benefits"),
+                    ("p", "Memory footprint remains constant for fixed window width."),
+                    ("h", "7.3 Deployment Notes"),
+                    ("p", "Streaming encoders require deterministic ring buffers."),
+                ],
+            ],
+        ],
+    }
+    normalize_generated_display(plan)
+    p0 = plan["body"][0][2][1][1]
+    assert p0.count(dup_sent) == 1
+    assert "Bitrate drops linearly" in p0
+    # Continued page drops repeated 7.1/7.2 while keeping distinct 7.3 heading
+    cont_heads = [b[1] for b in plan["body"][1][2] if b[0] == "h"]
+    assert cont_heads == ["7.3 Deployment Notes"]
+    # Non-duplicate headings on first page stay intact
+    first_heads = [b[1] for b in plan["body"][0][2] if b[0] == "h"]
+    assert first_heads == ["7.1 Results", "7.2 Benefits"]
+
+
+
 
 

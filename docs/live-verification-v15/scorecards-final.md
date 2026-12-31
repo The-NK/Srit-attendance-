@@ -1,5 +1,72 @@
 # Scorecards
 
+## SRIT V15.1 — Offline Release Polish Reconciliation (**48/48 accepted w/ honest minor caveats; 0/48 strict unqualified 10/10**, 2026-12-31)
+
+> **Policy:** Following the owner's **STOP live AI testing** directive (2026-12-31 15:49 UTC), zero further live AI calls were executed. All polishing switched to deterministic offline re-exports, unit/regression tests, security scans, and deployment-readiness checks. **Strict unqualified `10/10` is NOT claimed** because several fixes remain verified only offline/unit-tested (see matrix below).
+
+### Disjoint 48-Case Partition (`9` Wave P1 live-repaired pre-stop + `13` `polish_det` + `7` `polish_det2` + `19` carried forward from M55 = **`48/48`**, `0` failed, `0` missing)
+
+- **Wave P1 Live-Repaired (completed before STOP directive — `/tmp/srit-v15/polish_live/`, `0` errors / `0` issues / `0` unembedded / `0` DOCX mismatches across all 27 PDFs & DOCX):**
+
+| Case | Export Dir | Pages | Pres / Typo / Pages / Diag / Num / Depth / Refs (Modern `audit.json`) | b85 (M/C/O) | SHAs (M / C / O) | Status & Honest Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `b02-powerfactor` | `polish_live/b02-powerfactor` | 6 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.5 / 9.1` | `0 / 0 / 0` | `8a9acbfb584e` / `648890d6f047` / `39885db153dd` | **Live-reverified.** Coherent SI trig (`φ₁=0.67613 rad`, `φ₂=0.31756 rad`, `Qc=23.68 kvar`, `Iold=92.524 A`, `Inew=75.967 A`), `18/18p` inspected. |
+| `h09-resistors` | `polish_live/h09-resistors_r3` | 12 | `9.5 / 9.5 / 9.5 / 9.5 / 9.5 / 9.5 / 9.5` | `0 / 0 / 0` | `700389977263` / `de9d862e2573` / `ad3a98d6b19e` | **Live-reverified.** `diag` `7.0→9.5`, `feedback=0`, all branch currents (`Rp=2.4 Ω`, `Req=5 Ω`, `Itot=2.4 A`, `Vp=5.76 V`, `I3=0.96 A`, `I2=1.44 A`). Minor caveats: bare `[1] OpenStax, University Physics Volume 2.` beside `[2]`; `"impedance"` wording once in DC `4.4`. |
+| `h07-rc-beam` | `polish_live/h07-rc-beam_final` | 18 | `9.5 / 9.5 / 9.5 / 7.5 / 9.5 / 9.5 / 8.9` | `0 / 0 / 0` | `5b4c8aef8d6c` / `1c9dc58d786b` / `6250d72b3aa7` | **Partial (NOT live-reverified for `7a5c3df`).** Clean `Mu=150 kN·m` (zero `J`), exact math (`Rn=2.2222 MPa`, `m=19.765`, `rho=0.005601`, `As=840.15 mm²`, `a=55.351 mm`). Standalone `scorecard.assess` scored `diag=9.0` (`audit.json` applied `7.5`). Generated **before** `7a5c3df`, so still prints `a / d ≤ 0.375` instead of `c / d ≤ 0.375` (guard unit-tested offline). |
+| `b09-hashing` | `polish_live/b09-hashing_r2` | 7 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.5 / 9.5` | `0 / 0 / 0` | `50fb23c443b0` / `535f9409394b` / `6815098227da` | **Live-reverified.** Explicit `if not ring: return None` + `assert get_node([], "k1") is None`, zero DxHash contradiction. Minor note: p.5 prose mentions `bisect` `O(log(V×N))` while p.3 illustrative code uses linear scan. |
+| `h05-pendulum` | `polish_live/h05-pendulum_r4` | 8 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.5 / 9.2` | `0 / 0 / 0` | `f67e54a36b68` / `19fffb4a3494` / `2c308acb7d5d` | **Live-reverified.** Zero `<55°` contradiction, Original p.7 `>=85%`, `piVal=3.1416`, exact math (`ω₀=2.8592 1/s`, `T₀=2.1975 s`, `corrFactor=1.01713`, `TNonlinear=2.2352 s`). |
+| `h01-base-isolation` | `polish_live/h01-base-isolation` | 13 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.2 / 9.2` | `0 / 0 / 0` | `9b9d8b90ec3e` / `30e516ff87cc` / `b9059a84d80d` | **Live-reverified.** Zero wrong stiffness-degradation wording, exact math (`ω=2 rad/s`, `TIso=3.1416 s`, `aFloor=1 m/s²`, `vBase=5,000,000 N`). |
+| `dijkstra` | `polish_live/dijkstra_r4` | 8 | `9.5 / 9.5 / 9.5 / 9.0 / — / 9.5 / 9.2` | `1[p7 84.67%] / 1[p7 84.13%] / 1[p7 82.80%]` | `6fd3c55ee70c` / `8d35a1a30836` / `bec911d9ff83` | **Live-reverified.** Explicit empty guard + assertions, separates Katoh et al. (1982) K-shortest from binary-heap Dijkstra (`O((V+E) log V)`), zero `"constant time"` bug, zero `3986.3` ops conflation. Balanced final body page p.7 slightly below `85%`. |
+| `enzyme` | `polish_live/enzyme_r2` | 9 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 8.0 / 9.1` | `0 / 0 / 0` | `41546628fb7f` / `8c12a07dc9b5` / `a5e52393e87a` | **Live-reverified (minor typo caveat).** Zero `cEnz` `"normalized"` contradiction, deduplicated Conclusion, exact Arrhenius math (`kRatio=6.08111573`, `k90=243,244,629 1/(M·s)` on p.6 & Table 2). Honest catch: 1-digit prose typo `243,244,229` (`0.00016%`) on p.5 Objective (not live-reverified). |
+| `lichen` | `polish_live/lichen_r3` | 6 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.5 / 9.5` | `0 / 0 / 0` | `aadaa79e3113` / `b62132b11302` / `a2d6d9f127a3` | **Completed `200` pre-stop (caveat).** Clean visual layout & `0` findings. Honest caveat: still labels simplified illustrative product `12 × 4.5 × 0.8 = 43.2` as `"Index of Atmospheric Purity (IAP)"` without contrasting against De Sloover–LeBlanc `Σ(Q·f)/10`. |
+
+- **Phase A Deterministic Re-Exports (`0` LLM calls — `/tmp/srit-v15/polish_det/`, 13/13 OK, 39 PDFs + 39 DOCX, `0` errors / `0` unembedded / `0` DOCX mismatches):**
+
+| Case | Pages | Pres / Typo / Pages / Diag / Num / Depth / Refs | b85 (M/C/O) | SHAs (M / C / O) | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `b05-memory` | 8 | `9.5 / 9.5 / 9.5 / 9.0 / — / 9.5 / 8.8` | `0 / 0 / 1[p7 84.58%]` | `2df67c6dbde7` / `36d8cc3fe816` / `1aab4e64be5d` | URL spacing `Processes? https://...` verified on p.8; `Helstrup (1984)` clean. |
+| `b06-microplastics` | 10 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.5 / 9.4` | `0 / 0 / 1[p9 84.85%]` | `0d8275c138b4` / `f469789d37ee` / `ccfcf068839a` | Unicode superscript minus `6.0214 × 10⁻⁸ kg` verified on p.8. |
+| `b08-spring` | 16 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.5 / 9.4` | `0 / 0 / 0` | `9de1e20d4f44` / `9a9cc1d8bc7b` / `4c50b22f89c3` | Clean deterministic re-export. |
+| `b10-photoelectric` | 6 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.5 / 9.5` | `0 / 0 / 0` | `c1b31661bdc6` / `ff6b32411a0b` / `7fdfe78147fa` | Unicode superscript minus `6.6261×10⁻³⁴` verified on p.3. |
+| `b11-irrigation` | 14 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 8.5 / 9.5` | `0 / 0 / 0` | `e4871356a6a4` / `16900dba5da6` / `31bf16b967cd` | `1` minor inherited finding. |
+| `b15-webster` | 8 | `9.5 / 9.5 / 9.5 / 9.5 / 9.5 / 9.5 / 9.1` | `0 / 0 / 0` | `d6f0b0ce2636` / `48de8a2ae781` / `5b3f68609490` | Unbroken `15.657 s` verified on p.5. |
+| `b16-overfitting` | 6 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.5 / 9.0` | `0 / 0 / 0` | `7f79fb28c85b` / `4411b077e19a` / `480b05709719` | Clean deterministic re-export. |
+| `b18-rcfilter` | 12 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.5 / 9.5` | `0 / 0 / 0` | `c2bd4633058c` / `a33ac0352c67` / `667dea0f0385` | `3.1416` verified on p.12. |
+| `bloom` | 6 | `9.5 / 9.5 / 9.5 / 8.8 / 9.5 / 9.5 / 9.0` | `0 / 0 / 0` | `590e008d60cf` / `5808d3fe7449` / `9376282748d7` | `0` false-positive `**` after monospace span audit fix. |
+| `h04-osmosis` | 6 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 8.8 / 9.4` | `0 / 0 / 0` | `d199ad0a2aa3` / `7c9651fc2dce` / `0a4c29d21ba8` | Honest catch: saved baseline JSON still holds truncated node `"Semi-permeable Mem"` on p.3. |
+| `h06-consensus` | 10 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.5 / 9.1` | `0 / 0 / 0` | `e3f51cfe5bcf` / `0d0a757c7531` / `db8e330cca2a` | Clean deterministic re-export. |
+| `h08-nudges` | 9 | `9.5 / 9.5 / 9.5 / 9.0 / — / 9.5 / 9.2` | `0 / 0 / 0` | `c6302e500f4e` / `34ab3728e69a` / `a6fcdf621e29` | Clean deterministic re-export. |
+| `m04-eoq-pages` | 12 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.5 / 9.2` | `0 / 0 / 0` | `02a15c7f5ddb` / `59ad4a47216f` / `3186ae292900` | Clean deterministic re-export. |
+
+- **Wave P2 Deterministic Re-Exports (`0` LLM calls — `/tmp/srit-v15/polish_det2/`, 7/8 OK, 21 PDFs + 21 DOCX, `0` errors / `0` unembedded / `0` DOCX mismatches):**
+
+| Case | Pages | Pres / Typo / Pages / Diag / Num / Depth / Refs | b85 (M/C/O) | SHAs (M / C / O) | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `b12-narayan` | 10 | `9.1 / 9.5 / 9.5 / 9.5 / — / 7.9 / 8.7` | `0 / 0 / 0` | `2788cc361b18` / `db162cd3cbf1` / `399774f10853` | Re-exported from `run159b`; `2` minor inherited findings. |
+| `b22-refrigeration` | 24 | `9.5 / 9.5 / 9.5 / 9.5 / 9.5 / 8.5 / 9.4` | `1[p20 82.57%] / 1[p20 79.42%] / 1[p20 78.08%]` | `0e1ca3b62d00` / `592c1be43c5f` / `920cbf519b11` | `parasitical: 0`, `parasitic: 2`; pre-existing sparse p.20 & omitted `QCond` noted honestly. |
+| `b23-privacy` | 10 | `9.5 / 9.5 / 9.5 / 9.0 / — / 9.5 / 8.7` | `0 / 0 / 0` | `216d77aa5d3d` / `c586bc639b3e` / `a578069391e3` | Re-exported from `b23-privacy_r22`; `0` findings. |
+| `h02-huffman` | 7 | `9.5 / 9.5 / 9.5 / 9.0 / 9.5 / 9.5 / 9.5` | `0 / 0 / 0` | `a86bcc495c21` / `58089481e55d` / `10df396623e4` | Visual catch: duplicate sentence spans *across* two adjacent paragraphs in `9. Conclusion` (cosmetic; offline dedup covers intra-paragraph consecutive duplicates). |
+| `h03-green-revolution` | 10 | `9.5 / 9.5 / 9.5 / 9.0 / — / 9.5 / 9.0` | `0 / 0 / 0` | `53342919135c` / `80453ccf85c6` / `3bd7ada04d5b` | Re-exported from `run161c`; `expenses manifolds: 0`, `develop development: 0`. |
+| `h10-bhakti` | 10 | `9.3 / 9.5 / 9.5 / 9.0 / — / 9.3 / 9.5` | `0 / 0 / 0` | `4d865b18df81` / `2d846c13bbe6` / `eb16fd5c44f2` | Re-exported from `h10-bhakti_r4`; `1` minor inherited finding. |
+| `salt` | 10 | `9.5 / 9.5 / 9.5 / 9.0 / — / 9.5 / 9.3` | `0 / 0 / 0` | `d1b8d2642f79` / `4a21a4eaa77f` / `7a7389343d50` | `a accessible: 0`, `an accessible: 1`; `3` minor inherited findings. |
+
+- **Carried forward unchanged with valid Milestone 55 baseline evidence (`19` cases):** `tidal`, `truss`, `printing`, `bayes`, `heat`, `b01-rainwater`, `b03-corrosion`, `b04-inflation`, `b07-antibiotics`, `b13-tunnelling`, `b14-rooftop-solar`, `b17-crispr`, `b19-eoq`, `b20-monsoon`, `b21-newton` *(Note: `b21-newton_r5` failed `polish_det2` re-export because stripping 2 duplicate headings shrunk p.14 to `82.0%` span / `44.8%` bands; quality gate was NOT weakened — original M55 export preserved)*, `m01-photo-paraphrase`, `m02-photo-numeric`, `m03-eoq-type`, `m05-eoq-paraphrase`.
+
+### Fixes NOT Reverified Through Fresh Live Generation (Offline-Tested / Deterministic Only)
+1. `7a5c3df` ACI 318 ductility check rejecting `a / d ≤ 0.375` on stress-block depth (unit-tested offline; `h07-rc-beam_final` predates `7a5c3df`).
+2. `lichen_r3` simplified IAP product formula vs De Sloover–LeBlanc `Σ(Q·f)/10` distinction.
+3. `enzyme_r2` p.5 Objective 1-digit prose typo `243,244,229` vs exact `243,244,629` on p.6 & Table 2.
+4. `b21-newton` continued-page `7.1`/`7.2` suppression (`planner.py:3340`) & `b21-newton_r5` p.14 density guard.
+5. `display_consistency.py` consecutive duplicate-sentence dedup & `(continued)` heading dedup (unit-tested offline).
+6. `b01-rainwater` / `tidal` / `b14-rooftop-solar` `>=40`-word subsection depth prompt (`planner.py:2928`).
+7. `b22-refrigeration` missing `QCond` & sparse p.20 (`82.57/79.42/78.08%`).
+8. `h02-huffman` cross-paragraph duplicate sentence in `9. Conclusion`.
+9. `h04-osmosis` saved JSON truncated diagram node `"Semi-permeable Mem"`.
+10. `h09-resistors` bare `[1] OpenStax, University Physics Volume 2.` alongside `[2]` & DC `"impedance"` phrasing.
+11. Post-`7a5c3df` live student tools (carried forward M55 `5/5` from `5dc8702` + fresh offline pass on final candidate).
+
+---
+
 ## Milestone 55 — Final Certification Aggregate (**48/48 accepted w/ honest minor caveats; 0/48 strict unqualified 10/10**, 2026-12-31)
 
 Across all **48** accepted release cases (**`144` exported PDFs**, **`1,470` rendered & visually inspected pages** across Modern, SRIT Classic, and SRIT Original; zero audit errors, zero unembedded fonts, zero missing DOCX paragraphs; total body pages `< 85%`: **`4` Modern / `4` Classic / `8` Original = `16`**):

@@ -150,8 +150,24 @@ def normalize_generated_display(plan: dict, supplied: str = "") -> None:
     illustrative = bool(plan.get("workedFormula"))
     qualify = illustrative and not _LIMIT_TERMS.search(supplied or "")
 
+    def _dedupe_adjacent_sentences(text: str) -> str:
+        parts = re.split(r"(?<=[.!?])(\s+)", text)
+        kept: list[str] = []
+        prev_key = ""
+        for i in range(0, len(parts), 2):
+            sent = parts[i]
+            sep = parts[i + 1] if i + 1 < len(parts) else ""
+            key = re.sub(r"\s+", " ", sent.strip()).casefold()
+            if len(key) >= 25 and key == prev_key:
+                continue
+            kept.append(sent)
+            if sep:
+                kept.append(sep)
+            prev_key = key
+        return "".join(kept).rstrip()
+
     def prose(text):
-        text = display_notation(text)
+        text = _dedupe_adjacent_sentences(display_notation(text))
         if not qualify:
             return text
         parts = re.split(r"(?<=[.!?])(\s+)", text)
@@ -223,11 +239,31 @@ def normalize_generated_display(plan: dict, supplied: str = "") -> None:
                 updated[1] = display_notation(row[1])
                 units[i] = tuple(updated) if isinstance(row, tuple) else updated
 
+    body = plan.get("body", [])
+    for idx in range(1, len(body)):
+        page = body[idx]
+        prev = body[idx - 1]
+        if (
+            isinstance(page, (list, tuple)) and len(page) >= 3
+            and isinstance(prev, (list, tuple)) and len(prev) >= 3
+            and str(page[0]).strip().endswith("(continued)")
+        ):
+            prev_heads = {
+                str(b[1]).strip().casefold()
+                for b in prev[2]
+                if b and b[0] == "h" and isinstance(b[1], str)
+            }
+            if prev_heads:
+                page[2][:] = [
+                    b for b in page[2]
+                    if not (b and b[0] == "h" and str(b[1]).strip().casefold() in prev_heads)
+                ]
+
     from . import diagram_semantics
 
     subject = f"{plan.get('title', '')}. {(plan.get('generatedFor') or {}).get('input', '')}"
     method = str((plan.get("academicPlan") or {}).get("method") or "")
-    for page in plan.get("body", []):
+    for page in body:
         if not isinstance(page, (list, tuple)) or len(page) < 3:
             continue
         blocks = page[2]

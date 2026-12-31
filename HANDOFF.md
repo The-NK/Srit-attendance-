@@ -1,6 +1,54 @@
-# SRIT V15 Elite — academic quality and release gate (in progress)
+# SRIT V15 Elite — academic quality and release gate (ready for owner review; offline polished)
 
-Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
+Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request without explicit owner approval.
+
+## SRIT V15.1 — Offline Release Polish **GREEN** (**48/48 accepted w/ honest minor caveats; 0/48 strict unqualified 10/10**; 2026-12-31 16:12 UTC)
+
+> **STOP-live directive honored:** Per owner instructions (`2026-12-31 15:49 UTC`), **zero further live AI generation calls** were made after `lichen_r3` finished. All remaining release work was completed strictly offline using saved artifacts, deterministic calculations, offline re-exports, unit/regression tests, secret scanning, and deployment-readiness checks. **`origin/main` (`e6d789c`), PR #2, and PR #3 remain unmerged and undeployed awaiting explicit owner approval.**
+
+### Changes Shipped Since Milestone 55 (`5dc8702` → final V15.1 candidate)
+- **`76e2d26`** — `fix(pdf-engine): superscript minus, N·m moments, feedback guard, continuation headings, and audit mono power (V15.1 Phase A+B)` (12 files: `diagram_semantics.py`, `report.py`, `display_consistency.py`, `analysis_chain.py`, `analysis_validity.py`, `code_evidence.py`, `independent_review.py`, `planner.py`, `research_ledger.py`, `scripts/audit_academic_exports.py`, `docs/live-verification-v15/runner/reexport_saved.py`, `tests/test_v16_diamond_fixes.py`).
+- **`7a5c3df`** — `fix(pdf-engine): reject ACI 318 ductility limit 0.375 on stress-block ratio a/d instead of c/d` (`analysis_chain.py` + `tests/test_v16_diamond_fixes.py`).
+- **Final V15.1 offline polish commit** (this commit — see `git log -n 1` for exact SHA):
+  - `portal/pdf_engine/display_consistency.py`: `_dedupe_adjacent_sentences()` (`>= 25` chars) inside `prose()` and repeated-heading removal on `(continued)` pages.
+  - `tests/test_v16_diamond_fixes.py`: `test_offline_dedup_adjacent_sentences_and_continued_headings`.
+  - `docs/DEPLOYMENT_AND_ROLLBACK_V15_1.md`: stacked PR merge order (`#2` then `#3`), Render/Docker deployment guide, complete env var reference (`render.yaml`, `main.py`, `portal/providers.py`), post-deploy smoke checks (`/tools/ppt`, etc.), and rollback plan (Options A/B/C + `ENABLE_STUDENT_TOOLS=false` emergency switch).
+  - Updated `HANDOFF.md`, `docs/live-verification-v15/scorecards-final.md`, and `docs/v15.1-traceability.md`.
+
+### Disjoint 48-Case Reconciliation (`48/48` accepted w/ honest minor caveats, `0` failed, `0` missing)
+- **Wave P1 Live-Repaired (completed pre-stop, `/tmp/srit-v15/polish_live/` — `9/48`):** `b02-powerfactor`, `h09-resistors` (`_r3`, `diag` `7.0→9.5`, all 7 categories `9.5`), `h07-rc-beam` (`_final`), `b09-hashing` (`_r2`), `h05-pendulum` (`_r4`), `h01-base-isolation`, `dijkstra` (`_r4`), `enzyme` (`_r2`), `lichen` (`_r3`). (`0` errors, `0` issues, `0` unembedded fonts, `0` DOCX mismatches across all `27` PDFs.)
+- **Phase A Deterministic Re-Exports (`0` LLM calls, `/tmp/srit-v15/polish_det/` — `13/48`):** `b05-memory`, `b06-microplastics`, `b08-spring`, `b10-photoelectric`, `b11-irrigation`, `b15-webster`, `b16-overfitting`, `b18-rcfilter`, `bloom`, `h04-osmosis`, `h06-consensus`, `h08-nudges`, `m04-eoq-pages`. (`0` errors, `0` unembedded fonts, `0` DOCX mismatches across all `39` PDFs.)
+- **Wave P2 Deterministic Re-Exports (`0` LLM calls, `/tmp/srit-v15/polish_det2/` — `7/48`):** `b12-narayan`, `b22-refrigeration`, `b23-privacy`, `h02-huffman`, `h03-green-revolution`, `h10-bhakti`, `salt`. (`0` errors, `0` unembedded fonts, `0` DOCX mismatches across all `21` PDFs.)
+- **Carried forward unchanged from Milestone 55 (`19/48`):** `tidal`, `truss`, `printing`, `bayes`, `heat`, `b01-rainwater`, `b03-corrosion`, `b04-inflation`, `b07-antibiotics`, `b13-tunnelling`, `b14-rooftop-solar`, `b17-crispr`, `b19-eoq`, `b20-monsoon`, `b21-newton` *(left in M55 because stripping 2 duplicate headings shrunk p.14 below gate to `82.0%` span / `44.8%` bands — gate NOT weakened)*, `m01-photo-paraphrase`, `m02-photo-numeric`, `m03-eoq-type`, `m05-eoq-paraphrase`.
+- Full per-case metrics, SHAs, and notes: `docs/live-verification-v15/scorecards-final.md`.
+
+### Live-Reverified vs NOT Live-Reverified Fixes (Honest Disclosure — **NO strict unqualified `10/10` claim**)
+- **Live-reverified before STOP:** `b02-powerfactor` (coherent SI trig), `h09-resistors_r3` (`feedback=0`, `diag=9.5`, branch currents), `b09-hashing_r2` (empty-ring guard + assertion), `h05-pendulum_r4` (reconciled `<55°`, Original p.7 `>=85%`), `h01-base-isolation` (stiffness wording), `dijkstra_r4` (empty guard + K-shortest separated + binary-heap complexity), `enzyme_r2` (p.5 `>=85%`, `cEnz` wording, Conclusion dedup), `lichen_r3` (completed `200`, IAP caveat noted below).
+- **NOT reverified through fresh live generation (offline-tested / deterministic only):**
+  1. `7a5c3df` ACI 318 ductility check rejecting `a / d ≤ 0.375` on stress-block depth (`h07-rc-beam_final` predates `7a5c3df`, still prints `a / d ≤ 0.375`).
+  2. `lichen_r3` simplified illustrative IAP product (`12 × 4.5 × 0.8 = 43.2`) vs De Sloover–LeBlanc `Σ(Q·f)/10`.
+  3. `enzyme_r2` p.5 Objective 1-digit prose typo `243,244,229` vs exact `243,244,629` on p.6 & Table 2.
+  4. `b21-newton` continued-page `7.1`/`7.2` fix (`planner.py:3340`) & `b21-newton_r5` p.14 density guard.
+  5. `display_consistency.py` consecutive duplicate-sentence dedup & `(continued)` heading dedup (unit-tested offline).
+  6. `b01-rainwater` / `tidal` / `b14-rooftop-solar` `>=40`-word subsection depth prompt (`planner.py:2928`).
+  7. `b22-refrigeration` omitted `QCond` & sparse p.20 (`82.57/79.42/78.08%`).
+  8. `h02-huffman` cross-paragraph duplicate sentence in `9. Conclusion`.
+  9. `h04-osmosis` saved baseline JSON truncated diagram node `"Semi-permeable Mem"` on p.3.
+  10. `h09-resistors` bare `[1] OpenStax, University Physics Volume 2.` alongside `[2]` & DC `"impedance"` phrasing once in `4.4`.
+  11. Post-`7a5c3df` live student tools (carried forward M55 `5/5` from `5dc8702` + fresh offline pass on final candidate).
+
+### Final Offline Verification Suites (on exact final code tree)
+- **`pytest -q`:** **`1,441 passed, 1 warning, 63 subtests passed`** (`443.97 s`, `exitCode 0`)
+- **`python -m unittest discover -v`:** **`164/164 OK`** (`57.033 s`, `exitCode 0`)
+- **Frontend (`node --check` + `node --test`):** **`11/11 passed, 0 failed`** (`6.46 s`, `exitCode 0`)
+- **`scripts/verify_assignment_pdfs.py --cases all`:** **`14/14 passed`** (`42/42` style PDFs, matching preview & download, `exitCode 0`)
+- **`scripts/verify_student_tools.py` (offline):** **`exitCode 0`** (`HTTP 200` on `/`, `/tools/assignments`, `/tools/notes`, `/tools/assistant`, `/tools/ppt`, `/api/health`; `401`/`403` guards verified)
+- **Deployment-readiness smoke test (`render.yaml`, `Dockerfile`, `main:app`):** **`DEPLOY_SMOKE=PASS`** (`GET /api/health` → `200 {"status": "ok"}`, all 6 routes `200`; note: `GET /tools/assignments` issued a read-only `GET .../v1beta/models` metadata lookup — zero generation calls)
+- **Full tracked-repository secret scan (`2,424` files):** **`SECRET_SCAN=CLEAN`** (`0` real secret hits; 3 mock `sk-` hits in `tests/`). Note: `.gitignore` covers `.env` but not `*.db` or `data/backups/` — keep untracked `data/backups/` out of Git.
+- **Deployment & Rollback Guide:** `docs/DEPLOYMENT_AND_ROLLBACK_V15_1.md`
+- **PR #3 CI checks:** verify latest status after push with `gh pr checks 3`.
+
+---
 
 ## Milestone 55 COMPLETE — Final Certification Gate **GREEN** (**48/48 accepted w/ honest minor caveats**, `0/48` strict unqualified `10/10`; 2026-12-31 11:48 UTC)
 
