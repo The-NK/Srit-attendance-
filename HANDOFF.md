@@ -2,6 +2,13 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 52 COMPLETE — Wave 2D (6/6) & Subject Benchmark (23/23) DONE (36/48 accepted w/ caveats; 2026-12-31 07:27 UTC)
+
+- **Wave 2D COMPLETE (`6/6`): `b18-rcfilter_r5`, `b19-eoq_r3`, `b20-monsoon_r10`, `b21-newton_r5`, `b23-privacy_r22`, `b22-refrigeration_r12`.** Cumulative accepted with honest minor caveats: **`36/48` (`5/5` Pilot + `10/10` Original Matrix + `23/23` Benchmark complete; `0/48` strict unqualified `10/10`), `12/48` remaining (Wave 3 Metamorphic: `5`, Wave 4 Unseen Holdout: `7`).**
+- **Newly finalized:** **`b22-refrigeration_r12`** (`/tmp/srit-v15/wave2d/b22-refrigeration_r12/`, 24p Mechanical Mini Project, `20/20` review, `0` findings, `M/C/O` SHAs `200ebb5ee0ae`/`03cd90c809c9`/`d6e89e86da72`, `72/72p` inspected, exact VCRC math `qRefrig=150 kJ/kg`, `wComp=35 kJ/kg`, `QEvap=7.5 kW`, `WPower=1.75 kW`, `COP=4.2857`, `+10%`: `-55.41%` / `-16.67%`). See `docs/live-verification-v15/scorecards-final.md` for full per-style metrics and caveats.
+- **General fixes shipped in Milestone 52:** M52a (`6c530a4`), M52b (`a53de13`), M52c (`2ad7538`), M52d (`b6b599a`), M52e (`a312791`); expected full pytest baseline **`1,420`** (full `regression55` runs at Milestone 55 Final Certification Gate).
+- **In progress:** Wave 3 Metamorphic (`m01-photo-paraphrase` running sequentially; `08:00 UTC` / `13:30 IST` quota reset is ~`33m` away).
+
 ## Milestone 52 (partial, 5/6) — b23-privacy_r22 ACCEPTED (35/48 w/ caveats), M52d–e pushed (2026-12-31 07:06 UTC)
 
 - **Wave 2D now `5/6` complete (`35/48` accepted w/ caveats, `0/48` strict unqualified `10/10`, `13/48` remaining: `b22-refrigeration` + Wave 3 `5` + Wave 4 `7`).**
