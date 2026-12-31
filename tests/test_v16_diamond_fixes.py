@@ -2487,4 +2487,44 @@ def test_phase_b_prompts_and_reference_url_spacing():
     assert clean_reference_text(clean) == clean
 
 
+def test_aci_ductility_check_rejects_stress_block_depth_ratio_0375():
+    import pytest
+    from portal.pdf_engine import analysis_chain as ac
+
+    base_inputs = {
+        "As": {"meaning": "Steel area", "value": 900, "unit": "mm^2"},
+        "fy": {"meaning": "Yield strength", "value": 420, "unit": "MPa"},
+        "fc": {"meaning": "Concrete strength", "value": 28, "unit": "MPa"},
+        "b": {"meaning": "Beam width", "value": 300, "unit": "mm"},
+        "d": {"meaning": "Effective depth", "value": 500, "unit": "mm"},
+        "beta1": {"meaning": "Stress-block factor", "value": 0.85, "unit": "1"},
+    }
+    wrong = {
+        "type": "chain",
+        "assumptions": "Singly reinforced rectangular beam.",
+        "inputs": base_inputs,
+        "steps": [
+            {"label": "Whitney stress block depth", "symbol": "a", "expression": "(As * fy) / (0.85 * fc * b)", "unit": "mm"},
+        ],
+        "checks": [{"label": "Ductility limit", "left": "a / d", "relation": "<=", "right": 0.375}],
+    }
+    with pytest.raises(ValueError, match="neutral-axis depth ratio c / d"):
+        ac.solve(wrong)
+
+    # Valid counterexample: compute neutral-axis depth c = a / beta1 and check c / d <= 0.375
+    valid = {
+        "type": "chain",
+        "assumptions": "Singly reinforced rectangular beam.",
+        "inputs": base_inputs,
+        "steps": [
+            {"label": "Whitney stress block depth", "symbol": "a", "expression": "(As * fy) / (0.85 * fc * b)", "unit": "mm"},
+            {"label": "Neutral-axis depth", "symbol": "c", "expression": "a / beta1", "unit": "mm"},
+        ],
+        "checks": [{"label": "Tension-controlled ductility limit", "left": "c / d", "relation": "<=", "right": 0.375}],
+    }
+    out = ac.solve(valid)
+    assert any("c / d ≤ 0.375" in p for p in out["paragraphs"])
+
+
+
 

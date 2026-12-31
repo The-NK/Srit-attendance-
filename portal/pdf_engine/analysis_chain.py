@@ -779,6 +779,19 @@ def solve_chain(spec):
             ">": a > b and not equal,
             ">=": a >= b or equal,
         }[relation]
+        if relation in ("<", "<=") and math.isclose(b, 0.375, abs_tol=1e-3):
+            block_syms = {
+                r["symbol"] for r in results
+                if re.search(r"\b(?:whitney|stress\s+block)\b", r.get("label", ""), re.I)
+            }
+            left_expr = str(check.get("left") or "").strip()
+            m_ratio = re.fullmatch(r"([A-Za-z][A-Za-z0-9]*)\s*/\s*([A-Za-z][A-Za-z0-9]*)", left_expr)
+            if m_ratio and m_ratio.group(1) in block_syms:
+                raise ValueError(
+                    "The ACI 318 tension-controlled ductility limit 0.375 applies to the neutral-axis depth ratio "
+                    "c / d (where c = a / beta1), not directly to the Whitney stress-block depth ratio a / d "
+                    "(for beta1 = 0.85, a / d <= 0.31875). Compute neutral-axis depth c = a / beta1 and check c / d <= 0.375."
+                )
         if not satisfied:
             raise ValueError(
                 f"Analysis consistency check failed: {label_text}. "
