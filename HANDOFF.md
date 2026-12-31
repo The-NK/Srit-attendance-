@@ -2,6 +2,23 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 54 COMPLETE — Wave 4 Unseen Holdout (10/10) DONE, **48/48 ACCEPTED w/ caveats** (2026-12-31 11:32 UTC)
+
+- **ALL 48 RELEASE CASES COMPLETE & INDEPENDENTLY VERIFIED (accepted with honest minor caveats; `0/48` strict unqualified `10/10`):**
+  - Pilot gate: **`5/5`** (`h01-base-isolation`, `b15-webster`, `b12-narayan`, `h03-green-revolution`, `h07-rc-beam`)
+  - Original Matrix: **`10/10`** (`tidal_r2`, `truss_r3`, `lichen_r3`, `printing_r3`, `bloom_r6`, `bayes_r3`, `salt`, `dijkstra_r8`, `enzyme_r7`, `heat_r9`)
+  - Subject Benchmark: **`23/23`** (`b01`–`b23`, all pushed through `4a345de`)
+  - Wave 3 Metamorphic: **`5/5`** (`m01`–`m05`, `b85=0/0/0` across all 15 PDFs, pushed at `7a801c7`)
+  - Wave 4 Unseen Holdout: **`10/10`** (`3/3` pilot + `h02-huffman_r9`, `h04-osmosis_r13`, `h05-pendulum_r4`, `h06-consensus_r7`, `h08-nudges_r2`, `h09-resistors_r6`, `h10-bhakti_r4`)
+- **General engine fixes shipped in Milestone 54:** M54a (`a1847c2`: `tight_groups` cap + Pass-2 `trim_overflow()`), M54b (`fa6855e`: caption-only `REPAIR_PROMPT`), M54c (`dd71b4c`: explicit figure-caption unsupported-claim finding + `mustReviseCaption` + reject unchanged caption), **M54d (`b6c044a`: curly-apostrophe normalization in `evidence.standard_laws()` + coordinate `"X and Y"` matching and ASCII-apostrophe possessive queries in `research.broader_scholarly_sources()`, `94/94` targeted pytest)**, **M54e (`dafc7ab`: multi-sibling union concept-token overlap guard `>= 0.72` in `paragraph_repair.rewrite()`, `106/106` targeted pytest)**.
+- **Final 4 verified exports (`b85=0/0/0` across all 12 PDFs, zero audit errors, zero missing DOCX paragraphs):**
+  - `h06-consensus_r7` (`10p`, `9/9`, `0` findings, `M/C/O` `2338a28dd15c`/`fc736164e428`/`cedcbf336966`, Python asserts pass)
+  - `h08-nudges_r2` (`9p`, `10/10`, `0` findings, `M/C/O` `c6302e500f4e`/`34ab3728e69a`/`a6fcdf621e29`, Modern `7/7` in `88–95%`)
+  - `h09-resistors_r6` (`12p`, `20/20`, `0` findings, `M/C/O` `c8780de64501`/`630638cc885f`/`2bfdabddf8aa`, exact `R_p=2.4 Ω`, `R_eq=5 Ω`, `I_tot=2.4 A`, `V_p=5.76 V`, `I_4=1.44 A`, `4` authentic refs incl. OpenStax & 2 DOIs; honest caveat: automated `diagrams_and_charts=7.0` generic `Fig 3`)
+  - `h10-bhakti_r4` (`10p`, `8/8`, `1` minor finding, `M/C/O` `189ceab436a1`/`a5fc43b315c9`/`6fbb800ff768`, zero fabricated stats/quotes, `5` DOI refs)
+- See `docs/live-verification-v15/scorecards-final.md` for full SHAs, per-style fills, scores, and honest caveats.
+- **Next:** Milestone 55 Final Certification Gate (`regression55`, live student tools `5/5`, repo secret scan, `gh pr checks 3`, final docs).
+
 ## Milestone 54 (partial, 3/7) — h02-huffman_r9, h04-osmosis_r13, h05-pendulum_r4 ACCEPTED (44/48 w/ caveats; 2026-12-31 10:29 UTC)
 
 - **Wave 4 Unseen Holdout now `6/10` complete (`3/7` remaining finalized: `h02-huffman_r9`, `h04-osmosis_r13`, `h05-pendulum_r4`).** Cumulative accepted with honest minor caveats: **`44/48` (`0/48` strict unqualified `10/10`), `4/48` remaining (`h06-consensus`, `h08-nudges`, `h09-resistors`, `h10-bhakti`).**
