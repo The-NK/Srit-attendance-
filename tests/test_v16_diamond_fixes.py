@@ -2033,3 +2033,87 @@ def test_broader_scholarly_sources_coordinate_subjects_and_possessive_query(monk
     assert "Optimal resistor networks" in titles
     assert "The Sponge Resistor Model for Ohm's Law" in titles
     assert "Judicial Review in Constitutional Law" not in titles
+
+
+def test_renew_rejects_paragraph_combining_multiple_same_section_siblings():
+    import asyncio
+    import copy
+    from portal.pdf_engine import entailment, evidence, independent_review as review, paragraph_repair as pr
+    from tests.test_v15_meaning_recovery import ON
+
+    sib1 = (
+        "Medieval devotional poets composed hymns in regional vernacular tongues rather than "
+        "liturgical Sanskrit, enabling broad participation across agrarian guilds, artisan "
+        "households, and coastal trading networks during expanding temple patronage, royal "
+        "endowments, urban festival processions, and village granary assemblies."
+    )
+    sib2 = (
+        "Hagiographical anthologies preserved oral dialogues challenging hereditary purity rules, "
+        "highlighting female mystics, marginalized weavers, and itinerant singers who cultivated "
+        "egalitarian fellowships centered on direct spiritual devotion, public kitchens, "
+        "shared pilgrimage routes, seasonal recitations, and communal musical performances."
+    )
+    combined = (
+        "Devotional poets composed regional vernacular hymns instead of liturgical Sanskrit across "
+        "agrarian guilds and artisan households. Their anthologies preserved oral dialogues "
+        "challenging hereditary purity rules while highlighting marginalized weavers, female "
+        "mystics, and egalitarian fellowships."
+    )
+    distinct = (
+        "Manuscript circulation relied on monastic copying rooms, palm-leaf preservation methods, "
+        "and seasonal pilgrimage fairs where scribes standardized metres, musical talas, and "
+        "marginal glosses across distant kingdoms over several centuries."
+    )
+    w = set(pr.concept_tokens(combined))
+    s1 = set(pr.concept_tokens(sib1))
+    s2 = set(pr.concept_tokens(sib2))
+    assert len(w) >= 15
+    assert max(len(w & s1) / len(w), len(w & s1) / len(s1)) < 0.55
+    assert max(len(w & s2) / len(w), len(w & s2) / len(s2)) < 0.55
+    assert len(w & (s1 | s2)) / len(w) >= 0.72
+
+    plan = {
+        "title": "Vernacular Devotional Poetry",
+        "abstract": [],
+        "academicPlan": {"disciplines": ["humanities"], "sections": []},
+        "body": [[
+            "5. Advantages",
+            "",
+            [
+                ("h", "5.1 Social Reach"),
+                ("p", sib1),
+                ("p", sib2),
+                ("p", combined),
+            ],
+        ]],
+        "evidenceContract": evidence.seal({
+            "academicVersion": 15,
+            "coherence": pr.VERSION,
+            "researchLedger": [],
+            **ON,
+        }),
+    }
+    d = {"kind": "caseStudy", "input": "Vernacular Devotional Poetry", "notes": ""}
+    inv = review.sections(plan, "caseStudy")
+    sec = next(s for s in inv.values() if "1.3" in s["blocks"])
+    finding = review._finding(sec, "1.3", "repetition", "major", "Repeats points from 1.1 and 1.2.", combined)
+
+    calls = []
+
+    async def fake_call(prompt, payload):
+        calls.append(copy.deepcopy(payload))
+        if "PARAGRAPH" in prompt and "REPAIRED PARAGRAPH CHECK" not in prompt:
+            if len([c for c in calls if "paragraphs" in c]) == 1:
+                return {"changes": {"1.3": combined}}
+            return {"changes": {"1.3": distinct}}
+        return {"results": []}
+
+    with entailment.scope(ON):
+        out = asyncio.run(pr.rewrite(plan, d, fake_call, {"1.3": [finding]}, {}, None, set(), [], inv))
+
+    rewrite_calls = [c for c in calls if "paragraphs" in c]
+    assert len(rewrite_calls) >= 2
+    rejected_msg = rewrite_calls[1]["paragraphs"]["1.3"].get("previousAttemptRejected", "")
+    assert "across other paragraphs in this section" in rejected_msg
+    assert out["1.3"] == distinct
+

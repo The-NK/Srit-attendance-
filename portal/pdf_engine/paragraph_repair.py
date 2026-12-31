@@ -1227,6 +1227,11 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                         issues.append("This paragraph repeats the same point as another paragraph in this section; develop a distinct point.")
                         flagged_clone = True
                         break
+            if not flagged_clone and len(w) >= 15 and len(requests[k]["sameSection"]) >= 2:
+                union_sw = set().union(*(set(concept_tokens(sib)) for sib in requests[k]["sameSection"]))
+                if len(w & union_sw) / len(w) >= 0.72:
+                    issues.append("This paragraph repeats points already covered across other paragraphs in this section; develop a distinct point.")
+                    flagged_clone = True
             if not flagged_clone and len(w) >= 18:
                 for other_body in context:
                     sw = set(concept_tokens(other_body))
