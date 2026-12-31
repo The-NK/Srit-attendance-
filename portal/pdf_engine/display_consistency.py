@@ -3,6 +3,22 @@
 import re
 
 _SUP = str.maketrans("234", "²³⁴")
+_SUP_INT = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
+_SCI_POWER = re.compile(r"(?<!\d)(10)\^\((-?\d{1,3})\)|(?<!\d)(10)\^(-?\d{1,3})(?![\w.])")
+_LONG_PI = re.compile(r"\b3\.14159265358979\d*\b")
+_OLD_SI_NOTE = (
+    "Inputs given in prefixed or non-SI units (such as nm or eV) are substituted in SI units."
+)
+_NEW_SI_NOTE = (
+    "Inputs given in prefixed or non-SI units are converted to coherent SI units before substitution."
+)
+_NUM_SLASH_UNIT = re.compile(
+    r"(\d+(?:\.\d+)?)\s*/\s*(s|min|hr|h|yr|day|d|m|cm|mm|km|kg|g|L|mL|m²|m³|kW|W|kWh)\b"
+)
+_ENG_DISCIPLINE = re.compile(
+    r"\b(?:engineering|mechanical|electrical|civil|structural|thermal|electronics|robotics|aerospace|chemical)\b",
+    re.I,
+)
 _URL = re.compile(r"(https?://\S+)")
 _UNIT = re.compile(
     r"(?<![\w.])(mm|cm|km|nm|µm|μm|m)"
@@ -45,6 +61,12 @@ _QUALIFIED = re.compile(
 
 def display_notation(text: str) -> str:
     def normalize(part):
+        part = part.replace(_OLD_SI_NOTE, _NEW_SI_NOTE)
+        part = _LONG_PI.sub("3.1416", part)
+        part = _SCI_POWER.sub(
+            lambda m: (m[1] or m[3]) + (m[2] or m[4]).translate(_SUP_INT),
+            part,
+        )
         part = _UNIT.sub(lambda m: m[1] + m[2].translate(_SUP), part)
         part = _BARE_UNIT.sub(
             lambda m: m[1] + m[2] + m[3].translate(_SUP), part
@@ -55,6 +77,7 @@ def display_notation(text: str) -> str:
         part = _CELL_UNIT.sub(
             lambda m: m[1] + m[2].translate(_SUP), part
         ) if _CELL_UNIT.fullmatch(part.strip()) else part
+        part = _NUM_SLASH_UNIT.sub(lambda m: f"{m[1]}\u00a0/\u00a0{m[2]}", part)
         part = _LE.sub("≤", part)
         part = _GE.sub("≥", part)
         return _CARET.sub(lambda m: m[1].translate(_SUP), part)
@@ -137,6 +160,18 @@ def normalize_generated_display(plan: dict, supplied: str = "") -> None:
                 parts[i] = replacement
         return "".join(parts)
 
+    from .research_ledger import clean_reference_text
+
+    disciplines = " ".join(str(x) for x in (plan.get("academicPlan") or {}).get("disciplines") or [])
+    is_non_eng = bool(disciplines.strip()) and not _ENG_DISCIPLINE.search(disciplines)
+
+    def clean_table_title(title: str) -> str:
+        t = display_notation(title)
+        if is_non_eng:
+            t = re.sub(r"^Engineering Challenges\b", "Key Challenges", t)
+            t = re.sub(r"\bTechnical Mitigations\b", "Practical Mitigations", t)
+        return t
+
     groups = [plan.get("abstract", [])] + [page[2] for page in plan.get("body", [])]
     correct_position_references(groups)
     for group in groups:
@@ -150,6 +185,18 @@ def normalize_generated_display(plan: dict, supplied: str = "") -> None:
                     for j, cell in enumerate(row):
                         if isinstance(cell, str):
                             row[j] = display_notation(cell)
+                if len(block) >= 4 and isinstance(block[3], str):
+                    updated = list(block)
+                    updated[3] = clean_table_title(block[3])
+                    group[i] = tuple(updated) if isinstance(block, tuple) else updated
+            elif block[0] == "ref" and len(block) >= 3 and isinstance(block[2], str):
+                updated = list(block)
+                updated[2] = clean_reference_text(block[2])
+                group[i] = tuple(updated) if isinstance(block, tuple) else updated
+
+    refs = plan.get("refs")
+    if isinstance(refs, list):
+        plan["refs"] = [clean_reference_text(r) if isinstance(r, str) else r for r in refs]
 
     units = plan.get("units")
     if isinstance(units, list):

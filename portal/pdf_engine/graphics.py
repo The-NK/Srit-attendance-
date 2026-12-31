@@ -1323,20 +1323,32 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
         for nid in best_order:
             _r, _c, bx, by, w_b, h_b = coords[nid]
             lbl = label_by_id[nid]
-            rows_lbl = wrap(lbl, "SansB", 10, w_b - 12, 2)
+            lbl_norm = " ".join(lbl.split())
+            chosen_font, chosen_rows = 10.0, wrap(lbl, "SansB", 10, w_b - 12, 2)
+            for fsz, max_lines in ((10.0, 2), (9.0, 2), (9.0, 3), (8.5, 3)):
+                if max_lines == 3 and h_b < 42:
+                    continue
+                cand = wrap(lbl, "SansB", fsz, w_b - 10, max_lines)
+                joined = " ".join(" ".join(cand).split()).rstrip("…. ")
+                if joined.lower() == lbl_norm.lower():
+                    chosen_font, chosen_rows = fsz, cand
+                    break
+                chosen_font, chosen_rows = fsz, cand
             box(bx, by, w_b, h_b, CARD, S_c, 0.95, r=4)
             box(bx, by + h_b - 3.0, w_b, 3.0, T_c)
             cy = by + (h_b - 3.0) / 2.0
-            for j, row_s in enumerate(rows_lbl):
-                txt(bx + w_b / 2.0, cy - 3.2 + 5.6 * (len(rows_lbl) - 1) - 11.2 * j, row_s, 10, N_c, "SansB")
+            lead = chosen_font * 1.12
+            for j, row_s in enumerate(chosen_rows):
+                txt(bx + w_b / 2.0, cy - chosen_font * 0.32 + (lead / 2.0) * (len(chosen_rows) - 1) - lead * j, row_s, chosen_font, N_c, "SansB")
 
         for route in routes:
             draw_edge_poly(route["points"], route["type"])
 
         # Crisp bottom legend strip with colored + dashed line swatches (>= 6pt above bottom border)
+        custom_legend = items.get("legend") if isinstance(items, dict) and isinstance(items.get("legend"), dict) else {}
         used_types = {e["type"] for e in edges}
         legend_items = [
-            (t, architecture_legend_label(t))
+            (t, str(custom_legend.get(t) or architecture_legend_label(t)).strip()[:24])
             for t in ("power", "data", "load", "flow", "relation", "feedback")
             if t in used_types
         ]

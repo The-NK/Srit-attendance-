@@ -81,16 +81,124 @@ def _abstract(index):
     return clean_text(" ".join(positions[i] for i in sorted(positions)))
 
 
+_HONORIFIC = re.compile(r"^(?:dr|prof|professor|mr|mrs|ms|miss)\.?\s+", re.I)
+_KEEP_UPPER_TOKENS = {
+    "AI", "ML", "NLP", "LLM", "IEEE", "ACM", "DNA", "RNA", "CRISPR", "SQL", "CPU", "GPU",
+    "DC", "AC", "RC", "SI", "EOQ", "WHO", "SDG", "SDGS", "USD", "INR", "EUR", "EU", "GDPR",
+    "DPDP", "COVID", "HIV", "ICU", "DOT", "LCOE", "PV", "HVAC", "COP", "VCRC", "BFT",
+    "POW", "POS", "TCP", "HTTP", "HTTPS", "URL", "API", "NASA", "NIST", "EPA", "CERN",
+    "US", "USA", "UK", "UN", "UNESCO", "OECD", "II", "III", "IV", "VI", "VII", "VIII",
+    "IX", "XI", "XII", "NF", "BCNF", "ER", "DBMS", "OS", "RAM", "LED", "LCD", "RF", "AM",
+    "FM", "FFT", "DSP", "PID", "FEM", "CFD", "CAD", "GIS", "GPS", "IOT", "MDP", "RL",
+    "PPV", "NPV", "ROC", "AUC", "IAP", "GSDP", "CPI", "GDP", "WTP", "WTW", "ACI", "IS",
+    "EC2", "ISO", "ASTM", "ASME", "IJAR",
+}
+_SMALL_TITLE_WORDS = {
+    "a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "of", "on", "or",
+    "per", "the", "to", "via", "vs", "with",
+}
+
+
+def _normalize_caps_word(word: str, *, is_first: bool = False) -> str:
+    m = re.match(r"^([^A-Za-z]*)([A-Za-z]+)([^A-Za-z]*)$", word)
+    if not m:
+        return word
+    lead, core, trail = m.groups()
+    if core.upper() in _KEEP_UPPER_TOKENS and len(core) <= 6:
+        if core.upper() == "POW":
+            return f"{lead}PoW{trail}"
+        if core.upper() == "POS":
+            return f"{lead}PoS{trail}"
+        if core.upper() == "SDGS":
+            return f"{lead}SDGs{trail}"
+        return f"{lead}{core.upper()}{trail}"
+    if core.isupper() and len(core) >= 2:
+        low = core.lower()
+        if not is_first and low in _SMALL_TITLE_WORDS:
+            return f"{lead}{low}{trail}"
+        return f"{lead}{low.capitalize()}{trail}"
+    return word
+
+
+def _clean_person_name(text: str) -> str:
+    text = _HONORIFIC.sub("", clean_text(text)).strip()
+    if not text:
+        return ""
+    tokens = []
+    for w in text.split():
+        m = re.match(r"^([^A-Za-z]*)([A-Za-z]+)([^A-Za-z]*)$", w)
+        if m and m.group(2).isupper() and len(m.group(2)) >= 4 and m.group(2) not in _KEEP_UPPER_TOKENS:
+            tokens.append(f"{m.group(1)}{m.group(2).capitalize()}{m.group(3)}")
+        else:
+            tokens.append(w)
+    return " ".join(tokens)
+
+
+def _clean_reference_title(title: str) -> str:
+    title = clean_text(title)
+    if not title:
+        return ""
+    title = re.sub(r"\?\.\s*", "? ", title)
+    title = re.sub(r",([A-Za-z])", r", \1", title)
+    # Strip unbalanced single straight or curly quote at outer boundary.
+    if title.count('"') == 1 and (title.startswith('"') or title.endswith('"')):
+        title = title.strip('"').strip()
+    if title.count("“") + title.count("”") == 1:
+        title = title.strip("“”").strip()
+    letters = [ch for ch in title if ch.isalpha()]
+    words = title.split()
+    if len(words) >= 3 and letters and sum(ch.isupper() for ch in letters) / len(letters) >= 0.65:
+        out = []
+        after_colon = True
+        for i, w in enumerate(words):
+            cleaned = _normalize_caps_word(w, is_first=(i == 0 or after_colon))
+            out.append(cleaned)
+            after_colon = w.endswith((":", "?", "—", "–"))
+        title = " ".join(out)
+    return title.strip()
+
+
+def clean_reference_text(line: str) -> str:
+    """Clean citation formatting artifacts outside URLs while preserving links and order."""
+    if not line:
+        return ""
+    parts = re.split(r"(https?://\S+)", str(line))
+    out = []
+    for idx, part in enumerate(parts):
+        if idx % 2 == 1:
+            out.append(part)
+            continue
+        p = part
+        p = re.sub(r"^\s*(?:dr|prof|professor|mr|mrs|ms|miss)\.?\s+", "", p, flags=re.I)
+        p = re.sub(r",([A-Za-z])", r", \1", p)
+        p = re.sub(r"\?\.\s*", "? ", p)
+        # Normalize ALL-CAPS personal surnames immediately before year/comma in author prefix.
+        def _fix_surname(m):
+            tok = m.group(1)
+            if tok in _KEEP_UPPER_TOKENS or len(tok) < 4:
+                return m.group(0)
+            return tok.capitalize() + m.group(2)
+        p = re.sub(r"\b([A-Z]{4,})(\s*(?:\(\d{4}\)|,))", _fix_surname, p)
+        # Clean shouting ALL-CAPS title segment after "(YYYY). "
+        m_title = re.search(r"(\(\d{4}\)\.\s+)([^.]+\.?)(.*)$", p, flags=re.S)
+        if m_title:
+            cleaned_t = _clean_reference_title(m_title.group(2))
+            p = p[:m_title.start(2)] + cleaned_t + m_title.group(3)
+        elif p.strip() and len(p.split()) >= 3:
+            letters = [ch for ch in p if ch.isalpha()]
+            if letters and sum(ch.isupper() for ch in letters) / len(letters) >= 0.65:
+                p = _clean_reference_title(p)
+        out.append(p)
+    return "".join(out)
+
+
 def registry_author(author):
     """Keep a usable personal name when the registry stores only an initial as the family name."""
     if not isinstance(author, dict):
-        return clean_text(author)
-    family = clean_text(author.get("family") or "")
-    given = clean_text(author.get("given") or "")
-    name = clean_text(author.get("name") or "")
-    given = re.sub(
-        r"^(?:dr|prof|professor|mr|mrs|ms|miss)\.?\s+", "", given, flags=re.I,
-    ).strip()
+        return _clean_person_name(author)
+    family = _clean_person_name(author.get("family") or "")
+    given = _clean_person_name(author.get("given") or "")
+    name = _clean_person_name(author.get("name") or "")
     letters = re.sub(r"[^A-Za-z]", "", family)
     if given and family and len(letters) <= 2:
         return clean_text(f"{given} {family}")
@@ -429,7 +537,7 @@ def bibliography(entry):
         author = authors[0] + " et al."
     else:
         author = ", ".join(authors)
-    title = entry["title"].rstrip(".")
+    title = _clean_reference_title(entry["title"].rstrip("."))
     year = f" ({entry['year']})" if entry.get("year") else ""
     if author:
         return _fit_citation(f"{author}{year}. ", title, ".", entry.get("url"))

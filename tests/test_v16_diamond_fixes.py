@@ -2117,3 +2117,166 @@ def test_renew_rejects_paragraph_combining_multiple_same_section_siblings():
     assert "across other paragraphs in this section" in rejected_msg
     assert out["1.3"] == distinct
 
+
+def test_m56_registry_author_and_reference_text_hygiene():
+    from portal.pdf_engine import research_ledger as rl
+
+    # Honorifics stripped from family/name/given; ALL-CAPS surnames title-cased; valid counterexamples kept.
+    assert rl.registry_author({"given": "Anita", "family": "Iyer"}) == "Iyer"
+    assert rl.registry_author({"given": "Dr. Meera", "family": "S"}) == "Meera S"
+    assert rl.registry_author({"given": "Tore", "family": "HELSTRUP"}) == "Helstrup"
+    assert rl.registry_author({"name": "Prof. K. DIXIT"}) == "K. Dixit"
+    assert rl.registry_author({"name": "NASA"}) == "NASA"
+
+    raw = "Dr. HELSTRUP (2024). MARINE ACOUSTICS AND IEEE SENSORS FOR CRISPR,ARRAYS?. https://doi.org/10.1000/ABC_DEF"
+    cleaned = rl.clean_reference_text(raw)
+    assert cleaned.startswith("Helstrup (2024).")
+    assert "IEEE" in cleaned and "CRISPR" in cleaned
+    assert ", Arrays?" in cleaned
+    assert "?." not in cleaned
+    assert "https://doi.org/10.1000/ABC_DEF" in cleaned
+
+    bib = rl.bibliography({
+        "authors": ["Sorensen"],
+        "year": 2023,
+        "title": '"GDPR COMPLIANCE IN CLOUD,ANALYTICS FOR SQL DATABASES',
+        "url": "https://doi.org/10.1000/cloud",
+    })
+    assert "GDPR" in bib and "SQL" in bib
+    assert "Cloud, Analytics" in bib
+    assert not bib.startswith('"') and '"GDPR' not in bib
+
+
+def test_m56_display_notation_powers_pi_si_note_and_url_counterexample():
+    from portal.pdf_engine.display_consistency import display_notation
+
+    url = "https://example.org/data?x=10^(-8)&pi=3.141592653589793"
+    sample = (
+        f"Constants h = 6.626×10^(-34) J·s, mass = 6.02×10^(-8) kg, count = 2.75×10^12, "
+        f"pi = 3.141592653589793, flow = 15.657 / s. "
+        f"Inputs given in prefixed or non-SI units (such as nm or eV) are substituted in SI units. {url}"
+    )
+    out = display_notation(sample)
+    assert "10⁻³⁴" in out and "10⁻⁸" in out and "10¹²" in out
+    assert "10^(-" not in out.replace(url, "")
+    assert "3.1416" in out and "3.141592653589793" not in out.replace(url, "")
+    assert "15.657\u00a0/\u00a0s" in out
+    assert "nm or eV" not in out
+    assert "coherent SI units before substitution." in out
+    assert url in out
+
+
+def test_m56_discipline_aware_table_titles_with_engineering_counterexample():
+    from portal.pdf_engine.display_consistency import normalize_generated_display
+
+    marine_plan = {
+        "academicPlan": {"disciplines": ["marine ecology"]},
+        "abstract": [],
+        "body": [[
+            "4. Discussion", "",
+            [("table", [["Issue", "Response"], ["Drift", "Recalibrate"]], [0.4, 0.6], "Engineering Challenges and Technical Mitigations")],
+        ]],
+        "refs": ["Prof. DIXIT (2022). CORAL REEF ACOUSTICS. https://doi.org/10.1000/coral"],
+    }
+    normalize_generated_display(marine_plan)
+    assert marine_plan["body"][0][2][0][3] == "Key Challenges and Practical Mitigations"
+    assert marine_plan["refs"][0].startswith("Dixit (2022). Coral Reef Acoustics.")
+
+    civil_plan = {
+        "academicPlan": {"disciplines": ["civil engineering"]},
+        "abstract": [],
+        "body": [[
+            "4. Discussion", "",
+            [("table", [["Issue", "Response"], ["Load", "Brace"]], [0.4, 0.6], "Engineering Challenges and Technical Mitigations")],
+        ]],
+    }
+    normalize_generated_display(civil_plan)
+    assert civil_plan["body"][0][2][0][3] == "Engineering Challenges and Technical Mitigations"
+
+
+def test_m56_analysis_chain_catches_radian_trig_prefixed_unit_mismatch():
+    from portal.pdf_engine import analysis_chain as ac
+
+    spec = {
+        "type": "chain",
+        "assumptions": "Steady-state balanced industrial load.",
+        "inputs": {
+            "pLoad": {"meaning": "Active load power", "value": 80, "unit": "kW"},
+            "pfInit": {"meaning": "Initial power factor", "value": 0.75, "unit": "1"},
+            "pfTarget": {"meaning": "Target power factor", "value": 0.96, "unit": "1"},
+        },
+        "steps": [
+            {"label": "Initial phase angle", "symbol": "phiInit", "expression": "acos(pfInit)", "unit": "rad"},
+            {"label": "Target phase angle", "symbol": "phiTarget", "expression": "acos(pfTarget)", "unit": "rad"},
+            {"label": "Reactive compensation", "symbol": "qComp", "expression": "pLoad * (tan(phiInit) - tan(phiTarget))", "unit": "var"},
+        ],
+        "checks": [],
+    }
+    solved = ac.solve(spec)
+    joined = " ".join(solved["paragraphs"])
+    # Must substitute coherent 80000 W (NOT raw 80 kW) so printed arithmetic equals ~47221 var!
+    assert "80000" in joined
+    assert "nm or eV" not in joined
+    assert "coherent SI units before substitution." in joined
+
+
+def test_m56_architecture_v2_fits_long_unseen_node_labels_without_clipping():
+    import pymupdf
+    from reportlab.pdfgen import canvas
+    from io import BytesIO
+    from portal.pdf_engine.graphics import graphic
+
+    buf = BytesIO()
+    c = canvas.Canvas(buf, pagesize=(500, 260))
+    payload = {
+        "title": "Acoustic Sonar Pipeline",
+        "nodes": [
+            {"id": "tx", "label": "Acoustic Transducer Unit"},
+            {"id": "mem", "label": "Semi-permeable Membrane"},
+            {"id": "dsp", "label": "Matched Filter Stage"},
+            {"id": "out", "label": "Range Profile Output"},
+        ],
+        "edges": [
+            {"from": "tx", "to": "mem", "type": "flow"},
+            {"from": "mem", "to": "dsp", "type": "data"},
+            {"from": "dsp", "to": "out", "type": "relation"},
+        ],
+        "legend": {"flow": "Signal Path", "data": "Echo Samples", "relation": "Output Link"},
+    }
+    graphic(c, "architecture", 20, 20, 460, 210, payload)
+    c.save()
+    doc = pymupdf.open(stream=buf.getvalue(), filetype="pdf")
+    text = " ".join(doc[0].get_text("text").split())
+    assert "Acoustic Transducer Unit" in text
+    assert "Semi-permeable Membrane" in text
+    assert "Signal Path" in text and "Echo Samples" in text
+
+
+def test_m56_research_skips_duplicate_bare_openstax_textbook(monkeypatch):
+    import asyncio
+    from portal.pdf_engine import planner, research
+
+    async def fake_cached(*args, **kwargs):
+        return [{
+            "text": "Ohm's law relates voltage, current, and resistance.",
+            "annotations": [{
+                "type": "url_citation",
+                "title": "Samuel J. Ling, William Moebs, Jeff Sanny (2016). Electrical Current, in University Physics Volume 2 (OpenStax).",
+                "url": "https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current",
+            }],
+        }]
+
+    async def fake_scholarly(topic, retry=False):
+        return [
+            ("Resistor Networks Analysis", "https://doi.org/10.1000/rn1", "Series and parallel resistor analysis with equivalent resistance bounds."),
+            ("Thermal Noise in Resistors", "https://doi.org/10.1000/rn2", "Johnson-Nyquist noise across passive resistive elements at room temperature."),
+        ]
+
+    monkeypatch.setattr(planner, "_cached_call", fake_cached)
+    monkeypatch.setattr(planner, "scholarly_sources", fake_scholarly)
+    monkeypatch.setattr(research, "broader_scholarly_sources", fake_scholarly)
+
+    found, _, _ = asyncio.run(planner.discover_sources("Ohm's law and resistor networks", kind="mini"))
+    titles = [t for t, _ in found]
+    assert not any(t.strip() == "OpenStax, University Physics Volume 2." for t in titles)
+    assert any("openstax" in t.lower() and "electrical current" in t.lower() for t in titles)

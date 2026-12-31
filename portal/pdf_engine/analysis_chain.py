@@ -827,10 +827,22 @@ def solve_chain(spec):
 
             return re.sub(r"\b[A-Za-z][A-Za-z0-9]*\b", value_text, r["expression"])
 
+        def _numeric_mismatch(sub_raw, target):
+            try:
+                expr_rad = re.sub(r"(\d+(?:\.\d+)?)\s*°", r"((\1)*pi/180)", str(sub_raw))
+                got = float(evaluate(expr_rad, {}).to("").magnitude)
+            except Exception:
+                return False
+            if not math.isfinite(got):
+                return False
+            if target == 0:
+                return abs(got) > 1e-6
+            return abs(got - target) > max(1e-6, 0.002 * abs(target))
+
         for precision in (0, 6, 7, 8, 9, 10, 12):
             candidate = make_candidate(precision)
             candidate_display = _display_expression(candidate)
-            if not check_inline_arithmetic(f"{candidate_display} = {fmt(magnitude)}"):
+            if not check_inline_arithmetic(f"{candidate_display} = {fmt(magnitude)}") and not _numeric_mismatch(candidate, magnitude):
                 return candidate, candidate_display, coherent_label
         return None
 
@@ -843,15 +855,28 @@ def solve_chain(spec):
         relation = "="
         coherent_text = ""
 
-        def mismatch(sub):
-            return bool(check_inline_arithmetic(f"{sub} = {fmt(r['value'])}"))
+        def mismatch(sub_disp, sub_raw=""):
+            if check_inline_arithmetic(f"{sub_disp} = {fmt(r['value'])}"):
+                return True
+            if sub_raw:
+                try:
+                    expr_rad = re.sub(r"(\d+(?:\.\d+)?)\s*°", r"((\1)*pi/180)", str(sub_raw))
+                    got = float(evaluate(expr_rad, {}).to("").magnitude)
+                    if math.isfinite(got):
+                        target = r["value"]
+                        if target == 0:
+                            return abs(got) > 1e-6
+                        return abs(got - target) > max(1e-6, 0.002 * abs(target))
+                except Exception:
+                    return False
+            return False
 
-        if mismatch(substitution):
+        if mismatch(substitution, r["substitution"]):
             # Show enough intermediate precision for the printed calculation to reproduce the result.
             for precision in (6, 7, 8, 9, 10, 12):
                 candidate = substitute(r["expression"], precision)
                 candidate_display = _display_expression(candidate)
-                if not mismatch(candidate_display):
+                if not mismatch(candidate_display, candidate):
                     r["substitution"] = candidate
                     substitution = candidate_display
                     for name in re.findall(r"\b[A-Za-z][A-Za-z0-9]*\b", r["expression"]):
@@ -876,7 +901,7 @@ def solve_chain(spec):
             )
         rows.append([r["label"], f"{r['symbol']} = {expression}", shown])
     if in_si:
-        lines.append("Inputs given in prefixed or non-SI units (such as nm or eV) are substituted in SI units.")
+        lines.append("Inputs given in prefixed or non-SI units are converted to coherent SI units before substitution.")
     if approximate:
         lines.append("Subsequent calculations use unrounded intermediate values; displayed results are rounded.")
     assumptions = _without_restated_inputs(

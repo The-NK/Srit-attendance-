@@ -1440,6 +1440,27 @@ async def discover_sources(
     for law in standard_laws(topic):
         textbooks.setdefault(law["source"], []).append(f'{law["name"]}: {law["equation"]}')
     for textbook, laws in textbooks.items():
+        book_key = re.sub(r"[^a-z0-9]+", " ", textbook.lower()).strip()
+        book_parts = [p.strip() for p in re.split(r"[,.;:]", textbook.lower()) if len(p.strip()) >= 6]
+        duplicate_book = any(
+            book_key in re.sub(r"[^a-z0-9]+", " ", existing.lower())
+            or (
+                len(book_parts) >= 2
+                and all(part in existing.lower() for part in book_parts[:2])
+            )
+            for existing, _ in found
+        )
+        if duplicate_book:
+            existing_idx = next(
+                idx for idx, (existing, _) in enumerate(found, 1)
+                if book_key in re.sub(r"[^a-z0-9]+", " ", existing.lower())
+                or (len(book_parts) >= 2 and all(part in existing.lower() for part in book_parts[:2]))
+            )
+            facts.append(
+                f"Source [{existing_idx}] covers these established relations: "
+                + "; ".join(laws) + "."
+            )
+            continue
         before = len(found)
         _add_ref(textbook)
         if len(found) > before:
