@@ -1307,3 +1307,75 @@ def test_misrounded_values_ignores_scientific_notation_mantissa():
     issues = analysis_chain.misrounded_values("The photon energy is 3.05 eV.", solved)
     assert any(i["symbol"] == "Ephoton" and i["shown"] == "3.05" for i in issues)
 
+
+def test_rewrite_accepts_flat_block_id_response_without_changes_wrapper(monkeypatch):
+    import asyncio
+    from portal.pdf_engine import entailment, independent_review as review, paragraph_repair as pr
+    from tests.test_v15_meaning_recovery import ON, engine
+    from tests.test_v15_paragraph_repair import D, REWORDED, plan_for, sources
+
+    replacement = "Independent central banks communicate policy horizons clearly to strengthen nominal anchoring and stabilize market expectations [2]."
+    plan = plan_for(REWORDED, heading="5.2 Advantages", **ON)
+    inv = review.sections(plan, "seminar")
+    sec = next(s for s in inv.values() if "1.1" in s["blocks"])
+    finding = review._finding(sec, "1.1", "incoherent paragraph", "major", "Vague commentary.", REWORDED)
+    monkeypatch.setattr(review, "source_material", lambda *a, **k: [{"citation": "[2]", "statement": replacement}])
+    monkeypatch.setattr(pr, "fresh_material", lambda *a, **k: [{"citation": "[2]", "statement": replacement}])
+    base = engine(lambda row: replacement)
+
+    async def call(prompt, payload):
+        if "WHOLE-PARAGRAPH REPAIR" in prompt:
+            return {"1.1": replacement}
+        return await base(prompt, payload)
+
+    with entailment.scope(ON):
+        out = asyncio.run(pr.rewrite(plan, D, call, {"1.1": [finding]}, sources(), None, set(), [], inv))
+
+    assert out["1.1"] == replacement
+
+
+def test_rebuild_attempt_preserves_non_restated_renew_source_material(monkeypatch):
+    import asyncio
+    from portal.pdf_engine import entailment, independent_review as review, paragraph_repair as pr
+    from tests.test_v15_meaning_recovery import ON, engine
+    from tests.test_v15_paragraph_repair import D, REWORDED, plan_for, sources
+
+    restated = "Inflation targeting countries achieve lower basic interest rate levels and reduced rate volatility."
+    distinct = "Northward propagation of the maximum cloud zone drives seasonal precipitation over southern peninsular regions."
+    monkeypatch.setattr(pr, "fresh_material", lambda *a, **k: [
+        {"citation": "[1]", "statement": restated},
+        {"citation": "[2]", "statement": distinct},
+    ])
+    monkeypatch.setattr(pr, "material_for", lambda *a, **k: [
+        {"citation": "[1]", "statement": restated},
+        {"citation": "[2]", "statement": distinct},
+    ])
+    plan = plan_for(REWORDED, heading="5.2 Advantages", **ON)
+    plan["body"][0][2].append(("p", f"{restated} [1]"))
+    inv = review.sections(plan, "seminar")
+    sec = next(s for s in inv.values() if "1.1" in s["blocks"])
+    finding = review._finding(sec, "1.1", "repetition", "major", "Repeats block 1.2.", REWORDED)
+    monkeypatch.setattr(review, "source_material", lambda *a, **k: [
+        {"citation": "[1]", "statement": restated},
+    ])
+    seen = []
+    base = engine(lambda row: row["paragraph"])
+
+    async def call(prompt, payload):
+        if "WHOLE-PARAGRAPH REPAIR" in prompt:
+            row = payload["paragraphs"]["1.1"]
+            seen.append((row.get("strategy"), list(row["sourceMaterial"])))
+            if len(seen) <= 2:
+                return {"changes": {"1.1": "too short"}}
+        return await base(prompt, payload)
+
+    with entailment.scope(ON):
+        asyncio.run(pr.rewrite(plan, D, call, {"1.1": [finding]}, sources(), None, set(), [], inv))
+
+    rebuild = [s for s in seen if s[0] == "rebuild"]
+    assert rebuild
+    kept = [m["statement"] for m in rebuild[0][1]]
+    assert distinct in kept
+    assert restated not in kept
+
+

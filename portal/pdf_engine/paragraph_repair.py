@@ -1223,7 +1223,8 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                         row["sourceMaterial"] = fresh
                     elif row.get("strategy") == "renew":
                         row["sourceMaterial"] = [
-                            m for m in row["sourceMaterial"] if m["citation"].strip("[]") in must
+                            m for m in row["sourceMaterial"]
+                            if m["citation"].strip("[]") in must or not _restates_text(m["statement"], covered)
                         ]
                     row.pop("previousAttempt", None)
                     row["strategy"] = "rebuild"
@@ -1234,6 +1235,8 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                     raise
                 continue
             changes = answer.get("changes") if isinstance(answer, dict) else None
+            if not isinstance(changes, dict) and isinstance(answer, dict):
+                changes = {k: v for k, v in answer.items() if k in pending and isinstance(v, str)}
             changes = changes if isinstance(changes, dict) else {}
             if meaning:
                 await entailment.judge([" ".join(t.split()) for k, t in changes.items()
