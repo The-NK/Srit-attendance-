@@ -2,9 +2,30 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
-## Milestone 52 (partial) — Wave 2D 4/6 complete (34/48 accepted w/ caveats), M52a–c general fixes (2026-12-31 04:14 UTC)
+## Milestone 52 (partial) — Wave 2D 4/6 complete (34/48 accepted w/ caveats), regression52 6/6 GREEN, paused on upstream Gemini 503 wave (2026-12-31 05:07 UTC)
 
 **Resumed from Milestone 51b (`10ddd89`). Wave 2D now `4/6` complete: `b18-rcfilter_r5`, `b19-eoq_r3`, `b20-monsoon_r10`, `b21-newton_r5`. Cumulative progress: `34/48` accepted with honest minor caveats (`5/5` Pilot + `10/10` Original Matrix + `19/21` remaining Benchmark; `0/48` strict unqualified `10/10`), `14/48` remaining (Wave 2D: 2, Metamorphic: 5, Holdout: 7).** `main` (`e6d789c`) and production remain untouched.
+
+### Full offline regression suite (`regression52` on `34b313d`, ZERO API calls) — **6/6 GREEN**
+
+- `unittest discover -v`: **`164/164 OK`** (`59.27 s`)
+- `pytest -q tests/`: **`1,415 passed, 63 subtests passed`** (`481.81 s`) — confirms M50a–c + M52a–c cleanly
+- `frontend-syntax`: **`exitCode 0`** (`0.52 s`)
+- `frontend` (`node --test`): **`11/11 passed`** (`6.42 s`)
+- `offline-pdf` (`scripts/verify_assignment_pdfs.py --cases all`): **`14/14 passed`** (matching preview & download, DOCX clean)
+- `student-tools` (offline `scripts/verify_student_tools.py`): **`exitCode 0`** (`/`, `/tools/assignments`, `/tools/notes`, `/tools/assistant`, `/tools/ppt`, `/api/health`, `/api/attendance`, `/api/diagnose`)
+- Repo secret scan: zero hits in `portal/`, `docs/`, or `SESSION_SECRET` (only dummy mock strings inside 4 `tests/*.py` files).
+
+### Upstream Gemini status & invalid-key note (`2026-12-31 05:07 UTC`, zero secrets printed)
+
+- **Active key pool:** **`99` unique Gemini keys** (`0` keys configured for the other 7 providers; `SRIT_ALLOW_PAID_PROVIDERS=0`).
+- **Sustained Google-side `HTTP 503` / `ReadTimeout` wave** stalled `b23-privacy` (`111` outputs unchanged across `r6`–`r7`, `4,879,888` B) and `b22-refrigeration` (`32` outputs, `170,729` B):
+  - `gemini-3-flash-preview`: `99/99` daily-paused until **`08:00 UTC` / `13:30 IST`** (~`2h53m` away).
+  - `gemini-helium`: `45/99` fresh (`idx=95` returned `HTTP 200` in `1.23 s` at `04:55 UTC`, then `503`/`ReadTimeout` in `r7`).
+  - `gemini-3.8-flash`: `83/99` fresh (intermittent `503`/`ReadTimeout`).
+  - `gemini-3.5-flash`: `71/99` fresh (intermittent `503`/`ReadTimeout`).
+- **Invalid keys flagged (indices/names ONLY — never values):** `GEMINI_API_KEY_58`–`GEMINI_API_KEY_67` returned `HTTP 401 API key not valid` (auto-paused `1 h`) and pool index `70` returned `HTTP 400 API key not valid`.
+- **Zero live workers running.** Resume with `b23-privacy_r8` (`111` saved outputs) then `b22-refrigeration_r5` (`32` saved outputs), copying `/tmp/srit-v15/custom.json` into `<run_dir>/custom.json` under `SRIT_ALLOW_PAID_PROVIDERS=0 SRIT_REQUIRE_CAPABLE_MODELS=1`, once the `503` wave clears or after `08:00 UTC` (`13:30 IST`).
 
 ### General engine fixes committed & pushed on `cursor/quote-support-fixtures-1b4e`
 
@@ -12,10 +33,8 @@ Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Cu
 2. **Milestone 52b (`a53de13`) — `portal/pdf_engine/paragraph_repair.py`**: extends `_PROCEDURE` to filter dissertation/thesis/comparison aim & knowledge-gap meta-announcements and adds `_max_overlap()` novelty-first sorting in `fresh_material()` when `said` is non-empty (+2 tests; `206/206` targeted pytest passed).
 3. **Milestone 52c (`2ad7538`) — `portal/pdf_engine/paragraph_repair.py`**: adds `_sentence_repeats()` with `0.70` concept-token containment in `problems_in()` (catching paraphrased duplicates below `0.60` Jaccard similarity) and single-theme cohesion rule in `MEANING_REWRITE_PROMPT` (+1 test; `207/207` targeted pytest passed).
 
-- Expected full pytest baseline: **`1,415`** (`1,410` M50 + `5` new tests in M52a–c).
+- Full pytest baseline verified: **`1,415`** (`1,410` M50 + `5` new tests in M52a–c).
 - Newly verified under `/tmp/srit-v15/wave2d/`: **`b20-monsoon_r10`** (10p Seminar, `8/8`, `0` findings, `O: 7/7` in `88–95%`, `30/30p` inspected) and **`b21-newton_r5`** (18p Case Study, `18/18`, `1` minor finding, `C/O: 16/16` in `88–95%`, exact Newton math, `54/54p` inspected). See `docs/live-verification-v15/scorecards-final.md` for SHA-256 prefixes, fills, and honest caveats.
-- Active key pool: **`99` unique Gemini keys** (`gemini-3-flash-preview` `0/99` fresh until `08:00 UTC`, `gemini-helium` `47/99`, `gemini-3.8-flash` `83/99`, `gemini-3.5-flash` `71/99`). Running **1 live case at a time** while `gemini-3-flash-preview` is `0/99`.
-- **In progress / remaining:** `b23-privacy_r4` running (`105` checkpoint outputs); `b22-refrigeration` (`32` outputs) next; then Wave 3 (`m01`–`m05`), Wave 4 (`h02`, `h04`, `h05`, `h06`, `h08`, `h09`, `h10`), and Final Certification Gate.
 
 ## Milestone 51b — SAFE PAUSE CHECKPOINT (32/48 accepted w/ caveats, 16/48 remaining; 2026-12-30 17:38 UTC)
 
