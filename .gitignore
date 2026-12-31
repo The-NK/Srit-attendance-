@@ -7,3 +7,8 @@ data/uploads/
 data/exports/
 data/assets/
 samples_out/
+data/backups/
+data/pdf_jobs/
+*.db
+*.db-wal
+*.db-shm

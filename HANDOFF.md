@@ -1,6 +1,19 @@
-# SRIT V15 Elite — academic quality and release gate (ready for owner review; offline polished)
+# SRIT V15 Elite — academic quality and release gate (consolidated release candidate ready for owner approval)
 
-Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request without explicit owner approval.
+Integration branches (preserved untouched, **do not merge PR #2 directly into `main`**): PR #2 (`cursor/student-tools-reliability-895f`, `c21240b` — failing CI), PR #3 (`cursor/quote-support-fixtures-1b4e`, `3ab448b` — 3/3 CI green). **Consolidated Release Branch:** `release/v15.1-production` → `main` (PR #4 `cursor/universal-ai-providers-249c` remains separate and excluded). Do not merge or deploy without explicit owner approval.
+
+## SRIT V15.1 — Consolidated Production Release Candidate (`release/v15.1-production` → `main`, 2026-12-31)
+
+- **Single consolidated PR strategy:** Branched directly from verified candidate `3ab448b56fedbc57a8c472526e36b4c928c2e89c` (`origin/main` `e6d789c`, PR #2 `c21240b`, and PR #3 `3ab448b` are all ancestors; `0` commits behind `main`; `327` commits ahead before this release-prep commit; zero force-pushes; zero `main.py`/`portal/` code edits). Merging one consolidated PR prevents Render `autoDeploy: true` from deploying intermediate failing PR #2 (`c21240b`).
+- **Release hardening in this commit (3 files only):** `.gitignore` (ignores `data/backups/`, `data/pdf_jobs/`, `*.db`, `*.db-wal`, `*.db-shm`), `docs/DEPLOYMENT_AND_ROLLBACK_V15_1.md` (single PR strategy, Render Free storage audit, 3 durable storage options, post-deploy verification runbook, rollback Options A–D), and `HANDOFF.md`.
+- **Production data protection & backup verification:**
+  - Actual `render.yaml` uses `plan: free` with **no persistent disk** and **no `PORTAL_DATA_DIR` / `PORTAL_DB_PATH`** → ephemeral container filesystem wipes SQLite data & uploads on restart/redeploy. See `docs/DEPLOYMENT_AND_ROLLBACK_V15_1.md` Section 2 for the 3 durable storage options (**Option 1 recommended:** Render Starter + 1 GB Persistent Disk at `/var/data`, **paid**, requires owner approval before charges).
+  - VM access boundary: no Render CLI/API token or `ADMIN_SECRET` in this VM; public read-only probes returned `GET /api/health` → `200 {"status":"ok"}` and `GET /api/tools/notes` → `200` (`0` public notes). Owner must run `scripts/portal_backup.py create` in Render Shell before rollout if live private accounts/drafts exist.
+  - Local backup/restore test verified: `pytest -q tests/test_portal_backup.py` (`1 passed`), `scripts/portal_backup.py create` + `restore` (`7` files, `PRAGMA integrity_check=ok`, `19/19` tables exact row parity, `6/6` `uploads/private` SHA-256 parity), and isolated `main:app` boot with provider keys scrubbed (`ISOLATED_BOOT=PASS`, all 7 GET routes `200`, `/api/diagnose` `401`, `POST /api/attendance` `403`).
+- **Offline provider safety check (`SRIT_ALLOW_PAID_PROVIDERS=0`):** `scripts/probe_providers.py` verified `gemini` (`99` unique keys, `paid: false`, `authorized: true`) and all 6 paid providers (`openai`, `claude`, `grok`, `deepseek`, `mistral`, `openrouter`) show `authorized: false`. Zero live AI generation calls were made.
+- **Honesty & caveats preserved:** `48/48` accepted with honest minor caveats (**NOT claiming strict unqualified `10/10`**); see below and `docs/live-verification-v15/scorecards-final.md`.
+
+---
 
 ## SRIT V15.1 — Offline Release Polish **GREEN** (**48/48 accepted w/ honest minor caveats; 0/48 strict unqualified 10/10**; 2026-12-31 16:12 UTC)
 
