@@ -1379,3 +1379,45 @@ def test_rebuild_attempt_preserves_non_restated_renew_source_material(monkeypatc
     assert restated not in kept
 
 
+def test_procedural_filters_dissertation_aim_and_knowledge_gap_meta_statements():
+    from portal.pdf_engine import paragraph_repair as pr
+
+    assert pr.procedural(
+        "This dissertation seeks to examine the intra-seasonal variability of NEIMR and its driving ocean-atmospheric conditions."
+    )
+    assert pr.procedural(
+        "In so doing the research addresses some of the key scientific knowledge gaps in NEIMR and provides recommendations."
+    )
+    assert pr.procedural(
+        "The comparison considers their mathematical formulation, iterative implementation, and convergence behaviour."
+    )
+    assert not pr.procedural(
+        "Analysis also shows significant northward propagation of the maximum cloud zone from south of equator to the south peninsula."
+    )
+
+
+def test_fresh_material_prefers_lowest_overlap_novel_statement_during_renewal():
+    from portal.pdf_engine import paragraph_repair as pr
+
+    heading = "Introduction"
+    text = (
+        "Monsoon variability shapes seasonal precipitation and crop yields across southeastern Peninsular India "
+        "and requires careful monitoring of soil moisture thresholds."
+    )
+    said = [
+        "Southeastern Peninsular India depends on seasonal monsoon precipitation for agricultural resilience and crop yields."
+    ]
+    novel = "Radar echo tracking documents northward propagation of the maximum cloud zone from equatorial latitudes."
+    pool = [
+        {"citation": "[1]", "statement": "Seasonal monsoon variability affects crop yields across southeastern Peninsular India."},
+        {"citation": "[2]", "statement": "Agricultural resilience depends on soil moisture thresholds during monsoon precipitation."},
+        {"citation": "[3]", "statement": "Monitoring soil moisture thresholds guides crop yields across Peninsular India."},
+        {"citation": "[4]", "statement": "Precipitation variability across southeastern India demands seasonal monitoring systems."},
+        {"citation": "[5]", "statement": novel},
+        {"citation": "[6]", "statement": "Southeastern agricultural resilience tracks seasonal monsoon crop yields carefully."},
+    ]
+    picked = pr.fresh_material(heading, text, pool, set(), set(), [], limit=2, said=said)
+    assert picked[0]["statement"] == novel
+
+
+

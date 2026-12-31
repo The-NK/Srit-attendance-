@@ -1037,9 +1037,17 @@ def _restates_text(statement, covered):
     return bool(covered) and bool(words) and any(len(words & c) / len(words) >= 0.5 for c in covered)
 
 
+def _max_overlap(statement, covered):
+    words = set(concept_tokens(statement))
+    if not covered or not words:
+        return 0.0
+    return max(len(words & c) / len(words) for c in covered)
+
+
 def fresh_material(heading, text, pool, used, taken, must=(), limit=5, said=()):
     """Unused evidence for a paragraph that has to say something new."""
     own = set(concept_tokens(f"{heading} {text}"))
+    head_tokens = set(concept_tokens(heading))
     rows = [m for m in pool if m["statement"] not in taken and not procedural(m["statement"])
             and not _is_official_text(m["statement"]) and suits(heading, m["statement"])
             and (m["citation"].strip("[]") in must or (not is_used(m, used) and _fit(heading, m["statement"]) >= 0))]
@@ -1061,9 +1069,15 @@ def fresh_material(heading, text, pool, used, taken, must=(), limit=5, said=()):
         else:
             rows = [m for m in rows if m["citation"].strip("[]") in must]
 
-    rows.sort(key=lambda m: (restates(m), m["citation"].strip("[]") not in must, is_used(m, used),
-                             -_fit(heading, m["statement"]),
-                             len(m["statement"].split()) > 40, -len(own & set(concept_tokens(m["statement"])))))
+    rows.sort(key=lambda m: (
+        restates(m),
+        m["citation"].strip("[]") not in must,
+        is_used(m, used),
+        -_fit(heading, m["statement"]),
+        len(m["statement"].split()) > 40,
+        round(_max_overlap(m["statement"], covered), 2) if said else 0.0,
+        -len((head_tokens if said else own) & set(concept_tokens(m["statement"]))),
+    ))
     return rows[:limit]
 
 
@@ -1394,7 +1408,8 @@ _PROCEDURE = re.compile(
     r"(?:is|are|was|were) used to (?:compare|test|evaluate|assess|simulate|examine)|"
     r"(?:has|have) resulted in \w+ (?:major |main |key )?findings|the conclusion is drawn|"
     r"(?:has|have) (?:resulted in|yielded|produced|led to) (?:\w+ ){0,2}findings|"
-    r"^(?:it|this (?:study|paper|article|work))\s+(?:further\s+|also\s+)?(?:evaluates|analy[sz]es|applies|suggests some|examines|explores|assesses)\b|(?:test|experimental) results? includes?|the present (?:experiment|research|work)|in this research)\b", re.I)
+    r"(?:the research|this (?:study|paper|dissertation|thesis|work)) addresses(?: some of the)?(?: key| scientific)* knowledge gaps?|"
+    r"^(?:it|this (?:study|paper|article|work|dissertation|thesis|research)|the (?:study|paper|article|dissertation|thesis|research|comparison))\s+(?:further\s+|also\s+)?(?:(?:seeks|aims)\s+to\s+)?(?:evaluates?|analy[sz]es?|applies|apply|suggests? some|examines?|explores?|assesses?|considers?|addresses?)\b|(?:test|experimental) results? includes?|the present (?:experiment|research|work)|in this research)\b", re.I)
 
 
 def procedural(statement):
