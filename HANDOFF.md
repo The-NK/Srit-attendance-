@@ -2,6 +2,13 @@
 
 Integration branch: `cursor/student-tools-reliability-895f`, pull request #2. Current verified fix branch: `cursor/quote-support-fixtures-1b4e`, pull request #3. Do not merge or deploy either pull request.
 
+## Milestone 52 (partial, 5/6) — b23-privacy_r22 ACCEPTED (35/48 w/ caveats), M52d–e pushed (2026-12-31 07:06 UTC)
+
+- **Wave 2D now `5/6` complete (`35/48` accepted w/ caveats, `0/48` strict unqualified `10/10`, `13/48` remaining: `b22-refrigeration` + Wave 3 `5` + Wave 4 `7`).**
+- **General fixes pushed:** M52d (`b6b599a`: compound borrowed-voice/procedural openings, `_OWN_CASE` eval headings, `sameSection` `>=0.55` clone guard; `174/174` targeted pytest) and M52e (`a312791`: `EXAMINED_SUBSTANCE` persisted across resumes, `protected` body blocks included in `elsewhere` under `renew`, cross-section `>=0.65` clone guard; `153/153` targeted pytest). Expected full pytest baseline: **`1,420`** (re-run full `regression55` at Final Certification Gate).
+- **Newly accepted:** **`b23-privacy_r22`** (`/tmp/srit-v15/wave2d/b23-privacy_r22/`, 10p Law Seminar, `8/8` review, `0` findings, `M/C/O` SHAs `5b87dbc7598f`/`5f38350ae8b2`/`619134195243`, **`b85=0/0/0`**, `30/30p` inspected). See `docs/live-verification-v15/scorecards-final.md` for fills and caveats.
+- **In progress:** `b22-refrigeration_r11` running sequentially from `500` saved outputs. `gemini-3-flash-preview` daily reset (`08:00 UTC` / `13:30 IST`) is ~`54m` away (`96/98` paused; `3.8` `83` fresh, `3.5` `71` fresh, `helium` `54` fresh).
+
 ## Milestone 52 (partial) — Wave 2D 4/6 complete (34/48 accepted w/ caveats), regression52 6/6 GREEN, paused on upstream Gemini 503 wave (2026-12-31 05:07 UTC)
 
 **Resumed from Milestone 51b (`10ddd89`). Wave 2D now `4/6` complete: `b18-rcfilter_r5`, `b19-eoq_r3`, `b20-monsoon_r10`, `b21-newton_r5`. Cumulative progress: `34/48` accepted with honest minor caveats (`5/5` Pilot + `10/10` Original Matrix + `19/21` remaining Benchmark; `0/48` strict unqualified `10/10`), `14/48` remaining (Wave 2D: 2, Metamorphic: 5, Holdout: 7).** `main` (`e6d789c`) and production remain untouched.
