@@ -1,0 +1,3 @@
+MISSING [(Decimal('80'), '%'), (Decimal('100'), '%')]
+[Operation and Analysis] [(Decimal('80'), '%'), (Decimal('100'), '%')] :: ["p", "Variations in emission efficiency (Eff) directly influence gross irrigation demand. Increasing efficiency from 80% to 100% reduces the required gross volume, effectively lowering water waste and fertilizer leaching risks [2]. Conversely, lower efficiencies mandate higher water application to sustain yield levels."]
+

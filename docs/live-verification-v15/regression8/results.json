@@ -1,0 +1,71 @@
+{
+  "commit": "1db2a178fc2ec6f7870f4fbf2e6d46ba583aea39",
+  "checks": {
+    "unittest": {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exitCode": 0,
+      "seconds": 28.33
+    },
+    "pytest": {
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short",
+        "--disable-warnings",
+        "-p",
+        "no:cacheprovider",
+        "tests/"
+      ],
+      "exitCode": 0,
+      "seconds": 225.96
+    },
+    "frontend-syntax": {
+      "command": [
+        "node",
+        "-e",
+        "const fs=require('fs'),cp=require('child_process');for(const f of fs.readdirSync('static/tools').filter(f=>f.endsWith('.js')))cp.execFileSync(process.execPath,['--check','static/tools/'+f],{stdio:'inherit'});"
+      ],
+      "exitCode": 0,
+      "seconds": 0.27
+    },
+    "frontend": {
+      "command": [
+        "node",
+        "--test",
+        "tests/assignment_preview.test.js",
+        "tests/draft_recovery.test.js",
+        "tests/notes_assistant_ui.test.js"
+      ],
+      "exitCode": 0,
+      "seconds": 6.15
+    },
+    "offline-pdf": {
+      "command": [
+        "python",
+        "scripts/verify_assignment_pdfs.py",
+        "--cases",
+        "all",
+        "C:\\tmp\\srit-v15\\regression8\\offline-pdf"
+      ],
+      "exitCode": 0,
+      "seconds": 125.51
+    },
+    "student-tools": {
+      "command": [
+        "python",
+        "scripts/verify_student_tools.py",
+        "C:\\tmp\\srit-v15\\regression8\\student-tools"
+      ],
+      "exitCode": 0,
+      "seconds": 2.07
+    }
+  }
+}

@@ -1,0 +1,1961 @@
+{
+  "b15-webster-modern": {
+    "ok": true,
+    "pages": 8,
+    "warnings": [],
+    "fill": {
+      "2": 92.4,
+      "3": 91.1,
+      "4": 92.6,
+      "5": 90.7,
+      "6": 92.0,
+      "7": 93.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 29.07,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.41,
+        "band_coverage_pct": 70.06,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.14,
+        "band_coverage_pct": 71.0,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.65,
+        "band_coverage_pct": 72.98,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.73,
+        "band_coverage_pct": 69.5,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.98,
+        "band_coverage_pct": 70.26,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 93.78,
+        "band_coverage_pct": 74.99,
+        "largest_internal_gap_pt": 23.4
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 179.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "10 calculations or worked formulas were recomputed; 18 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "All 3 references are cited and have traceable supporting material."
+          ]
+        }
+      },
+      "average": 9.43,
+      "metrics": {
+        "pages": 8,
+        "ordinary_body_min_span_pct": 90.73,
+        "ordinary_body_avg_span_pct": 91.78,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [1] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [1] with the claim.",
+              "evidence": "Recent research confirms that improving signal timing through such analytical techniques contributes directly to substantial reductions in vehicle wait times, parking durations, and queue lengths [1, 2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [3] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [3] with the claim.",
+              "evidence": "Historically, the Webster optimal cycle time formula was limited to calculating the optimal cycle length based exclusively on historical traffic data for fixed-time traffic signal control [3]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [1] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [1] with the claim.",
+              "evidence": "Intersections act as critical nodes where improper timing leads to congestion and increased delays [1]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [2] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [2] with the claim.",
+              "evidence": "Effective signal management directly correlates with improved intersection capacity and reduced environmental impact [2]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [3] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [3] with the claim.",
+              "evidence": "As noted in recent literature, while adaptive systems now handle complex, multi-cycle fluctuations, the Webster method remains a fundamental tool for establishing initial, baseline signal configurations [3]."
+            },
+            {
+              "sectionId": "s5.5",
+              "page": 6,
+              "section": "7.1 Results",
+              "block": "5.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [1] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [1] with the claim.",
+              "evidence": "These results quantify the necessary time distribution required to process arrivals without exceeding the intersection's saturation capacity [1]."
+            },
+            {
+              "sectionId": "s5.7",
+              "page": 6,
+              "section": "7.2 Benefits",
+              "block": "5.8",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [2] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [2] with the claim.",
+              "evidence": "By matching green time to relative saturation, the intersection functions as an efficient node, facilitating smoother flow across all arms [2]."
+            },
+            {
+              "sectionId": "s6.4",
+              "page": 7,
+              "section": "9. Conclusion",
+              "block": "6.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [2] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [2] with the claim.",
+              "evidence": "Ultimately, this approach serves as a critical, reliable baseline for urban transportation engineering, contributing to reduced congestion and enhanced operational efficiency in city traffic networks [2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [3]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "The SUMO traffic simulator is used to compare the results of the proposed adaptive control methods with fuzzy logic-based traffic control and fixed-time Webster-based traffic control methods [3]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [2]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "As the key node of urban transportation, optimizing the signal timing scheme of intersections is an effective measure to improve its traffic efficiency [2]."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "8. Challenges & Solutions",
+              "block": "6.0",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [3]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "The alternation of the traffic condition between two successive cycles is monitored and handled through the fuzzy logic system to compensate for the fluctuation [3]."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "8. Challenges & Solutions",
+              "block": "6.1",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [3]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "Because these formulas are used to calculate the optimal cycle time depending on the current traffic situation which is applying in the next cycle, the system may lag during rapid transition periods [3]."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Signal timing optimization addresses vehicle delay and queue lengths at intersections but does not influence or reduce 'parking durations'.",
+              "evidence": "improving signal timing through such analytical techniques contributes directly to substantial reductions in vehicle wait times, parking durations, and queue lengths"
+            }
+          ],
+          "rewrittenParagraphs": [
+            "1.1",
+            "2.0",
+            "2.1",
+            "3.0",
+            "3.1",
+            "4.0",
+            "5.6",
+            "5.8",
+            "6.0",
+            "6.1",
+            "6.6"
+          ],
+          "withdrawnStatements": [
+            "One study of urban transportation reported that optimizing the signal timing scheme of intersections is an effective measure to improve its traffic efficiency [2].",
+            "Another study found that improving the signal timing can effectively improve the congestion at the intersection [1].",
+            "Consequently, this report focuses on the deterministic approach of Webster\u2019s model to derive predictable signal intervals.",
+            "One study reported that in the past, the Webster optimal cycle time formula was limited to calculate the optimal cycle from historical data for fixed-time traffic signal control [3].",
+            "This static approach provided a baseline for consistent operations in stable traffic environments, though it lacked the capacity to respond to sudden fluctuations in vehicle demand or road conditions."
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.0",
+              "category": "uncited reference",
+              "severity": "major",
+              "message": "Reference [1] is listed but never cited. Keep this paragraph's content and add one sentence stating a relevant finding from the passage of source [1], cited as [1].",
+              "evidence": "Urban civil engineering emphasizes the critical role of four-arm junctions in managing municipal traffic flow, as these nodes frequently dictate network efficiency and congestion levels. Ineffective signal timing remains a primary contributor to vehicle delays, long queues, and unnecessary idling at road intersections. Addressing these operational deficits is essential for enhancing overall transit performance and improving the reliability of urban movement through systematic signal management."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "dangling: The paragraph refers to 'these constraints' without mentioning any constraints in the preceding text.",
+              "evidence": "To overcome these constraints, contemporary engineering now incorporates adaptive systems, often integrating fuzzy logic to interpret current traffic states."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "1.0",
+            "2.1"
+          ],
+          "withdrawnStatements": [
+            "In the past, researchers found that the Webster optimal cycle time formula was limited to calculating the optimal cycle from historical data for fixed-time traffic signal control [3].",
+            "One study of traffic management reported that the alternation of the traffic condition between successive cycles is monitored and handled through a system to compensate the fluctuation [3].",
+            "This deterministic framework remains a primary governing architecture for intersection control, balancing lost time and flow ratios."
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The introduction clearly defines the study's scope, objectives, and the utility of the Webster method for managing intersection traffic.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Researchers found that optimizing timing effectively reduces road congestion [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Improving the signal timing can effectively improve the congestion at the intersection. Taking Xi\u2019an North Street intersection as an example, this paper improves signal timing by Webster timing method. The results before and after the improvement are simulated by VISSIM simulation software. The delay, queue length, parking time and parking times before and after the improvement are compared and analyzed, and the conclusion is drawn. The simulation results show that after optimizing the signal timing, the vehicle delay is reduced by 25.24%, the parking time is reduced by 35.16%, and the maximum queue length, average queue length and number of stops are also reduced."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background section accurately positions the Webster method as a deterministic, fixed-time model and correctly references the provided sources.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Urban traffic management relies on optimizing intersection schemes as an effective measure to improve overall efficiency [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "optimizing the signal timing scheme of intersections is an effective measure to improve its traffic efficiency."
+            },
+            {
+              "block": "2.1",
+              "claim": "Furthermore, researchers found that the obtained simulation results demonstrate how Webster-based methods compare against other fixed-time and adaptive control schemes regarding vehicular travel performance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The obtained simulation results indicate that the proposed methods overperform the fixed time and fuzzy logic-based traffic control methods in terms of average vehicular delay, speed, and travel time."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Clearly outlines the case study parameters and objectives; cites source 2 appropriately.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "One study of urban transportation reported that after optimization, the traffic condition of the intersection is obviously improved [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "After optimization, the traffic condition of the intersection is obviously improved."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Section correctly presents calculations and cites source 3 for the derivation of phase green times.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "Research of traffic management systems showed that effective phase green times can be derived from the obtained optimal cycle [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The obtained optimal cycle time is used to determine adaptively the effective phase green times"
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Section s3.3 clearly states the foundational case study parameters and formulas for Webster's method.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The analysis relies on specific input values to calculate cycle parameters, where the total lost time L is defined as 10 s per cycle.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.4",
+              "claim": "The system utilizes two critical flow ratios, y1 = 0.30 and y2 = 0.25, representing the highest demand relative to saturation flow for phase 1 and phase 2, respectively.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.4",
+              "claim": "These values provide the foundation for calculating the total flow ratio Y, which determines the overall cycle capacity requirements.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.4",
+              "claim": "Dimensional coefficients, k1 = 1.5 and k2 = 5 s, are applied to calibrate the cycle duration within the standard Webster model.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "The parameters established here remain illustrative to demonstrate the computational procedure for optimizing traffic signal intervals.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "By assuming steady-state conditions, the study isolates the influence of flow ratios on the cycle length.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Section s4.2 accurately performs the illustrative calculations for cycle length and green split.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Illustrative assumptions only.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Lost time is 10s.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Formula applied: C = (1.5 \u00d7 L + 5) / (1 - Y).",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Time constants are treated as implicit seconds for dimensionality consistency.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Inputs: Total lost time per cycle L = 10 s; Critical flow ratio phase 1 y1 = 0.3; Critical flow ratio phase 2 y2 = 0.25; Dimensional coefficient k1 = 1.5; Time offset constant k2 = 5 s.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Total flow ratio: Y = y1 + y2 = 0.3 + 0.25 = 0.55.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear, mathematically sound description of the Webster timing model and its deterministic framework.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "C = (1.5 \u00d7 L + 5) / (1 - Y)",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.5": {
+          "verdict": "pass",
+          "assessment": "The results section presents correct calculations consistent with the provided illustrative parameters and methodology.",
+          "claims": [
+            {
+              "block": "5.6",
+              "claim": "Applying the defined illustrative parameters yields an optimal cycle length of 44.444 s.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.7": {
+          "verdict": "pass",
+          "assessment": "The section provides a logical evaluation of the benefits of the proposed methodology in a fixed-time context.",
+          "claims": [
+            {
+              "block": "5.8",
+              "claim": "The primary benefit of this structured allocation is a reduction in queue formation and idling at the junction.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately discusses limitations of fixed-time Webster modeling and cites source 3 appropriately for its adaptive fuzzy logic solution.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "To compensate the fluctuation, the alternation of the traffic condition between successive cycles is monitored and handled through a fuzzy logic system [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The alternation of the traffic condition between two successive cycles is monitored and handled through the fuzzy logic system to compensate the fluctuation."
+            },
+            {
+              "block": "6.1",
+              "claim": "One study of traffic signals reported that researchers calculate the optimal cycle time depending on the current traffic situation applying for the subsequent period [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "These formulas are used to calculate the optimal cycle time depending on the current traffic situation which applying in the next cycle."
+            }
+          ],
+          "findings": []
+        },
+        "s6.4": {
+          "verdict": "pass",
+          "assessment": "The conclusion summarizes the method's utility while acknowledging its limitations, maintaining consistency with previous sections.",
+          "claims": [
+            {
+              "block": "6.5",
+              "claim": "This case study demonstrates that Webster's method remains a foundational analytical tool for determining signal timings at four-arm junctions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Intersection Signal Timing Optimization based on Webster Timing Method",
+          "authors": [
+            "Yin"
+          ],
+          "year": 2019,
+          "doi": "10.1088/1755-1315/371/5/052034",
+          "url": "https://doi.org/10.1088/1755-1315/371/5/052034",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The traffic conditions at the intersection have an increasingly high impact on the normal operation of the road. Improving the signal timing can effectively improve the congestion at the intersection. Taking Xi\u2019an North Street intersection as an example, this paper improves signal timing by Webster timing method. The results before and after the improvement are simulated by VISSIM simulation software. The delay, queue length, parking time and parking times before and after the improvement are compared and analyzed, and the conclusion is drawn. The simulation results show that after optimizing the signal timing, the vehicle delay is reduced by 25.24%, the parking time is reduced by 35.16%, and the maximum queue length, average queue length and number of stops are also reduced. It can be seen that the optimized intersection operation status significant improvements have been made.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Optimal design of transportation signal control at the intersection based on Webster signal timing method",
+          "authors": [
+            "Yang Li",
+            "Qin",
+            "Zhu"
+          ],
+          "year": 2021,
+          "doi": "10.1088/1742-6596/1972/1/012130",
+          "url": "https://doi.org/10.1088/1742-6596/1972/1/012130",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Urban transportation congestion has become a common phenomenon in the morning and evening peak. As the key node of urban transportation, optimizing the signal timing scheme of intersections is an effective measure to improve its traffic efficiency. In this paper, Webster signal timing method is used to optimize the signal timing scheme of intersection, and then VISSIM software is used to simulate the two schemes, and the queue length, parking times, travel time, delay time and pollution emission of each entrance at the intersection are optimized and analyzed. After optimization, the traffic condition of the intersection is obviously improved.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "An Adaptive Method for Traffic Signal Control Based on Fuzzy Logic With Webster and Modified Webster Formula Using SUMO Traffic Simulator",
+          "authors": [
+            "Ali",
+            "Durdu",
+            "Celtek",
+            "Yilmaz"
+          ],
+          "year": 2021,
+          "doi": "10.1109/access.2021.3094270",
+          "url": "https://doi.org/10.1109/access.2021.3094270",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "In the past, the Webster optimal cycle time formula was limited to calculate the optimal cycle from historical data for fixed-time traffic signal control. This paper focuses on the design of an adaptive traffic signal control based on fuzzy logic with Webster and modified Webster's formula. These formulas are used to calculate the optimal cycle time depending on the current traffic situation which applying in the next cycle. The alternation of the traffic condition between two successive cycles is monitored and handled through the fuzzy logic system to compensate the fluctuation. The obtained optimal cycle time is used to determine adaptively the effective phase green times i.e. is used to determine adaptively the maximum allowable extension limit of the green phase in the next cycle. The SUMO traffic simulator is used to compare the results of the proposed adaptive control methods with fuzzy logic-based traffic control, and fixed-time Webster and modified Webster-based traffic control methods. The proposed methods are tested on an isolated intersection. In this study, real field-collected data obtained from three, four, and five approaches intersections in Kilis/Turkey are used to test the performance of the proposed methods. In addition, to examine the efficiency of the proposed techniques at heavy demands, the arbitrary demands are generated by SUMO for a four approaches intersection. The obtained simulation results indicate that the proposed methods overperform the fixed time and fuzzy logic-based traffic control methods in terms of average vehicular delay, speed, and travel time.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        }
+      },
+      "contentHash": "366d85934cf3bedb64d6dd57c01807f23ecbe8515812e63e714389e060ef8df0",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b15-webster-modern.docx",
+    "sha256": "aeca8db89ce1e7768a25cdba4a14ec2ae277f7bdf6c58618f4be648c88b34416",
+    "bookmarks": 8,
+    "links": 3
+  },
+  "b15-webster-classic": {
+    "ok": true,
+    "pages": 8,
+    "warnings": [],
+    "fill": {
+      "2": 93.3,
+      "3": 92.3,
+      "4": 90.2,
+      "5": 92.8,
+      "6": 91.3,
+      "7": 93.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.0,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.25,
+        "band_coverage_pct": 68.22,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.27,
+        "band_coverage_pct": 69.15,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 90.25,
+        "band_coverage_pct": 67.4,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.77,
+        "band_coverage_pct": 67.67,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.32,
+        "band_coverage_pct": 64.73,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 93.09,
+        "band_coverage_pct": 73.07,
+        "largest_internal_gap_pt": 34.6
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 38.68,
+        "largest_internal_gap_pt": 195.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "10 calculations or worked formulas were recomputed; 18 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "All 3 references are cited and have traceable supporting material."
+          ]
+        }
+      },
+      "average": 9.43,
+      "metrics": {
+        "pages": 8,
+        "ordinary_body_min_span_pct": 90.25,
+        "ordinary_body_avg_span_pct": 91.97,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [1] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [1] with the claim.",
+              "evidence": "Recent research confirms that improving signal timing through such analytical techniques contributes directly to substantial reductions in vehicle wait times, parking durations, and queue lengths [1, 2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [3] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [3] with the claim.",
+              "evidence": "Historically, the Webster optimal cycle time formula was limited to calculating the optimal cycle length based exclusively on historical traffic data for fixed-time traffic signal control [3]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [1] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [1] with the claim.",
+              "evidence": "Intersections act as critical nodes where improper timing leads to congestion and increased delays [1]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [2] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [2] with the claim.",
+              "evidence": "Effective signal management directly correlates with improved intersection capacity and reduced environmental impact [2]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [3] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [3] with the claim.",
+              "evidence": "As noted in recent literature, while adaptive systems now handle complex, multi-cycle fluctuations, the Webster method remains a fundamental tool for establishing initial, baseline signal configurations [3]."
+            },
+            {
+              "sectionId": "s5.5",
+              "page": 6,
+              "section": "7.1 Results",
+              "block": "5.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [1] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [1] with the claim.",
+              "evidence": "These results quantify the necessary time distribution required to process arrivals without exceeding the intersection's saturation capacity [1]."
+            },
+            {
+              "sectionId": "s5.7",
+              "page": 6,
+              "section": "7.2 Benefits",
+              "block": "5.8",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [2] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [2] with the claim.",
+              "evidence": "By matching green time to relative saturation, the intersection functions as an efficient node, facilitating smoother flow across all arms [2]."
+            },
+            {
+              "sectionId": "s6.4",
+              "page": 7,
+              "section": "9. Conclusion",
+              "block": "6.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [2] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [2] with the claim.",
+              "evidence": "Ultimately, this approach serves as a critical, reliable baseline for urban transportation engineering, contributing to reduced congestion and enhanced operational efficiency in city traffic networks [2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [3]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "The SUMO traffic simulator is used to compare the results of the proposed adaptive control methods with fuzzy logic-based traffic control and fixed-time Webster-based traffic control methods [3]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [2]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "As the key node of urban transportation, optimizing the signal timing scheme of intersections is an effective measure to improve its traffic efficiency [2]."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "8. Challenges & Solutions",
+              "block": "6.0",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [3]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "The alternation of the traffic condition between two successive cycles is monitored and handled through the fuzzy logic system to compensate for the fluctuation [3]."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "8. Challenges & Solutions",
+              "block": "6.1",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [3]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "Because these formulas are used to calculate the optimal cycle time depending on the current traffic situation which is applying in the next cycle, the system may lag during rapid transition periods [3]."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Signal timing optimization addresses vehicle delay and queue lengths at intersections but does not influence or reduce 'parking durations'.",
+              "evidence": "improving signal timing through such analytical techniques contributes directly to substantial reductions in vehicle wait times, parking durations, and queue lengths"
+            }
+          ],
+          "rewrittenParagraphs": [
+            "1.1",
+            "2.0",
+            "2.1",
+            "3.0",
+            "3.1",
+            "4.0",
+            "5.6",
+            "5.8",
+            "6.0",
+            "6.1",
+            "6.6"
+          ],
+          "withdrawnStatements": [
+            "One study of urban transportation reported that optimizing the signal timing scheme of intersections is an effective measure to improve its traffic efficiency [2].",
+            "Another study found that improving the signal timing can effectively improve the congestion at the intersection [1].",
+            "Consequently, this report focuses on the deterministic approach of Webster\u2019s model to derive predictable signal intervals.",
+            "One study reported that in the past, the Webster optimal cycle time formula was limited to calculate the optimal cycle from historical data for fixed-time traffic signal control [3].",
+            "This static approach provided a baseline for consistent operations in stable traffic environments, though it lacked the capacity to respond to sudden fluctuations in vehicle demand or road conditions."
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.0",
+              "category": "uncited reference",
+              "severity": "major",
+              "message": "Reference [1] is listed but never cited. Keep this paragraph's content and add one sentence stating a relevant finding from the passage of source [1], cited as [1].",
+              "evidence": "Urban civil engineering emphasizes the critical role of four-arm junctions in managing municipal traffic flow, as these nodes frequently dictate network efficiency and congestion levels. Ineffective signal timing remains a primary contributor to vehicle delays, long queues, and unnecessary idling at road intersections. Addressing these operational deficits is essential for enhancing overall transit performance and improving the reliability of urban movement through systematic signal management."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "dangling: The paragraph refers to 'these constraints' without mentioning any constraints in the preceding text.",
+              "evidence": "To overcome these constraints, contemporary engineering now incorporates adaptive systems, often integrating fuzzy logic to interpret current traffic states."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "1.0",
+            "2.1"
+          ],
+          "withdrawnStatements": [
+            "In the past, researchers found that the Webster optimal cycle time formula was limited to calculating the optimal cycle from historical data for fixed-time traffic signal control [3].",
+            "One study of traffic management reported that the alternation of the traffic condition between successive cycles is monitored and handled through a system to compensate the fluctuation [3].",
+            "This deterministic framework remains a primary governing architecture for intersection control, balancing lost time and flow ratios."
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The introduction clearly defines the study's scope, objectives, and the utility of the Webster method for managing intersection traffic.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Researchers found that optimizing timing effectively reduces road congestion [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Improving the signal timing can effectively improve the congestion at the intersection. Taking Xi\u2019an North Street intersection as an example, this paper improves signal timing by Webster timing method. The results before and after the improvement are simulated by VISSIM simulation software. The delay, queue length, parking time and parking times before and after the improvement are compared and analyzed, and the conclusion is drawn. The simulation results show that after optimizing the signal timing, the vehicle delay is reduced by 25.24%, the parking time is reduced by 35.16%, and the maximum queue length, average queue length and number of stops are also reduced."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background section accurately positions the Webster method as a deterministic, fixed-time model and correctly references the provided sources.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Urban traffic management relies on optimizing intersection schemes as an effective measure to improve overall efficiency [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "optimizing the signal timing scheme of intersections is an effective measure to improve its traffic efficiency."
+            },
+            {
+              "block": "2.1",
+              "claim": "Furthermore, researchers found that the obtained simulation results demonstrate how Webster-based methods compare against other fixed-time and adaptive control schemes regarding vehicular travel performance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The obtained simulation results indicate that the proposed methods overperform the fixed time and fuzzy logic-based traffic control methods in terms of average vehicular delay, speed, and travel time."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Clearly outlines the case study parameters and objectives; cites source 2 appropriately.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "One study of urban transportation reported that after optimization, the traffic condition of the intersection is obviously improved [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "After optimization, the traffic condition of the intersection is obviously improved."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Section correctly presents calculations and cites source 3 for the derivation of phase green times.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "Research of traffic management systems showed that effective phase green times can be derived from the obtained optimal cycle [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The obtained optimal cycle time is used to determine adaptively the effective phase green times"
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Section s3.3 clearly states the foundational case study parameters and formulas for Webster's method.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The analysis relies on specific input values to calculate cycle parameters, where the total lost time L is defined as 10 s per cycle.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.4",
+              "claim": "The system utilizes two critical flow ratios, y1 = 0.30 and y2 = 0.25, representing the highest demand relative to saturation flow for phase 1 and phase 2, respectively.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.4",
+              "claim": "These values provide the foundation for calculating the total flow ratio Y, which determines the overall cycle capacity requirements.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.4",
+              "claim": "Dimensional coefficients, k1 = 1.5 and k2 = 5 s, are applied to calibrate the cycle duration within the standard Webster model.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "The parameters established here remain illustrative to demonstrate the computational procedure for optimizing traffic signal intervals.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "By assuming steady-state conditions, the study isolates the influence of flow ratios on the cycle length.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Section s4.2 accurately performs the illustrative calculations for cycle length and green split.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Illustrative assumptions only.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Lost time is 10s.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Formula applied: C = (1.5 \u00d7 L + 5) / (1 - Y).",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Time constants are treated as implicit seconds for dimensionality consistency.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Inputs: Total lost time per cycle L = 10 s; Critical flow ratio phase 1 y1 = 0.3; Critical flow ratio phase 2 y2 = 0.25; Dimensional coefficient k1 = 1.5; Time offset constant k2 = 5 s.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Total flow ratio: Y = y1 + y2 = 0.3 + 0.25 = 0.55.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear, mathematically sound description of the Webster timing model and its deterministic framework.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "C = (1.5 \u00d7 L + 5) / (1 - Y)",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.5": {
+          "verdict": "pass",
+          "assessment": "The results section presents correct calculations consistent with the provided illustrative parameters and methodology.",
+          "claims": [
+            {
+              "block": "5.6",
+              "claim": "Applying the defined illustrative parameters yields an optimal cycle length of 44.444 s.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.7": {
+          "verdict": "pass",
+          "assessment": "The section provides a logical evaluation of the benefits of the proposed methodology in a fixed-time context.",
+          "claims": [
+            {
+              "block": "5.8",
+              "claim": "The primary benefit of this structured allocation is a reduction in queue formation and idling at the junction.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately discusses limitations of fixed-time Webster modeling and cites source 3 appropriately for its adaptive fuzzy logic solution.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "To compensate the fluctuation, the alternation of the traffic condition between successive cycles is monitored and handled through a fuzzy logic system [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The alternation of the traffic condition between two successive cycles is monitored and handled through the fuzzy logic system to compensate the fluctuation."
+            },
+            {
+              "block": "6.1",
+              "claim": "One study of traffic signals reported that researchers calculate the optimal cycle time depending on the current traffic situation applying for the subsequent period [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "These formulas are used to calculate the optimal cycle time depending on the current traffic situation which applying in the next cycle."
+            }
+          ],
+          "findings": []
+        },
+        "s6.4": {
+          "verdict": "pass",
+          "assessment": "The conclusion summarizes the method's utility while acknowledging its limitations, maintaining consistency with previous sections.",
+          "claims": [
+            {
+              "block": "6.5",
+              "claim": "This case study demonstrates that Webster's method remains a foundational analytical tool for determining signal timings at four-arm junctions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Intersection Signal Timing Optimization based on Webster Timing Method",
+          "authors": [
+            "Yin"
+          ],
+          "year": 2019,
+          "doi": "10.1088/1755-1315/371/5/052034",
+          "url": "https://doi.org/10.1088/1755-1315/371/5/052034",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The traffic conditions at the intersection have an increasingly high impact on the normal operation of the road. Improving the signal timing can effectively improve the congestion at the intersection. Taking Xi\u2019an North Street intersection as an example, this paper improves signal timing by Webster timing method. The results before and after the improvement are simulated by VISSIM simulation software. The delay, queue length, parking time and parking times before and after the improvement are compared and analyzed, and the conclusion is drawn. The simulation results show that after optimizing the signal timing, the vehicle delay is reduced by 25.24%, the parking time is reduced by 35.16%, and the maximum queue length, average queue length and number of stops are also reduced. It can be seen that the optimized intersection operation status significant improvements have been made.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Optimal design of transportation signal control at the intersection based on Webster signal timing method",
+          "authors": [
+            "Yang Li",
+            "Qin",
+            "Zhu"
+          ],
+          "year": 2021,
+          "doi": "10.1088/1742-6596/1972/1/012130",
+          "url": "https://doi.org/10.1088/1742-6596/1972/1/012130",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Urban transportation congestion has become a common phenomenon in the morning and evening peak. As the key node of urban transportation, optimizing the signal timing scheme of intersections is an effective measure to improve its traffic efficiency. In this paper, Webster signal timing method is used to optimize the signal timing scheme of intersection, and then VISSIM software is used to simulate the two schemes, and the queue length, parking times, travel time, delay time and pollution emission of each entrance at the intersection are optimized and analyzed. After optimization, the traffic condition of the intersection is obviously improved.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "An Adaptive Method for Traffic Signal Control Based on Fuzzy Logic With Webster and Modified Webster Formula Using SUMO Traffic Simulator",
+          "authors": [
+            "Ali",
+            "Durdu",
+            "Celtek",
+            "Yilmaz"
+          ],
+          "year": 2021,
+          "doi": "10.1109/access.2021.3094270",
+          "url": "https://doi.org/10.1109/access.2021.3094270",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "In the past, the Webster optimal cycle time formula was limited to calculate the optimal cycle from historical data for fixed-time traffic signal control. This paper focuses on the design of an adaptive traffic signal control based on fuzzy logic with Webster and modified Webster's formula. These formulas are used to calculate the optimal cycle time depending on the current traffic situation which applying in the next cycle. The alternation of the traffic condition between two successive cycles is monitored and handled through the fuzzy logic system to compensate the fluctuation. The obtained optimal cycle time is used to determine adaptively the effective phase green times i.e. is used to determine adaptively the maximum allowable extension limit of the green phase in the next cycle. The SUMO traffic simulator is used to compare the results of the proposed adaptive control methods with fuzzy logic-based traffic control, and fixed-time Webster and modified Webster-based traffic control methods. The proposed methods are tested on an isolated intersection. In this study, real field-collected data obtained from three, four, and five approaches intersections in Kilis/Turkey are used to test the performance of the proposed methods. In addition, to examine the efficiency of the proposed techniques at heavy demands, the arbitrary demands are generated by SUMO for a four approaches intersection. The obtained simulation results indicate that the proposed methods overperform the fixed time and fuzzy logic-based traffic control methods in terms of average vehicular delay, speed, and travel time.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        }
+      },
+      "contentHash": "366d85934cf3bedb64d6dd57c01807f23ecbe8515812e63e714389e060ef8df0",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b15-webster-classic.docx",
+    "sha256": "6fb3aa345419ee44a0d715369a44f4ea886cfc1fe2f13c7c8e09d2a2ee3df339",
+    "bookmarks": 8,
+    "links": 3
+  },
+  "b15-webster-original": {
+    "ok": true,
+    "pages": 8,
+    "warnings": [],
+    "fill": {
+      "2": 94.2,
+      "3": 92.7,
+      "4": 88.9,
+      "5": 91.4,
+      "6": 92.9,
+      "7": 97.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 24.77,
+        "largest_internal_gap_pt": 239.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.16,
+        "band_coverage_pct": 68.08,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.72,
+        "band_coverage_pct": 69.01,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 88.91,
+        "band_coverage_pct": 67.26,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.43,
+        "band_coverage_pct": 67.53,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 92.87,
+        "band_coverage_pct": 64.59,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 97.55,
+        "band_coverage_pct": 77.86,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 211.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "10 calculations or worked formulas were recomputed; 18 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "All 3 references are cited and have traceable supporting material."
+          ]
+        }
+      },
+      "average": 9.43,
+      "metrics": {
+        "pages": 8,
+        "ordinary_body_min_span_pct": 88.91,
+        "ordinary_body_avg_span_pct": 92.02,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 29.1,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [1] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [1] with the claim.",
+              "evidence": "Recent research confirms that improving signal timing through such analytical techniques contributes directly to substantial reductions in vehicle wait times, parking durations, and queue lengths [1, 2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [3] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [3] with the claim.",
+              "evidence": "Historically, the Webster optimal cycle time formula was limited to calculating the optimal cycle length based exclusively on historical traffic data for fixed-time traffic signal control [3]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [1] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [1] with the claim.",
+              "evidence": "Intersections act as critical nodes where improper timing leads to congestion and increased delays [1]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "3. Case study overview",
+              "block": "3.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [2] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [2] with the claim.",
+              "evidence": "Effective signal management directly correlates with improved intersection capacity and reduced environmental impact [2]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [3] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [3] with the claim.",
+              "evidence": "As noted in recent literature, while adaptive systems now handle complex, multi-cycle fluctuations, the Webster method remains a fundamental tool for establishing initial, baseline signal configurations [3]."
+            },
+            {
+              "sectionId": "s5.5",
+              "page": 6,
+              "section": "7.1 Results",
+              "block": "5.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [1] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [1] with the claim.",
+              "evidence": "These results quantify the necessary time distribution required to process arrivals without exceeding the intersection's saturation capacity [1]."
+            },
+            {
+              "sectionId": "s5.7",
+              "page": 6,
+              "section": "7.2 Benefits",
+              "block": "5.8",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [2] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [2] with the claim.",
+              "evidence": "By matching green time to relative saturation, the intersection functions as an efficient node, facilitating smoother flow across all arms [2]."
+            },
+            {
+              "sectionId": "s6.4",
+              "page": 7,
+              "section": "9. Conclusion",
+              "block": "6.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The passage of source [2] does not establish this statement. State only what one sentence of that passage says, keeping its key terms, or remove citation [2] with the claim.",
+              "evidence": "Ultimately, this approach serves as a critical, reliable baseline for urban transportation engineering, contributing to reduced congestion and enhanced operational efficiency in city traffic networks [2]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [3]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "The SUMO traffic simulator is used to compare the results of the proposed adaptive control methods with fuzzy logic-based traffic control and fixed-time Webster-based traffic control methods [3]."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [2]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "As the key node of urban transportation, optimizing the signal timing scheme of intersections is an effective measure to improve its traffic efficiency [2]."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "8. Challenges & Solutions",
+              "block": "6.0",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [3]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "The alternation of the traffic condition between two successive cycles is monitored and handled through the fuzzy logic system to compensate for the fluctuation [3]."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "8. Challenges & Solutions",
+              "block": "6.1",
+              "category": "copied wording",
+              "severity": "major",
+              "message": "This sentence reproduces the wording of source [3]. Restate it in a new sentence structure, keeping only its key terms and the citation.",
+              "evidence": "Because these formulas are used to calculate the optimal cycle time depending on the current traffic situation which is applying in the next cycle, the system may lag during rapid transition periods [3]."
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Signal timing optimization addresses vehicle delay and queue lengths at intersections but does not influence or reduce 'parking durations'.",
+              "evidence": "improving signal timing through such analytical techniques contributes directly to substantial reductions in vehicle wait times, parking durations, and queue lengths"
+            }
+          ],
+          "rewrittenParagraphs": [
+            "1.1",
+            "2.0",
+            "2.1",
+            "3.0",
+            "3.1",
+            "4.0",
+            "5.6",
+            "5.8",
+            "6.0",
+            "6.1",
+            "6.6"
+          ],
+          "withdrawnStatements": [
+            "One study of urban transportation reported that optimizing the signal timing scheme of intersections is an effective measure to improve its traffic efficiency [2].",
+            "Another study found that improving the signal timing can effectively improve the congestion at the intersection [1].",
+            "Consequently, this report focuses on the deterministic approach of Webster\u2019s model to derive predictable signal intervals.",
+            "One study reported that in the past, the Webster optimal cycle time formula was limited to calculate the optimal cycle from historical data for fixed-time traffic signal control [3].",
+            "This static approach provided a baseline for consistent operations in stable traffic environments, though it lacked the capacity to respond to sudden fluctuations in vehicle demand or road conditions."
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.0",
+              "category": "uncited reference",
+              "severity": "major",
+              "message": "Reference [1] is listed but never cited. Keep this paragraph's content and add one sentence stating a relevant finding from the passage of source [1], cited as [1].",
+              "evidence": "Urban civil engineering emphasizes the critical role of four-arm junctions in managing municipal traffic flow, as these nodes frequently dictate network efficiency and congestion levels. Ineffective signal timing remains a primary contributor to vehicle delays, long queues, and unnecessary idling at road intersections. Addressing these operational deficits is essential for enhancing overall transit performance and improving the reliability of urban movement through systematic signal management."
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.1",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "dangling: The paragraph refers to 'these constraints' without mentioning any constraints in the preceding text.",
+              "evidence": "To overcome these constraints, contemporary engineering now incorporates adaptive systems, often integrating fuzzy logic to interpret current traffic states."
+            }
+          ],
+          "rewrittenParagraphs": [
+            "1.0",
+            "2.1"
+          ],
+          "withdrawnStatements": [
+            "In the past, researchers found that the Webster optimal cycle time formula was limited to calculating the optimal cycle from historical data for fixed-time traffic signal control [3].",
+            "One study of traffic management reported that the alternation of the traffic condition between successive cycles is monitored and handled through a system to compensate the fluctuation [3].",
+            "This deterministic framework remains a primary governing architecture for intersection control, balancing lost time and flow ratios."
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The introduction clearly defines the study's scope, objectives, and the utility of the Webster method for managing intersection traffic.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Researchers found that optimizing timing effectively reduces road congestion [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Improving the signal timing can effectively improve the congestion at the intersection. Taking Xi\u2019an North Street intersection as an example, this paper improves signal timing by Webster timing method. The results before and after the improvement are simulated by VISSIM simulation software. The delay, queue length, parking time and parking times before and after the improvement are compared and analyzed, and the conclusion is drawn. The simulation results show that after optimizing the signal timing, the vehicle delay is reduced by 25.24%, the parking time is reduced by 35.16%, and the maximum queue length, average queue length and number of stops are also reduced."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background section accurately positions the Webster method as a deterministic, fixed-time model and correctly references the provided sources.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Urban traffic management relies on optimizing intersection schemes as an effective measure to improve overall efficiency [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "optimizing the signal timing scheme of intersections is an effective measure to improve its traffic efficiency."
+            },
+            {
+              "block": "2.1",
+              "claim": "Furthermore, researchers found that the obtained simulation results demonstrate how Webster-based methods compare against other fixed-time and adaptive control schemes regarding vehicular travel performance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The obtained simulation results indicate that the proposed methods overperform the fixed time and fuzzy logic-based traffic control methods in terms of average vehicular delay, speed, and travel time."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Clearly outlines the case study parameters and objectives; cites source 2 appropriately.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "One study of urban transportation reported that after optimization, the traffic condition of the intersection is obviously improved [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "After optimization, the traffic condition of the intersection is obviously improved."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Section correctly presents calculations and cites source 3 for the derivation of phase green times.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "Research of traffic management systems showed that effective phase green times can be derived from the obtained optimal cycle [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The obtained optimal cycle time is used to determine adaptively the effective phase green times"
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Section s3.3 clearly states the foundational case study parameters and formulas for Webster's method.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The analysis relies on specific input values to calculate cycle parameters, where the total lost time L is defined as 10 s per cycle.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.4",
+              "claim": "The system utilizes two critical flow ratios, y1 = 0.30 and y2 = 0.25, representing the highest demand relative to saturation flow for phase 1 and phase 2, respectively.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.4",
+              "claim": "These values provide the foundation for calculating the total flow ratio Y, which determines the overall cycle capacity requirements.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.4",
+              "claim": "Dimensional coefficients, k1 = 1.5 and k2 = 5 s, are applied to calibrate the cycle duration within the standard Webster model.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "The parameters established here remain illustrative to demonstrate the computational procedure for optimizing traffic signal intervals.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "By assuming steady-state conditions, the study isolates the influence of flow ratios on the cycle length.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Section s4.2 accurately performs the illustrative calculations for cycle length and green split.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Illustrative assumptions only.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Lost time is 10s.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Formula applied: C = (1.5 \u00d7 L + 5) / (1 - Y).",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Time constants are treated as implicit seconds for dimensionality consistency.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Inputs: Total lost time per cycle L = 10 s; Critical flow ratio phase 1 y1 = 0.3; Critical flow ratio phase 2 y2 = 0.25; Dimensional coefficient k1 = 1.5; Time offset constant k2 = 5 s.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Total flow ratio: Y = y1 + y2 = 0.3 + 0.25 = 0.55.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear, mathematically sound description of the Webster timing model and its deterministic framework.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "C = (1.5 \u00d7 L + 5) / (1 - Y)",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.5": {
+          "verdict": "pass",
+          "assessment": "The results section presents correct calculations consistent with the provided illustrative parameters and methodology.",
+          "claims": [
+            {
+              "block": "5.6",
+              "claim": "Applying the defined illustrative parameters yields an optimal cycle length of 44.444 s.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.7": {
+          "verdict": "pass",
+          "assessment": "The section provides a logical evaluation of the benefits of the proposed methodology in a fixed-time context.",
+          "claims": [
+            {
+              "block": "5.8",
+              "claim": "The primary benefit of this structured allocation is a reduction in queue formation and idling at the junction.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately discusses limitations of fixed-time Webster modeling and cites source 3 appropriately for its adaptive fuzzy logic solution.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "To compensate the fluctuation, the alternation of the traffic condition between successive cycles is monitored and handled through a fuzzy logic system [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The alternation of the traffic condition between two successive cycles is monitored and handled through the fuzzy logic system to compensate the fluctuation."
+            },
+            {
+              "block": "6.1",
+              "claim": "One study of traffic signals reported that researchers calculate the optimal cycle time depending on the current traffic situation applying for the subsequent period [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "These formulas are used to calculate the optimal cycle time depending on the current traffic situation which applying in the next cycle."
+            }
+          ],
+          "findings": []
+        },
+        "s6.4": {
+          "verdict": "pass",
+          "assessment": "The conclusion summarizes the method's utility while acknowledging its limitations, maintaining consistency with previous sections.",
+          "claims": [
+            {
+              "block": "6.5",
+              "claim": "This case study demonstrates that Webster's method remains a foundational analytical tool for determining signal timings at four-arm junctions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Intersection Signal Timing Optimization based on Webster Timing Method",
+          "authors": [
+            "Yin"
+          ],
+          "year": 2019,
+          "doi": "10.1088/1755-1315/371/5/052034",
+          "url": "https://doi.org/10.1088/1755-1315/371/5/052034",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The traffic conditions at the intersection have an increasingly high impact on the normal operation of the road. Improving the signal timing can effectively improve the congestion at the intersection. Taking Xi\u2019an North Street intersection as an example, this paper improves signal timing by Webster timing method. The results before and after the improvement are simulated by VISSIM simulation software. The delay, queue length, parking time and parking times before and after the improvement are compared and analyzed, and the conclusion is drawn. The simulation results show that after optimizing the signal timing, the vehicle delay is reduced by 25.24%, the parking time is reduced by 35.16%, and the maximum queue length, average queue length and number of stops are also reduced. It can be seen that the optimized intersection operation status significant improvements have been made.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Optimal design of transportation signal control at the intersection based on Webster signal timing method",
+          "authors": [
+            "Yang Li",
+            "Qin",
+            "Zhu"
+          ],
+          "year": 2021,
+          "doi": "10.1088/1742-6596/1972/1/012130",
+          "url": "https://doi.org/10.1088/1742-6596/1972/1/012130",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Urban transportation congestion has become a common phenomenon in the morning and evening peak. As the key node of urban transportation, optimizing the signal timing scheme of intersections is an effective measure to improve its traffic efficiency. In this paper, Webster signal timing method is used to optimize the signal timing scheme of intersection, and then VISSIM software is used to simulate the two schemes, and the queue length, parking times, travel time, delay time and pollution emission of each entrance at the intersection are optimized and analyzed. After optimization, the traffic condition of the intersection is obviously improved.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "An Adaptive Method for Traffic Signal Control Based on Fuzzy Logic With Webster and Modified Webster Formula Using SUMO Traffic Simulator",
+          "authors": [
+            "Ali",
+            "Durdu",
+            "Celtek",
+            "Yilmaz"
+          ],
+          "year": 2021,
+          "doi": "10.1109/access.2021.3094270",
+          "url": "https://doi.org/10.1109/access.2021.3094270",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "In the past, the Webster optimal cycle time formula was limited to calculate the optimal cycle from historical data for fixed-time traffic signal control. This paper focuses on the design of an adaptive traffic signal control based on fuzzy logic with Webster and modified Webster's formula. These formulas are used to calculate the optimal cycle time depending on the current traffic situation which applying in the next cycle. The alternation of the traffic condition between two successive cycles is monitored and handled through the fuzzy logic system to compensate the fluctuation. The obtained optimal cycle time is used to determine adaptively the effective phase green times i.e. is used to determine adaptively the maximum allowable extension limit of the green phase in the next cycle. The SUMO traffic simulator is used to compare the results of the proposed adaptive control methods with fuzzy logic-based traffic control, and fixed-time Webster and modified Webster-based traffic control methods. The proposed methods are tested on an isolated intersection. In this study, real field-collected data obtained from three, four, and five approaches intersections in Kilis/Turkey are used to test the performance of the proposed methods. In addition, to examine the efficiency of the proposed techniques at heavy demands, the arbitrary demands are generated by SUMO for a four approaches intersection. The obtained simulation results indicate that the proposed methods overperform the fixed time and fuzzy logic-based traffic control methods in terms of average vehicular delay, speed, and travel time.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        }
+      },
+      "contentHash": "366d85934cf3bedb64d6dd57c01807f23ecbe8515812e63e714389e060ef8df0",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b15-webster-original.docx",
+    "sha256": "21322bb02471929616e3fcf85ce375e627d3f1231c4e4e3e9ec90f319c103280",
+    "bookmarks": 8,
+    "links": 3
+  }
+}

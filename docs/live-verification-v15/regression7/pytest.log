@@ -1,0 +1,60 @@
+........................................................................ [  9%]
+........................................................................ [ 19%]
+.......................................................F................ [ 29%]
+........................................................................ [ 39%]
+..........................F...F...F..F.......................... [ 48%]
+........................................ [ 53%]
+................................................................... [ 62%]
+........................................................................ [ 72%]
+................................................................. [ 81%]
+........................................................................ [ 91%]
+............................................................... [100%]
+================================== FAILURES ===================================
+________________________ test_offline_chart_generation ________________________
+tests\test_ppt_reliability.py:343: in test_offline_chart_generation
+    assert r.status_code == 200, r.text
+E   AssertionError: {"detail": {"message": "Slide 2 could not be repaired: Citation does not match a supplied or retrieved source. Use only the provided source IDs. Valid slides are saved for retry; your existing presentation is unchanged.", "code": "PPT_INVALID_CONTENT"}, "error": {"category": "retryable", "code": "PPT_INVALID_CONTENT", "message": "Slide 2 could not be repaired: Citation does not match a supplied or retrieved source. Use only the provided source IDs. Valid slides are saved for retry; your existing presentation is unchanged.", "nextAction": "Wait a moment and retry.", "retryable": true, "reference": "b31e0cdbb400"}}
+E   assert 502 == 200
+E    +  where 502 = <Response [502 Bad Gateway]>.status_code
+____________ test_ai_key_missing_mocked_privacy_and_edit_rerender _____________
+tests\test_tools_full.py:33: in test_ai_key_missing_mocked_privacy_and_edit_rerender
+    assert r_no_key.status_code == 422
+E   assert 200 == 422
+E    +  where 200 = <Response [200 OK]>.status_code
+_____ test_ppt_generator_slide_counts_tones_seminar_link_and_pptx_export ______
+tests\test_tools_full.py:340: in test_ppt_generator_slide_counts_tones_seminar_link_and_pptx_export
+    assert any("soil moisture" in b.lower() for b in regen.json()["slide"]["bullets"])
+E   assert False
+E    +  where False = any(<generator object test_ppt_generator_slide_counts_tones_seminar_link_and_pptx_export.<locals>.<genexpr> at 0x000001EB36DDA5A0>)
+------------------------------ Captured log call ------------------------------
+WARNING  srit-portal.ai:gemini_router.py:210 Incomplete structured response from gemini-3.5-flash-lite
+WARNING  srit-portal.ai:gemini_router.py:64 Gemini HTTP 503 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+__________ test_gemini_multi_key_rotation_on_429_and_key_env_parsing __________
+tests\test_tools_full.py:547: in test_gemini_multi_key_rotation_on_429_and_key_env_parsing
+    assert status["geminiKeyCount"] == 3
+E   assert 4 == 3
+_____________ test_ai_concurrency_queue_and_grounded_source_cache _____________
+tests\test_tools_full.py:720: in test_ai_concurrency_queue_and_grounded_source_cache
+    asyncio.run(run_all())
+C:\Program Files\Python312\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python312\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\test_tools_full.py:707: in run_all
+    assert s1 == s2 and len(s1) == 1
+E   assert ([] == []
+E     
+E     Use -v to get more diff and 0 == 1)
+E    +  where 0 = len([])
+=========================== short test summary info ===========================
+FAILED tests/test_ppt_reliability.py::test_offline_chart_generation - Asserti...
+FAILED tests/test_tools_full.py::test_ai_key_missing_mocked_privacy_and_edit_rerender
+FAILED tests/test_tools_full.py::test_ppt_generator_slide_counts_tones_seminar_link_and_pptx_export
+FAILED tests/test_tools_full.py::test_gemini_multi_key_rotation_on_429_and_key_env_parsing
+FAILED tests/test_tools_full.py::test_ai_concurrency_queue_and_grounded_source_cache
+5 failed, 726 passed, 1 warning, 61 subtests passed in 425.58s (0:07:05)

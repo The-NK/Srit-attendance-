@@ -1,0 +1,3 @@
+{
+  "b16-overfitting": "HTTP 503: {\"detail\": \"The report did not pass independent academic review. Your work is saved for recovery. Page 5, 8. Challenges & Solutions: The cited source passage does not establish this published claim. Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"The report did not pass independent academic review. Your work is saved for recovery. Page 5, 8. Challenges & Solutions: The cited source passage does not establish this published claim.\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"44eecc84dbb9\"}}"
+}

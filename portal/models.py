@@ -243,7 +243,7 @@ class CourseOfferingPayload(BaseModel):
 
 
 class NoteRateRequest(BaseModel):
-    rating: int = Field(ge=1, le=5)
+    rating: int = Field(ge=1, le=5, strict=True)
 
 
 class NoteReportRequest(BaseModel):
@@ -251,8 +251,14 @@ class NoteReportRequest(BaseModel):
 
 
 class AssistantChatRequest(BaseModel):
-    conversationId: str = "default"
+    conversationId: str = Field(default="default", max_length=64)
     message: str = Field(min_length=1, max_length=3000)
+    topic: str = Field(default="", max_length=120)
+    difficulty: Literal["beginner", "intermediate", "advanced"] = "intermediate"
+    language: str = Field(default="English", min_length=2, max_length=40, pattern=r"^[^\W\d_][\w ()-]*$")
+    examMarks: Optional[int] = Field(default=None, ge=1, le=100, strict=True)
+    answerLength: Literal["concise", "standard", "detailed"] = "standard"
+    clearVersion: Optional[int] = Field(default=None, ge=0, strict=True)
 
 
 class NoticePayload(BaseModel):
@@ -266,28 +272,51 @@ class NoticePayload(BaseModel):
 
 
 class PptGenerateRequest(BaseModel):
-    deckId: Optional[str] = None
+    deckId: Optional[str] = Field(default=None, min_length=1, max_length=100)
     sourceDraftId: Optional[str] = None
-    topic: str = ""
-    courseTitle: str = ""
-    presenterName: str = ""
-    presenterRoll: str = ""
-    department: str = ""
+    topic: str = Field(default="", max_length=240)
+    courseTitle: str = Field(default="", max_length=200)
+    presenterName: str = Field(default="", max_length=160)
+    presenterRoll: str = Field(default="", max_length=80)
+    department: str = Field(default="", max_length=200)
     slideCount: int = Field(default=8, ge=4, le=20)
     simplicity: Literal["Simple", "Balanced", "Detailed"] = "Balanced"
     tone: Literal["Formal", "Technical", "Simple"] = "Formal"
-    notes: str = ""
+    notes: str = Field(default="", max_length=12000)
+    theme: Optional[Literal["cobalt", "slate", "emerald", "plum", "midnight"]] = None
+    references: list[str] = Field(default_factory=list, max_length=12)
+    revision: Optional[str] = None
+    requestId: Optional[str] = Field(default=None, pattern=r"^[A-Za-z0-9_-]{8,80}$")
 
 
 class PptUpdateDeckRequest(BaseModel):
-    title: Optional[str] = None
+    title: Optional[str] = Field(default=None, max_length=240)
     slideCount: Optional[int] = Field(default=None, ge=4, le=20)
     simplicity: Optional[Literal["Simple", "Balanced", "Detailed"]] = None
     tone: Optional[Literal["Formal", "Technical", "Simple"]] = None
-    slides: Optional[list[dict[str, Any]]] = None
+    slides: Optional[list[dict[str, Any]]] = Field(default=None, max_length=20)
     theme: Optional[str] = None
+    revision: Optional[str] = None
 
 
 class PptRegenerateSlideRequest(BaseModel):
     slideIndex: int = Field(ge=0)
-    guidance: str = ""
+    guidance: str = Field(default="", max_length=2000)
+    revision: Optional[str] = None
+    requestId: Optional[str] = Field(default=None, pattern=r"^[A-Za-z0-9_-]{8,80}$")
+
+
+class PptPreviewRequest(BaseModel):
+    slideIndex: int = Field(default=0, ge=0, le=19)
+    deck: Optional[dict[str, Any]] = None
+
+
+class PptCancelRequest(BaseModel):
+    requestId: str = Field(pattern=r"^[A-Za-z0-9_-]{8,80}$")
+
+
+class PptImageRequest(BaseModel):
+    data: str = Field(max_length=3_000_000)
+    alt: str = Field(default="Uploaded image", max_length=200)
+    caption: str = Field(default="", max_length=180)
+    credit: str = Field(default="", max_length=180)

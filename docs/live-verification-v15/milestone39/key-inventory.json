@@ -1,0 +1,226 @@
+[
+ {
+  "label": "GEMINI_API_KEY",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.8
+ },
+ {
+  "label": "GEMINI_API_KEY_1",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.9
+ },
+ {
+  "label": "GEMINI_API_KEY_2",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 429,
+  "kind": "daily_quota",
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "quota": [
+   [
+    "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+    "20",
+    "gemini-3-flash"
+   ]
+  ],
+  "seconds": 0.2
+ },
+ {
+  "label": "GEMINI_API_KEY_3",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.8
+ },
+ {
+  "label": "GEMINI_API_KEY_4",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 429,
+  "kind": "daily_quota",
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "quota": [
+   [
+    "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+    "20",
+    "gemini-3-flash"
+   ]
+  ],
+  "seconds": 0.3
+ },
+ {
+  "label": "GEMINI_API_KEY_5",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 429,
+  "kind": "daily_quota",
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "quota": [
+   [
+    "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+    "20",
+    "gemini-3-flash"
+   ]
+  ],
+  "seconds": 0.2
+ },
+ {
+  "label": "GEMINI_API_KEY_6",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 429,
+  "kind": "daily_quota",
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "quota": [
+   [
+    "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+    "20",
+    "gemini-3-flash"
+   ]
+  ],
+  "seconds": 0.3
+ },
+ {
+  "label": "GEMINI_API_KEY_7",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 429,
+  "kind": "daily_quota",
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "quota": [
+   [
+    "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+    "20",
+    "gemini-3-flash"
+   ]
+  ],
+  "seconds": 0.3
+ },
+ {
+  "label": "GEMINI_API_KEY_8",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.8
+ },
+ {
+  "label": "GEMINI_API_KEY_9",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 429,
+  "kind": "daily_quota",
+  "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g",
+  "quota": [
+   [
+    "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+    "20",
+    "gemini-3-flash"
+   ]
+  ],
+  "seconds": 0.3
+ },
+ {
+  "label": "GEMINI_API_KEY_10",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.7
+ },
+ {
+  "label": "GEMINI_API_KEY_11",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.9
+ },
+ {
+  "label": "GEMINI_API_KEY_12",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.8
+ },
+ {
+  "label": "GEMINI_API_KEY_13",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.8
+ },
+ {
+  "label": "GEMINI_API_KEY_14",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.9
+ },
+ {
+  "label": "GEMINI_API_KEY_15",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.9
+ },
+ {
+  "label": "GEMINI_API_KEY_16",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.9
+ },
+ {
+  "label": "GEMINI_API_KEY_17",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.8
+ },
+ {
+  "label": "GEMINI_API_KEY_18",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.7
+ },
+ {
+  "label": "GEMINI_API_KEY_19",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.7
+ },
+ {
+  "label": "GEMINI_API_KEY_20",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.8
+ },
+ {
+  "label": "GEMINI_API_KEY_21",
+  "model": "gemini-3-flash-preview",
+  "at_utc": "2026-12-29T15:15:51Z",
+  "http": 200,
+  "served": "gemini-3-flash-preview",
+  "seconds": 0.9
+ }
+]

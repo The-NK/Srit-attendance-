@@ -1,0 +1,2228 @@
+{
+  "h03-green-revolution-modern": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 95.6,
+      "3": 93.3,
+      "4": 91.2,
+      "5": 91.0,
+      "6": 90.8,
+      "7": 90.7,
+      "8": 84.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 32.13,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 95.63,
+        "band_coverage_pct": 78.27,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 93.27,
+        "band_coverage_pct": 62.19,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.23,
+        "band_coverage_pct": 58.22,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.02,
+        "band_coverage_pct": 53.2,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 90.83,
+        "band_coverage_pct": 53.2,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 51.53,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 84.12,
+        "band_coverage_pct": 46.8,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 3.06,
+        "band_coverage_pct": 3.06,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 44.15,
+        "largest_internal_gap_pt": 186.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "12 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.42,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 90.74,
+        "ordinary_body_avg_span_pct": 92.12,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.1",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "offRole: The paragraph discusses technical accounting debates and productivity paradoxes rather than listing advantages or benefits.",
+              "evidence": "A critical debate exists regarding how these gains are interpreted through economic metrics, particularly total factor productivity (TFP)."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.2",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "offRole: The paragraph focuses on structural dependence, uneven distribution, and ecological challenges rather than advantages.",
+              "evidence": "While these plans successfully accelerated cereal production, the benefits of this technological change were distributed unevenly"
+            }
+          ],
+          "rewrittenParagraphs": [
+            "5.1",
+            "5.2"
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Accurate executive summary covering HYV adoption, national World Bank trends, TFP paradox, monocropping stagnation, and ecological costs.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Introducing high-yielding variety (HYV) seeds, notably wheat and rice, helped India escape famine and modernize under Five-Year Development Plans [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "This paper examines how the Green Revolution was incorporated into the Five-Year Development Plans of post-colonial India and assesses its long-term consequences for agricultural productivity, rural society, and ecological sustainability. Drawing on planning documents, agricultural statistics, and environmental data spanning 1950 to 2000, the study evaluates both the immediate successes and the unintended outcomes of high-yielding variety (HYV) based agricultural modernization."
+            },
+            {
+              "block": "1.0",
+              "claim": "National data from the World Bank indicates that cereal yields in India rose from 947 kg per hectare in 1961 to 3391 kg per hectare by 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, cereal yield in India was 947 kg per hectare. In 1990, cereal yield in India was 1891 kg per hectare. In 2020, cereal yield in India was 3391 kg per hectare."
+            },
+            {
+              "block": "1.0",
+              "claim": "Fertilizer consumption in India also increased during this period, rising from 2.2 kg per hectare in 1961 to 210.3 kg per hectare by 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, fertilizer consumption in India was 2.2 kg per hectare of arable land. In 1990, fertilizer consumption in India was 73.5 kg per hectare of arable land. In 2020, fertilizer consumption in India was 210.3 kg per hectare of arable land."
+            },
+            {
+              "block": "1.1",
+              "claim": "While conventional measures often understated Green Revolution efficiency by attributing progress to factor accumulation, corrected estimates show true productivity growth was substantially higher during initial years [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Simple exercises to assess the magnitudes involved in the Punjab case show that the bias in conventional TFP estimates is severe: \u2018corrected\u2019 measures of productivity growth are between 100 and 200% higher per year during the Green Revolution."
+            },
+            {
+              "block": "1.1",
+              "claim": "Stagnation in production now challenges Punjab farmers because vast cereal-based monocropping has replaced the use of multiple crops like vegetables and pulses [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            },
+            {
+              "block": "1.1",
+              "claim": "The Green Revolution increased food grain production to secure national self-sufficiency but also caused soil degradation, groundwater depletion, and biodiversity loss [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Effective overview contextualizing Punjab's agricultural transition, socio-cultural impacts, and conventional TFP findings. Flow diagram accurately reflects the developmental trajectory.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "This transition contributed largely to making India self-sufficient in food production [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Agriculture is a backbone of economy in the Indian state of Punjab where Green revolution was introduced early in 1960s and has contributed largely to make India self-sufficient in food production."
+            },
+            {
+              "block": "2.0",
+              "claim": "Modernization using high-yielding varieties substantially increased grain output and helped secure national self-sufficiency, particularly in wheat and rice [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Drawing on planning documents, agricultural statistics, and environmental data spanning 1950 to 2000, the study evaluates both the immediate successes and the unintended outcomes of high-yielding variety (HYV) based agricultural modernization. The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            },
+            {
+              "block": "2.0",
+              "claim": "Researchers observe that despite succeeding in famine prevention, the Green Revolution entrenched environmentally unsustainable farming practices [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "It argues that although the Green Revolution succeeded in preventing famine, it entrenched environmentally unsustainable farming practices and deepened rural inequalities."
+            },
+            {
+              "block": "2.2",
+              "claim": "Current evaluations of the region reveal that Punjab is suffering from a loss of health and social capital, manifested through rising health problems such as cancer and a declining work culture among the youth [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Rural people, particularly agricultural communities, are facing many serious problems including farmer's suicides, health problems such as cancer, loss of work culture among the youngsters, excessive use of alcohol and drugs and loss of cultural identity for people. Punjab, which used to be one of the progressive states in India, is suffering from the loss of natural, social and health capital."
+            },
+            {
+              "block": "2.3",
+              "claim": "The Green Revolution of the mid-1960s marked India\u2019s first industrial agricultural revolution, replacing traditional farming systems completely [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The Green Revolution was India\u2019s first industrial agricultural revolution that replaced the traditional farming system completely."
+            },
+            {
+              "block": "2.3",
+              "claim": "Although it radically transformed Indian agriculture and achieved stellar production growth, productivity growth in Punjab was lowest during these years as farmers adopted hybrid wheat and rice varieties [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Green Revolution of the mid-1960s led to a dramatic increase in agricultural production and radically transformed the course of Indian agriculture. Productivity growth in Punjab was lowest during the Green Revolution years, even as farmers switched from traditional varieties of wheat and rice to hybrid seed varieties and the agricultural sector experienced stellar growth rates in production."
+            },
+            {
+              "block": "2.3",
+              "claim": "Conventional growth accounting indicates that total factor productivity contributed little to Punjab's economic growth during this period [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Contrary to a widespread belief, total factor productivity (TFP) growth, as measured by the conventional growth accounting approach, contributed little to economic growth during the Green Revolution in the Indian Punjab."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives align well with plannedObjectives, accurately distinguishing India-wide data, TFP measurement bias, ecological stresses, and evidentiary limits.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective is to contextualize the adoption of high-yielding variety (HYV) seeds within India's post-colonial development framework, specifically the Five-Year Development Plans that prioritized national food self-sufficiency [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "This paper examines how the Green Revolution was incorporated into the Five-Year Development Plans of post-colonial India and assesses its long-term consequences for agricultural productivity, rural society, and ecological sustainability. Drawing on planning documents, agricultural statistics, and environmental data spanning 1950 to 2000, the study evaluates both the immediate successes and the unintended outcomes of high-yielding variety (HYV) based agricultural modernization. The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            },
+            {
+              "block": "3.1",
+              "claim": "The analysis investigates the 'productivity paradox' observed in Punjab, where high growth rates in production coincided with low conventional estimates of total factor productivity (TFP) [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Contrary to a widespread belief, total factor productivity (TFP) growth, as measured by the conventional growth accounting approach, contributed little to economic growth during the Green Revolution in the Indian Punjab. This paper shows that this \u2018productivity paradox\u2019 arises because of a fundamental problem with conventional measures of TFP growth."
+            },
+            {
+              "block": "3.1",
+              "claim": "Conventional TFP growth estimates are biased downward during the Green Revolution because part of the contribution from land-saving and labor-saving technical change is attributed to factor accumulation [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Conventional estimates of TFP growth are biased downward during the Green Revolution because some of the contribution of labour and land-saving technical change is attributed to factor accumulation."
+            },
+            {
+              "block": "3.2",
+              "claim": "One objective is to detail how the Green Revolution substantially increased grain production but also generated serious ecological stresses, including groundwater depletion and soil degradation [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            },
+            {
+              "block": "3.2",
+              "claim": "Farmers eventually became trapped in a debt cycle because they could not repay their loans [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "As a result, farmers could not repay the loan and eventually got entrapped into the vicious cycle of debt."
+            },
+            {
+              "block": "3.3",
+              "claim": "Conversely, academic literature argues that one cannot distinguish the impact of technical progress from the accumulation of factors if such technical change is not Hicks-neutral [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "When technical change is not Hicks-neutral, it is impossible to separate the contribution of technical change from that of factor accumulation."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "All citations accurately reflect the supplied source passages, and the section effectively introduces the economic and structural transition of Punjab's agriculture. However, it somewhat overlaps with Disadvantages (s6.0) regarding indebtedness and monoculture.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "This historical transition involved the widespread adoption of monoculture practices and expensive chemical inputs that significantly raised the expense of farming [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on. Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds."
+            },
+            {
+              "block": "4.0",
+              "claim": "The heavy reliance on these external resources forced many local agriculturalists to turn to formal and informal credit institutions to fund their operations [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds. Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money."
+            },
+            {
+              "block": "4.0",
+              "claim": "This financial burden eventually led to a situation where the incidence of indebtedness rose at an alarming rate across the rural population [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "As a result, the incidence of indebtedness increased at an alarming rate."
+            },
+            {
+              "block": "4.1",
+              "claim": "Beyond the monoculture practice itself, the application of expensive chemical inputs\u2014such as fertilizers, pesticides, and weedicides\u2014along with increased mechanization and intensive irrigation, caused the input cost of cultivation to increase manifolds [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds."
+            },
+            {
+              "block": "4.1",
+              "claim": "National data reflect this intensity; fertilizer consumption in India surged from 2.2 kg per hectare in 1961 to 73.5 kg by 1990, eventually reaching 210.3 kg per hectare by 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, fertilizer consumption in India was 2.2 kg per hectare of arable land. In 1990, fertilizer consumption in India was 73.5 kg per hectare of arable land. In 2020, fertilizer consumption in India was 210.3 kg per hectare of arable land."
+            },
+            {
+              "block": "4.2",
+              "claim": "While production soared, the 'corrected' TFP measures for Punjab indicate a marked decline in productivity in the post-Green Revolution era, raising serious concerns regarding the sustainability of irrigated agricultural systems [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "India's Punjab exemplifies the Green Revolution of the mid-1960s, when it achieved dramatically high rates of growth in agricultural output. Conventional estimates of TFP growth are biased downward during the Green Revolution because some of the contribution of labour and land-saving technical change is attributed to factor accumulation. Corrected TFP estimates also show that, contrary to the trends observed in the conventional estimates, there has been a marked decline in the productivity since the Green Revolution, raising concerns about the sustainability of irrigated agricultural systems."
+            },
+            {
+              "block": "4.2",
+              "claim": "To escape the resulting indebtedness, many farmers across the state committed suicide [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "To get rid of indebtedness, many farmers across the state committed suicide."
+            },
+            {
+              "block": "4.3",
+              "claim": "Following later liberalized economic policies, farmers found it increasingly difficult to cope with a free and open market system where input costs were high but profit margins were thinning due to yield stagnation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "But due to repeated stagnation, the net output and subsequent profit margin reduced drastically. As a result, farmers could not repay the loan and eventually got entrapped into the vicious cycle of debt. On the other hand, after the liberalised economic policy of the government, the farmers received marginal importance and they could not cope up with the free and open market system."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Clearly presents agricultural output gains using accurate World Bank statistics and Murgai's evidence on Punjab's rapid expansion.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The introduction of high-yielding variety (HYV) seeds, particularly for wheat and rice, transformed India's agricultural landscape and helped secure national food self-sufficiency, effectively preventing widespread famine [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            },
+            {
+              "block": "5.0",
+              "claim": "Official statistics illustrate this massive scale of expansion: in 1961, cereal yield in India stood at 947 kg per hectare, but by 1990, it had surged to 1891 kg per hectare [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, cereal yield in India was 947 kg per hectare. In 1990, cereal yield in India was 1891 kg per hectare."
+            },
+            {
+              "block": "5.0",
+              "claim": "In India, fertilizer consumption grew from 2.2 kg per hectare of arable land in 1961 to 73.5 kg per hectare in 1990 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, fertilizer consumption in India was 2.2 kg per hectare of arable land. In 1990, fertilizer consumption in India was 73.5 kg per hectare of arable land."
+            },
+            {
+              "block": "5.1",
+              "claim": "Punjab emerged as the leading example of the mid-1960s Green Revolution, achieving exceptionally rapid expansion in farm output [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "India's Punjab exemplifies the Green Revolution of the mid-1960s, when it achieved dramatically high rates of growth in agricultural output."
+            },
+            {
+              "block": "5.1",
+              "claim": "During this era, cultivators replaced older wheat and rice lines with hybrid seeds, and the region saw remarkable production growth [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Productivity growth in Punjab was lowest during the Green Revolution years, even as farmers switched from traditional varieties of wheat and rice to hybrid seed varieties and the agricultural sector experienced stellar growth rates in production."
+            },
+            {
+              "block": "5.1",
+              "claim": "Overall, the mid-1960s Green Revolution generated a sharp rise in farm harvests and reshaped Indian agriculture fundamentally [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Green Revolution of the mid-1960s led to a dramatic increase in agricultural production and radically transformed the course of Indian agriculture."
+            },
+            {
+              "block": "5.2",
+              "claim": "In India, cereal yield expanded from 947 kg per hectare in 1961 to 1891 kg per hectare in 1990, and further reached 3391 kg per hectare in 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, cereal yield in India was 947 kg per hectare. In 1990, cereal yield in India was 1891 kg per hectare. In 2020, cereal yield in India was 3391 kg per hectare."
+            },
+            {
+              "block": "5.2",
+              "claim": "In India, agricultural irrigated land grew from 32.2% of total agricultural land in 2001 to 34.5% in 2010 and 42.3% in 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 2001, agricultural irrigated land in India was 32.2% of total agricultural land. In 2010, agricultural irrigated land in India was 34.5% of total agricultural land. In 2020, agricultural irrigated land in India was 42.3% of total agricultural land."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Concise transitional conclusion accurately citing Sangha on socio-cultural breakdown and framing the shift toward more sustainable practices.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Modern agricultural systems contributed to the breakdown of the socio-cultural fabric within rural communities [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "It evaluates the impact of changes in agricultural systems on the breakdown of socio-cultural fabric."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Effective synthesis answering the research question, accurately citing equity and irrigation findings while acknowledging scope limitations.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "The integration of productivity with social equity is essential, as technological change benefits were distributed unevenly, with large landholders gaining far more than marginal or small farmers [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Moreover, the benefits of technological change were unevenly distributed, with larger landholders gaining far more than small and marginal farmers. By combining quantitative analysis with critical policy interpretation, the paper challenges the techno-optimistic assumptions that shaped development planning. It argues that although the Green Revolution succeeded in preventing famine, it entrenched environmentally unsustainable farming practices and deepened rural inequalities."
+            },
+            {
+              "block": "7.2",
+              "claim": "National data reflect the massive infrastructure required for this system, showing that irrigated land in India reached 42.3% of total agricultural land by 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 2020, agricultural irrigated land in India was 42.3% of total agricultural land."
+            },
+            {
+              "block": "7.3",
+              "claim": "The limitations of this report include a reliance on aggregate national data for certain fertilizer and irrigation trends and the absence of primary archival texts, which restricts the depth of localized household analysis.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "All claims in this section accurately reflect the cited abstracts [3] and [4], clearly linking monocropping, rising input costs, indebtedness, and socio-cultural decline to the Green Revolution's legacy in Punjab.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "The widespread adoption of cereal-based monocropping, specifically the continuous wheat-rice cycle, led to the abandonment of traditional diverse crops such as pulses, mustard, and vegetables [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            },
+            {
+              "block": "6.0",
+              "claim": "This shift toward monoculture has been identified as a primary cause of stagnation in production during the post-Green Revolution era of the 1980s and 1990s [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "But the adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s."
+            },
+            {
+              "block": "6.0",
+              "claim": "Furthermore, the modern agricultural systems introduced with the Green Revolution relied on the over- and misuse of land and water resources and contributed to a loss of biodiversity [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "This study analyses the modern agriculture systems that were introduced with Green Revolution largely at the expense of over-and misuse of land and water resources and loss of biodiversity."
+            },
+            {
+              "block": "6.1",
+              "claim": "As production stagnated, the input costs for cultivation\u2014including expensive fertilizers, pesticides, and mechanical irrigation\u2014continued to rise, drastically reducing the net profit margins for farmers [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds. Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money. But due to repeated stagnation, the net output and subsequent profit margin reduced drastically."
+            },
+            {
+              "block": "6.1",
+              "claim": "To sustain their operations, many farmers in Punjab resorted to borrowing from both formal institutions and informal local moneylenders, known as arhtiyas [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money."
+            },
+            {
+              "block": "6.1",
+              "claim": "By the late 1990s, this financial pressure manifested in an emergency of debt-driven suicides and rapid indebtedness across the countryside [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The late 1990s witnessed an emergency of debt-driven suicides and rapid indebtedness that had taken hold of the countryside across the nation."
+            },
+            {
+              "block": "6.2",
+              "claim": "Modern agricultural systems have been associated with a breakdown of the socio-cultural fabric within rural communities [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "This study analyses the modern agriculture systems that were introduced with Green Revolution largely at the expense of over-and misuse of land and water resources and loss of biodiversity. It evaluates the impact of changes in agricultural systems on the breakdown of socio-cultural fabric."
+            },
+            {
+              "block": "6.2",
+              "claim": "This breakdown is evident in the loss of traditional work culture among the youth and a documented increase in substance abuse within the state [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Rural people, particularly agricultural communities, are facing many serious problems including farmer's suicides, health problems such as cancer, loss of work culture among the youngsters, excessive use of alcohol and drugs and loss of cultural identity for people."
+            },
+            {
+              "block": "6.2",
+              "claim": "While the Green Revolution initially enhanced economic returns, its long-term legacy in Punjab is defined by a loss of natural, social, and health capital [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Punjab, which used to be one of the progressive states in India, is suffering from the loss of natural, social and health capital."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "World Development Indicators for India",
+          "authors": [
+            "World Bank"
+          ],
+          "year": 2026,
+          "doi": "",
+          "url": "https://data.worldbank.org/indicator/AG.YLD.CREL.KG?locations=IN",
+          "metadataStatus": "verified",
+          "evidenceScope": "official statistical series",
+          "passage": "In 1961, cereal yield in India was 947 kg per hectare. In 1990, cereal yield in India was 1891 kg per hectare. In 2020, cereal yield in India was 3391 kg per hectare. In 1961, fertilizer consumption in India was 2.2 kg per hectare of arable land. In 1990, fertilizer consumption in India was 73.5 kg per hectare of arable land. In 2020, fertilizer consumption in India was 210.3 kg per hectare of arable land. In 2001, agricultural irrigated land in India was 32.2% of total agricultural land. In 2010, agricultural irrigated land in India was 34.5% of total agricultural land. In 2020, agricultural irrigated land in India was 42.3% of total agricultural land.",
+          "limitation": "Values retrieved from the World Bank's World Development Indicators (release of 2026-12-16). Quote each value with its own indicator name, year and unit; do not relabel an indicator.",
+          "issues": []
+        },
+        "2": {
+          "title": "The Green Revolution and the productivity paradox: evidence from the Indian Punjab",
+          "authors": [
+            "Murgai"
+          ],
+          "year": 2001,
+          "doi": "10.1111/j.1574-0862.2001.tb00200.x",
+          "url": "https://doi.org/10.1111/j.1574-0862.2001.tb00200.x",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract and open-access full-text excerpts",
+          "passage": "Contrary to a widespread belief, total factor productivity (TFP) growth, as measured by the conventional growth accounting approach, contributed little to economic growth during the Green Revolution in the Indian Punjab. This paper shows that this \u2018productivity paradox\u2019 arises because of a fundamental problem with conventional measures of TFP growth. When technical change is not Hicks-neutral, it is impossible to separate the contribution of technical change from that of factor accumulation. Simple exercises to assess the magnitudes involved in the Punjab case show that the bias in conventional TFP estimates is severe: \u2018corrected\u2019 measures of productivity growth are between 100 and 200% higher per year during the Green Revolution. The Green Revolution of the mid-1960s led to a dramatic increase in agricultural production and radically transformed the course of Indian agriculture. Productivity growth in Punjab was lowest during the Green Revolution years, even as farmers switched from traditional varieties of wheat and rice to hybrid seed varieties and the agricultural sector experienced stellar growth rates in production. India's Punjab exemplifies the Green Revolution of the mid-1960s, when it achieved dramatically high rates of growth in agricultural output. Conventional estimates of TFP growth are biased downward during the Green Revolution because some of the contribution of labour and land-saving technical change is attributed to factor accumulation. Corrected TFP estimates also show that, contrary to the trends observed in the conventional estimates, there has been a marked decline in the productivity since the Green Revolution, raising concerns about the sustainability of irrigated agricultural systems.",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": [],
+          "bounded": true
+        },
+        "3": {
+          "title": "Green Revolution Revisited: The Contemporary Agrarian Situation in Punjab, India",
+          "authors": [
+            "Swarup Dutta"
+          ],
+          "year": 2012,
+          "doi": "10.1177/004908571204200205",
+          "url": "https://doi.org/10.1177/004908571204200205",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The Green Revolution was India\u2019s first industrial agricultural revolution that replaced the traditional farming system completely. But the adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s. The late 1990s witnessed an emergency of debt-driven suicides and rapid indebtedness that had taken hold of the countryside across the nation. Being the epicentre, the Green Revolution in Punjab did not sustain for a long time, as it started losing its charm and was followed by a series of \u2018crises\u2019, especially in its economy and environment. The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on. Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds. Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money. But due to repeated stagnation, the net output and subsequent profit margin reduced drastically. As a result, farmers could not repay the loan and eventually got entrapped into the vicious cycle of debt. On the other hand, after the liberalised economic policy of the government, the farmers received marginal importance and they could not cope up with the free and open market system. As a result, the incidence of indebtedness increased at an alarming rate. To get rid of indebtedness, many farmers across the state committed suicide.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        },
+        "4": {
+          "title": "Modern agricultural practices and analysis of socio-economic and ecological impacts of development in agriculture sector, Punjab, India - A review",
+          "authors": [
+            "Sangha"
+          ],
+          "year": 2014,
+          "doi": "10.5958/0976-058x.2014.01312.2",
+          "url": "https://doi.org/10.5958/0976-058x.2014.01312.2",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Agriculture is a backbone of economy in the Indian state of Punjab where Green revolution was introduced early in 1960s and has contributed largely to make India self-sufficient in food production. Although, Green Revolution has enhanced food production and consequently the economic returns in agriculture sector, but it has many backlash effects. This study analyses the modern agriculture systems that were introduced with Green Revolution largely at the expense of over-and misuse of land and water resources and loss of biodiversity. It evaluates the impact of changes in agricultural systems on the breakdown of socio-cultural fabric. Rural people, particularly agricultural communities, are facing many serious problems including farmer's suicides, health problems such as cancer, loss of work culture among the youngsters, excessive use of alcohol and drugs and loss of cultural identity for people. Punjab, which used to be one of the progressive states in India, is suffering from the loss of natural, social and health capital. This study applies an integrated approach to assess the various costs and benefits of the current agricultural system in terms of well-being of people and of associated ecological and economic perspectives. It further suggests some innovative solutions for the current problems. A holistic approach applied in this study to assess Green Revolution from socio-cultural, economic and ecological perspectives provides an in depth view of the problems that people are facing in so called economically developed state of Punjab in India.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        },
+        "5": {
+          "title": "Green Revolution in India's Five-Year Plans: Productivity Gains and Ecological Consequences",
+          "authors": [
+            "Rajanna K"
+          ],
+          "year": 2026,
+          "doi": "10.37648/ijrssh.v16i01.014",
+          "url": "https://doi.org/10.37648/ijrssh.v16i01.014",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper examines how the Green Revolution was incorporated into the Five-Year Development Plans of post-colonial India and assesses its long-term consequences for agricultural productivity, rural society, and ecological sustainability. Drawing on planning documents, agricultural statistics, and environmental data spanning 1950 to 2000, the study evaluates both the immediate successes and the unintended outcomes of high-yielding variety (HYV) based agricultural modernization. The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss. Moreover, the benefits of technological change were unevenly distributed, with larger landholders gaining far more than small and marginal farmers. By combining quantitative analysis with critical policy interpretation, the paper challenges the techno-optimistic assumptions that shaped development planning. It argues that although the Green Revolution succeeded in preventing famine, it entrenched environmentally unsustainable farming practices and deepened rural inequalities. The study concludes by emphasizing the need for development models that integrate productivity with ecological resilience and social equity.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "36bb7ff45ca811e602bf8cd9ad6d5af8ab8551fb3e296309d6eb11777a435f80",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h03-green-revolution-modern.docx",
+    "sha256": "87b80c5f5751d5282fb1a6c080d0b5806886ae0e3adb1c5b8614b84b4ec8e5df",
+    "bookmarks": 10,
+    "links": 5
+  },
+  "h03-green-revolution-classic": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 96.7,
+      "3": 92.6,
+      "4": 90.6,
+      "5": 92.4,
+      "6": 90.2,
+      "7": 90.1,
+      "8": 83.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 43.19,
+        "largest_internal_gap_pt": 172.2
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 96.69,
+        "band_coverage_pct": 78.08,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.59,
+        "band_coverage_pct": 60.48,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 90.58,
+        "band_coverage_pct": 56.58,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.38,
+        "band_coverage_pct": 51.64,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 90.18,
+        "band_coverage_pct": 51.64,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.1,
+        "band_coverage_pct": 50.0,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 83.58,
+        "band_coverage_pct": 45.34,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.33,
+        "band_coverage_pct": 2.33,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 42.9,
+        "largest_internal_gap_pt": 201.8
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "12 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.42,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 90.1,
+        "ordinary_body_avg_span_pct": 92.09,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.1",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "offRole: The paragraph discusses technical accounting debates and productivity paradoxes rather than listing advantages or benefits.",
+              "evidence": "A critical debate exists regarding how these gains are interpreted through economic metrics, particularly total factor productivity (TFP)."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.2",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "offRole: The paragraph focuses on structural dependence, uneven distribution, and ecological challenges rather than advantages.",
+              "evidence": "While these plans successfully accelerated cereal production, the benefits of this technological change were distributed unevenly"
+            }
+          ],
+          "rewrittenParagraphs": [
+            "5.1",
+            "5.2"
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Accurate executive summary covering HYV adoption, national World Bank trends, TFP paradox, monocropping stagnation, and ecological costs.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Introducing high-yielding variety (HYV) seeds, notably wheat and rice, helped India escape famine and modernize under Five-Year Development Plans [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "This paper examines how the Green Revolution was incorporated into the Five-Year Development Plans of post-colonial India and assesses its long-term consequences for agricultural productivity, rural society, and ecological sustainability. Drawing on planning documents, agricultural statistics, and environmental data spanning 1950 to 2000, the study evaluates both the immediate successes and the unintended outcomes of high-yielding variety (HYV) based agricultural modernization."
+            },
+            {
+              "block": "1.0",
+              "claim": "National data from the World Bank indicates that cereal yields in India rose from 947 kg per hectare in 1961 to 3391 kg per hectare by 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, cereal yield in India was 947 kg per hectare. In 1990, cereal yield in India was 1891 kg per hectare. In 2020, cereal yield in India was 3391 kg per hectare."
+            },
+            {
+              "block": "1.0",
+              "claim": "Fertilizer consumption in India also increased during this period, rising from 2.2 kg per hectare in 1961 to 210.3 kg per hectare by 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, fertilizer consumption in India was 2.2 kg per hectare of arable land. In 1990, fertilizer consumption in India was 73.5 kg per hectare of arable land. In 2020, fertilizer consumption in India was 210.3 kg per hectare of arable land."
+            },
+            {
+              "block": "1.1",
+              "claim": "While conventional measures often understated Green Revolution efficiency by attributing progress to factor accumulation, corrected estimates show true productivity growth was substantially higher during initial years [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Simple exercises to assess the magnitudes involved in the Punjab case show that the bias in conventional TFP estimates is severe: \u2018corrected\u2019 measures of productivity growth are between 100 and 200% higher per year during the Green Revolution."
+            },
+            {
+              "block": "1.1",
+              "claim": "Stagnation in production now challenges Punjab farmers because vast cereal-based monocropping has replaced the use of multiple crops like vegetables and pulses [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            },
+            {
+              "block": "1.1",
+              "claim": "The Green Revolution increased food grain production to secure national self-sufficiency but also caused soil degradation, groundwater depletion, and biodiversity loss [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Effective overview contextualizing Punjab's agricultural transition, socio-cultural impacts, and conventional TFP findings. Flow diagram accurately reflects the developmental trajectory.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "This transition contributed largely to making India self-sufficient in food production [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Agriculture is a backbone of economy in the Indian state of Punjab where Green revolution was introduced early in 1960s and has contributed largely to make India self-sufficient in food production."
+            },
+            {
+              "block": "2.0",
+              "claim": "Modernization using high-yielding varieties substantially increased grain output and helped secure national self-sufficiency, particularly in wheat and rice [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Drawing on planning documents, agricultural statistics, and environmental data spanning 1950 to 2000, the study evaluates both the immediate successes and the unintended outcomes of high-yielding variety (HYV) based agricultural modernization. The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            },
+            {
+              "block": "2.0",
+              "claim": "Researchers observe that despite succeeding in famine prevention, the Green Revolution entrenched environmentally unsustainable farming practices [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "It argues that although the Green Revolution succeeded in preventing famine, it entrenched environmentally unsustainable farming practices and deepened rural inequalities."
+            },
+            {
+              "block": "2.2",
+              "claim": "Current evaluations of the region reveal that Punjab is suffering from a loss of health and social capital, manifested through rising health problems such as cancer and a declining work culture among the youth [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Rural people, particularly agricultural communities, are facing many serious problems including farmer's suicides, health problems such as cancer, loss of work culture among the youngsters, excessive use of alcohol and drugs and loss of cultural identity for people. Punjab, which used to be one of the progressive states in India, is suffering from the loss of natural, social and health capital."
+            },
+            {
+              "block": "2.3",
+              "claim": "The Green Revolution of the mid-1960s marked India\u2019s first industrial agricultural revolution, replacing traditional farming systems completely [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The Green Revolution was India\u2019s first industrial agricultural revolution that replaced the traditional farming system completely."
+            },
+            {
+              "block": "2.3",
+              "claim": "Although it radically transformed Indian agriculture and achieved stellar production growth, productivity growth in Punjab was lowest during these years as farmers adopted hybrid wheat and rice varieties [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Green Revolution of the mid-1960s led to a dramatic increase in agricultural production and radically transformed the course of Indian agriculture. Productivity growth in Punjab was lowest during the Green Revolution years, even as farmers switched from traditional varieties of wheat and rice to hybrid seed varieties and the agricultural sector experienced stellar growth rates in production."
+            },
+            {
+              "block": "2.3",
+              "claim": "Conventional growth accounting indicates that total factor productivity contributed little to Punjab's economic growth during this period [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Contrary to a widespread belief, total factor productivity (TFP) growth, as measured by the conventional growth accounting approach, contributed little to economic growth during the Green Revolution in the Indian Punjab."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives align well with plannedObjectives, accurately distinguishing India-wide data, TFP measurement bias, ecological stresses, and evidentiary limits.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective is to contextualize the adoption of high-yielding variety (HYV) seeds within India's post-colonial development framework, specifically the Five-Year Development Plans that prioritized national food self-sufficiency [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "This paper examines how the Green Revolution was incorporated into the Five-Year Development Plans of post-colonial India and assesses its long-term consequences for agricultural productivity, rural society, and ecological sustainability. Drawing on planning documents, agricultural statistics, and environmental data spanning 1950 to 2000, the study evaluates both the immediate successes and the unintended outcomes of high-yielding variety (HYV) based agricultural modernization. The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            },
+            {
+              "block": "3.1",
+              "claim": "The analysis investigates the 'productivity paradox' observed in Punjab, where high growth rates in production coincided with low conventional estimates of total factor productivity (TFP) [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Contrary to a widespread belief, total factor productivity (TFP) growth, as measured by the conventional growth accounting approach, contributed little to economic growth during the Green Revolution in the Indian Punjab. This paper shows that this \u2018productivity paradox\u2019 arises because of a fundamental problem with conventional measures of TFP growth."
+            },
+            {
+              "block": "3.1",
+              "claim": "Conventional TFP growth estimates are biased downward during the Green Revolution because part of the contribution from land-saving and labor-saving technical change is attributed to factor accumulation [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Conventional estimates of TFP growth are biased downward during the Green Revolution because some of the contribution of labour and land-saving technical change is attributed to factor accumulation."
+            },
+            {
+              "block": "3.2",
+              "claim": "One objective is to detail how the Green Revolution substantially increased grain production but also generated serious ecological stresses, including groundwater depletion and soil degradation [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            },
+            {
+              "block": "3.2",
+              "claim": "Farmers eventually became trapped in a debt cycle because they could not repay their loans [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "As a result, farmers could not repay the loan and eventually got entrapped into the vicious cycle of debt."
+            },
+            {
+              "block": "3.3",
+              "claim": "Conversely, academic literature argues that one cannot distinguish the impact of technical progress from the accumulation of factors if such technical change is not Hicks-neutral [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "When technical change is not Hicks-neutral, it is impossible to separate the contribution of technical change from that of factor accumulation."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "All citations accurately reflect the supplied source passages, and the section effectively introduces the economic and structural transition of Punjab's agriculture. However, it somewhat overlaps with Disadvantages (s6.0) regarding indebtedness and monoculture.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "This historical transition involved the widespread adoption of monoculture practices and expensive chemical inputs that significantly raised the expense of farming [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on. Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds."
+            },
+            {
+              "block": "4.0",
+              "claim": "The heavy reliance on these external resources forced many local agriculturalists to turn to formal and informal credit institutions to fund their operations [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds. Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money."
+            },
+            {
+              "block": "4.0",
+              "claim": "This financial burden eventually led to a situation where the incidence of indebtedness rose at an alarming rate across the rural population [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "As a result, the incidence of indebtedness increased at an alarming rate."
+            },
+            {
+              "block": "4.1",
+              "claim": "Beyond the monoculture practice itself, the application of expensive chemical inputs\u2014such as fertilizers, pesticides, and weedicides\u2014along with increased mechanization and intensive irrigation, caused the input cost of cultivation to increase manifolds [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds."
+            },
+            {
+              "block": "4.1",
+              "claim": "National data reflect this intensity; fertilizer consumption in India surged from 2.2 kg per hectare in 1961 to 73.5 kg by 1990, eventually reaching 210.3 kg per hectare by 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, fertilizer consumption in India was 2.2 kg per hectare of arable land. In 1990, fertilizer consumption in India was 73.5 kg per hectare of arable land. In 2020, fertilizer consumption in India was 210.3 kg per hectare of arable land."
+            },
+            {
+              "block": "4.2",
+              "claim": "While production soared, the 'corrected' TFP measures for Punjab indicate a marked decline in productivity in the post-Green Revolution era, raising serious concerns regarding the sustainability of irrigated agricultural systems [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "India's Punjab exemplifies the Green Revolution of the mid-1960s, when it achieved dramatically high rates of growth in agricultural output. Conventional estimates of TFP growth are biased downward during the Green Revolution because some of the contribution of labour and land-saving technical change is attributed to factor accumulation. Corrected TFP estimates also show that, contrary to the trends observed in the conventional estimates, there has been a marked decline in the productivity since the Green Revolution, raising concerns about the sustainability of irrigated agricultural systems."
+            },
+            {
+              "block": "4.2",
+              "claim": "To escape the resulting indebtedness, many farmers across the state committed suicide [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "To get rid of indebtedness, many farmers across the state committed suicide."
+            },
+            {
+              "block": "4.3",
+              "claim": "Following later liberalized economic policies, farmers found it increasingly difficult to cope with a free and open market system where input costs were high but profit margins were thinning due to yield stagnation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "But due to repeated stagnation, the net output and subsequent profit margin reduced drastically. As a result, farmers could not repay the loan and eventually got entrapped into the vicious cycle of debt. On the other hand, after the liberalised economic policy of the government, the farmers received marginal importance and they could not cope up with the free and open market system."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Clearly presents agricultural output gains using accurate World Bank statistics and Murgai's evidence on Punjab's rapid expansion.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The introduction of high-yielding variety (HYV) seeds, particularly for wheat and rice, transformed India's agricultural landscape and helped secure national food self-sufficiency, effectively preventing widespread famine [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            },
+            {
+              "block": "5.0",
+              "claim": "Official statistics illustrate this massive scale of expansion: in 1961, cereal yield in India stood at 947 kg per hectare, but by 1990, it had surged to 1891 kg per hectare [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, cereal yield in India was 947 kg per hectare. In 1990, cereal yield in India was 1891 kg per hectare."
+            },
+            {
+              "block": "5.0",
+              "claim": "In India, fertilizer consumption grew from 2.2 kg per hectare of arable land in 1961 to 73.5 kg per hectare in 1990 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, fertilizer consumption in India was 2.2 kg per hectare of arable land. In 1990, fertilizer consumption in India was 73.5 kg per hectare of arable land."
+            },
+            {
+              "block": "5.1",
+              "claim": "Punjab emerged as the leading example of the mid-1960s Green Revolution, achieving exceptionally rapid expansion in farm output [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "India's Punjab exemplifies the Green Revolution of the mid-1960s, when it achieved dramatically high rates of growth in agricultural output."
+            },
+            {
+              "block": "5.1",
+              "claim": "During this era, cultivators replaced older wheat and rice lines with hybrid seeds, and the region saw remarkable production growth [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Productivity growth in Punjab was lowest during the Green Revolution years, even as farmers switched from traditional varieties of wheat and rice to hybrid seed varieties and the agricultural sector experienced stellar growth rates in production."
+            },
+            {
+              "block": "5.1",
+              "claim": "Overall, the mid-1960s Green Revolution generated a sharp rise in farm harvests and reshaped Indian agriculture fundamentally [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Green Revolution of the mid-1960s led to a dramatic increase in agricultural production and radically transformed the course of Indian agriculture."
+            },
+            {
+              "block": "5.2",
+              "claim": "In India, cereal yield expanded from 947 kg per hectare in 1961 to 1891 kg per hectare in 1990, and further reached 3391 kg per hectare in 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, cereal yield in India was 947 kg per hectare. In 1990, cereal yield in India was 1891 kg per hectare. In 2020, cereal yield in India was 3391 kg per hectare."
+            },
+            {
+              "block": "5.2",
+              "claim": "In India, agricultural irrigated land grew from 32.2% of total agricultural land in 2001 to 34.5% in 2010 and 42.3% in 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 2001, agricultural irrigated land in India was 32.2% of total agricultural land. In 2010, agricultural irrigated land in India was 34.5% of total agricultural land. In 2020, agricultural irrigated land in India was 42.3% of total agricultural land."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Concise transitional conclusion accurately citing Sangha on socio-cultural breakdown and framing the shift toward more sustainable practices.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Modern agricultural systems contributed to the breakdown of the socio-cultural fabric within rural communities [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "It evaluates the impact of changes in agricultural systems on the breakdown of socio-cultural fabric."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Effective synthesis answering the research question, accurately citing equity and irrigation findings while acknowledging scope limitations.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "The integration of productivity with social equity is essential, as technological change benefits were distributed unevenly, with large landholders gaining far more than marginal or small farmers [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Moreover, the benefits of technological change were unevenly distributed, with larger landholders gaining far more than small and marginal farmers. By combining quantitative analysis with critical policy interpretation, the paper challenges the techno-optimistic assumptions that shaped development planning. It argues that although the Green Revolution succeeded in preventing famine, it entrenched environmentally unsustainable farming practices and deepened rural inequalities."
+            },
+            {
+              "block": "7.2",
+              "claim": "National data reflect the massive infrastructure required for this system, showing that irrigated land in India reached 42.3% of total agricultural land by 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 2020, agricultural irrigated land in India was 42.3% of total agricultural land."
+            },
+            {
+              "block": "7.3",
+              "claim": "The limitations of this report include a reliance on aggregate national data for certain fertilizer and irrigation trends and the absence of primary archival texts, which restricts the depth of localized household analysis.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "All claims in this section accurately reflect the cited abstracts [3] and [4], clearly linking monocropping, rising input costs, indebtedness, and socio-cultural decline to the Green Revolution's legacy in Punjab.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "The widespread adoption of cereal-based monocropping, specifically the continuous wheat-rice cycle, led to the abandonment of traditional diverse crops such as pulses, mustard, and vegetables [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            },
+            {
+              "block": "6.0",
+              "claim": "This shift toward monoculture has been identified as a primary cause of stagnation in production during the post-Green Revolution era of the 1980s and 1990s [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "But the adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s."
+            },
+            {
+              "block": "6.0",
+              "claim": "Furthermore, the modern agricultural systems introduced with the Green Revolution relied on the over- and misuse of land and water resources and contributed to a loss of biodiversity [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "This study analyses the modern agriculture systems that were introduced with Green Revolution largely at the expense of over-and misuse of land and water resources and loss of biodiversity."
+            },
+            {
+              "block": "6.1",
+              "claim": "As production stagnated, the input costs for cultivation\u2014including expensive fertilizers, pesticides, and mechanical irrigation\u2014continued to rise, drastically reducing the net profit margins for farmers [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds. Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money. But due to repeated stagnation, the net output and subsequent profit margin reduced drastically."
+            },
+            {
+              "block": "6.1",
+              "claim": "To sustain their operations, many farmers in Punjab resorted to borrowing from both formal institutions and informal local moneylenders, known as arhtiyas [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money."
+            },
+            {
+              "block": "6.1",
+              "claim": "By the late 1990s, this financial pressure manifested in an emergency of debt-driven suicides and rapid indebtedness across the countryside [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The late 1990s witnessed an emergency of debt-driven suicides and rapid indebtedness that had taken hold of the countryside across the nation."
+            },
+            {
+              "block": "6.2",
+              "claim": "Modern agricultural systems have been associated with a breakdown of the socio-cultural fabric within rural communities [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "This study analyses the modern agriculture systems that were introduced with Green Revolution largely at the expense of over-and misuse of land and water resources and loss of biodiversity. It evaluates the impact of changes in agricultural systems on the breakdown of socio-cultural fabric."
+            },
+            {
+              "block": "6.2",
+              "claim": "This breakdown is evident in the loss of traditional work culture among the youth and a documented increase in substance abuse within the state [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Rural people, particularly agricultural communities, are facing many serious problems including farmer's suicides, health problems such as cancer, loss of work culture among the youngsters, excessive use of alcohol and drugs and loss of cultural identity for people."
+            },
+            {
+              "block": "6.2",
+              "claim": "While the Green Revolution initially enhanced economic returns, its long-term legacy in Punjab is defined by a loss of natural, social, and health capital [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Punjab, which used to be one of the progressive states in India, is suffering from the loss of natural, social and health capital."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "World Development Indicators for India",
+          "authors": [
+            "World Bank"
+          ],
+          "year": 2026,
+          "doi": "",
+          "url": "https://data.worldbank.org/indicator/AG.YLD.CREL.KG?locations=IN",
+          "metadataStatus": "verified",
+          "evidenceScope": "official statistical series",
+          "passage": "In 1961, cereal yield in India was 947 kg per hectare. In 1990, cereal yield in India was 1891 kg per hectare. In 2020, cereal yield in India was 3391 kg per hectare. In 1961, fertilizer consumption in India was 2.2 kg per hectare of arable land. In 1990, fertilizer consumption in India was 73.5 kg per hectare of arable land. In 2020, fertilizer consumption in India was 210.3 kg per hectare of arable land. In 2001, agricultural irrigated land in India was 32.2% of total agricultural land. In 2010, agricultural irrigated land in India was 34.5% of total agricultural land. In 2020, agricultural irrigated land in India was 42.3% of total agricultural land.",
+          "limitation": "Values retrieved from the World Bank's World Development Indicators (release of 2026-12-16). Quote each value with its own indicator name, year and unit; do not relabel an indicator.",
+          "issues": []
+        },
+        "2": {
+          "title": "The Green Revolution and the productivity paradox: evidence from the Indian Punjab",
+          "authors": [
+            "Murgai"
+          ],
+          "year": 2001,
+          "doi": "10.1111/j.1574-0862.2001.tb00200.x",
+          "url": "https://doi.org/10.1111/j.1574-0862.2001.tb00200.x",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract and open-access full-text excerpts",
+          "passage": "Contrary to a widespread belief, total factor productivity (TFP) growth, as measured by the conventional growth accounting approach, contributed little to economic growth during the Green Revolution in the Indian Punjab. This paper shows that this \u2018productivity paradox\u2019 arises because of a fundamental problem with conventional measures of TFP growth. When technical change is not Hicks-neutral, it is impossible to separate the contribution of technical change from that of factor accumulation. Simple exercises to assess the magnitudes involved in the Punjab case show that the bias in conventional TFP estimates is severe: \u2018corrected\u2019 measures of productivity growth are between 100 and 200% higher per year during the Green Revolution. The Green Revolution of the mid-1960s led to a dramatic increase in agricultural production and radically transformed the course of Indian agriculture. Productivity growth in Punjab was lowest during the Green Revolution years, even as farmers switched from traditional varieties of wheat and rice to hybrid seed varieties and the agricultural sector experienced stellar growth rates in production. India's Punjab exemplifies the Green Revolution of the mid-1960s, when it achieved dramatically high rates of growth in agricultural output. Conventional estimates of TFP growth are biased downward during the Green Revolution because some of the contribution of labour and land-saving technical change is attributed to factor accumulation. Corrected TFP estimates also show that, contrary to the trends observed in the conventional estimates, there has been a marked decline in the productivity since the Green Revolution, raising concerns about the sustainability of irrigated agricultural systems.",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": [],
+          "bounded": true
+        },
+        "3": {
+          "title": "Green Revolution Revisited: The Contemporary Agrarian Situation in Punjab, India",
+          "authors": [
+            "Swarup Dutta"
+          ],
+          "year": 2012,
+          "doi": "10.1177/004908571204200205",
+          "url": "https://doi.org/10.1177/004908571204200205",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The Green Revolution was India\u2019s first industrial agricultural revolution that replaced the traditional farming system completely. But the adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s. The late 1990s witnessed an emergency of debt-driven suicides and rapid indebtedness that had taken hold of the countryside across the nation. Being the epicentre, the Green Revolution in Punjab did not sustain for a long time, as it started losing its charm and was followed by a series of \u2018crises\u2019, especially in its economy and environment. The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on. Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds. Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money. But due to repeated stagnation, the net output and subsequent profit margin reduced drastically. As a result, farmers could not repay the loan and eventually got entrapped into the vicious cycle of debt. On the other hand, after the liberalised economic policy of the government, the farmers received marginal importance and they could not cope up with the free and open market system. As a result, the incidence of indebtedness increased at an alarming rate. To get rid of indebtedness, many farmers across the state committed suicide.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        },
+        "4": {
+          "title": "Modern agricultural practices and analysis of socio-economic and ecological impacts of development in agriculture sector, Punjab, India - A review",
+          "authors": [
+            "Sangha"
+          ],
+          "year": 2014,
+          "doi": "10.5958/0976-058x.2014.01312.2",
+          "url": "https://doi.org/10.5958/0976-058x.2014.01312.2",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Agriculture is a backbone of economy in the Indian state of Punjab where Green revolution was introduced early in 1960s and has contributed largely to make India self-sufficient in food production. Although, Green Revolution has enhanced food production and consequently the economic returns in agriculture sector, but it has many backlash effects. This study analyses the modern agriculture systems that were introduced with Green Revolution largely at the expense of over-and misuse of land and water resources and loss of biodiversity. It evaluates the impact of changes in agricultural systems on the breakdown of socio-cultural fabric. Rural people, particularly agricultural communities, are facing many serious problems including farmer's suicides, health problems such as cancer, loss of work culture among the youngsters, excessive use of alcohol and drugs and loss of cultural identity for people. Punjab, which used to be one of the progressive states in India, is suffering from the loss of natural, social and health capital. This study applies an integrated approach to assess the various costs and benefits of the current agricultural system in terms of well-being of people and of associated ecological and economic perspectives. It further suggests some innovative solutions for the current problems. A holistic approach applied in this study to assess Green Revolution from socio-cultural, economic and ecological perspectives provides an in depth view of the problems that people are facing in so called economically developed state of Punjab in India.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        },
+        "5": {
+          "title": "Green Revolution in India's Five-Year Plans: Productivity Gains and Ecological Consequences",
+          "authors": [
+            "Rajanna K"
+          ],
+          "year": 2026,
+          "doi": "10.37648/ijrssh.v16i01.014",
+          "url": "https://doi.org/10.37648/ijrssh.v16i01.014",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper examines how the Green Revolution was incorporated into the Five-Year Development Plans of post-colonial India and assesses its long-term consequences for agricultural productivity, rural society, and ecological sustainability. Drawing on planning documents, agricultural statistics, and environmental data spanning 1950 to 2000, the study evaluates both the immediate successes and the unintended outcomes of high-yielding variety (HYV) based agricultural modernization. The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss. Moreover, the benefits of technological change were unevenly distributed, with larger landholders gaining far more than small and marginal farmers. By combining quantitative analysis with critical policy interpretation, the paper challenges the techno-optimistic assumptions that shaped development planning. It argues that although the Green Revolution succeeded in preventing famine, it entrenched environmentally unsustainable farming practices and deepened rural inequalities. The study concludes by emphasizing the need for development models that integrate productivity with ecological resilience and social equity.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "36bb7ff45ca811e602bf8cd9ad6d5af8ab8551fb3e296309d6eb11777a435f80",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h03-green-revolution-classic.docx",
+    "sha256": "3024e82ccddc565d66ebd48e9141018c28ac43a08ede14d07a6f530e6dd5a470",
+    "bookmarks": 10,
+    "links": 5
+  },
+  "h03-green-revolution-original": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 96.2,
+      "3": 91.2,
+      "4": 92.1,
+      "5": 91.0,
+      "6": 91.5,
+      "7": 88.8,
+      "8": 82.2
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 87.79,
+        "band_coverage_pct": 33.85,
+        "largest_internal_gap_pt": 170.2
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 96.2,
+        "band_coverage_pct": 79.11,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.25,
+        "band_coverage_pct": 60.34,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.05,
+        "band_coverage_pct": 56.44,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.04,
+        "band_coverage_pct": 51.51,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.5,
+        "band_coverage_pct": 51.51,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 88.76,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 82.25,
+        "band_coverage_pct": 45.21,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.19,
+        "band_coverage_pct": 2.19,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 42.79,
+        "largest_internal_gap_pt": 217.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 9.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "12 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.42,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 88.76,
+        "ordinary_body_avg_span_pct": 91.8,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 29.1,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.1",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "offRole: The paragraph discusses technical accounting debates and productivity paradoxes rather than listing advantages or benefits.",
+              "evidence": "A critical debate exists regarding how these gains are interpreted through economic metrics, particularly total factor productivity (TFP)."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.2",
+              "category": "incoherent paragraph",
+              "severity": "major",
+              "message": "offRole: The paragraph focuses on structural dependence, uneven distribution, and ecological challenges rather than advantages.",
+              "evidence": "While these plans successfully accelerated cereal production, the benefits of this technological change were distributed unevenly"
+            }
+          ],
+          "rewrittenParagraphs": [
+            "5.1",
+            "5.2"
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Accurate executive summary covering HYV adoption, national World Bank trends, TFP paradox, monocropping stagnation, and ecological costs.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Introducing high-yielding variety (HYV) seeds, notably wheat and rice, helped India escape famine and modernize under Five-Year Development Plans [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "This paper examines how the Green Revolution was incorporated into the Five-Year Development Plans of post-colonial India and assesses its long-term consequences for agricultural productivity, rural society, and ecological sustainability. Drawing on planning documents, agricultural statistics, and environmental data spanning 1950 to 2000, the study evaluates both the immediate successes and the unintended outcomes of high-yielding variety (HYV) based agricultural modernization."
+            },
+            {
+              "block": "1.0",
+              "claim": "National data from the World Bank indicates that cereal yields in India rose from 947 kg per hectare in 1961 to 3391 kg per hectare by 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, cereal yield in India was 947 kg per hectare. In 1990, cereal yield in India was 1891 kg per hectare. In 2020, cereal yield in India was 3391 kg per hectare."
+            },
+            {
+              "block": "1.0",
+              "claim": "Fertilizer consumption in India also increased during this period, rising from 2.2 kg per hectare in 1961 to 210.3 kg per hectare by 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, fertilizer consumption in India was 2.2 kg per hectare of arable land. In 1990, fertilizer consumption in India was 73.5 kg per hectare of arable land. In 2020, fertilizer consumption in India was 210.3 kg per hectare of arable land."
+            },
+            {
+              "block": "1.1",
+              "claim": "While conventional measures often understated Green Revolution efficiency by attributing progress to factor accumulation, corrected estimates show true productivity growth was substantially higher during initial years [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Simple exercises to assess the magnitudes involved in the Punjab case show that the bias in conventional TFP estimates is severe: \u2018corrected\u2019 measures of productivity growth are between 100 and 200% higher per year during the Green Revolution."
+            },
+            {
+              "block": "1.1",
+              "claim": "Stagnation in production now challenges Punjab farmers because vast cereal-based monocropping has replaced the use of multiple crops like vegetables and pulses [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            },
+            {
+              "block": "1.1",
+              "claim": "The Green Revolution increased food grain production to secure national self-sufficiency but also caused soil degradation, groundwater depletion, and biodiversity loss [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Effective overview contextualizing Punjab's agricultural transition, socio-cultural impacts, and conventional TFP findings. Flow diagram accurately reflects the developmental trajectory.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "This transition contributed largely to making India self-sufficient in food production [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Agriculture is a backbone of economy in the Indian state of Punjab where Green revolution was introduced early in 1960s and has contributed largely to make India self-sufficient in food production."
+            },
+            {
+              "block": "2.0",
+              "claim": "Modernization using high-yielding varieties substantially increased grain output and helped secure national self-sufficiency, particularly in wheat and rice [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Drawing on planning documents, agricultural statistics, and environmental data spanning 1950 to 2000, the study evaluates both the immediate successes and the unintended outcomes of high-yielding variety (HYV) based agricultural modernization. The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            },
+            {
+              "block": "2.0",
+              "claim": "Researchers observe that despite succeeding in famine prevention, the Green Revolution entrenched environmentally unsustainable farming practices [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "It argues that although the Green Revolution succeeded in preventing famine, it entrenched environmentally unsustainable farming practices and deepened rural inequalities."
+            },
+            {
+              "block": "2.2",
+              "claim": "Current evaluations of the region reveal that Punjab is suffering from a loss of health and social capital, manifested through rising health problems such as cancer and a declining work culture among the youth [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Rural people, particularly agricultural communities, are facing many serious problems including farmer's suicides, health problems such as cancer, loss of work culture among the youngsters, excessive use of alcohol and drugs and loss of cultural identity for people. Punjab, which used to be one of the progressive states in India, is suffering from the loss of natural, social and health capital."
+            },
+            {
+              "block": "2.3",
+              "claim": "The Green Revolution of the mid-1960s marked India\u2019s first industrial agricultural revolution, replacing traditional farming systems completely [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The Green Revolution was India\u2019s first industrial agricultural revolution that replaced the traditional farming system completely."
+            },
+            {
+              "block": "2.3",
+              "claim": "Although it radically transformed Indian agriculture and achieved stellar production growth, productivity growth in Punjab was lowest during these years as farmers adopted hybrid wheat and rice varieties [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Green Revolution of the mid-1960s led to a dramatic increase in agricultural production and radically transformed the course of Indian agriculture. Productivity growth in Punjab was lowest during the Green Revolution years, even as farmers switched from traditional varieties of wheat and rice to hybrid seed varieties and the agricultural sector experienced stellar growth rates in production."
+            },
+            {
+              "block": "2.3",
+              "claim": "Conventional growth accounting indicates that total factor productivity contributed little to Punjab's economic growth during this period [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Contrary to a widespread belief, total factor productivity (TFP) growth, as measured by the conventional growth accounting approach, contributed little to economic growth during the Green Revolution in the Indian Punjab."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives align well with plannedObjectives, accurately distinguishing India-wide data, TFP measurement bias, ecological stresses, and evidentiary limits.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective is to contextualize the adoption of high-yielding variety (HYV) seeds within India's post-colonial development framework, specifically the Five-Year Development Plans that prioritized national food self-sufficiency [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "This paper examines how the Green Revolution was incorporated into the Five-Year Development Plans of post-colonial India and assesses its long-term consequences for agricultural productivity, rural society, and ecological sustainability. Drawing on planning documents, agricultural statistics, and environmental data spanning 1950 to 2000, the study evaluates both the immediate successes and the unintended outcomes of high-yielding variety (HYV) based agricultural modernization. The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            },
+            {
+              "block": "3.1",
+              "claim": "The analysis investigates the 'productivity paradox' observed in Punjab, where high growth rates in production coincided with low conventional estimates of total factor productivity (TFP) [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Contrary to a widespread belief, total factor productivity (TFP) growth, as measured by the conventional growth accounting approach, contributed little to economic growth during the Green Revolution in the Indian Punjab. This paper shows that this \u2018productivity paradox\u2019 arises because of a fundamental problem with conventional measures of TFP growth."
+            },
+            {
+              "block": "3.1",
+              "claim": "Conventional TFP growth estimates are biased downward during the Green Revolution because part of the contribution from land-saving and labor-saving technical change is attributed to factor accumulation [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Conventional estimates of TFP growth are biased downward during the Green Revolution because some of the contribution of labour and land-saving technical change is attributed to factor accumulation."
+            },
+            {
+              "block": "3.2",
+              "claim": "One objective is to detail how the Green Revolution substantially increased grain production but also generated serious ecological stresses, including groundwater depletion and soil degradation [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            },
+            {
+              "block": "3.2",
+              "claim": "Farmers eventually became trapped in a debt cycle because they could not repay their loans [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "As a result, farmers could not repay the loan and eventually got entrapped into the vicious cycle of debt."
+            },
+            {
+              "block": "3.3",
+              "claim": "Conversely, academic literature argues that one cannot distinguish the impact of technical progress from the accumulation of factors if such technical change is not Hicks-neutral [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "When technical change is not Hicks-neutral, it is impossible to separate the contribution of technical change from that of factor accumulation."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "All citations accurately reflect the supplied source passages, and the section effectively introduces the economic and structural transition of Punjab's agriculture. However, it somewhat overlaps with Disadvantages (s6.0) regarding indebtedness and monoculture.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "This historical transition involved the widespread adoption of monoculture practices and expensive chemical inputs that significantly raised the expense of farming [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on. Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds."
+            },
+            {
+              "block": "4.0",
+              "claim": "The heavy reliance on these external resources forced many local agriculturalists to turn to formal and informal credit institutions to fund their operations [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds. Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money."
+            },
+            {
+              "block": "4.0",
+              "claim": "This financial burden eventually led to a situation where the incidence of indebtedness rose at an alarming rate across the rural population [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "As a result, the incidence of indebtedness increased at an alarming rate."
+            },
+            {
+              "block": "4.1",
+              "claim": "Beyond the monoculture practice itself, the application of expensive chemical inputs\u2014such as fertilizers, pesticides, and weedicides\u2014along with increased mechanization and intensive irrigation, caused the input cost of cultivation to increase manifolds [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds."
+            },
+            {
+              "block": "4.1",
+              "claim": "National data reflect this intensity; fertilizer consumption in India surged from 2.2 kg per hectare in 1961 to 73.5 kg by 1990, eventually reaching 210.3 kg per hectare by 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, fertilizer consumption in India was 2.2 kg per hectare of arable land. In 1990, fertilizer consumption in India was 73.5 kg per hectare of arable land. In 2020, fertilizer consumption in India was 210.3 kg per hectare of arable land."
+            },
+            {
+              "block": "4.2",
+              "claim": "While production soared, the 'corrected' TFP measures for Punjab indicate a marked decline in productivity in the post-Green Revolution era, raising serious concerns regarding the sustainability of irrigated agricultural systems [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "India's Punjab exemplifies the Green Revolution of the mid-1960s, when it achieved dramatically high rates of growth in agricultural output. Conventional estimates of TFP growth are biased downward during the Green Revolution because some of the contribution of labour and land-saving technical change is attributed to factor accumulation. Corrected TFP estimates also show that, contrary to the trends observed in the conventional estimates, there has been a marked decline in the productivity since the Green Revolution, raising concerns about the sustainability of irrigated agricultural systems."
+            },
+            {
+              "block": "4.2",
+              "claim": "To escape the resulting indebtedness, many farmers across the state committed suicide [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "To get rid of indebtedness, many farmers across the state committed suicide."
+            },
+            {
+              "block": "4.3",
+              "claim": "Following later liberalized economic policies, farmers found it increasingly difficult to cope with a free and open market system where input costs were high but profit margins were thinning due to yield stagnation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "But due to repeated stagnation, the net output and subsequent profit margin reduced drastically. As a result, farmers could not repay the loan and eventually got entrapped into the vicious cycle of debt. On the other hand, after the liberalised economic policy of the government, the farmers received marginal importance and they could not cope up with the free and open market system."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Clearly presents agricultural output gains using accurate World Bank statistics and Murgai's evidence on Punjab's rapid expansion.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The introduction of high-yielding variety (HYV) seeds, particularly for wheat and rice, transformed India's agricultural landscape and helped secure national food self-sufficiency, effectively preventing widespread famine [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss."
+            },
+            {
+              "block": "5.0",
+              "claim": "Official statistics illustrate this massive scale of expansion: in 1961, cereal yield in India stood at 947 kg per hectare, but by 1990, it had surged to 1891 kg per hectare [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, cereal yield in India was 947 kg per hectare. In 1990, cereal yield in India was 1891 kg per hectare."
+            },
+            {
+              "block": "5.0",
+              "claim": "In India, fertilizer consumption grew from 2.2 kg per hectare of arable land in 1961 to 73.5 kg per hectare in 1990 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, fertilizer consumption in India was 2.2 kg per hectare of arable land. In 1990, fertilizer consumption in India was 73.5 kg per hectare of arable land."
+            },
+            {
+              "block": "5.1",
+              "claim": "Punjab emerged as the leading example of the mid-1960s Green Revolution, achieving exceptionally rapid expansion in farm output [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "India's Punjab exemplifies the Green Revolution of the mid-1960s, when it achieved dramatically high rates of growth in agricultural output."
+            },
+            {
+              "block": "5.1",
+              "claim": "During this era, cultivators replaced older wheat and rice lines with hybrid seeds, and the region saw remarkable production growth [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Productivity growth in Punjab was lowest during the Green Revolution years, even as farmers switched from traditional varieties of wheat and rice to hybrid seed varieties and the agricultural sector experienced stellar growth rates in production."
+            },
+            {
+              "block": "5.1",
+              "claim": "Overall, the mid-1960s Green Revolution generated a sharp rise in farm harvests and reshaped Indian agriculture fundamentally [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Green Revolution of the mid-1960s led to a dramatic increase in agricultural production and radically transformed the course of Indian agriculture."
+            },
+            {
+              "block": "5.2",
+              "claim": "In India, cereal yield expanded from 947 kg per hectare in 1961 to 1891 kg per hectare in 1990, and further reached 3391 kg per hectare in 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 1961, cereal yield in India was 947 kg per hectare. In 1990, cereal yield in India was 1891 kg per hectare. In 2020, cereal yield in India was 3391 kg per hectare."
+            },
+            {
+              "block": "5.2",
+              "claim": "In India, agricultural irrigated land grew from 32.2% of total agricultural land in 2001 to 34.5% in 2010 and 42.3% in 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 2001, agricultural irrigated land in India was 32.2% of total agricultural land. In 2010, agricultural irrigated land in India was 34.5% of total agricultural land. In 2020, agricultural irrigated land in India was 42.3% of total agricultural land."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Concise transitional conclusion accurately citing Sangha on socio-cultural breakdown and framing the shift toward more sustainable practices.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Modern agricultural systems contributed to the breakdown of the socio-cultural fabric within rural communities [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "It evaluates the impact of changes in agricultural systems on the breakdown of socio-cultural fabric."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Effective synthesis answering the research question, accurately citing equity and irrigation findings while acknowledging scope limitations.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "The integration of productivity with social equity is essential, as technological change benefits were distributed unevenly, with large landholders gaining far more than marginal or small farmers [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Moreover, the benefits of technological change were unevenly distributed, with larger landholders gaining far more than small and marginal farmers. By combining quantitative analysis with critical policy interpretation, the paper challenges the techno-optimistic assumptions that shaped development planning. It argues that although the Green Revolution succeeded in preventing famine, it entrenched environmentally unsustainable farming practices and deepened rural inequalities."
+            },
+            {
+              "block": "7.2",
+              "claim": "National data reflect the massive infrastructure required for this system, showing that irrigated land in India reached 42.3% of total agricultural land by 2020 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In 2020, agricultural irrigated land in India was 42.3% of total agricultural land."
+            },
+            {
+              "block": "7.3",
+              "claim": "The limitations of this report include a reliance on aggregate national data for certain fertilizer and irrigation trends and the absence of primary archival texts, which restricts the depth of localized household analysis.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "All claims in this section accurately reflect the cited abstracts [3] and [4], clearly linking monocropping, rising input costs, indebtedness, and socio-cultural decline to the Green Revolution's legacy in Punjab.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "The widespread adoption of cereal-based monocropping, specifically the continuous wheat-rice cycle, led to the abandonment of traditional diverse crops such as pulses, mustard, and vegetables [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on."
+            },
+            {
+              "block": "6.0",
+              "claim": "This shift toward monoculture has been identified as a primary cause of stagnation in production during the post-Green Revolution era of the 1980s and 1990s [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "But the adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s."
+            },
+            {
+              "block": "6.0",
+              "claim": "Furthermore, the modern agricultural systems introduced with the Green Revolution relied on the over- and misuse of land and water resources and contributed to a loss of biodiversity [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "This study analyses the modern agriculture systems that were introduced with Green Revolution largely at the expense of over-and misuse of land and water resources and loss of biodiversity."
+            },
+            {
+              "block": "6.1",
+              "claim": "As production stagnated, the input costs for cultivation\u2014including expensive fertilizers, pesticides, and mechanical irrigation\u2014continued to rise, drastically reducing the net profit margins for farmers [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds. Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money. But due to repeated stagnation, the net output and subsequent profit margin reduced drastically."
+            },
+            {
+              "block": "6.1",
+              "claim": "To sustain their operations, many farmers in Punjab resorted to borrowing from both formal institutions and informal local moneylenders, known as arhtiyas [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money."
+            },
+            {
+              "block": "6.1",
+              "claim": "By the late 1990s, this financial pressure manifested in an emergency of debt-driven suicides and rapid indebtedness across the countryside [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The late 1990s witnessed an emergency of debt-driven suicides and rapid indebtedness that had taken hold of the countryside across the nation."
+            },
+            {
+              "block": "6.2",
+              "claim": "Modern agricultural systems have been associated with a breakdown of the socio-cultural fabric within rural communities [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "This study analyses the modern agriculture systems that were introduced with Green Revolution largely at the expense of over-and misuse of land and water resources and loss of biodiversity. It evaluates the impact of changes in agricultural systems on the breakdown of socio-cultural fabric."
+            },
+            {
+              "block": "6.2",
+              "claim": "This breakdown is evident in the loss of traditional work culture among the youth and a documented increase in substance abuse within the state [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Rural people, particularly agricultural communities, are facing many serious problems including farmer's suicides, health problems such as cancer, loss of work culture among the youngsters, excessive use of alcohol and drugs and loss of cultural identity for people."
+            },
+            {
+              "block": "6.2",
+              "claim": "While the Green Revolution initially enhanced economic returns, its long-term legacy in Punjab is defined by a loss of natural, social, and health capital [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Punjab, which used to be one of the progressive states in India, is suffering from the loss of natural, social and health capital."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "World Development Indicators for India",
+          "authors": [
+            "World Bank"
+          ],
+          "year": 2026,
+          "doi": "",
+          "url": "https://data.worldbank.org/indicator/AG.YLD.CREL.KG?locations=IN",
+          "metadataStatus": "verified",
+          "evidenceScope": "official statistical series",
+          "passage": "In 1961, cereal yield in India was 947 kg per hectare. In 1990, cereal yield in India was 1891 kg per hectare. In 2020, cereal yield in India was 3391 kg per hectare. In 1961, fertilizer consumption in India was 2.2 kg per hectare of arable land. In 1990, fertilizer consumption in India was 73.5 kg per hectare of arable land. In 2020, fertilizer consumption in India was 210.3 kg per hectare of arable land. In 2001, agricultural irrigated land in India was 32.2% of total agricultural land. In 2010, agricultural irrigated land in India was 34.5% of total agricultural land. In 2020, agricultural irrigated land in India was 42.3% of total agricultural land.",
+          "limitation": "Values retrieved from the World Bank's World Development Indicators (release of 2026-12-16). Quote each value with its own indicator name, year and unit; do not relabel an indicator.",
+          "issues": []
+        },
+        "2": {
+          "title": "The Green Revolution and the productivity paradox: evidence from the Indian Punjab",
+          "authors": [
+            "Murgai"
+          ],
+          "year": 2001,
+          "doi": "10.1111/j.1574-0862.2001.tb00200.x",
+          "url": "https://doi.org/10.1111/j.1574-0862.2001.tb00200.x",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract and open-access full-text excerpts",
+          "passage": "Contrary to a widespread belief, total factor productivity (TFP) growth, as measured by the conventional growth accounting approach, contributed little to economic growth during the Green Revolution in the Indian Punjab. This paper shows that this \u2018productivity paradox\u2019 arises because of a fundamental problem with conventional measures of TFP growth. When technical change is not Hicks-neutral, it is impossible to separate the contribution of technical change from that of factor accumulation. Simple exercises to assess the magnitudes involved in the Punjab case show that the bias in conventional TFP estimates is severe: \u2018corrected\u2019 measures of productivity growth are between 100 and 200% higher per year during the Green Revolution. The Green Revolution of the mid-1960s led to a dramatic increase in agricultural production and radically transformed the course of Indian agriculture. Productivity growth in Punjab was lowest during the Green Revolution years, even as farmers switched from traditional varieties of wheat and rice to hybrid seed varieties and the agricultural sector experienced stellar growth rates in production. India's Punjab exemplifies the Green Revolution of the mid-1960s, when it achieved dramatically high rates of growth in agricultural output. Conventional estimates of TFP growth are biased downward during the Green Revolution because some of the contribution of labour and land-saving technical change is attributed to factor accumulation. Corrected TFP estimates also show that, contrary to the trends observed in the conventional estimates, there has been a marked decline in the productivity since the Green Revolution, raising concerns about the sustainability of irrigated agricultural systems.",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": [],
+          "bounded": true
+        },
+        "3": {
+          "title": "Green Revolution Revisited: The Contemporary Agrarian Situation in Punjab, India",
+          "authors": [
+            "Swarup Dutta"
+          ],
+          "year": 2012,
+          "doi": "10.1177/004908571204200205",
+          "url": "https://doi.org/10.1177/004908571204200205",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The Green Revolution was India\u2019s first industrial agricultural revolution that replaced the traditional farming system completely. But the adverse consequences of Green Revolution in the form of stagnation in production aggravated the problems of the farmers in the era of post-Green Revolution in 1980s and 1990s. The late 1990s witnessed an emergency of debt-driven suicides and rapid indebtedness that had taken hold of the countryside across the nation. Being the epicentre, the Green Revolution in Punjab did not sustain for a long time, as it started losing its charm and was followed by a series of \u2018crises\u2019, especially in its economy and environment. The farmers in Punjab are facing a severe problem with stagnation in production due to vast cereal-based mono cropping (mainly wheat-rice cycle) instead of multiple cropping, abandoning other crops like pulses, mustard, vegetables, and so on. Besides the practice of monoculture, the application of expensive chemicals (like fertilisers, pesticides, weedicides, and so on), over-mechanisation, labour and irrigation eventually increased the input cost of cultivation manifolds. Due to this high input costs of cultivation, farmers resorted to various formal (like banks, cooperatives, and so on) and informal (like local moneylenders or arhtiyas, who are commission agents in the grain markets) credit institutions for borrowing money. But due to repeated stagnation, the net output and subsequent profit margin reduced drastically. As a result, farmers could not repay the loan and eventually got entrapped into the vicious cycle of debt. On the other hand, after the liberalised economic policy of the government, the farmers received marginal importance and they could not cope up with the free and open market system. As a result, the incidence of indebtedness increased at an alarming rate. To get rid of indebtedness, many farmers across the state committed suicide.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        },
+        "4": {
+          "title": "Modern agricultural practices and analysis of socio-economic and ecological impacts of development in agriculture sector, Punjab, India - A review",
+          "authors": [
+            "Sangha"
+          ],
+          "year": 2014,
+          "doi": "10.5958/0976-058x.2014.01312.2",
+          "url": "https://doi.org/10.5958/0976-058x.2014.01312.2",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Agriculture is a backbone of economy in the Indian state of Punjab where Green revolution was introduced early in 1960s and has contributed largely to make India self-sufficient in food production. Although, Green Revolution has enhanced food production and consequently the economic returns in agriculture sector, but it has many backlash effects. This study analyses the modern agriculture systems that were introduced with Green Revolution largely at the expense of over-and misuse of land and water resources and loss of biodiversity. It evaluates the impact of changes in agricultural systems on the breakdown of socio-cultural fabric. Rural people, particularly agricultural communities, are facing many serious problems including farmer's suicides, health problems such as cancer, loss of work culture among the youngsters, excessive use of alcohol and drugs and loss of cultural identity for people. Punjab, which used to be one of the progressive states in India, is suffering from the loss of natural, social and health capital. This study applies an integrated approach to assess the various costs and benefits of the current agricultural system in terms of well-being of people and of associated ecological and economic perspectives. It further suggests some innovative solutions for the current problems. A holistic approach applied in this study to assess Green Revolution from socio-cultural, economic and ecological perspectives provides an in depth view of the problems that people are facing in so called economically developed state of Punjab in India.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": [],
+          "bounded": true
+        },
+        "5": {
+          "title": "Green Revolution in India's Five-Year Plans: Productivity Gains and Ecological Consequences",
+          "authors": [
+            "Rajanna K"
+          ],
+          "year": 2026,
+          "doi": "10.37648/ijrssh.v16i01.014",
+          "url": "https://doi.org/10.37648/ijrssh.v16i01.014",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper examines how the Green Revolution was incorporated into the Five-Year Development Plans of post-colonial India and assesses its long-term consequences for agricultural productivity, rural society, and ecological sustainability. Drawing on planning documents, agricultural statistics, and environmental data spanning 1950 to 2000, the study evaluates both the immediate successes and the unintended outcomes of high-yielding variety (HYV) based agricultural modernization. The findings demonstrate that while the Green Revolution substantially increased food grain production and helped secure national food self-sufficiency \u2014 particularly in wheat and rice \u2014 it also generated serious ecological stresses, including soil degradation, groundwater depletion, and biodiversity loss. Moreover, the benefits of technological change were unevenly distributed, with larger landholders gaining far more than small and marginal farmers. By combining quantitative analysis with critical policy interpretation, the paper challenges the techno-optimistic assumptions that shaped development planning. It argues that although the Green Revolution succeeded in preventing famine, it entrenched environmentally unsustainable farming practices and deepened rural inequalities. The study concludes by emphasizing the need for development models that integrate productivity with ecological resilience and social equity.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "36bb7ff45ca811e602bf8cd9ad6d5af8ab8551fb3e296309d6eb11777a435f80",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h03-green-revolution-original.docx",
+    "sha256": "a462d76a237b2096a6ee419bf9037dac55c2858e82ce2a7738ce047d801024cc",
+    "bookmarks": 10,
+    "links": 5
+  }
+}

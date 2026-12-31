@@ -1,4 +1,5 @@
 import asyncio
+import re
 from copy import deepcopy
 from unittest.mock import AsyncMock
 import pytest
@@ -91,7 +92,24 @@ def test_abstract_and_table():
         ),
         "Cost 12%",
     )
-    assert plan["abstract"][1][1][1:] == [["Delay", "Unverified"], ["Cost", "12"]]
+    assert plan["abstract"][1][1][1:] == [["Cost", "12"]]
+
+
+def test_table_with_only_unsupported_values_becomes_qualitative():
+    plan = draft("Evidence is limited.")
+    plan["abstract"] = [
+        (
+            "table",
+            [["Outcome", "Change (%)"], ["Delay", "45"], ["Cost", "30"]],
+            None,
+            "Changes",
+        ),
+    ]
+    recover(plan, AsyncMock())
+    rows = plan["abstract"][0][1]
+    assert rows[0] == ["Evaluation criterion", "Proposed assessment"]
+    assert "Unverified" not in str(rows)
+    assert not re.search(r"\d", str(rows))
 
 
 def test_expanded_healthcare_search(monkeypatch):

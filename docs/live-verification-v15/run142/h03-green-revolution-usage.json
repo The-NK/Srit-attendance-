@@ -1,0 +1,63 @@
+{
+ "coherence-check": {
+  "tier": "capable",
+  "requests": 6,
+  "succeeded": 4,
+  "failed": 2,
+  "seconds": 22.3,
+  "models": {
+   "gemini-helium": 4
+  }
+ },
+ "entailment-check": {
+  "tier": "capable",
+  "requests": 7,
+  "succeeded": 3,
+  "failed": 4,
+  "seconds": 26.7,
+  "models": {
+   "gemini-helium": 3
+  }
+ },
+ "page-balance": {
+  "tier": "capable",
+  "requests": 5,
+  "succeeded": 1,
+  "failed": 4,
+  "seconds": 14.9,
+  "models": {
+   "gemini-helium": 1
+  }
+ },
+ "repair": {
+  "tier": "capable",
+  "requests": 7,
+  "succeeded": 3,
+  "failed": 4,
+  "seconds": 12.8,
+  "models": {
+   "gemini-helium": 2,
+   "gemini-3.8-flash": 1
+  }
+ },
+ "review": {
+  "tier": "capable",
+  "requests": 9,
+  "succeeded": 3,
+  "failed": 6,
+  "seconds": 33.4,
+  "models": {
+   "gemini-helium": 3
+  }
+ },
+ "technical-check": {
+  "tier": "capable",
+  "requests": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "seconds": 3.8,
+  "models": {
+   "gemini-helium": 1
+  }
+ }
+}

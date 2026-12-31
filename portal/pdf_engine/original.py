@@ -3,7 +3,7 @@ import re
 
 from portal.pdf_engine.classic import BLUE, INK, JADE, MUTED, PAPER, SERIFS, SOFT, WINE, ClassicReport
 from portal.pdf_engine.graphics import L, N, O, S, T
-from portal.pdf_engine.report import B, C, H, R, X, Report, fm
+from portal.pdf_engine.report import ASCENT, B, C, H, R, X, Report, fm
 
 BLACK = "#121212"
 RED = "#B83220"
@@ -51,7 +51,9 @@ class OriginalReport(ClassicReport):
         self._new_page(s, outline)
         if self.p == 1:
             return
-        if s in ("Contents", "Certificate", "Course details", "Course and presentation details"):
+        # Page 2 carries the course table. Draw the same section heading as
+        # Modern and Classic. Contents and Certificate keep their own layout.
+        if s in ("Contents", "Certificate"):
             return 51
         heading = s
         if self.kind == "mini":
@@ -66,6 +68,7 @@ class OriginalReport(ClassicReport):
             size = max(13.4, min(16, B * 16 / fm.stringWidth(heading, "SerB", 16)))
         lines = self.lines(heading, "SerB", size, B)
         y = 67
+        self.content_top = y - ASCENT * size
         for line in lines:
             if self.kind == "mini" or s == self.tpl["seminar"]["photoLabel"]:
                 self.mid(y, line, "SerB", size)

@@ -1,0 +1,2534 @@
+{
+  "b01-rainwater-modern": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "8": 90.4,
+      "9": 92.4,
+      "10": 96.7,
+      "11": 92.6,
+      "12": 91.2
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 36.17,
+        "largest_internal_gap_pt": 131.6
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 74.43,
+        "band_coverage_pct": 46.91,
+        "largest_internal_gap_pt": 20.4
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 91.3,
+        "band_coverage_pct": 23.9,
+        "largest_internal_gap_pt": 176.2
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 18.83,
+        "largest_internal_gap_pt": 212.7
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 39.68,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 91.46,
+        "band_coverage_pct": 62.12,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 88.31,
+        "band_coverage_pct": 64.93,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 90.39,
+        "band_coverage_pct": 54.8,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 92.42,
+        "band_coverage_pct": 70.31,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 96.68,
+        "band_coverage_pct": 74.21,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 92.6,
+        "band_coverage_pct": 68.94,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 91.18,
+        "band_coverage_pct": 60.28,
+        "largest_internal_gap_pt": 23.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.9
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "7 calculations or worked formulas were recomputed; 13 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.9,
+          "status": "assessed",
+          "findings": [
+            "9 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.34,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 90.39,
+        "ordinary_body_avg_span_pct": 93.02,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 25.1,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Galvanized iron is coated with zinc, not aluminum. High aluminum concentrations are typically associated with aluminum roofing materials, not galvanized iron.",
+              "evidence": "Galvanized iron roofing offers efficient runoff but can result in higher concentrations of aluminum and zinc"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 9,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Global assessments now integrate high-resolution building footprints with reanalysis datasets like ERA5-Land to quantify large-scale harvestable potential [2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Zinc roofing releases zinc, but it is not a primary source of aluminum; aluminum concentrations are generally associated with aluminum sheeting or specific environmental deposits, not zinc roofing.",
+              "evidence": "Zinc metal roofing offers efficient runoff but can result in higher concentrations of aluminum and zinc compared to tiled alternatives"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 9,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "incorrect attribution",
+              "severity": "major",
+              "message": "Source 3 (Nakin) does not mention Philippine pesos or 60,000 currency units; it is a South African study. Correct citation to source 1 only.",
+              "evidence": "construction costs approximately 60,000 Philippine pesos for typical household scales [1, 3]"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 9,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Studies indicate that decentralized systems provide a reliable supply for domestic use, with construction costs approximately 60,000 Philippine pesos for typical household scales [1, 3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.0",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Source 1 and 2 do not explicitly state that storage optimization ensures non-potable supply sufficiency for schools. This is a local analysis conclusion, not a cited fact.",
+              "evidence": "provide sufficient volumes... provided the storage is optimized for seasonal variability [1, 2]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "incorrect fact",
+              "severity": "major",
+              "message": "This is a significant health assertion lacking a source. While Source 3 mentions bacterial contamination, it does not mandate specific disinfection protocols as a general requirement.",
+              "evidence": "Disinfection methods such as chlorination or boiling are essential to mitigate the risk of bacterial contamination from E. coli"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "incorrect attribution",
+              "severity": "major",
+              "message": "Source 1 and 2 are case-specific or methodology papers; they do not explicitly frame RRWH as an adaptation measure for 'municipal supply backlogs'. Only Source 3 addresses this context.",
+              "evidence": "[1, 2, 3]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Despite these challenges, RRWH remains a critical adaptation measure for mitigating hydro-meteorological hazards and supporting sustainable development goals in regions with high municipal supply backlogs [1, 2, 3]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract effectively summarizes the methodology, illustrative calculations, and project constraints, while maintaining consistency with the report objectives.",
+          "claims": [
+            {
+              "block": "0.2",
+              "claim": "Using a runoff coefficient of 0.85, the theoretical annual harvestable volume is 204 m\u00b3.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly introduces RRWH concepts and uses a verified Philippine case study to establish scale. The functional flow diagram is consistent with standard harvesting architectures.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "This mini project investigates Rooftop Rainwater Harvesting (RRWH) as a decentralized water solution for rural educational infrastructure.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Such systems capitalize on available rooftop surfaces, such as a 36.25 m\u00b2 roof in Nueva Vizcaya which yielded 69.53 m\u00b3 annually [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Results revealed that a total rainfall volume of 69.53 m\u00b3 could be harvested annually by the household, with a roof area of 36.25 m\u00b2"
+            },
+            {
+              "block": "1.2",
+              "claim": "Functional flow of a rooftop rainwater harvesting system for rural school use.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies hydrological principles and the importance of daily precipitation data for drought buffering as cited in the global assessment framework.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "The system operates on the principle of the hydrologic cycle's collection phase, utilizing catchment, conveyance, and storage components.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.4",
+              "claim": "Long-term climatologies and daily precipitation data are essential for assessing drought mitigation and buffering dry spells [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for mitigating flood peaks or buffering dry spells."
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "The hardware description and the 3 m\u00b3 storage capacity for rural households are accurately sourced from the Nueva Vizcaya study.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Primary hardware includes corrugated Galvanized Iron (GI) sheet roofing for catchments and specialized storage tanks.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.6",
+              "claim": "In rural household designs, a 3 m\u00b3 storage capacity is often determined using a supply-side approach to match seasonal rainfall [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "The application for non-potable needs in areas with high municipal backlogs is well-supported by the Winnie Madikizela Mandela Local Municipality study.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Harvested water provides a critical secondary resource for school-based sanitation, hygiene, and irrigation.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.8",
+              "claim": "In areas with high municipal backlogs, these systems generate autonomous water sources to alleviate critical scarcity for non-potable needs [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Winnie Madikizela Mandela Local Municipality (WMMLM) of Nomlacu currently has 73.6% municipal water supply backlog... RRWH systems as a viable water resource, an option for alleviating water scarcity."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "The alignment with SDGs 4 and 6 is a plausible academic framing supported by the source's focus on sustainable water scarcity solutions.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "RRWH directly supports SDG 6 (Clean Water and Sanitation) by improving local water access.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.10",
+              "claim": "Furthermore, by ensuring functional school environments through consistent hygiene supplies, it strengthens SDG 4 (Quality Education) in underserved rural regions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "offering actionable insights supporting more sustainable and locally adapted water scarcity solutions."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "This section provides relevant literature insights and material comparisons. The cited cost is supported by the provided source.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "construction costs of approximately 60,000 Philippine pesos noted in a local household study [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The total cost of constructing the rooftop rainwater harvesting system was approximately \u20b160,000."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The justification for the study is firmly based on the 73.6% backlog statistic from Source 3.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "There is a critical need for school-specific RRWH analysis because rural regions often face extreme municipal supply backlogs.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "For instance, in the Winnie Madikizela Mandela Local Municipality, backlogs reach 73.6%, necessitating autonomous water resource generation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Winnie Madikizela Mandela Local Municipality (WMMLM) of Nomlacu currently has 73.6% municipal water supply backlog"
+            },
+            {
+              "block": "2.4",
+              "claim": "Schools require consistent water volumes to maintain hygiene standards during prolonged dry periods, making localized supply-side evaluation essential for institutional resilience.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Water quality differences between roof materials, specifically pH and metal leaching, are correctly extracted from Source 3.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Roof material significantly affects harvested water quality; zinc metal roofs often exhibit higher concentrations of zinc and aluminum compared to tiled alternatives [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Aluminium, Colour, and Zinc concentrations present higher values on zinc metal roof compared to tiled roofing material."
+            },
+            {
+              "block": "2.6",
+              "claim": "Additionally, zinc roofs produce lower pH levels (6.27\u20137.19) than concrete tiled roofs (7.05\u20137.39).",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Results also showed higher pH levels on tiled roofs (7.05 \u2013 7.39) compared to zinc roofs (6.27 \u2013 7.19)"
+            },
+            {
+              "block": "2.6",
+              "claim": "While these materials meet many standards, bacterial contamination such as E.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The most significant and immediate threat to health that roof collected water poses is bacterial contamination."
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "The methodological review correctly identifies the use of QGIS and ERA5-Land as modern planning tools cited in the literature.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Modern RRWH planning utilizes QGIS for catchment area determination and ERA5-Land precipitation data for daily-scale intensity metrics [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "catchment areas were obtained through QGIS to determine size and materials of the roof types."
+            },
+            {
+              "block": "2.8",
+              "claim": "Governing laws of hydrology state that the annual harvestable volume is proportional to the catchment area and the runoff coefficient.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.8",
+              "claim": "These methods allow researchers to characterize seasonality and temporal continuity, which are vital for determining storage capacity and ensuring the system buffers against hydro-meteorological extremes.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for mitigating flood peaks or buffering dry spells."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The model architecture correctly describes a linear supply-side function. The diagram accurately represents the logic flow of a harvesting system.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "This mini project employs a decentralized supply-side architecture where the annual harvestable volume is modeled as a function of the horizontal catchment area, local precipitation depth, and a dimensionless runoff coefficient.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            },
+            {
+              "block": "3.2",
+              "claim": "vAnnual = area \u00d7 precip \u00d7 cRunoff",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "Safety constraints regarding biological risks and chlorination are accurately cited from the South African study.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "Maintenance includes cleaning and disinfecting with chlorine tablets to mitigate bacterial contamination risks [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "it is important to regularly clean the system, use disinfection solutions like chlorine tablets and boiling water before consumption."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The arithmetic in the illustrative model is correct. The logic appropriately applies a safety factor to the dry-period demand.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Annual Harvest Volume: vAnnual = area \u00d7 precip \u00d7 cRunoff = 200 \u00d7 1.2 \u00d7 0.85 = 204 m\u00b3.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "Inputs: School roof catchment area = 200 m\u00b2; Annual precipitation precip = 1.2 m; Runoff coefficient for GI sheets cRunoff = 0.85; Duration of dry period dDays = 60 day; Daily school water demand uDemand = 0.5 m\u00b3/day.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "The worked example summarizes the results of the model operation section accurately without introducing contradictions.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "Applying the mass balance approach to a school with 200 m\u00b2 of GI sheet roofing (C=0.85) and 1.2 m of annual precipitation yields an annual volume of 204 m\u00b3.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "The performance analysis correctly links reliability to storage capacity and catchment efficiency.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "The sensitivity analysis confirms that increasing storage capacity directly improves reliability during prolonged dry spells.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the physical components of a rainwater harvesting system and the function of the runoff coefficient as described in standard hydrologic literature.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The system comprises three critical components: the collection surface (GI sheet roofing), the conveyance network (gutters and downpipes), and the storage tank.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "The runoff coefficient accounts for evaporative losses and surface wetting [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            },
+            {
+              "block": "3.5",
+              "claim": "The runoff coefficient accounts for evaporative losses and surface wetting [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Capture efficiency is applied to account for system-level losses."
+            },
+            {
+              "block": "3.5",
+              "claim": "The runoff coefficient accounts for evaporative losses and surface wetting [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Capture efficiency is applied to account for system-level losses."
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "The mass balance approach and the role of storage in bridging dry-period deficits are accurately supported by the cited hydrological frameworks and case studies.",
+          "claims": [
+            {
+              "block": "3.7",
+              "claim": "A mass balance approach defines the interactions between stochastic rainfall supply and constant school demand.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.7",
+              "claim": "The storage capacity must bridge the deficit during dry periods where cumulative demand exceeds direct precipitation inflow [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            },
+            {
+              "block": "3.7",
+              "claim": "The storage capacity must bridge the deficit during dry periods where cumulative demand exceeds direct precipitation inflow [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for mitigating flood peaks or buffering dry spells."
+            },
+            {
+              "block": "3.7",
+              "claim": "The storage capacity must bridge the deficit during dry periods where cumulative demand exceeds direct precipitation inflow [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for... buffering dry spells."
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "The implementation sequence correctly links catchment quantification and precipitation analysis to system sizing for continuity, as established in the provided sources.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Implementation begins with quantifying roof area and analyzing historical precipitation datasets.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.9",
+              "claim": "Sizing the cistern requires determining the dry period duration and daily consumption rates to ensure system continuity throughout the school calendar [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            },
+            {
+              "block": "3.9",
+              "claim": "Sizing the cistern requires determining the dry period duration and daily consumption rates to ensure system continuity throughout the school calendar [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Hydrological data was obtained from the Weather SA to facilitate the calculation of the quantity of rainwater that can be harvested per household."
+            },
+            {
+              "block": "3.9",
+              "claim": "Implementation begins with quantifying roof area and analyzing historical precipitation datasets.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Hydrological data was obtained from the Weather SA to facilitate the calculation... catchment areas were obtained through QGIS to determine size"
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "The section accurately reflects the benefits and constraints (erosion control and bacterial risks) identified in the rural development case studies.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "Harvesting provides reliable water access and aids erosion control [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The system offers convenient water access while contributing to environmental benefits, such as erosion control and stormwater management."
+            },
+            {
+              "block": "4.11",
+              "claim": "Harvesting provides reliable water access and aids erosion control [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The study showed that RRWH can meet the annual demand of rainwater ... and at worst case scenario can alleviate the pr"
+            },
+            {
+              "block": "4.11",
+              "claim": "Limitations include reliance on maintenance, such as regular disinfection, to mitigate the identified bacterial risks.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.11",
+              "claim": "Future validation must incorporate long-term field testing of the local water quality and demand patterns.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.11",
+              "claim": "Harvesting provides reliable water access and aids erosion control [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The system offers convenient water access while contributing to environmental benefits, such as erosion control"
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes findings and limitations, correctly aligning with the established evidence and research objectives.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Zinc metal roofing offers efficient runoff but can result in higher concentrations of zinc compared to tiled alternatives [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Although within limits, Aluminium, Colour, and Zinc concentrations present higher values on zinc metal roof compared to tiled roofing material."
+            },
+            {
+              "block": "5.2",
+              "claim": "RRWH serves as an adaptation measure for mitigating hydro-meteorological hazards and supporting sustainable development goals, particularly in regions where decentralized water solutions are required [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This makes RRWH systems as a viable water resource, an option for alleviating water scarcity."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Design and Evaluation of a Rooftop Rainwater Harvesting System for Rural Household Use",
+          "authors": [
+            "Mabbin",
+            "Reyes"
+          ],
+          "year": 2025,
+          "doi": "10.69569/jip.2025.533",
+          "url": "https://doi.org/10.69569/jip.2025.533",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Water scarcity in rural Philippine communities often undermines household and irrigation needs, yet empirical assessments of rooftop rainwater harvesting system (RWHS) performance under actual rural conditions remain scarce. This study aimed to design, construct, and evaluate a rooftop rainwater harvesting system (RWHS) for a rural household in Cabuluan, Villaverde, Nueva Vizcaya. It examined the volume of actual rainwater collected from January to May 2022 and evaluated the system\u2019s cost-effectiveness in meeting domestic and irrigation demands. Results revealed that a total rainfall volume of 69.53 m\u00b3 could be harvested annually by the household, with a roof area of 36.25 m\u00b2 and a roof slope of 12.33\u00b0, made of corrugated GI sheet roofing. Average rainfall amounts were based on 20-year rainfall data (1999\u20132018) obtained from the NVSU-PAGASA agrometeorological station 21.1 km from the study site. A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand. From January to May 2022, the system collected 0.81 m\u00b3, 2.19 m\u00b3, 0.66 m\u00b3, 0.69 m\u00b3, and 0.82 m\u00b3, respectively. These values excluded overflows from the storage system and rainwater during rainfall events. Variations in collected rainwater volumes and historical rainfall data were attributed to spatial differences in rainfall distribution. The findings indicated that the RWHS is a reliable water supply option for domestic and irrigation use at the household level. The total cost of constructing the rooftop rainwater harvesting system was approximately \u20b160,000. The system offers convenient water access while contributing to environmental benefits, such as erosion control and stormwater management. By presenting actual collection data alongside long-term climatic records, this study fills a critical gap in RWHS performance evaluation under real-world rural household conditions, offering actionable insights supporting more sustainable and locally adapted water scarcity solutions.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Towards a global assessment of rooftop rainwater harvesting for hydro-meteorological hazard mitigation",
+          "authors": [
+            "Chen",
+            "Reimuth",
+            "Zhu"
+          ],
+          "year": 2026,
+          "doi": "10.5194/egusphere-egu26-18553",
+          "url": "https://doi.org/10.5194/egusphere-egu26-18553",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Urban areas worldwide are increasingly exposed to hydro-meteorological extremes, including intense rainfall events and prolonged dry periods, which exacerbate flood hazards and water scarcity. Rooftop rainwater harvesting is widely discussed as a decentralised adaptation option that may contribute both to urban water supply and to the mitigation of hydrological extremes. However, existing assessments are largely limited to local case studies, and a consistent global-scale framework that links rooftop harvesting potential to hydro-meteorological hazard characteristics is still missing.In this contribution, we present a global assessment framework to quantify the potential of rooftop rainwater harvesting using high-resolution building footprint data in combination with reanalysis-based precipitation datasets. The approach integrates detailed global building roof areas (LoD1) with ERA5-Land precipitation data for the period 2014\u20132024. Mean monthly precipitation climatologies are used to estimate long-term average harvestable water volumes, while daily precipitation data are considered to characterise precipitation intensity, seasonality, and temporal continuity relevant for flood and drought mitigation. Capture efficiency is applied to account for system-level losses.By explicitly combining multiple precipitation timescales, the proposed framework enables a differentiated interpretation of rooftop rainwater harvesting potential under varying hydro-climatic regimes. While monthly precipitation provides a basis for estimating average water supply contributions, daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for mitigating flood peaks or buffering dry spells. The study aims to provide a globally consistent, spatially explicit basis for evaluating rooftop rainwater harvesting as a complementary measure for increasing urban resilience to hydro-meteorological hazards.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Assessing the feasibility and effectiveness of rooftop rainwater harvesting in Winnie Mandela Madikizela Local Municipality",
+          "authors": [
+            "",
+            "Nakin"
+          ],
+          "year": 2023,
+          "doi": "10.51415/10321/4883",
+          "url": "https://doi.org/10.51415/10321/4883",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "South Africa's primary source of water is surface water. The potability of this water is doubtful especially in rural areas. Evaluation of rainwater quality from various roof materials is crucial. Additionally, there is a need to evaluate the quantity and the economic viability of Rooftop Rainwater Harvesting (RRWH). Winnie Madikizela Mandela Local Municipality (WMMLM) of Nomlacu currently has 73.6% municipal water supply backlog. With the current challenges, it is important not only to explore ways to save water but also to generate own sources of water. This makes RRWH systems as a viable water resource, an option for alleviating water scarcity. The study aims to assess the feasibility and effectiveness of RRWH for domestic use in WMMLM. The target is to determine the potential of rainwater harvesting as a potable water supply and conservation alternative. Hydrological data was obtained from the Weather SA to facilitate the calculation of the quantity of rainwater that can be harvested per household. Moreover, catchment areas were obtained through QGIS to determine size and materials of the roof types. Thus, to analyse the impact of roof materials on water quality for human consumption and irrigation. According to the results obtained in this study, Turbidity and E. coli produced noncompliant results of (0.8 \u2013 2.8 NTU) and (0 - >2420 MPN /100mL) respectively. Although within limits, Aluminium, Colour, and Zinc concentrations present higher values on zinc metal roof compared to tiled roofing material. This is due to the high radiation and good heat conducting capacity of the metal. Results also showed higher pH levels on tiled roofs (7.05 \u2013 7.39) compared to zinc roofs (6.27 \u2013 7.19), which is in line with the nature of concrete. The most significant and immediate threat to health that roof collected water poses is bacterial contamination. Therefore, it is important to regularly clean the system, use disinfection solutions like chlorine tablets and boiling water before consumption. Overall, Nomlacu area receives relatively high amounts of rainfall which is greater than country\u2019s annual rainfall. The study showed that RRWH can meet the annual demand of rainwater and have an overflow of roughly 7211L/year which is equivalent to an approximate potential annual harvest of 124% when utilized to its optimal potential and at worst case scenario can alleviate the pr",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "a644d021a35908d728217d28228ef7fdea00d3cc52eecfcf365211f9861331e5",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b01-rainwater-modern.docx",
+    "sha256": "810742a512ac648e584d7038efdc002087568149c1cceb30bd4af41bdd09d2aa",
+    "bookmarks": 12,
+    "links": 36
+  },
+  "b01-rainwater-classic": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "8": 91.4,
+      "9": 91.6,
+      "10": 98.3,
+      "11": 94.9,
+      "12": 90.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 96.11,
+        "band_coverage_pct": 40.85,
+        "largest_internal_gap_pt": 166.2
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 82.02,
+        "band_coverage_pct": 49.38,
+        "largest_internal_gap_pt": 33.3
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 92.84,
+        "band_coverage_pct": 23.15,
+        "largest_internal_gap_pt": 175.4
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 92.29,
+        "band_coverage_pct": 18.16,
+        "largest_internal_gap_pt": 212.7
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.4,
+        "band_coverage_pct": 38.51,
+        "largest_internal_gap_pt": 121.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 90.81,
+        "band_coverage_pct": 60.41,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 89.9,
+        "band_coverage_pct": 65.23,
+        "largest_internal_gap_pt": 38.9
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.44,
+        "band_coverage_pct": 51.99,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 91.63,
+        "band_coverage_pct": 67.23,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 98.25,
+        "band_coverage_pct": 71.48,
+        "largest_internal_gap_pt": 34.0
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 94.87,
+        "band_coverage_pct": 70.41,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 90.55,
+        "band_coverage_pct": 58.8,
+        "largest_internal_gap_pt": 34.7
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.9
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "7 calculations or worked formulas were recomputed; 13 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.9,
+          "status": "assessed",
+          "findings": [
+            "9 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.34,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 91.44,
+        "ordinary_body_avg_span_pct": 94.05,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 36.3,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Galvanized iron is coated with zinc, not aluminum. High aluminum concentrations are typically associated with aluminum roofing materials, not galvanized iron.",
+              "evidence": "Galvanized iron roofing offers efficient runoff but can result in higher concentrations of aluminum and zinc"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 9,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Global assessments now integrate high-resolution building footprints with reanalysis datasets like ERA5-Land to quantify large-scale harvestable potential [2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Zinc roofing releases zinc, but it is not a primary source of aluminum; aluminum concentrations are generally associated with aluminum sheeting or specific environmental deposits, not zinc roofing.",
+              "evidence": "Zinc metal roofing offers efficient runoff but can result in higher concentrations of aluminum and zinc compared to tiled alternatives"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 9,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "incorrect attribution",
+              "severity": "major",
+              "message": "Source 3 (Nakin) does not mention Philippine pesos or 60,000 currency units; it is a South African study. Correct citation to source 1 only.",
+              "evidence": "construction costs approximately 60,000 Philippine pesos for typical household scales [1, 3]"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 9,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Studies indicate that decentralized systems provide a reliable supply for domestic use, with construction costs approximately 60,000 Philippine pesos for typical household scales [1, 3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.0",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Source 1 and 2 do not explicitly state that storage optimization ensures non-potable supply sufficiency for schools. This is a local analysis conclusion, not a cited fact.",
+              "evidence": "provide sufficient volumes... provided the storage is optimized for seasonal variability [1, 2]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "incorrect fact",
+              "severity": "major",
+              "message": "This is a significant health assertion lacking a source. While Source 3 mentions bacterial contamination, it does not mandate specific disinfection protocols as a general requirement.",
+              "evidence": "Disinfection methods such as chlorination or boiling are essential to mitigate the risk of bacterial contamination from E. coli"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "incorrect attribution",
+              "severity": "major",
+              "message": "Source 1 and 2 are case-specific or methodology papers; they do not explicitly frame RRWH as an adaptation measure for 'municipal supply backlogs'. Only Source 3 addresses this context.",
+              "evidence": "[1, 2, 3]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Despite these challenges, RRWH remains a critical adaptation measure for mitigating hydro-meteorological hazards and supporting sustainable development goals in regions with high municipal supply backlogs [1, 2, 3]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract effectively summarizes the methodology, illustrative calculations, and project constraints, while maintaining consistency with the report objectives.",
+          "claims": [
+            {
+              "block": "0.2",
+              "claim": "Using a runoff coefficient of 0.85, the theoretical annual harvestable volume is 204 m\u00b3.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly introduces RRWH concepts and uses a verified Philippine case study to establish scale. The functional flow diagram is consistent with standard harvesting architectures.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "This mini project investigates Rooftop Rainwater Harvesting (RRWH) as a decentralized water solution for rural educational infrastructure.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Such systems capitalize on available rooftop surfaces, such as a 36.25 m\u00b2 roof in Nueva Vizcaya which yielded 69.53 m\u00b3 annually [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Results revealed that a total rainfall volume of 69.53 m\u00b3 could be harvested annually by the household, with a roof area of 36.25 m\u00b2"
+            },
+            {
+              "block": "1.2",
+              "claim": "Functional flow of a rooftop rainwater harvesting system for rural school use.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies hydrological principles and the importance of daily precipitation data for drought buffering as cited in the global assessment framework.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "The system operates on the principle of the hydrologic cycle's collection phase, utilizing catchment, conveyance, and storage components.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.4",
+              "claim": "Long-term climatologies and daily precipitation data are essential for assessing drought mitigation and buffering dry spells [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for mitigating flood peaks or buffering dry spells."
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "The hardware description and the 3 m\u00b3 storage capacity for rural households are accurately sourced from the Nueva Vizcaya study.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Primary hardware includes corrugated Galvanized Iron (GI) sheet roofing for catchments and specialized storage tanks.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.6",
+              "claim": "In rural household designs, a 3 m\u00b3 storage capacity is often determined using a supply-side approach to match seasonal rainfall [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "The application for non-potable needs in areas with high municipal backlogs is well-supported by the Winnie Madikizela Mandela Local Municipality study.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Harvested water provides a critical secondary resource for school-based sanitation, hygiene, and irrigation.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.8",
+              "claim": "In areas with high municipal backlogs, these systems generate autonomous water sources to alleviate critical scarcity for non-potable needs [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Winnie Madikizela Mandela Local Municipality (WMMLM) of Nomlacu currently has 73.6% municipal water supply backlog... RRWH systems as a viable water resource, an option for alleviating water scarcity."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "The alignment with SDGs 4 and 6 is a plausible academic framing supported by the source's focus on sustainable water scarcity solutions.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "RRWH directly supports SDG 6 (Clean Water and Sanitation) by improving local water access.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.10",
+              "claim": "Furthermore, by ensuring functional school environments through consistent hygiene supplies, it strengthens SDG 4 (Quality Education) in underserved rural regions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "offering actionable insights supporting more sustainable and locally adapted water scarcity solutions."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "This section provides relevant literature insights and material comparisons. The cited cost is supported by the provided source.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "construction costs of approximately 60,000 Philippine pesos noted in a local household study [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The total cost of constructing the rooftop rainwater harvesting system was approximately \u20b160,000."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The justification for the study is firmly based on the 73.6% backlog statistic from Source 3.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "There is a critical need for school-specific RRWH analysis because rural regions often face extreme municipal supply backlogs.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "For instance, in the Winnie Madikizela Mandela Local Municipality, backlogs reach 73.6%, necessitating autonomous water resource generation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Winnie Madikizela Mandela Local Municipality (WMMLM) of Nomlacu currently has 73.6% municipal water supply backlog"
+            },
+            {
+              "block": "2.4",
+              "claim": "Schools require consistent water volumes to maintain hygiene standards during prolonged dry periods, making localized supply-side evaluation essential for institutional resilience.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Water quality differences between roof materials, specifically pH and metal leaching, are correctly extracted from Source 3.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Roof material significantly affects harvested water quality; zinc metal roofs often exhibit higher concentrations of zinc and aluminum compared to tiled alternatives [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Aluminium, Colour, and Zinc concentrations present higher values on zinc metal roof compared to tiled roofing material."
+            },
+            {
+              "block": "2.6",
+              "claim": "Additionally, zinc roofs produce lower pH levels (6.27\u20137.19) than concrete tiled roofs (7.05\u20137.39).",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Results also showed higher pH levels on tiled roofs (7.05 \u2013 7.39) compared to zinc roofs (6.27 \u2013 7.19)"
+            },
+            {
+              "block": "2.6",
+              "claim": "While these materials meet many standards, bacterial contamination such as E.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The most significant and immediate threat to health that roof collected water poses is bacterial contamination."
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "The methodological review correctly identifies the use of QGIS and ERA5-Land as modern planning tools cited in the literature.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Modern RRWH planning utilizes QGIS for catchment area determination and ERA5-Land precipitation data for daily-scale intensity metrics [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "catchment areas were obtained through QGIS to determine size and materials of the roof types."
+            },
+            {
+              "block": "2.8",
+              "claim": "Governing laws of hydrology state that the annual harvestable volume is proportional to the catchment area and the runoff coefficient.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.8",
+              "claim": "These methods allow researchers to characterize seasonality and temporal continuity, which are vital for determining storage capacity and ensuring the system buffers against hydro-meteorological extremes.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for mitigating flood peaks or buffering dry spells."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The model architecture correctly describes a linear supply-side function. The diagram accurately represents the logic flow of a harvesting system.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "This mini project employs a decentralized supply-side architecture where the annual harvestable volume is modeled as a function of the horizontal catchment area, local precipitation depth, and a dimensionless runoff coefficient.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            },
+            {
+              "block": "3.2",
+              "claim": "vAnnual = area \u00d7 precip \u00d7 cRunoff",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "Safety constraints regarding biological risks and chlorination are accurately cited from the South African study.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "Maintenance includes cleaning and disinfecting with chlorine tablets to mitigate bacterial contamination risks [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "it is important to regularly clean the system, use disinfection solutions like chlorine tablets and boiling water before consumption."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The arithmetic in the illustrative model is correct. The logic appropriately applies a safety factor to the dry-period demand.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Annual Harvest Volume: vAnnual = area \u00d7 precip \u00d7 cRunoff = 200 \u00d7 1.2 \u00d7 0.85 = 204 m\u00b3.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "Inputs: School roof catchment area = 200 m\u00b2; Annual precipitation precip = 1.2 m; Runoff coefficient for GI sheets cRunoff = 0.85; Duration of dry period dDays = 60 day; Daily school water demand uDemand = 0.5 m\u00b3/day.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "The worked example summarizes the results of the model operation section accurately without introducing contradictions.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "Applying the mass balance approach to a school with 200 m\u00b2 of GI sheet roofing (C=0.85) and 1.2 m of annual precipitation yields an annual volume of 204 m\u00b3.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "The performance analysis correctly links reliability to storage capacity and catchment efficiency.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "The sensitivity analysis confirms that increasing storage capacity directly improves reliability during prolonged dry spells.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the physical components of a rainwater harvesting system and the function of the runoff coefficient as described in standard hydrologic literature.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The system comprises three critical components: the collection surface (GI sheet roofing), the conveyance network (gutters and downpipes), and the storage tank.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "The runoff coefficient accounts for evaporative losses and surface wetting [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            },
+            {
+              "block": "3.5",
+              "claim": "The runoff coefficient accounts for evaporative losses and surface wetting [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Capture efficiency is applied to account for system-level losses."
+            },
+            {
+              "block": "3.5",
+              "claim": "The runoff coefficient accounts for evaporative losses and surface wetting [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Capture efficiency is applied to account for system-level losses."
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "The mass balance approach and the role of storage in bridging dry-period deficits are accurately supported by the cited hydrological frameworks and case studies.",
+          "claims": [
+            {
+              "block": "3.7",
+              "claim": "A mass balance approach defines the interactions between stochastic rainfall supply and constant school demand.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.7",
+              "claim": "The storage capacity must bridge the deficit during dry periods where cumulative demand exceeds direct precipitation inflow [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            },
+            {
+              "block": "3.7",
+              "claim": "The storage capacity must bridge the deficit during dry periods where cumulative demand exceeds direct precipitation inflow [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for mitigating flood peaks or buffering dry spells."
+            },
+            {
+              "block": "3.7",
+              "claim": "The storage capacity must bridge the deficit during dry periods where cumulative demand exceeds direct precipitation inflow [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for... buffering dry spells."
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "The implementation sequence correctly links catchment quantification and precipitation analysis to system sizing for continuity, as established in the provided sources.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Implementation begins with quantifying roof area and analyzing historical precipitation datasets.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.9",
+              "claim": "Sizing the cistern requires determining the dry period duration and daily consumption rates to ensure system continuity throughout the school calendar [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            },
+            {
+              "block": "3.9",
+              "claim": "Sizing the cistern requires determining the dry period duration and daily consumption rates to ensure system continuity throughout the school calendar [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Hydrological data was obtained from the Weather SA to facilitate the calculation of the quantity of rainwater that can be harvested per household."
+            },
+            {
+              "block": "3.9",
+              "claim": "Implementation begins with quantifying roof area and analyzing historical precipitation datasets.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Hydrological data was obtained from the Weather SA to facilitate the calculation... catchment areas were obtained through QGIS to determine size"
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "The section accurately reflects the benefits and constraints (erosion control and bacterial risks) identified in the rural development case studies.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "Harvesting provides reliable water access and aids erosion control [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The system offers convenient water access while contributing to environmental benefits, such as erosion control and stormwater management."
+            },
+            {
+              "block": "4.11",
+              "claim": "Harvesting provides reliable water access and aids erosion control [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The study showed that RRWH can meet the annual demand of rainwater ... and at worst case scenario can alleviate the pr"
+            },
+            {
+              "block": "4.11",
+              "claim": "Limitations include reliance on maintenance, such as regular disinfection, to mitigate the identified bacterial risks.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.11",
+              "claim": "Future validation must incorporate long-term field testing of the local water quality and demand patterns.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.11",
+              "claim": "Harvesting provides reliable water access and aids erosion control [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The system offers convenient water access while contributing to environmental benefits, such as erosion control"
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes findings and limitations, correctly aligning with the established evidence and research objectives.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Zinc metal roofing offers efficient runoff but can result in higher concentrations of zinc compared to tiled alternatives [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Although within limits, Aluminium, Colour, and Zinc concentrations present higher values on zinc metal roof compared to tiled roofing material."
+            },
+            {
+              "block": "5.2",
+              "claim": "RRWH serves as an adaptation measure for mitigating hydro-meteorological hazards and supporting sustainable development goals, particularly in regions where decentralized water solutions are required [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This makes RRWH systems as a viable water resource, an option for alleviating water scarcity."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Design and Evaluation of a Rooftop Rainwater Harvesting System for Rural Household Use",
+          "authors": [
+            "Mabbin",
+            "Reyes"
+          ],
+          "year": 2025,
+          "doi": "10.69569/jip.2025.533",
+          "url": "https://doi.org/10.69569/jip.2025.533",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Water scarcity in rural Philippine communities often undermines household and irrigation needs, yet empirical assessments of rooftop rainwater harvesting system (RWHS) performance under actual rural conditions remain scarce. This study aimed to design, construct, and evaluate a rooftop rainwater harvesting system (RWHS) for a rural household in Cabuluan, Villaverde, Nueva Vizcaya. It examined the volume of actual rainwater collected from January to May 2022 and evaluated the system\u2019s cost-effectiveness in meeting domestic and irrigation demands. Results revealed that a total rainfall volume of 69.53 m\u00b3 could be harvested annually by the household, with a roof area of 36.25 m\u00b2 and a roof slope of 12.33\u00b0, made of corrugated GI sheet roofing. Average rainfall amounts were based on 20-year rainfall data (1999\u20132018) obtained from the NVSU-PAGASA agrometeorological station 21.1 km from the study site. A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand. From January to May 2022, the system collected 0.81 m\u00b3, 2.19 m\u00b3, 0.66 m\u00b3, 0.69 m\u00b3, and 0.82 m\u00b3, respectively. These values excluded overflows from the storage system and rainwater during rainfall events. Variations in collected rainwater volumes and historical rainfall data were attributed to spatial differences in rainfall distribution. The findings indicated that the RWHS is a reliable water supply option for domestic and irrigation use at the household level. The total cost of constructing the rooftop rainwater harvesting system was approximately \u20b160,000. The system offers convenient water access while contributing to environmental benefits, such as erosion control and stormwater management. By presenting actual collection data alongside long-term climatic records, this study fills a critical gap in RWHS performance evaluation under real-world rural household conditions, offering actionable insights supporting more sustainable and locally adapted water scarcity solutions.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Towards a global assessment of rooftop rainwater harvesting for hydro-meteorological hazard mitigation",
+          "authors": [
+            "Chen",
+            "Reimuth",
+            "Zhu"
+          ],
+          "year": 2026,
+          "doi": "10.5194/egusphere-egu26-18553",
+          "url": "https://doi.org/10.5194/egusphere-egu26-18553",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Urban areas worldwide are increasingly exposed to hydro-meteorological extremes, including intense rainfall events and prolonged dry periods, which exacerbate flood hazards and water scarcity. Rooftop rainwater harvesting is widely discussed as a decentralised adaptation option that may contribute both to urban water supply and to the mitigation of hydrological extremes. However, existing assessments are largely limited to local case studies, and a consistent global-scale framework that links rooftop harvesting potential to hydro-meteorological hazard characteristics is still missing.In this contribution, we present a global assessment framework to quantify the potential of rooftop rainwater harvesting using high-resolution building footprint data in combination with reanalysis-based precipitation datasets. The approach integrates detailed global building roof areas (LoD1) with ERA5-Land precipitation data for the period 2014\u20132024. Mean monthly precipitation climatologies are used to estimate long-term average harvestable water volumes, while daily precipitation data are considered to characterise precipitation intensity, seasonality, and temporal continuity relevant for flood and drought mitigation. Capture efficiency is applied to account for system-level losses.By explicitly combining multiple precipitation timescales, the proposed framework enables a differentiated interpretation of rooftop rainwater harvesting potential under varying hydro-climatic regimes. While monthly precipitation provides a basis for estimating average water supply contributions, daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for mitigating flood peaks or buffering dry spells. The study aims to provide a globally consistent, spatially explicit basis for evaluating rooftop rainwater harvesting as a complementary measure for increasing urban resilience to hydro-meteorological hazards.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Assessing the feasibility and effectiveness of rooftop rainwater harvesting in Winnie Mandela Madikizela Local Municipality",
+          "authors": [
+            "",
+            "Nakin"
+          ],
+          "year": 2023,
+          "doi": "10.51415/10321/4883",
+          "url": "https://doi.org/10.51415/10321/4883",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "South Africa's primary source of water is surface water. The potability of this water is doubtful especially in rural areas. Evaluation of rainwater quality from various roof materials is crucial. Additionally, there is a need to evaluate the quantity and the economic viability of Rooftop Rainwater Harvesting (RRWH). Winnie Madikizela Mandela Local Municipality (WMMLM) of Nomlacu currently has 73.6% municipal water supply backlog. With the current challenges, it is important not only to explore ways to save water but also to generate own sources of water. This makes RRWH systems as a viable water resource, an option for alleviating water scarcity. The study aims to assess the feasibility and effectiveness of RRWH for domestic use in WMMLM. The target is to determine the potential of rainwater harvesting as a potable water supply and conservation alternative. Hydrological data was obtained from the Weather SA to facilitate the calculation of the quantity of rainwater that can be harvested per household. Moreover, catchment areas were obtained through QGIS to determine size and materials of the roof types. Thus, to analyse the impact of roof materials on water quality for human consumption and irrigation. According to the results obtained in this study, Turbidity and E. coli produced noncompliant results of (0.8 \u2013 2.8 NTU) and (0 - >2420 MPN /100mL) respectively. Although within limits, Aluminium, Colour, and Zinc concentrations present higher values on zinc metal roof compared to tiled roofing material. This is due to the high radiation and good heat conducting capacity of the metal. Results also showed higher pH levels on tiled roofs (7.05 \u2013 7.39) compared to zinc roofs (6.27 \u2013 7.19), which is in line with the nature of concrete. The most significant and immediate threat to health that roof collected water poses is bacterial contamination. Therefore, it is important to regularly clean the system, use disinfection solutions like chlorine tablets and boiling water before consumption. Overall, Nomlacu area receives relatively high amounts of rainfall which is greater than country\u2019s annual rainfall. The study showed that RRWH can meet the annual demand of rainwater and have an overflow of roughly 7211L/year which is equivalent to an approximate potential annual harvest of 124% when utilized to its optimal potential and at worst case scenario can alleviate the pr",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "a644d021a35908d728217d28228ef7fdea00d3cc52eecfcf365211f9861331e5",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b01-rainwater-classic.docx",
+    "sha256": "de91f91a7bd4080ba3b8761b7c9210e1346f8822247878f4a5f2266aac6ef3f1",
+    "bookmarks": 12,
+    "links": 36
+  },
+  "b01-rainwater-original": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "8": 91.7,
+      "9": 92.8,
+      "10": 98.3,
+      "11": 93.5,
+      "12": 92.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 41.88,
+        "largest_internal_gap_pt": 144.4
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 80.68,
+        "band_coverage_pct": 49.24,
+        "largest_internal_gap_pt": 24.5
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 25.35,
+        "largest_internal_gap_pt": 191.6
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 51.52,
+        "band_coverage_pct": 14.3,
+        "largest_internal_gap_pt": 103.5
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.99,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 132.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 91.94,
+        "band_coverage_pct": 60.27,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 89.01,
+        "band_coverage_pct": 62.91,
+        "largest_internal_gap_pt": 10.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.67,
+        "band_coverage_pct": 51.85,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 92.82,
+        "band_coverage_pct": 67.1,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 98.32,
+        "band_coverage_pct": 72.03,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 93.54,
+        "band_coverage_pct": 70.27,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 92.12,
+        "band_coverage_pct": 58.68,
+        "largest_internal_gap_pt": 26.0
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.9
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "7 calculations or worked formulas were recomputed; 13 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.9,
+          "status": "assessed",
+          "findings": [
+            "9 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.34,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 91.67,
+        "ordinary_body_avg_span_pct": 94.09,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 27.5,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Galvanized iron is coated with zinc, not aluminum. High aluminum concentrations are typically associated with aluminum roofing materials, not galvanized iron.",
+              "evidence": "Galvanized iron roofing offers efficient runoff but can result in higher concentrations of aluminum and zinc"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 9,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Global assessments now integrate high-resolution building footprints with reanalysis datasets like ERA5-Land to quantify large-scale harvestable potential [2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Zinc roofing releases zinc, but it is not a primary source of aluminum; aluminum concentrations are generally associated with aluminum sheeting or specific environmental deposits, not zinc roofing.",
+              "evidence": "Zinc metal roofing offers efficient runoff but can result in higher concentrations of aluminum and zinc compared to tiled alternatives"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 9,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "incorrect attribution",
+              "severity": "major",
+              "message": "Source 3 (Nakin) does not mention Philippine pesos or 60,000 currency units; it is a South African study. Correct citation to source 1 only.",
+              "evidence": "construction costs approximately 60,000 Philippine pesos for typical household scales [1, 3]"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 9,
+              "section": "2.1 Literature survey",
+              "block": "2.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Studies indicate that decentralized systems provide a reliable supply for domestic use, with construction costs approximately 60,000 Philippine pesos for typical household scales [1, 3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.0",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Source 1 and 2 do not explicitly state that storage optimization ensures non-potable supply sufficiency for schools. This is a local analysis conclusion, not a cited fact.",
+              "evidence": "provide sufficient volumes... provided the storage is optimized for seasonal variability [1, 2]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "incorrect fact",
+              "severity": "major",
+              "message": "This is a significant health assertion lacking a source. While Source 3 mentions bacterial contamination, it does not mandate specific disinfection protocols as a general requirement.",
+              "evidence": "Disinfection methods such as chlorination or boiling are essential to mitigate the risk of bacterial contamination from E. coli"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "incorrect attribution",
+              "severity": "major",
+              "message": "Source 1 and 2 are case-specific or methodology papers; they do not explicitly frame RRWH as an adaptation measure for 'municipal supply backlogs'. Only Source 3 addresses this context.",
+              "evidence": "[1, 2, 3]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Despite these challenges, RRWH remains a critical adaptation measure for mitigating hydro-meteorological hazards and supporting sustainable development goals in regions with high municipal supply backlogs [1, 2, 3]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract effectively summarizes the methodology, illustrative calculations, and project constraints, while maintaining consistency with the report objectives.",
+          "claims": [
+            {
+              "block": "0.2",
+              "claim": "Using a runoff coefficient of 0.85, the theoretical annual harvestable volume is 204 m\u00b3.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly introduces RRWH concepts and uses a verified Philippine case study to establish scale. The functional flow diagram is consistent with standard harvesting architectures.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "This mini project investigates Rooftop Rainwater Harvesting (RRWH) as a decentralized water solution for rural educational infrastructure.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Such systems capitalize on available rooftop surfaces, such as a 36.25 m\u00b2 roof in Nueva Vizcaya which yielded 69.53 m\u00b3 annually [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Results revealed that a total rainfall volume of 69.53 m\u00b3 could be harvested annually by the household, with a roof area of 36.25 m\u00b2"
+            },
+            {
+              "block": "1.2",
+              "claim": "Functional flow of a rooftop rainwater harvesting system for rural school use.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies hydrological principles and the importance of daily precipitation data for drought buffering as cited in the global assessment framework.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "The system operates on the principle of the hydrologic cycle's collection phase, utilizing catchment, conveyance, and storage components.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.4",
+              "claim": "Long-term climatologies and daily precipitation data are essential for assessing drought mitigation and buffering dry spells [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for mitigating flood peaks or buffering dry spells."
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "The hardware description and the 3 m\u00b3 storage capacity for rural households are accurately sourced from the Nueva Vizcaya study.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Primary hardware includes corrugated Galvanized Iron (GI) sheet roofing for catchments and specialized storage tanks.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.6",
+              "claim": "In rural household designs, a 3 m\u00b3 storage capacity is often determined using a supply-side approach to match seasonal rainfall [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "The application for non-potable needs in areas with high municipal backlogs is well-supported by the Winnie Madikizela Mandela Local Municipality study.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Harvested water provides a critical secondary resource for school-based sanitation, hygiene, and irrigation.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.8",
+              "claim": "In areas with high municipal backlogs, these systems generate autonomous water sources to alleviate critical scarcity for non-potable needs [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Winnie Madikizela Mandela Local Municipality (WMMLM) of Nomlacu currently has 73.6% municipal water supply backlog... RRWH systems as a viable water resource, an option for alleviating water scarcity."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "The alignment with SDGs 4 and 6 is a plausible academic framing supported by the source's focus on sustainable water scarcity solutions.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "RRWH directly supports SDG 6 (Clean Water and Sanitation) by improving local water access.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.10",
+              "claim": "Furthermore, by ensuring functional school environments through consistent hygiene supplies, it strengthens SDG 4 (Quality Education) in underserved rural regions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "offering actionable insights supporting more sustainable and locally adapted water scarcity solutions."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "This section provides relevant literature insights and material comparisons. The cited cost is supported by the provided source.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "construction costs of approximately 60,000 Philippine pesos noted in a local household study [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The total cost of constructing the rooftop rainwater harvesting system was approximately \u20b160,000."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The justification for the study is firmly based on the 73.6% backlog statistic from Source 3.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "There is a critical need for school-specific RRWH analysis because rural regions often face extreme municipal supply backlogs.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "For instance, in the Winnie Madikizela Mandela Local Municipality, backlogs reach 73.6%, necessitating autonomous water resource generation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Winnie Madikizela Mandela Local Municipality (WMMLM) of Nomlacu currently has 73.6% municipal water supply backlog"
+            },
+            {
+              "block": "2.4",
+              "claim": "Schools require consistent water volumes to maintain hygiene standards during prolonged dry periods, making localized supply-side evaluation essential for institutional resilience.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Water quality differences between roof materials, specifically pH and metal leaching, are correctly extracted from Source 3.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Roof material significantly affects harvested water quality; zinc metal roofs often exhibit higher concentrations of zinc and aluminum compared to tiled alternatives [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Aluminium, Colour, and Zinc concentrations present higher values on zinc metal roof compared to tiled roofing material."
+            },
+            {
+              "block": "2.6",
+              "claim": "Additionally, zinc roofs produce lower pH levels (6.27\u20137.19) than concrete tiled roofs (7.05\u20137.39).",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Results also showed higher pH levels on tiled roofs (7.05 \u2013 7.39) compared to zinc roofs (6.27 \u2013 7.19)"
+            },
+            {
+              "block": "2.6",
+              "claim": "While these materials meet many standards, bacterial contamination such as E.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The most significant and immediate threat to health that roof collected water poses is bacterial contamination."
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "The methodological review correctly identifies the use of QGIS and ERA5-Land as modern planning tools cited in the literature.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Modern RRWH planning utilizes QGIS for catchment area determination and ERA5-Land precipitation data for daily-scale intensity metrics [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "catchment areas were obtained through QGIS to determine size and materials of the roof types."
+            },
+            {
+              "block": "2.8",
+              "claim": "Governing laws of hydrology state that the annual harvestable volume is proportional to the catchment area and the runoff coefficient.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.8",
+              "claim": "These methods allow researchers to characterize seasonality and temporal continuity, which are vital for determining storage capacity and ensuring the system buffers against hydro-meteorological extremes.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for mitigating flood peaks or buffering dry spells."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The model architecture correctly describes a linear supply-side function. The diagram accurately represents the logic flow of a harvesting system.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "This mini project employs a decentralized supply-side architecture where the annual harvestable volume is modeled as a function of the horizontal catchment area, local precipitation depth, and a dimensionless runoff coefficient.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            },
+            {
+              "block": "3.2",
+              "claim": "vAnnual = area \u00d7 precip \u00d7 cRunoff",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "Safety constraints regarding biological risks and chlorination are accurately cited from the South African study.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "Maintenance includes cleaning and disinfecting with chlorine tablets to mitigate bacterial contamination risks [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "it is important to regularly clean the system, use disinfection solutions like chlorine tablets and boiling water before consumption."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The arithmetic in the illustrative model is correct. The logic appropriately applies a safety factor to the dry-period demand.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Annual Harvest Volume: vAnnual = area \u00d7 precip \u00d7 cRunoff = 200 \u00d7 1.2 \u00d7 0.85 = 204 m\u00b3.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "Inputs: School roof catchment area = 200 m\u00b2; Annual precipitation precip = 1.2 m; Runoff coefficient for GI sheets cRunoff = 0.85; Duration of dry period dDays = 60 day; Daily school water demand uDemand = 0.5 m\u00b3/day.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "The worked example summarizes the results of the model operation section accurately without introducing contradictions.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "Applying the mass balance approach to a school with 200 m\u00b2 of GI sheet roofing (C=0.85) and 1.2 m of annual precipitation yields an annual volume of 204 m\u00b3.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "The performance analysis correctly links reliability to storage capacity and catchment efficiency.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "The sensitivity analysis confirms that increasing storage capacity directly improves reliability during prolonged dry spells.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the physical components of a rainwater harvesting system and the function of the runoff coefficient as described in standard hydrologic literature.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The system comprises three critical components: the collection surface (GI sheet roofing), the conveyance network (gutters and downpipes), and the storage tank.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.5",
+              "claim": "The runoff coefficient accounts for evaporative losses and surface wetting [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            },
+            {
+              "block": "3.5",
+              "claim": "The runoff coefficient accounts for evaporative losses and surface wetting [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Capture efficiency is applied to account for system-level losses."
+            },
+            {
+              "block": "3.5",
+              "claim": "The runoff coefficient accounts for evaporative losses and surface wetting [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Capture efficiency is applied to account for system-level losses."
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "The mass balance approach and the role of storage in bridging dry-period deficits are accurately supported by the cited hydrological frameworks and case studies.",
+          "claims": [
+            {
+              "block": "3.7",
+              "claim": "A mass balance approach defines the interactions between stochastic rainfall supply and constant school demand.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.7",
+              "claim": "The storage capacity must bridge the deficit during dry periods where cumulative demand exceeds direct precipitation inflow [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            },
+            {
+              "block": "3.7",
+              "claim": "The storage capacity must bridge the deficit during dry periods where cumulative demand exceeds direct precipitation inflow [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for mitigating flood peaks or buffering dry spells."
+            },
+            {
+              "block": "3.7",
+              "claim": "The storage capacity must bridge the deficit during dry periods where cumulative demand exceeds direct precipitation inflow [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for... buffering dry spells."
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "The implementation sequence correctly links catchment quantification and precipitation analysis to system sizing for continuity, as established in the provided sources.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Implementation begins with quantifying roof area and analyzing historical precipitation datasets.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.9",
+              "claim": "Sizing the cistern requires determining the dry period duration and daily consumption rates to ensure system continuity throughout the school calendar [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand."
+            },
+            {
+              "block": "3.9",
+              "claim": "Sizing the cistern requires determining the dry period duration and daily consumption rates to ensure system continuity throughout the school calendar [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Hydrological data was obtained from the Weather SA to facilitate the calculation of the quantity of rainwater that can be harvested per household."
+            },
+            {
+              "block": "3.9",
+              "claim": "Implementation begins with quantifying roof area and analyzing historical precipitation datasets.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Hydrological data was obtained from the Weather SA to facilitate the calculation... catchment areas were obtained through QGIS to determine size"
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "The section accurately reflects the benefits and constraints (erosion control and bacterial risks) identified in the rural development case studies.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "Harvesting provides reliable water access and aids erosion control [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The system offers convenient water access while contributing to environmental benefits, such as erosion control and stormwater management."
+            },
+            {
+              "block": "4.11",
+              "claim": "Harvesting provides reliable water access and aids erosion control [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The study showed that RRWH can meet the annual demand of rainwater ... and at worst case scenario can alleviate the pr"
+            },
+            {
+              "block": "4.11",
+              "claim": "Limitations include reliance on maintenance, such as regular disinfection, to mitigate the identified bacterial risks.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.11",
+              "claim": "Future validation must incorporate long-term field testing of the local water quality and demand patterns.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.11",
+              "claim": "Harvesting provides reliable water access and aids erosion control [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The system offers convenient water access while contributing to environmental benefits, such as erosion control"
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes findings and limitations, correctly aligning with the established evidence and research objectives.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Zinc metal roofing offers efficient runoff but can result in higher concentrations of zinc compared to tiled alternatives [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Although within limits, Aluminium, Colour, and Zinc concentrations present higher values on zinc metal roof compared to tiled roofing material."
+            },
+            {
+              "block": "5.2",
+              "claim": "RRWH serves as an adaptation measure for mitigating hydro-meteorological hazards and supporting sustainable development goals, particularly in regions where decentralized water solutions are required [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This makes RRWH systems as a viable water resource, an option for alleviating water scarcity."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Design and Evaluation of a Rooftop Rainwater Harvesting System for Rural Household Use",
+          "authors": [
+            "Mabbin",
+            "Reyes"
+          ],
+          "year": 2025,
+          "doi": "10.69569/jip.2025.533",
+          "url": "https://doi.org/10.69569/jip.2025.533",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Water scarcity in rural Philippine communities often undermines household and irrigation needs, yet empirical assessments of rooftop rainwater harvesting system (RWHS) performance under actual rural conditions remain scarce. This study aimed to design, construct, and evaluate a rooftop rainwater harvesting system (RWHS) for a rural household in Cabuluan, Villaverde, Nueva Vizcaya. It examined the volume of actual rainwater collected from January to May 2022 and evaluated the system\u2019s cost-effectiveness in meeting domestic and irrigation demands. Results revealed that a total rainfall volume of 69.53 m\u00b3 could be harvested annually by the household, with a roof area of 36.25 m\u00b2 and a roof slope of 12.33\u00b0, made of corrugated GI sheet roofing. Average rainfall amounts were based on 20-year rainfall data (1999\u20132018) obtained from the NVSU-PAGASA agrometeorological station 21.1 km from the study site. A storage requirement of 3 m\u00b3 was determined using the supply-side approach, which considers both rainfall patterns and household water demand. From January to May 2022, the system collected 0.81 m\u00b3, 2.19 m\u00b3, 0.66 m\u00b3, 0.69 m\u00b3, and 0.82 m\u00b3, respectively. These values excluded overflows from the storage system and rainwater during rainfall events. Variations in collected rainwater volumes and historical rainfall data were attributed to spatial differences in rainfall distribution. The findings indicated that the RWHS is a reliable water supply option for domestic and irrigation use at the household level. The total cost of constructing the rooftop rainwater harvesting system was approximately \u20b160,000. The system offers convenient water access while contributing to environmental benefits, such as erosion control and stormwater management. By presenting actual collection data alongside long-term climatic records, this study fills a critical gap in RWHS performance evaluation under real-world rural household conditions, offering actionable insights supporting more sustainable and locally adapted water scarcity solutions.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Towards a global assessment of rooftop rainwater harvesting for hydro-meteorological hazard mitigation",
+          "authors": [
+            "Chen",
+            "Reimuth",
+            "Zhu"
+          ],
+          "year": 2026,
+          "doi": "10.5194/egusphere-egu26-18553",
+          "url": "https://doi.org/10.5194/egusphere-egu26-18553",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Urban areas worldwide are increasingly exposed to hydro-meteorological extremes, including intense rainfall events and prolonged dry periods, which exacerbate flood hazards and water scarcity. Rooftop rainwater harvesting is widely discussed as a decentralised adaptation option that may contribute both to urban water supply and to the mitigation of hydrological extremes. However, existing assessments are largely limited to local case studies, and a consistent global-scale framework that links rooftop harvesting potential to hydro-meteorological hazard characteristics is still missing.In this contribution, we present a global assessment framework to quantify the potential of rooftop rainwater harvesting using high-resolution building footprint data in combination with reanalysis-based precipitation datasets. The approach integrates detailed global building roof areas (LoD1) with ERA5-Land precipitation data for the period 2014\u20132024. Mean monthly precipitation climatologies are used to estimate long-term average harvestable water volumes, while daily precipitation data are considered to characterise precipitation intensity, seasonality, and temporal continuity relevant for flood and drought mitigation. Capture efficiency is applied to account for system-level losses.By explicitly combining multiple precipitation timescales, the proposed framework enables a differentiated interpretation of rooftop rainwater harvesting potential under varying hydro-climatic regimes. While monthly precipitation provides a basis for estimating average water supply contributions, daily-scale metrics enable the assessment of conditions under which rooftop harvesting may be relevant for mitigating flood peaks or buffering dry spells. The study aims to provide a globally consistent, spatially explicit basis for evaluating rooftop rainwater harvesting as a complementary measure for increasing urban resilience to hydro-meteorological hazards.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Assessing the feasibility and effectiveness of rooftop rainwater harvesting in Winnie Mandela Madikizela Local Municipality",
+          "authors": [
+            "",
+            "Nakin"
+          ],
+          "year": 2023,
+          "doi": "10.51415/10321/4883",
+          "url": "https://doi.org/10.51415/10321/4883",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "South Africa's primary source of water is surface water. The potability of this water is doubtful especially in rural areas. Evaluation of rainwater quality from various roof materials is crucial. Additionally, there is a need to evaluate the quantity and the economic viability of Rooftop Rainwater Harvesting (RRWH). Winnie Madikizela Mandela Local Municipality (WMMLM) of Nomlacu currently has 73.6% municipal water supply backlog. With the current challenges, it is important not only to explore ways to save water but also to generate own sources of water. This makes RRWH systems as a viable water resource, an option for alleviating water scarcity. The study aims to assess the feasibility and effectiveness of RRWH for domestic use in WMMLM. The target is to determine the potential of rainwater harvesting as a potable water supply and conservation alternative. Hydrological data was obtained from the Weather SA to facilitate the calculation of the quantity of rainwater that can be harvested per household. Moreover, catchment areas were obtained through QGIS to determine size and materials of the roof types. Thus, to analyse the impact of roof materials on water quality for human consumption and irrigation. According to the results obtained in this study, Turbidity and E. coli produced noncompliant results of (0.8 \u2013 2.8 NTU) and (0 - >2420 MPN /100mL) respectively. Although within limits, Aluminium, Colour, and Zinc concentrations present higher values on zinc metal roof compared to tiled roofing material. This is due to the high radiation and good heat conducting capacity of the metal. Results also showed higher pH levels on tiled roofs (7.05 \u2013 7.39) compared to zinc roofs (6.27 \u2013 7.19), which is in line with the nature of concrete. The most significant and immediate threat to health that roof collected water poses is bacterial contamination. Therefore, it is important to regularly clean the system, use disinfection solutions like chlorine tablets and boiling water before consumption. Overall, Nomlacu area receives relatively high amounts of rainfall which is greater than country\u2019s annual rainfall. The study showed that RRWH can meet the annual demand of rainwater and have an overflow of roughly 7211L/year which is equivalent to an approximate potential annual harvest of 124% when utilized to its optimal potential and at worst case scenario can alleviate the pr",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "a644d021a35908d728217d28228ef7fdea00d3cc52eecfcf365211f9861331e5",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b01-rainwater-original.docx",
+    "sha256": "9c6859fef1d519df94524c54c1c3912791ace257cd393f5b9abe1827ce2d6b59",
+    "bookmarks": 12,
+    "links": 36
+  }
+}

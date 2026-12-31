@@ -1,0 +1,9 @@
+MISSING [(Decimal('2.5'), '%')]
+[Operation and Analysis (part 1 of 1)] [(Decimal('2.5'), '%')] :: ["p", "Principal parts comprise rotor blades, a mechanical drivetrain, an electrical generator, and structural supports [1]. Small-scale physical models tested in water flumes validate CMERG angular velocity variations of plus or minus 2.5% during tests."]
+
+MISSING [(Decimal('2.5'), '%')]
+[Operation and Analysis (part 1 of 1)] [(Decimal('2.5'), '%')] :: ["p", "This mini project treats educational assumptions as illustrative, distinguishing them from empirical measurements [1]. Under steady-state conditions, water flume tests show that angular velocity exhibits minor fluctuations of plus or minus 2.5% around the nominal operating setpoint."]
+
+MISSING [(Decimal('0.5'), 'm')]
+[Introduction (part 1 of 1)] [(Decimal('0.5'), 'm')] :: ["p", "Tidal stream configurations include horizontal-axis and vertical-axis rotors connected to nacelles, gearboxes, and generators [1]. For instance, a 0.5 m diameter model tested in water flumes demonstrates stable angular velocity."]
+

@@ -1,0 +1,3 @@
+{
+  "h03-green-revolution": "HTTP 503: {\"detail\": \"Independent academic review is incomplete. Your work is saved; retry to continue. s5.0: citation review missing for block 5.2: 1, 3, 4 Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"Independent academic review is incomplete. Your work is saved; retry to continue. s5.0: citation review missing for block 5.2: 1, 3, 4\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"d600f1096232\"}}"
+}

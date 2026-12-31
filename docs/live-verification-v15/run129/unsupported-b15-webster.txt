@@ -1,0 +1,3 @@
+MISSING [(Decimal('18.78'), 's')]
+[abstract] [(Decimal('18.78'), 's')] :: ["p", "Applying this methodology to an illustrative scenario with a total lost time of ten seconds and critical flow ratios of 0.30 and 0.5 yielded a calculated optimum cycle length of 44.44 seconds. The corresponding total effective green time resulted in 34.44 seconds, distributed into phase one green time of 18.78 seconds and phase two green time of 15.657 seconds."]
+

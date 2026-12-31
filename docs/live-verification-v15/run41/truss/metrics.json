@@ -1,0 +1,2457 @@
+{
+  "truss-modern": {
+    "ok": true,
+    "pages": 17,
+    "warnings": [],
+    "fill": {
+      "9": 87.7,
+      "10": 91.4,
+      "11": 94.6,
+      "12": 92.0,
+      "13": 94.1,
+      "14": 96.7,
+      "15": 94.8,
+      "16": 91.4,
+      "17": 90.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 36.03,
+        "largest_internal_gap_pt": 131.6
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 68.29,
+        "band_coverage_pct": 42.06,
+        "largest_internal_gap_pt": 20.4
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 91.3,
+        "band_coverage_pct": 23.9,
+        "largest_internal_gap_pt": 176.2
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 18.82,
+        "largest_internal_gap_pt": 212.8
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 38.0,
+        "largest_internal_gap_pt": 127.0
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 91.74,
+        "band_coverage_pct": 56.96,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.64,
+        "band_coverage_pct": 67.31,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 72.46,
+        "band_coverage_pct": 42.98,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 87.65,
+        "band_coverage_pct": 50.63,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 91.36,
+        "band_coverage_pct": 50.7,
+        "largest_internal_gap_pt": 27.3
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 94.61,
+        "band_coverage_pct": 74.05,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 91.95,
+        "band_coverage_pct": 56.69,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 94.12,
+        "band_coverage_pct": 78.3,
+        "largest_internal_gap_pt": 22.8
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 96.66,
+        "band_coverage_pct": 71.17,
+        "largest_internal_gap_pt": 22.8
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 94.84,
+        "band_coverage_pct": 73.18,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 91.38,
+        "band_coverage_pct": 56.45,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 17,
+        "body": true,
+        "vertical_fill_pct": 90.62,
+        "band_coverage_pct": 55.44,
+        "largest_internal_gap_pt": 23.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.0,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 8 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "4 figures have captions and consistent structures."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "3 calculations or worked formulas were recomputed; 12 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "The discussion contains few explanations of causes, contrasts or consequences."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "18 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.13,
+      "metrics": {
+        "pages": 17,
+        "ordinary_body_min_span_pct": 87.65,
+        "ordinary_body_avg_span_pct": 92.82,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 27.3,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s8.5",
+              "page": 16,
+              "section": "4.4 Advantages and limitations",
+              "block": "8.6",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Wind forces on bridge girders are generally proportional to the projected area, which relates to height; however, wind-induced forces (drag and lift) typically depend on the square of wind velocity, not linearly.",
+              "evidence": "wind forces increase approximately linearly with girder height."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s8.5",
+              "page": 16,
+              "section": "4.4 Advantages and limitations",
+              "block": "8.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Steel truss bridges offer high strength-to-weight ratios and efficient prefabrication capabilities, making them vital components of transportation infrastructure"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract provides a comprehensive overview of the project's scope, methodology, and illustrative results, aligning with the planned objectives.",
+          "claims": [
+            {
+              "block": "0.0",
+              "claim": "Designing resilient transportation infrastructure requires rigorous static analysis and structural optimization of steel truss bridge systems.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "Methodological frameworks integrate global equilibrium equations, joint analysis techniques, and material mechanics formulas to determine support reactions, axial stresses, and buckling thresholds.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "Computational approaches from prior literature, including finite element software and spreadsheet design codes, provide comparative benchmarks for assessing structural efficiency and seismic sensitivity.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "A worked analysis of an illustrative three-joint planar truss demonstrates the step-by-step resolution of support reactions and member forces under a concentrated vertical load.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Furthermore, material mechanics relations quantify axial elongation and Euler buckling resistance for slender compression members under design loads.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "AB | 6.0 | 45 (Tension)",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "AC | 5.0 | 75 (Compression)",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately compares literature sources while noting the limitations of computational models.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Research by Shahi and Mandal [1] utilizes SAP2000 and spreadsheet routines to analyze weight parameters.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The analysis and design is based on IRC codes and guidelines using MS-excel sheets and SAP2000 computer software."
+            },
+            {
+              "block": "4.1",
+              "claim": "[2] implement Midas Civil to simulate bridge assemblies and evaluate reinforcement protocols.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Selecting different reinforcement, modeling of the reinforcement with the Midas / Civil program"
+            },
+            {
+              "block": "4.2",
+              "claim": "While optimization frameworks focus on minimizing steel weight relative to geometric configurations like truss height and panel spacing [1], rehabilitation studies emphasize localized stress concentrations and sectional deflections under service loads [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "total wind force acting on the truss bridge girder is increases with increases in height of girder approximately linearly"
+            },
+            {
+              "block": "4.2",
+              "claim": "While optimization frameworks focus on minimizing steel weight relative to geometric configurations like truss height and panel spacing [1], rehabilitation studies emphasize localized stress concentrations and sectional deflections under service loads [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "emphatically analyze the stress and deflection of the full-bridge under each reinforcement"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Consistent overview of steel truss fundamentals and analytical sequence.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "By triangulating structural members, trusses transmit loads primarily through axial tension and compression, which helps manage material usage.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.3",
+              "claim": "Flowchart showing the analytical sequence for structural truss evaluation.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Accurate identification of primary structural components and functions.",
+          "claims": [
+            {
+              "block": "2.2",
+              "claim": "Different truss configurations, such as Pratt, Warren, or Parker trusses, distribute shear forces and bending moments differently across the span",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.3",
+              "claim": "Truss Bridge Components",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.4": {
+          "verdict": "pass",
+          "assessment": "Standard descriptions of long-span infrastructure applications.",
+          "claims": [
+            {
+              "block": "2.5",
+              "claim": "Steel truss bridges serve as components in transportation and infrastructure projects where long-span capabilities are required.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Links material efficiency and service life to sustainability goals.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Modern steel truss bridge design involves optimizing material efficiency.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.4": {
+          "verdict": "pass",
+          "assessment": "This section correctly defines the fundamental mechanics of trusses using foundational principles and supported citations.",
+          "claims": [
+            {
+              "block": "1.5",
+              "claim": "The analysis of steel truss bridges relies on fundamental principles of statics and solid mechanics, assuming ideal conditions such as frictionless pin joints and members carrying only axial forces.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.5",
+              "claim": "Global equilibrium requires that the vector sum of all external forces and support reactions equals zero, expressed through horizontal, vertical, and moment balance equations [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Horizontal equilibrium: \u03a3Fx = 0; Vertical equilibrium: \u03a3Fy = 0; Moment equilibrium: \u03a3M = 0"
+            },
+            {
+              "block": "1.6",
+              "claim": "Material deformation under these loads follows linear-elastic constitutive laws, where axial stress relates directly to strain through elastic moduli [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Hooke's law: \u03c3 = E\u03b5"
+            },
+            {
+              "block": "1.6",
+              "claim": "These foundational mechanics ensure that internal member forces can be accurately determined prior to evaluating member cross-sections for yield and buckling limits [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Horizontal equilibrium: \u03a3Fx = 0; Vertical equilibrium: \u03a3Fy = 0; Moment equilibrium: \u03a3M = 0"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "This section summarizes literature on weight optimization and wind loading in truss bridges accurately based on the source abstract.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "Prior research on steel truss bridges has investigated weight optimization strategies to achieve cost-effective and structurally efficient highway configurations.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This thesis aims to optimize the weight for double lane steel truss bridge"
+            },
+            {
+              "block": "3.1",
+              "claim": "Investigations into double-lane steel truss bridges with reinforced cement concrete composite decks span lengths of one hundred metres, focusing on minimizing structural steel mass [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "double lane steel truss bridge with RCC composite deck of 100m span. The optimization here is targeted to achieve minimum weight of the steel"
+            },
+            {
+              "block": "3.2",
+              "claim": "Computational modeling using software such as SAP2000 and Microsoft Excel sheets facilitates parametric evaluations under Indian Road Congress design codes and guidelines [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The analysis and design is based on IRC codes and guidelines using MS-excel sheets and SAP2000 computer software."
+            },
+            {
+              "block": "3.3",
+              "claim": "Comparison of steel truss bridge paradigms highlighting weight optimization strategies versus structural reinforcement evaluations.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "This section identifies the need for structural evaluation and rehabilitation studies as described in the cited source.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Prefabricated steel truss bridges serve as vital components in transportation networks, necessitating rigorous structural evaluation before field deployment [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "provides reinforcement and repair practical reference for fabricated steel truss bridge."
+            },
+            {
+              "block": "3.6",
+              "claim": "Comparing calculated bridge deflections and member stresses against allowable design limits ensures that rehabilitation programs provide reliable structural performance [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "analyze the stress and deflection of the full-bridge under each reinforcement, then comparison the results with the allowable value"
+            },
+            {
+              "block": "3.6",
+              "claim": "This mini project addresses this gap by combining basic planar truss equilibrium analysis with established material mechanics principles.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Dynamic methods and seismic sensitivities are correctly attributed to the cited source.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "[3] utilize ANSYS finite element software to perform modal analyses on steel truss bridges, revealing structural sensitivity to vertical ground motions occurring along the vertical Y axis.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the ANSYS software is used to perform the modal analysis of steel truss bridge, and we find that the main bridge are more sensitive to the vertical earthquake (i.e., Y direction)."
+            },
+            {
+              "block": "4.5",
+              "claim": "While static equilibrium guarantees load path continuity under gravity loads, modal and transient analyses uncover vibration modes and resonance risks that could compromise structural integrity during seismic events [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "we find that the main bridge are more sensitive to the vertical earthquake (i.e., Y direction)."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines structural geometry and fundamental equilibrium equations using established principles.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "The fundamental governing equilibrium equations are given by the standard relations for static systems where horizontal forces sum to zero, vertical forces sum to zero, and moments sum to zero [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Horizontal equilibrium: \u03a3Fx = 0; Vertical equilibrium: \u03a3Fy = 0; Moment equilibrium: \u03a3M = 0; Determinacy of a planar truss with three support reactions: m = 2j \u2212 3"
+            }
+          ],
+          "findings": []
+        },
+        "s5.5": {
+          "verdict": "pass",
+          "assessment": "The section accurately defines structural components and the determinacy condition for the truss.",
+          "claims": [
+            {
+              "block": "5.7",
+              "claim": "The determinacy condition for a planar truss with three support reactions is governed by the structural formula m = 2j \u2212 3, where m represents the number of members and j represents the number of joints [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Determinacy of a planar truss with three support reactions: m = 2j \u2212 3"
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section relates geometric parameters to wind forces and structural weight consistent with the provided source.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "Investigations into double lane steel truss bridges with reinforced cement concrete composite decks demonstrate that wind forces acting on the bridge superstructure increase approximately linearly with an increase in girder height [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The total wind force acting on the truss bridge girder is increases with increases in height of girder approximately linearly and it decreases with increases in panel spacing up to certain limit then increases with increases in panel spacing."
+            },
+            {
+              "block": "6.2",
+              "claim": "Optimizing the spacing between stringers while maintaining minimum deck thickness minimizes total structural weight without compromising load distribution pathways [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The study outcome shows that total weight of stringer and cross girder found minimum for maximum spacing of stringer possible for minimum thickness of deck."
+            }
+          ],
+          "findings": []
+        },
+        "s6.4": {
+          "verdict": "pass",
+          "assessment": "The procedure for static analysis is clearly described and the reactions are correctly calculated for the provided load.",
+          "claims": [
+            {
+              "block": "6.5",
+              "claim": "With a downward point load of 120 kN applied at apex joint C, moment equilibrium about joint A and vertical force balance determine the vertical reaction forces RAy = 60 kN at the pin support and RBy = 60 kN at the roller support, alongside a horizontal reaction RAx = 0 kN.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.7": {
+          "verdict": "pass",
+          "assessment": "The determinacy check is correct, and the references to further analysis are appropriate.",
+          "claims": [
+            {
+              "block": "6.8",
+              "claim": "For the analyzed planar truss, counting the three members (AB, AC, BC) and three joints (A, B, C) confirms satisfaction of the determinacy equation m = 2j \u2212 3, yielding 3 = 2(3) \u2212 3 [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Determinacy of a planar truss with three support reactions: m = 2j \u2212 3"
+            },
+            {
+              "block": "6.9",
+              "claim": "Although force equilibrium is satisfied within rounding tolerances, comprehensive structural design also requires evaluating material yield strengths and dynamic seismic responses as documented in advanced finite element studies [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In this paper, the ANSYS software is used to perform the modal analysis of steel truss bridge, and we find that the main bridge are more sensitive to the vertical earthquake (i.e., Y direction)."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The structural model operation is correctly explained with clear illustrative assumptions.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "Solving joint equilibrium gives RAx = 0 kN, RAy = 60 kN, RBy = 60 kN.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.6": {
+          "verdict": "pass",
+          "assessment": "The illustrative worked analysis is consistent with global equilibrium requirements.",
+          "claims": [
+            {
+              "block": "7.8",
+              "claim": "Global static equilibrium equations yield support reactions RAx = 0 kN, RAy = 60 kN, and RBy = 60 kN.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "Performance criteria and member forces are consistent with the calculated analysis.",
+          "claims": [
+            {
+              "block": "8.1",
+              "claim": "Compressive members such as AC and BC carry 75 kN, which requires evaluating their cross-sectional area and slenderness ratio against elastic instability.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.5": {
+          "verdict": "pass",
+          "assessment": "The section correctly attributes optimization and seismic findings to the provided source abstracts without overreaching the evidence.",
+          "claims": [
+            {
+              "block": "8.6",
+              "claim": "Research indicates that the total wind force acting on a bridge girder generally increases approximately linearly with girder height [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The total wind force acting on the truss bridge girder is increases with increases in height of girder approximately linearly"
+            },
+            {
+              "block": "8.6",
+              "claim": "As important transportation components, steel truss bridges are subject to rigorous weight optimization and reinforcement studies [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The article uses a original prefabricated steel bridge as example... finally select a best reinforcement program"
+            },
+            {
+              "block": "8.7",
+              "claim": "Modal analyses demonstrate sensitivity to vertical seismic waves [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the main bridge are more sensitive to the vertical earthquake (i.e., Y direction)."
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately synthesizes the report's analytical findings and literature reviews while maintaining the proposed nature of future work.",
+          "claims": [
+            {
+              "block": "9.0",
+              "claim": "Planar trusses must satisfy determinacy criteria to ensure kinematic stability before individual member stresses are calculated.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "9.1",
+              "claim": "slender compression elements remain vulnerable to elastic instability as defined by Euler buckling theory.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "9.2",
+              "claim": "Practical limitations of this model include the reliance on idealized pin-connected joints and linear-elastic material assumptions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Optimization of steel truss bridge",
+          "authors": [
+            "Shahi",
+            "Mandal"
+          ],
+          "year": 2023,
+          "doi": "10.5958/2278-4853.2023.00035.6",
+          "url": "https://doi.org/10.5958/2278-4853.2023.00035.6",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This thesis aims to optimize the weight for double lane steel truss bridge with RCC composite deck of 100m span. The optimization here is targeted to achieve minimum weight of the steel and relationship between weight of steel and truss height, weight of truss and height to span ratio, wind force and truss height to span ratio. The analysis and design is based on IRC codes and guidelines using MS-excel sheets and SAP2000 computer software. The study outcome shows that total weight of stringer and cross girder found minimum for maximum spacing of stringer possible for minimum thickness of deck. The total wind force acting on the truss bridge girder is increases with increases in height of girder approximately linearly and it decreases with increases in panel spacing up to certain limit then increases with increases in panel spacing.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "The Reinforcement Research on Assemble Steel Truss Bridge",
+          "authors": [
+            "Zhang",
+            "Wan",
+            "Zhang"
+          ],
+          "year": 2013,
+          "doi": "10.4028/www.scientific.net/amr.779-780.226",
+          "url": "https://doi.org/10.4028/www.scientific.net/amr.779-780.226",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The article uses a original prefabricated steel bridge as example,briefly introduces the truss element calculation theory. Selecting different reinforcement, modeling of the reinforcement with the Midas / Civil program, emphatically analyze the stress and deflection of the full-bridge under each reinforcement, then comparison the results with the allowable value ,finally select a best reinforcement program,provides reinforcement and repair practical reference for fabricated steel truss bridge.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Dynamic Performance Analysis of Steel Truss Bridge",
+          "authors": [
+            "Wang",
+            "Xu",
+            "Qin",
+            "Zhang"
+          ],
+          "year": 2013,
+          "doi": "10.4028/www.scientific.net/amm.423-426.1548",
+          "url": "https://doi.org/10.4028/www.scientific.net/amm.423-426.1548",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Steel truss bridge is an important part of transportation hub and lifeline engineering, it recently has attracted more attention on dynamic performance of steel truss bridge. In this paper, the ANSYS software is used to perform the modal analysis of steel truss bridge, and we find that the main bridge are more sensitive to the vertical earthquake (i.e., Y direction). In the earthquake response spectrum analysis on Y direction, we find that the maximum deformation is at mid-span of steel truss bridge. In the transient analysis of seismic waves, under the action of horizontal and vertical earthquake accelerations, the structure displacement dynamic diagram and time-history displacement curve are obtained and some conclusions are drawn.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Russell C. Hibbeler, Engineering Mechanics: Statics.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Horizontal equilibrium: \u03a3Fx = 0; Vertical equilibrium: \u03a3Fy = 0; Moment equilibrium: \u03a3M = 0; Determinacy of a planar truss with three support reactions: m = 2j \u2212 3",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        },
+        "5": {
+          "title": "Russell C. Hibbeler, Mechanics of Materials.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Axial stress: \u03c3 = F / A; Axial strain: \u03b5 = \u0394L / L; Hooke's law: \u03c3 = E\u03b5; Axial elongation: \u0394L = F L / (A E); Euler buckling load: Fcr = \u03c0\u00b2EI / (KL)\u00b2",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        }
+      },
+      "contentHash": "d3a51d20a69b96f90db84c0b9a3bbdaf920b3c42db778618ca2a35a8cec37daf",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "truss-modern.docx",
+    "sha256": "1ebb9611de26dc6c9bb9d56cd847ce7982fecc1447cbdf705d5b9cbbf9f0b9bc",
+    "bookmarks": 17,
+    "links": 39
+  },
+  "truss-classic": {
+    "ok": true,
+    "pages": 17,
+    "warnings": [],
+    "fill": {
+      "9": 84.4,
+      "10": 90.3,
+      "11": 91.3,
+      "12": 91.5,
+      "13": 94.3,
+      "14": 95.4,
+      "15": 91.5,
+      "16": 88.1,
+      "17": 93.2
+    },
+    "underutilizedPages": [
+      9
+    ],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 96.11,
+        "band_coverage_pct": 40.71,
+        "largest_internal_gap_pt": 166.2
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 77.36,
+        "band_coverage_pct": 46.09,
+        "largest_internal_gap_pt": 33.3
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 92.84,
+        "band_coverage_pct": 23.15,
+        "largest_internal_gap_pt": 175.4
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 92.29,
+        "band_coverage_pct": 18.15,
+        "largest_internal_gap_pt": 212.8
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.4,
+        "band_coverage_pct": 36.86,
+        "largest_internal_gap_pt": 142.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 92.89,
+        "band_coverage_pct": 55.34,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 97.52,
+        "band_coverage_pct": 66.39,
+        "largest_internal_gap_pt": 38.9
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 72.12,
+        "band_coverage_pct": 41.59,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 84.42,
+        "band_coverage_pct": 47.88,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 90.34,
+        "band_coverage_pct": 47.95,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 91.26,
+        "band_coverage_pct": 70.92,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 91.47,
+        "band_coverage_pct": 53.84,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 94.33,
+        "band_coverage_pct": 69.62,
+        "largest_internal_gap_pt": 34.0
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 95.43,
+        "band_coverage_pct": 70.0,
+        "largest_internal_gap_pt": 34.0
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 91.49,
+        "band_coverage_pct": 70.05,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 88.09,
+        "band_coverage_pct": 53.6,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 17,
+        "body": true,
+        "vertical_fill_pct": 93.23,
+        "band_coverage_pct": 54.17,
+        "largest_internal_gap_pt": 34.7
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.0,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Pages with limited content: 9."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "4 figures have captions and consistent structures."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "3 calculations or worked formulas were recomputed; 12 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "The discussion contains few explanations of causes, contrasts or consequences."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "18 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.13,
+      "metrics": {
+        "pages": 17,
+        "ordinary_body_min_span_pct": 84.42,
+        "ordinary_body_avg_span_pct": 90.85,
+        "ordinary_body_below_85": [
+          9
+        ],
+        "ordinary_body_max_gap_pt": 36.3,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 9.3,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s8.5",
+              "page": 16,
+              "section": "4.4 Advantages and limitations",
+              "block": "8.6",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Wind forces on bridge girders are generally proportional to the projected area, which relates to height; however, wind-induced forces (drag and lift) typically depend on the square of wind velocity, not linearly.",
+              "evidence": "wind forces increase approximately linearly with girder height."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s8.5",
+              "page": 16,
+              "section": "4.4 Advantages and limitations",
+              "block": "8.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Steel truss bridges offer high strength-to-weight ratios and efficient prefabrication capabilities, making them vital components of transportation infrastructure"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract provides a comprehensive overview of the project's scope, methodology, and illustrative results, aligning with the planned objectives.",
+          "claims": [
+            {
+              "block": "0.0",
+              "claim": "Designing resilient transportation infrastructure requires rigorous static analysis and structural optimization of steel truss bridge systems.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "Methodological frameworks integrate global equilibrium equations, joint analysis techniques, and material mechanics formulas to determine support reactions, axial stresses, and buckling thresholds.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "Computational approaches from prior literature, including finite element software and spreadsheet design codes, provide comparative benchmarks for assessing structural efficiency and seismic sensitivity.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "A worked analysis of an illustrative three-joint planar truss demonstrates the step-by-step resolution of support reactions and member forces under a concentrated vertical load.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Furthermore, material mechanics relations quantify axial elongation and Euler buckling resistance for slender compression members under design loads.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "AB | 6.0 | 45 (Tension)",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "AC | 5.0 | 75 (Compression)",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately compares literature sources while noting the limitations of computational models.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Research by Shahi and Mandal [1] utilizes SAP2000 and spreadsheet routines to analyze weight parameters.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The analysis and design is based on IRC codes and guidelines using MS-excel sheets and SAP2000 computer software."
+            },
+            {
+              "block": "4.1",
+              "claim": "[2] implement Midas Civil to simulate bridge assemblies and evaluate reinforcement protocols.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Selecting different reinforcement, modeling of the reinforcement with the Midas / Civil program"
+            },
+            {
+              "block": "4.2",
+              "claim": "While optimization frameworks focus on minimizing steel weight relative to geometric configurations like truss height and panel spacing [1], rehabilitation studies emphasize localized stress concentrations and sectional deflections under service loads [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "total wind force acting on the truss bridge girder is increases with increases in height of girder approximately linearly"
+            },
+            {
+              "block": "4.2",
+              "claim": "While optimization frameworks focus on minimizing steel weight relative to geometric configurations like truss height and panel spacing [1], rehabilitation studies emphasize localized stress concentrations and sectional deflections under service loads [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "emphatically analyze the stress and deflection of the full-bridge under each reinforcement"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Consistent overview of steel truss fundamentals and analytical sequence.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "By triangulating structural members, trusses transmit loads primarily through axial tension and compression, which helps manage material usage.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.3",
+              "claim": "Flowchart showing the analytical sequence for structural truss evaluation.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Accurate identification of primary structural components and functions.",
+          "claims": [
+            {
+              "block": "2.2",
+              "claim": "Different truss configurations, such as Pratt, Warren, or Parker trusses, distribute shear forces and bending moments differently across the span",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.3",
+              "claim": "Truss Bridge Components",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.4": {
+          "verdict": "pass",
+          "assessment": "Standard descriptions of long-span infrastructure applications.",
+          "claims": [
+            {
+              "block": "2.5",
+              "claim": "Steel truss bridges serve as components in transportation and infrastructure projects where long-span capabilities are required.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Links material efficiency and service life to sustainability goals.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Modern steel truss bridge design involves optimizing material efficiency.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.4": {
+          "verdict": "pass",
+          "assessment": "This section correctly defines the fundamental mechanics of trusses using foundational principles and supported citations.",
+          "claims": [
+            {
+              "block": "1.5",
+              "claim": "The analysis of steel truss bridges relies on fundamental principles of statics and solid mechanics, assuming ideal conditions such as frictionless pin joints and members carrying only axial forces.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.5",
+              "claim": "Global equilibrium requires that the vector sum of all external forces and support reactions equals zero, expressed through horizontal, vertical, and moment balance equations [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Horizontal equilibrium: \u03a3Fx = 0; Vertical equilibrium: \u03a3Fy = 0; Moment equilibrium: \u03a3M = 0"
+            },
+            {
+              "block": "1.6",
+              "claim": "Material deformation under these loads follows linear-elastic constitutive laws, where axial stress relates directly to strain through elastic moduli [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Hooke's law: \u03c3 = E\u03b5"
+            },
+            {
+              "block": "1.6",
+              "claim": "These foundational mechanics ensure that internal member forces can be accurately determined prior to evaluating member cross-sections for yield and buckling limits [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Horizontal equilibrium: \u03a3Fx = 0; Vertical equilibrium: \u03a3Fy = 0; Moment equilibrium: \u03a3M = 0"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "This section summarizes literature on weight optimization and wind loading in truss bridges accurately based on the source abstract.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "Prior research on steel truss bridges has investigated weight optimization strategies to achieve cost-effective and structurally efficient highway configurations.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This thesis aims to optimize the weight for double lane steel truss bridge"
+            },
+            {
+              "block": "3.1",
+              "claim": "Investigations into double-lane steel truss bridges with reinforced cement concrete composite decks span lengths of one hundred metres, focusing on minimizing structural steel mass [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "double lane steel truss bridge with RCC composite deck of 100m span. The optimization here is targeted to achieve minimum weight of the steel"
+            },
+            {
+              "block": "3.2",
+              "claim": "Computational modeling using software such as SAP2000 and Microsoft Excel sheets facilitates parametric evaluations under Indian Road Congress design codes and guidelines [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The analysis and design is based on IRC codes and guidelines using MS-excel sheets and SAP2000 computer software."
+            },
+            {
+              "block": "3.3",
+              "claim": "Comparison of steel truss bridge paradigms highlighting weight optimization strategies versus structural reinforcement evaluations.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "This section identifies the need for structural evaluation and rehabilitation studies as described in the cited source.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Prefabricated steel truss bridges serve as vital components in transportation networks, necessitating rigorous structural evaluation before field deployment [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "provides reinforcement and repair practical reference for fabricated steel truss bridge."
+            },
+            {
+              "block": "3.6",
+              "claim": "Comparing calculated bridge deflections and member stresses against allowable design limits ensures that rehabilitation programs provide reliable structural performance [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "analyze the stress and deflection of the full-bridge under each reinforcement, then comparison the results with the allowable value"
+            },
+            {
+              "block": "3.6",
+              "claim": "This mini project addresses this gap by combining basic planar truss equilibrium analysis with established material mechanics principles.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Dynamic methods and seismic sensitivities are correctly attributed to the cited source.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "[3] utilize ANSYS finite element software to perform modal analyses on steel truss bridges, revealing structural sensitivity to vertical ground motions occurring along the vertical Y axis.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the ANSYS software is used to perform the modal analysis of steel truss bridge, and we find that the main bridge are more sensitive to the vertical earthquake (i.e., Y direction)."
+            },
+            {
+              "block": "4.5",
+              "claim": "While static equilibrium guarantees load path continuity under gravity loads, modal and transient analyses uncover vibration modes and resonance risks that could compromise structural integrity during seismic events [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "we find that the main bridge are more sensitive to the vertical earthquake (i.e., Y direction)."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines structural geometry and fundamental equilibrium equations using established principles.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "The fundamental governing equilibrium equations are given by the standard relations for static systems where horizontal forces sum to zero, vertical forces sum to zero, and moments sum to zero [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Horizontal equilibrium: \u03a3Fx = 0; Vertical equilibrium: \u03a3Fy = 0; Moment equilibrium: \u03a3M = 0; Determinacy of a planar truss with three support reactions: m = 2j \u2212 3"
+            }
+          ],
+          "findings": []
+        },
+        "s5.5": {
+          "verdict": "pass",
+          "assessment": "The section accurately defines structural components and the determinacy condition for the truss.",
+          "claims": [
+            {
+              "block": "5.7",
+              "claim": "The determinacy condition for a planar truss with three support reactions is governed by the structural formula m = 2j \u2212 3, where m represents the number of members and j represents the number of joints [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Determinacy of a planar truss with three support reactions: m = 2j \u2212 3"
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section relates geometric parameters to wind forces and structural weight consistent with the provided source.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "Investigations into double lane steel truss bridges with reinforced cement concrete composite decks demonstrate that wind forces acting on the bridge superstructure increase approximately linearly with an increase in girder height [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The total wind force acting on the truss bridge girder is increases with increases in height of girder approximately linearly and it decreases with increases in panel spacing up to certain limit then increases with increases in panel spacing."
+            },
+            {
+              "block": "6.2",
+              "claim": "Optimizing the spacing between stringers while maintaining minimum deck thickness minimizes total structural weight without compromising load distribution pathways [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The study outcome shows that total weight of stringer and cross girder found minimum for maximum spacing of stringer possible for minimum thickness of deck."
+            }
+          ],
+          "findings": []
+        },
+        "s6.4": {
+          "verdict": "pass",
+          "assessment": "The procedure for static analysis is clearly described and the reactions are correctly calculated for the provided load.",
+          "claims": [
+            {
+              "block": "6.5",
+              "claim": "With a downward point load of 120 kN applied at apex joint C, moment equilibrium about joint A and vertical force balance determine the vertical reaction forces RAy = 60 kN at the pin support and RBy = 60 kN at the roller support, alongside a horizontal reaction RAx = 0 kN.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.7": {
+          "verdict": "pass",
+          "assessment": "The determinacy check is correct, and the references to further analysis are appropriate.",
+          "claims": [
+            {
+              "block": "6.8",
+              "claim": "For the analyzed planar truss, counting the three members (AB, AC, BC) and three joints (A, B, C) confirms satisfaction of the determinacy equation m = 2j \u2212 3, yielding 3 = 2(3) \u2212 3 [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Determinacy of a planar truss with three support reactions: m = 2j \u2212 3"
+            },
+            {
+              "block": "6.9",
+              "claim": "Although force equilibrium is satisfied within rounding tolerances, comprehensive structural design also requires evaluating material yield strengths and dynamic seismic responses as documented in advanced finite element studies [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In this paper, the ANSYS software is used to perform the modal analysis of steel truss bridge, and we find that the main bridge are more sensitive to the vertical earthquake (i.e., Y direction)."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The structural model operation is correctly explained with clear illustrative assumptions.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "Solving joint equilibrium gives RAx = 0 kN, RAy = 60 kN, RBy = 60 kN.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.6": {
+          "verdict": "pass",
+          "assessment": "The illustrative worked analysis is consistent with global equilibrium requirements.",
+          "claims": [
+            {
+              "block": "7.8",
+              "claim": "Global static equilibrium equations yield support reactions RAx = 0 kN, RAy = 60 kN, and RBy = 60 kN.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "Performance criteria and member forces are consistent with the calculated analysis.",
+          "claims": [
+            {
+              "block": "8.1",
+              "claim": "Compressive members such as AC and BC carry 75 kN, which requires evaluating their cross-sectional area and slenderness ratio against elastic instability.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.5": {
+          "verdict": "pass",
+          "assessment": "The section correctly attributes optimization and seismic findings to the provided source abstracts without overreaching the evidence.",
+          "claims": [
+            {
+              "block": "8.6",
+              "claim": "Research indicates that the total wind force acting on a bridge girder generally increases approximately linearly with girder height [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The total wind force acting on the truss bridge girder is increases with increases in height of girder approximately linearly"
+            },
+            {
+              "block": "8.6",
+              "claim": "As important transportation components, steel truss bridges are subject to rigorous weight optimization and reinforcement studies [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The article uses a original prefabricated steel bridge as example... finally select a best reinforcement program"
+            },
+            {
+              "block": "8.7",
+              "claim": "Modal analyses demonstrate sensitivity to vertical seismic waves [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the main bridge are more sensitive to the vertical earthquake (i.e., Y direction)."
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately synthesizes the report's analytical findings and literature reviews while maintaining the proposed nature of future work.",
+          "claims": [
+            {
+              "block": "9.0",
+              "claim": "Planar trusses must satisfy determinacy criteria to ensure kinematic stability before individual member stresses are calculated.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "9.1",
+              "claim": "slender compression elements remain vulnerable to elastic instability as defined by Euler buckling theory.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "9.2",
+              "claim": "Practical limitations of this model include the reliance on idealized pin-connected joints and linear-elastic material assumptions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Optimization of steel truss bridge",
+          "authors": [
+            "Shahi",
+            "Mandal"
+          ],
+          "year": 2023,
+          "doi": "10.5958/2278-4853.2023.00035.6",
+          "url": "https://doi.org/10.5958/2278-4853.2023.00035.6",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This thesis aims to optimize the weight for double lane steel truss bridge with RCC composite deck of 100m span. The optimization here is targeted to achieve minimum weight of the steel and relationship between weight of steel and truss height, weight of truss and height to span ratio, wind force and truss height to span ratio. The analysis and design is based on IRC codes and guidelines using MS-excel sheets and SAP2000 computer software. The study outcome shows that total weight of stringer and cross girder found minimum for maximum spacing of stringer possible for minimum thickness of deck. The total wind force acting on the truss bridge girder is increases with increases in height of girder approximately linearly and it decreases with increases in panel spacing up to certain limit then increases with increases in panel spacing.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "The Reinforcement Research on Assemble Steel Truss Bridge",
+          "authors": [
+            "Zhang",
+            "Wan",
+            "Zhang"
+          ],
+          "year": 2013,
+          "doi": "10.4028/www.scientific.net/amr.779-780.226",
+          "url": "https://doi.org/10.4028/www.scientific.net/amr.779-780.226",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The article uses a original prefabricated steel bridge as example,briefly introduces the truss element calculation theory. Selecting different reinforcement, modeling of the reinforcement with the Midas / Civil program, emphatically analyze the stress and deflection of the full-bridge under each reinforcement, then comparison the results with the allowable value ,finally select a best reinforcement program,provides reinforcement and repair practical reference for fabricated steel truss bridge.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Dynamic Performance Analysis of Steel Truss Bridge",
+          "authors": [
+            "Wang",
+            "Xu",
+            "Qin",
+            "Zhang"
+          ],
+          "year": 2013,
+          "doi": "10.4028/www.scientific.net/amm.423-426.1548",
+          "url": "https://doi.org/10.4028/www.scientific.net/amm.423-426.1548",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Steel truss bridge is an important part of transportation hub and lifeline engineering, it recently has attracted more attention on dynamic performance of steel truss bridge. In this paper, the ANSYS software is used to perform the modal analysis of steel truss bridge, and we find that the main bridge are more sensitive to the vertical earthquake (i.e., Y direction). In the earthquake response spectrum analysis on Y direction, we find that the maximum deformation is at mid-span of steel truss bridge. In the transient analysis of seismic waves, under the action of horizontal and vertical earthquake accelerations, the structure displacement dynamic diagram and time-history displacement curve are obtained and some conclusions are drawn.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Russell C. Hibbeler, Engineering Mechanics: Statics.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Horizontal equilibrium: \u03a3Fx = 0; Vertical equilibrium: \u03a3Fy = 0; Moment equilibrium: \u03a3M = 0; Determinacy of a planar truss with three support reactions: m = 2j \u2212 3",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        },
+        "5": {
+          "title": "Russell C. Hibbeler, Mechanics of Materials.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Axial stress: \u03c3 = F / A; Axial strain: \u03b5 = \u0394L / L; Hooke's law: \u03c3 = E\u03b5; Axial elongation: \u0394L = F L / (A E); Euler buckling load: Fcr = \u03c0\u00b2EI / (KL)\u00b2",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        }
+      },
+      "contentHash": "d3a51d20a69b96f90db84c0b9a3bbdaf920b3c42db778618ca2a35a8cec37daf",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "truss-classic.docx",
+    "sha256": "e4ccc9e17b9308dfdb99b26faa13e3c2c30f9cbf5747c8513ad8844b970d57a9",
+    "bookmarks": 17,
+    "links": 39
+  },
+  "truss-original": {
+    "ok": true,
+    "pages": 17,
+    "warnings": [],
+    "fill": {
+      "9": 92.0,
+      "10": 89.0,
+      "11": 92.4,
+      "12": 92.4,
+      "13": 94.4,
+      "14": 94.5,
+      "15": 93.0,
+      "16": 86.8,
+      "17": 91.9
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 35.18,
+        "largest_internal_gap_pt": 153.4
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 76.02,
+        "band_coverage_pct": 45.95,
+        "largest_internal_gap_pt": 24.5
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 25.35,
+        "largest_internal_gap_pt": 191.6
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 51.52,
+        "band_coverage_pct": 14.3,
+        "largest_internal_gap_pt": 103.5
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.99,
+        "band_coverage_pct": 36.93,
+        "largest_internal_gap_pt": 153.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 91.55,
+        "band_coverage_pct": 55.21,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.54,
+        "band_coverage_pct": 49.73,
+        "largest_internal_gap_pt": 13.3
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 70.78,
+        "band_coverage_pct": 41.45,
+        "largest_internal_gap_pt": 33.1
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 92.04,
+        "band_coverage_pct": 61.64,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 89.0,
+        "band_coverage_pct": 47.81,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 92.4,
+        "band_coverage_pct": 70.78,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 92.36,
+        "band_coverage_pct": 53.7,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 94.4,
+        "band_coverage_pct": 70.16,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 94.52,
+        "band_coverage_pct": 69.84,
+        "largest_internal_gap_pt": 25.5
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 92.95,
+        "band_coverage_pct": 69.92,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 86.75,
+        "band_coverage_pct": 53.47,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 17,
+        "body": true,
+        "vertical_fill_pct": 91.9,
+        "band_coverage_pct": 54.07,
+        "largest_internal_gap_pt": 26.0
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.0,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 8 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "4 figures have captions and consistent structures."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "3 calculations or worked formulas were recomputed; 12 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "The discussion contains few explanations of causes, contrasts or consequences."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "18 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.13,
+      "metrics": {
+        "pages": 17,
+        "ordinary_body_min_span_pct": 86.75,
+        "ordinary_body_avg_span_pct": 91.8,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 29.1,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s8.5",
+              "page": 16,
+              "section": "4.4 Advantages and limitations",
+              "block": "8.6",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Wind forces on bridge girders are generally proportional to the projected area, which relates to height; however, wind-induced forces (drag and lift) typically depend on the square of wind velocity, not linearly.",
+              "evidence": "wind forces increase approximately linearly with girder height."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s8.5",
+              "page": 16,
+              "section": "4.4 Advantages and limitations",
+              "block": "8.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Steel truss bridges offer high strength-to-weight ratios and efficient prefabrication capabilities, making them vital components of transportation infrastructure"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract provides a comprehensive overview of the project's scope, methodology, and illustrative results, aligning with the planned objectives.",
+          "claims": [
+            {
+              "block": "0.0",
+              "claim": "Designing resilient transportation infrastructure requires rigorous static analysis and structural optimization of steel truss bridge systems.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "Methodological frameworks integrate global equilibrium equations, joint analysis techniques, and material mechanics formulas to determine support reactions, axial stresses, and buckling thresholds.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "Computational approaches from prior literature, including finite element software and spreadsheet design codes, provide comparative benchmarks for assessing structural efficiency and seismic sensitivity.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "A worked analysis of an illustrative three-joint planar truss demonstrates the step-by-step resolution of support reactions and member forces under a concentrated vertical load.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "Furthermore, material mechanics relations quantify axial elongation and Euler buckling resistance for slender compression members under design loads.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "AB | 6.0 | 45 (Tension)",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "AC | 5.0 | 75 (Compression)",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately compares literature sources while noting the limitations of computational models.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Research by Shahi and Mandal [1] utilizes SAP2000 and spreadsheet routines to analyze weight parameters.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The analysis and design is based on IRC codes and guidelines using MS-excel sheets and SAP2000 computer software."
+            },
+            {
+              "block": "4.1",
+              "claim": "[2] implement Midas Civil to simulate bridge assemblies and evaluate reinforcement protocols.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Selecting different reinforcement, modeling of the reinforcement with the Midas / Civil program"
+            },
+            {
+              "block": "4.2",
+              "claim": "While optimization frameworks focus on minimizing steel weight relative to geometric configurations like truss height and panel spacing [1], rehabilitation studies emphasize localized stress concentrations and sectional deflections under service loads [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "total wind force acting on the truss bridge girder is increases with increases in height of girder approximately linearly"
+            },
+            {
+              "block": "4.2",
+              "claim": "While optimization frameworks focus on minimizing steel weight relative to geometric configurations like truss height and panel spacing [1], rehabilitation studies emphasize localized stress concentrations and sectional deflections under service loads [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "emphatically analyze the stress and deflection of the full-bridge under each reinforcement"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Consistent overview of steel truss fundamentals and analytical sequence.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "By triangulating structural members, trusses transmit loads primarily through axial tension and compression, which helps manage material usage.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.3",
+              "claim": "Flowchart showing the analytical sequence for structural truss evaluation.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Accurate identification of primary structural components and functions.",
+          "claims": [
+            {
+              "block": "2.2",
+              "claim": "Different truss configurations, such as Pratt, Warren, or Parker trusses, distribute shear forces and bending moments differently across the span",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.3",
+              "claim": "Truss Bridge Components",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.4": {
+          "verdict": "pass",
+          "assessment": "Standard descriptions of long-span infrastructure applications.",
+          "claims": [
+            {
+              "block": "2.5",
+              "claim": "Steel truss bridges serve as components in transportation and infrastructure projects where long-span capabilities are required.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Links material efficiency and service life to sustainability goals.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Modern steel truss bridge design involves optimizing material efficiency.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.4": {
+          "verdict": "pass",
+          "assessment": "This section correctly defines the fundamental mechanics of trusses using foundational principles and supported citations.",
+          "claims": [
+            {
+              "block": "1.5",
+              "claim": "The analysis of steel truss bridges relies on fundamental principles of statics and solid mechanics, assuming ideal conditions such as frictionless pin joints and members carrying only axial forces.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.5",
+              "claim": "Global equilibrium requires that the vector sum of all external forces and support reactions equals zero, expressed through horizontal, vertical, and moment balance equations [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Horizontal equilibrium: \u03a3Fx = 0; Vertical equilibrium: \u03a3Fy = 0; Moment equilibrium: \u03a3M = 0"
+            },
+            {
+              "block": "1.6",
+              "claim": "Material deformation under these loads follows linear-elastic constitutive laws, where axial stress relates directly to strain through elastic moduli [5].",
+              "basis": "published",
+              "supported": true,
+              "citation": "5",
+              "quote": "Hooke's law: \u03c3 = E\u03b5"
+            },
+            {
+              "block": "1.6",
+              "claim": "These foundational mechanics ensure that internal member forces can be accurately determined prior to evaluating member cross-sections for yield and buckling limits [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Horizontal equilibrium: \u03a3Fx = 0; Vertical equilibrium: \u03a3Fy = 0; Moment equilibrium: \u03a3M = 0"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "This section summarizes literature on weight optimization and wind loading in truss bridges accurately based on the source abstract.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "Prior research on steel truss bridges has investigated weight optimization strategies to achieve cost-effective and structurally efficient highway configurations.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This thesis aims to optimize the weight for double lane steel truss bridge"
+            },
+            {
+              "block": "3.1",
+              "claim": "Investigations into double-lane steel truss bridges with reinforced cement concrete composite decks span lengths of one hundred metres, focusing on minimizing structural steel mass [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "double lane steel truss bridge with RCC composite deck of 100m span. The optimization here is targeted to achieve minimum weight of the steel"
+            },
+            {
+              "block": "3.2",
+              "claim": "Computational modeling using software such as SAP2000 and Microsoft Excel sheets facilitates parametric evaluations under Indian Road Congress design codes and guidelines [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The analysis and design is based on IRC codes and guidelines using MS-excel sheets and SAP2000 computer software."
+            },
+            {
+              "block": "3.3",
+              "claim": "Comparison of steel truss bridge paradigms highlighting weight optimization strategies versus structural reinforcement evaluations.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "This section identifies the need for structural evaluation and rehabilitation studies as described in the cited source.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Prefabricated steel truss bridges serve as vital components in transportation networks, necessitating rigorous structural evaluation before field deployment [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "provides reinforcement and repair practical reference for fabricated steel truss bridge."
+            },
+            {
+              "block": "3.6",
+              "claim": "Comparing calculated bridge deflections and member stresses against allowable design limits ensures that rehabilitation programs provide reliable structural performance [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "analyze the stress and deflection of the full-bridge under each reinforcement, then comparison the results with the allowable value"
+            },
+            {
+              "block": "3.6",
+              "claim": "This mini project addresses this gap by combining basic planar truss equilibrium analysis with established material mechanics principles.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Dynamic methods and seismic sensitivities are correctly attributed to the cited source.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "[3] utilize ANSYS finite element software to perform modal analyses on steel truss bridges, revealing structural sensitivity to vertical ground motions occurring along the vertical Y axis.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the ANSYS software is used to perform the modal analysis of steel truss bridge, and we find that the main bridge are more sensitive to the vertical earthquake (i.e., Y direction)."
+            },
+            {
+              "block": "4.5",
+              "claim": "While static equilibrium guarantees load path continuity under gravity loads, modal and transient analyses uncover vibration modes and resonance risks that could compromise structural integrity during seismic events [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "we find that the main bridge are more sensitive to the vertical earthquake (i.e., Y direction)."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines structural geometry and fundamental equilibrium equations using established principles.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "The fundamental governing equilibrium equations are given by the standard relations for static systems where horizontal forces sum to zero, vertical forces sum to zero, and moments sum to zero [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Horizontal equilibrium: \u03a3Fx = 0; Vertical equilibrium: \u03a3Fy = 0; Moment equilibrium: \u03a3M = 0; Determinacy of a planar truss with three support reactions: m = 2j \u2212 3"
+            }
+          ],
+          "findings": []
+        },
+        "s5.5": {
+          "verdict": "pass",
+          "assessment": "The section accurately defines structural components and the determinacy condition for the truss.",
+          "claims": [
+            {
+              "block": "5.7",
+              "claim": "The determinacy condition for a planar truss with three support reactions is governed by the structural formula m = 2j \u2212 3, where m represents the number of members and j represents the number of joints [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Determinacy of a planar truss with three support reactions: m = 2j \u2212 3"
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section relates geometric parameters to wind forces and structural weight consistent with the provided source.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "Investigations into double lane steel truss bridges with reinforced cement concrete composite decks demonstrate that wind forces acting on the bridge superstructure increase approximately linearly with an increase in girder height [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The total wind force acting on the truss bridge girder is increases with increases in height of girder approximately linearly and it decreases with increases in panel spacing up to certain limit then increases with increases in panel spacing."
+            },
+            {
+              "block": "6.2",
+              "claim": "Optimizing the spacing between stringers while maintaining minimum deck thickness minimizes total structural weight without compromising load distribution pathways [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The study outcome shows that total weight of stringer and cross girder found minimum for maximum spacing of stringer possible for minimum thickness of deck."
+            }
+          ],
+          "findings": []
+        },
+        "s6.4": {
+          "verdict": "pass",
+          "assessment": "The procedure for static analysis is clearly described and the reactions are correctly calculated for the provided load.",
+          "claims": [
+            {
+              "block": "6.5",
+              "claim": "With a downward point load of 120 kN applied at apex joint C, moment equilibrium about joint A and vertical force balance determine the vertical reaction forces RAy = 60 kN at the pin support and RBy = 60 kN at the roller support, alongside a horizontal reaction RAx = 0 kN.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.7": {
+          "verdict": "pass",
+          "assessment": "The determinacy check is correct, and the references to further analysis are appropriate.",
+          "claims": [
+            {
+              "block": "6.8",
+              "claim": "For the analyzed planar truss, counting the three members (AB, AC, BC) and three joints (A, B, C) confirms satisfaction of the determinacy equation m = 2j \u2212 3, yielding 3 = 2(3) \u2212 3 [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Determinacy of a planar truss with three support reactions: m = 2j \u2212 3"
+            },
+            {
+              "block": "6.9",
+              "claim": "Although force equilibrium is satisfied within rounding tolerances, comprehensive structural design also requires evaluating material yield strengths and dynamic seismic responses as documented in advanced finite element studies [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In this paper, the ANSYS software is used to perform the modal analysis of steel truss bridge, and we find that the main bridge are more sensitive to the vertical earthquake (i.e., Y direction)."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The structural model operation is correctly explained with clear illustrative assumptions.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "Solving joint equilibrium gives RAx = 0 kN, RAy = 60 kN, RBy = 60 kN.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.6": {
+          "verdict": "pass",
+          "assessment": "The illustrative worked analysis is consistent with global equilibrium requirements.",
+          "claims": [
+            {
+              "block": "7.8",
+              "claim": "Global static equilibrium equations yield support reactions RAx = 0 kN, RAy = 60 kN, and RBy = 60 kN.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "Performance criteria and member forces are consistent with the calculated analysis.",
+          "claims": [
+            {
+              "block": "8.1",
+              "claim": "Compressive members such as AC and BC carry 75 kN, which requires evaluating their cross-sectional area and slenderness ratio against elastic instability.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.5": {
+          "verdict": "pass",
+          "assessment": "The section correctly attributes optimization and seismic findings to the provided source abstracts without overreaching the evidence.",
+          "claims": [
+            {
+              "block": "8.6",
+              "claim": "Research indicates that the total wind force acting on a bridge girder generally increases approximately linearly with girder height [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The total wind force acting on the truss bridge girder is increases with increases in height of girder approximately linearly"
+            },
+            {
+              "block": "8.6",
+              "claim": "As important transportation components, steel truss bridges are subject to rigorous weight optimization and reinforcement studies [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The article uses a original prefabricated steel bridge as example... finally select a best reinforcement program"
+            },
+            {
+              "block": "8.7",
+              "claim": "Modal analyses demonstrate sensitivity to vertical seismic waves [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the main bridge are more sensitive to the vertical earthquake (i.e., Y direction)."
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately synthesizes the report's analytical findings and literature reviews while maintaining the proposed nature of future work.",
+          "claims": [
+            {
+              "block": "9.0",
+              "claim": "Planar trusses must satisfy determinacy criteria to ensure kinematic stability before individual member stresses are calculated.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "9.1",
+              "claim": "slender compression elements remain vulnerable to elastic instability as defined by Euler buckling theory.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "9.2",
+              "claim": "Practical limitations of this model include the reliance on idealized pin-connected joints and linear-elastic material assumptions.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Optimization of steel truss bridge",
+          "authors": [
+            "Shahi",
+            "Mandal"
+          ],
+          "year": 2023,
+          "doi": "10.5958/2278-4853.2023.00035.6",
+          "url": "https://doi.org/10.5958/2278-4853.2023.00035.6",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This thesis aims to optimize the weight for double lane steel truss bridge with RCC composite deck of 100m span. The optimization here is targeted to achieve minimum weight of the steel and relationship between weight of steel and truss height, weight of truss and height to span ratio, wind force and truss height to span ratio. The analysis and design is based on IRC codes and guidelines using MS-excel sheets and SAP2000 computer software. The study outcome shows that total weight of stringer and cross girder found minimum for maximum spacing of stringer possible for minimum thickness of deck. The total wind force acting on the truss bridge girder is increases with increases in height of girder approximately linearly and it decreases with increases in panel spacing up to certain limit then increases with increases in panel spacing.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "The Reinforcement Research on Assemble Steel Truss Bridge",
+          "authors": [
+            "Zhang",
+            "Wan",
+            "Zhang"
+          ],
+          "year": 2013,
+          "doi": "10.4028/www.scientific.net/amr.779-780.226",
+          "url": "https://doi.org/10.4028/www.scientific.net/amr.779-780.226",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The article uses a original prefabricated steel bridge as example,briefly introduces the truss element calculation theory. Selecting different reinforcement, modeling of the reinforcement with the Midas / Civil program, emphatically analyze the stress and deflection of the full-bridge under each reinforcement, then comparison the results with the allowable value ,finally select a best reinforcement program,provides reinforcement and repair practical reference for fabricated steel truss bridge.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Dynamic Performance Analysis of Steel Truss Bridge",
+          "authors": [
+            "Wang",
+            "Xu",
+            "Qin",
+            "Zhang"
+          ],
+          "year": 2013,
+          "doi": "10.4028/www.scientific.net/amm.423-426.1548",
+          "url": "https://doi.org/10.4028/www.scientific.net/amm.423-426.1548",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Steel truss bridge is an important part of transportation hub and lifeline engineering, it recently has attracted more attention on dynamic performance of steel truss bridge. In this paper, the ANSYS software is used to perform the modal analysis of steel truss bridge, and we find that the main bridge are more sensitive to the vertical earthquake (i.e., Y direction). In the earthquake response spectrum analysis on Y direction, we find that the maximum deformation is at mid-span of steel truss bridge. In the transient analysis of seismic waves, under the action of horizontal and vertical earthquake accelerations, the structure displacement dynamic diagram and time-history displacement curve are obtained and some conclusions are drawn.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Russell C. Hibbeler, Engineering Mechanics: Statics.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Horizontal equilibrium: \u03a3Fx = 0; Vertical equilibrium: \u03a3Fy = 0; Moment equilibrium: \u03a3M = 0; Determinacy of a planar truss with three support reactions: m = 2j \u2212 3",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        },
+        "5": {
+          "title": "Russell C. Hibbeler, Mechanics of Materials.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Axial stress: \u03c3 = F / A; Axial strain: \u03b5 = \u0394L / L; Hooke's law: \u03c3 = E\u03b5; Axial elongation: \u0394L = F L / (A E); Euler buckling load: Fcr = \u03c0\u00b2EI / (KL)\u00b2",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        }
+      },
+      "contentHash": "d3a51d20a69b96f90db84c0b9a3bbdaf920b3c42db778618ca2a35a8cec37daf",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "truss-original.docx",
+    "sha256": "63a467ce581590f80bda131e387cd8b1c147596676ca866b08bead3069359bb7",
+    "bookmarks": 17,
+    "links": 39
+  }
+}

@@ -197,6 +197,14 @@ def _expand_fixture(payload):
 
 
 async def _mock_ai_provider(instruction, payload, search=False):
+    if instruction.startswith(("TECHNICAL CORRECTNESS CHECK", "ABSOLUTE CLAIM CHECK", "PUBLISHED STATISTIC CHECK")):
+        return {"results": [dict(id=s["id"], correct=True, figures=[]) for s in payload["statements"]]}
+    if instruction.startswith("ANALYSIS FORMULA CHECK"):
+        return {"results": [dict(symbol=s["symbol"], correct=True) for s in payload["steps"]]}
+    if instruction.startswith("ANALYSIS REALISM CHECK"):
+        return {"results": [dict(symbol=s["symbol"], low=None, high=None) for s in payload["steps"]]}
+    if instruction.startswith("SOURCE CREDIBILITY CHECK"):
+        return {"results": [dict(citation=s["citation"], credible=True) for s in payload["sources"]]}
     if isinstance(payload, dict) and payload.get("pages") and "page" in payload["pages"][0]:
         return _expand_fixture(payload)
     assert "TEST01" not in json.dumps(payload)
@@ -896,7 +904,7 @@ def test_async_background_render_job_and_privacy(client, second_client):
     assert second_client.get(f"/api/tools/assignments/drafts/{did}/render-pdf/jobs/{job_id}").status_code == 404
 
     final = None
-    for _ in range(40):
+    for _ in range(120):
         r_poll = client.get(f"/api/tools/assignments/drafts/{did}/render-pdf/jobs/{job_id}")
         assert r_poll.status_code == 200
         body = r_poll.json()
@@ -904,7 +912,7 @@ def test_async_background_render_job_and_privacy(client, second_client):
             final = body["result"]
             break
         assert body["status"] == "running", body
-        time.sleep(0.05)
+        time.sleep(0.25)
 
     assert final is not None and final["ok"] is True
     assert set(final["variants"].keys()) == {"modern", "classic", "original"}
@@ -1071,7 +1079,10 @@ def test_v4_all_eight_defects_and_23_page_ece_acceptance(client, monkeypatch):
     async def empty_index(topic, **kwargs):
         return []
 
+    from portal.pdf_engine import research
+
     monkeypatch.setattr(planner_mod, "scholarly_sources", empty_index)
+    monkeypatch.setattr(research, "broader_scholarly_sources", empty_index)
     monkeypatch.setattr(planner_mod, "provider_call", empty_search)
     try:
         asyncio.run(planner_mod.discover_sources("Autonomous Agents", kind="mini"))

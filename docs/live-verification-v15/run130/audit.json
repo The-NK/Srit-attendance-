@@ -1,0 +1,456 @@
+{
+  "h03-green-revolution": {
+    "status": 200,
+    "seconds": 550.84,
+    "revision": {
+      "commit": "95c59c7fb91cb21761d9ed35cf388b274fc749bc",
+      "workingTreeDirty": false,
+      "workingTreeChangesSha256": null,
+      "started": "2026-12-29T06:02:28-0800"
+    },
+    "title": "The Green Revolution in Punjab: Gains and Ecological Costs",
+    "pagination": {
+      "requestedPages": 9,
+      "exhibitPages": 1,
+      "totalPages": 10,
+      "policy": "The seminar template contains 9 pages. Uploaded photos are appended on additional exhibit pages, with up to two photos per page."
+    },
+    "reviewStatus": "passed",
+    "reviewedSections": 8,
+    "totalSections": 8,
+    "findings": [],
+    "styles": {
+      "classic": {
+        "pdf": "h03-green-revolution-classic.pdf",
+        "sha256": "39842ff7ad6ec62c500ca2b05a42ec6f813dc8464de4ee8e8a3c92c0cba45701",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": null,
+          "technical_depth": 9.5,
+          "research_and_references": 9.5
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "not-applicable",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 89,
+            "body": false,
+            "verticalFill": 99.09,
+            "bandCoverage": 43.19,
+            "vectorDrawings": 9,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 233,
+            "body": true,
+            "verticalFill": 96.4,
+            "bandCoverage": 77.12,
+            "vectorDrawings": 45,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 208,
+            "body": true,
+            "verticalFill": 87.61,
+            "bandCoverage": 60.85,
+            "vectorDrawings": 21,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 320,
+            "body": true,
+            "verticalFill": 84.62,
+            "bandCoverage": 46.71,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 343,
+            "body": true,
+            "verticalFill": 90.18,
+            "bandCoverage": 51.64,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 342,
+            "body": true,
+            "verticalFill": 89.69,
+            "bandCoverage": 48.36,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 437,
+            "body": true,
+            "verticalFill": 91.75,
+            "bandCoverage": 61.51,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 334,
+            "body": true,
+            "verticalFill": 89.06,
+            "bandCoverage": 48.63,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 4,
+            "body": false,
+            "verticalFill": 2.33,
+            "bandCoverage": 2.33,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 10,
+            "words": 108,
+            "body": false,
+            "verticalFill": 97.75,
+            "bandCoverage": 42.9,
+            "vectorDrawings": 29,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "h03-green-revolution-classic.docx",
+          "sha256": "fbd68b213d7dd736909dbe6476652d0796c55f5396212facf5ec4ca958ac5ca9",
+          "editableParagraphs": 61,
+          "editableTables": 3,
+          "reportParagraphs": 21,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "modern": {
+        "pdf": "h03-green-revolution-modern.pdf",
+        "sha256": "f004ea0d973120213164169743b06be23f11dcd25778a2fac0f2ff4d179f0110",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": null,
+          "technical_depth": 9.5,
+          "research_and_references": 9.5
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "not-applicable",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 71,
+            "body": false,
+            "verticalFill": 94.77,
+            "bandCoverage": 32.13,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 246,
+            "body": true,
+            "verticalFill": 95.34,
+            "bandCoverage": 77.3,
+            "vectorDrawings": 29,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 221,
+            "body": true,
+            "verticalFill": 88.21,
+            "bandCoverage": 62.56,
+            "vectorDrawings": 18,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 333,
+            "body": true,
+            "verticalFill": 85.17,
+            "bandCoverage": 48.19,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 356,
+            "body": true,
+            "verticalFill": 90.83,
+            "bandCoverage": 53.2,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 355,
+            "body": true,
+            "verticalFill": 90.32,
+            "bandCoverage": 49.86,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 450,
+            "body": true,
+            "verticalFill": 92.41,
+            "bandCoverage": 63.23,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 347,
+            "body": true,
+            "verticalFill": 89.69,
+            "bandCoverage": 50.14,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 17,
+            "body": false,
+            "verticalFill": 3.06,
+            "bandCoverage": 3.06,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 10,
+            "words": 121,
+            "body": false,
+            "verticalFill": 96.23,
+            "bandCoverage": 44.15,
+            "vectorDrawings": 19,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "h03-green-revolution-modern.docx",
+          "sha256": "1fcf5a84c6ee62c91a3e6b6e7d14136bb5e46504c6d79a85fd74191843501a88",
+          "editableParagraphs": 63,
+          "editableTables": 3,
+          "reportParagraphs": 21,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "original": {
+        "pdf": "h03-green-revolution-original.pdf",
+        "sha256": "6cf1fc1ccfb7dde11a83f3c4955fbf3c04756bd7343ebee1c76138bb98052f8a",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": null,
+          "technical_depth": 9.5,
+          "research_and_references": 9.5
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "not-applicable",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 68,
+            "body": false,
+            "verticalFill": 87.79,
+            "bandCoverage": 33.85,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 233,
+            "body": true,
+            "verticalFill": 94.52,
+            "bandCoverage": 76.99,
+            "vectorDrawings": 27,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 208,
+            "body": true,
+            "verticalFill": 86.28,
+            "bandCoverage": 60.71,
+            "vectorDrawings": 16,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 320,
+            "body": true,
+            "verticalFill": 83.29,
+            "bandCoverage": 46.58,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 343,
+            "body": true,
+            "verticalFill": 91.5,
+            "bandCoverage": 51.51,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 342,
+            "body": true,
+            "verticalFill": 88.35,
+            "bandCoverage": 48.22,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 437,
+            "body": true,
+            "verticalFill": 90.41,
+            "bandCoverage": 61.37,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 334,
+            "body": true,
+            "verticalFill": 87.73,
+            "bandCoverage": 48.49,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 4,
+            "body": false,
+            "verticalFill": 2.19,
+            "bandCoverage": 2.19,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 10,
+            "words": 108,
+            "body": false,
+            "verticalFill": 98.61,
+            "bandCoverage": 42.79,
+            "vectorDrawings": 23,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "h03-green-revolution-original.docx",
+          "sha256": "9b4d23de16862f1852a95a5a235c72e16e4878f0ec6131f2d8063ef931bd549a",
+          "editableParagraphs": 61,
+          "editableTables": 3,
+          "reportParagraphs": 21,
+          "paragraphsNotMatchedExactly": []
+        }
+      }
+    },
+    "currentChecks": {
+      "status": "completed",
+      "findings": []
+    }
+  }
+}

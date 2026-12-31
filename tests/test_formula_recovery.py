@@ -20,7 +20,7 @@ def test_unicode_and_conversion():
         dict(SPEC, expression="F = m × a", unit="kg · m / s²")
     )
     assert spec["expression"] == "m * a"
-    assert "8 kg*m/s^2" in example
+    assert "8 kg*m/s²" in example
     assert "8000 mN" in checked_formula(dict(SPEC, unit="mN"))[1]
 
 
@@ -31,7 +31,7 @@ def test_bridge_no_user_inputs():
     )
     call.assert_not_awaited()
     assert spec["expression"] == "F / A"
-    assert "80 MPa" in example and "120 kN" in example and "1500 mm^2" in example
+    assert "80 MPa" in example and "120 kN" in example and "1500 mm²" in example
 
 
 @pytest.mark.parametrize(

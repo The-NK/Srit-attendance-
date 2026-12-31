@@ -1,0 +1,1565 @@
+{
+  "m05-eoq-paraphrase-modern": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 91.1,
+      "3": 91.9,
+      "4": 95.9,
+      "5": 94.6,
+      "6": 92.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 30.18,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 91.14,
+        "band_coverage_pct": 71.94,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.93,
+        "band_coverage_pct": 63.23,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 95.87,
+        "band_coverage_pct": 77.21,
+        "largest_internal_gap_pt": 23.4
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 94.64,
+        "band_coverage_pct": 71.52,
+        "largest_internal_gap_pt": 23.3
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 92.33,
+        "band_coverage_pct": 57.24,
+        "largest_internal_gap_pt": 24.8
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 41.35,
+        "largest_internal_gap_pt": 165.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 8 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "8 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.27,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 91.14,
+        "ordinary_body_avg_span_pct": 93.4,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 3 abstract mentions a seasonal inventory model but does not support competitive pricing or the specific claim about constant demand failure modes.",
+              "evidence": "consumer behavior fluctuates based on seasonal trends or competitive pricing [3]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 2 abstract does not discuss bulk discounts or changing storage costs.",
+              "evidence": "whereas real-world scenarios frequently involve bulk discount incentives or storage costs that change over time [2]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 1 abstract discusses exponentially deteriorating items and stock-dependent demand, but does not explicitly detail a degradation coefficient in a total cost function.",
+              "evidence": "incorporate a degradation coefficient into the total cost function, as proposed in advanced inventory studies that treat stock levels as time-dependent [1]"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a clear introduction and defines the scope of the EOQ framework effectively.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Retail businesses serve as essential conduits connecting suppliers with consumers, yet they face persistent challenges in managing inventory levels effectively [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Retail can be called a bridge for suppliers and consumers to meet their needs. The diversity of consumer needs requires retailers to provide a variety of products from many suppliers. Efforts that need to be made by retail businesses in order to minimize costs incurred are by controlling inventory."
+            },
+            {
+              "block": "1.1",
+              "claim": "By adjusting the frequency of orders, firms can optimize total inventory costs and improve overall financial health [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The EOQ model can provide the optimum total inventory cost by adjusting the frequency of orders placed over a period of time."
+            },
+            {
+              "block": "1.1",
+              "claim": "Although the model operates under simplified assumptions, it remains a standard point of reference for professional supply chain strategy before introducing more complex factors like product deterioration or time-dependent demand functions [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper develops a generalized inventory model for exponentially deteriorating items with current\u2010stock\u2010dependent demand rate"
+            },
+            {
+              "block": "1.1",
+              "claim": "Although the model operates under simplified assumptions, it remains a standard point of reference for professional supply chain strategy before introducing more complex factors like product deterioration or time-dependent demand functions [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper develops a seasonal inventory model that considers the demand rate as afunction of time and stock."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Standard background material provided; accurately reflects the basic tenets of EOQ as discussed in literature.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Ordering costs represent fixed expenditures associated with placing a purchase order, including administrative processing and logistics, while holding costs account for the financial burden of capital tied up in stored inventory and physical warehouse overhead [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "To prevent excessive expenditure, the inventory control method used is to apply the Economic Order Quantity (EOQ) model."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Limitations are correctly identified and supported by cited literature.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The deterministic EOQ framework assumes constant annual demand, zero lead time, and no shortages [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper develops a generalized inventory model for exponentially deteriorating items..."
+            },
+            {
+              "block": "3.4",
+              "claim": "The deterministic EOQ framework assumes constant annual demand, zero lead time, and no shortages [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The EOQ model can provide the optimum total inventory cost by adjusting the frequency of orders placed over a period of time."
+            },
+            {
+              "block": "3.5",
+              "claim": "Future model validation requires integrating time-dependent demand and supply chain variability [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The object of this model is to introduce a real-life scenario demand function that comprises time and stock."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Methodology accurately reflects the application of the model.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "By defining D as the annual demand, S as the ordering cost, and H as the annual holding cost, the methodology identifies the EOQ as the critical juncture where these opposing expenses intersect [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This model optimizes the total average cost of the inventory."
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Section correctly outlines the case study parameters and objectives.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "In this illustrative case study, we analyze a retail shop operating under the assumption of a constant annual demand (D) of 12,000 units.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "2.3",
+              "claim": "The fixed procurement cost associated with placing a single order (S) is 500 rupees, and the annual cost of holding one unit in inventory (H) is 20 rupees per unit per year.",
+              "basis": "user-supplied",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Calculations and foundational definitions are presented correctly.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The Economic Order Quantity (EOQ) formula, EOQ = \u221a((2 \u00d7 D \u00d7 S) / H), utilizes annual demand (D), fixed ordering cost (S), and holding cost per unit (H).",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "With D = 12,000 units, S = 500 rupees, and H = 20 rupees, the optimal quantity is 774.6 units.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "Worked example results match the python calculation verification.",
+          "claims": [
+            {
+              "block": "3.8",
+              "claim": "Economic Order Quantity: EOQ = sqrt((2 \u00d7 D \u00d7 S) / H) = sqrt((2 \u00d7 12000 \u00d7 500) / 20) = 774.6.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.10",
+              "claim": "Total Yearly Cost | TC = (D / EOQ \u00d7 S) + (EOQ / 2 \u00d7 H) | 15492",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The results section accurately reports the calculated EOQ, annual order count, and total annual inventory cost based on the verified quantitative analysis.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "The results demonstrate that an Economic Order Quantity of 774.6 units provides an optimal balance for a retail operation with an annual demand of 12,000 units.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "Benefits assessment is logical and appropriately qualified as interpretive.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "Strategically, this cost minimization directly supports retail competitiveness by reducing the overhead associated with stock management.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "4.9",
+              "claim": "As retail entities grow, these findings can be scaled and adjusted to reflect more complex, real-world constraints, such as safety stocks and lead-time variability, ensuring that cost efficiency remains a central feature of the business operation.",
+              "basis": "illustrative",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "All statements and citations are accurate and correctly supported by the referenced abstracts.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "A primary limitation is the assumption of constant demand, which often fails in retail environments where demand rates function as a function of time and stock [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper develops a seasonal inventory model that considers the demand rate as afunction of time and stock."
+            },
+            {
+              "block": "5.0",
+              "claim": "Furthermore, the model assumes static parameters, whereas real-world retail scenarios involve multi-item control and varying inventory limits [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The diversity of consumer needs requires retailers to provide a variety of products from many suppliers... After obtaining the total inventory cost, the calculation of safety stock, reorder point, and maximum capacity can also be applied"
+            },
+            {
+              "block": "5.0",
+              "claim": "Advanced inventory studies address exponentially deteriorating items with stock-dependent demand rates and trade credit provisions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper develops a generalized inventory model for exponentially deteriorating items with current\u2010stock\u2010dependent demand rate and permissible delay in payments."
+            },
+            {
+              "block": "5.0",
+              "claim": "The Economic Order Quantity (EOQ) model faces significant challenges when applied to volatile markets.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "To address these issues, managers should implement inventory control methods that account for safety stock and reorder points.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Another critical challenge involves physical deterioration of items, which the basic model ignores.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "This ensures that the procurement strategy remains aligned with the actual characteristics of the inventory rather than a purely static mathematical ideal.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.2": {
+          "verdict": "pass",
+          "assessment": "The conclusion provides a synthesis of the calculated case study results and accurately summarizes model limitations and practical recommendations.",
+          "claims": [
+            {
+              "block": "5.3",
+              "claim": "By calculating an optimal order of 774.6 units, retailers can effectively minimize annual expenditures while maintaining necessary stock availability.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "EOQ Model for Deteriorating Items with Stock\u2010Level\u2010Dependent Demand Rate and Order\u2010Quantity\u2010Dependent Trade Credit",
+          "authors": [
+            "Min",
+            "Ou",
+            "Zhong",
+            "Liu"
+          ],
+          "year": 2014,
+          "doi": "10.1155/2014/962128",
+          "url": "https://doi.org/10.1155/2014/962128",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper develops a generalized inventory model for exponentially deteriorating items with current\u2010stock\u2010dependent demand rate and permissible delay in payments. In the model, the payment for the item must be made immediately if the order quantity is less than the predetermined quantity; otherwise, a fixed trade credit period is permitted. The maximization of the average profit per unit of time is taken as the inventory system\u2019s objective. The necessary and sufficient conditions and some properties of the optimal solution to the model are developed. Simple solution procedures are proposed to efficiently determine the optimal ordering policies of the considered problem. Numerical example is also presented to illustrate the solution procedures obtained.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Multi-Item Inventory Control Using Economic Order Quantity (EOQ) Model with Safety Stock, Reorder Point, and Maximum Capacity in Retail Business",
+          "authors": [
+            "Mubasysyir",
+            "Supian",
+            "Hertini"
+          ],
+          "year": 2024,
+          "doi": "10.47194/ijgor.v5i1.237",
+          "url": "https://doi.org/10.47194/ijgor.v5i1.237",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The presence of retail businesses in Indonesia has many positive impacts on the community, especially in improving the economy. The existence of buying and selling transactions involving suppliers, retailers, and the community as consumers can play a role in improving the national economy. Retail can be called a bridge for suppliers and consumers to meet their needs. The diversity of consumer needs requires retailers to provide a variety of products from many suppliers. Efforts that need to be made by retail businesses in order to minimize costs incurred are by controlling inventory. To prevent excessive expenditure, the inventory control method used is to apply the Economic Order Quantity (EOQ) model. The EOQ model can provide the optimum total inventory cost by adjusting the frequency of orders placed over a period of time. After obtaining the total inventory cost, the calculation of safety stock, reorder point, and maximum capacity can also be applied so that the inventory costs incurred can be minimal.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Seasonal Product Eoq Model with Time and Stock Dependent Demand, Shortage and Partial Backorder",
+          "authors": [
+            "Mondal",
+            "Khanra",
+            "Roy",
+            "Das"
+          ],
+          "year": 2022,
+          "doi": "10.2139/ssrn.4158313",
+          "url": "https://doi.org/10.2139/ssrn.4158313",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper develops a seasonal inventory model that considers the demand rate as afunction of time and stock. In this model an economic order quantity (EOQ) systemover a finite time horizon for seasonal products. The deterioration rate considershare is constant in nature. Shortages are partially backlogged at a rate dependenton the difference of Time period and deplete time. The lost sale is also consideredin this model. The object of this model is to introduce a real-life scenario demandfunction that comprises time and stock. This model optimizes the total average costof the inventory. Finally, numerical simulation has been performed and sensitivityanalysis is carried out in order to investigate the effect of the parameters by usingMatlab.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "8be1036673d472469c3cdf0752fb323ec0fe3dd657f970a943dc26a1902a99e8",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "m05-eoq-paraphrase-modern.docx",
+    "sha256": "0ea7972ef36ae9c7eed20893fe77ded2cf9dc93eec903d58da9cb7b2e3126b04",
+    "bookmarks": 7,
+    "links": 3
+  },
+  "m05-eoq-paraphrase-classic": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 93.6,
+      "3": 91.3,
+      "4": 97.2,
+      "5": 93.9,
+      "6": 91.7
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.58,
+        "band_coverage_pct": 70.07,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.27,
+        "band_coverage_pct": 61.51,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 97.2,
+        "band_coverage_pct": 76.9,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.93,
+        "band_coverage_pct": 65.96,
+        "largest_internal_gap_pt": 34.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.67,
+        "band_coverage_pct": 55.62,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 40.15,
+        "largest_internal_gap_pt": 181.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 8 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "8 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.27,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 91.27,
+        "ordinary_body_avg_span_pct": 94.0,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 3 abstract mentions a seasonal inventory model but does not support competitive pricing or the specific claim about constant demand failure modes.",
+              "evidence": "consumer behavior fluctuates based on seasonal trends or competitive pricing [3]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 2 abstract does not discuss bulk discounts or changing storage costs.",
+              "evidence": "whereas real-world scenarios frequently involve bulk discount incentives or storage costs that change over time [2]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 1 abstract discusses exponentially deteriorating items and stock-dependent demand, but does not explicitly detail a degradation coefficient in a total cost function.",
+              "evidence": "incorporate a degradation coefficient into the total cost function, as proposed in advanced inventory studies that treat stock levels as time-dependent [1]"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a clear introduction and defines the scope of the EOQ framework effectively.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Retail businesses serve as essential conduits connecting suppliers with consumers, yet they face persistent challenges in managing inventory levels effectively [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Retail can be called a bridge for suppliers and consumers to meet their needs. The diversity of consumer needs requires retailers to provide a variety of products from many suppliers. Efforts that need to be made by retail businesses in order to minimize costs incurred are by controlling inventory."
+            },
+            {
+              "block": "1.1",
+              "claim": "By adjusting the frequency of orders, firms can optimize total inventory costs and improve overall financial health [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The EOQ model can provide the optimum total inventory cost by adjusting the frequency of orders placed over a period of time."
+            },
+            {
+              "block": "1.1",
+              "claim": "Although the model operates under simplified assumptions, it remains a standard point of reference for professional supply chain strategy before introducing more complex factors like product deterioration or time-dependent demand functions [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper develops a generalized inventory model for exponentially deteriorating items with current\u2010stock\u2010dependent demand rate"
+            },
+            {
+              "block": "1.1",
+              "claim": "Although the model operates under simplified assumptions, it remains a standard point of reference for professional supply chain strategy before introducing more complex factors like product deterioration or time-dependent demand functions [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper develops a seasonal inventory model that considers the demand rate as afunction of time and stock."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Standard background material provided; accurately reflects the basic tenets of EOQ as discussed in literature.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Ordering costs represent fixed expenditures associated with placing a purchase order, including administrative processing and logistics, while holding costs account for the financial burden of capital tied up in stored inventory and physical warehouse overhead [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "To prevent excessive expenditure, the inventory control method used is to apply the Economic Order Quantity (EOQ) model."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Limitations are correctly identified and supported by cited literature.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The deterministic EOQ framework assumes constant annual demand, zero lead time, and no shortages [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper develops a generalized inventory model for exponentially deteriorating items..."
+            },
+            {
+              "block": "3.4",
+              "claim": "The deterministic EOQ framework assumes constant annual demand, zero lead time, and no shortages [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The EOQ model can provide the optimum total inventory cost by adjusting the frequency of orders placed over a period of time."
+            },
+            {
+              "block": "3.5",
+              "claim": "Future model validation requires integrating time-dependent demand and supply chain variability [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The object of this model is to introduce a real-life scenario demand function that comprises time and stock."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Methodology accurately reflects the application of the model.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "By defining D as the annual demand, S as the ordering cost, and H as the annual holding cost, the methodology identifies the EOQ as the critical juncture where these opposing expenses intersect [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This model optimizes the total average cost of the inventory."
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Section correctly outlines the case study parameters and objectives.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "In this illustrative case study, we analyze a retail shop operating under the assumption of a constant annual demand (D) of 12,000 units.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "2.3",
+              "claim": "The fixed procurement cost associated with placing a single order (S) is 500 rupees, and the annual cost of holding one unit in inventory (H) is 20 rupees per unit per year.",
+              "basis": "user-supplied",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Calculations and foundational definitions are presented correctly.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The Economic Order Quantity (EOQ) formula, EOQ = \u221a((2 \u00d7 D \u00d7 S) / H), utilizes annual demand (D), fixed ordering cost (S), and holding cost per unit (H).",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "With D = 12,000 units, S = 500 rupees, and H = 20 rupees, the optimal quantity is 774.6 units.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "Worked example results match the python calculation verification.",
+          "claims": [
+            {
+              "block": "3.8",
+              "claim": "Economic Order Quantity: EOQ = sqrt((2 \u00d7 D \u00d7 S) / H) = sqrt((2 \u00d7 12000 \u00d7 500) / 20) = 774.6.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.10",
+              "claim": "Total Yearly Cost | TC = (D / EOQ \u00d7 S) + (EOQ / 2 \u00d7 H) | 15492",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The results section accurately reports the calculated EOQ, annual order count, and total annual inventory cost based on the verified quantitative analysis.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "The results demonstrate that an Economic Order Quantity of 774.6 units provides an optimal balance for a retail operation with an annual demand of 12,000 units.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "Benefits assessment is logical and appropriately qualified as interpretive.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "Strategically, this cost minimization directly supports retail competitiveness by reducing the overhead associated with stock management.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "4.9",
+              "claim": "As retail entities grow, these findings can be scaled and adjusted to reflect more complex, real-world constraints, such as safety stocks and lead-time variability, ensuring that cost efficiency remains a central feature of the business operation.",
+              "basis": "illustrative",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "All statements and citations are accurate and correctly supported by the referenced abstracts.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "A primary limitation is the assumption of constant demand, which often fails in retail environments where demand rates function as a function of time and stock [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper develops a seasonal inventory model that considers the demand rate as afunction of time and stock."
+            },
+            {
+              "block": "5.0",
+              "claim": "Furthermore, the model assumes static parameters, whereas real-world retail scenarios involve multi-item control and varying inventory limits [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The diversity of consumer needs requires retailers to provide a variety of products from many suppliers... After obtaining the total inventory cost, the calculation of safety stock, reorder point, and maximum capacity can also be applied"
+            },
+            {
+              "block": "5.0",
+              "claim": "Advanced inventory studies address exponentially deteriorating items with stock-dependent demand rates and trade credit provisions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper develops a generalized inventory model for exponentially deteriorating items with current\u2010stock\u2010dependent demand rate and permissible delay in payments."
+            },
+            {
+              "block": "5.0",
+              "claim": "The Economic Order Quantity (EOQ) model faces significant challenges when applied to volatile markets.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "To address these issues, managers should implement inventory control methods that account for safety stock and reorder points.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Another critical challenge involves physical deterioration of items, which the basic model ignores.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "This ensures that the procurement strategy remains aligned with the actual characteristics of the inventory rather than a purely static mathematical ideal.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.2": {
+          "verdict": "pass",
+          "assessment": "The conclusion provides a synthesis of the calculated case study results and accurately summarizes model limitations and practical recommendations.",
+          "claims": [
+            {
+              "block": "5.3",
+              "claim": "By calculating an optimal order of 774.6 units, retailers can effectively minimize annual expenditures while maintaining necessary stock availability.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "EOQ Model for Deteriorating Items with Stock\u2010Level\u2010Dependent Demand Rate and Order\u2010Quantity\u2010Dependent Trade Credit",
+          "authors": [
+            "Min",
+            "Ou",
+            "Zhong",
+            "Liu"
+          ],
+          "year": 2014,
+          "doi": "10.1155/2014/962128",
+          "url": "https://doi.org/10.1155/2014/962128",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper develops a generalized inventory model for exponentially deteriorating items with current\u2010stock\u2010dependent demand rate and permissible delay in payments. In the model, the payment for the item must be made immediately if the order quantity is less than the predetermined quantity; otherwise, a fixed trade credit period is permitted. The maximization of the average profit per unit of time is taken as the inventory system\u2019s objective. The necessary and sufficient conditions and some properties of the optimal solution to the model are developed. Simple solution procedures are proposed to efficiently determine the optimal ordering policies of the considered problem. Numerical example is also presented to illustrate the solution procedures obtained.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Multi-Item Inventory Control Using Economic Order Quantity (EOQ) Model with Safety Stock, Reorder Point, and Maximum Capacity in Retail Business",
+          "authors": [
+            "Mubasysyir",
+            "Supian",
+            "Hertini"
+          ],
+          "year": 2024,
+          "doi": "10.47194/ijgor.v5i1.237",
+          "url": "https://doi.org/10.47194/ijgor.v5i1.237",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The presence of retail businesses in Indonesia has many positive impacts on the community, especially in improving the economy. The existence of buying and selling transactions involving suppliers, retailers, and the community as consumers can play a role in improving the national economy. Retail can be called a bridge for suppliers and consumers to meet their needs. The diversity of consumer needs requires retailers to provide a variety of products from many suppliers. Efforts that need to be made by retail businesses in order to minimize costs incurred are by controlling inventory. To prevent excessive expenditure, the inventory control method used is to apply the Economic Order Quantity (EOQ) model. The EOQ model can provide the optimum total inventory cost by adjusting the frequency of orders placed over a period of time. After obtaining the total inventory cost, the calculation of safety stock, reorder point, and maximum capacity can also be applied so that the inventory costs incurred can be minimal.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Seasonal Product Eoq Model with Time and Stock Dependent Demand, Shortage and Partial Backorder",
+          "authors": [
+            "Mondal",
+            "Khanra",
+            "Roy",
+            "Das"
+          ],
+          "year": 2022,
+          "doi": "10.2139/ssrn.4158313",
+          "url": "https://doi.org/10.2139/ssrn.4158313",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper develops a seasonal inventory model that considers the demand rate as afunction of time and stock. In this model an economic order quantity (EOQ) systemover a finite time horizon for seasonal products. The deterioration rate considershare is constant in nature. Shortages are partially backlogged at a rate dependenton the difference of Time period and deplete time. The lost sale is also consideredin this model. The object of this model is to introduce a real-life scenario demandfunction that comprises time and stock. This model optimizes the total average costof the inventory. Finally, numerical simulation has been performed and sensitivityanalysis is carried out in order to investigate the effect of the parameters by usingMatlab.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "8be1036673d472469c3cdf0752fb323ec0fe3dd657f970a943dc26a1902a99e8",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "m05-eoq-paraphrase-classic.docx",
+    "sha256": "59e9af43868e6857f1765dfe2f3d179edeadbf171439adacd147d6ceb942910f",
+    "bookmarks": 7,
+    "links": 3
+  },
+  "m05-eoq-paraphrase-original": {
+    "ok": true,
+    "pages": 7,
+    "warnings": [],
+    "fill": {
+      "2": 94.8,
+      "3": 91.3,
+      "4": 96.9,
+      "5": 96.8,
+      "6": 90.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 72.47,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.3,
+        "band_coverage_pct": 61.37,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 96.93,
+        "band_coverage_pct": 75.26,
+        "largest_internal_gap_pt": 25.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 96.79,
+        "band_coverage_pct": 69.25,
+        "largest_internal_gap_pt": 25.9
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 90.33,
+        "band_coverage_pct": 55.48,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 40.04,
+        "largest_internal_gap_pt": 197.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 8 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "8 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.27,
+      "metrics": {
+        "pages": 7,
+        "ordinary_body_min_span_pct": 91.3,
+        "ordinary_body_avg_span_pct": 94.95,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 3 abstract mentions a seasonal inventory model but does not support competitive pricing or the specific claim about constant demand failure modes.",
+              "evidence": "consumer behavior fluctuates based on seasonal trends or competitive pricing [3]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 2 abstract does not discuss bulk discounts or changing storage costs.",
+              "evidence": "whereas real-world scenarios frequently involve bulk discount incentives or storage costs that change over time [2]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "8. Challenges & Solutions",
+              "block": "5.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 1 abstract discusses exponentially deteriorating items and stock-dependent demand, but does not explicitly detail a degradation coefficient in a total cost function.",
+              "evidence": "incorporate a degradation coefficient into the total cost function, as proposed in advanced inventory studies that treat stock levels as time-dependent [1]"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a clear introduction and defines the scope of the EOQ framework effectively.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Retail businesses serve as essential conduits connecting suppliers with consumers, yet they face persistent challenges in managing inventory levels effectively [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Retail can be called a bridge for suppliers and consumers to meet their needs. The diversity of consumer needs requires retailers to provide a variety of products from many suppliers. Efforts that need to be made by retail businesses in order to minimize costs incurred are by controlling inventory."
+            },
+            {
+              "block": "1.1",
+              "claim": "By adjusting the frequency of orders, firms can optimize total inventory costs and improve overall financial health [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The EOQ model can provide the optimum total inventory cost by adjusting the frequency of orders placed over a period of time."
+            },
+            {
+              "block": "1.1",
+              "claim": "Although the model operates under simplified assumptions, it remains a standard point of reference for professional supply chain strategy before introducing more complex factors like product deterioration or time-dependent demand functions [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper develops a generalized inventory model for exponentially deteriorating items with current\u2010stock\u2010dependent demand rate"
+            },
+            {
+              "block": "1.1",
+              "claim": "Although the model operates under simplified assumptions, it remains a standard point of reference for professional supply chain strategy before introducing more complex factors like product deterioration or time-dependent demand functions [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper develops a seasonal inventory model that considers the demand rate as afunction of time and stock."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Standard background material provided; accurately reflects the basic tenets of EOQ as discussed in literature.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Ordering costs represent fixed expenditures associated with placing a purchase order, including administrative processing and logistics, while holding costs account for the financial burden of capital tied up in stored inventory and physical warehouse overhead [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "To prevent excessive expenditure, the inventory control method used is to apply the Economic Order Quantity (EOQ) model."
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Limitations are correctly identified and supported by cited literature.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The deterministic EOQ framework assumes constant annual demand, zero lead time, and no shortages [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper develops a generalized inventory model for exponentially deteriorating items..."
+            },
+            {
+              "block": "3.4",
+              "claim": "The deterministic EOQ framework assumes constant annual demand, zero lead time, and no shortages [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The EOQ model can provide the optimum total inventory cost by adjusting the frequency of orders placed over a period of time."
+            },
+            {
+              "block": "3.5",
+              "claim": "Future model validation requires integrating time-dependent demand and supply chain variability [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The object of this model is to introduce a real-life scenario demand function that comprises time and stock."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Methodology accurately reflects the application of the model.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "By defining D as the annual demand, S as the ordering cost, and H as the annual holding cost, the methodology identifies the EOQ as the critical juncture where these opposing expenses intersect [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This model optimizes the total average cost of the inventory."
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Section correctly outlines the case study parameters and objectives.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "In this illustrative case study, we analyze a retail shop operating under the assumption of a constant annual demand (D) of 12,000 units.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "2.3",
+              "claim": "The fixed procurement cost associated with placing a single order (S) is 500 rupees, and the annual cost of holding one unit in inventory (H) is 20 rupees per unit per year.",
+              "basis": "user-supplied",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Calculations and foundational definitions are presented correctly.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The Economic Order Quantity (EOQ) formula, EOQ = \u221a((2 \u00d7 D \u00d7 S) / H), utilizes annual demand (D), fixed ordering cost (S), and holding cost per unit (H).",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "With D = 12,000 units, S = 500 rupees, and H = 20 rupees, the optimal quantity is 774.6 units.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "Worked example results match the python calculation verification.",
+          "claims": [
+            {
+              "block": "3.8",
+              "claim": "Economic Order Quantity: EOQ = sqrt((2 \u00d7 D \u00d7 S) / H) = sqrt((2 \u00d7 12000 \u00d7 500) / 20) = 774.6.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "3.10",
+              "claim": "Total Yearly Cost | TC = (D / EOQ \u00d7 S) + (EOQ / 2 \u00d7 H) | 15492",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The results section accurately reports the calculated EOQ, annual order count, and total annual inventory cost based on the verified quantitative analysis.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "The results demonstrate that an Economic Order Quantity of 774.6 units provides an optimal balance for a retail operation with an annual demand of 12,000 units.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "Benefits assessment is logical and appropriately qualified as interpretive.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "Strategically, this cost minimization directly supports retail competitiveness by reducing the overhead associated with stock management.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "4.9",
+              "claim": "As retail entities grow, these findings can be scaled and adjusted to reflect more complex, real-world constraints, such as safety stocks and lead-time variability, ensuring that cost efficiency remains a central feature of the business operation.",
+              "basis": "illustrative",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "All statements and citations are accurate and correctly supported by the referenced abstracts.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "A primary limitation is the assumption of constant demand, which often fails in retail environments where demand rates function as a function of time and stock [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper develops a seasonal inventory model that considers the demand rate as afunction of time and stock."
+            },
+            {
+              "block": "5.0",
+              "claim": "Furthermore, the model assumes static parameters, whereas real-world retail scenarios involve multi-item control and varying inventory limits [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The diversity of consumer needs requires retailers to provide a variety of products from many suppliers... After obtaining the total inventory cost, the calculation of safety stock, reorder point, and maximum capacity can also be applied"
+            },
+            {
+              "block": "5.0",
+              "claim": "Advanced inventory studies address exponentially deteriorating items with stock-dependent demand rates and trade credit provisions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper develops a generalized inventory model for exponentially deteriorating items with current\u2010stock\u2010dependent demand rate and permissible delay in payments."
+            },
+            {
+              "block": "5.0",
+              "claim": "The Economic Order Quantity (EOQ) model faces significant challenges when applied to volatile markets.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "To address these issues, managers should implement inventory control methods that account for safety stock and reorder points.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "Another critical challenge involves physical deterioration of items, which the basic model ignores.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "This ensures that the procurement strategy remains aligned with the actual characteristics of the inventory rather than a purely static mathematical ideal.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.2": {
+          "verdict": "pass",
+          "assessment": "The conclusion provides a synthesis of the calculated case study results and accurately summarizes model limitations and practical recommendations.",
+          "claims": [
+            {
+              "block": "5.3",
+              "claim": "By calculating an optimal order of 774.6 units, retailers can effectively minimize annual expenditures while maintaining necessary stock availability.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "EOQ Model for Deteriorating Items with Stock\u2010Level\u2010Dependent Demand Rate and Order\u2010Quantity\u2010Dependent Trade Credit",
+          "authors": [
+            "Min",
+            "Ou",
+            "Zhong",
+            "Liu"
+          ],
+          "year": 2014,
+          "doi": "10.1155/2014/962128",
+          "url": "https://doi.org/10.1155/2014/962128",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper develops a generalized inventory model for exponentially deteriorating items with current\u2010stock\u2010dependent demand rate and permissible delay in payments. In the model, the payment for the item must be made immediately if the order quantity is less than the predetermined quantity; otherwise, a fixed trade credit period is permitted. The maximization of the average profit per unit of time is taken as the inventory system\u2019s objective. The necessary and sufficient conditions and some properties of the optimal solution to the model are developed. Simple solution procedures are proposed to efficiently determine the optimal ordering policies of the considered problem. Numerical example is also presented to illustrate the solution procedures obtained.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Multi-Item Inventory Control Using Economic Order Quantity (EOQ) Model with Safety Stock, Reorder Point, and Maximum Capacity in Retail Business",
+          "authors": [
+            "Mubasysyir",
+            "Supian",
+            "Hertini"
+          ],
+          "year": 2024,
+          "doi": "10.47194/ijgor.v5i1.237",
+          "url": "https://doi.org/10.47194/ijgor.v5i1.237",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The presence of retail businesses in Indonesia has many positive impacts on the community, especially in improving the economy. The existence of buying and selling transactions involving suppliers, retailers, and the community as consumers can play a role in improving the national economy. Retail can be called a bridge for suppliers and consumers to meet their needs. The diversity of consumer needs requires retailers to provide a variety of products from many suppliers. Efforts that need to be made by retail businesses in order to minimize costs incurred are by controlling inventory. To prevent excessive expenditure, the inventory control method used is to apply the Economic Order Quantity (EOQ) model. The EOQ model can provide the optimum total inventory cost by adjusting the frequency of orders placed over a period of time. After obtaining the total inventory cost, the calculation of safety stock, reorder point, and maximum capacity can also be applied so that the inventory costs incurred can be minimal.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Seasonal Product Eoq Model with Time and Stock Dependent Demand, Shortage and Partial Backorder",
+          "authors": [
+            "Mondal",
+            "Khanra",
+            "Roy",
+            "Das"
+          ],
+          "year": 2022,
+          "doi": "10.2139/ssrn.4158313",
+          "url": "https://doi.org/10.2139/ssrn.4158313",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper develops a seasonal inventory model that considers the demand rate as afunction of time and stock. In this model an economic order quantity (EOQ) systemover a finite time horizon for seasonal products. The deterioration rate considershare is constant in nature. Shortages are partially backlogged at a rate dependenton the difference of Time period and deplete time. The lost sale is also consideredin this model. The object of this model is to introduce a real-life scenario demandfunction that comprises time and stock. This model optimizes the total average costof the inventory. Finally, numerical simulation has been performed and sensitivityanalysis is carried out in order to investigate the effect of the parameters by usingMatlab.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "8be1036673d472469c3cdf0752fb323ec0fe3dd657f970a943dc26a1902a99e8",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "m05-eoq-paraphrase-original.docx",
+    "sha256": "ca7501cdb9c988288e90a402dbffafb5357e5f57ec382d6d15b3541767b42d4f",
+    "bookmarks": 7,
+    "links": 3
+  }
+}

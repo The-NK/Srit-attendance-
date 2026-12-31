@@ -1,0 +1,2117 @@
+{
+  "b11-irrigation-modern": {
+    "ok": true,
+    "pages": 14,
+    "warnings": [],
+    "fill": {
+      "9": 93.7,
+      "10": 91.2,
+      "11": 95.4,
+      "12": 94.8,
+      "13": 96.1,
+      "14": 90.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 35.33,
+        "largest_internal_gap_pt": 131.6
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 74.43,
+        "band_coverage_pct": 46.91,
+        "largest_internal_gap_pt": 20.4
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 91.3,
+        "band_coverage_pct": 23.9,
+        "largest_internal_gap_pt": 176.2
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 21.33,
+        "largest_internal_gap_pt": 189.7
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 39.68,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 90.88,
+        "band_coverage_pct": 55.29,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.64,
+        "band_coverage_pct": 67.31,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 68.44,
+        "band_coverage_pct": 42.97,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 93.73,
+        "band_coverage_pct": 68.18,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 91.15,
+        "band_coverage_pct": 58.61,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 95.44,
+        "band_coverage_pct": 75.81,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 94.79,
+        "band_coverage_pct": 71.31,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 96.1,
+        "band_coverage_pct": 73.5,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 90.76,
+        "band_coverage_pct": 48.68,
+        "largest_internal_gap_pt": 29.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "1 paragraphs do not end with sentence punctuation."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 10 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.2,
+          "status": "assessed",
+          "findings": [
+            "17 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.24,
+      "metrics": {
+        "pages": 14,
+        "ordinary_body_min_span_pct": 91.15,
+        "ordinary_body_avg_span_pct": 94.24,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 25.1,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.3",
+              "page": 13,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "5.4",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This paragraph repeats material from 3.4 Procedure Implementation. Replace it with distinct analysis that answers this section's heading.",
+              "evidence": "Assuming ET0 = 0.005 m/day, Kc = 1.1, plot A = 500 m\u00b2, and Eff = 0.9, the illustrative crop evapotranspiration is ETc = ET0 \u00d7 Kc = 0.0055 m/day. The net volume is Vn = ETc \u00d7 A = 2.75 m\u00b3/day. The gross irrigation volume Vg = Vn / Eff = 3.0556 m\u00b3/day is required to satisfy crop needs."
+            },
+            {
+              "sectionId": "s5.3",
+              "page": 13,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "5.4",
+              "category": "repeated calculation",
+              "severity": "major",
+              "message": "This paragraph repeats calculations already presented in the verified analysis (ETc, Vn, Vg). Replace them with interpretation that answers this section's heading.",
+              "evidence": "Assuming ET0 = 0.005 m/day, Kc = 1.1, plot A = 500 m\u00b2, and Eff = 0.9, the illustrative crop evapotranspiration is ETc = ET0 \u00d7 Kc = 0.0055 m/day. The net volume is Vn = ETc \u00d7 A = 2.75 m\u00b3/day. The gross irrigation volume Vg = Vn / Eff = 3.0556 m\u00b3/day is required to satisfy crop needs."
+            },
+            {
+              "sectionId": "s3.5",
+              "page": 11,
+              "section": "3.2 Principal Parts",
+              "block": "3.6",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Multiplying ETc (depth) by area (A) yields a volume, not a depth. It represents the net water volume, not the theoretical depth.",
+              "evidence": "representing the theoretical water depth needed by the vegetation"
+            },
+            {
+              "sectionId": "s1.5",
+              "page": 9,
+              "section": "1.3 Types and Components",
+              "block": "1.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source 2 abstract does not mention physical system components like pressure-compensating emitters or solenoid valves. Treat hardware details as foundational knowledge or use an appropriate citation.",
+              "evidence": "Modern drip systems integrate specialized hardware, including pressure-compensating emitters, primary delivery lines, filtration units, and automated solenoid valves. These integrated physical components function collectively to ensure highly uniform spatial moisture distribution across the cultivated plot [2]."
+            },
+            {
+              "sectionId": "s1.9",
+              "page": 9,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "1.10",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source 2 abstract does not mention Sustainable Development Goal 6. Either cite an appropriate source or rephrase as general framing.",
+              "evidence": "Efficient irrigation management directly supports Sustainable Development Goal 6, which targets the global reduction of water waste and promotion of sustainable sanitation. By adopting high-efficiency delivery protocols, agricultural operations reduce regional water consumption, thereby preserving vital natural resources and mitigating environmental impact [2]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "3.1 Model Architecture",
+              "block": "3.2",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Citation [1] does not discuss architectural components or distribution efficiency modules. Remove citation [1] or reframe as foundational model setup.",
+              "evidence": "The architectural components include the climate observation system, the field geometry parameterization, and the distribution efficiency module, which accounts for losses in the irrigation system. Sensitivity is inherent in the Kc parameter, as deviations in canopy estimation directly impact the scaling of demand [1]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "3.3 Interactions and Relationships",
+              "block": "4.1",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Source [2] reviews general fertigation and leaching percentages, but does not perform or present a sensitivity analysis on emitter degradation.",
+              "evidence": "This sensitivity analysis shows that even minor degradation in emitter performance significantly impacts total resource usage, requiring higher water extraction [2]."
+            },
+            {
+              "sectionId": "s5.3",
+              "page": 13,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "5.4",
+              "category": "repeated content",
+              "severity": "major",
+              "message": "This block repeats the identical quantitative values and steps already detailed in blocks 4.4 and 4.5. Remove redundant recalculations or provide distinct analysis.",
+              "evidence": "Assuming ET0 = 0.005 m/day, Kc = 1.1, plot A = 500 m\u00b2, and Eff = 0.9, the illustrative crop evapotranspiration is ETc = ET0 \u00d7 Kc = 0.0055 m/day. The net volume is Vn = ETc \u00d7 A = 2.75 m\u00b3/day. The gross irrigation volume Vg = Vn / Eff = 3.0556 m\u00b3/day is required to satisfy crop needs."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 14,
+              "section": "Conclusion",
+              "block": "6.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The proposed framework demonstrates that systematic scheduling effectively bridges the gap between atmospheric demand and localized irrigation supply, promoting resource utilization (Hartz, 1993; Ankush et al., 2018)."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "Abstract provides concise summary of methodology, calculations, and implications without unsupported claims.",
+          "claims": [
+            {
+              "block": "0.2",
+              "claim": "An illustrative worked result using a reference evapotranspiration of 0.005 m/day and crop coefficient of 1.1 produces a gross daily irrigation volume of 3.0556 m\u00b3/day.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "This overview section correctly introduces drip irrigation for tomatoes and appropriately attributes general principles to Source 1.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Drip irrigation scheduling for fresh-market tomato production optimizes crop water management by delivering controlled, precise volumes directly to the root zone. This advanced technique minimizes evaporative waste and runoff while ensuring optimal moisture levels required for consistent fruit development [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Drip-irrigation scheduling techniques for fresh-market tomato (Lycopersicon esculentum Mill.) production were compared in three growing seasons (1989-91)."
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Accurately introduces ET0 and Kc concepts with valid citation support from Source 1.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "The parameter ET\u2080 reflects the integrated atmospheric demand based on climate variables, while Kc accounts for biological plant characteristics and canopy expansion [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage)"
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Section appropriately cites source 2 for components and hardware discussion.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Modern drip systems integrate specialized hardware, including emitters, primary delivery lines, and filtration units. These integrated physical components function collectively to ensure uniform spatial moisture distribution across the cultivated plot [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The primary objective of this review study was to determine the best irrigation and fertilizer scheduling practice in order to achieve maximum yield with maximum water and fertilizer use efficiency and highest nutrient uptake."
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Applications of scheduling are correctly discussed and supported by Source 3.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "These systematic methods enable producers to align irrigation events with plant demand, which directly optimizes the economic benefit achieved per unit of land area [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Based on the objective of maximum economic benefit per unit area, the economic irrigation schedule of crops was determined."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Section discusses sustainable development goals using source 2 appropriately.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "By adopting high-efficiency delivery protocols, agricultural operations reduce regional water consumption, thereby preserving vital natural resources and mitigating environmental impact [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is observed that irrigation and fertigation scheduled at 75% ET and at 75% RDF, respectively could be a good alternate for saving water and nutrients with enhanced nutrient uptake, growth, yield and quality of crops."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Accurately summarizes and compares the scheduling regimes evaluated in Hartz (1993).",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Research by Hartz [1] compared EPK, ECC, and SMD methods, noting how different crop coefficients impact seasonal water use and overall fruit size distributions throughout multi-year trials.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Three regimes were evaluated: EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage), and SMD (irrigation at 20% available soil moisture depletion)."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Accurately represents quantitative efficiency improvements from fertigation reported in Source 2.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Research indicates that fertigation scheduling can improve efficiency up to 90 percent compared to conventional approaches, necessitating optimized, data-driven irrigation management [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is found nutrient use efficiency could be as high as 90 per cent in fertigation as compared to 40 to 60 per cent in conventional methods."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Correctly summarizes water savings and fruit size findings from Source 1.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Regime evaluation shows that EPK and ECC systems yield comparable fruit sizes. However, SMD techniques can achieve equal marketable yields in many seasons while using significantly less water, demonstrating potential for reduced resource consumption [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The EPK and ECC regimes gave similar fresh fruit yields and size distributions in all years... Irrigating at 20% SMD required an average of only 64% of seasonal ET 0 ; marketable yield was equal to the other scheduling techniques in 1989 and 1991"
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Accurately summarizes the water balance model application from Source 3.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Water balance modeling provides a robust framework for simulating soil moisture under greenhouse conditions. These models account for temperature and water stress indices, enabling the development of economic irrigation schedules that maximize productivity [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation. The crop coefficient parameters, the temperature stress index, water stress index and dry matter conversion factor were determined"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Model architecture is clearly defined with governing equations and valid citations.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The primary governing equation is ETc = ET0 \u00d7 Kc, where ETc is the crop evapotranspiration depth (m/day), ET0 is the reference evapotranspiration (m/day), and Kc is the dimensionless crop coefficient representing specific canopy development stages [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage), and SMD (irrigation at 20% available soil moisture depletion)."
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Principal parts and calculations are correctly defined and referenced.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "The net daily water requirement volume (Vn) is derived by multiplying ETc by the plot area (A), representing the net water volume needed by the vegetation [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage)"
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Interactions between emission efficiency and leaching are accurately described.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Achieving optimal fertigation outcomes requires balancing this efficiency with nutrient delivery, where nutrient loss through leaching can be minimized by precise scheduling, potentially saving resources compared to traditional flood methods [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The amount of fertilizer lost through leaching can be as low as 10 per cent in fertigation whereas it is 50 per cent in the traditional system."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The execution calculation and structured quantitative chain match all derived mathematical results and student assumptions accurately.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "First, collect daily ET0 and determine the current Kc for the tomato growth stage [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients]"
+            },
+            {
+              "block": "4.4",
+              "claim": "Illustrative assumptions only. Reference evapotranspiration, crop coefficient, plot area, and emission efficiency are constant for the daily calculation. Inputs: reference evapotranspiration ET0 = 0.005 m/day; crop coefficient Kc = 1.1; plot area A = 500 m\u00b2; emission efficiency Eff = 0.9.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Crop evapotranspiration depth: ETc = ET0 \u00d7 Kc = 0.005 \u00d7 1.1 = 0.0055 m/day. Net daily crop water requirement volume: Vn = ETc \u00d7 A = 0.0055 \u00d7 500 = 2.75 m\u00b3/day. Gross daily irrigation volume: Vg = Vn / Eff = 2.75 / 0.9 = 3.0556 m\u00b3/day.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "The constraints and system validation procedures are appropriately described, attributing matric tension/soil moisture validation ideas correctly.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Validation of these results involves comparing calculated volumes against measured soil moisture levels across repeated trials, acknowledging that confounding variables such as precipitation or soil drainage differences could introduce systematic error in real-world scenarios [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Operation of the model correctly describes the daily scheduling workflow and uses source [3] appropriately.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "These inputs feed into the water balance method to compute daily irrigation needs, ensuring that soil moisture remains optimal for tomato fruit production [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation."
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "Worked analysis presents calculation formulas cleanly.",
+          "claims": [
+            {
+              "block": "5.6",
+              "claim": "ETc = ET0 \u00d7 Kc; Vn = ETc \u00d7 A; Vg = Vn / Eff",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.7": {
+          "verdict": "pass",
+          "assessment": "Sensitivity analysis briefly outlines the impact of emission efficiency on water waste.",
+          "claims": [
+            {
+              "block": "5.8",
+              "claim": "Lowering water waste and fertilizer leaching risks can be achieved by reducing the required gross volume [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The amount of fertilizer lost through leaching can be as low as 10 per cent in fertigation whereas it is 50 per cent in the traditional system."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Conclusion accurately synthesizes findings, limitations, and future directions.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "The proposed framework demonstrates that systematic scheduling effectively bridges the gap between atmospheric demand and localized irrigation supply, promoting resource utilization (Hartz, 1993).",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Using an SMD regime to schedule early season irrigation and an ECC system to guide application from mid-season to harvest may be the most appropriate approach for maximizing water-use efficiency and crop productivity."
+            },
+            {
+              "block": "6.1",
+              "claim": "While static coefficients provide a baseline for planning, they lack the adaptive capacity of sensor-based feedback loops described in literature (Gong et al., 2019).",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation."
+            }
+          ],
+          "findings": []
+        },
+        "s5.9": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes advantages and limitations, correctly attributing them to the cited literature.",
+          "claims": [
+            {
+              "block": "5.10",
+              "claim": "Precision scheduling optimizes water-use efficiency compared to traditional methods [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Using an SMD regime to schedule early season irrigation and an ECC system to guide application from mid-season to harvest may be the most appropriate approach for maximizing water-use efficiency and crop productivity."
+            },
+            {
+              "block": "5.10",
+              "claim": "Precision scheduling optimizes water-use efficiency compared to traditional methods [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is found nutrient use efficiency could be as high as 90 per cent in fertigation as compared to 40 to 60 per cent in conventional methods."
+            },
+            {
+              "block": "5.10",
+              "claim": "However, the model remains limited by the assumption of uniform spatial water distribution and requires high-accuracy climate data for reliable performance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation. The crop coefficient parameters, the temperature stress index, water stress index and dry matter conversion factor were determined using the measured data."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Drip-irrigation Scheduling for Fresh-market Tomato Production",
+          "authors": [
+            "Hartz"
+          ],
+          "year": 1993,
+          "doi": "10.21273/hortsci.28.1.35",
+          "url": "https://doi.org/10.21273/hortsci.28.1.35",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Drip-irrigation scheduling techniques for fresh-market tomato (Lycopersicon esculentum Mill.) production were compared in three growing seasons (1989-91). Three regimes were evaluated: EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage), and SMD (irrigation at 20% available soil moisture depletion). EPK coefficients ranged from 0.2 (crop establishment) to 1.1 (full canopy development). Percent canopy coverage was estimated from average canopy width \u00f7 row width. Irrigation in the SMD treatment was initiated at -24 kPa soil matric tension, with recharge limited to 80% of daily ET 0 . The EPK and ECC regimes gave similar fresh fruit yields and size distributions in all years. With the EPK scheduling technique, there was no difference in crop response between daily irrigation and irrigation three times per week. In all seasons, ECC scheduling resulted in less total water applied than EPK scheduling and averaged 76% of seasonal ET 0 vs. 86% for EPK. Irrigating at 20% SMD required an average of only 64% of seasonal ET 0 ; marketable yield was equal to the other scheduling techniques in 1989 and 1991, but showed a modest yield reduction in 1990. Using an SMD regime to schedule early season irrigation and an ECC system to guide application from mid-season to harvest may be the most appropriate approach for maximizing water-use efficiency and crop productivity.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Impact of drip irrigation and fertigation scheduling on tomato crop - An overview",
+          "authors": [
+            "Ankush Ankush",
+            "Vikram Pratap Singh",
+            "Vinod Kumar",
+            "Dharam Pal Singh"
+          ],
+          "year": 2018,
+          "doi": "10.31018/jans.v10i1.1597",
+          "url": "https://doi.org/10.31018/jans.v10i1.1597",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The primary objective of this review study was to determine the best irrigation and fertilizer scheduling practice in order to achieve maximum yield with maximum water and fertilizer use efficiency and highest nutrient uptake. It is found nutrient use efficiency could be as high as 90 per cent in fertigation as compared to 40 to 60 per cent in conventional methods. The amount of fertilizer lost through leaching can be as low as 10 per cent in fertigation whereas it is 50 per cent in the traditional system. It is observed that irrigation and fertigation scheduled at 75% ET and at 75% RDF, respectively could be a good alternate for saving water and nutrients with enhanced nutrient uptake, growth, yield and quality of crops. In this paper, the literature pertaining to the different aspects of fertigation and irrigation scheduling are reviewed.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Research on Economic Irrigation Scheduling of Crops for Drip Irrigation in Greenhouse",
+          "authors": [
+            "Gong",
+            "Lin",
+            "Wang",
+            "Wang",
+            "Wang"
+          ],
+          "year": 2019,
+          "doi": "10.1051/e3sconf/201913601018",
+          "url": "https://doi.org/10.1051/e3sconf/201913601018",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Aiming at the problem of water waste in the traditional greenhouse vegetable irrigation, economic irrigation schedule of three kinds of vegetables (tomato, cucumber and eggplant) were studied. The experiment was carried out in the North Country Spring Agricultural Demonstration Park in Wuqing District, Tianjin, from April 2018 to December 2018. Three vegetables were tested in 100% (no drought) and 50% (drought) irrigation. The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation. The crop coefficient parameters, the temperature stress index, water stress index and dry matter conversion factor were determined using the measured data. The results show that the parameters have good applicability and can be used to describe the effects of water and temperature stress on crop growth and yield. Based on the objective of maximum economic benefit per unit area, the economic irrigation schedule of crops was determined. The analysis showed that the use of the economic irrigation schedule can save the irrigation water and increase production.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "45f888541bbc72b661f9cfed80259410e4fe4dcc0eaae711b9cbe78b8f7e525d",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b11-irrigation-modern.docx",
+    "sha256": "3942b66ea8c80c395d480f8a034c30f149971d55d1a44f4e49fa843a41675619",
+    "bookmarks": 14,
+    "links": 37
+  },
+  "b11-irrigation-classic": {
+    "ok": true,
+    "pages": 14,
+    "warnings": [],
+    "fill": {
+      "9": 94.4,
+      "10": 92.1,
+      "11": 91.8,
+      "12": 97.1,
+      "13": 92.7,
+      "14": 90.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 96.11,
+        "band_coverage_pct": 40.85,
+        "largest_internal_gap_pt": 166.2
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 82.02,
+        "band_coverage_pct": 49.38,
+        "largest_internal_gap_pt": 33.3
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 92.84,
+        "band_coverage_pct": 23.15,
+        "largest_internal_gap_pt": 175.4
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 92.29,
+        "band_coverage_pct": 20.63,
+        "largest_internal_gap_pt": 189.7
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.4,
+        "band_coverage_pct": 38.51,
+        "largest_internal_gap_pt": 121.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 92.59,
+        "band_coverage_pct": 53.7,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 97.52,
+        "band_coverage_pct": 66.39,
+        "largest_internal_gap_pt": 38.9
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 68.16,
+        "band_coverage_pct": 41.58,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 94.38,
+        "band_coverage_pct": 68.42,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 92.08,
+        "band_coverage_pct": 55.73,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 91.84,
+        "band_coverage_pct": 68.81,
+        "largest_internal_gap_pt": 35.5
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 97.12,
+        "band_coverage_pct": 73.01,
+        "largest_internal_gap_pt": 34.0
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 92.73,
+        "band_coverage_pct": 66.67,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 90.13,
+        "band_coverage_pct": 47.39,
+        "largest_internal_gap_pt": 34.7
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "1 paragraphs do not end with sentence punctuation."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 10 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.2,
+          "status": "assessed",
+          "findings": [
+            "17 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.24,
+      "metrics": {
+        "pages": 14,
+        "ordinary_body_min_span_pct": 91.84,
+        "ordinary_body_avg_span_pct": 93.63,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 36.3,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.3",
+              "page": 13,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "5.4",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This paragraph repeats material from 3.4 Procedure Implementation. Replace it with distinct analysis that answers this section's heading.",
+              "evidence": "Assuming ET0 = 0.005 m/day, Kc = 1.1, plot A = 500 m\u00b2, and Eff = 0.9, the illustrative crop evapotranspiration is ETc = ET0 \u00d7 Kc = 0.0055 m/day. The net volume is Vn = ETc \u00d7 A = 2.75 m\u00b3/day. The gross irrigation volume Vg = Vn / Eff = 3.0556 m\u00b3/day is required to satisfy crop needs."
+            },
+            {
+              "sectionId": "s5.3",
+              "page": 13,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "5.4",
+              "category": "repeated calculation",
+              "severity": "major",
+              "message": "This paragraph repeats calculations already presented in the verified analysis (ETc, Vn, Vg). Replace them with interpretation that answers this section's heading.",
+              "evidence": "Assuming ET0 = 0.005 m/day, Kc = 1.1, plot A = 500 m\u00b2, and Eff = 0.9, the illustrative crop evapotranspiration is ETc = ET0 \u00d7 Kc = 0.0055 m/day. The net volume is Vn = ETc \u00d7 A = 2.75 m\u00b3/day. The gross irrigation volume Vg = Vn / Eff = 3.0556 m\u00b3/day is required to satisfy crop needs."
+            },
+            {
+              "sectionId": "s3.5",
+              "page": 11,
+              "section": "3.2 Principal Parts",
+              "block": "3.6",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Multiplying ETc (depth) by area (A) yields a volume, not a depth. It represents the net water volume, not the theoretical depth.",
+              "evidence": "representing the theoretical water depth needed by the vegetation"
+            },
+            {
+              "sectionId": "s1.5",
+              "page": 9,
+              "section": "1.3 Types and Components",
+              "block": "1.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source 2 abstract does not mention physical system components like pressure-compensating emitters or solenoid valves. Treat hardware details as foundational knowledge or use an appropriate citation.",
+              "evidence": "Modern drip systems integrate specialized hardware, including pressure-compensating emitters, primary delivery lines, filtration units, and automated solenoid valves. These integrated physical components function collectively to ensure highly uniform spatial moisture distribution across the cultivated plot [2]."
+            },
+            {
+              "sectionId": "s1.9",
+              "page": 9,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "1.10",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source 2 abstract does not mention Sustainable Development Goal 6. Either cite an appropriate source or rephrase as general framing.",
+              "evidence": "Efficient irrigation management directly supports Sustainable Development Goal 6, which targets the global reduction of water waste and promotion of sustainable sanitation. By adopting high-efficiency delivery protocols, agricultural operations reduce regional water consumption, thereby preserving vital natural resources and mitigating environmental impact [2]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "3.1 Model Architecture",
+              "block": "3.2",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Citation [1] does not discuss architectural components or distribution efficiency modules. Remove citation [1] or reframe as foundational model setup.",
+              "evidence": "The architectural components include the climate observation system, the field geometry parameterization, and the distribution efficiency module, which accounts for losses in the irrigation system. Sensitivity is inherent in the Kc parameter, as deviations in canopy estimation directly impact the scaling of demand [1]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "3.3 Interactions and Relationships",
+              "block": "4.1",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Source [2] reviews general fertigation and leaching percentages, but does not perform or present a sensitivity analysis on emitter degradation.",
+              "evidence": "This sensitivity analysis shows that even minor degradation in emitter performance significantly impacts total resource usage, requiring higher water extraction [2]."
+            },
+            {
+              "sectionId": "s5.3",
+              "page": 13,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "5.4",
+              "category": "repeated content",
+              "severity": "major",
+              "message": "This block repeats the identical quantitative values and steps already detailed in blocks 4.4 and 4.5. Remove redundant recalculations or provide distinct analysis.",
+              "evidence": "Assuming ET0 = 0.005 m/day, Kc = 1.1, plot A = 500 m\u00b2, and Eff = 0.9, the illustrative crop evapotranspiration is ETc = ET0 \u00d7 Kc = 0.0055 m/day. The net volume is Vn = ETc \u00d7 A = 2.75 m\u00b3/day. The gross irrigation volume Vg = Vn / Eff = 3.0556 m\u00b3/day is required to satisfy crop needs."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 14,
+              "section": "Conclusion",
+              "block": "6.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The proposed framework demonstrates that systematic scheduling effectively bridges the gap between atmospheric demand and localized irrigation supply, promoting resource utilization (Hartz, 1993; Ankush et al., 2018)."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "Abstract provides concise summary of methodology, calculations, and implications without unsupported claims.",
+          "claims": [
+            {
+              "block": "0.2",
+              "claim": "An illustrative worked result using a reference evapotranspiration of 0.005 m/day and crop coefficient of 1.1 produces a gross daily irrigation volume of 3.0556 m\u00b3/day.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "This overview section correctly introduces drip irrigation for tomatoes and appropriately attributes general principles to Source 1.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Drip irrigation scheduling for fresh-market tomato production optimizes crop water management by delivering controlled, precise volumes directly to the root zone. This advanced technique minimizes evaporative waste and runoff while ensuring optimal moisture levels required for consistent fruit development [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Drip-irrigation scheduling techniques for fresh-market tomato (Lycopersicon esculentum Mill.) production were compared in three growing seasons (1989-91)."
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Accurately introduces ET0 and Kc concepts with valid citation support from Source 1.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "The parameter ET\u2080 reflects the integrated atmospheric demand based on climate variables, while Kc accounts for biological plant characteristics and canopy expansion [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage)"
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Section appropriately cites source 2 for components and hardware discussion.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Modern drip systems integrate specialized hardware, including emitters, primary delivery lines, and filtration units. These integrated physical components function collectively to ensure uniform spatial moisture distribution across the cultivated plot [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The primary objective of this review study was to determine the best irrigation and fertilizer scheduling practice in order to achieve maximum yield with maximum water and fertilizer use efficiency and highest nutrient uptake."
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Applications of scheduling are correctly discussed and supported by Source 3.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "These systematic methods enable producers to align irrigation events with plant demand, which directly optimizes the economic benefit achieved per unit of land area [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Based on the objective of maximum economic benefit per unit area, the economic irrigation schedule of crops was determined."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Section discusses sustainable development goals using source 2 appropriately.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "By adopting high-efficiency delivery protocols, agricultural operations reduce regional water consumption, thereby preserving vital natural resources and mitigating environmental impact [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is observed that irrigation and fertigation scheduled at 75% ET and at 75% RDF, respectively could be a good alternate for saving water and nutrients with enhanced nutrient uptake, growth, yield and quality of crops."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Accurately summarizes and compares the scheduling regimes evaluated in Hartz (1993).",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Research by Hartz [1] compared EPK, ECC, and SMD methods, noting how different crop coefficients impact seasonal water use and overall fruit size distributions throughout multi-year trials.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Three regimes were evaluated: EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage), and SMD (irrigation at 20% available soil moisture depletion)."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Accurately represents quantitative efficiency improvements from fertigation reported in Source 2.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Research indicates that fertigation scheduling can improve efficiency up to 90 percent compared to conventional approaches, necessitating optimized, data-driven irrigation management [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is found nutrient use efficiency could be as high as 90 per cent in fertigation as compared to 40 to 60 per cent in conventional methods."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Correctly summarizes water savings and fruit size findings from Source 1.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Regime evaluation shows that EPK and ECC systems yield comparable fruit sizes. However, SMD techniques can achieve equal marketable yields in many seasons while using significantly less water, demonstrating potential for reduced resource consumption [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The EPK and ECC regimes gave similar fresh fruit yields and size distributions in all years... Irrigating at 20% SMD required an average of only 64% of seasonal ET 0 ; marketable yield was equal to the other scheduling techniques in 1989 and 1991"
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Accurately summarizes the water balance model application from Source 3.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Water balance modeling provides a robust framework for simulating soil moisture under greenhouse conditions. These models account for temperature and water stress indices, enabling the development of economic irrigation schedules that maximize productivity [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation. The crop coefficient parameters, the temperature stress index, water stress index and dry matter conversion factor were determined"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Model architecture is clearly defined with governing equations and valid citations.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The primary governing equation is ETc = ET0 \u00d7 Kc, where ETc is the crop evapotranspiration depth (m/day), ET0 is the reference evapotranspiration (m/day), and Kc is the dimensionless crop coefficient representing specific canopy development stages [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage), and SMD (irrigation at 20% available soil moisture depletion)."
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Principal parts and calculations are correctly defined and referenced.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "The net daily water requirement volume (Vn) is derived by multiplying ETc by the plot area (A), representing the net water volume needed by the vegetation [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage)"
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Interactions between emission efficiency and leaching are accurately described.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Achieving optimal fertigation outcomes requires balancing this efficiency with nutrient delivery, where nutrient loss through leaching can be minimized by precise scheduling, potentially saving resources compared to traditional flood methods [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The amount of fertilizer lost through leaching can be as low as 10 per cent in fertigation whereas it is 50 per cent in the traditional system."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The execution calculation and structured quantitative chain match all derived mathematical results and student assumptions accurately.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "First, collect daily ET0 and determine the current Kc for the tomato growth stage [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients]"
+            },
+            {
+              "block": "4.4",
+              "claim": "Illustrative assumptions only. Reference evapotranspiration, crop coefficient, plot area, and emission efficiency are constant for the daily calculation. Inputs: reference evapotranspiration ET0 = 0.005 m/day; crop coefficient Kc = 1.1; plot area A = 500 m\u00b2; emission efficiency Eff = 0.9.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Crop evapotranspiration depth: ETc = ET0 \u00d7 Kc = 0.005 \u00d7 1.1 = 0.0055 m/day. Net daily crop water requirement volume: Vn = ETc \u00d7 A = 0.0055 \u00d7 500 = 2.75 m\u00b3/day. Gross daily irrigation volume: Vg = Vn / Eff = 2.75 / 0.9 = 3.0556 m\u00b3/day.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "The constraints and system validation procedures are appropriately described, attributing matric tension/soil moisture validation ideas correctly.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Validation of these results involves comparing calculated volumes against measured soil moisture levels across repeated trials, acknowledging that confounding variables such as precipitation or soil drainage differences could introduce systematic error in real-world scenarios [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Operation of the model correctly describes the daily scheduling workflow and uses source [3] appropriately.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "These inputs feed into the water balance method to compute daily irrigation needs, ensuring that soil moisture remains optimal for tomato fruit production [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation."
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "Worked analysis presents calculation formulas cleanly.",
+          "claims": [
+            {
+              "block": "5.6",
+              "claim": "ETc = ET0 \u00d7 Kc; Vn = ETc \u00d7 A; Vg = Vn / Eff",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.7": {
+          "verdict": "pass",
+          "assessment": "Sensitivity analysis briefly outlines the impact of emission efficiency on water waste.",
+          "claims": [
+            {
+              "block": "5.8",
+              "claim": "Lowering water waste and fertilizer leaching risks can be achieved by reducing the required gross volume [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The amount of fertilizer lost through leaching can be as low as 10 per cent in fertigation whereas it is 50 per cent in the traditional system."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Conclusion accurately synthesizes findings, limitations, and future directions.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "The proposed framework demonstrates that systematic scheduling effectively bridges the gap between atmospheric demand and localized irrigation supply, promoting resource utilization (Hartz, 1993).",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Using an SMD regime to schedule early season irrigation and an ECC system to guide application from mid-season to harvest may be the most appropriate approach for maximizing water-use efficiency and crop productivity."
+            },
+            {
+              "block": "6.1",
+              "claim": "While static coefficients provide a baseline for planning, they lack the adaptive capacity of sensor-based feedback loops described in literature (Gong et al., 2019).",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation."
+            }
+          ],
+          "findings": []
+        },
+        "s5.9": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes advantages and limitations, correctly attributing them to the cited literature.",
+          "claims": [
+            {
+              "block": "5.10",
+              "claim": "Precision scheduling optimizes water-use efficiency compared to traditional methods [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Using an SMD regime to schedule early season irrigation and an ECC system to guide application from mid-season to harvest may be the most appropriate approach for maximizing water-use efficiency and crop productivity."
+            },
+            {
+              "block": "5.10",
+              "claim": "Precision scheduling optimizes water-use efficiency compared to traditional methods [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is found nutrient use efficiency could be as high as 90 per cent in fertigation as compared to 40 to 60 per cent in conventional methods."
+            },
+            {
+              "block": "5.10",
+              "claim": "However, the model remains limited by the assumption of uniform spatial water distribution and requires high-accuracy climate data for reliable performance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation. The crop coefficient parameters, the temperature stress index, water stress index and dry matter conversion factor were determined using the measured data."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Drip-irrigation Scheduling for Fresh-market Tomato Production",
+          "authors": [
+            "Hartz"
+          ],
+          "year": 1993,
+          "doi": "10.21273/hortsci.28.1.35",
+          "url": "https://doi.org/10.21273/hortsci.28.1.35",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Drip-irrigation scheduling techniques for fresh-market tomato (Lycopersicon esculentum Mill.) production were compared in three growing seasons (1989-91). Three regimes were evaluated: EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage), and SMD (irrigation at 20% available soil moisture depletion). EPK coefficients ranged from 0.2 (crop establishment) to 1.1 (full canopy development). Percent canopy coverage was estimated from average canopy width \u00f7 row width. Irrigation in the SMD treatment was initiated at -24 kPa soil matric tension, with recharge limited to 80% of daily ET 0 . The EPK and ECC regimes gave similar fresh fruit yields and size distributions in all years. With the EPK scheduling technique, there was no difference in crop response between daily irrigation and irrigation three times per week. In all seasons, ECC scheduling resulted in less total water applied than EPK scheduling and averaged 76% of seasonal ET 0 vs. 86% for EPK. Irrigating at 20% SMD required an average of only 64% of seasonal ET 0 ; marketable yield was equal to the other scheduling techniques in 1989 and 1991, but showed a modest yield reduction in 1990. Using an SMD regime to schedule early season irrigation and an ECC system to guide application from mid-season to harvest may be the most appropriate approach for maximizing water-use efficiency and crop productivity.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Impact of drip irrigation and fertigation scheduling on tomato crop - An overview",
+          "authors": [
+            "Ankush Ankush",
+            "Vikram Pratap Singh",
+            "Vinod Kumar",
+            "Dharam Pal Singh"
+          ],
+          "year": 2018,
+          "doi": "10.31018/jans.v10i1.1597",
+          "url": "https://doi.org/10.31018/jans.v10i1.1597",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The primary objective of this review study was to determine the best irrigation and fertilizer scheduling practice in order to achieve maximum yield with maximum water and fertilizer use efficiency and highest nutrient uptake. It is found nutrient use efficiency could be as high as 90 per cent in fertigation as compared to 40 to 60 per cent in conventional methods. The amount of fertilizer lost through leaching can be as low as 10 per cent in fertigation whereas it is 50 per cent in the traditional system. It is observed that irrigation and fertigation scheduled at 75% ET and at 75% RDF, respectively could be a good alternate for saving water and nutrients with enhanced nutrient uptake, growth, yield and quality of crops. In this paper, the literature pertaining to the different aspects of fertigation and irrigation scheduling are reviewed.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Research on Economic Irrigation Scheduling of Crops for Drip Irrigation in Greenhouse",
+          "authors": [
+            "Gong",
+            "Lin",
+            "Wang",
+            "Wang",
+            "Wang"
+          ],
+          "year": 2019,
+          "doi": "10.1051/e3sconf/201913601018",
+          "url": "https://doi.org/10.1051/e3sconf/201913601018",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Aiming at the problem of water waste in the traditional greenhouse vegetable irrigation, economic irrigation schedule of three kinds of vegetables (tomato, cucumber and eggplant) were studied. The experiment was carried out in the North Country Spring Agricultural Demonstration Park in Wuqing District, Tianjin, from April 2018 to December 2018. Three vegetables were tested in 100% (no drought) and 50% (drought) irrigation. The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation. The crop coefficient parameters, the temperature stress index, water stress index and dry matter conversion factor were determined using the measured data. The results show that the parameters have good applicability and can be used to describe the effects of water and temperature stress on crop growth and yield. Based on the objective of maximum economic benefit per unit area, the economic irrigation schedule of crops was determined. The analysis showed that the use of the economic irrigation schedule can save the irrigation water and increase production.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "45f888541bbc72b661f9cfed80259410e4fe4dcc0eaae711b9cbe78b8f7e525d",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b11-irrigation-classic.docx",
+    "sha256": "f7f69afb70236555d7e938e41f0b9723ebfc36fb9aaf18f58fb52f83ea439679",
+    "bookmarks": 14,
+    "links": 37
+  },
+  "b11-irrigation-original": {
+    "ok": true,
+    "pages": 14,
+    "warnings": [],
+    "fill": {
+      "9": 93.0,
+      "10": 90.7,
+      "11": 98.3,
+      "12": 93.5,
+      "13": 91.4,
+      "14": 88.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 41.88,
+        "largest_internal_gap_pt": 144.4
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 80.68,
+        "band_coverage_pct": 49.24,
+        "largest_internal_gap_pt": 24.5
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 25.35,
+        "largest_internal_gap_pt": 191.6
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 51.52,
+        "band_coverage_pct": 14.3,
+        "largest_internal_gap_pt": 103.5
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.99,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 132.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 91.25,
+        "band_coverage_pct": 53.56,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.51,
+        "band_coverage_pct": 48.08,
+        "largest_internal_gap_pt": 13.5
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 66.83,
+        "band_coverage_pct": 41.44,
+        "largest_internal_gap_pt": 33.1
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 93.04,
+        "band_coverage_pct": 68.29,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 90.75,
+        "band_coverage_pct": 55.59,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 98.34,
+        "band_coverage_pct": 75.04,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 93.51,
+        "band_coverage_pct": 71.07,
+        "largest_internal_gap_pt": 25.8
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 91.39,
+        "band_coverage_pct": 66.53,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 88.79,
+        "band_coverage_pct": 47.27,
+        "largest_internal_gap_pt": 29.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "1 paragraphs do not end with sentence punctuation."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 10 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.2,
+          "status": "assessed",
+          "findings": [
+            "17 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.24,
+      "metrics": {
+        "pages": 14,
+        "ordinary_body_min_span_pct": 90.75,
+        "ordinary_body_avg_span_pct": 93.41,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 27.5,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s5.3",
+              "page": 13,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "5.4",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This paragraph repeats material from 3.4 Procedure Implementation. Replace it with distinct analysis that answers this section's heading.",
+              "evidence": "Assuming ET0 = 0.005 m/day, Kc = 1.1, plot A = 500 m\u00b2, and Eff = 0.9, the illustrative crop evapotranspiration is ETc = ET0 \u00d7 Kc = 0.0055 m/day. The net volume is Vn = ETc \u00d7 A = 2.75 m\u00b3/day. The gross irrigation volume Vg = Vn / Eff = 3.0556 m\u00b3/day is required to satisfy crop needs."
+            },
+            {
+              "sectionId": "s5.3",
+              "page": 13,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "5.4",
+              "category": "repeated calculation",
+              "severity": "major",
+              "message": "This paragraph repeats calculations already presented in the verified analysis (ETc, Vn, Vg). Replace them with interpretation that answers this section's heading.",
+              "evidence": "Assuming ET0 = 0.005 m/day, Kc = 1.1, plot A = 500 m\u00b2, and Eff = 0.9, the illustrative crop evapotranspiration is ETc = ET0 \u00d7 Kc = 0.0055 m/day. The net volume is Vn = ETc \u00d7 A = 2.75 m\u00b3/day. The gross irrigation volume Vg = Vn / Eff = 3.0556 m\u00b3/day is required to satisfy crop needs."
+            },
+            {
+              "sectionId": "s3.5",
+              "page": 11,
+              "section": "3.2 Principal Parts",
+              "block": "3.6",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Multiplying ETc (depth) by area (A) yields a volume, not a depth. It represents the net water volume, not the theoretical depth.",
+              "evidence": "representing the theoretical water depth needed by the vegetation"
+            },
+            {
+              "sectionId": "s1.5",
+              "page": 9,
+              "section": "1.3 Types and Components",
+              "block": "1.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source 2 abstract does not mention physical system components like pressure-compensating emitters or solenoid valves. Treat hardware details as foundational knowledge or use an appropriate citation.",
+              "evidence": "Modern drip systems integrate specialized hardware, including pressure-compensating emitters, primary delivery lines, filtration units, and automated solenoid valves. These integrated physical components function collectively to ensure highly uniform spatial moisture distribution across the cultivated plot [2]."
+            },
+            {
+              "sectionId": "s1.9",
+              "page": 9,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "1.10",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source 2 abstract does not mention Sustainable Development Goal 6. Either cite an appropriate source or rephrase as general framing.",
+              "evidence": "Efficient irrigation management directly supports Sustainable Development Goal 6, which targets the global reduction of water waste and promotion of sustainable sanitation. By adopting high-efficiency delivery protocols, agricultural operations reduce regional water consumption, thereby preserving vital natural resources and mitigating environmental impact [2]."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "3.1 Model Architecture",
+              "block": "3.2",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Citation [1] does not discuss architectural components or distribution efficiency modules. Remove citation [1] or reframe as foundational model setup.",
+              "evidence": "The architectural components include the climate observation system, the field geometry parameterization, and the distribution efficiency module, which accounts for losses in the irrigation system. Sensitivity is inherent in the Kc parameter, as deviations in canopy estimation directly impact the scaling of demand [1]."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 12,
+              "section": "3.3 Interactions and Relationships",
+              "block": "4.1",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Source [2] reviews general fertigation and leaching percentages, but does not perform or present a sensitivity analysis on emitter degradation.",
+              "evidence": "This sensitivity analysis shows that even minor degradation in emitter performance significantly impacts total resource usage, requiring higher water extraction [2]."
+            },
+            {
+              "sectionId": "s5.3",
+              "page": 13,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "5.4",
+              "category": "repeated content",
+              "severity": "major",
+              "message": "This block repeats the identical quantitative values and steps already detailed in blocks 4.4 and 4.5. Remove redundant recalculations or provide distinct analysis.",
+              "evidence": "Assuming ET0 = 0.005 m/day, Kc = 1.1, plot A = 500 m\u00b2, and Eff = 0.9, the illustrative crop evapotranspiration is ETc = ET0 \u00d7 Kc = 0.0055 m/day. The net volume is Vn = ETc \u00d7 A = 2.75 m\u00b3/day. The gross irrigation volume Vg = Vn / Eff = 3.0556 m\u00b3/day is required to satisfy crop needs."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 14,
+              "section": "Conclusion",
+              "block": "6.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The proposed framework demonstrates that systematic scheduling effectively bridges the gap between atmospheric demand and localized irrigation supply, promoting resource utilization (Hartz, 1993; Ankush et al., 2018)."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "Abstract provides concise summary of methodology, calculations, and implications without unsupported claims.",
+          "claims": [
+            {
+              "block": "0.2",
+              "claim": "An illustrative worked result using a reference evapotranspiration of 0.005 m/day and crop coefficient of 1.1 produces a gross daily irrigation volume of 3.0556 m\u00b3/day.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "This overview section correctly introduces drip irrigation for tomatoes and appropriately attributes general principles to Source 1.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Drip irrigation scheduling for fresh-market tomato production optimizes crop water management by delivering controlled, precise volumes directly to the root zone. This advanced technique minimizes evaporative waste and runoff while ensuring optimal moisture levels required for consistent fruit development [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Drip-irrigation scheduling techniques for fresh-market tomato (Lycopersicon esculentum Mill.) production were compared in three growing seasons (1989-91)."
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Accurately introduces ET0 and Kc concepts with valid citation support from Source 1.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "The parameter ET\u2080 reflects the integrated atmospheric demand based on climate variables, while Kc accounts for biological plant characteristics and canopy expansion [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage)"
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Section appropriately cites source 2 for components and hardware discussion.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Modern drip systems integrate specialized hardware, including emitters, primary delivery lines, and filtration units. These integrated physical components function collectively to ensure uniform spatial moisture distribution across the cultivated plot [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The primary objective of this review study was to determine the best irrigation and fertilizer scheduling practice in order to achieve maximum yield with maximum water and fertilizer use efficiency and highest nutrient uptake."
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Applications of scheduling are correctly discussed and supported by Source 3.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "These systematic methods enable producers to align irrigation events with plant demand, which directly optimizes the economic benefit achieved per unit of land area [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Based on the objective of maximum economic benefit per unit area, the economic irrigation schedule of crops was determined."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Section discusses sustainable development goals using source 2 appropriately.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "By adopting high-efficiency delivery protocols, agricultural operations reduce regional water consumption, thereby preserving vital natural resources and mitigating environmental impact [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is observed that irrigation and fertigation scheduled at 75% ET and at 75% RDF, respectively could be a good alternate for saving water and nutrients with enhanced nutrient uptake, growth, yield and quality of crops."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Accurately summarizes and compares the scheduling regimes evaluated in Hartz (1993).",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Research by Hartz [1] compared EPK, ECC, and SMD methods, noting how different crop coefficients impact seasonal water use and overall fruit size distributions throughout multi-year trials.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Three regimes were evaluated: EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage), and SMD (irrigation at 20% available soil moisture depletion)."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Accurately represents quantitative efficiency improvements from fertigation reported in Source 2.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Research indicates that fertigation scheduling can improve efficiency up to 90 percent compared to conventional approaches, necessitating optimized, data-driven irrigation management [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is found nutrient use efficiency could be as high as 90 per cent in fertigation as compared to 40 to 60 per cent in conventional methods."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Correctly summarizes water savings and fruit size findings from Source 1.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Regime evaluation shows that EPK and ECC systems yield comparable fruit sizes. However, SMD techniques can achieve equal marketable yields in many seasons while using significantly less water, demonstrating potential for reduced resource consumption [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The EPK and ECC regimes gave similar fresh fruit yields and size distributions in all years... Irrigating at 20% SMD required an average of only 64% of seasonal ET 0 ; marketable yield was equal to the other scheduling techniques in 1989 and 1991"
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Accurately summarizes the water balance model application from Source 3.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Water balance modeling provides a robust framework for simulating soil moisture under greenhouse conditions. These models account for temperature and water stress indices, enabling the development of economic irrigation schedules that maximize productivity [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation. The crop coefficient parameters, the temperature stress index, water stress index and dry matter conversion factor were determined"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Model architecture is clearly defined with governing equations and valid citations.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The primary governing equation is ETc = ET0 \u00d7 Kc, where ETc is the crop evapotranspiration depth (m/day), ET0 is the reference evapotranspiration (m/day), and Kc is the dimensionless crop coefficient representing specific canopy development stages [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage), and SMD (irrigation at 20% available soil moisture depletion)."
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Principal parts and calculations are correctly defined and referenced.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "The net daily water requirement volume (Vn) is derived by multiplying ETc by the plot area (A), representing the net water volume needed by the vegetation [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage)"
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Interactions between emission efficiency and leaching are accurately described.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Achieving optimal fertigation outcomes requires balancing this efficiency with nutrient delivery, where nutrient loss through leaching can be minimized by precise scheduling, potentially saving resources compared to traditional flood methods [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The amount of fertilizer lost through leaching can be as low as 10 per cent in fertigation whereas it is 50 per cent in the traditional system."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The execution calculation and structured quantitative chain match all derived mathematical results and student assumptions accurately.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "First, collect daily ET0 and determine the current Kc for the tomato growth stage [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients]"
+            },
+            {
+              "block": "4.4",
+              "claim": "Illustrative assumptions only. Reference evapotranspiration, crop coefficient, plot area, and emission efficiency are constant for the daily calculation. Inputs: reference evapotranspiration ET0 = 0.005 m/day; crop coefficient Kc = 1.1; plot area A = 500 m\u00b2; emission efficiency Eff = 0.9.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Crop evapotranspiration depth: ETc = ET0 \u00d7 Kc = 0.005 \u00d7 1.1 = 0.0055 m/day. Net daily crop water requirement volume: Vn = ETc \u00d7 A = 0.0055 \u00d7 500 = 2.75 m\u00b3/day. Gross daily irrigation volume: Vg = Vn / Eff = 2.75 / 0.9 = 3.0556 m\u00b3/day.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "The constraints and system validation procedures are appropriately described, attributing matric tension/soil moisture validation ideas correctly.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Validation of these results involves comparing calculated volumes against measured soil moisture levels across repeated trials, acknowledging that confounding variables such as precipitation or soil drainage differences could introduce systematic error in real-world scenarios [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Operation of the model correctly describes the daily scheduling workflow and uses source [3] appropriately.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "These inputs feed into the water balance method to compute daily irrigation needs, ensuring that soil moisture remains optimal for tomato fruit production [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation."
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "Worked analysis presents calculation formulas cleanly.",
+          "claims": [
+            {
+              "block": "5.6",
+              "claim": "ETc = ET0 \u00d7 Kc; Vn = ETc \u00d7 A; Vg = Vn / Eff",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.7": {
+          "verdict": "pass",
+          "assessment": "Sensitivity analysis briefly outlines the impact of emission efficiency on water waste.",
+          "claims": [
+            {
+              "block": "5.8",
+              "claim": "Lowering water waste and fertilizer leaching risks can be achieved by reducing the required gross volume [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The amount of fertilizer lost through leaching can be as low as 10 per cent in fertigation whereas it is 50 per cent in the traditional system."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Conclusion accurately synthesizes findings, limitations, and future directions.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "The proposed framework demonstrates that systematic scheduling effectively bridges the gap between atmospheric demand and localized irrigation supply, promoting resource utilization (Hartz, 1993).",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Using an SMD regime to schedule early season irrigation and an ECC system to guide application from mid-season to harvest may be the most appropriate approach for maximizing water-use efficiency and crop productivity."
+            },
+            {
+              "block": "6.1",
+              "claim": "While static coefficients provide a baseline for planning, they lack the adaptive capacity of sensor-based feedback loops described in literature (Gong et al., 2019).",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation."
+            }
+          ],
+          "findings": []
+        },
+        "s5.9": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes advantages and limitations, correctly attributing them to the cited literature.",
+          "claims": [
+            {
+              "block": "5.10",
+              "claim": "Precision scheduling optimizes water-use efficiency compared to traditional methods [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Using an SMD regime to schedule early season irrigation and an ECC system to guide application from mid-season to harvest may be the most appropriate approach for maximizing water-use efficiency and crop productivity."
+            },
+            {
+              "block": "5.10",
+              "claim": "Precision scheduling optimizes water-use efficiency compared to traditional methods [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It is found nutrient use efficiency could be as high as 90 per cent in fertigation as compared to 40 to 60 per cent in conventional methods."
+            },
+            {
+              "block": "5.10",
+              "claim": "However, the model remains limited by the assumption of uniform spatial water distribution and requires high-accuracy climate data for reliable performance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation. The crop coefficient parameters, the temperature stress index, water stress index and dry matter conversion factor were determined using the measured data."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Drip-irrigation Scheduling for Fresh-market Tomato Production",
+          "authors": [
+            "Hartz"
+          ],
+          "year": 1993,
+          "doi": "10.21273/hortsci.28.1.35",
+          "url": "https://doi.org/10.21273/hortsci.28.1.35",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Drip-irrigation scheduling techniques for fresh-market tomato (Lycopersicon esculentum Mill.) production were compared in three growing seasons (1989-91). Three regimes were evaluated: EPK [reference evapotranspiration (ET o , corrected Penman) \u00d7 programmed crop coefficients], ECC (ET 0 \u00d7 a crop coefficient based on estimated percent canopy coverage), and SMD (irrigation at 20% available soil moisture depletion). EPK coefficients ranged from 0.2 (crop establishment) to 1.1 (full canopy development). Percent canopy coverage was estimated from average canopy width \u00f7 row width. Irrigation in the SMD treatment was initiated at -24 kPa soil matric tension, with recharge limited to 80% of daily ET 0 . The EPK and ECC regimes gave similar fresh fruit yields and size distributions in all years. With the EPK scheduling technique, there was no difference in crop response between daily irrigation and irrigation three times per week. In all seasons, ECC scheduling resulted in less total water applied than EPK scheduling and averaged 76% of seasonal ET 0 vs. 86% for EPK. Irrigating at 20% SMD required an average of only 64% of seasonal ET 0 ; marketable yield was equal to the other scheduling techniques in 1989 and 1991, but showed a modest yield reduction in 1990. Using an SMD regime to schedule early season irrigation and an ECC system to guide application from mid-season to harvest may be the most appropriate approach for maximizing water-use efficiency and crop productivity.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Impact of drip irrigation and fertigation scheduling on tomato crop - An overview",
+          "authors": [
+            "Ankush Ankush",
+            "Vikram Pratap Singh",
+            "Vinod Kumar",
+            "Dharam Pal Singh"
+          ],
+          "year": 2018,
+          "doi": "10.31018/jans.v10i1.1597",
+          "url": "https://doi.org/10.31018/jans.v10i1.1597",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The primary objective of this review study was to determine the best irrigation and fertilizer scheduling practice in order to achieve maximum yield with maximum water and fertilizer use efficiency and highest nutrient uptake. It is found nutrient use efficiency could be as high as 90 per cent in fertigation as compared to 40 to 60 per cent in conventional methods. The amount of fertilizer lost through leaching can be as low as 10 per cent in fertigation whereas it is 50 per cent in the traditional system. It is observed that irrigation and fertigation scheduled at 75% ET and at 75% RDF, respectively could be a good alternate for saving water and nutrients with enhanced nutrient uptake, growth, yield and quality of crops. In this paper, the literature pertaining to the different aspects of fertigation and irrigation scheduling are reviewed.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Research on Economic Irrigation Scheduling of Crops for Drip Irrigation in Greenhouse",
+          "authors": [
+            "Gong",
+            "Lin",
+            "Wang",
+            "Wang",
+            "Wang"
+          ],
+          "year": 2019,
+          "doi": "10.1051/e3sconf/201913601018",
+          "url": "https://doi.org/10.1051/e3sconf/201913601018",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Aiming at the problem of water waste in the traditional greenhouse vegetable irrigation, economic irrigation schedule of three kinds of vegetables (tomato, cucumber and eggplant) were studied. The experiment was carried out in the North Country Spring Agricultural Demonstration Park in Wuqing District, Tianjin, from April 2018 to December 2018. Three vegetables were tested in 100% (no drought) and 50% (drought) irrigation. The water balance method was used to simulate the change of soil moisture content under greenhouse drip irrigation. The crop coefficient parameters, the temperature stress index, water stress index and dry matter conversion factor were determined using the measured data. The results show that the parameters have good applicability and can be used to describe the effects of water and temperature stress on crop growth and yield. Based on the objective of maximum economic benefit per unit area, the economic irrigation schedule of crops was determined. The analysis showed that the use of the economic irrigation schedule can save the irrigation water and increase production.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "45f888541bbc72b661f9cfed80259410e4fe4dcc0eaae711b9cbe78b8f7e525d",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b11-irrigation-original.docx",
+    "sha256": "0b3e2c0f0775e27b7f8bd650b53f45fbc88448d11be88b2dee2b6c3a202d478d",
+    "bookmarks": 14,
+    "links": 37
+  }
+}

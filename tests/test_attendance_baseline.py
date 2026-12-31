@@ -14,11 +14,9 @@ def test_homepage_is_attendance_with_exact_tools_menu(client):
     assert "Created by" in html and "Dept of CAD" in html
     assert "Student Tools" in html
 
-    # Verify exact 4 links in exact order with no roll numbers in URLs
+    # Verify exact 2 active links in exact order with no roll numbers or disabled tools in URLs
     expected = [
         ('href="/tools/assignments"', "Assignment Generator"),
-        ('href="/tools/notes"', "Notes"),
-        ('href="/tools/assistant"', "AI Assistant"),
         ('href="/tools/ppt"', "PPT Generator"),
     ]
     pos = -1
@@ -27,6 +25,8 @@ def test_homepage_is_attendance_with_exact_tools_menu(client):
         assert idx > pos, f"Missing or out-of-order link {href}"
         assert label in html[idx : idx + 220]
         pos = idx
+    assert 'href="/tools/notes"' not in html
+    assert 'href="/tools/assistant"' not in html
 
 
 def test_existing_attendance_security_and_contracts(client, app_module, author_headers, monkeypatch):
@@ -91,8 +91,9 @@ def test_owner_switch_disables_tools_while_attendance_stays_live(client, app_mod
         assert client.get("/api/tools/me").status_code == 503
         assert client.get("/api/tools/notes").status_code == 503
 
-        # Author can still access tools routes for admin configuration
+        # Author can still access active tools routes, while Notes remains disabled (404) by default
         assert client.get("/api/tools/me", headers=author_headers).status_code == 200
+        assert client.get("/api/tools/notes", headers=author_headers).status_code == 404
     finally:
         # Restore enabled state for remaining tests
         client.post(

@@ -1,0 +1,3 @@
+MISSING [(Decimal('5'), 'iterations')]
+[7. Results & Benefits] [(Decimal('5'), 'iterations')] :: ["fig", "compare", "Comparison of the Newton-Raphson method and the bisection method highlighting the superior quadratic convergence and reduced iteration count of the derivative-based approach.", {"leftTitle": "Newton-Raphson Method", "leftPoints": ["Quadratic convergence order p ~ 2.00", "Achieves machine precision in 4-5 iterations", "Requires derivative information (f')", "Minimizes total computation cycles"], "rightTitle": "Bisection Method", "rightPoints": ["Linear convergence order", "Requires significantly more iterations", "Derivative-free approach", "Exhaustively narrows search domain"]}]
+

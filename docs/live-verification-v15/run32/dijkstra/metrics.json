@@ -1,0 +1,1814 @@
+{
+  "dijkstra-modern": {
+    "ok": true,
+    "pages": 8,
+    "warnings": [],
+    "fill": {
+      "2": 92.2,
+      "3": 88.2,
+      "4": 94.0,
+      "5": 93.0,
+      "6": 94.6,
+      "7": 92.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 30.46,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.21,
+        "band_coverage_pct": 71.73,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 88.16,
+        "band_coverage_pct": 61.39,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 94.02,
+        "band_coverage_pct": 80.31,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.01,
+        "band_coverage_pct": 68.94,
+        "largest_internal_gap_pt": 23.4
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 94.64,
+        "band_coverage_pct": 71.52,
+        "largest_internal_gap_pt": 23.3
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 92.33,
+        "band_coverage_pct": 57.24,
+        "largest_internal_gap_pt": 24.8
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 179.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.3
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 3 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "2 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.4,
+      "metrics": {
+        "pages": 8,
+        "ordinary_body_min_span_pct": 88.16,
+        "ordinary_body_avg_span_pct": 92.41,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.2",
+              "category": "repeated calculation",
+              "severity": "major",
+              "message": "This paragraph repeats calculations already presented in the verified analysis (C1, C2). Replace them with interpretation that answers this section's heading.",
+              "evidence": "To illustrate the comparative performance characteristics under fixed analytical assumptions, consider a graph configuration defined by V = 1000 vertices and E = 5000 edges. An unoptimized array-based implementation yields a computational complexity of C1 = V \u00d7 V = 1000000 units, whereas a priority queue heap implementation results in C2 = E \u00d7 ln(V) / ln(2) = 49829 units. Dividing these values yields an efficiency ratio of 20.069, confirming that the heap implementation substantially outperforms the naive array scan."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "9. Conclusion",
+              "block": "6.3",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Heap-based implementation reduces time complexity from polynomial/quadratic to near-linear or log-linear (O((E+V) log V)), not logarithmic scaling relative to edge traversals.",
+              "evidence": "reducing time complexity from quadratic to logarithmic scaling relative to edge traversals"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "maintaining all-pairs approximate shortest paths under deletions involves complex randomized update bounds, such as the total update time limit expressed as tilde-O(mn log R / \u03f5)."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "dense graphs often require advanced algebraic approaches, such as subcubic APSP algorithms running in time bounds near O(n^(3-(3-\u03c9)/(2d+4))) for Euclidean embeddings"
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.1",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 1 abstract mentions Euclidean-embedded graphs but does not mention general real-weighted dense graphs in connection with that specific formula.",
+              "evidence": "such as subcubic APSP algorithms running in time bounds near O(n^(3-(3-\u03c9)/(2d+4))) for Euclidean embeddings or general real-weighted dense graphs [1]"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "While Dijkstra's algorithm operates efficiently on static topologies, modern network environments frequently undergo dynamic edge deletions and weight increases that require specialized decremental algorithms [2]."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "9. Conclusion",
+              "block": "6.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Future system designs must weigh the trade-off between the simplicity of static pathfinding and the complex update mechanisms required for fully dynamic graph environments [2, 3]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Correctly introduces Dijkstra's algorithm, its constraints, and standard industry applications.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Dijkstra's algorithm is a fundamental paradigm for identifying the path of minimum cumulative cost from a specified source vertex to all other vertices in a weighted graph.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "This method is uniquely applicable to graphs with non-negative edge weights, where the greedy exploration strategy effectively maintains path optimality.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "this algorithm assumes that adding an edge to a path cannot decrease the total cost of that path, thereby allowing the algorithm to finalize vertex distances as soon as a node is extracted from the priority queue.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Accurately describes the iterative relaxation process and priority queue mechanics.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Dijkstra's algorithm operates by iteratively selecting the vertex with the current smallest tentative distance from the source, using a priority queue to perform this selection in logarithmic time.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.2",
+              "claim": "The algorithmic flow manages path updates through a priority-based feedback loop.",
+              "basis": "illustrative",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Connects sensitive weighted network concepts to source 3 and provides a valid implementation.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This case study examines static graph routing scenarios within transportation and transaction networks where edge identities and network structures are public knowledge while weights remain sensitive [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In academic social networks, business transaction networks, and transportation networks, etc, node identities and link structures are public knowledge but weights and shortest paths are sensitive."
+            },
+            {
+              "block": "3.1",
+              "claim": "res == {'A': 0, 'B': 1, 'C': 3, 'D': 4}",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Clearly states objectives regarding performance evaluation and complexity reduction.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The primary objective of this study is to establish the computational mechanics necessary to achieve optimal performance bounds in sparse and dense graphs alike.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Scope and limitations correctly articulated with verified source citations.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Furthermore, dense graphs often require advanced algebraic approaches, such as APSP algorithms running in time bounds near O(n\u00b3 log\u00b3 log n / log\u00b2 n) for general real-weighted dense graphs, or subcubic time bounds near O(n^(3-(3-\u03c9)/(2d+4))) for Euclidean embeddings, surpassing the capabilities of repeated single-source traversals [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In the first part of the paper, we reexamine the all-pairs shortest path (APSP) problem and present a new algorithm with running time $O(n^3\\log^3\\log n/\\log^2n)$, which improves all known algorithms for general real-weighted dense graphs. In the second part of the paper, we use fast matrix multiplication to obtain truly subcubic APSP algorithms for a large class of \u201cgeometrically weighted\u201d graphs, where the weight of an edge is a function of the coordinates of its vertices. For example, for graphs embedded in Euclidean space of a constant dimension d, we obtain a time bound near $O(n^{3-(3-\\omega)/(2d+4)})$"
+            },
+            {
+              "block": "4.1",
+              "claim": "When graph structures involve sensitive weights in transportation or transaction networks, privacy-preserving modifications such as k-anonymous path privacy strategies must be applied to prevent malicious inference [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In academic social networks, business transaction networks, and transportation networks, etc, node identities and link structures are public knowledge but weights and shortest paths are sensitive. In this work, we study the problem of k-anonymous path privacy. A published network graph with k-anonymous path privacy has at least k indistinguishable shortest paths between the source and destination vertices [21]. In order to achieve such privacy, three different strategies of modification on edge weights of directed graphs are proposed."
+            },
+            {
+              "block": "4.0",
+              "claim": "This section establishes the computational scope by contrasting static single-source pathfinding with all-pairs shortest path (APSP) requirements.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.0",
+              "claim": "While Dijkstra's algorithm operates efficiently on static topologies, understanding its boundaries helps frame single-source shortest path calculations.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.0",
+              "claim": "Previous research examines maintaining approximate shortest paths under deletions, though static single-source algorithms process fixed instances without accounting for historical modification sequences, limiting their direct utility in fully dynamic topologies.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "The test suite executes against a directed graph with four nodes 'A', 'B', 'C', and 'D' and edges with weights 1, 4, 2, 5, and 1.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.4": {
+          "verdict": "pass",
+          "assessment": "Section successfully provides an illustrative worked numerical analysis comparing array and heap implementations, correctly referencing the statement indices for each row.",
+          "claims": [
+            {
+              "block": "4.5",
+              "claim": "Illustrative assumptions only.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Graph is directed with non-negative edge weights; complexity is governed by V vertices and E edges.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Inputs: number of vertices V = 1000; number of edges E = 5000.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Complexity with array: C1 = V \u00d7 V = 1000 \u00d7 1000 = 1000000.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Complexity with heap: C2 = E \u00d7 ln(V) / ln(2) = 5000 \u00d7 ln(1000) / ln(2) = 49829.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Efficiency ratio: ratio = C1 / C2 = 1000000 / 49829 = 20.069.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "Consistency checks satisfied: Heap outperforms array (C2 < C1).",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.8",
+              "claim": "Complexity with array | C1 = V \u00d7 V | 1000000",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Methodology section accurately explains Dijkstra's greedy mechanics, invariants, binary heap complexity, and numerical evaluations.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Dijkstra's algorithm operates through a greedy strategy, starting at a source node and maintaining a set of finalized distances.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "The computational complexity is governed by the priority queue; with a binary heap, the procedure requires O(E log V) time, where E represents the count of edges and V the count of vertices",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.5": {
+          "verdict": "pass",
+          "assessment": "Results correctly analyze the benefits of non-negative weight assumptions and priority queues.",
+          "claims": [
+            {
+              "block": "5.6",
+              "claim": "The primary benefit of the non-negative weight assumption is the guarantee of path optimality within a single pass.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.6",
+              "claim": "By avoiding negative cycle detection or iterative weight re-evaluations required by algorithms like Bellman-Ford, Dijkstra's procedure minimizes CPU and memory overhead.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.6",
+              "claim": "The greedy choice ensures that finalized paths remain immutable once the node is exited from the heap, which simplifies memory management for large-scale graph analysis.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.7": {
+          "verdict": "pass",
+          "assessment": "Benefits section correctly reports computed efficiency ratios and summarizes procedural advantages.",
+          "claims": [
+            {
+              "block": "5.8",
+              "claim": "Results demonstrate an efficiency ratio of 20.069 when comparing array-based traversal versus heap-based structures for 5000 edges across 1000 nodes.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Challenges and solutions section correctly addresses dynamic weight changes and negative weight limitations, properly citing source 2.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "To mitigate this computational bottleneck, engineers pair this limitation with decremental algorithms that maintain approximate shortest paths under weight increases or edge deletions [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "We present an improved algorithm for maintaining all-pairs $(1 + \\epsilon)$ approximate shortest paths under deletions and weight-increases."
+            }
+          ],
+          "findings": []
+        },
+        "s6.2": {
+          "verdict": "pass",
+          "assessment": "Conclusion accurately summarizes the performance and constraints of Dijkstra's algorithm.",
+          "claims": [
+            {
+              "block": "6.3",
+              "claim": "Future system designs must weigh the trade-off between the simplicity of static pathfinding and privacy requirements in sensitive graph environments [3]",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In academic social networks, business transaction networks, and transportation networks, etc, node identities and link structures are public knowledge but weights and shortest paths are sensitive. In this work, we study the problem of k-anonymous path privacy."
+            },
+            {
+              "block": "6.3",
+              "claim": "In summary, this case study demonstrates that while Dijkstra's algorithm remains the optimal benchmark for single-source shortest path calculations in static networks with non-negative edge weights, its application is fundamentally bounded by its structural assumptions.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "The evaluation confirms that heap-based implementations drastically outperform naive array scans, reducing time complexity from quadratic to log-linear time O((E + V) log V) relative to the graph structure.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "However, practical deployment requires careful consideration of network behavior and weight sensitivity.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "By understanding these foundational mechanics and operational limits, engineers can effectively select and adapt pathfinding protocols for diverse computational domains.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "More Algorithms for All-Pairs Shortest Paths in Weighted Graphs",
+          "authors": [
+            "Chan"
+          ],
+          "year": 2010,
+          "doi": "10.1137/08071990x",
+          "url": "https://doi.org/10.1137/08071990x",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "In the first part of the paper, we reexamine the all-pairs shortest path (APSP) problem and present a new algorithm with running time $O(n^3\\log^3\\log n/\\log^2n)$, which improves all known algorithms for general real-weighted dense graphs. In the second part of the paper, we use fast matrix multiplication to obtain truly subcubic APSP algorithms for a large class of \u201cgeometrically weighted\u201d graphs, where the weight of an edge is a function of the coordinates of its vertices. For example, for graphs embedded in Euclidean space of a constant dimension d, we obtain a time bound near $O(n^{3-(3-\\omega)/(2d+4)})$, where $\\omega",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Maintaining Shortest Paths Under Deletions in Weighted Directed Graphs",
+          "authors": [
+            "Bernstein"
+          ],
+          "year": 2016,
+          "doi": "10.1137/130938670",
+          "url": "https://doi.org/10.1137/130938670",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "We present an improved algorithm for maintaining all-pairs $(1 + \\epsilon)$ approximate shortest paths under deletions and weight-increases. The previous state of the art for this problem is total update time $\\widetilde{O}(n^2\\sqrt{m}/\\epsilon)$ over all updates for directed unweighted graphs [S. Baswana, R. Hariharan, and S. Sen, J. Algorithms, 62 (2007), pp. 74--92], and $\\widetilde{O}(mn/\\epsilon)$ for undirected unweighted graphs [L. Roditty and U. Zwick, in Proceedings of the 45th FOCS, Rome, Italy, 2004, pp. 499--508]. Both algorithms are randomized and have constant query time. Very recently, Henzinger, Krinninger, and Nanongkai presented a deterministic version of the latter algorithm [M. Henzinger, S. Krinninger, and D. Nanongkai, in IEEE FOCS, 2013, pp. 538--547]. Note that $\\widetilde{O}(mn)$ is a natural barrier because even with a $(1 + \\epsilon)$ approximation, there is no $o(mn)$ combinatorial algorithm for the static all-pairs shortest path problem. Our algorithm works on directed weighted graphs and has total (randomized) update time $\\widetilde{O}(mn\\log R/\\epsilon)$ where $R$ is the ratio of the largest edge weight to appear at any point in the update sequence to the smallest such weight. (As with previous algorithms, our query time is constant.) Technically, the running time is $\\widetilde{O}(mn\\log R/\\epsilon) + O(\\Delta)$, where $\\Delta$ is the total number of updates; the same $O(\\Delta)$ term is also implicitly present in all other algorithms for the problem, since a constant time per update is clearly unavoidable. Note that $\\log R = O(\\log(n))$ as long as weights are polynomial in $n$; thus, we effectively expand the $\\widetilde{O}(mn/\\epsilon)$ total update time bound from undirected unweighted graphs to directed graphs with polynomial weights. This is in fact the first nontrivial algorithm for decremental all-pairs shortest paths that works on weighted graphs (previous algorithms could only handle small integer weights). By a well-known reduction from decremental algorithms to fully dynamic ones [M. Henzinger and V. King, in Proceedings of the 36th FOCS, Milwaukee, WI, 1995, pp. 664--672], our improved decremental algorithm leads to improved query-update trade-offs for fully dynamic $(1 + \\epsilon)$ approximate all-pairs shortest paths (APSP) algorithms in directed graphs.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "SHORTEST PATHS ANONYMIZATION ON WEIGHTED GRAPHS",
+          "authors": [
+            "WANG",
+            "TSAI",
+            "KAO",
+            "TING",
+            "HONG"
+          ],
+          "year": 2013,
+          "doi": "10.1142/s0218194013400056",
+          "url": "https://doi.org/10.1142/s0218194013400056",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Due to the proliferation of online social networking, a large number of personal data are publicly available. As such, personal attacks, reputational, financial, or family losses might occur once this personal and sensitive information falls into the hands of malicious hackers. Research on Privacy-Preserving Network Publishing has attracted much attention in recent years. But most work focus on node de-identification and link protection. In academic social networks, business transaction networks, and transportation networks, etc, node identities and link structures are public knowledge but weights and shortest paths are sensitive. In this work, we study the problem of k-anonymous path privacy. A published network graph with k-anonymous path privacy has at least k indistinguishable shortest paths between the source and destination vertices [21]. In order to achieve such privacy, three different strategies of modification on edge weights of directed graphs are proposed. Numerical comparisons show that weight-proportional-based strategy is more efficient than PageRank-based and degree-based strategies. In addition, it is also more efficient and causes less information loss than running on un-directed graphs.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "a149f76f1e698d771d93e570ce5e53075b9462a5385d9e625d920e410340eca7",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "dijkstra-modern.docx",
+    "sha256": "5edd73b1122b817f57f6e6109cabbca777a27dc3172086a860acbb871976fccb",
+    "bookmarks": 8,
+    "links": 3
+  },
+  "dijkstra-classic": {
+    "ok": true,
+    "pages": 8,
+    "warnings": [],
+    "fill": {
+      "2": 94.4,
+      "3": 87.6,
+      "4": 95.0,
+      "5": 95.7,
+      "6": 93.9,
+      "7": 91.7
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.42,
+        "band_coverage_pct": 69.86,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 87.56,
+        "band_coverage_pct": 59.7,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 95.0,
+        "band_coverage_pct": 78.3,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 95.7,
+        "band_coverage_pct": 67.12,
+        "largest_internal_gap_pt": 34.6
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 93.93,
+        "band_coverage_pct": 65.96,
+        "largest_internal_gap_pt": 34.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 91.67,
+        "band_coverage_pct": 55.62,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 38.68,
+        "largest_internal_gap_pt": 195.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.3
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 3 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "2 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.4,
+      "metrics": {
+        "pages": 8,
+        "ordinary_body_min_span_pct": 87.56,
+        "ordinary_body_avg_span_pct": 93.32,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.2",
+              "category": "repeated calculation",
+              "severity": "major",
+              "message": "This paragraph repeats calculations already presented in the verified analysis (C1, C2). Replace them with interpretation that answers this section's heading.",
+              "evidence": "To illustrate the comparative performance characteristics under fixed analytical assumptions, consider a graph configuration defined by V = 1000 vertices and E = 5000 edges. An unoptimized array-based implementation yields a computational complexity of C1 = V \u00d7 V = 1000000 units, whereas a priority queue heap implementation results in C2 = E \u00d7 ln(V) / ln(2) = 49829 units. Dividing these values yields an efficiency ratio of 20.069, confirming that the heap implementation substantially outperforms the naive array scan."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "9. Conclusion",
+              "block": "6.3",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Heap-based implementation reduces time complexity from polynomial/quadratic to near-linear or log-linear (O((E+V) log V)), not logarithmic scaling relative to edge traversals.",
+              "evidence": "reducing time complexity from quadratic to logarithmic scaling relative to edge traversals"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "maintaining all-pairs approximate shortest paths under deletions involves complex randomized update bounds, such as the total update time limit expressed as tilde-O(mn log R / \u03f5)."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "dense graphs often require advanced algebraic approaches, such as subcubic APSP algorithms running in time bounds near O(n^(3-(3-\u03c9)/(2d+4))) for Euclidean embeddings"
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.1",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 1 abstract mentions Euclidean-embedded graphs but does not mention general real-weighted dense graphs in connection with that specific formula.",
+              "evidence": "such as subcubic APSP algorithms running in time bounds near O(n^(3-(3-\u03c9)/(2d+4))) for Euclidean embeddings or general real-weighted dense graphs [1]"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "While Dijkstra's algorithm operates efficiently on static topologies, modern network environments frequently undergo dynamic edge deletions and weight increases that require specialized decremental algorithms [2]."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "9. Conclusion",
+              "block": "6.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Future system designs must weigh the trade-off between the simplicity of static pathfinding and the complex update mechanisms required for fully dynamic graph environments [2, 3]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Correctly introduces Dijkstra's algorithm, its constraints, and standard industry applications.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Dijkstra's algorithm is a fundamental paradigm for identifying the path of minimum cumulative cost from a specified source vertex to all other vertices in a weighted graph.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "This method is uniquely applicable to graphs with non-negative edge weights, where the greedy exploration strategy effectively maintains path optimality.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "this algorithm assumes that adding an edge to a path cannot decrease the total cost of that path, thereby allowing the algorithm to finalize vertex distances as soon as a node is extracted from the priority queue.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Accurately describes the iterative relaxation process and priority queue mechanics.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Dijkstra's algorithm operates by iteratively selecting the vertex with the current smallest tentative distance from the source, using a priority queue to perform this selection in logarithmic time.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.2",
+              "claim": "The algorithmic flow manages path updates through a priority-based feedback loop.",
+              "basis": "illustrative",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Connects sensitive weighted network concepts to source 3 and provides a valid implementation.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This case study examines static graph routing scenarios within transportation and transaction networks where edge identities and network structures are public knowledge while weights remain sensitive [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In academic social networks, business transaction networks, and transportation networks, etc, node identities and link structures are public knowledge but weights and shortest paths are sensitive."
+            },
+            {
+              "block": "3.1",
+              "claim": "res == {'A': 0, 'B': 1, 'C': 3, 'D': 4}",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Clearly states objectives regarding performance evaluation and complexity reduction.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The primary objective of this study is to establish the computational mechanics necessary to achieve optimal performance bounds in sparse and dense graphs alike.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Scope and limitations correctly articulated with verified source citations.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Furthermore, dense graphs often require advanced algebraic approaches, such as APSP algorithms running in time bounds near O(n\u00b3 log\u00b3 log n / log\u00b2 n) for general real-weighted dense graphs, or subcubic time bounds near O(n^(3-(3-\u03c9)/(2d+4))) for Euclidean embeddings, surpassing the capabilities of repeated single-source traversals [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In the first part of the paper, we reexamine the all-pairs shortest path (APSP) problem and present a new algorithm with running time $O(n^3\\log^3\\log n/\\log^2n)$, which improves all known algorithms for general real-weighted dense graphs. In the second part of the paper, we use fast matrix multiplication to obtain truly subcubic APSP algorithms for a large class of \u201cgeometrically weighted\u201d graphs, where the weight of an edge is a function of the coordinates of its vertices. For example, for graphs embedded in Euclidean space of a constant dimension d, we obtain a time bound near $O(n^{3-(3-\\omega)/(2d+4)})$"
+            },
+            {
+              "block": "4.1",
+              "claim": "When graph structures involve sensitive weights in transportation or transaction networks, privacy-preserving modifications such as k-anonymous path privacy strategies must be applied to prevent malicious inference [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In academic social networks, business transaction networks, and transportation networks, etc, node identities and link structures are public knowledge but weights and shortest paths are sensitive. In this work, we study the problem of k-anonymous path privacy. A published network graph with k-anonymous path privacy has at least k indistinguishable shortest paths between the source and destination vertices [21]. In order to achieve such privacy, three different strategies of modification on edge weights of directed graphs are proposed."
+            },
+            {
+              "block": "4.0",
+              "claim": "This section establishes the computational scope by contrasting static single-source pathfinding with all-pairs shortest path (APSP) requirements.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.0",
+              "claim": "While Dijkstra's algorithm operates efficiently on static topologies, understanding its boundaries helps frame single-source shortest path calculations.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.0",
+              "claim": "Previous research examines maintaining approximate shortest paths under deletions, though static single-source algorithms process fixed instances without accounting for historical modification sequences, limiting their direct utility in fully dynamic topologies.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "The test suite executes against a directed graph with four nodes 'A', 'B', 'C', and 'D' and edges with weights 1, 4, 2, 5, and 1.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.4": {
+          "verdict": "pass",
+          "assessment": "Section successfully provides an illustrative worked numerical analysis comparing array and heap implementations, correctly referencing the statement indices for each row.",
+          "claims": [
+            {
+              "block": "4.5",
+              "claim": "Illustrative assumptions only.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Graph is directed with non-negative edge weights; complexity is governed by V vertices and E edges.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Inputs: number of vertices V = 1000; number of edges E = 5000.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Complexity with array: C1 = V \u00d7 V = 1000 \u00d7 1000 = 1000000.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Complexity with heap: C2 = E \u00d7 ln(V) / ln(2) = 5000 \u00d7 ln(1000) / ln(2) = 49829.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Efficiency ratio: ratio = C1 / C2 = 1000000 / 49829 = 20.069.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "Consistency checks satisfied: Heap outperforms array (C2 < C1).",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.8",
+              "claim": "Complexity with array | C1 = V \u00d7 V | 1000000",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Methodology section accurately explains Dijkstra's greedy mechanics, invariants, binary heap complexity, and numerical evaluations.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Dijkstra's algorithm operates through a greedy strategy, starting at a source node and maintaining a set of finalized distances.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "The computational complexity is governed by the priority queue; with a binary heap, the procedure requires O(E log V) time, where E represents the count of edges and V the count of vertices",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.5": {
+          "verdict": "pass",
+          "assessment": "Results correctly analyze the benefits of non-negative weight assumptions and priority queues.",
+          "claims": [
+            {
+              "block": "5.6",
+              "claim": "The primary benefit of the non-negative weight assumption is the guarantee of path optimality within a single pass.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.6",
+              "claim": "By avoiding negative cycle detection or iterative weight re-evaluations required by algorithms like Bellman-Ford, Dijkstra's procedure minimizes CPU and memory overhead.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.6",
+              "claim": "The greedy choice ensures that finalized paths remain immutable once the node is exited from the heap, which simplifies memory management for large-scale graph analysis.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.7": {
+          "verdict": "pass",
+          "assessment": "Benefits section correctly reports computed efficiency ratios and summarizes procedural advantages.",
+          "claims": [
+            {
+              "block": "5.8",
+              "claim": "Results demonstrate an efficiency ratio of 20.069 when comparing array-based traversal versus heap-based structures for 5000 edges across 1000 nodes.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Challenges and solutions section correctly addresses dynamic weight changes and negative weight limitations, properly citing source 2.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "To mitigate this computational bottleneck, engineers pair this limitation with decremental algorithms that maintain approximate shortest paths under weight increases or edge deletions [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "We present an improved algorithm for maintaining all-pairs $(1 + \\epsilon)$ approximate shortest paths under deletions and weight-increases."
+            }
+          ],
+          "findings": []
+        },
+        "s6.2": {
+          "verdict": "pass",
+          "assessment": "Conclusion accurately summarizes the performance and constraints of Dijkstra's algorithm.",
+          "claims": [
+            {
+              "block": "6.3",
+              "claim": "Future system designs must weigh the trade-off between the simplicity of static pathfinding and privacy requirements in sensitive graph environments [3]",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In academic social networks, business transaction networks, and transportation networks, etc, node identities and link structures are public knowledge but weights and shortest paths are sensitive. In this work, we study the problem of k-anonymous path privacy."
+            },
+            {
+              "block": "6.3",
+              "claim": "In summary, this case study demonstrates that while Dijkstra's algorithm remains the optimal benchmark for single-source shortest path calculations in static networks with non-negative edge weights, its application is fundamentally bounded by its structural assumptions.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "The evaluation confirms that heap-based implementations drastically outperform naive array scans, reducing time complexity from quadratic to log-linear time O((E + V) log V) relative to the graph structure.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "However, practical deployment requires careful consideration of network behavior and weight sensitivity.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "By understanding these foundational mechanics and operational limits, engineers can effectively select and adapt pathfinding protocols for diverse computational domains.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "More Algorithms for All-Pairs Shortest Paths in Weighted Graphs",
+          "authors": [
+            "Chan"
+          ],
+          "year": 2010,
+          "doi": "10.1137/08071990x",
+          "url": "https://doi.org/10.1137/08071990x",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "In the first part of the paper, we reexamine the all-pairs shortest path (APSP) problem and present a new algorithm with running time $O(n^3\\log^3\\log n/\\log^2n)$, which improves all known algorithms for general real-weighted dense graphs. In the second part of the paper, we use fast matrix multiplication to obtain truly subcubic APSP algorithms for a large class of \u201cgeometrically weighted\u201d graphs, where the weight of an edge is a function of the coordinates of its vertices. For example, for graphs embedded in Euclidean space of a constant dimension d, we obtain a time bound near $O(n^{3-(3-\\omega)/(2d+4)})$, where $\\omega",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Maintaining Shortest Paths Under Deletions in Weighted Directed Graphs",
+          "authors": [
+            "Bernstein"
+          ],
+          "year": 2016,
+          "doi": "10.1137/130938670",
+          "url": "https://doi.org/10.1137/130938670",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "We present an improved algorithm for maintaining all-pairs $(1 + \\epsilon)$ approximate shortest paths under deletions and weight-increases. The previous state of the art for this problem is total update time $\\widetilde{O}(n^2\\sqrt{m}/\\epsilon)$ over all updates for directed unweighted graphs [S. Baswana, R. Hariharan, and S. Sen, J. Algorithms, 62 (2007), pp. 74--92], and $\\widetilde{O}(mn/\\epsilon)$ for undirected unweighted graphs [L. Roditty and U. Zwick, in Proceedings of the 45th FOCS, Rome, Italy, 2004, pp. 499--508]. Both algorithms are randomized and have constant query time. Very recently, Henzinger, Krinninger, and Nanongkai presented a deterministic version of the latter algorithm [M. Henzinger, S. Krinninger, and D. Nanongkai, in IEEE FOCS, 2013, pp. 538--547]. Note that $\\widetilde{O}(mn)$ is a natural barrier because even with a $(1 + \\epsilon)$ approximation, there is no $o(mn)$ combinatorial algorithm for the static all-pairs shortest path problem. Our algorithm works on directed weighted graphs and has total (randomized) update time $\\widetilde{O}(mn\\log R/\\epsilon)$ where $R$ is the ratio of the largest edge weight to appear at any point in the update sequence to the smallest such weight. (As with previous algorithms, our query time is constant.) Technically, the running time is $\\widetilde{O}(mn\\log R/\\epsilon) + O(\\Delta)$, where $\\Delta$ is the total number of updates; the same $O(\\Delta)$ term is also implicitly present in all other algorithms for the problem, since a constant time per update is clearly unavoidable. Note that $\\log R = O(\\log(n))$ as long as weights are polynomial in $n$; thus, we effectively expand the $\\widetilde{O}(mn/\\epsilon)$ total update time bound from undirected unweighted graphs to directed graphs with polynomial weights. This is in fact the first nontrivial algorithm for decremental all-pairs shortest paths that works on weighted graphs (previous algorithms could only handle small integer weights). By a well-known reduction from decremental algorithms to fully dynamic ones [M. Henzinger and V. King, in Proceedings of the 36th FOCS, Milwaukee, WI, 1995, pp. 664--672], our improved decremental algorithm leads to improved query-update trade-offs for fully dynamic $(1 + \\epsilon)$ approximate all-pairs shortest paths (APSP) algorithms in directed graphs.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "SHORTEST PATHS ANONYMIZATION ON WEIGHTED GRAPHS",
+          "authors": [
+            "WANG",
+            "TSAI",
+            "KAO",
+            "TING",
+            "HONG"
+          ],
+          "year": 2013,
+          "doi": "10.1142/s0218194013400056",
+          "url": "https://doi.org/10.1142/s0218194013400056",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Due to the proliferation of online social networking, a large number of personal data are publicly available. As such, personal attacks, reputational, financial, or family losses might occur once this personal and sensitive information falls into the hands of malicious hackers. Research on Privacy-Preserving Network Publishing has attracted much attention in recent years. But most work focus on node de-identification and link protection. In academic social networks, business transaction networks, and transportation networks, etc, node identities and link structures are public knowledge but weights and shortest paths are sensitive. In this work, we study the problem of k-anonymous path privacy. A published network graph with k-anonymous path privacy has at least k indistinguishable shortest paths between the source and destination vertices [21]. In order to achieve such privacy, three different strategies of modification on edge weights of directed graphs are proposed. Numerical comparisons show that weight-proportional-based strategy is more efficient than PageRank-based and degree-based strategies. In addition, it is also more efficient and causes less information loss than running on un-directed graphs.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "a149f76f1e698d771d93e570ce5e53075b9462a5385d9e625d920e410340eca7",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "dijkstra-classic.docx",
+    "sha256": "cd0b98059516bb9655ab4af76478b0ffe092c01cec6f6279991e848ce3e7c421",
+    "bookmarks": 8,
+    "links": 3
+  },
+  "dijkstra-original": {
+    "ok": true,
+    "pages": 8,
+    "warnings": [],
+    "fill": {
+      "2": 90.7,
+      "3": 86.2,
+      "4": 95.3,
+      "5": 97.1,
+      "6": 96.7,
+      "7": 90.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 24.77,
+        "largest_internal_gap_pt": 239.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 90.66,
+        "band_coverage_pct": 67.53,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 86.22,
+        "band_coverage_pct": 59.56,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 95.33,
+        "band_coverage_pct": 78.16,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 97.08,
+        "band_coverage_pct": 73.84,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 96.72,
+        "band_coverage_pct": 65.82,
+        "largest_internal_gap_pt": 25.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.33,
+        "band_coverage_pct": 55.48,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 211.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.3
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 3 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "2 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.4,
+      "metrics": {
+        "pages": 8,
+        "ordinary_body_min_span_pct": 86.22,
+        "ordinary_body_avg_span_pct": 93.2,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.2",
+              "category": "repeated calculation",
+              "severity": "major",
+              "message": "This paragraph repeats calculations already presented in the verified analysis (C1, C2). Replace them with interpretation that answers this section's heading.",
+              "evidence": "To illustrate the comparative performance characteristics under fixed analytical assumptions, consider a graph configuration defined by V = 1000 vertices and E = 5000 edges. An unoptimized array-based implementation yields a computational complexity of C1 = V \u00d7 V = 1000000 units, whereas a priority queue heap implementation results in C2 = E \u00d7 ln(V) / ln(2) = 49829 units. Dividing these values yields an efficiency ratio of 20.069, confirming that the heap implementation substantially outperforms the naive array scan."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "9. Conclusion",
+              "block": "6.3",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Heap-based implementation reduces time complexity from polynomial/quadratic to near-linear or log-linear (O((E+V) log V)), not logarithmic scaling relative to edge traversals.",
+              "evidence": "reducing time complexity from quadratic to logarithmic scaling relative to edge traversals"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "maintaining all-pairs approximate shortest paths under deletions involves complex randomized update bounds, such as the total update time limit expressed as tilde-O(mn log R / \u03f5)."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "dense graphs often require advanced algebraic approaches, such as subcubic APSP algorithms running in time bounds near O(n^(3-(3-\u03c9)/(2d+4))) for Euclidean embeddings"
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.1",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 1 abstract mentions Euclidean-embedded graphs but does not mention general real-weighted dense graphs in connection with that specific formula.",
+              "evidence": "such as subcubic APSP algorithms running in time bounds near O(n^(3-(3-\u03c9)/(2d+4))) for Euclidean embeddings or general real-weighted dense graphs [1]"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "5. Scope",
+              "block": "4.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "While Dijkstra's algorithm operates efficiently on static topologies, modern network environments frequently undergo dynamic edge deletions and weight increases that require specialized decremental algorithms [2]."
+            },
+            {
+              "sectionId": "s6.2",
+              "page": 7,
+              "section": "9. Conclusion",
+              "block": "6.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Future system designs must weigh the trade-off between the simplicity of static pathfinding and the complex update mechanisms required for fully dynamic graph environments [2, 3]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Correctly introduces Dijkstra's algorithm, its constraints, and standard industry applications.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Dijkstra's algorithm is a fundamental paradigm for identifying the path of minimum cumulative cost from a specified source vertex to all other vertices in a weighted graph.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "This method is uniquely applicable to graphs with non-negative edge weights, where the greedy exploration strategy effectively maintains path optimality.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "this algorithm assumes that adding an edge to a path cannot decrease the total cost of that path, thereby allowing the algorithm to finalize vertex distances as soon as a node is extracted from the priority queue.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Accurately describes the iterative relaxation process and priority queue mechanics.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Dijkstra's algorithm operates by iteratively selecting the vertex with the current smallest tentative distance from the source, using a priority queue to perform this selection in logarithmic time.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.2",
+              "claim": "The algorithmic flow manages path updates through a priority-based feedback loop.",
+              "basis": "illustrative",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Connects sensitive weighted network concepts to source 3 and provides a valid implementation.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This case study examines static graph routing scenarios within transportation and transaction networks where edge identities and network structures are public knowledge while weights remain sensitive [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In academic social networks, business transaction networks, and transportation networks, etc, node identities and link structures are public knowledge but weights and shortest paths are sensitive."
+            },
+            {
+              "block": "3.1",
+              "claim": "res == {'A': 0, 'B': 1, 'C': 3, 'D': 4}",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Clearly states objectives regarding performance evaluation and complexity reduction.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "The primary objective of this study is to establish the computational mechanics necessary to achieve optimal performance bounds in sparse and dense graphs alike.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Scope and limitations correctly articulated with verified source citations.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Furthermore, dense graphs often require advanced algebraic approaches, such as APSP algorithms running in time bounds near O(n\u00b3 log\u00b3 log n / log\u00b2 n) for general real-weighted dense graphs, or subcubic time bounds near O(n^(3-(3-\u03c9)/(2d+4))) for Euclidean embeddings, surpassing the capabilities of repeated single-source traversals [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In the first part of the paper, we reexamine the all-pairs shortest path (APSP) problem and present a new algorithm with running time $O(n^3\\log^3\\log n/\\log^2n)$, which improves all known algorithms for general real-weighted dense graphs. In the second part of the paper, we use fast matrix multiplication to obtain truly subcubic APSP algorithms for a large class of \u201cgeometrically weighted\u201d graphs, where the weight of an edge is a function of the coordinates of its vertices. For example, for graphs embedded in Euclidean space of a constant dimension d, we obtain a time bound near $O(n^{3-(3-\\omega)/(2d+4)})$"
+            },
+            {
+              "block": "4.1",
+              "claim": "When graph structures involve sensitive weights in transportation or transaction networks, privacy-preserving modifications such as k-anonymous path privacy strategies must be applied to prevent malicious inference [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In academic social networks, business transaction networks, and transportation networks, etc, node identities and link structures are public knowledge but weights and shortest paths are sensitive. In this work, we study the problem of k-anonymous path privacy. A published network graph with k-anonymous path privacy has at least k indistinguishable shortest paths between the source and destination vertices [21]. In order to achieve such privacy, three different strategies of modification on edge weights of directed graphs are proposed."
+            },
+            {
+              "block": "4.0",
+              "claim": "This section establishes the computational scope by contrasting static single-source pathfinding with all-pairs shortest path (APSP) requirements.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.0",
+              "claim": "While Dijkstra's algorithm operates efficiently on static topologies, understanding its boundaries helps frame single-source shortest path calculations.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.0",
+              "claim": "Previous research examines maintaining approximate shortest paths under deletions, though static single-source algorithms process fixed instances without accounting for historical modification sequences, limiting their direct utility in fully dynamic topologies.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "The test suite executes against a directed graph with four nodes 'A', 'B', 'C', and 'D' and edges with weights 1, 4, 2, 5, and 1.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.4": {
+          "verdict": "pass",
+          "assessment": "Section successfully provides an illustrative worked numerical analysis comparing array and heap implementations, correctly referencing the statement indices for each row.",
+          "claims": [
+            {
+              "block": "4.5",
+              "claim": "Illustrative assumptions only.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Graph is directed with non-negative edge weights; complexity is governed by V vertices and E edges.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.5",
+              "claim": "Inputs: number of vertices V = 1000; number of edges E = 5000.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Complexity with array: C1 = V \u00d7 V = 1000 \u00d7 1000 = 1000000.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Complexity with heap: C2 = E \u00d7 ln(V) / ln(2) = 5000 \u00d7 ln(1000) / ln(2) = 49829.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Efficiency ratio: ratio = C1 / C2 = 1000000 / 49829 = 20.069.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "Consistency checks satisfied: Heap outperforms array (C2 < C1).",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.8",
+              "claim": "Complexity with array | C1 = V \u00d7 V | 1000000",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Methodology section accurately explains Dijkstra's greedy mechanics, invariants, binary heap complexity, and numerical evaluations.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Dijkstra's algorithm operates through a greedy strategy, starting at a source node and maintaining a set of finalized distances.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.0",
+              "claim": "The computational complexity is governed by the priority queue; with a binary heap, the procedure requires O(E log V) time, where E represents the count of edges and V the count of vertices",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.5": {
+          "verdict": "pass",
+          "assessment": "Results correctly analyze the benefits of non-negative weight assumptions and priority queues.",
+          "claims": [
+            {
+              "block": "5.6",
+              "claim": "The primary benefit of the non-negative weight assumption is the guarantee of path optimality within a single pass.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.6",
+              "claim": "By avoiding negative cycle detection or iterative weight re-evaluations required by algorithms like Bellman-Ford, Dijkstra's procedure minimizes CPU and memory overhead.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "5.6",
+              "claim": "The greedy choice ensures that finalized paths remain immutable once the node is exited from the heap, which simplifies memory management for large-scale graph analysis.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.7": {
+          "verdict": "pass",
+          "assessment": "Benefits section correctly reports computed efficiency ratios and summarizes procedural advantages.",
+          "claims": [
+            {
+              "block": "5.8",
+              "claim": "Results demonstrate an efficiency ratio of 20.069 when comparing array-based traversal versus heap-based structures for 5000 edges across 1000 nodes.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Challenges and solutions section correctly addresses dynamic weight changes and negative weight limitations, properly citing source 2.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "To mitigate this computational bottleneck, engineers pair this limitation with decremental algorithms that maintain approximate shortest paths under weight increases or edge deletions [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "We present an improved algorithm for maintaining all-pairs $(1 + \\epsilon)$ approximate shortest paths under deletions and weight-increases."
+            }
+          ],
+          "findings": []
+        },
+        "s6.2": {
+          "verdict": "pass",
+          "assessment": "Conclusion accurately summarizes the performance and constraints of Dijkstra's algorithm.",
+          "claims": [
+            {
+              "block": "6.3",
+              "claim": "Future system designs must weigh the trade-off between the simplicity of static pathfinding and privacy requirements in sensitive graph environments [3]",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "In academic social networks, business transaction networks, and transportation networks, etc, node identities and link structures are public knowledge but weights and shortest paths are sensitive. In this work, we study the problem of k-anonymous path privacy."
+            },
+            {
+              "block": "6.3",
+              "claim": "In summary, this case study demonstrates that while Dijkstra's algorithm remains the optimal benchmark for single-source shortest path calculations in static networks with non-negative edge weights, its application is fundamentally bounded by its structural assumptions.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "The evaluation confirms that heap-based implementations drastically outperform naive array scans, reducing time complexity from quadratic to log-linear time O((E + V) log V) relative to the graph structure.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "However, practical deployment requires careful consideration of network behavior and weight sensitivity.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.3",
+              "claim": "By understanding these foundational mechanics and operational limits, engineers can effectively select and adapt pathfinding protocols for diverse computational domains.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "More Algorithms for All-Pairs Shortest Paths in Weighted Graphs",
+          "authors": [
+            "Chan"
+          ],
+          "year": 2010,
+          "doi": "10.1137/08071990x",
+          "url": "https://doi.org/10.1137/08071990x",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "In the first part of the paper, we reexamine the all-pairs shortest path (APSP) problem and present a new algorithm with running time $O(n^3\\log^3\\log n/\\log^2n)$, which improves all known algorithms for general real-weighted dense graphs. In the second part of the paper, we use fast matrix multiplication to obtain truly subcubic APSP algorithms for a large class of \u201cgeometrically weighted\u201d graphs, where the weight of an edge is a function of the coordinates of its vertices. For example, for graphs embedded in Euclidean space of a constant dimension d, we obtain a time bound near $O(n^{3-(3-\\omega)/(2d+4)})$, where $\\omega",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Maintaining Shortest Paths Under Deletions in Weighted Directed Graphs",
+          "authors": [
+            "Bernstein"
+          ],
+          "year": 2016,
+          "doi": "10.1137/130938670",
+          "url": "https://doi.org/10.1137/130938670",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "We present an improved algorithm for maintaining all-pairs $(1 + \\epsilon)$ approximate shortest paths under deletions and weight-increases. The previous state of the art for this problem is total update time $\\widetilde{O}(n^2\\sqrt{m}/\\epsilon)$ over all updates for directed unweighted graphs [S. Baswana, R. Hariharan, and S. Sen, J. Algorithms, 62 (2007), pp. 74--92], and $\\widetilde{O}(mn/\\epsilon)$ for undirected unweighted graphs [L. Roditty and U. Zwick, in Proceedings of the 45th FOCS, Rome, Italy, 2004, pp. 499--508]. Both algorithms are randomized and have constant query time. Very recently, Henzinger, Krinninger, and Nanongkai presented a deterministic version of the latter algorithm [M. Henzinger, S. Krinninger, and D. Nanongkai, in IEEE FOCS, 2013, pp. 538--547]. Note that $\\widetilde{O}(mn)$ is a natural barrier because even with a $(1 + \\epsilon)$ approximation, there is no $o(mn)$ combinatorial algorithm for the static all-pairs shortest path problem. Our algorithm works on directed weighted graphs and has total (randomized) update time $\\widetilde{O}(mn\\log R/\\epsilon)$ where $R$ is the ratio of the largest edge weight to appear at any point in the update sequence to the smallest such weight. (As with previous algorithms, our query time is constant.) Technically, the running time is $\\widetilde{O}(mn\\log R/\\epsilon) + O(\\Delta)$, where $\\Delta$ is the total number of updates; the same $O(\\Delta)$ term is also implicitly present in all other algorithms for the problem, since a constant time per update is clearly unavoidable. Note that $\\log R = O(\\log(n))$ as long as weights are polynomial in $n$; thus, we effectively expand the $\\widetilde{O}(mn/\\epsilon)$ total update time bound from undirected unweighted graphs to directed graphs with polynomial weights. This is in fact the first nontrivial algorithm for decremental all-pairs shortest paths that works on weighted graphs (previous algorithms could only handle small integer weights). By a well-known reduction from decremental algorithms to fully dynamic ones [M. Henzinger and V. King, in Proceedings of the 36th FOCS, Milwaukee, WI, 1995, pp. 664--672], our improved decremental algorithm leads to improved query-update trade-offs for fully dynamic $(1 + \\epsilon)$ approximate all-pairs shortest paths (APSP) algorithms in directed graphs.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "SHORTEST PATHS ANONYMIZATION ON WEIGHTED GRAPHS",
+          "authors": [
+            "WANG",
+            "TSAI",
+            "KAO",
+            "TING",
+            "HONG"
+          ],
+          "year": 2013,
+          "doi": "10.1142/s0218194013400056",
+          "url": "https://doi.org/10.1142/s0218194013400056",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Due to the proliferation of online social networking, a large number of personal data are publicly available. As such, personal attacks, reputational, financial, or family losses might occur once this personal and sensitive information falls into the hands of malicious hackers. Research on Privacy-Preserving Network Publishing has attracted much attention in recent years. But most work focus on node de-identification and link protection. In academic social networks, business transaction networks, and transportation networks, etc, node identities and link structures are public knowledge but weights and shortest paths are sensitive. In this work, we study the problem of k-anonymous path privacy. A published network graph with k-anonymous path privacy has at least k indistinguishable shortest paths between the source and destination vertices [21]. In order to achieve such privacy, three different strategies of modification on edge weights of directed graphs are proposed. Numerical comparisons show that weight-proportional-based strategy is more efficient than PageRank-based and degree-based strategies. In addition, it is also more efficient and causes less information loss than running on un-directed graphs.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "a149f76f1e698d771d93e570ce5e53075b9462a5385d9e625d920e410340eca7",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "dijkstra-original.docx",
+    "sha256": "a7fab1191c22dff9c3308618469454e4bb8a2c46ab3e65e1eb8d93114ee1ab45",
+    "bookmarks": 8,
+    "links": 3
+  }
+}

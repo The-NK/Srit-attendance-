@@ -1,0 +1,1421 @@
+{
+  "b12-narayan-modern": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 95.0,
+      "3": 92.7,
+      "4": 90.3,
+      "5": 90.3,
+      "6": 90.8,
+      "7": 91.6,
+      "8": 92.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 31.57,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 95.04,
+        "band_coverage_pct": 77.86,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.71,
+        "band_coverage_pct": 58.84,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 90.32,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.32,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 90.83,
+        "band_coverage_pct": 53.2,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 91.58,
+        "band_coverage_pct": 54.87,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 92.81,
+        "band_coverage_pct": 58.5,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 3.06,
+        "band_coverage_pct": 3.06,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 33.72,
+        "largest_internal_gap_pt": 299.0
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.6
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.6,
+          "status": "assessed",
+          "findings": [
+            "5 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.27,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 90.32,
+        "ordinary_body_avg_span_pct": 91.8,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications and Conclusion",
+              "block": "7.0",
+              "category": "unsupported application",
+              "severity": "major",
+              "message": "Source [2] does not discuss R. K. Narayan or regional literature; it uses extracts from Donoghue, Bront\u00eb, Barthelme, and Roy. Apply the theory as a general framework only.",
+              "evidence": "This seminar report demonstrates that the application of narrative theory to R. K. Narayan's short fiction provides a robust framework for interpreting regional literature"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The summary provides an accurate overview of the report's structure and conclusions regarding narrative voice in Malgudi Days.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report explores the structural and stylistic role of narrative voice in defining the fictional landscape of R.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "K.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "Narayan's Malgudi Days.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "By examining the intersection of geography and storytelling, the study investigates how Narayan constructs the identity of a small Indian town through a blend of detached irony and empathetic observation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "The inquiry focuses on the mechanism of metarepresentation, where the author manages character perspectives to communicate specific cultural attitudes.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "This framework allows for a nuanced understanding of how local vocality survives within the rigid constraints of English-language literary forms, effectively bridging the gap between oral tradition and the academic privilege of text.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objectives clearly outline the report's approach to examining narrative voice, stylistic advantages, and limitations.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this seminar report is to examine the foundational concept of narrative voice and its textual manifestation in fictional representations of small-town communities.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "By analyzing how R.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "K.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "Narayan structures point of view in Malgudi Days, the study seeks to unpack the relationship between narrative detachment and the depiction of insular social structures.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "This goal involves identifying the specific stylistic techniques that enable an author to convey communal attitudes without resorting to intrusive moralizing or sentimentality, thereby maintaining a delicate balance between objective observation and empathetic engagement within provincial literature.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly outlines the geographic and cultural setting of Malgudi Days, introducing narrative voice and metarepresentation.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Central to understanding this literary world is the concept of metarepresentation, wherein the author represents narrative voices and characters to communicate specific attitudes [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            },
+            {
+              "block": "2.2",
+              "claim": "In academic discourse, there is often a privileging of text and reason over voice and utterance [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story."
+            },
+            {
+              "block": "2.1",
+              "claim": "Central to understanding this literary world is the concept of metarepresentation, wherein the author represents narrative voices and characters to communicate specific attitudes [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": ": Chapter 5 shows that the theories discussed in Chapter 4 explain how fictional narratives work as metarepresentations expressed via interpretive use. Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The introduction effectively establishes the role of narrative voice, third-person perspective, and spatial grounding in Narayan's work.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "While academic institutions frequently privilege text-based reason over oral or performative vocality [1], regional fiction thrives on capturing the nuanced cadences of speech and local idiom.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story."
+            },
+            {
+              "block": "4.1",
+              "claim": "Authors engage in complex acts of metarepresentation when constructing narrators and characters, effectively communicating distinct attitudes toward the fictional world they depict [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            },
+            {
+              "block": "4.0",
+              "claim": "While academic institutions frequently privilege text-based reason over oral or performative vocality [1], regional fiction thrives on capturing the nuanced cadences of speech and local idiom.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Section 7.0 correctly applies source 2 regarding metarepresentation and narrative voice in fictional works.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Authors construct fictional worlds through metarepresentation, managing narrative voices and communicating nuanced attitudes toward their characters [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis and conclusion appropriately tie together the pedagogical utility, methodological boundaries, and main findings of the seminar.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "In practical literary pedagogy, this interpretive framework helps students and researchers unpack the complexities of focalization and understated irony within post-colonial narratives.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Rather than treating regional fiction as mere nostalgic folklore, narrative analysis reveals the deliberate structural choices that establish communal norms, bureaucratic absurdities, and domestic negotiations.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Such a perspective aligns with broader inquiries into oraliture, which emphasize how written prose can performatively encode the vocal qualities of communal storytelling.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "By honoring the synthesis of written text and its implied oral cadences, readers gain a deeper appreciation for the cultural embeddedness of the fictional inhabitants of Malgudi.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "Nevertheless, applying these narrative frameworks requires careful methodological self-awareness.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "The qualitative nature of interpretive textual analysis means that findings remain contingent upon the reader's theoretical assumptions and the specific selection of stories examined.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section analyzes stylistic advantages of Narayan's narrative voice effectively, citing source [2] appropriately for the concept of metarepresentation.",
+          "claims": [
+            {
+              "block": "5.2",
+              "claim": "This stylistic approach illustrates how authors utilize metarepresentation to communicate attitudes toward their characters while managing narrative distance [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section discusses the limitations of the narrative mode, properly incorporating source [1] regarding academic privileging of text over vocality.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "As noted in contemporary narrative theory, academic traditions have historically privileged structured textual reason over direct, unmediated vocality, often marginalizing the authentic speech acts of vulnerable populations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "A Small Story Concerning a Big Mistake: Returning Voice to a Breast Cancer Narrative",
+          "authors": [
+            "Martin"
+          ],
+          "year": 2021,
+          "doi": "10.7202/1076915ar",
+          "url": "https://doi.org/10.7202/1076915ar",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This article arose from an error. In 2000, I began recording the story of myself and nine other university women with later stage breast cancer. Following the fifth death, I took on the task to make what I could of the archive. An introduction to Cathy Riessman and narrative research began to direct and support this work. Of major significance was the performative aspects of our storytelling, especially our vocality. Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story. My initial attempts failed, but this paper begins the redress.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Narrative Voice",
+          "authors": [],
+          "year": 2026,
+          "doi": "10.1017/9781316443620.006",
+          "url": "https://doi.org/10.1017/9781316443620.006",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": Chapter 5 shows that the theories discussed in Chapter 4 explain how fictional narratives work as metarepresentations expressed via interpretive use. Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them. Considering narratives in this way breaks down some of the categories in traditional and stylistic approaches, such as the distinction between reliable and unreliable narrators. In addition metarepresentation allows for multiple embeddings and attitudes. These claims are illustrated with readings of extracts from two first-person narratives \u2013 Room by Emma Donoghue and The Tenant of Wildfell Hall by Anne Bront\u00eb \u2013 and two third-person narratives \u2013 \u2018Edward and Pia\u2019 by Donald Barthelme and The God of Small Things by Arundhati Roy.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "4dd010f5d8ad8223dfef17d9e2e1d61fcef5343c43694364c3dfd96a8b62b538",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b12-narayan-modern.docx",
+    "sha256": "a8141b3673b59518d70307c49263988aadf9ececd8e48219f996d3a66fd1ce25",
+    "bookmarks": 10,
+    "links": 2
+  },
+  "b12-narayan-classic": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 96.1,
+      "3": 92.0,
+      "4": 89.7,
+      "5": 89.7,
+      "6": 90.2,
+      "7": 90.9,
+      "8": 92.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 43.19,
+        "largest_internal_gap_pt": 172.2
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 96.11,
+        "band_coverage_pct": 77.67,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.04,
+        "band_coverage_pct": 57.19,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 89.69,
+        "band_coverage_pct": 48.36,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 89.69,
+        "band_coverage_pct": 48.36,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 90.18,
+        "band_coverage_pct": 51.64,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.92,
+        "band_coverage_pct": 53.29,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 92.14,
+        "band_coverage_pct": 56.85,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.33,
+        "band_coverage_pct": 2.33,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 32.64,
+        "largest_internal_gap_pt": 314.3
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.6
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.6,
+          "status": "assessed",
+          "findings": [
+            "5 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.27,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 89.69,
+        "ordinary_body_avg_span_pct": 91.44,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications and Conclusion",
+              "block": "7.0",
+              "category": "unsupported application",
+              "severity": "major",
+              "message": "Source [2] does not discuss R. K. Narayan or regional literature; it uses extracts from Donoghue, Bront\u00eb, Barthelme, and Roy. Apply the theory as a general framework only.",
+              "evidence": "This seminar report demonstrates that the application of narrative theory to R. K. Narayan's short fiction provides a robust framework for interpreting regional literature"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The summary provides an accurate overview of the report's structure and conclusions regarding narrative voice in Malgudi Days.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report explores the structural and stylistic role of narrative voice in defining the fictional landscape of R.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "K.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "Narayan's Malgudi Days.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "By examining the intersection of geography and storytelling, the study investigates how Narayan constructs the identity of a small Indian town through a blend of detached irony and empathetic observation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "The inquiry focuses on the mechanism of metarepresentation, where the author manages character perspectives to communicate specific cultural attitudes.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "This framework allows for a nuanced understanding of how local vocality survives within the rigid constraints of English-language literary forms, effectively bridging the gap between oral tradition and the academic privilege of text.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objectives clearly outline the report's approach to examining narrative voice, stylistic advantages, and limitations.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this seminar report is to examine the foundational concept of narrative voice and its textual manifestation in fictional representations of small-town communities.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "By analyzing how R.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "K.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "Narayan structures point of view in Malgudi Days, the study seeks to unpack the relationship between narrative detachment and the depiction of insular social structures.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "This goal involves identifying the specific stylistic techniques that enable an author to convey communal attitudes without resorting to intrusive moralizing or sentimentality, thereby maintaining a delicate balance between objective observation and empathetic engagement within provincial literature.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly outlines the geographic and cultural setting of Malgudi Days, introducing narrative voice and metarepresentation.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Central to understanding this literary world is the concept of metarepresentation, wherein the author represents narrative voices and characters to communicate specific attitudes [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            },
+            {
+              "block": "2.2",
+              "claim": "In academic discourse, there is often a privileging of text and reason over voice and utterance [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story."
+            },
+            {
+              "block": "2.1",
+              "claim": "Central to understanding this literary world is the concept of metarepresentation, wherein the author represents narrative voices and characters to communicate specific attitudes [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": ": Chapter 5 shows that the theories discussed in Chapter 4 explain how fictional narratives work as metarepresentations expressed via interpretive use. Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The introduction effectively establishes the role of narrative voice, third-person perspective, and spatial grounding in Narayan's work.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "While academic institutions frequently privilege text-based reason over oral or performative vocality [1], regional fiction thrives on capturing the nuanced cadences of speech and local idiom.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story."
+            },
+            {
+              "block": "4.1",
+              "claim": "Authors engage in complex acts of metarepresentation when constructing narrators and characters, effectively communicating distinct attitudes toward the fictional world they depict [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            },
+            {
+              "block": "4.0",
+              "claim": "While academic institutions frequently privilege text-based reason over oral or performative vocality [1], regional fiction thrives on capturing the nuanced cadences of speech and local idiom.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Section 7.0 correctly applies source 2 regarding metarepresentation and narrative voice in fictional works.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Authors construct fictional worlds through metarepresentation, managing narrative voices and communicating nuanced attitudes toward their characters [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis and conclusion appropriately tie together the pedagogical utility, methodological boundaries, and main findings of the seminar.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "In practical literary pedagogy, this interpretive framework helps students and researchers unpack the complexities of focalization and understated irony within post-colonial narratives.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Rather than treating regional fiction as mere nostalgic folklore, narrative analysis reveals the deliberate structural choices that establish communal norms, bureaucratic absurdities, and domestic negotiations.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Such a perspective aligns with broader inquiries into oraliture, which emphasize how written prose can performatively encode the vocal qualities of communal storytelling.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "By honoring the synthesis of written text and its implied oral cadences, readers gain a deeper appreciation for the cultural embeddedness of the fictional inhabitants of Malgudi.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "Nevertheless, applying these narrative frameworks requires careful methodological self-awareness.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "The qualitative nature of interpretive textual analysis means that findings remain contingent upon the reader's theoretical assumptions and the specific selection of stories examined.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section analyzes stylistic advantages of Narayan's narrative voice effectively, citing source [2] appropriately for the concept of metarepresentation.",
+          "claims": [
+            {
+              "block": "5.2",
+              "claim": "This stylistic approach illustrates how authors utilize metarepresentation to communicate attitudes toward their characters while managing narrative distance [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section discusses the limitations of the narrative mode, properly incorporating source [1] regarding academic privileging of text over vocality.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "As noted in contemporary narrative theory, academic traditions have historically privileged structured textual reason over direct, unmediated vocality, often marginalizing the authentic speech acts of vulnerable populations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "A Small Story Concerning a Big Mistake: Returning Voice to a Breast Cancer Narrative",
+          "authors": [
+            "Martin"
+          ],
+          "year": 2021,
+          "doi": "10.7202/1076915ar",
+          "url": "https://doi.org/10.7202/1076915ar",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This article arose from an error. In 2000, I began recording the story of myself and nine other university women with later stage breast cancer. Following the fifth death, I took on the task to make what I could of the archive. An introduction to Cathy Riessman and narrative research began to direct and support this work. Of major significance was the performative aspects of our storytelling, especially our vocality. Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story. My initial attempts failed, but this paper begins the redress.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Narrative Voice",
+          "authors": [],
+          "year": 2026,
+          "doi": "10.1017/9781316443620.006",
+          "url": "https://doi.org/10.1017/9781316443620.006",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": Chapter 5 shows that the theories discussed in Chapter 4 explain how fictional narratives work as metarepresentations expressed via interpretive use. Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them. Considering narratives in this way breaks down some of the categories in traditional and stylistic approaches, such as the distinction between reliable and unreliable narrators. In addition metarepresentation allows for multiple embeddings and attitudes. These claims are illustrated with readings of extracts from two first-person narratives \u2013 Room by Emma Donoghue and The Tenant of Wildfell Hall by Anne Bront\u00eb \u2013 and two third-person narratives \u2013 \u2018Edward and Pia\u2019 by Donald Barthelme and The God of Small Things by Arundhati Roy.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "4dd010f5d8ad8223dfef17d9e2e1d61fcef5343c43694364c3dfd96a8b62b538",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b12-narayan-classic.docx",
+    "sha256": "5e36a5f3adf95b70dde5c830036510b31b7640b93e538a79d28e9578ae8496f4",
+    "bookmarks": 10,
+    "links": 2
+  },
+  "b12-narayan-original": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 94.0,
+      "3": 92.4,
+      "4": 88.4,
+      "5": 88.4,
+      "6": 91.5,
+      "7": 91.5,
+      "8": 90.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 87.79,
+        "band_coverage_pct": 37.4,
+        "largest_internal_gap_pt": 140.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.95,
+        "band_coverage_pct": 76.44,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.43,
+        "band_coverage_pct": 57.05,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 88.35,
+        "band_coverage_pct": 48.22,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 88.35,
+        "band_coverage_pct": 48.22,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.5,
+        "band_coverage_pct": 51.51,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 91.5,
+        "band_coverage_pct": 53.15,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 90.8,
+        "band_coverage_pct": 56.71,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.19,
+        "band_coverage_pct": 2.19,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 32.53,
+        "largest_internal_gap_pt": 330.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.6
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.6,
+          "status": "assessed",
+          "findings": [
+            "5 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.27,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 88.35,
+        "ordinary_body_avg_span_pct": 91.01,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications and Conclusion",
+              "block": "7.0",
+              "category": "unsupported application",
+              "severity": "major",
+              "message": "Source [2] does not discuss R. K. Narayan or regional literature; it uses extracts from Donoghue, Bront\u00eb, Barthelme, and Roy. Apply the theory as a general framework only.",
+              "evidence": "This seminar report demonstrates that the application of narrative theory to R. K. Narayan's short fiction provides a robust framework for interpreting regional literature"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The summary provides an accurate overview of the report's structure and conclusions regarding narrative voice in Malgudi Days.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report explores the structural and stylistic role of narrative voice in defining the fictional landscape of R.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "K.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "Narayan's Malgudi Days.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "By examining the intersection of geography and storytelling, the study investigates how Narayan constructs the identity of a small Indian town through a blend of detached irony and empathetic observation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "The inquiry focuses on the mechanism of metarepresentation, where the author manages character perspectives to communicate specific cultural attitudes.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "This framework allows for a nuanced understanding of how local vocality survives within the rigid constraints of English-language literary forms, effectively bridging the gap between oral tradition and the academic privilege of text.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objectives clearly outline the report's approach to examining narrative voice, stylistic advantages, and limitations.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this seminar report is to examine the foundational concept of narrative voice and its textual manifestation in fictional representations of small-town communities.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "By analyzing how R.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "K.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "Narayan structures point of view in Malgudi Days, the study seeks to unpack the relationship between narrative detachment and the depiction of insular social structures.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.0",
+              "claim": "This goal involves identifying the specific stylistic techniques that enable an author to convey communal attitudes without resorting to intrusive moralizing or sentimentality, thereby maintaining a delicate balance between objective observation and empathetic engagement within provincial literature.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly outlines the geographic and cultural setting of Malgudi Days, introducing narrative voice and metarepresentation.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Central to understanding this literary world is the concept of metarepresentation, wherein the author represents narrative voices and characters to communicate specific attitudes [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            },
+            {
+              "block": "2.2",
+              "claim": "In academic discourse, there is often a privileging of text and reason over voice and utterance [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story."
+            },
+            {
+              "block": "2.1",
+              "claim": "Central to understanding this literary world is the concept of metarepresentation, wherein the author represents narrative voices and characters to communicate specific attitudes [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": ": Chapter 5 shows that the theories discussed in Chapter 4 explain how fictional narratives work as metarepresentations expressed via interpretive use. Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The introduction effectively establishes the role of narrative voice, third-person perspective, and spatial grounding in Narayan's work.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "While academic institutions frequently privilege text-based reason over oral or performative vocality [1], regional fiction thrives on capturing the nuanced cadences of speech and local idiom.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story."
+            },
+            {
+              "block": "4.1",
+              "claim": "Authors engage in complex acts of metarepresentation when constructing narrators and characters, effectively communicating distinct attitudes toward the fictional world they depict [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            },
+            {
+              "block": "4.0",
+              "claim": "While academic institutions frequently privilege text-based reason over oral or performative vocality [1], regional fiction thrives on capturing the nuanced cadences of speech and local idiom.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Section 7.0 correctly applies source 2 regarding metarepresentation and narrative voice in fictional works.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Authors construct fictional worlds through metarepresentation, managing narrative voices and communicating nuanced attitudes toward their characters [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis and conclusion appropriately tie together the pedagogical utility, methodological boundaries, and main findings of the seminar.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "In practical literary pedagogy, this interpretive framework helps students and researchers unpack the complexities of focalization and understated irony within post-colonial narratives.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Rather than treating regional fiction as mere nostalgic folklore, narrative analysis reveals the deliberate structural choices that establish communal norms, bureaucratic absurdities, and domestic negotiations.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Such a perspective aligns with broader inquiries into oraliture, which emphasize how written prose can performatively encode the vocal qualities of communal storytelling.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "By honoring the synthesis of written text and its implied oral cadences, readers gain a deeper appreciation for the cultural embeddedness of the fictional inhabitants of Malgudi.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "Nevertheless, applying these narrative frameworks requires careful methodological self-awareness.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "The qualitative nature of interpretive textual analysis means that findings remain contingent upon the reader's theoretical assumptions and the specific selection of stories examined.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section analyzes stylistic advantages of Narayan's narrative voice effectively, citing source [2] appropriately for the concept of metarepresentation.",
+          "claims": [
+            {
+              "block": "5.2",
+              "claim": "This stylistic approach illustrates how authors utilize metarepresentation to communicate attitudes toward their characters while managing narrative distance [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section discusses the limitations of the narrative mode, properly incorporating source [1] regarding academic privileging of text over vocality.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "As noted in contemporary narrative theory, academic traditions have historically privileged structured textual reason over direct, unmediated vocality, often marginalizing the authentic speech acts of vulnerable populations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "A Small Story Concerning a Big Mistake: Returning Voice to a Breast Cancer Narrative",
+          "authors": [
+            "Martin"
+          ],
+          "year": 2021,
+          "doi": "10.7202/1076915ar",
+          "url": "https://doi.org/10.7202/1076915ar",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This article arose from an error. In 2000, I began recording the story of myself and nine other university women with later stage breast cancer. Following the fifth death, I took on the task to make what I could of the archive. An introduction to Cathy Riessman and narrative research began to direct and support this work. Of major significance was the performative aspects of our storytelling, especially our vocality. Text and reason, not voice and utterance, is privileged in the academy, but still I committed to honouring vocality in telling our story. My initial attempts failed, but this paper begins the redress.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Narrative Voice",
+          "authors": [],
+          "year": 2026,
+          "doi": "10.1017/9781316443620.006",
+          "url": "https://doi.org/10.1017/9781316443620.006",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": Chapter 5 shows that the theories discussed in Chapter 4 explain how fictional narratives work as metarepresentations expressed via interpretive use. Authors metarepresent narrative voices, including narrators and characters, and communicate attitudes towards them. Considering narratives in this way breaks down some of the categories in traditional and stylistic approaches, such as the distinction between reliable and unreliable narrators. In addition metarepresentation allows for multiple embeddings and attitudes. These claims are illustrated with readings of extracts from two first-person narratives \u2013 Room by Emma Donoghue and The Tenant of Wildfell Hall by Anne Bront\u00eb \u2013 and two third-person narratives \u2013 \u2018Edward and Pia\u2019 by Donald Barthelme and The God of Small Things by Arundhati Roy.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "4dd010f5d8ad8223dfef17d9e2e1d61fcef5343c43694364c3dfd96a8b62b538",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b12-narayan-original.docx",
+    "sha256": "32d06ad9c5ea50ea0f61e723fdc1cd040ecfe9712c40f61d18b7b93c8af66c3a",
+    "bookmarks": 10,
+    "links": 2
+  }
+}

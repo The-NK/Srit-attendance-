@@ -46,6 +46,10 @@
       </div>
     </section>
 
+    <div class="alert alert-info" role="note">
+      Online storage on Render Free is temporary and may reset when the server restarts or redeploys. Please download your finished PDF or Word (.docx) file after generating.
+    </div>
+
     <div id="globalAlertBox" class="hidden alert alert-error" role="alert"></div>
 
     <!-- Main Split Workspace: Step-by-Step Form (Left) + Sticky Real PDF Studio Preview (Right) -->
@@ -385,9 +389,10 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="submit" id="generatePdfBtn" class="btn btn-primary btn-full" style="flex:1;">Generate A4 PDF Preview</button>
             <button type="button" id="cancelGenerateBtn" class="hidden btn btn-danger-soft" onclick="AssignmentsApp.cancelGeneration()">Cancel</button>
+            <button type="button" id="resumeGenerateBtn" class="hidden btn btn-secondary" onclick="AssignmentsApp.resumeGeneration()">Resume</button>
           </div>
           <div id="genProgressWrap" class="hidden gen-progress-wrap" aria-live="polite">
-            <div class="gen-progress-track"><div id="genProgressFill" class="gen-progress-fill"></div></div>
+            <div class="gen-progress-track" id="genProgressTrack" role="progressbar" aria-label="Report generation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="genProgressFill" class="gen-progress-fill"></div></div>
             <div class="gen-progress-meta">
               <span id="genProgressLabel">Starting…</span>
               <span id="genProgressPct" class="mono" style="font-weight:700;">0%</span>
@@ -429,7 +434,10 @@
             <h2 style="margin:0;font-size:0.98rem;font-weight:800;">PDF Preview</h2>
             <p id="pdfSummaryText" aria-live="polite" style="margin:2px 0 0;font-size:0.76rem;color:var(--ink-secondary);font-variant-numeric:tabular-nums;">No PDF generated</p>
           </div>
-          <a id="downloadPdfBtn" class="btn btn-primary btn-sm hidden" href="#">Download PDF ↓</a>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <a id="downloadPdfBtn" class="btn btn-primary btn-sm hidden" href="#">Download PDF ↓</a>
+            <button type="button" id="downloadDocxBtn" class="btn btn-secondary btn-sm hidden" onclick="AssignmentsApp.downloadDocx()">Download editable Word ↓</button>
+          </div>
         </div>
 
         <!-- Style Switcher Inside Preview (Also Works in Fullscreen!) -->
@@ -457,6 +465,24 @@
             <a id="openPdfBtn" class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="#">Open PDF</a>
           </div>
         </div>
+
+        <section id="reportAssessment" class="hidden" style="padding:12px 16px;border-bottom:1px solid var(--border);font-size:0.8rem;">
+          <details>
+            <summary style="cursor:pointer;font-weight:700;">Academic scorecard</summary>
+            <p id="scorecardScope" style="color:var(--ink-secondary);"></p>
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;text-align:left;">
+                <thead><tr><th scope="col">Category</th><th scope="col">Score</th><th scope="col">Findings</th></tr></thead>
+                <tbody id="scorecardRows"></tbody>
+              </table>
+            </div>
+          </details>
+          <details id="evidenceDetails" style="margin-top:8px;">
+            <summary style="cursor:pointer;font-weight:700;">Evidence and sources</summary>
+            <p id="evidenceSummary" style="color:var(--ink-secondary);"></p>
+            <div id="evidenceEntries" style="max-height:360px;overflow:auto;"></div>
+          </details>
+        </section>
 
         <!-- Empty State vs Rendered PDF Pages -->
         <div id="pdfStage" class="pdf-stage empty">

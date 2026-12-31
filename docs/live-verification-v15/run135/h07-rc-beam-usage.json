@@ -1,0 +1,72 @@
+{
+ "analysis-check": {
+  "tier": "capable",
+  "requests": 6,
+  "succeeded": 3,
+  "failed": 3,
+  "seconds": 5.9,
+  "models": {
+   "gemini-3-flash-preview": 3
+  }
+ },
+ "figure-repair": {
+  "tier": "capable",
+  "requests": 4,
+  "succeeded": 2,
+  "failed": 2,
+  "seconds": 3.1,
+  "models": {
+   "gemini-3-flash-preview": 2
+  }
+ },
+ "outline": {
+  "tier": "capable",
+  "requests": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "seconds": 8.1,
+  "models": {
+   "gemini-3-flash-preview": 1
+  }
+ },
+ "planning": {
+  "tier": "capable",
+  "requests": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "seconds": 11.1,
+  "models": {
+   "gemini-3-flash-preview": 1
+  }
+ },
+ "research-plan": {
+  "tier": "light",
+  "requests": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "seconds": 0.9,
+  "models": {
+   "gemini-3.5-flash-lite": 1
+  }
+ },
+ "source-screen": {
+  "tier": "capable",
+  "requests": 5,
+  "succeeded": 3,
+  "failed": 2,
+  "seconds": 28.8,
+  "models": {
+   "gemini-3-flash-preview": 3
+  }
+ },
+ "writing": {
+  "tier": "capable",
+  "requests": 11,
+  "succeeded": 8,
+  "failed": 3,
+  "seconds": 63.3,
+  "models": {
+   "gemini-3-flash-preview": 8
+  }
+ }
+}

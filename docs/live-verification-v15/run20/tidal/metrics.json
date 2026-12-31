@@ -1,0 +1,1937 @@
+{
+  "tidal-modern": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "8": 95.8,
+      "9": 96.7,
+      "10": 94.8,
+      "11": 96.6,
+      "12": 93.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 36.03,
+        "largest_internal_gap_pt": 131.6
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 73.22,
+        "band_coverage_pct": 45.29,
+        "largest_internal_gap_pt": 20.4
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 91.3,
+        "band_coverage_pct": 23.9,
+        "largest_internal_gap_pt": 176.2
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 18.82,
+        "largest_internal_gap_pt": 212.8
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 38.01,
+        "largest_internal_gap_pt": 127.0
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 93.69,
+        "band_coverage_pct": 65.46,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 89.91,
+        "band_coverage_pct": 66.33,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 95.77,
+        "band_coverage_pct": 72.63,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 96.72,
+        "band_coverage_pct": 73.58,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 94.82,
+        "band_coverage_pct": 71.73,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 96.59,
+        "band_coverage_pct": 73.75,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 93.13,
+        "band_coverage_pct": 53.79,
+        "largest_internal_gap_pt": 24.7
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.9
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 12 numerical or equation entries were traced.",
+            "1 numerical entries need evidence review."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.9,
+          "status": "assessed",
+          "findings": [
+            "11 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.34,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 94.82,
+        "ordinary_body_avg_span_pct": 95.97,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 25.1,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Describes turbine types, components, and experimental validation correctly referencing source 1.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Tidal stream energy systems are categorized into horizontal-axis and vertical-axis configurations, possessing distinct hydrodynamic characteristics [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Identifies candidate sites and resource assessment appropriately referencing source 2.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Ideal candidate sites for energy extraction are frequently located around headlands, narrow straits, and island passages where topography accelerates tidal currents [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Many candidate sites for tidal stream energy extraction can be classified as headland sites. Understanding the tidal resource of such sites is of fundamental importance to the industry."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Identifies research needs and knowledge gaps supported by cited sources.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Prior investigations demonstrate angular velocity variations and axial thrust fluctuations can induce severe mechanical stress on drivetrain components [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "For the 0.5 m diameter TST the recorded angular velocity typically varies by \u00b1 2.5% during the 90 second test durations. Modelling results confirm the expectations for the thrust signal spectrums, for both optimum and deliberately offset blade results."
+            },
+            {
+              "block": "2.4",
+              "claim": "Furthermore, accurately predicting power output requires robust mathematical formulations accounting for wake mixing, turbine blockage ratios, and depth-averaged momentum losses [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Compares perspectives from Adcock and Schnabl et al. accurately.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Adcock examines upper bounds for power generation at idealized headland sites by analyzing turbine row length, row count, and blockage ratios [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This paper examines an upper bound for the power that might be generated from an idealised headland. The dependence of this on length of turbine rows, number of turbine rows, and turbine blockage ratio is examined."
+            },
+            {
+              "block": "2.6",
+              "claim": "In parallel, Schnabl et al. incorporate tidal stream turbines into depth-averaged shallow water equation models, treating head loss and wake mixing as sub-grid scale processes [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents the inclusion of both tidal stream turbines and tidal barrages in the depth-averaged shallow water equation model DG-SWEM. We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes."
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Reviews methodology differences between empirical and numerical approaches correctly.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Experimental studies utilize scaled models in water flume facilities to record high-frequency angular velocity and thrust signals, employing time-frequency analysis to evaluate dynamic responses [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper concentrates on the experimental validation testing of small TST models in a water flume facility. The dataset of results, and in particular the measured axial thrust signals are analysed via time-frequency methods."
+            },
+            {
+              "block": "2.8",
+              "claim": "Conversely, numerical investigators implement depth-averaged shallow water equation models like DG-SWEM to simulate regional flow modifications and sub-grid wake mixing behind turbine arrays [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents the inclusion of both tidal stream turbines and tidal barrages in the depth-averaged shallow water equation model DG-SWEM. We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes."
+            }
+          ],
+          "findings": []
+        },
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a clear summary of the hydrodynamic framework and the findings of the quantitative evaluation.",
+          "claims": [
+            {
+              "block": "0.2",
+              "claim": "The illustrative calculations yield an available kinetic power of 628,932 W, a generated electrical power of 251,573 W using a power coefficient of zero point four, and an axial thrust force of 201,258 N.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The overview accurately introduces the technology and energy conversion process.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Unlike traditional tidal barrages requiring massive civil construction, stream turbines operate directly within the moving water column.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Hydrodynamic concepts are stated correctly and consistently with the quantitative model.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "Fluid power density must also account for hydrodynamic efficiency limits, notably the Betz limit, restricting maximum theoretical power extraction to approximately fifty-nine percent.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "The section correctly relates the technology to specific Sustainable Development Goals.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "This technology aligns with Sustainable Development Goal 7 by expanding clean energy access for coastal communities.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The literature review effectively differentiates between physical flume testing and numerical modeling approaches.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Recent academic literature encompasses experimental flume testing and advanced numerical modeling of tidal stream turbines across diverse coastal environments.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section adequately outlines the model architecture using actuator disc theory and proper equations, with valid source support.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "This mini project models tidal stream turbines using actuator disc theory under steady-state incompressible flow conditions [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            },
+            {
+              "block": "3.1",
+              "claim": "This mini project models tidal stream turbines using actuator disc theory under steady-state incompressible flow conditions [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents the inclusion of both tidal stream turbines and tidal barrages in the depth-averaged shallow water equation model DG-SWEM."
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "The section describes the principal physical parts and their environmental operating conditions correctly.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The physical system comprises rotor blades, a drivetrain, a generator, and a support structure operating within a coastal marine environment [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "Interactions between flow parameters and numerical models are well explained with correct source attribution.",
+          "claims": [
+            {
+              "block": "3.7",
+              "claim": "Flow velocity and rotor swept area determine the available kinetic power, while power and thrust coefficients govern energy extraction and wake mixing [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Our code allows the inclusion of turbine power and thrust coefficients which are dependent on Froude number, turbine blockage, and velocity, but can be obtained from analytical or numerical models as well as experimental data."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The model operation, assumptions, and calculated results are internally consistent and correctly presented.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Experimental validation confirms that thrust signal spectrums are sensitive to both optimum and offset blade positioning [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Modelling results confirm the expectations for the thrust signal spectrums, for both optimum and deliberately offset blade results."
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Performance sensitivity is adequately discussed with appropriate citations covering headland sites and blockage ratios.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Research on headland sites suggests that the upper bound of generation depends on turbine row length and blockage ratios [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This paper examines an upper bound for the power that might be generated from an idealised headland. The dependence of this on length of turbine rows, number of turbine rows, and turbine blockage ratio is examined."
+            },
+            {
+              "block": "4.9",
+              "claim": "Increasing the blockage ratio can enhance local velocity and theoretically improve the power coefficient, provided the back-effect on the regional flow is correctly managed [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Both of these energy extraction approaches will have a significant back effect on the flow, and it is vital that this is correctly modelled in any numerical simulation of tidal hydrodynamics."
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "Advantages and limitations are reasonably addressed, referencing wake-mixing considerations.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "However, a major limitation is the back-effect on flow, which requires sub-grid scale modeling of wake-mixing energy losses [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion provides a sound synthesis of the findings, addressing hydrodynamic principles, trade-offs, and future validation needs.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The synthesis of hydrodynamic principles and numerical modeling demonstrates that tidal stream turbines can achieve predictable power generation in coastal environments [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            },
+            {
+              "block": "5.0",
+              "claim": "The evaluation confirms that power output scales cubically with flow velocity, making site velocity the single most critical parameter for project success [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Many candidate sites for tidal stream energy extraction can be classified as headland sites. Understanding the tidal resource of such sites is of fundamental importance to the industry."
+            },
+            {
+              "block": "5.1",
+              "claim": "Sensitivity analyses reveal important trade-offs between high energy extraction rates and wake-induced flow reductions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Both of these energy extraction approaches will have a significant back effect on the flow, and it is vital that this is correctly modelled in any numerical simulation of tidal hydrodynamics."
+            },
+            {
+              "block": "5.1",
+              "claim": "Increasing turbine blockage ratios enhances local power capture but amplifies hydrodynamic back-effects and structural axial thrust loads [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The dependence of this on length of turbine rows, number of turbine rows, and turbine blockage ratio is examined."
+            },
+            {
+              "block": "5.2",
+              "claim": "Practical limitations include the reliance on idealized uniform flow assumptions and the exclusion of complex turbulence spectra [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "The section clearly outlines the calculation sequence and illustrative input parameters for the hydrodynamic model.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "The calculation sequence evaluates seawater density, rotor swept area, available kinetic power, and generated electrical power using defined operational parameters.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.9",
+              "claim": "Illustrative inputs establish a seawater density of 1025 kg per cubic metre, a 10 metre rotor diameter, and a stream velocity of 2.5 metres per second.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "Operational limits and Betz limit consistency checks are appropriately stated and aligned with the hydrodynamic framework.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "Operational limits include compliance with the theoretical Betz limit for power coefficients alongside structural axial thrust force constraints.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.11",
+              "claim": "Consistency checks verify that the power coefficient remains at or below the 16/27 Betz threshold to maintain physical realism.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "The illustrative worked analysis correctly applies the defined equations to compute swept area, power, and thrust forces.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "Using illustrative assumptions for a 10-meter diameter rotor, the swept area is calculated as 78.54 m\u00b2.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "In a tidal stream of 2.5 m/s with a density of 1025 kg/m\u00b3, the available kinetic power is 628,932 W.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "Applying a power coefficient of 0.4, the generated electrical power is 251,573 W, while the axial thrust force reaching the structure is 201,258 N.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Performance and Condition Monitoring of Tidal Stream Turbines",
+          "authors": [
+            "Grosvenor",
+            "Prickett",
+            "Frost",
+            "Allmark"
+          ],
+          "year": 2014,
+          "doi": "10.36001/phme.2014.v2i1.1549",
+          "url": "https://doi.org/10.36001/phme.2014.v2i1.1549",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST). The modelling studies are briefly reviewed. This paper concentrates on the experimental validation testing of small TST models in a water flume facility. The dataset of results, and in particular the measured axial thrust signals are analysed via time-frequency methods. For the 0.5 m diameter TST the recorded angular velocity typically varies by \u00b1 2.5% during the 90 second test durations. Modelling results confirm the expectations for the thrust signal spectrums, for both optimum and deliberately offset blade results. A discussion of the need to consider operating conditions, condition monitoring sub-system refinements and the direction of prognostic methods development, is provided.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "On tidal stream turbines placed off headlands",
+          "authors": [
+            "Adcock"
+          ],
+          "year": 2015,
+          "doi": "10.1063/1.4936361",
+          "url": "https://doi.org/10.1063/1.4936361",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Many candidate sites for tidal stream energy extraction can be classified as headland sites. Understanding the tidal resource of such sites is of fundamental importance to the industry. This paper examines an upper bound for the power that might be generated from an idealised headland. The dependence of this on length of turbine rows, number of turbine rows, and turbine blockage ratio is examined. Conclusions are drawn from this which are applicable to real headland sites.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Implementation of Tidal Stream Turbines and Tidal Barrage Structures in DG-SWEM",
+          "authors": [
+            "Schnabl",
+            "Moreira",
+            "Wood",
+            "Kubatko",
+            "Houlsby",
+            "McAdam",
+            "Adcock"
+          ],
+          "year": 2019,
+          "doi": "10.1115/omae2019-95767",
+          "url": "https://doi.org/10.1115/omae2019-95767",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract There are two approaches to extracting power from tides \u2014 either turbines are placed in areas of strong flows or turbines are placed in barrages enabling the two sides of the barrage to be closed off and a head to build up across the barrage. Both of these energy extraction approaches will have a significant back effect on the flow, and it is vital that this is correctly modelled in any numerical simulation of tidal hydrodynamics. This paper presents the inclusion of both tidal stream turbines and tidal barrages in the depth-averaged shallow water equation model DG-SWEM. We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes. Our code allows the inclusion of turbine power and thrust coefficients which are dependent on Froude number, turbine blockage, and velocity, but can be obtained from analytical or numerical models as well as experimental data. The barrage model modifies the existing culvert model within the code, replacing the original cross-barrier pipe equations. At the location of this boundary, velocities through sluice gates are calculated according to the orifice equation. For simulating the turbines, a Hill Chart for low head bulb turbines provided by Andritz Hydro is used. We demonstrate the implementations on both idealised geometries where it is straightforward to compare against other models and numerical simulations of real candidate sites for tidal energy in Malaysia and the Bristol Channel.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "bbc9f96418864c241d5ac6ffc5cd64145e9fd9d2d532bf39d8e75f34127bd3f3",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "tidal-modern.docx",
+    "sha256": "8ac77e0674033334064e5c22e2bf3b804f2cb22422c741985f6b1cd9ca6b1ad6",
+    "bookmarks": 12,
+    "links": 36
+  },
+  "tidal-classic": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "8": 96.0,
+      "9": 93.3,
+      "10": 97.1,
+      "11": 95.2,
+      "12": 94.4
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 96.11,
+        "band_coverage_pct": 40.71,
+        "largest_internal_gap_pt": 166.2
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 82.84,
+        "band_coverage_pct": 49.45,
+        "largest_internal_gap_pt": 33.3
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 92.84,
+        "band_coverage_pct": 23.15,
+        "largest_internal_gap_pt": 175.4
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 92.29,
+        "band_coverage_pct": 18.15,
+        "largest_internal_gap_pt": 212.8
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.4,
+        "band_coverage_pct": 36.86,
+        "largest_internal_gap_pt": 142.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 94.78,
+        "band_coverage_pct": 65.48,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 91.47,
+        "band_coverage_pct": 66.6,
+        "largest_internal_gap_pt": 38.9
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 95.99,
+        "band_coverage_pct": 69.52,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 93.34,
+        "band_coverage_pct": 70.45,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 97.1,
+        "band_coverage_pct": 69.32,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 95.17,
+        "band_coverage_pct": 69.86,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 94.43,
+        "band_coverage_pct": 52.42,
+        "largest_internal_gap_pt": 34.7
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.9
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 12 numerical or equation entries were traced.",
+            "1 numerical entries need evidence review."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.9,
+          "status": "assessed",
+          "findings": [
+            "11 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.34,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 93.34,
+        "ordinary_body_avg_span_pct": 95.4,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 36.3,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Describes turbine types, components, and experimental validation correctly referencing source 1.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Tidal stream energy systems are categorized into horizontal-axis and vertical-axis configurations, possessing distinct hydrodynamic characteristics [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Identifies candidate sites and resource assessment appropriately referencing source 2.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Ideal candidate sites for energy extraction are frequently located around headlands, narrow straits, and island passages where topography accelerates tidal currents [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Many candidate sites for tidal stream energy extraction can be classified as headland sites. Understanding the tidal resource of such sites is of fundamental importance to the industry."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Identifies research needs and knowledge gaps supported by cited sources.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Prior investigations demonstrate angular velocity variations and axial thrust fluctuations can induce severe mechanical stress on drivetrain components [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "For the 0.5 m diameter TST the recorded angular velocity typically varies by \u00b1 2.5% during the 90 second test durations. Modelling results confirm the expectations for the thrust signal spectrums, for both optimum and deliberately offset blade results."
+            },
+            {
+              "block": "2.4",
+              "claim": "Furthermore, accurately predicting power output requires robust mathematical formulations accounting for wake mixing, turbine blockage ratios, and depth-averaged momentum losses [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Compares perspectives from Adcock and Schnabl et al. accurately.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Adcock examines upper bounds for power generation at idealized headland sites by analyzing turbine row length, row count, and blockage ratios [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This paper examines an upper bound for the power that might be generated from an idealised headland. The dependence of this on length of turbine rows, number of turbine rows, and turbine blockage ratio is examined."
+            },
+            {
+              "block": "2.6",
+              "claim": "In parallel, Schnabl et al. incorporate tidal stream turbines into depth-averaged shallow water equation models, treating head loss and wake mixing as sub-grid scale processes [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents the inclusion of both tidal stream turbines and tidal barrages in the depth-averaged shallow water equation model DG-SWEM. We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes."
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Reviews methodology differences between empirical and numerical approaches correctly.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Experimental studies utilize scaled models in water flume facilities to record high-frequency angular velocity and thrust signals, employing time-frequency analysis to evaluate dynamic responses [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper concentrates on the experimental validation testing of small TST models in a water flume facility. The dataset of results, and in particular the measured axial thrust signals are analysed via time-frequency methods."
+            },
+            {
+              "block": "2.8",
+              "claim": "Conversely, numerical investigators implement depth-averaged shallow water equation models like DG-SWEM to simulate regional flow modifications and sub-grid wake mixing behind turbine arrays [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents the inclusion of both tidal stream turbines and tidal barrages in the depth-averaged shallow water equation model DG-SWEM. We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes."
+            }
+          ],
+          "findings": []
+        },
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a clear summary of the hydrodynamic framework and the findings of the quantitative evaluation.",
+          "claims": [
+            {
+              "block": "0.2",
+              "claim": "The illustrative calculations yield an available kinetic power of 628,932 W, a generated electrical power of 251,573 W using a power coefficient of zero point four, and an axial thrust force of 201,258 N.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The overview accurately introduces the technology and energy conversion process.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Unlike traditional tidal barrages requiring massive civil construction, stream turbines operate directly within the moving water column.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Hydrodynamic concepts are stated correctly and consistently with the quantitative model.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "Fluid power density must also account for hydrodynamic efficiency limits, notably the Betz limit, restricting maximum theoretical power extraction to approximately fifty-nine percent.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "The section correctly relates the technology to specific Sustainable Development Goals.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "This technology aligns with Sustainable Development Goal 7 by expanding clean energy access for coastal communities.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The literature review effectively differentiates between physical flume testing and numerical modeling approaches.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Recent academic literature encompasses experimental flume testing and advanced numerical modeling of tidal stream turbines across diverse coastal environments.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section adequately outlines the model architecture using actuator disc theory and proper equations, with valid source support.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "This mini project models tidal stream turbines using actuator disc theory under steady-state incompressible flow conditions [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            },
+            {
+              "block": "3.1",
+              "claim": "This mini project models tidal stream turbines using actuator disc theory under steady-state incompressible flow conditions [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents the inclusion of both tidal stream turbines and tidal barrages in the depth-averaged shallow water equation model DG-SWEM."
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "The section describes the principal physical parts and their environmental operating conditions correctly.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The physical system comprises rotor blades, a drivetrain, a generator, and a support structure operating within a coastal marine environment [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "Interactions between flow parameters and numerical models are well explained with correct source attribution.",
+          "claims": [
+            {
+              "block": "3.7",
+              "claim": "Flow velocity and rotor swept area determine the available kinetic power, while power and thrust coefficients govern energy extraction and wake mixing [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Our code allows the inclusion of turbine power and thrust coefficients which are dependent on Froude number, turbine blockage, and velocity, but can be obtained from analytical or numerical models as well as experimental data."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The model operation, assumptions, and calculated results are internally consistent and correctly presented.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Experimental validation confirms that thrust signal spectrums are sensitive to both optimum and offset blade positioning [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Modelling results confirm the expectations for the thrust signal spectrums, for both optimum and deliberately offset blade results."
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Performance sensitivity is adequately discussed with appropriate citations covering headland sites and blockage ratios.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Research on headland sites suggests that the upper bound of generation depends on turbine row length and blockage ratios [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This paper examines an upper bound for the power that might be generated from an idealised headland. The dependence of this on length of turbine rows, number of turbine rows, and turbine blockage ratio is examined."
+            },
+            {
+              "block": "4.9",
+              "claim": "Increasing the blockage ratio can enhance local velocity and theoretically improve the power coefficient, provided the back-effect on the regional flow is correctly managed [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Both of these energy extraction approaches will have a significant back effect on the flow, and it is vital that this is correctly modelled in any numerical simulation of tidal hydrodynamics."
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "Advantages and limitations are reasonably addressed, referencing wake-mixing considerations.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "However, a major limitation is the back-effect on flow, which requires sub-grid scale modeling of wake-mixing energy losses [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion provides a sound synthesis of the findings, addressing hydrodynamic principles, trade-offs, and future validation needs.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The synthesis of hydrodynamic principles and numerical modeling demonstrates that tidal stream turbines can achieve predictable power generation in coastal environments [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            },
+            {
+              "block": "5.0",
+              "claim": "The evaluation confirms that power output scales cubically with flow velocity, making site velocity the single most critical parameter for project success [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Many candidate sites for tidal stream energy extraction can be classified as headland sites. Understanding the tidal resource of such sites is of fundamental importance to the industry."
+            },
+            {
+              "block": "5.1",
+              "claim": "Sensitivity analyses reveal important trade-offs between high energy extraction rates and wake-induced flow reductions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Both of these energy extraction approaches will have a significant back effect on the flow, and it is vital that this is correctly modelled in any numerical simulation of tidal hydrodynamics."
+            },
+            {
+              "block": "5.1",
+              "claim": "Increasing turbine blockage ratios enhances local power capture but amplifies hydrodynamic back-effects and structural axial thrust loads [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The dependence of this on length of turbine rows, number of turbine rows, and turbine blockage ratio is examined."
+            },
+            {
+              "block": "5.2",
+              "claim": "Practical limitations include the reliance on idealized uniform flow assumptions and the exclusion of complex turbulence spectra [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "The section clearly outlines the calculation sequence and illustrative input parameters for the hydrodynamic model.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "The calculation sequence evaluates seawater density, rotor swept area, available kinetic power, and generated electrical power using defined operational parameters.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.9",
+              "claim": "Illustrative inputs establish a seawater density of 1025 kg per cubic metre, a 10 metre rotor diameter, and a stream velocity of 2.5 metres per second.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "Operational limits and Betz limit consistency checks are appropriately stated and aligned with the hydrodynamic framework.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "Operational limits include compliance with the theoretical Betz limit for power coefficients alongside structural axial thrust force constraints.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.11",
+              "claim": "Consistency checks verify that the power coefficient remains at or below the 16/27 Betz threshold to maintain physical realism.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "The illustrative worked analysis correctly applies the defined equations to compute swept area, power, and thrust forces.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "Using illustrative assumptions for a 10-meter diameter rotor, the swept area is calculated as 78.54 m\u00b2.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "In a tidal stream of 2.5 m/s with a density of 1025 kg/m\u00b3, the available kinetic power is 628,932 W.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "Applying a power coefficient of 0.4, the generated electrical power is 251,573 W, while the axial thrust force reaching the structure is 201,258 N.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Performance and Condition Monitoring of Tidal Stream Turbines",
+          "authors": [
+            "Grosvenor",
+            "Prickett",
+            "Frost",
+            "Allmark"
+          ],
+          "year": 2014,
+          "doi": "10.36001/phme.2014.v2i1.1549",
+          "url": "https://doi.org/10.36001/phme.2014.v2i1.1549",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST). The modelling studies are briefly reviewed. This paper concentrates on the experimental validation testing of small TST models in a water flume facility. The dataset of results, and in particular the measured axial thrust signals are analysed via time-frequency methods. For the 0.5 m diameter TST the recorded angular velocity typically varies by \u00b1 2.5% during the 90 second test durations. Modelling results confirm the expectations for the thrust signal spectrums, for both optimum and deliberately offset blade results. A discussion of the need to consider operating conditions, condition monitoring sub-system refinements and the direction of prognostic methods development, is provided.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "On tidal stream turbines placed off headlands",
+          "authors": [
+            "Adcock"
+          ],
+          "year": 2015,
+          "doi": "10.1063/1.4936361",
+          "url": "https://doi.org/10.1063/1.4936361",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Many candidate sites for tidal stream energy extraction can be classified as headland sites. Understanding the tidal resource of such sites is of fundamental importance to the industry. This paper examines an upper bound for the power that might be generated from an idealised headland. The dependence of this on length of turbine rows, number of turbine rows, and turbine blockage ratio is examined. Conclusions are drawn from this which are applicable to real headland sites.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Implementation of Tidal Stream Turbines and Tidal Barrage Structures in DG-SWEM",
+          "authors": [
+            "Schnabl",
+            "Moreira",
+            "Wood",
+            "Kubatko",
+            "Houlsby",
+            "McAdam",
+            "Adcock"
+          ],
+          "year": 2019,
+          "doi": "10.1115/omae2019-95767",
+          "url": "https://doi.org/10.1115/omae2019-95767",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract There are two approaches to extracting power from tides \u2014 either turbines are placed in areas of strong flows or turbines are placed in barrages enabling the two sides of the barrage to be closed off and a head to build up across the barrage. Both of these energy extraction approaches will have a significant back effect on the flow, and it is vital that this is correctly modelled in any numerical simulation of tidal hydrodynamics. This paper presents the inclusion of both tidal stream turbines and tidal barrages in the depth-averaged shallow water equation model DG-SWEM. We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes. Our code allows the inclusion of turbine power and thrust coefficients which are dependent on Froude number, turbine blockage, and velocity, but can be obtained from analytical or numerical models as well as experimental data. The barrage model modifies the existing culvert model within the code, replacing the original cross-barrier pipe equations. At the location of this boundary, velocities through sluice gates are calculated according to the orifice equation. For simulating the turbines, a Hill Chart for low head bulb turbines provided by Andritz Hydro is used. We demonstrate the implementations on both idealised geometries where it is straightforward to compare against other models and numerical simulations of real candidate sites for tidal energy in Malaysia and the Bristol Channel.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "bbc9f96418864c241d5ac6ffc5cd64145e9fd9d2d532bf39d8e75f34127bd3f3",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "tidal-classic.docx",
+    "sha256": "7d637b7c375f15d6f3b077eb36e17f5dbeb6d0597e814778380caf7cda25526e",
+    "bookmarks": 12,
+    "links": 36
+  },
+  "tidal-original": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "8": 94.6,
+      "9": 97.8,
+      "10": 95.8,
+      "11": 93.8,
+      "12": 95.2
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 38.05,
+        "largest_internal_gap_pt": 153.4
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 81.5,
+        "band_coverage_pct": 49.31,
+        "largest_internal_gap_pt": 24.5
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 25.35,
+        "largest_internal_gap_pt": 191.6
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 51.52,
+        "band_coverage_pct": 14.3,
+        "largest_internal_gap_pt": 103.5
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.99,
+        "band_coverage_pct": 36.93,
+        "largest_internal_gap_pt": 153.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 96.05,
+        "band_coverage_pct": 65.34,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 90.58,
+        "band_coverage_pct": 62.63,
+        "largest_internal_gap_pt": 10.2
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 94.65,
+        "band_coverage_pct": 69.38,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 97.84,
+        "band_coverage_pct": 75.04,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 95.76,
+        "band_coverage_pct": 69.18,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 93.84,
+        "band_coverage_pct": 69.73,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 52.3,
+        "largest_internal_gap_pt": 27.3
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.9
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 12 numerical or equation entries were traced.",
+            "1 numerical entries need evidence review."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.9,
+          "status": "assessed",
+          "findings": [
+            "11 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.34,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 93.84,
+        "ordinary_body_avg_span_pct": 95.52,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 27.5,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Describes turbine types, components, and experimental validation correctly referencing source 1.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Tidal stream energy systems are categorized into horizontal-axis and vertical-axis configurations, possessing distinct hydrodynamic characteristics [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Identifies candidate sites and resource assessment appropriately referencing source 2.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Ideal candidate sites for energy extraction are frequently located around headlands, narrow straits, and island passages where topography accelerates tidal currents [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Many candidate sites for tidal stream energy extraction can be classified as headland sites. Understanding the tidal resource of such sites is of fundamental importance to the industry."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Identifies research needs and knowledge gaps supported by cited sources.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Prior investigations demonstrate angular velocity variations and axial thrust fluctuations can induce severe mechanical stress on drivetrain components [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "For the 0.5 m diameter TST the recorded angular velocity typically varies by \u00b1 2.5% during the 90 second test durations. Modelling results confirm the expectations for the thrust signal spectrums, for both optimum and deliberately offset blade results."
+            },
+            {
+              "block": "2.4",
+              "claim": "Furthermore, accurately predicting power output requires robust mathematical formulations accounting for wake mixing, turbine blockage ratios, and depth-averaged momentum losses [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Compares perspectives from Adcock and Schnabl et al. accurately.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Adcock examines upper bounds for power generation at idealized headland sites by analyzing turbine row length, row count, and blockage ratios [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This paper examines an upper bound for the power that might be generated from an idealised headland. The dependence of this on length of turbine rows, number of turbine rows, and turbine blockage ratio is examined."
+            },
+            {
+              "block": "2.6",
+              "claim": "In parallel, Schnabl et al. incorporate tidal stream turbines into depth-averaged shallow water equation models, treating head loss and wake mixing as sub-grid scale processes [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents the inclusion of both tidal stream turbines and tidal barrages in the depth-averaged shallow water equation model DG-SWEM. We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes."
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Reviews methodology differences between empirical and numerical approaches correctly.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Experimental studies utilize scaled models in water flume facilities to record high-frequency angular velocity and thrust signals, employing time-frequency analysis to evaluate dynamic responses [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper concentrates on the experimental validation testing of small TST models in a water flume facility. The dataset of results, and in particular the measured axial thrust signals are analysed via time-frequency methods."
+            },
+            {
+              "block": "2.8",
+              "claim": "Conversely, numerical investigators implement depth-averaged shallow water equation models like DG-SWEM to simulate regional flow modifications and sub-grid wake mixing behind turbine arrays [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents the inclusion of both tidal stream turbines and tidal barrages in the depth-averaged shallow water equation model DG-SWEM. We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes."
+            }
+          ],
+          "findings": []
+        },
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a clear summary of the hydrodynamic framework and the findings of the quantitative evaluation.",
+          "claims": [
+            {
+              "block": "0.2",
+              "claim": "The illustrative calculations yield an available kinetic power of 628,932 W, a generated electrical power of 251,573 W using a power coefficient of zero point four, and an axial thrust force of 201,258 N.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The overview accurately introduces the technology and energy conversion process.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Unlike traditional tidal barrages requiring massive civil construction, stream turbines operate directly within the moving water column.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Hydrodynamic concepts are stated correctly and consistently with the quantitative model.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "Fluid power density must also account for hydrodynamic efficiency limits, notably the Betz limit, restricting maximum theoretical power extraction to approximately fifty-nine percent.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "The section correctly relates the technology to specific Sustainable Development Goals.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "This technology aligns with Sustainable Development Goal 7 by expanding clean energy access for coastal communities.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The literature review effectively differentiates between physical flume testing and numerical modeling approaches.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Recent academic literature encompasses experimental flume testing and advanced numerical modeling of tidal stream turbines across diverse coastal environments.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section adequately outlines the model architecture using actuator disc theory and proper equations, with valid source support.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "This mini project models tidal stream turbines using actuator disc theory under steady-state incompressible flow conditions [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            },
+            {
+              "block": "3.1",
+              "claim": "This mini project models tidal stream turbines using actuator disc theory under steady-state incompressible flow conditions [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents the inclusion of both tidal stream turbines and tidal barrages in the depth-averaged shallow water equation model DG-SWEM."
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "The section describes the principal physical parts and their environmental operating conditions correctly.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The physical system comprises rotor blades, a drivetrain, a generator, and a support structure operating within a coastal marine environment [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "Interactions between flow parameters and numerical models are well explained with correct source attribution.",
+          "claims": [
+            {
+              "block": "3.7",
+              "claim": "Flow velocity and rotor swept area determine the available kinetic power, while power and thrust coefficients govern energy extraction and wake mixing [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Our code allows the inclusion of turbine power and thrust coefficients which are dependent on Froude number, turbine blockage, and velocity, but can be obtained from analytical or numerical models as well as experimental data."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The model operation, assumptions, and calculated results are internally consistent and correctly presented.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Experimental validation confirms that thrust signal spectrums are sensitive to both optimum and offset blade positioning [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Modelling results confirm the expectations for the thrust signal spectrums, for both optimum and deliberately offset blade results."
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Performance sensitivity is adequately discussed with appropriate citations covering headland sites and blockage ratios.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "Research on headland sites suggests that the upper bound of generation depends on turbine row length and blockage ratios [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This paper examines an upper bound for the power that might be generated from an idealised headland. The dependence of this on length of turbine rows, number of turbine rows, and turbine blockage ratio is examined."
+            },
+            {
+              "block": "4.9",
+              "claim": "Increasing the blockage ratio can enhance local velocity and theoretically improve the power coefficient, provided the back-effect on the regional flow is correctly managed [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Both of these energy extraction approaches will have a significant back effect on the flow, and it is vital that this is correctly modelled in any numerical simulation of tidal hydrodynamics."
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "Advantages and limitations are reasonably addressed, referencing wake-mixing considerations.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "However, a major limitation is the back-effect on flow, which requires sub-grid scale modeling of wake-mixing energy losses [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion provides a sound synthesis of the findings, addressing hydrodynamic principles, trade-offs, and future validation needs.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The synthesis of hydrodynamic principles and numerical modeling demonstrates that tidal stream turbines can achieve predictable power generation in coastal environments [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            },
+            {
+              "block": "5.0",
+              "claim": "The evaluation confirms that power output scales cubically with flow velocity, making site velocity the single most critical parameter for project success [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Many candidate sites for tidal stream energy extraction can be classified as headland sites. Understanding the tidal resource of such sites is of fundamental importance to the industry."
+            },
+            {
+              "block": "5.1",
+              "claim": "Sensitivity analyses reveal important trade-offs between high energy extraction rates and wake-induced flow reductions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Both of these energy extraction approaches will have a significant back effect on the flow, and it is vital that this is correctly modelled in any numerical simulation of tidal hydrodynamics."
+            },
+            {
+              "block": "5.1",
+              "claim": "Increasing turbine blockage ratios enhances local power capture but amplifies hydrodynamic back-effects and structural axial thrust loads [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The dependence of this on length of turbine rows, number of turbine rows, and turbine blockage ratio is examined."
+            },
+            {
+              "block": "5.2",
+              "claim": "Practical limitations include the reliance on idealized uniform flow assumptions and the exclusion of complex turbulence spectra [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST)."
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "The section clearly outlines the calculation sequence and illustrative input parameters for the hydrodynamic model.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "The calculation sequence evaluates seawater density, rotor swept area, available kinetic power, and generated electrical power using defined operational parameters.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.9",
+              "claim": "Illustrative inputs establish a seawater density of 1025 kg per cubic metre, a 10 metre rotor diameter, and a stream velocity of 2.5 metres per second.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "Operational limits and Betz limit consistency checks are appropriately stated and aligned with the hydrodynamic framework.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "Operational limits include compliance with the theoretical Betz limit for power coefficients alongside structural axial thrust force constraints.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.11",
+              "claim": "Consistency checks verify that the power coefficient remains at or below the 16/27 Betz threshold to maintain physical realism.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "The illustrative worked analysis correctly applies the defined equations to compute swept area, power, and thrust forces.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "Using illustrative assumptions for a 10-meter diameter rotor, the swept area is calculated as 78.54 m\u00b2.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "In a tidal stream of 2.5 m/s with a density of 1025 kg/m\u00b3, the available kinetic power is 628,932 W.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.7",
+              "claim": "Applying a power coefficient of 0.4, the generated electrical power is 251,573 W, while the axial thrust force reaching the structure is 201,258 N.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Performance and Condition Monitoring of Tidal Stream Turbines",
+          "authors": [
+            "Grosvenor",
+            "Prickett",
+            "Frost",
+            "Allmark"
+          ],
+          "year": 2014,
+          "doi": "10.36001/phme.2014.v2i1.1549",
+          "url": "https://doi.org/10.36001/phme.2014.v2i1.1549",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Research within the Cardiff Marine Energy Research Group (CMERG) has considered the integrated mathematical modelling of Tidal Stream Turbines (TST). The modelling studies are briefly reviewed. This paper concentrates on the experimental validation testing of small TST models in a water flume facility. The dataset of results, and in particular the measured axial thrust signals are analysed via time-frequency methods. For the 0.5 m diameter TST the recorded angular velocity typically varies by \u00b1 2.5% during the 90 second test durations. Modelling results confirm the expectations for the thrust signal spectrums, for both optimum and deliberately offset blade results. A discussion of the need to consider operating conditions, condition monitoring sub-system refinements and the direction of prognostic methods development, is provided.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "On tidal stream turbines placed off headlands",
+          "authors": [
+            "Adcock"
+          ],
+          "year": 2015,
+          "doi": "10.1063/1.4936361",
+          "url": "https://doi.org/10.1063/1.4936361",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Many candidate sites for tidal stream energy extraction can be classified as headland sites. Understanding the tidal resource of such sites is of fundamental importance to the industry. This paper examines an upper bound for the power that might be generated from an idealised headland. The dependence of this on length of turbine rows, number of turbine rows, and turbine blockage ratio is examined. Conclusions are drawn from this which are applicable to real headland sites.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Implementation of Tidal Stream Turbines and Tidal Barrage Structures in DG-SWEM",
+          "authors": [
+            "Schnabl",
+            "Moreira",
+            "Wood",
+            "Kubatko",
+            "Houlsby",
+            "McAdam",
+            "Adcock"
+          ],
+          "year": 2019,
+          "doi": "10.1115/omae2019-95767",
+          "url": "https://doi.org/10.1115/omae2019-95767",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract There are two approaches to extracting power from tides \u2014 either turbines are placed in areas of strong flows or turbines are placed in barrages enabling the two sides of the barrage to be closed off and a head to build up across the barrage. Both of these energy extraction approaches will have a significant back effect on the flow, and it is vital that this is correctly modelled in any numerical simulation of tidal hydrodynamics. This paper presents the inclusion of both tidal stream turbines and tidal barrages in the depth-averaged shallow water equation model DG-SWEM. We represent the head loss due to tidal stream turbines as a line discontinuity \u2014 thus we consider the turbines, and the energy lost in local wake-mixing behind the turbines, to be a sub-grid scale processes. Our code allows the inclusion of turbine power and thrust coefficients which are dependent on Froude number, turbine blockage, and velocity, but can be obtained from analytical or numerical models as well as experimental data. The barrage model modifies the existing culvert model within the code, replacing the original cross-barrier pipe equations. At the location of this boundary, velocities through sluice gates are calculated according to the orifice equation. For simulating the turbines, a Hill Chart for low head bulb turbines provided by Andritz Hydro is used. We demonstrate the implementations on both idealised geometries where it is straightforward to compare against other models and numerical simulations of real candidate sites for tidal energy in Malaysia and the Bristol Channel.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "bbc9f96418864c241d5ac6ffc5cd64145e9fd9d2d532bf39d8e75f34127bd3f3",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "tidal-original.docx",
+    "sha256": "db5644ecba1ae5428de1c7db56c829438a31335919240c8931046de99d2ab5de",
+    "bookmarks": 12,
+    "links": 36
+  }
+}

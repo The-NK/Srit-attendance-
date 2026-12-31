@@ -10,6 +10,17 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from portal.ai_provider import is_provider_key_variable  # noqa: E402
+
+PROVIDER_KEY_VARIABLES = (
+    "GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS", "OPENAI_API_KEY", "OPENAI_API_KEYS",
+    *(f"GEMINI_API_KEY_{i}" for i in range(1, 21)),
+    *sorted(name for name in os.environ if is_provider_key_variable(name)),
+)
+# Tests must never reach a live provider, whichever key variables the machine defines.
+for _name in PROVIDER_KEY_VARIABLES:
+    os.environ.pop(_name, None)
+
 
 @pytest.fixture(scope="session")
 def isolated_portal_env(tmp_path_factory):
@@ -20,8 +31,8 @@ def isolated_portal_env(tmp_path_factory):
     os.environ["ADMIN_SECRET"] = "test-author-secret-2026"
     os.environ["PORTAL_SESSION_SECRET"] = "test-portal-signing-secret-2026"
     os.environ["ENABLE_STUDENT_TOOLS"] = "true"
-    os.environ.pop("GEMINI_API_KEY", None)
-    os.environ.pop("OPENAI_API_KEY", None)
+    for name in PROVIDER_KEY_VARIABLES:
+        os.environ.pop(name, None)
 
     import portal.db as pdb
 
@@ -65,6 +76,15 @@ def client(app_module):
 def second_client(app_module):
     with TestClient(app_module.app, base_url="http://localhost:8000") as c:
         yield c
+
+
+@pytest.fixture(autouse=True)
+def academic_pipeline_for_test(request):
+    from tests.legacy_pipeline import pipeline_for
+
+    module = getattr(request.module, "__name__", "")
+    with pipeline_for(module):
+        yield
 
 
 @pytest.fixture()

@@ -52,8 +52,8 @@ for _font_key, _font_suffix in [
     _fn = ENGINE_DIR / "fonts" / ("Liberation" + _font_suffix + ".ttf")
     fm.registerFont(TTFont(_font_key, os.getenv("FONT_" + _font_key.upper(), str(_fn))))
 
-_SUB_MAP = str.maketrans("₀₁₂₃₄₅₆₇₈₉₊₋", "0123456789+-")
-_SUP_MAP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "0123456789+-")
+_SUB_MAP = str.maketrans("₀₁₂₃₄₅₆₇₈₉₊₋", "0123456789+\u2212")
+_SUP_MAP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "0123456789+\u2212")
 # Liberation TTFs natively include ₀–₉ and ¹–⁹; only wrap runs containing missing glyphs (⁰, ₊, ₋, ⁺, ⁻).
 _SUB_RE = re.compile(r"[₀₁₂₃₄₅₆₇₈₉₊₋]*[₊₋][₀₁₂₃₄₅₆₇₈₉₊₋]*")
 _SUP_RE = re.compile(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]*[⁰⁺⁻][⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]*")
@@ -249,7 +249,19 @@ class PageOverflow(ValueError):
         self.prose_ratio = max(0.35, min(0.95, 1 - (bottom - limit + 12) / max(1, prose_height)))
 
 
-def _fit_prose(measure, options, limit, message):
+FRAME_BOTTOM = 778.0
+# Centre of the 88-95% body-page vertical fill band that the page audit measures.
+FILL_TARGET = 0.92
+# Top of a heading's glyphs above its baseline, as a fraction of the font size.
+ASCENT = 0.76
+
+
+def frame_top(style):
+    """Top of the usable frame the page audit measures for this style."""
+    return 60.0 if style == "modern" else 48.0
+
+
+def _fit_prose(measure, options, limit, message, target=754):
     # Prefer the original size. Only try smaller academic sizes on overflow.
     for size in (12, 11.5, 11):
         candidates = []
@@ -259,7 +271,7 @@ def _fit_prose(measure, options, limit, message):
         for lead, gap in choices:
             bottom, prose = measure(False, lead, gap, size)
             if bottom <= limit:
-                candidates.append((abs(bottom - 754), lead, gap))
+                candidates.append((abs(bottom - target), lead, gap))
         if candidates:
             _, lead, gap = min(candidates, key=lambda item: (item[0], abs(item[1] - 18)))
             return measure(True, lead, gap, size)[0]
@@ -271,7 +283,10 @@ class Report:
 
     def __init__(self, d, total, template: Optional[dict[str, Any]] = None):
         self.file = io.BytesIO()
-        self.c = Canvas(self.file, pagesize=A4, pageCompression=1, invariant=1)
+        self.c = Canvas(
+            self.file, pagesize=A4, pageCompression=1, invariant=1,
+            initialFontName="Sans", initialFontSize=10, initialLeading=12,
+        )
         self.d = d
         self.total = total
         self.p = 0
@@ -361,11 +376,13 @@ class Report:
         self.rule(X, 54, R)
         self.rule(X, 54, X + 20, O, 1.8)
         y = 100
+        z = 22 if len(s) < 45 else 19
+        self.content_top = 100 - ASCENT * z
         if chapter:
+            self.content_top = 85 - ASCENT * 9
             for j, line in enumerate(self.lines(chapter.upper(), "SansB", 9, B)):
                 self.txt(X, 85 + j * 12, line, "SansB", 9, T)
             y = 114 + j * 12
-        z = 22 if len(s) < 45 else 19
         lines = self.lines(s, "SerB", z, B)
         for row in lines:
             self.txt(X, y, row, "SerB", z, N, limit=B)
@@ -828,6 +845,7 @@ class Report:
         y0 = self.start(caption, chapter)
 
         tight = False
+        vertical_flows = {}
 
         def layout(draw, lead, gap, size):
             prose = 0
@@ -863,6 +881,8 @@ class Report:
                 elif typ == "fig":
                     payload = params[2] if len(params) > 2 else None
                     gh = figure_height(s, payload, width=B)
+                    if k in vertical_flows:
+                        gh = vertical_flows[k]
                     if draw:
                         if s == "flow" and isinstance(payload, list):
                             for label in payload:
@@ -950,14 +970,47 @@ class Report:
             (14.8, 6),
         ]
         message = f"Content on page {self.p} is too long. Shorten it and regenerate."
+        # A page with spare room can show a flow diagram from top to bottom,
+        # giving each step a wider, more readable label.
+        for k, block in enumerate(blocks):
+            if block[0] == "fig" and block[1] == "flow" and len(block) > 3:
+                payload = block[3]
+                if not isinstance(payload, (list, tuple)) or not 3 <= len(payload) <= 5:
+                    continue
+                bottom, _ = layout(False, 20.0, 17, 12)
+                available = 754 - y0
+                if available <= 0 or (bottom - y0) / available >= 0.88:
+                    continue
+                from .graphics import vertical_flow_height
+
+                horizontal = figure_height("flow", payload, width=B)
+                preferred = vertical_flow_height(payload, width=B)
+                n = len(payload)
+                wrapped = any(len(simpleSplit(str(label).strip(), "SansB", 10.5, 265)) > 1 for label in payload)
+                card = 32 if wrapped else 28
+                minimum = max(round((24 + n * card + (n - 1) * 12) * B / 460.0, 1), horizontal + 20)
+                chosen = preferred if bottom + preferred - horizontal <= 774 else horizontal + 768 - bottom
+                if chosen >= minimum:
+                    try:
+                        for label in payload:
+                            lines = simpleSplit(str(label).strip(), "SansB", 10.5, 265)
+                            if not lines or len(lines) > 2 or any(
+                                fm.stringWidth(z, "SansB", 10.5) > 265.1 for z in lines
+                            ):
+                                raise ValueError("Label needs horizontal layout")
+                    except ValueError:
+                        continue
+                    vertical_flows[k] = chosen
+        top = getattr(self, "content_top", y0)
+        target = min(754, top + FILL_TARGET * (FRAME_BOTTOM - frame_top(self.style)))
         try:
-            y = _fit_prose(layout, options, 774, message)
+            y = _fit_prose(layout, options, 774, message, target)
         except PageOverflow:
             # Dry runs draw nothing. Reflow the affected page before any prose repair.
             if not any(block[0] in ("fig", "table") for block in blocks):
                 raise
             tight = True
-            y = _fit_prose(layout, [(14.8, 4), (14, 3.5), (13.8, 3)], 774, message)
+            y = _fit_prose(layout, [(14.8, 4), (14, 3.5), (13.8, 3)], 774, message, target)
         if y > 777:
             raise ValueError("Page overflow.")
 

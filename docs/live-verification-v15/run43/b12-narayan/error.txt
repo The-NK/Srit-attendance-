@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\tmp\srit-v15\run.py", line 191, in <module>
+    (root / f"{name}-response.json").write_text(text, encoding="utf-8")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\agent\repos\Srit-attendance-\scripts\verify_assignment_pdfs.py", line 517, in verify
+    raise SystemExit("Verification failed for: " + ", ".join(failures))
+SystemExit: Verification failed for: b12-narayan

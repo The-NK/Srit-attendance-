@@ -9,7 +9,10 @@
   let renderBundle = null; // { renderId, revisionHash, title, totalPages, variants: {modern, classic, original} }
   let selectedStyle = 'modern';
   let renderVersion = 0;
-  let activeAbort = null;
+  let renderOp = null;
+  let pendingStops = Promise.resolve();
+  let resumeRequest = null;
+  let loadSequence = 0;
   let saveTimer = null;
   let priorBranch = '';
   let offeringsCache = [];
@@ -79,13 +82,68 @@
     return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
   }
 
-  function invalidatePreview(reasonText = '') {
-    renderVersion++;
-    if (activeAbort) {
-      activeAbort.abort();
-      activeAbort = null;
+  function showResume(request) {
+    resumeRequest = request || null;
+    const btn = $('resumeGenerateBtn');
+    if (btn) btn.classList.toggle('hidden', !resumeRequest);
+  }
+
+  function setRenderBusy(busy) {
+    $('generatePdfBtn').disabled = busy;
+    $('workedExampleBtn').disabled = $('tryExampleBtn').disabled = busy;
+    if ($('rerenderPdfBtn')) $('rerenderPdfBtn').disabled = busy;
+    $('cancelGenerateBtn').classList.toggle('hidden', !busy);
+  }
+
+  function cancelServerJob(did, jid) {
+    return fetch(`/api/tools/assignments/drafts/${encodeURIComponent(did)}/render-pdf/jobs/${encodeURIComponent(jid)}`, {
+      method: 'DELETE',
+      credentials: 'same-origin',
+    }).catch(() => {});
+  }
+
+  function stopRender(cancelServer = true) {
+    const op = renderOp;
+    if (!op) return;
+    renderOp = null;
+    op.stopped = true;
+    op.controller.abort();
+    if (!cancelServer) return;
+    let stopping = null;
+    if (op.jobId) {
+      stopping = cancelServerJob(op.draftId, op.jobId);
+    } else if (op.startPromise) {
+      stopping = op.startPromise.then(data => data && data.jobId ? cancelServerJob(op.draftId, data.jobId) : null).catch(() => {});
     }
+    if (stopping) pendingStops = Promise.allSettled([pendingStops, stopping]);
+  }
+
+  function invalidatePreview(reasonText = '', options = {}) {
+    const interrupted = renderOp;
+    renderVersion++;
+    if (!options.keepOperation) stopRender(!options.detach);
     renderBundle = null;
+    if (typeof setGenProgress === 'function') setGenProgress(false, 0, '');
+    if (interrupted && !options.keepOperation) {
+      if (options.detach) {
+        showResume(null);
+      } else {
+        showResume({ draftId: interrupted.draftId || interrupted.bundle.id, action: interrupted.action });
+      }
+    } else if (options.detach) {
+      showResume(null);
+    }
+    const word = $('downloadDocxBtn');
+    if (word) {
+      word.classList.add('hidden');
+      word.disabled = false;
+      word.textContent = 'Download editable Word ↓';
+    }
+    if ($('reportAssessment')) {
+      $('reportAssessment').classList.add('hidden');
+      $('scorecardRows').replaceChildren();
+      $('evidenceEntries').replaceChildren();
+    }
     if (document.fullscreenElement === $('pdfViewerCard')) {
       document.exitFullscreen().catch(() => {});
     }
@@ -130,16 +188,88 @@
   function syncDraftStyleOnly() {
     if (!currentBundle) return;
     currentBundle.draft.pdfStyle = selectedStyle;
-    fetch(`/api/tools/assignments/drafts/${currentBundle.id}`, {
-      method: 'PUT',
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pdfStyle: selectedStyle }),
-    }).catch(() => {});
+    backupDraft(currentBundle);
+    saveNow();
+  }
+
+  function renderAssessment() {
+    if (!renderBundle) return;
+    const qa = renderBundle.qa || {};
+    const card = (qa.styles && qa.styles[selectedStyle] && qa.styles[selectedStyle].scorecard) || qa.scorecard;
+    const rows = $('scorecardRows');
+    rows.replaceChildren();
+    if (card && card.categories) {
+      for (const category of Object.values(card.categories)) {
+        const tr = document.createElement('tr');
+        const score = typeof category.score === 'number'
+          ? `${category.score.toFixed(1)} / 10`
+          : category.status === 'not-applicable' ? 'Not applicable' : 'Not assessed';
+        for (const value of [category.label, score, (category.findings || []).join(' ')]) {
+          const td = document.createElement('td');
+          td.style.cssText = 'padding:6px;vertical-align:top;border-bottom:1px solid var(--border);';
+          if (typeof category.score === 'number' && value === score) td.style.whiteSpace = 'nowrap';
+          td.textContent = String(value || '');
+          tr.append(td);
+        }
+        rows.append(tr);
+      }
+      $('scorecardScope').textContent = card.scope || 'Automated assessment. Review the report before submitting.';
+    } else {
+      $('scorecardScope').textContent = 'No academic scorecard is available for this report.';
+    }
+
+    const ledger = (renderBundle.reportPlan && renderBundle.reportPlan.evidenceLedger) || {};
+    const entries = Array.isArray(ledger.entries) ? ledger.entries : [];
+    const host = $('evidenceEntries');
+    host.replaceChildren();
+    const labels = {
+      source: 'Source', 'user-input': 'Your input', assumption: 'Educational assumption',
+      computed: 'Computed result', execution: 'Code execution', proposed: 'Proposed work',
+      unverified: 'Needs review',
+    };
+    const needsReview = entries.filter(e => ['needs-review', 'failed'].includes(e.status)).length;
+    $('evidenceSummary').textContent = `${entries.length} claims recorded; ${needsReview} need review. ${ledger.scope || ''}`;
+    for (const entry of entries) {
+      const item = document.createElement('div');
+      item.style.cssText = 'padding:8px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere;';
+      const heading = document.createElement('strong');
+      heading.textContent = `${entry.section || 'Report'} · ${labels[entry.basis] || entry.basis || 'Evidence'} · ${entry.status || ''}`;
+      const claim = document.createElement('p');
+      claim.style.margin = '4px 0';
+      claim.textContent = entry.claim || '';
+      item.append(heading, claim);
+      for (const support of Array.isArray(entry.evidence) ? entry.evidence : []) {
+        if (!support || typeof support !== 'object') continue;
+        const detail = document.createElement('div');
+        detail.style.color = 'var(--ink-secondary)';
+        const parts = [];
+        if (support.citation) parts.push(`[${support.citation}]`);
+        for (const key of ['title', 'passage', 'text', 'assumption', 'quantity', 'expression', 'output']) {
+          const value = support[key];
+          if (value !== undefined && value !== null && value !== '') {
+            parts.push(typeof value === 'object' ? JSON.stringify(value) : String(value));
+          }
+        }
+        if (!parts.length) parts.push(JSON.stringify(support));
+        detail.textContent = parts.join(' ');
+        if (typeof support.url === 'string' && /^https?:\/\//i.test(support.url)) {
+          const link = document.createElement('a');
+          link.href = support.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = ' Source';
+          detail.append(link);
+        }
+        item.append(detail);
+      }
+      host.append(item);
+    }
+    $('reportAssessment').classList.remove('hidden');
   }
 
   function displayRenderedPDF(isStyleSwitch) {
     if (!renderBundle || !renderBundle.variants || !renderBundle.variants[selectedStyle]) return;
+    if (currentBundle && renderBundle.draftId && renderBundle.draftId !== currentBundle.id) return;
     const variant = renderBundle.variants[selectedStyle];
     const count = variant.pageCount;
     const prevIndex = isStyleSwitch ? AssignmentsApp.currentPageIndex : 0;
@@ -154,6 +284,8 @@
     op.href = variant.openUrl;
 
     dl.classList.remove('hidden');
+    $('downloadDocxBtn').classList.toggle('hidden', !variant.docxUrl);
+    renderAssessment();
     $('pdfStyleBar').classList.remove('hidden');
     $('pdfControlsBar').classList.remove('hidden');
     $('pdfEmptyState').classList.add('hidden');
@@ -174,6 +306,13 @@
       img.width = 983;
       img.height = 1390;
       img.src = url;
+      const displayed = renderBundle;
+      img.addEventListener('error', () => {
+        if (renderBundle !== displayed || !wrap.contains(fig)) return;
+        invalidatePreview('This preview is no longer current or has expired. Update the PDFs to restore it.');
+        showResume({ draftId: currentBundle.id, action: currentBundle.draft.reportPlan ? 'rerender' : 'generate' });
+        setFormStatus('The preview expired or changed. Resume to restore it.', true);
+      });
       cap.textContent = `Page ${idx + 1} of ${count}`;
       fig.append(img, cap);
       wrap.append(fig);
@@ -253,7 +392,12 @@
       ? [`Cover (1)`, `Front Matter (${n === 12 ? 6 : 7})`, `Chapters 1–4 (${Math.max(4, n - (n === 12 ? 8 : 9))})`, `Conclusion & Refs (1)`]
       : rt === 'caseStudy'
         ? [`Cover (1)`, `Course + Intro (1)`, `Analysis & Diagrams (${Math.max(3, n - 3)})`, `Rubric & Signatures (1)`]
-        : [`Cover (1)`, `13-Row Table + Summary (1)`, `Sections & Photos (${6 + photoPages})`, `Evaluation & Refs (1)`];
+        : [
+          `Cover (1)`, `13-Row Table + Summary (1)`, `Seminar Sections (6)`,
+          ...(photoPages ? [`Photo Exhibits (${photoPages})`] : []),
+          `Evaluation & Refs (1)`,
+          `Total: ${9 + photoPages} pages`,
+        ];
     pills.forEach(t => {
       const sp = document.createElement('span');
       sp.textContent = t;
@@ -310,7 +454,7 @@
     const help = $('totalPagesHelp');
 
     if (isSem) {
-      help.textContent = 'Seminar pagination is 9 pages plus 1 page per two uploaded photos.';
+      help.textContent = 'The seminar template contains 9 pages. Each pair of uploaded photos adds one exhibit page.';
     } else {
       const lo = fixed ? example[1] : isMini ? 12 : 6;
       const hi = fixed ? example[1] : isMini ? (isSample ? 17 : 24) : (isSample ? 11 : 18);
@@ -394,10 +538,12 @@
     }
     const files = currentBundle.files || [];
     if (!files.length) {
-      list.innerHTML = '<div style="font-size:0.76rem;color:var(--ink-secondary);">No photos uploaded. Two clean boxes will be reserved for printed photographs.</div>';
+      list.innerHTML = '<div style="font-size:0.76rem;color:var(--ink-secondary);">No photos uploaded. The seminar will contain 9 pages, with two boxes reserved for printed photographs on the final seminar section. Each pair of uploaded photos adds one exhibit page.</div>';
       return;
     }
-    list.innerHTML = files.map((f, idx) => `
+    const exhibitPages = Math.ceil(files.length / 2);
+    const pagination = `<div style="font-size:0.76rem;color:var(--ink-secondary);" role="status">Total PDF length: ${9 + exhibitPages} pages — 9 seminar pages plus ${exhibitPages} exhibit page${exhibitPages === 1 ? '' : 's'} for ${files.length} uploaded photo${files.length === 1 ? '' : 's'}. Each exhibit page holds up to two photos.</div>`;
+    list.innerHTML = pagination + files.map((f, idx) => `
       <div style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle);">
         <img src="${esc(f.url)}?t=${Date.now()}" alt="Photo ${idx + 1}" style="width:52px;height:52px;object-fit:cover;border-radius:7px;transform:rotate(${Number(f.rotation || 0)}deg);" />
         <div style="flex:1;min-width:0;">
@@ -637,12 +783,48 @@
 
   function scheduleSave() {
     if (!currentBundle) return;
+    backupDraft(currentBundle);
     setSavePill('Unsaved…');
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => { saveNow(); }, 450);
   }
 
   // Serialize autosave and Generate so an older response cannot undo a recovery.
+  const savedDrafts = new WeakMap();
+  const cloneDraft = value => JSON.parse(JSON.stringify(value));
+  const sameValue = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  function rememberSaved(bundle, draft = bundle && bundle.draft) {
+    if (bundle && draft) savedDrafts.set(bundle, { id: bundle.id, draft: cloneDraft(draft) });
+  }
+
+  function changedFields(bundle) {
+    const base = savedDrafts.get(bundle);
+    if (!base || base.id !== bundle.id) return cloneDraft(bundle.draft);
+    const changes = {};
+    for (const key of Object.keys(bundle.draft)) {
+      if (!sameValue(bundle.draft[key], base.draft[key])) changes[key] = cloneDraft({ v: bundle.draft[key] === undefined ? null : bundle.draft[key] }).v;
+    }
+    return changes;
+  }
+
+  function backupDraft(bundle) {
+    if (!bundle || typeof sessionStorage === 'undefined') return;
+    try {
+      const key = 'srit.unsavedAssignment.' + bundle.id;
+      const base = savedDrafts.get(bundle);
+      if (!base || base.id !== bundle.id) return;
+      const changes = changedFields(bundle);
+      if (Object.keys(changes).length) {
+        const previous = {};
+        for (const field of Object.keys(changes)) previous[field] = base.draft[field] === undefined ? null : base.draft[field];
+        sessionStorage.setItem(key, JSON.stringify({ changes, previous }));
+      } else {
+        sessionStorage.removeItem(key);
+      }
+    } catch {}
+  }
+
   let saves = Promise.resolve();
   function saveNow(allowRecovery = false) {
     clearTimeout(saveTimer);
@@ -665,16 +847,34 @@
 
       for (let attempt = 0; attempt < 2; attempt++) {
         const snapshot = JSON.stringify(bundle.draft);
-        const res = await send('/' + bundle.id, 'PUT', { draft: bundle.draft });
+        const sent = JSON.parse(snapshot);
+        const payload = recovered ? sent : changedFields(bundle);
+        const res = await send('/' + bundle.id, 'PUT', { draft: payload });
         const data = await res.json();
-        if (currentBundle !== bundle) return false;
+        if (currentBundle !== bundle) {
+          if (res.ok && data.draft) {
+            rememberSaved(bundle, data.draft);
+            backupDraft(bundle);
+          }
+          return false;
+        }
         if (res.ok) {
+          if (data.draft) rememberSaved(bundle, data.draft);
           if (JSON.stringify(bundle.draft) !== snapshot) {
+            if (data.draft) {
+              const merged = cloneDraft(data.draft);
+              for (const key of Object.keys(bundle.draft)) {
+                if (!sameValue(bundle.draft[key], sent[key])) merged[key] = bundle.draft[key];
+              }
+              Object.assign(bundle, data, { draft: merged });
+            }
+            backupDraft(bundle);
             scheduleSave();
             if (allowRecovery) setGlobalAlert('The form changed while saving. Click Generate again.');
             return false;
           }
           Object.assign(bundle, data);
+          backupDraft(bundle);
           setSavePill('Saved', 'ok');
           if (missingPhotos) {
             setGlobalAlert('Form recovered. Please upload the seminar photos again before generating.');
@@ -703,7 +903,8 @@
         Object.assign(bundle, replacement, { draft });
         try { sessionStorage.setItem(ACTIVE_DRAFT_KEY, bundle.id); } catch {}
         recovered = true;
-        invalidatePreview();
+        invalidatePreview('', { keepOperation: true });
+        if (renderOp) setRenderBusy(true);
         if (missingPhotos) renderPhotosList();
         const url = new URL(window.location.href);
         if (url.searchParams.has('draft')) {
@@ -720,12 +921,24 @@
     return false;
   }
 
+  function flushBeforeSwitch() {
+    if (!currentBundle) return Promise.resolve();
+    backupDraft(currentBundle);
+    if (saveTimer || Object.keys(changedFields(currentBundle)).length) {
+      return saveNow().catch(() => false);
+    }
+    return saves.catch(() => false);
+  }
+
   async function createFreshDraft(reportType, duplicateFromId = null) {
     setGlobalAlert('');
-    invalidatePreview();
+    const sequence = ++loadSequence;
+    invalidatePreview('', { detach: true });
     setSavePill('Creating…');
     const styleToUse = getSavedStylePref();
+    const flushed = flushBeforeSwitch();
     try {
+      await flushed;
       const res = await fetch('/api/tools/assignments/drafts', {
         method: 'POST',
         credentials: 'same-origin',
@@ -734,7 +947,10 @@
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || 'Could not create draft.');
+      if (sequence !== loadSequence) return;
+      invalidatePreview('', { detach: true });
       currentBundle = data;
+      rememberSaved(currentBundle);
       try { sessionStorage.setItem(ACTIVE_DRAFT_KEY, currentBundle.id); } catch {}
       hydrateFormFromBundle();
       setSavePill('Ready', 'ok');
@@ -753,29 +969,107 @@
     return Boolean(d.courseTitle && d.courseCode && d.coordinatorName);
   }
 
-  async function loadExistingDraft(draftId) {
-    setGlobalAlert('');
-    invalidatePreview();
+  function restoreUnsavedDraft(bundle) {
     try {
-      const res = await fetch(`/api/tools/assignments/drafts/${draftId}`, {
-        credentials: 'same-origin',
-        cache: 'no-store',
-      });
-      if (!res.ok) return false;
-      currentBundle = await res.json();
-      try { sessionStorage.setItem(ACTIVE_DRAFT_KEY, currentBundle.id); } catch {}
-      hydrateFormFromBundle();
-      setSavePill('Loaded', 'ok');
-      if (canAutoRestorePreview(currentBundle)) {
-        executeRender('rerender');
+      const key = 'srit.unsavedAssignment.' + bundle.id;
+      const raw = sessionStorage.getItem(key);
+      if (!raw) return false;
+      const backup = JSON.parse(raw);
+      if (!backup || !backup.changes || typeof backup.changes !== 'object') return false;
+      let restored = false;
+      let conflicts = false;
+      for (const [field, value] of Object.entries(backup.changes)) {
+        if (['__proto__', 'constructor', 'prototype'].includes(field)) continue;
+        const server = bundle.draft[field] === undefined ? null : bundle.draft[field];
+        if (sameValue(server, value)) continue;
+        if (sameValue(server, (backup.previous || {})[field])) {
+          bundle.draft[field] = value;
+          restored = true;
+        } else {
+          conflicts = true;
+        }
       }
-      return true;
+      if (conflicts) {
+        setGlobalAlert('Some unsaved edits conflict with a newer saved draft. The newer saved values were kept for those fields.', 'warn');
+      }
+      return restored;
     } catch {
       return false;
     }
   }
 
-  let activeJobId = null;
+  async function loadExistingDraft(draftId) {
+    setGlobalAlert('');
+    const sequence = ++loadSequence;
+    invalidatePreview('', { detach: true });
+    try {
+      await flushBeforeSwitch();
+      const res = await fetch(`/api/tools/assignments/drafts/${draftId}`, {
+        credentials: 'same-origin',
+        cache: 'no-store',
+      });
+      if (sequence !== loadSequence) return false;
+      if (!res.ok) {
+        offerResumeForCurrent();
+        return false;
+      }
+      const loaded = await res.json();
+      if (sequence !== loadSequence) return false;
+      invalidatePreview('', { detach: true });
+      currentBundle = loaded;
+      rememberSaved(currentBundle);
+      const restoredEdits = restoreUnsavedDraft(currentBundle);
+      try { sessionStorage.setItem(ACTIVE_DRAFT_KEY, currentBundle.id); } catch {}
+      hydrateFormFromBundle();
+      setSavePill('Loaded', 'ok');
+      if (restoredEdits) {
+        scheduleSave();
+        setFormStatus('Unsaved edits from this tab were restored.', false);
+      }
+
+      let state = null;
+      const loadedVersion = renderVersion;
+      try {
+        const jobRes = await fetch(`/api/tools/assignments/drafts/${draftId}/render-pdf/jobs`, {
+          credentials: 'same-origin', cache: 'no-store',
+        });
+        if (jobRes.ok) state = await jobRes.json();
+      } catch {}
+      if (sequence !== loadSequence || currentBundle !== loaded) return true;
+      if (renderOp || loadedVersion !== renderVersion) return true;
+
+      const job = state && state.job;
+      if (restoredEdits) {
+        showResume({ draftId, action: loaded.draft.reportPlan ? 'rerender' : 'generate' });
+      } else if (job && !job.stale && (job.status === 'running' || job.status === 'done')) {
+        executeRender(job.action || 'generate', { jobId: job.jobId });
+      } else if (job && (job.status === 'canceled' || job.status === 'error') && (state.resumable || !loaded.draft.reportPlan)) {
+        showResume({ draftId, action: job.action || 'generate' });
+        setFormStatus('The previous report generation stopped. Your draft is saved; resume when ready.', false);
+      } else if (state && state.resumable && !loaded.draft.reportPlan) {
+        showResume({ draftId, action: 'generate' });
+        setFormStatus('An interrupted report can be resumed from its saved progress.', false);
+      } else if (canAutoRestorePreview(currentBundle)) {
+        executeRender('rerender');
+      }
+      return true;
+    } catch {
+      if (sequence === loadSequence) offerResumeForCurrent();
+      return false;
+    }
+  }
+
+  function offerResumeForCurrent() {
+    if (!currentBundle || renderOp) return;
+    fetch(`/api/tools/assignments/drafts/${currentBundle.id}/render-pdf/jobs`, {
+      credentials: 'same-origin', cache: 'no-store',
+    }).then(res => res.ok ? res.json() : null).then(state => {
+      if (!state || !state.job || !currentBundle || renderOp) return;
+      if (state.job.status === 'running') {
+        showResume({ draftId: currentBundle.id, action: state.job.action || 'generate', jobId: state.job.jobId });
+      }
+    }).catch(() => {});
+  }
 
   async function parseJsonSafe(res) {
     const ct = (res.headers.get('content-type') || '').toLowerCase();
@@ -797,185 +1091,294 @@
     const pctEl = $('genProgressPct');
     const stageWrap = $('stageProgressWrap');
     const stageFill = $('stageProgressFill');
-    const clamped = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    let clamped = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    if (show && renderOp) {
+      clamped = Math.max(clamped, renderOp.progress || 0);
+      renderOp.progress = clamped;
+    }
     if (wrap) wrap.classList.toggle('hidden', !show);
     if (stageWrap) stageWrap.classList.toggle('hidden', !show);
     if (fill) fill.style.width = `${clamped}%`;
     if (stageFill) stageFill.style.width = `${clamped}%`;
     if (lbl && label) lbl.textContent = label;
     if (pctEl) pctEl.textContent = `${clamped}%`;
-  }
-
-  function cancelServerJobIfActive() {
-    setGenProgress(false, 0, '');
-    if (activeJobId && currentBundle) {
-      const jid = activeJobId;
-      const did = currentBundle.id;
-      activeJobId = null;
-      fetch(`/api/tools/assignments/drafts/${did}/render-pdf/jobs/${jid}`, {
-        method: 'DELETE',
-        credentials: 'same-origin',
-      }).catch(() => {});
+    const track = $('genProgressTrack');
+    if (track) {
+      track.setAttribute('aria-valuenow', String(clamped));
+      if (label) track.setAttribute('aria-valuetext', label);
     }
   }
 
-  async function executeRender(action) {
-    if (!currentBundle) return;
-    setGlobalAlert('');
-    cancelServerJobIfActive();
-    const saved = await saveNow(true);
-    if (!saved) return;
+  function errorMessage(data, fallback) {
+    if (!data) return fallback;
+    if (typeof data.detail === 'string') return data.detail;
+    if (data.detail && typeof data.detail.message === 'string') return data.detail.message;
+    return fallback;
+  }
 
-    invalidatePreview();
-    const myVersion = renderVersion;
-    activeAbort = new AbortController();
-    const signal = activeAbort.signal;
+  function progressUpdate(pct, message) {
+    setGenProgress(true, pct, message);
+    setFormStatus(message, false);
+    $('pdfEmptyText').textContent = message;
+  }
 
-    $('generatePdfBtn').disabled = true;
-    $('workedExampleBtn').disabled = $('tryExampleBtn').disabled = true;
-    $('cancelGenerateBtn').classList.remove('hidden');
-    const isAI = action === 'generate' && currentBundle.draft.contentSource === 'ai';
-    const stageMsg = action === 'rerender'
-      ? 'Re-rendering Modern, SRIT Classic & SRIT Original PDFs from your edited content…'
-      : isAI
-        ? 'Starting fast parallel AI generation & 3 PDF styles…'
-        : 'Rendering Modern, SRIT Classic & SRIT Original PDFs…';
-    setFormStatus(stageMsg, false);
-    setGenProgress(true, isAI ? 6 : 35, stageMsg);
-    $('pdfEmptyTitle').textContent = 'Preparing your A4 PDFs';
-    $('pdfEmptyText').textContent = stageMsg;
-
-    const reqBody = JSON.stringify({
-      action,
-      style: selectedStyle,
-      includeAll: true,
-      includeInlinePages: false,
-    });
-
+  async function synchronizeAfterStop(bundle) {
+    // A job may have saved its report just before it stopped. Merge only generated
+    // fields, and retain every local edit that has not yet been saved.
     try {
-      let data = null;
-      if (isAI) {
-        // Non-blocking background job + live stage polling (never hits Render's 100s HTTP proxy timeout)
-        const startRes = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/render-pdf/start`, {
-          method: 'POST',
-          credentials: 'same-origin',
-          signal,
-          headers: { 'Content-Type': 'application/json' },
-          body: reqBody,
-        });
-        const startData = await parseJsonSafe(startRes);
-        if (myVersion !== renderVersion) return;
-        if (!startRes.ok) {
-          const msg = typeof startData.detail === 'string'
-            ? startData.detail
-            : (startData.detail && startData.detail.message) || 'Could not start PDF generation.';
-          throw new Error(msg);
-        }
-        activeJobId = startData.jobId;
-        const maxPollMs = 240000;
-        const pollStart = Date.now();
-        let transientPollErrors = 0;
-        let lastKnownStage = startData.stage || 'Starting PDF generation…';
-        while (myVersion === renderVersion) {
-          await new Promise(resolve => setTimeout(resolve, 1000));
-          if (myVersion !== renderVersion || signal.aborted) return;
-          if (Date.now() - pollStart > maxPollMs) {
-            cancelServerJobIfActive();
-            throw new Error(`AI generation took longer than expected during "${lastKnownStage}". Your inputs are saved — please retry.`);
-          }
-          let pollRes;
-          try {
-            pollRes = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/render-pdf/jobs/${activeJobId}`, {
-              credentials: 'same-origin',
-              cache: 'no-store',
-              signal,
-            });
-          } catch (netErr) {
-            if (netErr && netErr.name === 'AbortError') return;
-            transientPollErrors += 1;
-            if (transientPollErrors <= 3) continue;
-            throw new Error('Temporary network interruption while checking progress. Please retry.');
-          }
-          const job = await parseJsonSafe(pollRes);
-          if (myVersion !== renderVersion) return;
-          if (!pollRes.ok) {
-            if (pollRes.status >= 500 && transientPollErrors < 3) {
-              transientPollErrors += 1;
-              continue;
-            }
-            throw new Error(typeof job.detail === 'string' ? job.detail : 'Render job status unavailable. Please retry.');
-          }
-          transientPollErrors = 0;
-          if (job.status === 'running') {
-            const elapsed = Number(job.elapsedSeconds || 0);
-            const pct = Math.max(8, Math.min(96, Number(job.progress || 10)));
-            lastKnownStage = job.stage || lastKnownStage;
-            const liveMsg = `${lastKnownStage}${elapsed > 0 ? ` (${elapsed}s)` : ''}`;
-            setGenProgress(true, pct, liveMsg);
-            setFormStatus(liveMsg, false);
-            $('pdfEmptyText').textContent = liveMsg;
-            continue;
-          }
-          activeJobId = null;
-          if (job.status === 'done' && job.result) {
-            setGenProgress(true, 100, 'Complete!');
-            data = job.result;
-            break;
-          }
-          if (job.status === 'canceled') return;
-          throw new Error(typeof job.detail === 'string' ? job.detail : 'Could not render the PDF.');
-        }
-      } else {
-        const res = await fetch(`/api/tools/assignments/drafts/${currentBundle.id}/render-pdf`, {
-          method: 'POST',
-          credentials: 'same-origin',
-          signal,
-          headers: { 'Content-Type': 'application/json' },
-          body: reqBody,
-        });
-        data = await parseJsonSafe(res);
-        if (myVersion !== renderVersion) return;
-        if (!res.ok) {
-          const msg = typeof data.detail === 'string'
-            ? data.detail
-            : (data.detail && data.detail.message) || 'Could not render the PDF.';
-          throw new Error(msg);
+      await pendingStops;
+      await saves;
+      const res = await fetch(`/api/tools/assignments/drafts/${bundle.id}`, {
+        credentials: 'same-origin', cache: 'no-store',
+      });
+      if (!res.ok || currentBundle !== bundle || renderOp) return;
+      const latest = await res.json();
+      if (currentBundle !== bundle || renderOp) return;
+      const base = savedDrafts.get(bundle);
+      if (!base || base.id !== bundle.id) return;
+      const local = bundle.draft;
+      const sameInputs = ['topicInput', 'inputMode', 'contentSource', 'totalPages', 'notes', 'references']
+        .every(key => sameValue(local[key], latest.draft[key]));
+      if (!sameInputs) return;
+      let changed = false;
+      for (const key of ['reportPlan', 'title', 'titleSuggestion', 'unresolvedQuestions']) {
+        if (sameValue(local[key], base.draft[key]) && !sameValue(local[key], latest.draft[key])) {
+          local[key] = latest.draft[key];
+          base.draft[key] = latest.draft[key] === undefined ? null : cloneDraft({ v: latest.draft[key] }).v;
+          changed = true;
         }
       }
+      if (changed) {
+        bundle.revisionHash = latest.revisionHash;
+        updateModeUI();
+        renderPostGenEditor();
+      }
+    } catch {}
+  }
 
-      if (!data || myVersion !== renderVersion) return;
-      currentBundle.draft = data.draft;
-      currentBundle.revisionHash = data.revisionHash;
+  async function executeRender(action, attach = null) {
+    if (!currentBundle || renderOp) return;
+    setGlobalAlert('');
+    const bundle = currentBundle;
+    const op = {
+      bundle, draftId: bundle.id, action,
+      controller: new AbortController(),
+      jobId: attach && attach.jobId ? attach.jobId : null,
+      startPromise: null, stopped: false, progress: 0,
+    };
+    renderOp = op;
+    showResume(null);
+    setRenderBusy(true);
+    const signal = op.controller.signal;
+    const active = () => renderOp === op && !op.stopped && currentBundle === bundle;
+    progressUpdate(2, attach ? 'Restoring report progress…' : 'Saving your draft…');
+
+    try {
+      await pendingStops;
+      if (!active()) return;
+      let baseline;
+      if (!attach) {
+        const saved = await saveNow(true);
+        if (!active()) return;
+        if (!saved) {
+          setFormStatus('The report was not started because the draft could not be saved.', true);
+          return;
+        }
+      } else {
+        await saves;
+        if (!active()) return;
+      }
+
+      op.draftId = bundle.id;
+      invalidatePreview('', { keepOperation: true });
+      setRenderBusy(true);
+      baseline = cloneDraft(bundle.draft);
+      const isAI = action === 'generate' && bundle.draft.contentSource === 'ai';
+      progressUpdate(
+        5,
+        attach ? 'Reconnecting to your report…'
+          : action === 'rerender' ? 'Updating all three PDF styles from your edited content…'
+            : isAI ? 'Starting research and report generation…'
+              : 'Preparing the offline example in all three PDF styles…'
+      );
+      $('pdfEmptyTitle').textContent = 'Preparing your A4 PDFs';
+
+      const base = `/api/tools/assignments/drafts/${encodeURIComponent(op.draftId)}`;
+      let startData = {};
+      if (!op.jobId) {
+        const reqBody = JSON.stringify({
+          action,
+          style: selectedStyle,
+          includeAll: true,
+          includeInlinePages: false,
+        });
+        let startError = null;
+        // Keep the start request alive if canceled so the returned job can be stopped.
+        op.startPromise = fetch(`${base}/render-pdf/start`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: reqBody,
+        }).then(async res => {
+          const data = await parseJsonSafe(res);
+          if (!res.ok) {
+            startError = new Error(errorMessage(data, 'Could not start PDF generation.'));
+            startError.status = res.status;
+            return null;
+          }
+          return data;
+        });
+        startData = await op.startPromise;
+        if (!active()) return;
+        if (startError) throw startError;
+        if (!startData || !startData.jobId) throw new Error('Could not start PDF generation.');
+        op.jobId = startData.jobId;
+      }
+
+      const maxPollMs = 240000;
+      const pollStart = Date.now();
+      let transientPollErrors = 0;
+      let lastKnownStage = startData.stage || 'Starting PDF generation…';
+      let data = null;
+      let firstPoll = true;
+      while (active()) {
+        if (!firstPoll || !attach) {
+          await new Promise(resolve => setTimeout(resolve, firstPoll ? 350 : 1000));
+        }
+        firstPoll = false;
+        if (!active()) return;
+        if (Date.now() - pollStart > maxPollMs) {
+          const err = new Error(`The report is still being prepared during "${lastKnownStage}". Your inputs are saved. Select Resume to check its progress.`);
+          err.reattach = true;
+          throw err;
+        }
+        let pollRes;
+        try {
+          pollRes = await fetch(`${base}/render-pdf/jobs/${encodeURIComponent(op.jobId)}`, {
+            credentials: 'same-origin', cache: 'no-store', signal,
+          });
+        } catch (netErr) {
+          if (!active()) return;
+          transientPollErrors += 1;
+          if (transientPollErrors <= 3) {
+            progressUpdate(op.progress, 'Connection interrupted. Reconnecting to your report…');
+            continue;
+          }
+          const err = new Error('The connection was interrupted. Your draft is saved; select Resume to reconnect.');
+          err.reattach = true;
+          throw err;
+        }
+        const job = await parseJsonSafe(pollRes);
+        if (!active()) return;
+        if (!pollRes.ok) {
+          if ((pollRes.status >= 500 || pollRes.status === 429) && transientPollErrors < 3) {
+            transientPollErrors += 1;
+            continue;
+          }
+          const err = new Error(errorMessage(job, 'Render job status unavailable. Please retry.'));
+          err.status = pollRes.status;
+          err.reattach = pollRes.status >= 500 || pollRes.status === 429;
+          throw err;
+        }
+        transientPollErrors = 0;
+        if (job.status === 'running') {
+          const elapsed = Number(job.elapsedSeconds || 0);
+          const pct = Math.max(8, Math.min(96, Number(job.progress || 10)));
+          lastKnownStage = job.stage || lastKnownStage;
+          progressUpdate(pct, `${lastKnownStage}${elapsed > 0 ? ` (${elapsed}s)` : ''}`);
+          continue;
+        }
+        if (job.status === 'done' && job.result) {
+          data = job.result;
+          break;
+        }
+        if (job.status === 'canceled') {
+          const err = new Error('Generation canceled. Your form inputs were preserved.');
+          err.canceled = true;
+          throw err;
+        }
+        const err = new Error(errorMessage(job, 'Could not render the PDF.'));
+        err.status = job.statusCode;
+        throw err;
+      }
+
+      if (!data || !active()) return;
+      if (data.draftId && data.draftId !== bundle.id) {
+        throw new Error('The returned preview belongs to a different draft. Generate the report again.');
+      }
+
+      // Finish any save already in flight before applying the generated report.
+      await saves;
+      if (!active()) return;
+      const local = bundle.draft;
+      const changed = [...new Set([...Object.keys(baseline), ...Object.keys(local)])]
+        .filter(key => key !== 'pdfStyle' && !sameValue(local[key], baseline[key]));
+      if (changed.length) {
+        const err = new Error('You edited the draft during generation. Your newer edits were preserved.');
+        err.status = 409;
+        throw err;
+      }
+
+      const resultDraft = cloneDraft(data.draft);
+      rememberSaved(bundle, resultDraft);
+      resultDraft.pdfStyle = selectedStyle;
+      bundle.draft = resultDraft;
+      bundle.revisionHash = data.revisionHash;
       renderBundle = data;
+      backupDraft(bundle);
       updateModeUI();
       renderPostGenEditor();
       displayRenderedPDF(false);
-      setGenProgress(false, 100, '');
+      setGenProgress(true, 100, 'Complete');
+      showResume(null);
+      if (!sameValue(data.draft.pdfStyle, selectedStyle)) saveNow();
+
       const qaWarns = (data.qa && Array.isArray(data.qa.warnings) && data.qa.warnings.length)
         ? ` Note: ${data.qa.warnings.join(' ')}`
         : '';
       const review = data.qa?.academicReview;
-      const reviewText = review?.status === 'automated'
+      const reviewText = review?.status === 'passed'
+        ? `Independent academic review passed for ${review.reviewedSections} of ${review.totalSections} sections. ${review.flagged || 0} minor findings remain.`
+        : review?.status === 'automated'
         ? `AI evidence review ${review.rubricScore}/10. ${review.flagged} blocks need review. ` +
-          Object.values(review.ledger).filter(row => row.level < 2).slice(0, 2).map(row => row.finding).join(' ')
+          Object.values(review.ledger || {}).filter(row => row.level < 2).slice(0, 2).map(row => row.finding).join(' ')
         : 'Academic content has not been independently verified.';
-      setFormStatus(`All three styles passed automated PDF checks. ${reviewText}${qaWarns} Review every page, details, and citations before submitting.`, false);
+      const pagination = data.pagination;
+      const pageText = pagination?.exhibitPages
+        ? `The PDF contains ${pagination.totalPages} pages: ${pagination.requestedPages} seminar pages and ${pagination.exhibitPages} additional photo exhibit page${pagination.exhibitPages === 1 ? '' : 's'}. `
+        : '';
+      setFormStatus(`${pageText}All three styles passed automated PDF checks. ${reviewText}${qaWarns} Review every page, details, and citations before submitting.`, false);
     } catch (err) {
-      if (err && err.name === 'AbortError') return;
-      if (myVersion !== renderVersion) return;
-      activeJobId = null;
-      setGenProgress(false, 0, '');
+      if (!active()) return;
+      renderOp = null;
+      op.stopped = true;
       invalidatePreview(err.message || 'Could not render the PDF.');
-      $('pdfEmptyTitle').textContent = 'PDF unavailable';
-      setFormStatus(err.message || 'Could not render the PDF.', true);
-      setGlobalAlert(err.message || 'Could not render the PDF.');
+      $('pdfEmptyTitle').textContent = err.canceled ? 'Generation canceled' : 'PDF unavailable';
+      setFormStatus(err.message || 'Could not render the PDF.', !err.canceled);
+      if (!err.canceled) setGlobalAlert(err.message || 'Could not render the PDF.');
+      const retry = { draftId: bundle.id, action };
+      if (err.reattach && op.jobId) retry.jobId = op.jobId;
+      showResume(retry);
+      if (err.status === 409 || err.canceled) {
+        await synchronizeAfterStop(bundle);
+        if (currentBundle === bundle && !renderOp && err.status === 409 && bundle.draft.reportPlan) {
+          const generated = bundle.draft.reportPlan.generatedFor;
+          const d = bundle.draft;
+          if (!generated || generated.input === String(d.topicInput || d.title || '').trim()) {
+            showResume({ draftId: bundle.id, action: 'rerender' });
+          }
+        }
+      } else if (attach && err.status === 404 && bundle.draft.reportPlan && canAutoRestorePreview(bundle)) {
+        // The server may have restarted after completing the report.
+        executeRender('rerender');
+      }
     } finally {
-      if (myVersion === renderVersion) {
-        $('generatePdfBtn').disabled = false;
-        $('workedExampleBtn').disabled = $('tryExampleBtn').disabled = false;
-        $('cancelGenerateBtn').classList.add('hidden');
+      if (renderOp === op) {
+        renderOp = null;
+        setRenderBusy(false);
         setGenProgress(false, 0, '');
-        activeAbort = null;
+      } else if (!renderOp) {
+        setRenderBusy(false);
       }
     }
   }
@@ -1377,14 +1780,76 @@
       await executeRender('rerender');
     },
 
-    cancelGeneration() {
-      cancelServerJobIfActive();
+    async cancelGeneration() {
+      if (!renderOp) return;
+      const bundle = renderOp.bundle;
       invalidatePreview('Generation canceled. Your form inputs were preserved.');
-      setFormStatus('Generation canceled.', false);
+      $('pdfEmptyTitle').textContent = 'Generation canceled';
+      setFormStatus('Generation canceled. Your form inputs were preserved. Select Resume to continue.', false);
+      if (bundle) {
+        backupDraft(bundle);
+        await synchronizeAfterStop(bundle);
+      }
+    },
+
+    async resumeGeneration() {
+      if (!currentBundle || renderOp || !resumeRequest) return;
+      const request = resumeRequest;
+      if (request.draftId !== currentBundle.id) {
+        showResume(null);
+        return;
+      }
+      if (request.jobId) {
+        await executeRender(request.action, { jobId: request.jobId });
+      } else {
+        await executeRender(request.action);
+      }
+    },
+
+    async downloadDocx() {
+      const button = $('downloadDocxBtn');
+      if (!renderBundle || !currentBundle || renderOp || button.disabled) return;
+      const displayed = renderBundle;
+      const bundle = currentBundle;
+      const variant = displayed.variants[selectedStyle];
+      if (!variant || !variant.docxUrl) return;
+      button.disabled = true;
+      button.textContent = 'Preparing Word document…';
+      try {
+        const res = await fetch(variant.docxUrl, { credentials: 'same-origin', cache: 'no-store' });
+        if (!res.ok) {
+          const data = await parseJsonSafe(res);
+          const err = new Error(errorMessage(data, 'Could not download the Word document.'));
+          err.status = res.status;
+          throw err;
+        }
+        const blob = await res.blob();
+        if (renderBundle !== displayed || currentBundle !== bundle) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = variant.docxFilename || 'Report.docx';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (err) {
+        if (renderBundle !== displayed || currentBundle !== bundle) return;
+        if (err.status === 404 || err.status === 409) {
+          invalidatePreview(err.message);
+          showResume({ draftId: bundle.id, action: bundle.draft.reportPlan ? 'rerender' : 'generate' });
+        }
+        setGlobalAlert(err.message || 'Could not download the Word document.');
+      } finally {
+        if (renderBundle === displayed || !renderBundle) {
+          button.disabled = false;
+          button.textContent = 'Download editable Word ↓';
+        }
+      }
     },
 
     async loadExample(worked = false) {
-      if (!currentBundle) return;
+      if (!currentBundle || renderOp) return;
       if ((currentBundle.draft.studentName || currentBundle.draft.topicInput) &&
           !confirm('Replace this draft’s report and form fields with a worked example and synthetic details?')) {
         return;
@@ -1655,6 +2120,7 @@
       });
       if (res.ok) {
         currentBundle = await res.json();
+        rememberSaved(currentBundle);
         AssignmentsApp.closeModal('templateDiffModal');
         invalidatePreview('Template upgraded — generate or update PDF to apply latest revision.');
         hydrateFormFromBundle();
@@ -1768,6 +2234,27 @@
       $(id).classList.add('hidden');
     },
   };
+
+  window.addEventListener('pagehide', () => {
+    if (!currentBundle) return;
+    backupDraft(currentBundle);
+    const base = savedDrafts.get(currentBundle);
+    if (!base || base.id !== currentBundle.id) return;
+    const changes = changedFields(currentBundle);
+    if (!Object.keys(changes).length) return;
+    const body = JSON.stringify({ draft: changes });
+    // Browsers limit keepalive request bodies. The session backup remains available
+    // if the draft is too large to send while the page closes.
+    if (new Blob([body]).size < 60000) {
+      fetch(`/api/tools/assignments/drafts/${currentBundle.id}`, {
+        method: 'PUT',
+        credentials: 'same-origin',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body,
+      }).catch(() => {});
+    }
+  });
 
   document.addEventListener('DOMContentLoaded', () => AssignmentsApp.init());
 })();

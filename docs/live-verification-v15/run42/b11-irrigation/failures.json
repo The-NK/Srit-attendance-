@@ -1,0 +1,3 @@
+{
+  "b11-irrigation": "HTTP 503: {\"detail\": \"The generated report did not pass verification. Your completed research is saved. Content on page 12 is too long. Shorten it and regenerate. Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"The generated report did not pass verification. Your completed research is saved. Content on page 12 is too long. Shorten it and regenerate.\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"417ad75cd143\"}}"
+}

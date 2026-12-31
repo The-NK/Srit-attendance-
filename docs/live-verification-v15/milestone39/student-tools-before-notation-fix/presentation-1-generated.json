@@ -1,0 +1,175 @@
+{
+  "ok": true,
+  "aiUsed": true,
+  "notice": "Generated with gemini (gemini-helium). Repaired 1 individual slide. No source citations were available for these slides; add references before presenting.",
+  "id": "f4227008475940ce",
+  "sourceDraftId": null,
+  "title": "Tidal stream turbines",
+  "slideCount": 6,
+  "simplicity": "Balanced",
+  "tone": "Technical",
+  "deck": {
+    "title": "Tidal stream turbines",
+    "courseTitle": "General Studies",
+    "presenterName": "Verification Student",
+    "presenterRoll": "",
+    "department": "",
+    "slideCount": 6,
+    "simplicity": "Balanced",
+    "tone": "Technical",
+    "theme": "cobalt",
+    "slides": [
+      {
+        "title": "Tidal Stream Turbines: Engineering Principles and Hydrodynamic Extraction",
+        "subtitle": "An analysis of horizontal-axis tidal turbines, resource characterization, and the technical challenges of marine energy conversion.",
+        "layout": "title",
+        "bullets": [],
+        "speakerNotes": "Welcome to this technical overview of tidal stream turbines. Unlike conventional tidal barrage systems that rely on potential energy from head differences, tidal stream turbines harvest kinetic energy from moving water masses. This presentation will cover the fluid dynamics involved, the structural requirements for subsea operation, and the current limitations of the technology in a commercial context."
+      },
+      {
+        "title": "Theoretical Power Availability",
+        "subtitle": "Quantifying kinetic energy density in tidal streams",
+        "layout": "content",
+        "bullets": [
+          "Available power density (P/A) = 0.5 * density * velocity^3",
+          "Calculated for seawater (1,025 kg/m^3) at 2.5 m/s flow velocity",
+          "The value represents total kinetic energy flux, not net extractable power",
+          "Actual power extraction is governed by the power coefficient (Cp) and the Betz limit",
+          "Environmental drag and turbine blockage effects further modulate theoretical output"
+        ],
+        "speakerNotes": "It is critical to distinguish between the available kinetic energy flux and the actual power captured. The value of 8 kW/m^2 represents the total kinetic energy passing through a unit area of water. No turbine can extract 100% of this energy due to thermodynamic and hydrodynamic constraints; the Betz limit dictates that a maximum of 59.3% can be theoretically extracted by an ideal actuator disk. Real-world turbines operate at lower Cp values due to wake turbulence, blade drag, and mechanical losses.",
+        "example": "At a current of 2.5 m/s, the available energy density is approximately 8 kW/m^2; net extracted power is limited by the system's Cp."
+      },
+      {
+        "title": "System Architecture: Mechanical and Electrical Flow",
+        "subtitle": "The conversion path from hydrodynamic lift to grid-compliant electricity.",
+        "layout": "diagram",
+        "bullets": [],
+        "speakerNotes": "This diagram illustrates the energy flow. Most modern designs utilize a horizontal-axis rotor. The drivetrain may include a gearbox to increase RPM for the generator or use a Permanent Magnet Synchronous Generator (PMSG) for a direct-drive configuration. Given the variable nature of tidal flow speeds, power electronics are critical to rectify the variable frequency output to a stable DC link before inverting it back to grid-synchronized AC.",
+        "diagram": {
+          "type": "flow",
+          "title": "Tidal Energy Conversion Chain",
+          "nodes": [
+            {
+              "id": "n1",
+              "label": "Rotor Blades",
+              "sublabel": "Hydrodynamic Lift"
+            },
+            {
+              "id": "n2",
+              "label": "Drivetrain",
+              "sublabel": "Gearbox/Direct Drive"
+            },
+            {
+              "id": "n3",
+              "label": "Generator",
+              "sublabel": "PMSG Induction"
+            },
+            {
+              "id": "n4",
+              "label": "Power Electronics",
+              "sublabel": "AC/DC/AC Conversion"
+            }
+          ],
+          "edges": [
+            {
+              "from": "n1",
+              "to": "n2"
+            },
+            {
+              "from": "n2",
+              "to": "n3"
+            },
+            {
+              "from": "n3",
+              "to": "n4"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Foundation Strategies and Subsea Deployment",
+        "subtitle": "Comparison of structural stabilization methods for varying seabed geologies.",
+        "layout": "table",
+        "bullets": [],
+        "speakerNotes": "Choosing a foundation depends on water depth and seabed composition. Gravity bases are often concrete or steel structures filled with high-density ballast, suitable for rocky beds where piling is difficult. Monopiles are borrowed from the offshore wind industry but face unique challenges regarding lateral shear from tidal currents. Floating platforms are gaining traction as they allow for easier maintenance by bringing the turbine to the surface, though they introduce complex mooring dynamics.",
+        "table": {
+          "headers": [
+            "Foundation Type",
+            "Fixation Method",
+            "Depth Suitability",
+            "Seabed Type"
+          ],
+          "rows": [
+            [
+              "Gravity Base",
+              "Self-weight/Ballast",
+              "Shallow to Medium",
+              "Hard/Rock"
+            ],
+            [
+              "Monopile",
+              "Drilled/Piled",
+              "Medium",
+              "Sand/Sediment"
+            ],
+            [
+              "Floating",
+              "Mooring Lines",
+              "Deep",
+              "Versatile"
+            ],
+            [
+              "Jack-up",
+              "Retractable Legs",
+              "Shallow",
+              "Variable"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Operational Constraints and Technical Barriers",
+        "subtitle": "Environmental and mechanical factors limiting large-scale commercialization.",
+        "layout": "two_column",
+        "bullets": [],
+        "speakerNotes": "The primary barrier to a lower Levelized Cost of Energy (LCOE) is the operational environment. Saltwater is highly corrosive, and the biological growth known as biofouling can significantly degrade performance over time. Furthermore, because these are submerged, any minor failure requires expensive subsea intervention or lifting. Environmental monitoring is also essential to ensure that the rotation of the blades and the acoustic output do not interfere with local ecosystems.",
+        "example": "Illustrative example: A 15% reduction in lift coefficient can occur due to barnacle growth on the leading edge of a rotor.",
+        "leftBullets": [
+          "Biofouling on blades alters hydrodynamic profiles.",
+          "Saltwater corrosion necessitates advanced coatings.",
+          "High O&M costs due to required specialized vessels.",
+          "Seal integrity in high-pressure submerged nacelles."
+        ],
+        "rightBullets": [
+          "Acoustic signatures may impact marine mammal navigation.",
+          "Collision risk for local fish and diving bird populations.",
+          "Sediment transport alterations in the wake of the farm.",
+          "Benthic habitat disruption during installation."
+        ],
+        "leftHeading": "Reliability & Maintenance",
+        "rightHeading": "Environmental Impact"
+      },
+      {
+        "title": "Future Outlook and Strategic Takeaways",
+        "subtitle": "The transition from pilot projects to predictable utility-scale arrays.",
+        "layout": "closing",
+        "bullets": [
+          "Tidal energy offers high predictability compared to wind and solar.",
+          "Advancements in composite materials are improving fatigue resistance.",
+          "Grid integration requires co-location with storage or diverse mixes.",
+          "Regulatory frameworks must evolve to streamline subsea leasing.",
+          "Cost reductions are expected through array-scale deployment."
+        ],
+        "speakerNotes": "In conclusion, tidal stream turbines represent a highly predictable renewable resource that complements the variability of other sources. While technical challenges regarding reliability and cost remain, the high energy density and the shift toward floating platforms suggest a viable path forward. The next decade will likely see a transition from single-device testing to multi-megawatt arrays, provided that subsea engineering continues to mature and operational costs are minimized."
+      }
+    ],
+    "sources": [],
+    "sourceNotes": "",
+    "chartEvidence": [],
+    "version": 1
+  },
+  "createdAt": 1798559932,
+  "updatedAt": 1798559932,
+  "revision": "42933717ff0c1ab5adcd9f5307530ec303ca15406e1e34858df54f5a2db86e39"
+}

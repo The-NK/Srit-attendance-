@@ -1,0 +1,2366 @@
+{
+  "h07-rc-beam-modern": {
+    "ok": true,
+    "pages": 18,
+    "warnings": [],
+    "fill": {
+      "9": 93.1,
+      "10": 90.6,
+      "11": 90.8,
+      "12": 92.7,
+      "13": 90.8,
+      "14": 96.1,
+      "15": 92.7,
+      "16": 91.8,
+      "17": 90.8,
+      "18": 91.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 36.03,
+        "largest_internal_gap_pt": 131.6
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 68.29,
+        "band_coverage_pct": 42.06,
+        "largest_internal_gap_pt": 20.4
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 91.3,
+        "band_coverage_pct": 23.9,
+        "largest_internal_gap_pt": 176.2
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 18.82,
+        "largest_internal_gap_pt": 212.8
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 38.0,
+        "largest_internal_gap_pt": 127.0
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 83.94,
+        "band_coverage_pct": 50.42,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.64,
+        "band_coverage_pct": 67.31,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 70.57,
+        "band_coverage_pct": 41.34,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 93.1,
+        "band_coverage_pct": 62.05,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 90.61,
+        "band_coverage_pct": 60.45,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 90.8,
+        "band_coverage_pct": 60.58,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 92.73,
+        "band_coverage_pct": 69.75,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 90.8,
+        "band_coverage_pct": 60.03,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 96.14,
+        "band_coverage_pct": 79.01,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 92.68,
+        "band_coverage_pct": 64.07,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 91.82,
+        "band_coverage_pct": 65.74,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 17,
+        "body": true,
+        "vertical_fill_pct": 90.83,
+        "band_coverage_pct": 65.58,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 18,
+        "body": true,
+        "vertical_fill_pct": 91.56,
+        "band_coverage_pct": 48.53,
+        "largest_internal_gap_pt": 29.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.3
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 9 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "4 figures have captions and consistent structures."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "7 calculations or worked formulas were recomputed; 18 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "6 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.47,
+      "metrics": {
+        "pages": 18,
+        "ordinary_body_min_span_pct": 90.61,
+        "ordinary_body_avg_span_pct": 92.17,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 25.1,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "Sensitivity evaluations revealed that section height is the most significant geometric factor affecting flexural stress distribution, implying that minor adjustments impact efficiency."
+            },
+            {
+              "sectionId": "s9.0",
+              "page": 17,
+              "section": "4.3 Performance, Efficiency, and Sensitivity",
+              "block": "9.1",
+              "category": "heading mismatch",
+              "severity": "major",
+              "message": "The heading \"4.3 Performance, Efficiency, and Sensitivity\" promises a sensitivity study, but the verified analysis evaluates a single case. Rename the heading to describe what this section discusses.",
+              "evidence": "4.3 Performance, Efficiency, and Sensitivity"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "1.4 Applications",
+              "block": "3.2",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 2 only states that the authors took the variables based on cost; it does not establish the broad analytical research claim as written. Revise or restrict to exact source wording.",
+              "evidence": "Analytical research indicates that reinforcement ratio and the valid height of the section can be treated as variables to determine an economical design [2]."
+            },
+            {
+              "sectionId": "s3.4",
+              "page": 11,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "3.5",
+              "category": "Unsupported Generalization",
+              "severity": "major",
+              "message": "Source 2 does not discuss circular economy principles. Remove unsupported sustainability claims attributed to the source.",
+              "evidence": "The systematic reduction of section volume while maintaining load-bearing capacity directly supports circular economy principles..."
+            },
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.1",
+              "category": "unrelated material",
+              "severity": "major",
+              "message": "The citation of explosive cratering is unrelated to the report's focus on service-load elastic flexural design.",
+              "evidence": "The section resistance function of the beam is introduced to calculate the depth of the blasting crater [3]."
+            }
+          ],
+          "withdrawnStatements": [
+            "Based on the cost of concrete and longitudinal reinforcement, researchers derive an economical reinforcement ratio and planned height for single-reinforced rectangular sections [2]."
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "1.4 Applications",
+              "block": "3.2",
+              "category": "incorrect citation",
+              "severity": "major",
+              "message": "The cited source discusses optimization methodology, not general application as a structural skeleton.",
+              "evidence": "These research results have important practical meanings for the engineering of single-reinforced rectangular beams [2]."
+            }
+          ],
+          "withdrawnStatements": [
+            "These research results have important practical meanings for the engineering of single-reinforced rectangular beams [2]."
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear, accurate summary of the project's scope and objectives.",
+          "claims": [
+            {
+              "block": "0.1",
+              "claim": "The analytical procedure utilizes classical Euler-Bernoulli beam theory to define stress distributions across rectangular sections.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "The project presents an illustrative worked result for a beam with 40 kN central load and 5 m span, yielding a central moment of 50 kN\u00b7m and a maximum flexural stress of 4000 kPa.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Underlying concepts are correctly explained using established flexural equations and support boundary conditions.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "The governing equation for flexural stress is \u03c3 = M y / I",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Flexural stress: \u03c3 = M y / I"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines practical applications and lists the governing flexural stress equation.",
+          "claims": [
+            {
+              "block": "3.3",
+              "claim": "\u03c3 = M y / I",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Flexural stress: \u03c3 = M y / I"
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "The section correctly relates material optimization research to sustainable development goals.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Researchers utilize the cost of concrete and reinforcement to derive an economical reinforcement ratio and planned height for single-reinforced rectangular sections [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Based on the cost of concrete and longitudinal reinforcement of reinforced concrete rectangular section single-reinforced Beam, the authors take as the variable the reinforcement ratio and the valid height of the rectangular section, and then derive the economical reinforcement ratio and planned height for the reinforced concrete rectangular section single-reinforced Beam."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The literature survey accurately summarizes findings from the provided sources.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The beams are modeled in the design complex and given description of the main design parameters [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The beams are modeled in the design complex and given description of the main design parameters."
+            },
+            {
+              "block": "4.1",
+              "claim": "In tests on high-strength steel-fiber reinforced concrete beams, the results include crack diagrams and support reactions at cracking and destruction [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction."
+            },
+            {
+              "block": "4.1",
+              "claim": "Damage from rectangular explosive contact is categorized into a blasting crater and damage spans on the front and bottom faces [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The damaged area of the beam is divided into three parts: blasting crater, damage span of the front face, and damage span of the bottom face."
+            },
+            {
+              "block": "4.1",
+              "claim": "It was found that as the load is applied in beams made of high-strength steel-reinforced concrete, in the case of several cracks at the first stage, there is one crack increases [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It was found that as the load is applied in beams made of high-strength steel-reinforced concrete, in the case of several cracks at the first stage, there is one crack increases."
+            },
+            {
+              "block": "4.1",
+              "claim": "Curve fitting was performed based on the numerical simulation results [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Curve fitting was performed based on the numerical simulation results."
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section 1.1 provides a coherent overview of structural beam design principles as requested in the objectives.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "The design of a rectangular reinforced concrete beam involves the systematic application of structural mechanics to ensure that internal forces, specifically flexure and shear, remain within safe limits under service loads.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Simply supported configurations serve as fundamental models in civil engineering, providing a clear basis for calculating bending moments and predicting deformation patterns.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "Engineers rely on standardized codes and governing physical principles to translate architectural intent into safe, durable structural reality, managing the complex interplay between stress, strain, and material failure states.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.4": {
+          "verdict": "pass",
+          "assessment": "Section 2.4 appropriately defines the fundamental components of a structural beam as requested in the objectives.",
+          "claims": [
+            {
+              "block": "2.5",
+              "claim": "The components of a structural beam include the concrete matrix, which handles compressive stress, and longitudinal steel bars, which address tensile demands.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "Transverse reinforcement, or stirrups, is incorporated to resist shear forces that occur near support zones, preventing brittle failure under combined loading.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "The section discusses limitations effectively and addresses the need for the study using clear language.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "Such transitions highlight the limits of uncracked assumptions during structural modeling.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "These uncracked assumptions cannot represent the internal state after initial concrete tensile failure occurs.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Accurately contrasts empirical cracking observations and blast damage areas with standard flexural models, properly supported by the cited literature.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction."
+            },
+            {
+              "block": "5.2",
+              "claim": "The study of damage areas identifies three distinct parts: the blasting crater, the front face damage span, and the bottom face damage span [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The damaged area of the beam is divided into three parts: blasting crater, damage span of the front face, and damage span of the bottom face."
+            },
+            {
+              "block": "5.2",
+              "claim": "While combined torsion and bending tests highlight the need to refine subroutines within computational design complexes to match observed crack propagation [1], contact explosion research establishes a beam surface load distribution based on equivalent impulse and section resistance functions.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is noted that the adopted models in the computational complexes require the development of subroutines and refinement."
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "Successfully analyzes design gaps and optimization methodologies, correctly citing cost optimization and contact explosion simulation sources.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "By formulating an analytical cost model incorporating concrete and longitudinal reinforcement expenses, researchers treat both the reinforcement ratio and the valid section height as design variables to derive an economical reinforcement ratio and planned section height [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Based on the cost of concrete and longitudinal reinforcement of reinforced concrete rectangular section single-reinforced Beam, the authors take as the variable the reinforcement ratio and the valid height of the rectangular section, and then derive the economical reinforcement ratio and planned height for the reinforced concrete rectangular section single-reinforced Beam."
+            },
+            {
+              "block": "5.5",
+              "claim": "In contact explosion evaluations, the Riedel\u2013Hiermaier\u2013Thoma (RHT) material model simulates concrete response under intense localized pressure, followed by curve fitting against simulation outputs to correlate crater depth and front-face damage span with rectangular explosive parameters [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The RHT (Riedel\u2013Hiermaier\u2013Thoma) material model is used to simulate concrete for numerical simulation. Curve fitting was performed based on the numerical simulation results."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Provides a sound structural architecture and load path description, supported by governing equations and cracking behavior observations.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "The structural architecture of a simply supported rectangular reinforced concrete beam transfers an applied central load along the span to end supports through internal bending resistance [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Central moment of a simply supported beam: M = F L / 4"
+            },
+            {
+              "block": "6.1",
+              "claim": "While this linear model assumes a homogeneous section, experiments on high-strength steel-reinforced concrete show that after several initial cracks appear under load, a single crack begins to increase [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The article provides information about the tests of rectangular cross-section reinforced concrete beams made of high-strength steel-fiber concrete on combined torsion and bending. Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction. It was found that as the load is applied in beams made of high-strength steel-reinforced concrete, in the case of several cracks at the first stage, there is one crack increases."
+            }
+          ],
+          "findings": []
+        },
+        "s6.5": {
+          "verdict": "pass",
+          "assessment": "Clearly details the principal structural parts, neutral axis location, and roles of the compression concrete and tension reinforcement.",
+          "claims": [
+            {
+              "block": "6.6",
+              "claim": "A rectangular beam comprises distinct structural regions defined relative to the neutral axis, located at mid-height c = h / 2 = 0.25 m for the illustrative uncracked section of total height h = 0.5 m and width b = 0.3 m.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Accurately frames the mechanical interaction between external moment demand and sectional capacity.",
+          "claims": [
+            {
+              "block": "7.1",
+              "claim": "In a simply supported configuration, the central bending moment M = F L / 4 serves as the critical coupling variable between the span L and the concentrated load F.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.3": {
+          "verdict": "pass",
+          "assessment": "Presents a logical four-step design and implementation procedure consistent with classical flexural analysis.",
+          "claims": [
+            {
+              "block": "7.4",
+              "claim": "Implementing the structural design involves a systematic four-step procedure starting with the determination of the support reactions based on the load path.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.5": {
+          "verdict": "pass",
+          "assessment": "Appropriately outlines serviceability checks, allowable flexural stress limits, and stability considerations.",
+          "claims": [
+            {
+              "block": "7.6",
+              "claim": "The primary check involves comparing the calculated maximum flexural stress against the permissible material stress, ensuring that structural integrity is maintained under peak operational loads.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s10.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the analysis and acknowledges inherent model limitations.",
+          "claims": [
+            {
+              "block": "10.0",
+              "claim": "The maximum bending moment for a simply supported beam with a central load is the product of force and span divided by four [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Central moment of a simply supported beam: M = F L / 4"
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "Operation of the model correctly presents the operational mechanics, equations, and illustrative calculation chain with verified consistency checks.",
+          "claims": [
+            {
+              "block": "8.1",
+              "claim": "flexural stress is proportional to the distance from the neutral axis and the applied moment, while inversely proportional to the section's moment of inertia, provided the material remains uncracked and homogeneous [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4"
+            },
+            {
+              "block": "8.2",
+              "claim": "Illustrative assumptions only. Linear elastic material behavior, uncracked transformed section, simply supported boundary conditions. Inputs: applied central load F = 40 kN; beam span length L = 5 m; section width b = 0.3 m; section total height h = 0.5 m; maximum allowable flexural stress sigLimit = 50000 kPa.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Central moment: M = F \u00d7 L / 4 = 40 \u00d7 5 / 4 = 50 kN\u00b7m. Moment of inertia: I = b \u00d7 h\u00b3 / 12 = 0.3 \u00d7 0.5\u00b3 / 12 = 0.003125 m\u2074. Neutral axis distance: c = h / 2 = 0.5 / 2 = 0.25 m. Maximum flexural stress: sig = M \u00d7 c / I = 50 \u00d7 0.25 / 0.003125 = 4000 kPa.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.6": {
+          "verdict": "pass",
+          "assessment": "The illustrative worked analysis accurately walks through the numerical example and verifies stress constraints against the allowable limit.",
+          "claims": [
+            {
+              "block": "8.7",
+              "claim": "This illustrative analysis investigates a simply supported beam with an applied load F of 40 kN over a span L of 5 m, yielding a central moment M of 50 kN\u00b7m. With a section width b of 0.3 m and total height h of 0.5 m, the moment of inertia I is calculated as 0.003125 m\u2074. Given the neutral axis distance c of 0.25 m, the resulting maximum flexural stress sig is 4000 kPa.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "The analysis correctly identifies the physical relationships and provides consistent results based on the provided inputs.",
+          "claims": [
+            {
+              "block": "9.1",
+              "claim": "Holding the illustrative applied central load F = 40 kN, span L = 5 m, central moment M = 50 kN\u00b7m, and width b = 0.3 m constant, a baseline height of 0.50 m yields I = 0.003125 m\u2074, c = 0.25 m, and a maximum flexural stress of 4000 kPa.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "9.1",
+              "claim": "The resulting stress increase stems from the cubic relationship between height and the moment of inertia.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s9.3": {
+          "verdict": "pass",
+          "assessment": "Section thoroughly outlines the practical engineering advantages and analytical limitations of rectangular reinforced concrete beams.",
+          "claims": [
+            {
+              "block": "9.4",
+              "claim": "However, the present model is limited to uncracked, linear elastic, simply supported behavior under a single static central load. It omits concrete tensile cracking, steel-to-concrete modular ratio effects, shear deformation, time-dependent creep, and combined torsion or extreme loading.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "TORSION WITH BENDING OF RECTANGULAR STEEL FIBER REINFORCED CONCRETE BEAM",
+          "authors": [
+            "ZAO \u00abGORPROJECT\u00bb",
+            "BULKIN"
+          ],
+          "year": 2021,
+          "doi": "10.33979/2073-7416-2021-94-2-3-15",
+          "url": "https://doi.org/10.33979/2073-7416-2021-94-2-3-15",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The article provides information about the tests of rectangular cross-section reinforced concrete beams made of high-strength steel-fiber concrete on combined torsion and bending. Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction. It was found that as the load is applied in beams made of high-strength steel-reinforced concrete, in the case of several cracks at the first stage, there is one crack increases. The beams are modeled in the design complex and given description of the main design parameters. The results of the calculation are presented and a comparative analysis of the results obtained with the experiments results. It is noted that the adopted models in the computational complexes require the development of subroutines and refinement.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Research on Longitudinal Reinforcement Ratio of Reinforced Concrete Rectangular Section Single-Reinforced Beam",
+          "authors": [
+            "Liu",
+            "Gu"
+          ],
+          "year": 2013,
+          "doi": "10.4028/www.scientific.net/amm.405-408.985",
+          "url": "https://doi.org/10.4028/www.scientific.net/amm.405-408.985",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Based on the cost of concrete and longitudinal reinforcement of reinforced concrete rectangular section single-reinforced Beam, the authors take as the variable the reinforcement ratio and the valid height of the rectangular section, and then derive the economical reinforcement ratio and planned height for the reinforced concrete rectangular section single-reinforced Beam. The research result has important practical meanings for reinforced concrete rectangular section single-reinforced beam.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Damage Zone of the Reinforced Concrete Beam under Rectangular Explosive Contact Explosions",
+          "authors": [
+            "Zhao",
+            "Hao",
+            "Wang",
+            "Yang",
+            "Yao",
+            "Jia"
+          ],
+          "year": 2023,
+          "doi": "10.3390/buildings13061403",
+          "url": "https://doi.org/10.3390/buildings13061403",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper investigates the damaged area of a reinforced concrete beam under rectangular explosive contact explosion, through full-scale beam tests and numerical simulation. The calculation equation of beam surface load distribution based on equivalent impulse is established, with a consideration of the effect of the length and height of rectangular explosive on the load distribution, and the calculation equation of beam damage area is further proposed. Through changing the mass of the rectangular TNT explosive (1~6 kg) and the shape of the 1 kg rectangular explosive, 5 cases of the test were carried out on a full-scale reinforced concrete beam. The damaged area of the beam is divided into three parts: blasting crater, damage span of the front face, and damage span of the bottom face. The RHT (Riedel\u2013Hiermaier\u2013Thoma) material model is used to simulate concrete for numerical simulation. Curve fitting was performed based on the numerical simulation results. With the prediction of the load distribution on the beam surface, the size of the surface crushing area and the span of the damaged area are calculated; the section resistance function of the beam is introduced to calculate the depth of the blasting crater; and the correlation curve between the damaged span of the front face, the depth of the blasting crater, and the mass of the block TNT is established. The local damage to the beam under the contact explosion load can be evaluated more accurately when the mass of the rectangular TNT is 1~6 kg.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Russell C. Hibbeler, Mechanics of Materials.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        }
+      },
+      "contentHash": "c0c2c4a35818eaf75aa45e631c67d78ab61698b1855761299ecc8385e68f4899",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h07-rc-beam-modern.docx",
+    "sha256": "c2f1e4bbf1add41953777770a2dc94c59813f80438e0d1ed72857cab08a4f7b4",
+    "bookmarks": 18,
+    "links": 39
+  },
+  "h07-rc-beam-classic": {
+    "ok": true,
+    "pages": 18,
+    "warnings": [],
+    "fill": {
+      "9": 92.2,
+      "10": 92.4,
+      "11": 90.5,
+      "12": 91.6,
+      "13": 90.5,
+      "14": 94.5,
+      "15": 91.1,
+      "16": 91.3,
+      "17": 91.4,
+      "18": 91.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 96.11,
+        "band_coverage_pct": 40.71,
+        "largest_internal_gap_pt": 166.2
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 77.36,
+        "band_coverage_pct": 46.09,
+        "largest_internal_gap_pt": 33.3
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 92.84,
+        "band_coverage_pct": 23.15,
+        "largest_internal_gap_pt": 175.4
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 92.29,
+        "band_coverage_pct": 18.15,
+        "largest_internal_gap_pt": 212.8
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.4,
+        "band_coverage_pct": 36.86,
+        "largest_internal_gap_pt": 142.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 83.41,
+        "band_coverage_pct": 48.9,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 97.52,
+        "band_coverage_pct": 66.39,
+        "largest_internal_gap_pt": 38.9
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 70.26,
+        "band_coverage_pct": 39.97,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 92.17,
+        "band_coverage_pct": 59.11,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 92.43,
+        "band_coverage_pct": 57.53,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 90.48,
+        "band_coverage_pct": 53.97,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 91.55,
+        "band_coverage_pct": 66.68,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 90.48,
+        "band_coverage_pct": 57.12,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 94.55,
+        "band_coverage_pct": 71.68,
+        "largest_internal_gap_pt": 34.0
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 91.1,
+        "band_coverage_pct": 62.6,
+        "largest_internal_gap_pt": 34.0
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 91.28,
+        "band_coverage_pct": 62.74,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 17,
+        "body": true,
+        "vertical_fill_pct": 91.42,
+        "band_coverage_pct": 62.59,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 18,
+        "body": true,
+        "vertical_fill_pct": 90.97,
+        "band_coverage_pct": 47.3,
+        "largest_internal_gap_pt": 34.7
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.3
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 9 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "4 figures have captions and consistent structures."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "7 calculations or worked formulas were recomputed; 18 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "6 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.47,
+      "metrics": {
+        "pages": 18,
+        "ordinary_body_min_span_pct": 90.48,
+        "ordinary_body_avg_span_pct": 91.72,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 36.3,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "Sensitivity evaluations revealed that section height is the most significant geometric factor affecting flexural stress distribution, implying that minor adjustments impact efficiency."
+            },
+            {
+              "sectionId": "s9.0",
+              "page": 17,
+              "section": "4.3 Performance, Efficiency, and Sensitivity",
+              "block": "9.1",
+              "category": "heading mismatch",
+              "severity": "major",
+              "message": "The heading \"4.3 Performance, Efficiency, and Sensitivity\" promises a sensitivity study, but the verified analysis evaluates a single case. Rename the heading to describe what this section discusses.",
+              "evidence": "4.3 Performance, Efficiency, and Sensitivity"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "1.4 Applications",
+              "block": "3.2",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 2 only states that the authors took the variables based on cost; it does not establish the broad analytical research claim as written. Revise or restrict to exact source wording.",
+              "evidence": "Analytical research indicates that reinforcement ratio and the valid height of the section can be treated as variables to determine an economical design [2]."
+            },
+            {
+              "sectionId": "s3.4",
+              "page": 11,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "3.5",
+              "category": "Unsupported Generalization",
+              "severity": "major",
+              "message": "Source 2 does not discuss circular economy principles. Remove unsupported sustainability claims attributed to the source.",
+              "evidence": "The systematic reduction of section volume while maintaining load-bearing capacity directly supports circular economy principles..."
+            },
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.1",
+              "category": "unrelated material",
+              "severity": "major",
+              "message": "The citation of explosive cratering is unrelated to the report's focus on service-load elastic flexural design.",
+              "evidence": "The section resistance function of the beam is introduced to calculate the depth of the blasting crater [3]."
+            }
+          ],
+          "withdrawnStatements": [
+            "Based on the cost of concrete and longitudinal reinforcement, researchers derive an economical reinforcement ratio and planned height for single-reinforced rectangular sections [2]."
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "1.4 Applications",
+              "block": "3.2",
+              "category": "incorrect citation",
+              "severity": "major",
+              "message": "The cited source discusses optimization methodology, not general application as a structural skeleton.",
+              "evidence": "These research results have important practical meanings for the engineering of single-reinforced rectangular beams [2]."
+            }
+          ],
+          "withdrawnStatements": [
+            "These research results have important practical meanings for the engineering of single-reinforced rectangular beams [2]."
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear, accurate summary of the project's scope and objectives.",
+          "claims": [
+            {
+              "block": "0.1",
+              "claim": "The analytical procedure utilizes classical Euler-Bernoulli beam theory to define stress distributions across rectangular sections.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "The project presents an illustrative worked result for a beam with 40 kN central load and 5 m span, yielding a central moment of 50 kN\u00b7m and a maximum flexural stress of 4000 kPa.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Underlying concepts are correctly explained using established flexural equations and support boundary conditions.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "The governing equation for flexural stress is \u03c3 = M y / I",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Flexural stress: \u03c3 = M y / I"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines practical applications and lists the governing flexural stress equation.",
+          "claims": [
+            {
+              "block": "3.3",
+              "claim": "\u03c3 = M y / I",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Flexural stress: \u03c3 = M y / I"
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "The section correctly relates material optimization research to sustainable development goals.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Researchers utilize the cost of concrete and reinforcement to derive an economical reinforcement ratio and planned height for single-reinforced rectangular sections [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Based on the cost of concrete and longitudinal reinforcement of reinforced concrete rectangular section single-reinforced Beam, the authors take as the variable the reinforcement ratio and the valid height of the rectangular section, and then derive the economical reinforcement ratio and planned height for the reinforced concrete rectangular section single-reinforced Beam."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The literature survey accurately summarizes findings from the provided sources.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The beams are modeled in the design complex and given description of the main design parameters [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The beams are modeled in the design complex and given description of the main design parameters."
+            },
+            {
+              "block": "4.1",
+              "claim": "In tests on high-strength steel-fiber reinforced concrete beams, the results include crack diagrams and support reactions at cracking and destruction [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction."
+            },
+            {
+              "block": "4.1",
+              "claim": "Damage from rectangular explosive contact is categorized into a blasting crater and damage spans on the front and bottom faces [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The damaged area of the beam is divided into three parts: blasting crater, damage span of the front face, and damage span of the bottom face."
+            },
+            {
+              "block": "4.1",
+              "claim": "It was found that as the load is applied in beams made of high-strength steel-reinforced concrete, in the case of several cracks at the first stage, there is one crack increases [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It was found that as the load is applied in beams made of high-strength steel-reinforced concrete, in the case of several cracks at the first stage, there is one crack increases."
+            },
+            {
+              "block": "4.1",
+              "claim": "Curve fitting was performed based on the numerical simulation results [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Curve fitting was performed based on the numerical simulation results."
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section 1.1 provides a coherent overview of structural beam design principles as requested in the objectives.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "The design of a rectangular reinforced concrete beam involves the systematic application of structural mechanics to ensure that internal forces, specifically flexure and shear, remain within safe limits under service loads.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Simply supported configurations serve as fundamental models in civil engineering, providing a clear basis for calculating bending moments and predicting deformation patterns.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "Engineers rely on standardized codes and governing physical principles to translate architectural intent into safe, durable structural reality, managing the complex interplay between stress, strain, and material failure states.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.4": {
+          "verdict": "pass",
+          "assessment": "Section 2.4 appropriately defines the fundamental components of a structural beam as requested in the objectives.",
+          "claims": [
+            {
+              "block": "2.5",
+              "claim": "The components of a structural beam include the concrete matrix, which handles compressive stress, and longitudinal steel bars, which address tensile demands.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "Transverse reinforcement, or stirrups, is incorporated to resist shear forces that occur near support zones, preventing brittle failure under combined loading.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "The section discusses limitations effectively and addresses the need for the study using clear language.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "Such transitions highlight the limits of uncracked assumptions during structural modeling.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "These uncracked assumptions cannot represent the internal state after initial concrete tensile failure occurs.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Accurately contrasts empirical cracking observations and blast damage areas with standard flexural models, properly supported by the cited literature.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction."
+            },
+            {
+              "block": "5.2",
+              "claim": "The study of damage areas identifies three distinct parts: the blasting crater, the front face damage span, and the bottom face damage span [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The damaged area of the beam is divided into three parts: blasting crater, damage span of the front face, and damage span of the bottom face."
+            },
+            {
+              "block": "5.2",
+              "claim": "While combined torsion and bending tests highlight the need to refine subroutines within computational design complexes to match observed crack propagation [1], contact explosion research establishes a beam surface load distribution based on equivalent impulse and section resistance functions.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is noted that the adopted models in the computational complexes require the development of subroutines and refinement."
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "Successfully analyzes design gaps and optimization methodologies, correctly citing cost optimization and contact explosion simulation sources.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "By formulating an analytical cost model incorporating concrete and longitudinal reinforcement expenses, researchers treat both the reinforcement ratio and the valid section height as design variables to derive an economical reinforcement ratio and planned section height [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Based on the cost of concrete and longitudinal reinforcement of reinforced concrete rectangular section single-reinforced Beam, the authors take as the variable the reinforcement ratio and the valid height of the rectangular section, and then derive the economical reinforcement ratio and planned height for the reinforced concrete rectangular section single-reinforced Beam."
+            },
+            {
+              "block": "5.5",
+              "claim": "In contact explosion evaluations, the Riedel\u2013Hiermaier\u2013Thoma (RHT) material model simulates concrete response under intense localized pressure, followed by curve fitting against simulation outputs to correlate crater depth and front-face damage span with rectangular explosive parameters [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The RHT (Riedel\u2013Hiermaier\u2013Thoma) material model is used to simulate concrete for numerical simulation. Curve fitting was performed based on the numerical simulation results."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Provides a sound structural architecture and load path description, supported by governing equations and cracking behavior observations.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "The structural architecture of a simply supported rectangular reinforced concrete beam transfers an applied central load along the span to end supports through internal bending resistance [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Central moment of a simply supported beam: M = F L / 4"
+            },
+            {
+              "block": "6.1",
+              "claim": "While this linear model assumes a homogeneous section, experiments on high-strength steel-reinforced concrete show that after several initial cracks appear under load, a single crack begins to increase [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The article provides information about the tests of rectangular cross-section reinforced concrete beams made of high-strength steel-fiber concrete on combined torsion and bending. Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction. It was found that as the load is applied in beams made of high-strength steel-reinforced concrete, in the case of several cracks at the first stage, there is one crack increases."
+            }
+          ],
+          "findings": []
+        },
+        "s6.5": {
+          "verdict": "pass",
+          "assessment": "Clearly details the principal structural parts, neutral axis location, and roles of the compression concrete and tension reinforcement.",
+          "claims": [
+            {
+              "block": "6.6",
+              "claim": "A rectangular beam comprises distinct structural regions defined relative to the neutral axis, located at mid-height c = h / 2 = 0.25 m for the illustrative uncracked section of total height h = 0.5 m and width b = 0.3 m.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Accurately frames the mechanical interaction between external moment demand and sectional capacity.",
+          "claims": [
+            {
+              "block": "7.1",
+              "claim": "In a simply supported configuration, the central bending moment M = F L / 4 serves as the critical coupling variable between the span L and the concentrated load F.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.3": {
+          "verdict": "pass",
+          "assessment": "Presents a logical four-step design and implementation procedure consistent with classical flexural analysis.",
+          "claims": [
+            {
+              "block": "7.4",
+              "claim": "Implementing the structural design involves a systematic four-step procedure starting with the determination of the support reactions based on the load path.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.5": {
+          "verdict": "pass",
+          "assessment": "Appropriately outlines serviceability checks, allowable flexural stress limits, and stability considerations.",
+          "claims": [
+            {
+              "block": "7.6",
+              "claim": "The primary check involves comparing the calculated maximum flexural stress against the permissible material stress, ensuring that structural integrity is maintained under peak operational loads.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s10.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the analysis and acknowledges inherent model limitations.",
+          "claims": [
+            {
+              "block": "10.0",
+              "claim": "The maximum bending moment for a simply supported beam with a central load is the product of force and span divided by four [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Central moment of a simply supported beam: M = F L / 4"
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "Operation of the model correctly presents the operational mechanics, equations, and illustrative calculation chain with verified consistency checks.",
+          "claims": [
+            {
+              "block": "8.1",
+              "claim": "flexural stress is proportional to the distance from the neutral axis and the applied moment, while inversely proportional to the section's moment of inertia, provided the material remains uncracked and homogeneous [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4"
+            },
+            {
+              "block": "8.2",
+              "claim": "Illustrative assumptions only. Linear elastic material behavior, uncracked transformed section, simply supported boundary conditions. Inputs: applied central load F = 40 kN; beam span length L = 5 m; section width b = 0.3 m; section total height h = 0.5 m; maximum allowable flexural stress sigLimit = 50000 kPa.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Central moment: M = F \u00d7 L / 4 = 40 \u00d7 5 / 4 = 50 kN\u00b7m. Moment of inertia: I = b \u00d7 h\u00b3 / 12 = 0.3 \u00d7 0.5\u00b3 / 12 = 0.003125 m\u2074. Neutral axis distance: c = h / 2 = 0.5 / 2 = 0.25 m. Maximum flexural stress: sig = M \u00d7 c / I = 50 \u00d7 0.25 / 0.003125 = 4000 kPa.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.6": {
+          "verdict": "pass",
+          "assessment": "The illustrative worked analysis accurately walks through the numerical example and verifies stress constraints against the allowable limit.",
+          "claims": [
+            {
+              "block": "8.7",
+              "claim": "This illustrative analysis investigates a simply supported beam with an applied load F of 40 kN over a span L of 5 m, yielding a central moment M of 50 kN\u00b7m. With a section width b of 0.3 m and total height h of 0.5 m, the moment of inertia I is calculated as 0.003125 m\u2074. Given the neutral axis distance c of 0.25 m, the resulting maximum flexural stress sig is 4000 kPa.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "The analysis correctly identifies the physical relationships and provides consistent results based on the provided inputs.",
+          "claims": [
+            {
+              "block": "9.1",
+              "claim": "Holding the illustrative applied central load F = 40 kN, span L = 5 m, central moment M = 50 kN\u00b7m, and width b = 0.3 m constant, a baseline height of 0.50 m yields I = 0.003125 m\u2074, c = 0.25 m, and a maximum flexural stress of 4000 kPa.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "9.1",
+              "claim": "The resulting stress increase stems from the cubic relationship between height and the moment of inertia.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s9.3": {
+          "verdict": "pass",
+          "assessment": "Section thoroughly outlines the practical engineering advantages and analytical limitations of rectangular reinforced concrete beams.",
+          "claims": [
+            {
+              "block": "9.4",
+              "claim": "However, the present model is limited to uncracked, linear elastic, simply supported behavior under a single static central load. It omits concrete tensile cracking, steel-to-concrete modular ratio effects, shear deformation, time-dependent creep, and combined torsion or extreme loading.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "TORSION WITH BENDING OF RECTANGULAR STEEL FIBER REINFORCED CONCRETE BEAM",
+          "authors": [
+            "ZAO \u00abGORPROJECT\u00bb",
+            "BULKIN"
+          ],
+          "year": 2021,
+          "doi": "10.33979/2073-7416-2021-94-2-3-15",
+          "url": "https://doi.org/10.33979/2073-7416-2021-94-2-3-15",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The article provides information about the tests of rectangular cross-section reinforced concrete beams made of high-strength steel-fiber concrete on combined torsion and bending. Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction. It was found that as the load is applied in beams made of high-strength steel-reinforced concrete, in the case of several cracks at the first stage, there is one crack increases. The beams are modeled in the design complex and given description of the main design parameters. The results of the calculation are presented and a comparative analysis of the results obtained with the experiments results. It is noted that the adopted models in the computational complexes require the development of subroutines and refinement.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Research on Longitudinal Reinforcement Ratio of Reinforced Concrete Rectangular Section Single-Reinforced Beam",
+          "authors": [
+            "Liu",
+            "Gu"
+          ],
+          "year": 2013,
+          "doi": "10.4028/www.scientific.net/amm.405-408.985",
+          "url": "https://doi.org/10.4028/www.scientific.net/amm.405-408.985",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Based on the cost of concrete and longitudinal reinforcement of reinforced concrete rectangular section single-reinforced Beam, the authors take as the variable the reinforcement ratio and the valid height of the rectangular section, and then derive the economical reinforcement ratio and planned height for the reinforced concrete rectangular section single-reinforced Beam. The research result has important practical meanings for reinforced concrete rectangular section single-reinforced beam.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Damage Zone of the Reinforced Concrete Beam under Rectangular Explosive Contact Explosions",
+          "authors": [
+            "Zhao",
+            "Hao",
+            "Wang",
+            "Yang",
+            "Yao",
+            "Jia"
+          ],
+          "year": 2023,
+          "doi": "10.3390/buildings13061403",
+          "url": "https://doi.org/10.3390/buildings13061403",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper investigates the damaged area of a reinforced concrete beam under rectangular explosive contact explosion, through full-scale beam tests and numerical simulation. The calculation equation of beam surface load distribution based on equivalent impulse is established, with a consideration of the effect of the length and height of rectangular explosive on the load distribution, and the calculation equation of beam damage area is further proposed. Through changing the mass of the rectangular TNT explosive (1~6 kg) and the shape of the 1 kg rectangular explosive, 5 cases of the test were carried out on a full-scale reinforced concrete beam. The damaged area of the beam is divided into three parts: blasting crater, damage span of the front face, and damage span of the bottom face. The RHT (Riedel\u2013Hiermaier\u2013Thoma) material model is used to simulate concrete for numerical simulation. Curve fitting was performed based on the numerical simulation results. With the prediction of the load distribution on the beam surface, the size of the surface crushing area and the span of the damaged area are calculated; the section resistance function of the beam is introduced to calculate the depth of the blasting crater; and the correlation curve between the damaged span of the front face, the depth of the blasting crater, and the mass of the block TNT is established. The local damage to the beam under the contact explosion load can be evaluated more accurately when the mass of the rectangular TNT is 1~6 kg.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Russell C. Hibbeler, Mechanics of Materials.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        }
+      },
+      "contentHash": "c0c2c4a35818eaf75aa45e631c67d78ab61698b1855761299ecc8385e68f4899",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h07-rc-beam-classic.docx",
+    "sha256": "f01f76856cc7031bc6382bf851a28a23b62e3cc628821fceca761b0b2b04e649",
+    "bookmarks": 18,
+    "links": 39
+  },
+  "h07-rc-beam-original": {
+    "ok": true,
+    "pages": 18,
+    "warnings": [],
+    "fill": {
+      "9": 92.7,
+      "10": 91.1,
+      "11": 92.1,
+      "12": 92.4,
+      "13": 92.1,
+      "14": 97.1,
+      "15": 92.8,
+      "16": 92.7,
+      "17": 91.6,
+      "18": 89.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 35.18,
+        "largest_internal_gap_pt": 153.4
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 76.02,
+        "band_coverage_pct": 45.95,
+        "largest_internal_gap_pt": 24.5
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 25.35,
+        "largest_internal_gap_pt": 191.6
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 51.52,
+        "band_coverage_pct": 14.3,
+        "largest_internal_gap_pt": 103.5
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.99,
+        "band_coverage_pct": 36.93,
+        "largest_internal_gap_pt": 153.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 82.07,
+        "band_coverage_pct": 48.77,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 95.54,
+        "band_coverage_pct": 49.73,
+        "largest_internal_gap_pt": 13.3
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 68.92,
+        "band_coverage_pct": 39.84,
+        "largest_internal_gap_pt": 33.1
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 92.73,
+        "band_coverage_pct": 58.97,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 91.1,
+        "band_coverage_pct": 57.4,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 92.1,
+        "band_coverage_pct": 53.84,
+        "largest_internal_gap_pt": 31.4
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 92.36,
+        "band_coverage_pct": 66.55,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 92.1,
+        "band_coverage_pct": 56.99,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 97.09,
+        "band_coverage_pct": 74.15,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 92.77,
+        "band_coverage_pct": 62.44,
+        "largest_internal_gap_pt": 25.5
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 92.7,
+        "band_coverage_pct": 62.6,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 17,
+        "body": true,
+        "vertical_fill_pct": 91.55,
+        "band_coverage_pct": 62.45,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 18,
+        "body": true,
+        "vertical_fill_pct": 89.64,
+        "band_coverage_pct": 47.19,
+        "largest_internal_gap_pt": 29.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.5,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.3
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 9 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "4 figures have captions and consistent structures."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "7 calculations or worked formulas were recomputed; 18 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "6 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.47,
+      "metrics": {
+        "pages": 18,
+        "ordinary_body_min_span_pct": 91.1,
+        "ordinary_body_avg_span_pct": 92.72,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 31.4,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.1",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "Sensitivity evaluations revealed that section height is the most significant geometric factor affecting flexural stress distribution, implying that minor adjustments impact efficiency."
+            },
+            {
+              "sectionId": "s9.0",
+              "page": 17,
+              "section": "4.3 Performance, Efficiency, and Sensitivity",
+              "block": "9.1",
+              "category": "heading mismatch",
+              "severity": "major",
+              "message": "The heading \"4.3 Performance, Efficiency, and Sensitivity\" promises a sensitivity study, but the verified analysis evaluates a single case. Rename the heading to describe what this section discusses.",
+              "evidence": "4.3 Performance, Efficiency, and Sensitivity"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "1.4 Applications",
+              "block": "3.2",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 2 only states that the authors took the variables based on cost; it does not establish the broad analytical research claim as written. Revise or restrict to exact source wording.",
+              "evidence": "Analytical research indicates that reinforcement ratio and the valid height of the section can be treated as variables to determine an economical design [2]."
+            },
+            {
+              "sectionId": "s3.4",
+              "page": 11,
+              "section": "1.5 Sustainable development goals addressed",
+              "block": "3.5",
+              "category": "Unsupported Generalization",
+              "severity": "major",
+              "message": "Source 2 does not discuss circular economy principles. Remove unsupported sustainability claims attributed to the source.",
+              "evidence": "The systematic reduction of section volume while maintaining load-bearing capacity directly supports circular economy principles..."
+            },
+            {
+              "sectionId": "s10.0",
+              "page": 18,
+              "section": "Conclusion",
+              "block": "10.1",
+              "category": "unrelated material",
+              "severity": "major",
+              "message": "The citation of explosive cratering is unrelated to the report's focus on service-load elastic flexural design.",
+              "evidence": "The section resistance function of the beam is introduced to calculate the depth of the blasting crater [3]."
+            }
+          ],
+          "withdrawnStatements": [
+            "Based on the cost of concrete and longitudinal reinforcement, researchers derive an economical reinforcement ratio and planned height for single-reinforced rectangular sections [2]."
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 11,
+              "section": "1.4 Applications",
+              "block": "3.2",
+              "category": "incorrect citation",
+              "severity": "major",
+              "message": "The cited source discusses optimization methodology, not general application as a structural skeleton.",
+              "evidence": "These research results have important practical meanings for the engineering of single-reinforced rectangular beams [2]."
+            }
+          ],
+          "withdrawnStatements": [
+            "These research results have important practical meanings for the engineering of single-reinforced rectangular beams [2]."
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear, accurate summary of the project's scope and objectives.",
+          "claims": [
+            {
+              "block": "0.1",
+              "claim": "The analytical procedure utilizes classical Euler-Bernoulli beam theory to define stress distributions across rectangular sections.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "The project presents an illustrative worked result for a beam with 40 kN central load and 5 m span, yielding a central moment of 50 kN\u00b7m and a maximum flexural stress of 4000 kPa.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Underlying concepts are correctly explained using established flexural equations and support boundary conditions.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "The governing equation for flexural stress is \u03c3 = M y / I",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Flexural stress: \u03c3 = M y / I"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines practical applications and lists the governing flexural stress equation.",
+          "claims": [
+            {
+              "block": "3.3",
+              "claim": "\u03c3 = M y / I",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Flexural stress: \u03c3 = M y / I"
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "The section correctly relates material optimization research to sustainable development goals.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "Researchers utilize the cost of concrete and reinforcement to derive an economical reinforcement ratio and planned height for single-reinforced rectangular sections [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Based on the cost of concrete and longitudinal reinforcement of reinforced concrete rectangular section single-reinforced Beam, the authors take as the variable the reinforcement ratio and the valid height of the rectangular section, and then derive the economical reinforcement ratio and planned height for the reinforced concrete rectangular section single-reinforced Beam."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The literature survey accurately summarizes findings from the provided sources.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The beams are modeled in the design complex and given description of the main design parameters [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The beams are modeled in the design complex and given description of the main design parameters."
+            },
+            {
+              "block": "4.1",
+              "claim": "In tests on high-strength steel-fiber reinforced concrete beams, the results include crack diagrams and support reactions at cracking and destruction [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction."
+            },
+            {
+              "block": "4.1",
+              "claim": "Damage from rectangular explosive contact is categorized into a blasting crater and damage spans on the front and bottom faces [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The damaged area of the beam is divided into three parts: blasting crater, damage span of the front face, and damage span of the bottom face."
+            },
+            {
+              "block": "4.1",
+              "claim": "It was found that as the load is applied in beams made of high-strength steel-reinforced concrete, in the case of several cracks at the first stage, there is one crack increases [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It was found that as the load is applied in beams made of high-strength steel-reinforced concrete, in the case of several cracks at the first stage, there is one crack increases."
+            },
+            {
+              "block": "4.1",
+              "claim": "Curve fitting was performed based on the numerical simulation results [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Curve fitting was performed based on the numerical simulation results."
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section 1.1 provides a coherent overview of structural beam design principles as requested in the objectives.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "The design of a rectangular reinforced concrete beam involves the systematic application of structural mechanics to ensure that internal forces, specifically flexure and shear, remain within safe limits under service loads.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Simply supported configurations serve as fundamental models in civil engineering, providing a clear basis for calculating bending moments and predicting deformation patterns.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.2",
+              "claim": "Engineers rely on standardized codes and governing physical principles to translate architectural intent into safe, durable structural reality, managing the complex interplay between stress, strain, and material failure states.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.4": {
+          "verdict": "pass",
+          "assessment": "Section 2.4 appropriately defines the fundamental components of a structural beam as requested in the objectives.",
+          "claims": [
+            {
+              "block": "2.5",
+              "claim": "The components of a structural beam include the concrete matrix, which handles compressive stress, and longitudinal steel bars, which address tensile demands.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "Transverse reinforcement, or stirrups, is incorporated to resist shear forces that occur near support zones, preventing brittle failure under combined loading.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "The section discusses limitations effectively and addresses the need for the study using clear language.",
+          "claims": [
+            {
+              "block": "4.4",
+              "claim": "Such transitions highlight the limits of uncracked assumptions during structural modeling.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "These uncracked assumptions cannot represent the internal state after initial concrete tensile failure occurs.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Accurately contrasts empirical cracking observations and blast damage areas with standard flexural models, properly supported by the cited literature.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction."
+            },
+            {
+              "block": "5.2",
+              "claim": "The study of damage areas identifies three distinct parts: the blasting crater, the front face damage span, and the bottom face damage span [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The damaged area of the beam is divided into three parts: blasting crater, damage span of the front face, and damage span of the bottom face."
+            },
+            {
+              "block": "5.2",
+              "claim": "While combined torsion and bending tests highlight the need to refine subroutines within computational design complexes to match observed crack propagation [1], contact explosion research establishes a beam surface load distribution based on equivalent impulse and section resistance functions.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It is noted that the adopted models in the computational complexes require the development of subroutines and refinement."
+            }
+          ],
+          "findings": []
+        },
+        "s5.3": {
+          "verdict": "pass",
+          "assessment": "Successfully analyzes design gaps and optimization methodologies, correctly citing cost optimization and contact explosion simulation sources.",
+          "claims": [
+            {
+              "block": "5.4",
+              "claim": "By formulating an analytical cost model incorporating concrete and longitudinal reinforcement expenses, researchers treat both the reinforcement ratio and the valid section height as design variables to derive an economical reinforcement ratio and planned section height [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Based on the cost of concrete and longitudinal reinforcement of reinforced concrete rectangular section single-reinforced Beam, the authors take as the variable the reinforcement ratio and the valid height of the rectangular section, and then derive the economical reinforcement ratio and planned height for the reinforced concrete rectangular section single-reinforced Beam."
+            },
+            {
+              "block": "5.5",
+              "claim": "In contact explosion evaluations, the Riedel\u2013Hiermaier\u2013Thoma (RHT) material model simulates concrete response under intense localized pressure, followed by curve fitting against simulation outputs to correlate crater depth and front-face damage span with rectangular explosive parameters [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The RHT (Riedel\u2013Hiermaier\u2013Thoma) material model is used to simulate concrete for numerical simulation. Curve fitting was performed based on the numerical simulation results."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "Provides a sound structural architecture and load path description, supported by governing equations and cracking behavior observations.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "The structural architecture of a simply supported rectangular reinforced concrete beam transfers an applied central load along the span to end supports through internal bending resistance [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Central moment of a simply supported beam: M = F L / 4"
+            },
+            {
+              "block": "6.1",
+              "claim": "While this linear model assumes a homogeneous section, experiments on high-strength steel-reinforced concrete show that after several initial cracks appear under load, a single crack begins to increase [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The article provides information about the tests of rectangular cross-section reinforced concrete beams made of high-strength steel-fiber concrete on combined torsion and bending. Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction. It was found that as the load is applied in beams made of high-strength steel-reinforced concrete, in the case of several cracks at the first stage, there is one crack increases."
+            }
+          ],
+          "findings": []
+        },
+        "s6.5": {
+          "verdict": "pass",
+          "assessment": "Clearly details the principal structural parts, neutral axis location, and roles of the compression concrete and tension reinforcement.",
+          "claims": [
+            {
+              "block": "6.6",
+              "claim": "A rectangular beam comprises distinct structural regions defined relative to the neutral axis, located at mid-height c = h / 2 = 0.25 m for the illustrative uncracked section of total height h = 0.5 m and width b = 0.3 m.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Accurately frames the mechanical interaction between external moment demand and sectional capacity.",
+          "claims": [
+            {
+              "block": "7.1",
+              "claim": "In a simply supported configuration, the central bending moment M = F L / 4 serves as the critical coupling variable between the span L and the concentrated load F.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.3": {
+          "verdict": "pass",
+          "assessment": "Presents a logical four-step design and implementation procedure consistent with classical flexural analysis.",
+          "claims": [
+            {
+              "block": "7.4",
+              "claim": "Implementing the structural design involves a systematic four-step procedure starting with the determination of the support reactions based on the load path.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.5": {
+          "verdict": "pass",
+          "assessment": "Appropriately outlines serviceability checks, allowable flexural stress limits, and stability considerations.",
+          "claims": [
+            {
+              "block": "7.6",
+              "claim": "The primary check involves comparing the calculated maximum flexural stress against the permissible material stress, ensuring that structural integrity is maintained under peak operational loads.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s10.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately summarizes the analysis and acknowledges inherent model limitations.",
+          "claims": [
+            {
+              "block": "10.0",
+              "claim": "The maximum bending moment for a simply supported beam with a central load is the product of force and span divided by four [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Central moment of a simply supported beam: M = F L / 4"
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "Operation of the model correctly presents the operational mechanics, equations, and illustrative calculation chain with verified consistency checks.",
+          "claims": [
+            {
+              "block": "8.1",
+              "claim": "flexural stress is proportional to the distance from the neutral axis and the applied moment, while inversely proportional to the section's moment of inertia, provided the material remains uncracked and homogeneous [4].",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4"
+            },
+            {
+              "block": "8.2",
+              "claim": "Illustrative assumptions only. Linear elastic material behavior, uncracked transformed section, simply supported boundary conditions. Inputs: applied central load F = 40 kN; beam span length L = 5 m; section width b = 0.3 m; section total height h = 0.5 m; maximum allowable flexural stress sigLimit = 50000 kPa.",
+              "basis": "illustrative",
+              "supported": true
+            },
+            {
+              "block": "8.3",
+              "claim": "Central moment: M = F \u00d7 L / 4 = 40 \u00d7 5 / 4 = 50 kN\u00b7m. Moment of inertia: I = b \u00d7 h\u00b3 / 12 = 0.3 \u00d7 0.5\u00b3 / 12 = 0.003125 m\u2074. Neutral axis distance: c = h / 2 = 0.5 / 2 = 0.25 m. Maximum flexural stress: sig = M \u00d7 c / I = 50 \u00d7 0.25 / 0.003125 = 4000 kPa.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.6": {
+          "verdict": "pass",
+          "assessment": "The illustrative worked analysis accurately walks through the numerical example and verifies stress constraints against the allowable limit.",
+          "claims": [
+            {
+              "block": "8.7",
+              "claim": "This illustrative analysis investigates a simply supported beam with an applied load F of 40 kN over a span L of 5 m, yielding a central moment M of 50 kN\u00b7m. With a section width b of 0.3 m and total height h of 0.5 m, the moment of inertia I is calculated as 0.003125 m\u2074. Given the neutral axis distance c of 0.25 m, the resulting maximum flexural stress sig is 4000 kPa.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "The analysis correctly identifies the physical relationships and provides consistent results based on the provided inputs.",
+          "claims": [
+            {
+              "block": "9.1",
+              "claim": "Holding the illustrative applied central load F = 40 kN, span L = 5 m, central moment M = 50 kN\u00b7m, and width b = 0.3 m constant, a baseline height of 0.50 m yields I = 0.003125 m\u2074, c = 0.25 m, and a maximum flexural stress of 4000 kPa.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "9.1",
+              "claim": "The resulting stress increase stems from the cubic relationship between height and the moment of inertia.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s9.3": {
+          "verdict": "pass",
+          "assessment": "Section thoroughly outlines the practical engineering advantages and analytical limitations of rectangular reinforced concrete beams.",
+          "claims": [
+            {
+              "block": "9.4",
+              "claim": "However, the present model is limited to uncracked, linear elastic, simply supported behavior under a single static central load. It omits concrete tensile cracking, steel-to-concrete modular ratio effects, shear deformation, time-dependent creep, and combined torsion or extreme loading.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "TORSION WITH BENDING OF RECTANGULAR STEEL FIBER REINFORCED CONCRETE BEAM",
+          "authors": [
+            "ZAO \u00abGORPROJECT\u00bb",
+            "BULKIN"
+          ],
+          "year": 2021,
+          "doi": "10.33979/2073-7416-2021-94-2-3-15",
+          "url": "https://doi.org/10.33979/2073-7416-2021-94-2-3-15",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The article provides information about the tests of rectangular cross-section reinforced concrete beams made of high-strength steel-fiber concrete on combined torsion and bending. Given information contains the main results: a diagram of the cracks with an indication of their opening width, the values of support reactions at the moment of cracking and at the moment before destruction. It was found that as the load is applied in beams made of high-strength steel-reinforced concrete, in the case of several cracks at the first stage, there is one crack increases. The beams are modeled in the design complex and given description of the main design parameters. The results of the calculation are presented and a comparative analysis of the results obtained with the experiments results. It is noted that the adopted models in the computational complexes require the development of subroutines and refinement.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Research on Longitudinal Reinforcement Ratio of Reinforced Concrete Rectangular Section Single-Reinforced Beam",
+          "authors": [
+            "Liu",
+            "Gu"
+          ],
+          "year": 2013,
+          "doi": "10.4028/www.scientific.net/amm.405-408.985",
+          "url": "https://doi.org/10.4028/www.scientific.net/amm.405-408.985",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Based on the cost of concrete and longitudinal reinforcement of reinforced concrete rectangular section single-reinforced Beam, the authors take as the variable the reinforcement ratio and the valid height of the rectangular section, and then derive the economical reinforcement ratio and planned height for the reinforced concrete rectangular section single-reinforced Beam. The research result has important practical meanings for reinforced concrete rectangular section single-reinforced beam.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Damage Zone of the Reinforced Concrete Beam under Rectangular Explosive Contact Explosions",
+          "authors": [
+            "Zhao",
+            "Hao",
+            "Wang",
+            "Yang",
+            "Yao",
+            "Jia"
+          ],
+          "year": 2023,
+          "doi": "10.3390/buildings13061403",
+          "url": "https://doi.org/10.3390/buildings13061403",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper investigates the damaged area of a reinforced concrete beam under rectangular explosive contact explosion, through full-scale beam tests and numerical simulation. The calculation equation of beam surface load distribution based on equivalent impulse is established, with a consideration of the effect of the length and height of rectangular explosive on the load distribution, and the calculation equation of beam damage area is further proposed. Through changing the mass of the rectangular TNT explosive (1~6 kg) and the shape of the 1 kg rectangular explosive, 5 cases of the test were carried out on a full-scale reinforced concrete beam. The damaged area of the beam is divided into three parts: blasting crater, damage span of the front face, and damage span of the bottom face. The RHT (Riedel\u2013Hiermaier\u2013Thoma) material model is used to simulate concrete for numerical simulation. Curve fitting was performed based on the numerical simulation results. With the prediction of the load distribution on the beam surface, the size of the surface crushing area and the span of the damaged area are calculated; the section resistance function of the beam is introduced to calculate the depth of the blasting crater; and the correlation curve between the damaged span of the front face, the depth of the blasting crater, and the mass of the block TNT is established. The local damage to the beam under the contact explosion load can be evaluated more accurately when the mass of the rectangular TNT is 1~6 kg.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Russell C. Hibbeler, Mechanics of Materials.",
+          "authors": [],
+          "year": null,
+          "doi": "",
+          "url": "",
+          "metadataStatus": "discovered",
+          "evidenceScope": "established relations only",
+          "passage": "Flexural stress: \u03c3 = M y / I; Central moment of a simply supported beam: M = F L / 4",
+          "limitation": "Use only the statements established by the supplied passage.",
+          "issues": []
+        }
+      },
+      "contentHash": "c0c2c4a35818eaf75aa45e631c67d78ab61698b1855761299ecc8385e68f4899",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h07-rc-beam-original.docx",
+    "sha256": "b58ff9b6f16e95fe3605d130f39dde6e34044e50ec64078b91b5360628b38925",
+    "bookmarks": 18,
+    "links": 39
+  }
+}

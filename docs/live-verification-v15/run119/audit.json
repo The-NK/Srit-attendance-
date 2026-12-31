@@ -1,0 +1,413 @@
+{
+  "b15-webster": {
+    "status": 200,
+    "seconds": 42.7,
+    "revision": {
+      "commit": "c2b50455301200915cc156a9860d88bcb0d84ccb",
+      "workingTreeDirty": false,
+      "workingTreeChangesSha256": null,
+      "started": "2026-12-29T04:25:51-0800"
+    },
+    "title": "Analytical Signal Timing Design for a Four-Arm Junction Using Webster's Method",
+    "pagination": {
+      "requestedPages": 8,
+      "exhibitPages": 0,
+      "totalPages": 8,
+      "policy": "The requested page count is the total length of the PDF."
+    },
+    "reviewStatus": "passed",
+    "reviewedSections": 11,
+    "totalSections": 11,
+    "findings": [],
+    "styles": {
+      "classic": {
+        "pdf": "b15-webster-classic.pdf",
+        "sha256": "34f40e2d16c681d65cb4b48548bdfe9ff7ff81653dbfca41c7d49282081fdb35",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": 9.5,
+          "technical_depth": 8.0,
+          "research_and_references": 9.5
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 90,
+            "body": false,
+            "verticalFill": 99.09,
+            "bandCoverage": 40.45,
+            "vectorDrawings": 9,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 339,
+            "body": true,
+            "verticalFill": 95.19,
+            "bandCoverage": 73.22,
+            "vectorDrawings": 33,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 383,
+            "body": true,
+            "verticalFill": 92.22,
+            "bandCoverage": 74.49,
+            "vectorDrawings": 43,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 433,
+            "body": true,
+            "verticalFill": 95.73,
+            "bandCoverage": 69.59,
+            "vectorDrawings": 29,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 455,
+            "body": true,
+            "verticalFill": 94.77,
+            "bandCoverage": 74.66,
+            "vectorDrawings": 25,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 234,
+            "body": true,
+            "verticalFill": 91.74,
+            "bandCoverage": 57.75,
+            "vectorDrawings": 23,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 257,
+            "body": true,
+            "verticalFill": 83.45,
+            "bandCoverage": 50.68,
+            "vectorDrawings": 15,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 78,
+            "body": false,
+            "verticalFill": 97.75,
+            "bandCoverage": 35.75,
+            "vectorDrawings": 30,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "b15-webster-classic.docx",
+          "sha256": "dcf770cf5a041e688ddb911b0d83cf6075af81031b452fa66fe81c1664956c2a",
+          "editableParagraphs": 69,
+          "editableTables": 6,
+          "reportParagraphs": 20,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "modern": {
+        "pdf": "b15-webster-modern.pdf",
+        "sha256": "434a8e150b66954a8896d4f4b64d16a71e128a960f0ec593b51d7e06af8ef7bb",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": 9.5,
+          "technical_depth": 8.0,
+          "research_and_references": 9.5
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 72,
+            "body": false,
+            "verticalFill": 94.77,
+            "bandCoverage": 28.51,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 352,
+            "body": true,
+            "verticalFill": 95.92,
+            "bandCoverage": 75.14,
+            "vectorDrawings": 21,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 396,
+            "body": true,
+            "verticalFill": 92.89,
+            "bandCoverage": 76.43,
+            "vectorDrawings": 40,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 446,
+            "body": true,
+            "verticalFill": 94.42,
+            "bandCoverage": 77.23,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 468,
+            "body": true,
+            "verticalFill": 95.49,
+            "bandCoverage": 76.6,
+            "vectorDrawings": 15,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 247,
+            "body": true,
+            "verticalFill": 83.91,
+            "bandCoverage": 50.21,
+            "vectorDrawings": 16,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 270,
+            "body": true,
+            "verticalFill": 83.98,
+            "bandCoverage": 52.23,
+            "vectorDrawings": 11,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 91,
+            "body": false,
+            "verticalFill": 96.23,
+            "bandCoverage": 36.88,
+            "vectorDrawings": 20,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "b15-webster-modern.docx",
+          "sha256": "9c1a6be087c99b47e1472d16fe0161728579d7c226cf3f0f17c59bf8dfdbe77e",
+          "editableParagraphs": 71,
+          "editableTables": 6,
+          "reportParagraphs": 20,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "original": {
+        "pdf": "b15-webster-original.pdf",
+        "sha256": "a7b2ba1e6c768dc7337cf7d9165d755aceb491f714cd9cb162210a9c75cf751c",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": 9.5,
+          "technical_depth": 8.0,
+          "research_and_references": 9.5
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 60,
+            "body": false,
+            "verticalFill": 85.73,
+            "bandCoverage": 24.77,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 339,
+            "body": true,
+            "verticalFill": 96.85,
+            "bandCoverage": 74.66,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 383,
+            "body": true,
+            "verticalFill": 90.88,
+            "bandCoverage": 74.36,
+            "vectorDrawings": 38,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 433,
+            "body": true,
+            "verticalFill": 94.39,
+            "bandCoverage": 69.45,
+            "vectorDrawings": 23,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 455,
+            "body": true,
+            "verticalFill": 93.43,
+            "bandCoverage": 74.52,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 234,
+            "body": true,
+            "verticalFill": 91.41,
+            "bandCoverage": 59.8,
+            "vectorDrawings": 18,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 257,
+            "body": true,
+            "verticalFill": 82.11,
+            "bandCoverage": 50.55,
+            "vectorDrawings": 9,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 78,
+            "body": false,
+            "verticalFill": 98.61,
+            "bandCoverage": 35.64,
+            "vectorDrawings": 24,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "b15-webster-original.docx",
+          "sha256": "891e2f72c514d9d988f9552b52e5b50e86aa3eb90443969589cb8bfb55e1f849",
+          "editableParagraphs": 69,
+          "editableTables": 6,
+          "reportParagraphs": 20,
+          "paragraphsNotMatchedExactly": []
+        }
+      }
+    },
+    "currentChecks": {
+      "status": "completed",
+      "findings": []
+    }
+  },
+  "h07-rc-beam": {
+    "status": 503,
+    "seconds": 108.3,
+    "revision": {
+      "commit": "c2b50455301200915cc156a9860d88bcb0d84ccb",
+      "workingTreeDirty": false,
+      "workingTreeChangesSha256": null,
+      "started": "2026-12-29T04:25:51-0800"
+    },
+    "error": "The report did not pass independent academic review. Your work is saved for recovery. Page 18, Conclusion: The citation of explosive cratering is unrelated to the report's focus on service-load elastic flexural design. Retry to continue from your saved work."
+  }
+}

@@ -14,7 +14,19 @@ from .academic import publication
 def registry():
     from pint import UnitRegistry
 
-    return UnitRegistry()
+    reg = UnitRegistry()
+    # Power-systems units: reactive power and apparent/reactive energy, all dimensionally V·A.
+    reg.define("volt_ampere_reactive = volt_ampere = var = VAr = VAR")
+    reg.define("volt_ampere_hour = volt_ampere * hour = VAh")
+    reg.define("volt_ampere_reactive_hour = volt_ampere_reactive * hour = varh = VArh = VARh")
+    # Each currency is its own dimension, so amounts in different currencies never combine.
+    reg.define("rupee = [currency_inr] = INR = Rs")
+    reg.define("us_dollar = [currency_usd] = USD")
+    reg.define("euro = [currency_eur] = EUR")
+    reg.define("pound_sterling = [currency_gbp] = GBP")
+    # A counted unit of stock or output; without this, pint reads "unit" as micro-nit.
+    reg.define("unit = 1 = units")
+    return reg
 
 
 def units(label):
@@ -40,7 +52,7 @@ def compute(spec):
         if (
             not isinstance(expression, str)
             or len(expression) > 96
-            or not re.fullmatch(r"[A-Za-z0-9 +*/()^-]+", expression)
+            or not re.fullmatch(r"[A-Za-z0-9 . +*/()^-]+", expression)
         ):
             raise ValueError("Invalid mathematical expression")
         if not isinstance(inputs, dict) or not 1 <= len(inputs) <= 8:
@@ -64,6 +76,13 @@ def compute(spec):
         def evaluate(node):
             if isinstance(node, ast.Name):
                 return values[node.id]
+            if (
+                isinstance(node, ast.Constant)
+                and type(node.value) in (int, float)
+                and math.isfinite(node.value)
+                and abs(node.value) <= 1e15
+            ):
+                return node.value * registry().dimensionless
             if not isinstance(node, ast.BinOp):
                 raise ValueError("Only named inputs and arithmetic are supported")
             left = evaluate(node.left)
@@ -127,12 +146,22 @@ def illustration(spec):
         or symbol in spec["variables"]
     ):
         raise ValueError("Explain assumptions and define the output symbol")
-    bindings = ", ".join(
-        f"{k} = {v['value']} {v['unit']}" for k, v in spec["variables"].items()
+    def display_unit(value):
+        return value.replace("^2", "²").replace("^3", "³")
+
+    def display_input(k, v):
+        if v["unit"] == "1":
+            return f"{k} = {v['value']} (dimensionless)"
+        return f"{k} = {v['value']} {display_unit(v['unit'])}"
+
+    bindings = ", ".join(display_input(k, v) for k, v in spec["variables"].items())
+    expression = re.sub(
+        r"\^([23])(?!\d)", lambda m: {"2": "²", "3": "³"}[m[1]], spec["expression"]
     )
+    output_unit = "" if spec["unit"] == "1" else " " + display_unit(spec["unit"])
     return (
         f"Illustrative assumptions only. Inputs {bindings}. "
-        f"{symbol} = {spec['expression']} = {calculation['value']:.6g} {calculation['unit']}."
+        f"{symbol} = {expression} = {calculation['value']:.6g}{output_unit}."
     )
 
 
@@ -190,7 +219,8 @@ Use level 2 without support only for clearly identified proposals, illustrative 
 Compare all claims including abstract and conclusion. Check applicability of formulas, dimensions, assumptions,
 code examples, uncertainty, alternative interpretations, source status and scope. Inspect diagram nodes and
 edges for accurate subject semantics. Identify contradictions, repeated ideas and missing evidence.
-Never infer execution. Missing abstracts cannot establish findings. Do not award credit for appearance."""
+Never infer execution. Missing abstracts cannot establish findings. Do not award credit for appearance.
+Keep each finding under 20 words. Include support only for references actually cited in that block."""
 
 
 def assess(blocks, sources, answer):
@@ -249,38 +279,141 @@ def assess(blocks, sources, answer):
     return ledger
 
 
-async def review(plan, call):
+def salvage(blocks, sources, answer):
+    """Retain valid findings and downgrade blocks whose quoted evidence is invalid."""
+    checks = answer.get("checks") if isinstance(answer, dict) else None
+    if not isinstance(checks, dict):
+        return {}
+    result = {}
+    for key, block in blocks.items():
+        if key not in checks:
+            continue
+        row = checks[key]
+        try:
+            result.update(assess({key: block}, sources, {"checks": {key: row}}))
+        except ValueError:
+            if not isinstance(row, dict) or not isinstance(row.get("support"), list):
+                continue
+            valid = []
+            for item in row["support"]:
+                if not isinstance(item, dict):
+                    continue
+                ref = str(item.get("ref"))
+                quote = item.get("quote")
+                if (
+                    sources.get(ref)
+                    and isinstance(quote, str)
+                    and len(quote.strip()) >= 24
+                    and quote in sources[ref]["abstract"]
+                ):
+                    valid.append(item)
+            try:
+                checked = assess(
+                    {key: block}, sources,
+                    {"checks": {key: dict(row, level=min(row.get("level"), 1), support=valid)}},
+                )
+            except (ValueError, TypeError):
+                continue
+            checked[key]["finding"] = (
+                "Reviewer supplied evidence that could not be verified. "
+                + checked[key]["finding"]
+            )[:400]
+            result.update(checked)
+    return result
+
+
+async def review(plan, call, ledger=None):
     blocks, refs = inventory(plan)
     sources = await source_material(refs)
-    ledger = {}
+    from .evidence import standard_laws
+
+    # Foundational references support only the established relations recorded by the server.
+    laws = standard_laws(str(plan.get("title", "")))
+    from .evidence import active, trusted
+
+    contract = trusted(plan.get("evidenceContract")) or active.get()
+    if contract:
+        laws = contract.get("standardEquations", laws)
+        stored = {s.get("url"): s for s in contract.get("sources", []) if s.get("url")}
+    else:
+        stored = {}
+    for i, ref in enumerate(refs[:5], 1):
+        text = str(ref)
+        textbook = [
+            f'{law["name"]}: {law["equation"]}'
+            for law in laws
+            if text.strip() == law["source"]
+        ]
+        if textbook and not sources.get(str(i)):
+            sources[str(i)] = dict(
+                title=text.strip(),
+                abstract="; ".join(textbook),
+                scope="Foundational relations only.",
+            )
+        elif not sources.get(str(i)):
+            for url, source in stored.items():
+                if url in text and source.get("passage"):
+                    sources[str(i)] = dict(
+                        title=source["title"], url=url, abstract=source["passage"]
+                    )
+    ledger = {} if ledger is None else ledger
     keys = list(blocks)
+    # Larger batches conserve provider quota while keeping each response within the request timeout.
+    size = 30
+    starts = list(range(0, len(keys), size))
+
+    def requested_checks(answer, requested):
+        # The reviewer also receives context blocks and may assess those as well.
+        # Keep only requested findings; every requested block is still mandatory.
+        if isinstance(answer, dict) and isinstance(answer.get("checks"), dict):
+            checks = answer["checks"]
+            if set(checks) <= set(blocks):
+                return {
+                    **answer,
+                    "checks": {k: v for k, v in checks.items() if k in requested},
+                }
+        return answer
 
     async def batch(start):
-        chunk = {k: blocks[k] for k in keys[start : start + 12]}
+        chunk = {k: blocks[k] for k in keys[start : start + size]}
         payload = dict(
             title=plan["title"],
             blocks=chunk,
             sources=sources,
             context={k: v for k, v in blocks.items() if k not in chunk},
         )
-        answer = await call(RUBRIC, payload)
+        answer = requested_checks(await call(RUBRIC, payload), chunk)
         try:
             return assess(chunk, sources, answer)
         except ValueError as exc:
+            # Preserve individually valid assessments and never credit unverified quotations.
+            salvaged = salvage(chunk, sources, answer)
+            ledger.update(salvaged)
+            remaining = {k: v for k, v in chunk.items() if k not in salvaged}
+            if not remaining:
+                return salvaged
+            retry_payload = dict(payload, blocks=remaining)
             answer = await call(
-                RUBRIC + " Correct this review error: " + str(exc), payload
+                RUBRIC + " Correct this review error: " + str(exc), retry_payload
             )
-            return assess(chunk, sources, answer)
+            answer = requested_checks(answer, remaining)
+            try:
+                return {**salvaged, **assess(remaining, sources, answer)}
+            except ValueError:
+                ledger.update(salvage(remaining, sources, answer))
+                raise
 
-    # At most two outstanding requests. Cancel siblings on failure or deadline.
-    for start in range(0, len(keys), 24):
+    # At most two outstanding requests. Keep completed batches if another batch fails.
+    async def collect(start):
+        ledger.update(await batch(start))
+
+    for offset in range(0, len(starts), 2):
         tasks = [
-            asyncio.create_task(batch(i))
-            for i in range(start, min(start + 24, len(keys)), 12)
+            asyncio.create_task(collect(i))
+            for i in starts[offset : offset + 2]
         ]
         try:
-            for result in await asyncio.gather(*tasks):
-                ledger.update(result)
+            await asyncio.gather(*tasks)
         finally:
             for task in tasks:
                 task.cancel()
@@ -321,10 +454,23 @@ def validate_example(plan):
     blocks, _ = inventory(plan)
     text = "; ".join(str(b[1]) for b in blocks.values() if b[0] in ("p", "eq"))
     result = compute(spec)
-    required = [f"{row['value']} {row['unit']}" for row in spec["variables"].values()]
-    required.append(f"{result['value']:.6g} {result['unit']}")
+    required = [
+        f"{row['value']} (dimensionless)" if row["unit"] == "1" and (
+            f"{row['value']} (dimensionless)" in text
+        ) else f"{row['value']} {row['unit']}"
+        for row in spec["variables"].values()
+    ]
+    required.append(
+        f"{result['value']:.6g}"
+        if spec["unit"] == "1"
+        else f"{result['value']:.6g} {result['unit']}"
+    )
+    def unit_notation(value):
+        return value.replace("²", "^2").replace("³", "^3")
+
     if not re.search(r"\billustrative\b", text, re.I) or any(
-        not re.search(r"(?<![\d.])" + re.escape(v) + r"(?!\w)", text) for v in required
+        not re.search(r"(?<![\d.])" + re.escape(unit_notation(v)) + r"(?!\w)", unit_notation(text))
+        for v in required
     ):
         raise ValueError("Show all illustrative inputs, units and the computed result.")
     normalize = lambda value: re.sub(

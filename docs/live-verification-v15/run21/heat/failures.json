@@ -1,0 +1,3 @@
+{
+  "heat": "HTTP 503: {\"detail\": \"The report did not pass independent academic review. Your work is saved for recovery. Page 14, Conclusion: The cited source passage does not establish this published claim. Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"The report did not pass independent academic review. Your work is saved for recovery. Page 14, Conclusion: The cited source passage does not establish this published claim.\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"a0264c1c7b6a\"}}"
+}

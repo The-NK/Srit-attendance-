@@ -15,6 +15,22 @@ F = "#F3F7F8"
 MODERN = (N, T, O, L, S, F)
 
 
+_ARCHITECTURE_LEGEND = {
+    "power": "Power",
+    "data": "Data",
+    "load": "Load",
+    "flow": "Flow",
+    "relation": "Relation",
+    "feedback": "Feedback",
+}
+
+
+def architecture_legend_label(edge_type):
+    """Print a readable relationship name instead of the raw diagram-type token."""
+    key = str(edge_type or "").strip().casefold()
+    return _ARCHITECTURE_LEGEND.get(key, str(edge_type or "").strip())
+
+
 def _format_num(val: float, decimals: int) -> str:
     if abs(val) < 1e-12:
         val = 0.0
@@ -85,6 +101,8 @@ def _er_has_attributes(items) -> bool:
 def figure_height(key: str, items=None, width: float = 469.27) -> float:
     """Return the ideal A4 height (pt) for uniform 1:1 rendering without dead space or clipping."""
     scale = width / 460.0
+    if key == "truss":
+        return round(235 * scale, 1)
     if key == "compare" and isinstance(items, dict):
         max_pts = max(len(items.get("leftPoints") or []), len(items.get("rightPoints") or []), 2)
         long_wrap = any(
@@ -109,6 +127,17 @@ def figure_height(key: str, items=None, width: float = 469.27) -> float:
         else:
             vh = 228 if has_attrs else 198
         return round(vh * scale, 1)
+    if key == "flow" and isinstance(items, (list, tuple)) and 3 <= len(items) <= 5:
+        # Fit the labels without leaving unused space around the diagram.
+        width_slot = 436.0 / len(items)
+        lines = 1
+        for item in items:
+            try:
+                count = len(simpleSplit(str(item), "SansB", 10.5, width_slot - 9))
+            except KeyError:
+                count = 4
+            lines = max(lines, count)
+        return round((100 + 14 * (min(lines, 4) - 1)) * scale, 1)
     if key in ("state", "line"):
         return round(192 * scale, 1)
     if key == "architecture" and isinstance(items, dict) and "nodes" in items:
@@ -118,6 +147,13 @@ def figure_height(key: str, items=None, width: float = 469.27) -> float:
     if key in ("bar", "architecture", "sensitivity"):
         return round(188 * scale, 1)
     return round(180 * scale, 1)
+
+
+def vertical_flow_height(items, width: float = 469.27) -> float:
+    """Height of a top-to-bottom flow diagram with one labeled card per step."""
+    n = len(items)
+    height = 24 + n * 40 + (n - 1) * 16
+    return max(round(height * width / 460.0, 1), figure_height("flow", items, width=width) + 20)
 
 
 def er_geometry(items: dict, vh: float = 186.0) -> tuple[list[tuple[float, float]], float, float]:
@@ -304,7 +340,7 @@ def architecture_layout(norm: dict) -> dict:
             r2, c2 = pos_map[e["to"]]
             dist = abs(r1 - r2) + abs(c1 - c2)
             cost += dist * (2 if dist > 1 else 1)
-            if e["type"] in ("power", "data") and r1 == r2 and c2 < c1:
+            if e["type"] in ("power", "data", "load", "flow", "relation") and r1 == r2 and c2 < c1:
                 cost += 1
         return cost
 
@@ -314,7 +350,7 @@ def architecture_layout(norm: dict) -> dict:
     for e in edges:
         all_adj[e["from"]].append(e["to"])
         all_adj[e["to"]].append(e["from"])
-        if e["type"] in ("power", "data"):
+        if e["type"] in ("power", "data", "load", "flow", "relation"):
             fwd_in[e["to"]] += 1
             fwd_out[e["from"]].append(e["to"])
 
@@ -732,7 +768,7 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
     c.translate(x, y)
     # Uniform 1:1 scaling prevents stretched ovals and distorted fonts while keeping >=10pt labels.
     scale = w / 460.0
-    vh = max(120.0, h / scale)
+    vh = h / scale if key == "flow" else max(120.0, h / scale)
     c.scale(scale, scale)
 
     def line(a, b, u, v, col=N_c, sz=1.0):
@@ -798,7 +834,117 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
 
     box(0, 0, 460, vh, F_c)
 
-    if key in ("tower", "triangle"):
+    if key == "truss":
+        from .analysis_chain import fmt, solve_truss
+
+        if not isinstance(items, dict) or not isinstance(items.get("spec"), dict):
+            raise ValueError("Missing truss diagram data.")
+        model = solve_truss(items["spec"])
+        joints = model["joints"]
+        xs = [j["x"] for j in joints.values()]
+        ys = [j["y"] for j in joints.values()]
+        left, right, bottom, top = 95.0, 365.0, 75.0, vh - 43.0
+        dx, dy = max(xs) - min(xs), max(ys) - min(ys)
+        factor = min(
+            (right - left) / dx if dx else float("inf"),
+            (top - bottom) / dy if dy else float("inf"),
+        )
+        if factor == float("inf"):
+            raise ValueError("Truss diagram has no geometric extent.")
+        cx = (min(xs) + max(xs)) / 2
+        cy = (min(ys) + max(ys)) / 2
+        pos = {
+            name: (
+                (left + right) / 2 + (j["x"] - cx) * factor,
+                (bottom + top) / 2 + (j["y"] - cy) * factor,
+            )
+            for name, j in joints.items()
+        }
+        center = (
+            sum(p[0] for p in pos.values()) / len(pos),
+            sum(p[1] for p in pos.values()) / len(pos),
+        )
+
+        def force_arrow(start, end, col):
+            line(start[0], start[1], end[0], end[1], col, 1.5)
+            arrow_head(end[0], end[1], atan2(end[1] - start[1], end[0] - start[0]), col, 6)
+
+        def label(tx, ty, value, col=N_c, font="SansB"):
+            width = c.stringWidth(value, font, 10)
+            tx = min(max(tx, width / 2 + 4), 456 - width / 2)
+            ty = min(max(ty, 4), vh - 13)
+            box(tx - width / 2 - 2, ty - 2, width + 4, 12, F_c)
+            txt(tx, ty, value, 10, col, font)
+
+        for member in model["members"]:
+            a, b = member["member"][0], member["member"][1]
+            col = T_c if member["state"] == "Tension" else O_c if member["state"] == "Compression" else S_c
+            line(*pos[a], *pos[b], col, 2.6)
+
+        for member in model["members"]:
+            a, b = member["member"][0], member["member"][1]
+            ax, ay = pos[a]
+            bx, by = pos[b]
+            mx, my = (ax + bx) / 2, (ay + by) / 2
+            length = hypot(bx - ax, by - ay) or 1
+            nx, ny = -(by - ay) / length, (bx - ax) / length
+            if nx * (mx - center[0]) + ny * (my - center[1]) < 0:
+                nx, ny = -nx, -ny
+            code = "T" if member["state"] == "Tension" else "C" if member["state"] == "Compression" else "0"
+            value = f'{a}{b}: {fmt(abs(member["force"]))} kN {code}' if code != "0" else f"{a}{b}: 0 kN"
+            width = c.stringWidth(value, "SansB", 10)
+            distance = 10 + abs(nx) * width / 2 + abs(ny) * 4
+            col = T_c if code == "T" else O_c if code == "C" else S_c
+            label(mx + nx * distance, my + ny * distance - 3, value, col)
+
+        for name, joint in joints.items():
+            px, py = pos[name]
+            if joint["support"] != "none":
+                path([(px, py - 5), (px - 9, py - 17), (px + 9, py - 17), (px, py - 5)], N_c, 1.2)
+                line(px - 13, py - 19, px + 13, py - 19, N_c, 1.2)
+                if joint["support"] == "roller":
+                    dot(px - 6, py - 22, S_c, 2)
+                    dot(px + 6, py - 22, S_c, 2)
+                reaction = model["reactions"].get(f"R{name}y", 0)
+                if abs(reaction) > 1e-9:
+                    if reaction > 0:
+                        force_arrow((px, py - 43), (px, py - 24), N_c)
+                    else:
+                        force_arrow((px, py - 24), (px, py - 43), N_c)
+                rx = model["reactions"].get(f"R{name}x", 0)
+                if abs(rx) > 1e-9:
+                    direction = 1 if rx > 0 else -1
+                    force_arrow((px - direction * 38, py), (px - direction * 8, py), N_c)
+                reaction_text = f"R{name}y = {fmt(reaction)} kN"
+                side = -1 if px < 230 else 1
+                label(px + side * (c.stringWidth(reaction_text, "SansB", 10) / 2 + 15), py - 38, reaction_text)
+                if abs(rx) > 1e-9:
+                    label(px + side * 45, py + 12, f"R{name}x = {fmt(rx)} kN")
+
+            fx, fy = joint["fx"], joint["fy"]
+            magnitude = hypot(fx, fy)
+            if magnitude:
+                ux, uy = fx / magnitude, fy / magnitude
+                end = (px - ux * 8, py - uy * 8)
+                start = (px - ux * 34, py - uy * 34)
+                force_arrow(start, end, O_c)
+                force_text = f"{fmt(magnitude)} kN"
+                label(start[0] + 8 + c.stringWidth(force_text, "SansB", 10) / 2,
+                      (start[1] + end[1]) / 2, force_text, O_c)
+
+            c.setFillColor(HexColor(CARD))
+            c.setStrokeColor(HexColor(N_c))
+            c.setLineWidth(1.3)
+            c.circle(px, py, 7.5, stroke=1, fill=1)
+            txt(px, py - 3.5, name, 10, N_c, "SansB")
+
+        line(18, 12, 38, 12, T_c, 2.6)
+        txt(43, 9, "T: tension", 10, N_c, "Sans", "left")
+        line(119, 12, 139, 12, O_c, 2.6)
+        txt(144, 9, "C: compression", 10, N_c, "Sans", "left")
+        txt(247, 9, "Applied loads: orange; reactions: dark", 10, S_c, "Sans", "left")
+
+    elif key in ("tower", "triangle"):
         a, b = 58, 36
         dx = 200
         dy = dx * tan(pi / 6)
@@ -977,10 +1123,34 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
         txt(42, vh - 21, "Voltage (V)", 10, N_c, "SansB", "left")
         txt(422, vh - 21, "50 Hz / 20 ms per cycle", 10, T_c, "SansB", "right")
 
+    elif key == "flow" and h > figure_height("flow", items, width=w) + 10:
+        assert 3 <= len(items) <= 5
+        n = len(items)
+        gap = 16.0 if vh >= 24 + n * 40 + (n - 1) * 16 - 1 else 12.0
+        card_h = (vh - 24 - gap * (n - 1)) / n
+        for i, s in enumerate(items):
+            top = vh - 12 - i * (card_h + gap)
+            bottom = top - card_h
+            center = (top + bottom) / 2
+            box(70, bottom, 320, card_h, CARD, L_c, 0.9, r=4)
+            dot(91, center, T_c if i else N_c, 11)
+            txt(91, center - 3.5, str(i + 1), 10.5, "#ffffff", "SansB")
+            words = wrap(s, "SansB", 10.5, 265, 2)
+            first = center - 3.5 + (len(words) - 1) * 6.5
+            for j, z in enumerate(words):
+                txt(112, first - j * 13, z, 10.5, N_c, "SansB", "left")
+            if i < n - 1:
+                end = bottom - gap + 1
+                line(230, bottom, 230, end, T_c, 1.4)
+                path([(225, end + 5), (230, end), (235, end + 5)], T_c, 1.4)
+
     elif key == "flow":
         assert 3 <= len(items) <= 5
         width_slot = 436.0 / len(items)
-        cy = vh * 0.65
+        max_lines = max(len(wrap(s, "SansB", 10.5, width_slot - 9, 4)) for s in items)
+        # Center the circles and their labels together within the figure.
+        content_height = 16 + 36 + 14 * (max_lines - 1)
+        cy = (vh + content_height) / 2 - 16
         for i, s in enumerate(items):
             mid = 12 + width_slot * (i + 0.5)
             if i < len(items) - 1:
@@ -1112,8 +1282,8 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
         edges = norm["edges"]
         title_s = norm.get("title", "")
         n = len(nodes)
-        colors = {"power": O_c, "data": N_c, "feedback": T_c}
-        widths_sw = {"power": 2.0, "data": 1.45, "feedback": 1.6}
+        colors = {"power": O_c, "data": N_c, "feedback": T_c, "load": O_c, "flow": N_c, "relation": S_c}
+        widths_sw = {"power": 2.0, "data": 1.45, "feedback": 1.6, "load": 2.0, "flow": 1.45, "relation": 1.45}
 
         def dashed_poly(pts_list, col, sw):
             dash_len, gap_len = 4.2, 2.6
@@ -1153,20 +1323,40 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
         for nid in best_order:
             _r, _c, bx, by, w_b, h_b = coords[nid]
             lbl = label_by_id[nid]
-            rows_lbl = wrap(lbl, "SansB", 10, w_b - 12, 2)
+            lbl_norm = " ".join(lbl.split())
+            chosen_font, chosen_rows = 10.0, wrap(lbl, "SansB", 10, w_b - 12, 2)
+            for fsz, max_lines in ((10.0, 2), (9.0, 2), (9.0, 3), (8.5, 3)):
+                if max_lines == 3 and h_b < 42:
+                    continue
+                cand = wrap(lbl, "SansB", fsz, w_b - 10, max_lines)
+                joined = " ".join(" ".join(cand).split()).rstrip("…. ")
+                if joined.lower() == lbl_norm.lower():
+                    chosen_font, chosen_rows = fsz, cand
+                    break
+                chosen_font, chosen_rows = fsz, cand
             box(bx, by, w_b, h_b, CARD, S_c, 0.95, r=4)
             box(bx, by + h_b - 3.0, w_b, 3.0, T_c)
             cy = by + (h_b - 3.0) / 2.0
-            for j, row_s in enumerate(rows_lbl):
-                txt(bx + w_b / 2.0, cy - 3.2 + 5.6 * (len(rows_lbl) - 1) - 11.2 * j, row_s, 10, N_c, "SansB")
+            lead = chosen_font * 1.12
+            for j, row_s in enumerate(chosen_rows):
+                txt(bx + w_b / 2.0, cy - chosen_font * 0.32 + (lead / 2.0) * (len(chosen_rows) - 1) - lead * j, row_s, chosen_font, N_c, "SansB")
 
         for route in routes:
             draw_edge_poly(route["points"], route["type"])
 
         # Crisp bottom legend strip with colored + dashed line swatches (>= 6pt above bottom border)
-        legend_items = [("power", "POWER"), ("data", "DATA"), ("feedback", "FEEDBACK")]
+        custom_legend = items.get("legend") if isinstance(items, dict) and isinstance(items.get("legend"), dict) else {}
+        used_types = {e["type"] for e in edges}
+        legend_items = [
+            (t, str(custom_legend.get(t) or architecture_legend_label(t)).strip()[:24])
+            for t in ("power", "data", "load", "flow", "relation", "feedback")
+            if t in used_types
+        ]
+        spacing = min(134.0, 400.0 / max(1, len(legend_items)))
         for i_l, (et_k, et_lbl) in enumerate(legend_items):
-            lx = 62.0 + i_l * 134.0
+            lx = 62.0 + i_l * spacing
+            if len(legend_items) > 3:
+                lx = 20.0 + i_l * spacing
             ly = 12.0
             if et_k == "feedback":
                 dashed_poly([(lx, ly), (lx + 24.0, ly)], colors[et_k], widths_sw[et_k])
@@ -1225,7 +1415,8 @@ def graphic(c, key, x, y, w, h, items=None, classic=False):
     elif key == "bar":
         title_s = items.get("title", "Performance Comparison") if isinstance(items, dict) else "Performance Comparison"
         bars = items.get("bars", []) if isinstance(items, dict) else []
-        hi = items.get("highlight", len(bars) // 2) if isinstance(items, dict) else 0
+        # A single series uses one color; an unexplained highlight implies a different category.
+        hi = -1
         if not 3 <= len(bars) <= 6:
             raise ValueError("Use three to six complete chart labels.")
         vals = [float(v) for _, v in bars]

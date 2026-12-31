@@ -1,0 +1,1970 @@
+{
+  "b04-inflation-modern": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 94.0,
+      "3": 91.8,
+      "4": 91.2,
+      "5": 90.8,
+      "6": 90.7,
+      "7": 91.2,
+      "8": 92.5
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 32.13,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.0,
+        "band_coverage_pct": 76.04,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.85,
+        "band_coverage_pct": 62.72,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.23,
+        "band_coverage_pct": 58.22,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.83,
+        "band_coverage_pct": 53.2,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 59.89,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 91.23,
+        "band_coverage_pct": 58.22,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 92.47,
+        "band_coverage_pct": 51.81,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 3.06,
+        "band_coverage_pct": 3.06,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 41.17,
+        "largest_internal_gap_pt": 219.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.8
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.8,
+          "status": "assessed",
+          "findings": [
+            "15 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.3,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 90.74,
+        "ordinary_body_avg_span_pct": 91.65,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "In cases of hyperinflation, the public typically anticipates currency depreciation rapidly; the lack of early anticipation was not the primary driver of the sustained rates.",
+              "evidence": "extreme inflation rates observed in Central and Eastern Europe reflected a severe lack of public anticipation regarding rapid currency depreciation"
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "interpretation",
+              "severity": "minor",
+              "message": "While accurate per source 3, the block implies this is found in 'certain institutional environments' rather than naming the specific countries mentioned in the source.",
+              "evidence": "Certain institutional environments generate policy outcomes that closely mirror price-level targeting rather than flexible inflation targeting."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.2",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This point regarding the 2007-2008 shift to macroprudential supervision is repeated for the third time (see sections 2.2 and 5.1).",
+              "evidence": "shifting post-crisis priorities toward macroprudential supervision"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.2",
+              "category": "unsupported conclusion",
+              "severity": "major",
+              "message": "The cited sources (1 and 2) do not provide this empirical test or comparative data on inflation volatility; they only describe general institutional structures in their abstracts.",
+              "evidence": "If banks with identical targets but weaker legal autonomy suffer from higher inflation volatility, it would suggest that the institutional governance structure\u2014rather than the public target alone\u2014is the critical component"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "paraphrased filler",
+              "severity": "minor",
+              "message": "This phrase repeats the 'cessation of direct inflation' theme from the historical context section (4.0) without adding new analytical value to the 'Advantages' section.",
+              "evidence": "cessation of direct currency debasement"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines central bank governance structures and legal frameworks based on the cited source.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "Central bank governance structures and legal frameworks are explicitly designed to balance the institutional independence required for monetary policy credibility with the democratic accountability demanded by society",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governance practices seek to balance institutional independence needed for monetary policy credibility with accountability required to protect democratic values."
+            },
+            {
+              "block": "3.1",
+              "claim": "Governments frequently participate in establishing or agreeing upon specific inflation targets, but legal provisions consistently establish strict boundaries to limit direct government interference in internal policy decisions",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governments are frequently involved in setting targets, but to ensure operational autonomy, legal provisions explicitly limit government influence in internal policy decision-making processes."
+            },
+            {
+              "block": "3.2",
+              "claim": "Internal governance practices differ considerably regarding the division of responsibilities among policy boards, supervisory boards, and executive management within central institutions",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Internal governance practices differ considerably with regard to the roles and inter-relationships between the policy, supervisory, and management boards of a central bank."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The overview correctly identifies inflation targeting as the dominant regime and notes post-2008 macroprudential shifts consistent with the provided source.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Inflation targeting represents the dominant contemporary monetary regime governing central bank policy instruments and price stability mandates [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Inflation targeting, which is currently the relevant dominant type of monetary regime of central banks"
+            },
+            {
+              "block": "2.1",
+              "claim": "The operational framework of inflation targeting requires central banks to orient monetary-credit policy toward maintaining long-term inflation rates within officially declared numerical ranges [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "it is determined that inflation targeting is a monetary regime of central banks, which orients monetary-credit policy towards ensuring the long-term inflation rate within the ranges declared by central banks."
+            },
+            {
+              "block": "2.2",
+              "claim": "Following the global financial crisis of 2007-2008, the underlying architecture of inflation-targeting regimes underwent targeted structural adjustments [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "identifies the basis for modernization of the monetary policy framework as a succession of the crisis of 2007\u20132008."
+            },
+            {
+              "block": "2.3",
+              "claim": "Consequently, modern inflation targeting functions as an adaptive regime capable of reconciling traditional monetary control with contemporary financial stability mandates [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "After the crisis of 2007\u20132008, the framework of monetary policy focused on inflation targeting has not changed significantly, refocusing the attention of monetary institutions on macroprudential supervision."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Historical references to monetary stabilization and credit conditions are well-supported by archival excerpts.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "By the end of 1924, direct currency inflation through the active agency of central banks had ceased in nearly every country, marking a critical turning point toward international currency restoration",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "By the end of 1924 direct inflation of currency through the agency of central banks had ceased in nearly every country of the world."
+            },
+            {
+              "block": "4.1",
+              "claim": "During the early 1920s, extreme inflation rates observed in Central and Eastern Europe reflected an inadequate anticipation of that money's probable depreciation during the period of the credit",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "By the beginning of 1924, the extreme infla- tion rates... which represented not the interest payable on money so much as a generally inadequate anticipation of that money\u2019s probable depreciation during the period of the credit..."
+            },
+            {
+              "block": "4.2",
+              "claim": "Early twentieth-century gold and reserve ratios demonstrated that maintaining stable asset backing required strict operational discipline and insulation from direct fiscal monetization",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "As a rule, the Central Banks, which show a comparatively low (not more than 40 per cent) ratio of gold to other assets, are using interest-bearing substitutes for gold to a greater extent than those showing a high or comparatively high ratio"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes the seminar's scope and institutional themes supported by the cited literature.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Rather than treating monetary policy as a uniform global standard, the analysis examines how diverse jurisdictions translate theoretical nominal anchors into distinct operational routines",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper surveys decision-making roles of governing bodies of central banks that have formally adopted inflation targeting as a monetary framework."
+            },
+            {
+              "block": "1.0",
+              "claim": "Rather than treating monetary policy as a uniform global standard, the analysis examines how diverse jurisdictions translate theoretical nominal anchors into distinct operational routines",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Inflation targeting, which is currently the relevant dominant type of monetary regime of central banks, is characterized by its own approach to ensuring financial stability and by an appropriate instrumentarium."
+            },
+            {
+              "block": "1.1",
+              "claim": "While formal frameworks emphasize price stability as a primary mandate, empirical evidence reveals significant heterogeneity in how central banks execute these policies across international borders",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The article is aimed at defining the place of inflation targeting in the system of monetary regimes of central banks and outlining its main characteristics in the process of historical development."
+            },
+            {
+              "block": "1.1",
+              "claim": "While formal frameworks emphasize price stability as a primary mandate, empirical evidence reveals significant heterogeneity in how central banks execute these policies across international borders",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "These results indicate heterogeneity in the actual application of inflation targeting across countries and, for Canada and the UK, imply that the characterization of inflation targeting as a policy where shocks are accommodated is at odds with the data."
+            },
+            {
+              "block": "1.2",
+              "claim": "Furthermore, the report traces the historical development of currency stabilization, contrasting contemporary inflation-targeting regimes with earlier interwar monetary efforts to curb hyperinflation",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The article is aimed at defining the place of inflation targeting in the system of monetary regimes of central banks and outlining its main characteristics in the process of historical development."
+            },
+            {
+              "block": "1.2",
+              "claim": "Furthermore, the report traces the historical development of currency stabilization, contrasting contemporary inflation-targeting regimes with earlier interwar monetary efforts to curb hyperinflation",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "By the end of 1924 direct inflation of currency through the agency of central banks had ceased in nearly every country of the world. The wilder ecstasies of what in recent years has come to be known as hyper-inflation had com- pletely ceased."
+            },
+            {
+              "block": "1.2",
+              "claim": "By synthesizing these dimensions, the seminar provides a comprehensive qualitative assessment of the institutional prerequisites, operational vulnerabilities, and evolving macroprudential responsibilities that define modern central banking systems",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governance practices seek to balance institutional independence needed for monetary policy credibility with accountability required to protect democratic values."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "This section successfully integrates modern operational critiques and historical precedents of disorganized money markets.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "empirical evidence suggests that some central banks, such as those in Canada and the UK, may actually be practicing implicit price-level targeting",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "graphical and statistical evidence that the inflation targeting regimes in Canada and the UK - but not in Australia, New Zealand, or Sweden - actually resemble price-level targeting."
+            },
+            {
+              "block": "6.1",
+              "claim": "it does not always provide clear guidance on how to prioritize competing macroeconomic variables during periods of systemic instability or structural transition",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "for Canada and the UK, imply that the characterization of inflation targeting as a policy where shocks are accommodated is at odds with the data."
+            },
+            {
+              "block": "6.2",
+              "claim": "Historical records from the early twentieth century demonstrate that when money markets are disorganized, the price of credit can vary widely, making it difficult for a central authority to exert precise control",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Owing to the disorganisation of the money markets caused by inflation, no exact quotations existed, and the price of credit varied, and varies, within very wide limits."
+            },
+            {
+              "block": "6.2",
+              "claim": "The shift toward macroprudential supervision after 2008 illustrates an admission that price stability alone is insufficient for broader financial health",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "identifies the basis for modernization of the monetary policy framework as a succession of the crisis of 2007\u20132008... refocusing the attention of monetary institutions on macroprudential supervision."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Section 7.0 accurately summarizes the application and cross-country variation of inflation targeting based on source 3.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Graphical and statistical evidence indicates that inflation-targeting regimes in countries such as Canada and the United Kingdom closely resemble price-level targeting, whereas jurisdictions like Australia, New Zealand, and Sweden maintain distinct shock-accommodation properties",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper reports graphical and statistical evidence that the inflation targeting regimes in Canada and the UK - but not in Australia, New Zealand, or Sweden - actually resemble price-level targeting."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Synthesis section appropriately summarizes findings, acknowledges practical limitations, and proposes sensible future research directions.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "The findings of this seminar report demonstrate that inflation targeting functions as a dynamic monetary regime shaped by intricate institutional governance and historical evolution.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "While formal frameworks emphasize price stability, actual policy execution varies considerably across international jurisdictions.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "This divergence highlights the complex interplay between legal mandates, operational autonomy, and the practical challenges of maintaining stable inflation expectations in modern global economies.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Evaluating these monetary frameworks involves weighing critical trade-offs between policy flexibility and strict commitment rules.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Granting central banks operational independence enhances policy credibility but introduces potential accountability concerns within democratic systems.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Ultimately, single-mandate approaches operate within broader historical and institutional contexts that define their structural limits.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "Several practical limitations constrain this analysis, notably the reliance on abstract-level summaries for contemporary studies and the distinct historical context of early twentieth-century archival material.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "Future research would benefit from comprehensive empirical access to internal central bank deliberations and detailed cross-country datasets to better isolate the causal mechanisms driving observed international differences in monetary policy implementation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "By addressing these methodological constraints, subsequent inquiries can better evaluate the long-term resilience and adaptability of inflation-targeting regimes under persistent macroeconomic uncertainty.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Advantages of inflation targeting regarding credibility, institutional independence, and historical continuity are accurately presented.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This seminar report finds that such frameworks create a transparent environment where the 'instrumentarium' of monetary policy is clearly defined, allowing for a predictable response to economic shifts",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governance practices seek to balance institutional independence needed for monetary policy credibility with accountability required to protect democratic values."
+            },
+            {
+              "block": "5.0",
+              "claim": "This seminar report finds that such frameworks create a transparent environment where the 'instrumentarium' of monetary policy is clearly defined, allowing for a predictable response to economic shifts",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Within each monetary regime, central banks are endowed with their own monetary-credit regulation instrumentarium."
+            },
+            {
+              "block": "5.1",
+              "claim": "This internal separation of duties ensures that while the government may be involved in setting the overarching target, the central bank maintains the autonomy necessary to implement the technical tools required to reach that target without undue political interference",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governments are frequently involved in setting targets, but to ensure operational autonomy, legal provisions explicitly limit government influence in internal policy decision-making processes."
+            },
+            {
+              "block": "5.1",
+              "claim": "This balance of power acts as a safeguard, protecting the monetary system from the 'wilder ecstasies' of fiscal dominance that characterized early twentieth-century economies",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "The wilder ecstasies of what in recent years has come to be known as hyper-inflation had com- pletely ceased."
+            },
+            {
+              "block": "5.2",
+              "claim": "According to source literature, central bank laws typically establish price stability as the primary monetary policy objective and utilize legal provisions to limit direct government influence in internal policy decision-making processes, thereby protecting operational autonomy",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Central bank laws usually have price stability as the primary monetary policy objective but seldom require an explicit numerical inflation target."
+            },
+            {
+              "block": "5.2",
+              "claim": "Furthermore, financial stability is ensured within different monetary regimes that historically change alongside general changes in the type of monetary system",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Financial stability, as the main mandate of central banks, is ensured within different monetary regimes that historically change along with general changes in the type of monetary system as such."
+            },
+            {
+              "block": "5.3",
+              "claim": "Ultimately, the adoption of an inflation-targeting regime signalizes a commitment to monetary discipline that mirrors the historical stability provided by the classical gold standard",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Inflation targeting, together with the classical gold standard system, historically provides confidence in central banks\u2019 monetary policy and stable inflation expectations of economic actors."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Governance Structures and Decision-Making Roles in Inflation-Targeting Central Banks",
+          "authors": [
+            "Tuladhar"
+          ],
+          "year": 2005,
+          "doi": "10.5089/9781451862027.001",
+          "url": "https://doi.org/10.5089/9781451862027.001",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper surveys decision-making roles of governing bodies of central banks that have formally adopted inflation targeting as a monetary framework. Governance practices seek to balance institutional independence needed for monetary policy credibility with accountability required to protect democratic values. Central bank laws usually have price stability as the primary monetary policy objective but seldom require an explicit numerical inflation target. Governments are frequently involved in setting targets, but to ensure operational autonomy, legal provisions explicitly limit government influence in internal policy decision-making processes. Internal governance practices differ considerably with regard to the roles and inter-relationships between the policy, supervisory, and management boards of a central bank.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Inflation Targeting in Central Banks\u2019 Monetary Regimes: A Retrospective Overview",
+          "authors": [
+            "Sumy State University",
+            "Ohorilko"
+          ],
+          "year": 2023,
+          "doi": "10.32983/2222-4459-2023-6-6-11",
+          "url": "https://doi.org/10.32983/2222-4459-2023-6-6-11",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The article is aimed at defining the place of inflation targeting in the system of monetary regimes of central banks and outlining its main characteristics in the process of historical development. Financial stability, as the main mandate of central banks, is ensured within different monetary regimes that historically change along with general changes in the type of monetary system as such. Within each monetary regime, central banks are endowed with their own monetary-credit regulation instrumentarium. Inflation targeting, which is currently the relevant dominant type of monetary regime of central banks, is characterized by its own approach to ensuring financial stability and by an appropriate instrumentarium. The article analyzes the monetary regimes of central banks, features of inflation targeting as a regime of monetary policy of central banks and identifies the basis for modernization of the monetary policy framework as a succession of the crisis of 2007\u20132008. As result of the study, it is determined that inflation targeting is a monetary regime of central banks, which orients monetary-credit policy towards ensuring the long-term inflation rate within the ranges declared by central banks. Inflation targeting, together with the classical gold standard system, historically provides confidence in central banks\u2019 monetary policy and stable inflation expectations of economic actors. After the crisis of 2007\u20132008, the framework of monetary policy focused on inflation targeting has not changed significantly, refocusing the attention of monetary institutions on macroprudential supervision.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Do Inflation-Targeting Central Banks Implicitly Target the Price Level?",
+          "authors": [
+            "Ruge-Murcia"
+          ],
+          "year": 2010,
+          "doi": "10.2139/ssrn.1548062",
+          "url": "https://doi.org/10.2139/ssrn.1548062",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper reports graphical and statistical evidence that the inflation targeting regimes in Canada and the UK - but not in Australia, New Zealand, or Sweden - actually resemble price-level targeting. In particular, the price level closely tracks the path implied by the inflation target, and the time-series predictions of the \"bygones-are-bygones\" version of inflation targeting are rejected by the data in favor of those implied by price-level targeting. These results indicate heterogeneity in the actual application of inflation targeting across countries and, for Canada and the UK, imply that the characterization of inflation targeting as a policy where shocks are accommodated is at odds with the data. Moreover, up to extent that their current policies already resemble price-level targeting, the welfare gains of replacing inflation with (explicit) price-level targeting are likely to be small.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "MEMORANDUM ON CURRENCY AND CENTRAL BANKS 1913 - 1925 - VOLUMES I AND II",
+          "authors": [
+            "League of Nations"
+          ],
+          "year": 1926,
+          "doi": "",
+          "url": "https://archive.org/details/memorandumoncurr0001leag",
+          "metadataStatus": "verified",
+          "evidenceScope": "archival text excerpts",
+          "passage": "By the end of 1924 direct inflation of currency through the agency of central banks had ceased in nearly every country of the world. The wilder ecstasies of what in recent years has come to be known as hyper-inflation had com- pletely ceased. Of this progress towards cur- rency stability Table G (see pages 16 to 21) presents a record.\nBy the beginning of 1924, the extreme infla- tion rates, such as 90 per cent in Germany and 72 per cent in Poland, which represented not the interest payable on money so much as a generally inadequate anticipation of that money\u2019s probable depreciation during the period of the credit, had been replaced by stable value rates, in Germany of 10 per cent, in Poland of first 9 per cent and then 12 per cent. In all the countries of Central and Eastern Europe, however, the open-market rates were greatly in excess of those of the Central Banks. Thus, in Poland and Roumania they touched 5 per cent per month, in Austria, at the begin- ning of 1924, they ruled between 24 per cent and 30 per cent per annum, in the Kingdom of the Serbs, Croats and Slovenes about 30 per cent, in Bulgaria 30-40 per cent. Owing to the disorganisation of the money markets cau- sed by inflation, no exact quotations existed, and the price of credit varied, and varies, within very wide limits.\nvalue of these reserves represented in most cases a greater percentage of the other assets at the end than at the beginning ofthat period, in spite of the great inflation of the credit figures during and after the war. As a rule, the Central Banks, which show a comparatively low (not more than 40 per cent) ratio of gold to other assets, are using interest-bearing substitutes for gold to a greater extent than those showing a high or comparatively high ratio (cf. Table R above).",
+          "limitation": "This archival text is a later account or its relation to the requested period is unverified. Do not present it as a contemporary primary source.",
+          "issues": []
+        }
+      },
+      "contentHash": "2dfdf579bc69febdc5ff6c2b97687de94cc9541602a9c895dd4da8de9bbd7353",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b04-inflation-modern.docx",
+    "sha256": "3d94101be9fe98fcb83045109987db953519f6db5c58a5d3ae4807553af06f5b",
+    "bookmarks": 10,
+    "links": 4
+  },
+  "b04-inflation-classic": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 95.1,
+      "3": 91.9,
+      "4": 90.6,
+      "5": 90.2,
+      "6": 93.0,
+      "7": 90.6,
+      "8": 91.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 39.49,
+        "largest_internal_gap_pt": 172.2
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 95.09,
+        "band_coverage_pct": 75.89,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.94,
+        "band_coverage_pct": 63.19,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 90.58,
+        "band_coverage_pct": 56.58,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.18,
+        "band_coverage_pct": 51.64,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 92.98,
+        "band_coverage_pct": 58.22,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.58,
+        "band_coverage_pct": 56.58,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.8,
+        "band_coverage_pct": 50.27,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.33,
+        "band_coverage_pct": 2.33,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 39.97,
+        "largest_internal_gap_pt": 234.8
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.8
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.8,
+          "status": "assessed",
+          "findings": [
+            "15 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.3,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 90.18,
+        "ordinary_body_avg_span_pct": 91.89,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "In cases of hyperinflation, the public typically anticipates currency depreciation rapidly; the lack of early anticipation was not the primary driver of the sustained rates.",
+              "evidence": "extreme inflation rates observed in Central and Eastern Europe reflected a severe lack of public anticipation regarding rapid currency depreciation"
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "interpretation",
+              "severity": "minor",
+              "message": "While accurate per source 3, the block implies this is found in 'certain institutional environments' rather than naming the specific countries mentioned in the source.",
+              "evidence": "Certain institutional environments generate policy outcomes that closely mirror price-level targeting rather than flexible inflation targeting."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.2",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This point regarding the 2007-2008 shift to macroprudential supervision is repeated for the third time (see sections 2.2 and 5.1).",
+              "evidence": "shifting post-crisis priorities toward macroprudential supervision"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.2",
+              "category": "unsupported conclusion",
+              "severity": "major",
+              "message": "The cited sources (1 and 2) do not provide this empirical test or comparative data on inflation volatility; they only describe general institutional structures in their abstracts.",
+              "evidence": "If banks with identical targets but weaker legal autonomy suffer from higher inflation volatility, it would suggest that the institutional governance structure\u2014rather than the public target alone\u2014is the critical component"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "paraphrased filler",
+              "severity": "minor",
+              "message": "This phrase repeats the 'cessation of direct inflation' theme from the historical context section (4.0) without adding new analytical value to the 'Advantages' section.",
+              "evidence": "cessation of direct currency debasement"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines central bank governance structures and legal frameworks based on the cited source.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "Central bank governance structures and legal frameworks are explicitly designed to balance the institutional independence required for monetary policy credibility with the democratic accountability demanded by society",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governance practices seek to balance institutional independence needed for monetary policy credibility with accountability required to protect democratic values."
+            },
+            {
+              "block": "3.1",
+              "claim": "Governments frequently participate in establishing or agreeing upon specific inflation targets, but legal provisions consistently establish strict boundaries to limit direct government interference in internal policy decisions",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governments are frequently involved in setting targets, but to ensure operational autonomy, legal provisions explicitly limit government influence in internal policy decision-making processes."
+            },
+            {
+              "block": "3.2",
+              "claim": "Internal governance practices differ considerably regarding the division of responsibilities among policy boards, supervisory boards, and executive management within central institutions",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Internal governance practices differ considerably with regard to the roles and inter-relationships between the policy, supervisory, and management boards of a central bank."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The overview correctly identifies inflation targeting as the dominant regime and notes post-2008 macroprudential shifts consistent with the provided source.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Inflation targeting represents the dominant contemporary monetary regime governing central bank policy instruments and price stability mandates [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Inflation targeting, which is currently the relevant dominant type of monetary regime of central banks"
+            },
+            {
+              "block": "2.1",
+              "claim": "The operational framework of inflation targeting requires central banks to orient monetary-credit policy toward maintaining long-term inflation rates within officially declared numerical ranges [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "it is determined that inflation targeting is a monetary regime of central banks, which orients monetary-credit policy towards ensuring the long-term inflation rate within the ranges declared by central banks."
+            },
+            {
+              "block": "2.2",
+              "claim": "Following the global financial crisis of 2007-2008, the underlying architecture of inflation-targeting regimes underwent targeted structural adjustments [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "identifies the basis for modernization of the monetary policy framework as a succession of the crisis of 2007\u20132008."
+            },
+            {
+              "block": "2.3",
+              "claim": "Consequently, modern inflation targeting functions as an adaptive regime capable of reconciling traditional monetary control with contemporary financial stability mandates [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "After the crisis of 2007\u20132008, the framework of monetary policy focused on inflation targeting has not changed significantly, refocusing the attention of monetary institutions on macroprudential supervision."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Historical references to monetary stabilization and credit conditions are well-supported by archival excerpts.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "By the end of 1924, direct currency inflation through the active agency of central banks had ceased in nearly every country, marking a critical turning point toward international currency restoration",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "By the end of 1924 direct inflation of currency through the agency of central banks had ceased in nearly every country of the world."
+            },
+            {
+              "block": "4.1",
+              "claim": "During the early 1920s, extreme inflation rates observed in Central and Eastern Europe reflected an inadequate anticipation of that money's probable depreciation during the period of the credit",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "By the beginning of 1924, the extreme infla- tion rates... which represented not the interest payable on money so much as a generally inadequate anticipation of that money\u2019s probable depreciation during the period of the credit..."
+            },
+            {
+              "block": "4.2",
+              "claim": "Early twentieth-century gold and reserve ratios demonstrated that maintaining stable asset backing required strict operational discipline and insulation from direct fiscal monetization",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "As a rule, the Central Banks, which show a comparatively low (not more than 40 per cent) ratio of gold to other assets, are using interest-bearing substitutes for gold to a greater extent than those showing a high or comparatively high ratio"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes the seminar's scope and institutional themes supported by the cited literature.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Rather than treating monetary policy as a uniform global standard, the analysis examines how diverse jurisdictions translate theoretical nominal anchors into distinct operational routines",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper surveys decision-making roles of governing bodies of central banks that have formally adopted inflation targeting as a monetary framework."
+            },
+            {
+              "block": "1.0",
+              "claim": "Rather than treating monetary policy as a uniform global standard, the analysis examines how diverse jurisdictions translate theoretical nominal anchors into distinct operational routines",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Inflation targeting, which is currently the relevant dominant type of monetary regime of central banks, is characterized by its own approach to ensuring financial stability and by an appropriate instrumentarium."
+            },
+            {
+              "block": "1.1",
+              "claim": "While formal frameworks emphasize price stability as a primary mandate, empirical evidence reveals significant heterogeneity in how central banks execute these policies across international borders",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The article is aimed at defining the place of inflation targeting in the system of monetary regimes of central banks and outlining its main characteristics in the process of historical development."
+            },
+            {
+              "block": "1.1",
+              "claim": "While formal frameworks emphasize price stability as a primary mandate, empirical evidence reveals significant heterogeneity in how central banks execute these policies across international borders",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "These results indicate heterogeneity in the actual application of inflation targeting across countries and, for Canada and the UK, imply that the characterization of inflation targeting as a policy where shocks are accommodated is at odds with the data."
+            },
+            {
+              "block": "1.2",
+              "claim": "Furthermore, the report traces the historical development of currency stabilization, contrasting contemporary inflation-targeting regimes with earlier interwar monetary efforts to curb hyperinflation",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The article is aimed at defining the place of inflation targeting in the system of monetary regimes of central banks and outlining its main characteristics in the process of historical development."
+            },
+            {
+              "block": "1.2",
+              "claim": "Furthermore, the report traces the historical development of currency stabilization, contrasting contemporary inflation-targeting regimes with earlier interwar monetary efforts to curb hyperinflation",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "By the end of 1924 direct inflation of currency through the agency of central banks had ceased in nearly every country of the world. The wilder ecstasies of what in recent years has come to be known as hyper-inflation had com- pletely ceased."
+            },
+            {
+              "block": "1.2",
+              "claim": "By synthesizing these dimensions, the seminar provides a comprehensive qualitative assessment of the institutional prerequisites, operational vulnerabilities, and evolving macroprudential responsibilities that define modern central banking systems",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governance practices seek to balance institutional independence needed for monetary policy credibility with accountability required to protect democratic values."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "This section successfully integrates modern operational critiques and historical precedents of disorganized money markets.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "empirical evidence suggests that some central banks, such as those in Canada and the UK, may actually be practicing implicit price-level targeting",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "graphical and statistical evidence that the inflation targeting regimes in Canada and the UK - but not in Australia, New Zealand, or Sweden - actually resemble price-level targeting."
+            },
+            {
+              "block": "6.1",
+              "claim": "it does not always provide clear guidance on how to prioritize competing macroeconomic variables during periods of systemic instability or structural transition",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "for Canada and the UK, imply that the characterization of inflation targeting as a policy where shocks are accommodated is at odds with the data."
+            },
+            {
+              "block": "6.2",
+              "claim": "Historical records from the early twentieth century demonstrate that when money markets are disorganized, the price of credit can vary widely, making it difficult for a central authority to exert precise control",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Owing to the disorganisation of the money markets caused by inflation, no exact quotations existed, and the price of credit varied, and varies, within very wide limits."
+            },
+            {
+              "block": "6.2",
+              "claim": "The shift toward macroprudential supervision after 2008 illustrates an admission that price stability alone is insufficient for broader financial health",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "identifies the basis for modernization of the monetary policy framework as a succession of the crisis of 2007\u20132008... refocusing the attention of monetary institutions on macroprudential supervision."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Section 7.0 accurately summarizes the application and cross-country variation of inflation targeting based on source 3.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Graphical and statistical evidence indicates that inflation-targeting regimes in countries such as Canada and the United Kingdom closely resemble price-level targeting, whereas jurisdictions like Australia, New Zealand, and Sweden maintain distinct shock-accommodation properties",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper reports graphical and statistical evidence that the inflation targeting regimes in Canada and the UK - but not in Australia, New Zealand, or Sweden - actually resemble price-level targeting."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Synthesis section appropriately summarizes findings, acknowledges practical limitations, and proposes sensible future research directions.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "The findings of this seminar report demonstrate that inflation targeting functions as a dynamic monetary regime shaped by intricate institutional governance and historical evolution.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "While formal frameworks emphasize price stability, actual policy execution varies considerably across international jurisdictions.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "This divergence highlights the complex interplay between legal mandates, operational autonomy, and the practical challenges of maintaining stable inflation expectations in modern global economies.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Evaluating these monetary frameworks involves weighing critical trade-offs between policy flexibility and strict commitment rules.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Granting central banks operational independence enhances policy credibility but introduces potential accountability concerns within democratic systems.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Ultimately, single-mandate approaches operate within broader historical and institutional contexts that define their structural limits.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "Several practical limitations constrain this analysis, notably the reliance on abstract-level summaries for contemporary studies and the distinct historical context of early twentieth-century archival material.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "Future research would benefit from comprehensive empirical access to internal central bank deliberations and detailed cross-country datasets to better isolate the causal mechanisms driving observed international differences in monetary policy implementation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "By addressing these methodological constraints, subsequent inquiries can better evaluate the long-term resilience and adaptability of inflation-targeting regimes under persistent macroeconomic uncertainty.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Advantages of inflation targeting regarding credibility, institutional independence, and historical continuity are accurately presented.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This seminar report finds that such frameworks create a transparent environment where the 'instrumentarium' of monetary policy is clearly defined, allowing for a predictable response to economic shifts",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governance practices seek to balance institutional independence needed for monetary policy credibility with accountability required to protect democratic values."
+            },
+            {
+              "block": "5.0",
+              "claim": "This seminar report finds that such frameworks create a transparent environment where the 'instrumentarium' of monetary policy is clearly defined, allowing for a predictable response to economic shifts",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Within each monetary regime, central banks are endowed with their own monetary-credit regulation instrumentarium."
+            },
+            {
+              "block": "5.1",
+              "claim": "This internal separation of duties ensures that while the government may be involved in setting the overarching target, the central bank maintains the autonomy necessary to implement the technical tools required to reach that target without undue political interference",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governments are frequently involved in setting targets, but to ensure operational autonomy, legal provisions explicitly limit government influence in internal policy decision-making processes."
+            },
+            {
+              "block": "5.1",
+              "claim": "This balance of power acts as a safeguard, protecting the monetary system from the 'wilder ecstasies' of fiscal dominance that characterized early twentieth-century economies",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "The wilder ecstasies of what in recent years has come to be known as hyper-inflation had com- pletely ceased."
+            },
+            {
+              "block": "5.2",
+              "claim": "According to source literature, central bank laws typically establish price stability as the primary monetary policy objective and utilize legal provisions to limit direct government influence in internal policy decision-making processes, thereby protecting operational autonomy",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Central bank laws usually have price stability as the primary monetary policy objective but seldom require an explicit numerical inflation target."
+            },
+            {
+              "block": "5.2",
+              "claim": "Furthermore, financial stability is ensured within different monetary regimes that historically change alongside general changes in the type of monetary system",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Financial stability, as the main mandate of central banks, is ensured within different monetary regimes that historically change along with general changes in the type of monetary system as such."
+            },
+            {
+              "block": "5.3",
+              "claim": "Ultimately, the adoption of an inflation-targeting regime signalizes a commitment to monetary discipline that mirrors the historical stability provided by the classical gold standard",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Inflation targeting, together with the classical gold standard system, historically provides confidence in central banks\u2019 monetary policy and stable inflation expectations of economic actors."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Governance Structures and Decision-Making Roles in Inflation-Targeting Central Banks",
+          "authors": [
+            "Tuladhar"
+          ],
+          "year": 2005,
+          "doi": "10.5089/9781451862027.001",
+          "url": "https://doi.org/10.5089/9781451862027.001",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper surveys decision-making roles of governing bodies of central banks that have formally adopted inflation targeting as a monetary framework. Governance practices seek to balance institutional independence needed for monetary policy credibility with accountability required to protect democratic values. Central bank laws usually have price stability as the primary monetary policy objective but seldom require an explicit numerical inflation target. Governments are frequently involved in setting targets, but to ensure operational autonomy, legal provisions explicitly limit government influence in internal policy decision-making processes. Internal governance practices differ considerably with regard to the roles and inter-relationships between the policy, supervisory, and management boards of a central bank.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Inflation Targeting in Central Banks\u2019 Monetary Regimes: A Retrospective Overview",
+          "authors": [
+            "Sumy State University",
+            "Ohorilko"
+          ],
+          "year": 2023,
+          "doi": "10.32983/2222-4459-2023-6-6-11",
+          "url": "https://doi.org/10.32983/2222-4459-2023-6-6-11",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The article is aimed at defining the place of inflation targeting in the system of monetary regimes of central banks and outlining its main characteristics in the process of historical development. Financial stability, as the main mandate of central banks, is ensured within different monetary regimes that historically change along with general changes in the type of monetary system as such. Within each monetary regime, central banks are endowed with their own monetary-credit regulation instrumentarium. Inflation targeting, which is currently the relevant dominant type of monetary regime of central banks, is characterized by its own approach to ensuring financial stability and by an appropriate instrumentarium. The article analyzes the monetary regimes of central banks, features of inflation targeting as a regime of monetary policy of central banks and identifies the basis for modernization of the monetary policy framework as a succession of the crisis of 2007\u20132008. As result of the study, it is determined that inflation targeting is a monetary regime of central banks, which orients monetary-credit policy towards ensuring the long-term inflation rate within the ranges declared by central banks. Inflation targeting, together with the classical gold standard system, historically provides confidence in central banks\u2019 monetary policy and stable inflation expectations of economic actors. After the crisis of 2007\u20132008, the framework of monetary policy focused on inflation targeting has not changed significantly, refocusing the attention of monetary institutions on macroprudential supervision.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Do Inflation-Targeting Central Banks Implicitly Target the Price Level?",
+          "authors": [
+            "Ruge-Murcia"
+          ],
+          "year": 2010,
+          "doi": "10.2139/ssrn.1548062",
+          "url": "https://doi.org/10.2139/ssrn.1548062",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper reports graphical and statistical evidence that the inflation targeting regimes in Canada and the UK - but not in Australia, New Zealand, or Sweden - actually resemble price-level targeting. In particular, the price level closely tracks the path implied by the inflation target, and the time-series predictions of the \"bygones-are-bygones\" version of inflation targeting are rejected by the data in favor of those implied by price-level targeting. These results indicate heterogeneity in the actual application of inflation targeting across countries and, for Canada and the UK, imply that the characterization of inflation targeting as a policy where shocks are accommodated is at odds with the data. Moreover, up to extent that their current policies already resemble price-level targeting, the welfare gains of replacing inflation with (explicit) price-level targeting are likely to be small.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "MEMORANDUM ON CURRENCY AND CENTRAL BANKS 1913 - 1925 - VOLUMES I AND II",
+          "authors": [
+            "League of Nations"
+          ],
+          "year": 1926,
+          "doi": "",
+          "url": "https://archive.org/details/memorandumoncurr0001leag",
+          "metadataStatus": "verified",
+          "evidenceScope": "archival text excerpts",
+          "passage": "By the end of 1924 direct inflation of currency through the agency of central banks had ceased in nearly every country of the world. The wilder ecstasies of what in recent years has come to be known as hyper-inflation had com- pletely ceased. Of this progress towards cur- rency stability Table G (see pages 16 to 21) presents a record.\nBy the beginning of 1924, the extreme infla- tion rates, such as 90 per cent in Germany and 72 per cent in Poland, which represented not the interest payable on money so much as a generally inadequate anticipation of that money\u2019s probable depreciation during the period of the credit, had been replaced by stable value rates, in Germany of 10 per cent, in Poland of first 9 per cent and then 12 per cent. In all the countries of Central and Eastern Europe, however, the open-market rates were greatly in excess of those of the Central Banks. Thus, in Poland and Roumania they touched 5 per cent per month, in Austria, at the begin- ning of 1924, they ruled between 24 per cent and 30 per cent per annum, in the Kingdom of the Serbs, Croats and Slovenes about 30 per cent, in Bulgaria 30-40 per cent. Owing to the disorganisation of the money markets cau- sed by inflation, no exact quotations existed, and the price of credit varied, and varies, within very wide limits.\nvalue of these reserves represented in most cases a greater percentage of the other assets at the end than at the beginning ofthat period, in spite of the great inflation of the credit figures during and after the war. As a rule, the Central Banks, which show a comparatively low (not more than 40 per cent) ratio of gold to other assets, are using interest-bearing substitutes for gold to a greater extent than those showing a high or comparatively high ratio (cf. Table R above).",
+          "limitation": "This archival text is a later account or its relation to the requested period is unverified. Do not present it as a contemporary primary source.",
+          "issues": []
+        }
+      },
+      "contentHash": "2dfdf579bc69febdc5ff6c2b97687de94cc9541602a9c895dd4da8de9bbd7353",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b04-inflation-classic.docx",
+    "sha256": "48cc12802141ccd150aeb7d47523f126f775af6abcfc71dad3ef8dcbf4d05073",
+    "bookmarks": 10,
+    "links": 4
+  },
+  "b04-inflation-original": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 94.4,
+      "3": 91.6,
+      "4": 92.1,
+      "5": 91.5,
+      "6": 91.6,
+      "7": 92.1,
+      "8": 90.5
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 87.79,
+        "band_coverage_pct": 34.52,
+        "largest_internal_gap_pt": 140.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.36,
+        "band_coverage_pct": 76.3,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.55,
+        "band_coverage_pct": 64.0,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.05,
+        "band_coverage_pct": 56.44,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.5,
+        "band_coverage_pct": 51.51,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.64,
+        "band_coverage_pct": 58.08,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 92.05,
+        "band_coverage_pct": 56.44,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 90.47,
+        "band_coverage_pct": 50.14,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.19,
+        "band_coverage_pct": 2.19,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 250.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.8
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.8,
+          "status": "assessed",
+          "findings": [
+            "15 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.3,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 91.5,
+        "ordinary_body_avg_span_pct": 92.19,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "In cases of hyperinflation, the public typically anticipates currency depreciation rapidly; the lack of early anticipation was not the primary driver of the sustained rates.",
+              "evidence": "extreme inflation rates observed in Central and Eastern Europe reflected a severe lack of public anticipation regarding rapid currency depreciation"
+            },
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "interpretation",
+              "severity": "minor",
+              "message": "While accurate per source 3, the block implies this is found in 'certain institutional environments' rather than naming the specific countries mentioned in the source.",
+              "evidence": "Certain institutional environments generate policy outcomes that closely mirror price-level targeting rather than flexible inflation targeting."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.2",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This point regarding the 2007-2008 shift to macroprudential supervision is repeated for the third time (see sections 2.2 and 5.1).",
+              "evidence": "shifting post-crisis priorities toward macroprudential supervision"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.2",
+              "category": "unsupported conclusion",
+              "severity": "major",
+              "message": "The cited sources (1 and 2) do not provide this empirical test or comparative data on inflation volatility; they only describe general institutional structures in their abstracts.",
+              "evidence": "If banks with identical targets but weaker legal autonomy suffer from higher inflation volatility, it would suggest that the institutional governance structure\u2014rather than the public target alone\u2014is the critical component"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "paraphrased filler",
+              "severity": "minor",
+              "message": "This phrase repeats the 'cessation of direct inflation' theme from the historical context section (4.0) without adding new analytical value to the 'Advantages' section.",
+              "evidence": "cessation of direct currency debasement"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines central bank governance structures and legal frameworks based on the cited source.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "Central bank governance structures and legal frameworks are explicitly designed to balance the institutional independence required for monetary policy credibility with the democratic accountability demanded by society",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governance practices seek to balance institutional independence needed for monetary policy credibility with accountability required to protect democratic values."
+            },
+            {
+              "block": "3.1",
+              "claim": "Governments frequently participate in establishing or agreeing upon specific inflation targets, but legal provisions consistently establish strict boundaries to limit direct government interference in internal policy decisions",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governments are frequently involved in setting targets, but to ensure operational autonomy, legal provisions explicitly limit government influence in internal policy decision-making processes."
+            },
+            {
+              "block": "3.2",
+              "claim": "Internal governance practices differ considerably regarding the division of responsibilities among policy boards, supervisory boards, and executive management within central institutions",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Internal governance practices differ considerably with regard to the roles and inter-relationships between the policy, supervisory, and management boards of a central bank."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The overview correctly identifies inflation targeting as the dominant regime and notes post-2008 macroprudential shifts consistent with the provided source.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Inflation targeting represents the dominant contemporary monetary regime governing central bank policy instruments and price stability mandates [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Inflation targeting, which is currently the relevant dominant type of monetary regime of central banks"
+            },
+            {
+              "block": "2.1",
+              "claim": "The operational framework of inflation targeting requires central banks to orient monetary-credit policy toward maintaining long-term inflation rates within officially declared numerical ranges [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "it is determined that inflation targeting is a monetary regime of central banks, which orients monetary-credit policy towards ensuring the long-term inflation rate within the ranges declared by central banks."
+            },
+            {
+              "block": "2.2",
+              "claim": "Following the global financial crisis of 2007-2008, the underlying architecture of inflation-targeting regimes underwent targeted structural adjustments [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "identifies the basis for modernization of the monetary policy framework as a succession of the crisis of 2007\u20132008."
+            },
+            {
+              "block": "2.3",
+              "claim": "Consequently, modern inflation targeting functions as an adaptive regime capable of reconciling traditional monetary control with contemporary financial stability mandates [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "After the crisis of 2007\u20132008, the framework of monetary policy focused on inflation targeting has not changed significantly, refocusing the attention of monetary institutions on macroprudential supervision."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Historical references to monetary stabilization and credit conditions are well-supported by archival excerpts.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "By the end of 1924, direct currency inflation through the active agency of central banks had ceased in nearly every country, marking a critical turning point toward international currency restoration",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "By the end of 1924 direct inflation of currency through the agency of central banks had ceased in nearly every country of the world."
+            },
+            {
+              "block": "4.1",
+              "claim": "During the early 1920s, extreme inflation rates observed in Central and Eastern Europe reflected an inadequate anticipation of that money's probable depreciation during the period of the credit",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "By the beginning of 1924, the extreme infla- tion rates... which represented not the interest payable on money so much as a generally inadequate anticipation of that money\u2019s probable depreciation during the period of the credit..."
+            },
+            {
+              "block": "4.2",
+              "claim": "Early twentieth-century gold and reserve ratios demonstrated that maintaining stable asset backing required strict operational discipline and insulation from direct fiscal monetization",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "As a rule, the Central Banks, which show a comparatively low (not more than 40 per cent) ratio of gold to other assets, are using interest-bearing substitutes for gold to a greater extent than those showing a high or comparatively high ratio"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes the seminar's scope and institutional themes supported by the cited literature.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Rather than treating monetary policy as a uniform global standard, the analysis examines how diverse jurisdictions translate theoretical nominal anchors into distinct operational routines",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This paper surveys decision-making roles of governing bodies of central banks that have formally adopted inflation targeting as a monetary framework."
+            },
+            {
+              "block": "1.0",
+              "claim": "Rather than treating monetary policy as a uniform global standard, the analysis examines how diverse jurisdictions translate theoretical nominal anchors into distinct operational routines",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Inflation targeting, which is currently the relevant dominant type of monetary regime of central banks, is characterized by its own approach to ensuring financial stability and by an appropriate instrumentarium."
+            },
+            {
+              "block": "1.1",
+              "claim": "While formal frameworks emphasize price stability as a primary mandate, empirical evidence reveals significant heterogeneity in how central banks execute these policies across international borders",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The article is aimed at defining the place of inflation targeting in the system of monetary regimes of central banks and outlining its main characteristics in the process of historical development."
+            },
+            {
+              "block": "1.1",
+              "claim": "While formal frameworks emphasize price stability as a primary mandate, empirical evidence reveals significant heterogeneity in how central banks execute these policies across international borders",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "These results indicate heterogeneity in the actual application of inflation targeting across countries and, for Canada and the UK, imply that the characterization of inflation targeting as a policy where shocks are accommodated is at odds with the data."
+            },
+            {
+              "block": "1.2",
+              "claim": "Furthermore, the report traces the historical development of currency stabilization, contrasting contemporary inflation-targeting regimes with earlier interwar monetary efforts to curb hyperinflation",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The article is aimed at defining the place of inflation targeting in the system of monetary regimes of central banks and outlining its main characteristics in the process of historical development."
+            },
+            {
+              "block": "1.2",
+              "claim": "Furthermore, the report traces the historical development of currency stabilization, contrasting contemporary inflation-targeting regimes with earlier interwar monetary efforts to curb hyperinflation",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "By the end of 1924 direct inflation of currency through the agency of central banks had ceased in nearly every country of the world. The wilder ecstasies of what in recent years has come to be known as hyper-inflation had com- pletely ceased."
+            },
+            {
+              "block": "1.2",
+              "claim": "By synthesizing these dimensions, the seminar provides a comprehensive qualitative assessment of the institutional prerequisites, operational vulnerabilities, and evolving macroprudential responsibilities that define modern central banking systems",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governance practices seek to balance institutional independence needed for monetary policy credibility with accountability required to protect democratic values."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "This section successfully integrates modern operational critiques and historical precedents of disorganized money markets.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "empirical evidence suggests that some central banks, such as those in Canada and the UK, may actually be practicing implicit price-level targeting",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "graphical and statistical evidence that the inflation targeting regimes in Canada and the UK - but not in Australia, New Zealand, or Sweden - actually resemble price-level targeting."
+            },
+            {
+              "block": "6.1",
+              "claim": "it does not always provide clear guidance on how to prioritize competing macroeconomic variables during periods of systemic instability or structural transition",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "for Canada and the UK, imply that the characterization of inflation targeting as a policy where shocks are accommodated is at odds with the data."
+            },
+            {
+              "block": "6.2",
+              "claim": "Historical records from the early twentieth century demonstrate that when money markets are disorganized, the price of credit can vary widely, making it difficult for a central authority to exert precise control",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "Owing to the disorganisation of the money markets caused by inflation, no exact quotations existed, and the price of credit varied, and varies, within very wide limits."
+            },
+            {
+              "block": "6.2",
+              "claim": "The shift toward macroprudential supervision after 2008 illustrates an admission that price stability alone is insufficient for broader financial health",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "identifies the basis for modernization of the monetary policy framework as a succession of the crisis of 2007\u20132008... refocusing the attention of monetary institutions on macroprudential supervision."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Section 7.0 accurately summarizes the application and cross-country variation of inflation targeting based on source 3.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Graphical and statistical evidence indicates that inflation-targeting regimes in countries such as Canada and the United Kingdom closely resemble price-level targeting, whereas jurisdictions like Australia, New Zealand, and Sweden maintain distinct shock-accommodation properties",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper reports graphical and statistical evidence that the inflation targeting regimes in Canada and the UK - but not in Australia, New Zealand, or Sweden - actually resemble price-level targeting."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Synthesis section appropriately summarizes findings, acknowledges practical limitations, and proposes sensible future research directions.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "The findings of this seminar report demonstrate that inflation targeting functions as a dynamic monetary regime shaped by intricate institutional governance and historical evolution.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "While formal frameworks emphasize price stability, actual policy execution varies considerably across international jurisdictions.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "This divergence highlights the complex interplay between legal mandates, operational autonomy, and the practical challenges of maintaining stable inflation expectations in modern global economies.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Evaluating these monetary frameworks involves weighing critical trade-offs between policy flexibility and strict commitment rules.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Granting central banks operational independence enhances policy credibility but introduces potential accountability concerns within democratic systems.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.2",
+              "claim": "Ultimately, single-mandate approaches operate within broader historical and institutional contexts that define their structural limits.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "Several practical limitations constrain this analysis, notably the reliance on abstract-level summaries for contemporary studies and the distinct historical context of early twentieth-century archival material.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "Future research would benefit from comprehensive empirical access to internal central bank deliberations and detailed cross-country datasets to better isolate the causal mechanisms driving observed international differences in monetary policy implementation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "By addressing these methodological constraints, subsequent inquiries can better evaluate the long-term resilience and adaptability of inflation-targeting regimes under persistent macroeconomic uncertainty.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Advantages of inflation targeting regarding credibility, institutional independence, and historical continuity are accurately presented.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This seminar report finds that such frameworks create a transparent environment where the 'instrumentarium' of monetary policy is clearly defined, allowing for a predictable response to economic shifts",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governance practices seek to balance institutional independence needed for monetary policy credibility with accountability required to protect democratic values."
+            },
+            {
+              "block": "5.0",
+              "claim": "This seminar report finds that such frameworks create a transparent environment where the 'instrumentarium' of monetary policy is clearly defined, allowing for a predictable response to economic shifts",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Within each monetary regime, central banks are endowed with their own monetary-credit regulation instrumentarium."
+            },
+            {
+              "block": "5.1",
+              "claim": "This internal separation of duties ensures that while the government may be involved in setting the overarching target, the central bank maintains the autonomy necessary to implement the technical tools required to reach that target without undue political interference",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Governments are frequently involved in setting targets, but to ensure operational autonomy, legal provisions explicitly limit government influence in internal policy decision-making processes."
+            },
+            {
+              "block": "5.1",
+              "claim": "This balance of power acts as a safeguard, protecting the monetary system from the 'wilder ecstasies' of fiscal dominance that characterized early twentieth-century economies",
+              "basis": "published",
+              "supported": true,
+              "citation": "4",
+              "quote": "The wilder ecstasies of what in recent years has come to be known as hyper-inflation had com- pletely ceased."
+            },
+            {
+              "block": "5.2",
+              "claim": "According to source literature, central bank laws typically establish price stability as the primary monetary policy objective and utilize legal provisions to limit direct government influence in internal policy decision-making processes, thereby protecting operational autonomy",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Central bank laws usually have price stability as the primary monetary policy objective but seldom require an explicit numerical inflation target."
+            },
+            {
+              "block": "5.2",
+              "claim": "Furthermore, financial stability is ensured within different monetary regimes that historically change alongside general changes in the type of monetary system",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Financial stability, as the main mandate of central banks, is ensured within different monetary regimes that historically change along with general changes in the type of monetary system as such."
+            },
+            {
+              "block": "5.3",
+              "claim": "Ultimately, the adoption of an inflation-targeting regime signalizes a commitment to monetary discipline that mirrors the historical stability provided by the classical gold standard",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Inflation targeting, together with the classical gold standard system, historically provides confidence in central banks\u2019 monetary policy and stable inflation expectations of economic actors."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Governance Structures and Decision-Making Roles in Inflation-Targeting Central Banks",
+          "authors": [
+            "Tuladhar"
+          ],
+          "year": 2005,
+          "doi": "10.5089/9781451862027.001",
+          "url": "https://doi.org/10.5089/9781451862027.001",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper surveys decision-making roles of governing bodies of central banks that have formally adopted inflation targeting as a monetary framework. Governance practices seek to balance institutional independence needed for monetary policy credibility with accountability required to protect democratic values. Central bank laws usually have price stability as the primary monetary policy objective but seldom require an explicit numerical inflation target. Governments are frequently involved in setting targets, but to ensure operational autonomy, legal provisions explicitly limit government influence in internal policy decision-making processes. Internal governance practices differ considerably with regard to the roles and inter-relationships between the policy, supervisory, and management boards of a central bank.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Inflation Targeting in Central Banks\u2019 Monetary Regimes: A Retrospective Overview",
+          "authors": [
+            "Sumy State University",
+            "Ohorilko"
+          ],
+          "year": 2023,
+          "doi": "10.32983/2222-4459-2023-6-6-11",
+          "url": "https://doi.org/10.32983/2222-4459-2023-6-6-11",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The article is aimed at defining the place of inflation targeting in the system of monetary regimes of central banks and outlining its main characteristics in the process of historical development. Financial stability, as the main mandate of central banks, is ensured within different monetary regimes that historically change along with general changes in the type of monetary system as such. Within each monetary regime, central banks are endowed with their own monetary-credit regulation instrumentarium. Inflation targeting, which is currently the relevant dominant type of monetary regime of central banks, is characterized by its own approach to ensuring financial stability and by an appropriate instrumentarium. The article analyzes the monetary regimes of central banks, features of inflation targeting as a regime of monetary policy of central banks and identifies the basis for modernization of the monetary policy framework as a succession of the crisis of 2007\u20132008. As result of the study, it is determined that inflation targeting is a monetary regime of central banks, which orients monetary-credit policy towards ensuring the long-term inflation rate within the ranges declared by central banks. Inflation targeting, together with the classical gold standard system, historically provides confidence in central banks\u2019 monetary policy and stable inflation expectations of economic actors. After the crisis of 2007\u20132008, the framework of monetary policy focused on inflation targeting has not changed significantly, refocusing the attention of monetary institutions on macroprudential supervision.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Do Inflation-Targeting Central Banks Implicitly Target the Price Level?",
+          "authors": [
+            "Ruge-Murcia"
+          ],
+          "year": 2010,
+          "doi": "10.2139/ssrn.1548062",
+          "url": "https://doi.org/10.2139/ssrn.1548062",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper reports graphical and statistical evidence that the inflation targeting regimes in Canada and the UK - but not in Australia, New Zealand, or Sweden - actually resemble price-level targeting. In particular, the price level closely tracks the path implied by the inflation target, and the time-series predictions of the \"bygones-are-bygones\" version of inflation targeting are rejected by the data in favor of those implied by price-level targeting. These results indicate heterogeneity in the actual application of inflation targeting across countries and, for Canada and the UK, imply that the characterization of inflation targeting as a policy where shocks are accommodated is at odds with the data. Moreover, up to extent that their current policies already resemble price-level targeting, the welfare gains of replacing inflation with (explicit) price-level targeting are likely to be small.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "MEMORANDUM ON CURRENCY AND CENTRAL BANKS 1913 - 1925 - VOLUMES I AND II",
+          "authors": [
+            "League of Nations"
+          ],
+          "year": 1926,
+          "doi": "",
+          "url": "https://archive.org/details/memorandumoncurr0001leag",
+          "metadataStatus": "verified",
+          "evidenceScope": "archival text excerpts",
+          "passage": "By the end of 1924 direct inflation of currency through the agency of central banks had ceased in nearly every country of the world. The wilder ecstasies of what in recent years has come to be known as hyper-inflation had com- pletely ceased. Of this progress towards cur- rency stability Table G (see pages 16 to 21) presents a record.\nBy the beginning of 1924, the extreme infla- tion rates, such as 90 per cent in Germany and 72 per cent in Poland, which represented not the interest payable on money so much as a generally inadequate anticipation of that money\u2019s probable depreciation during the period of the credit, had been replaced by stable value rates, in Germany of 10 per cent, in Poland of first 9 per cent and then 12 per cent. In all the countries of Central and Eastern Europe, however, the open-market rates were greatly in excess of those of the Central Banks. Thus, in Poland and Roumania they touched 5 per cent per month, in Austria, at the begin- ning of 1924, they ruled between 24 per cent and 30 per cent per annum, in the Kingdom of the Serbs, Croats and Slovenes about 30 per cent, in Bulgaria 30-40 per cent. Owing to the disorganisation of the money markets cau- sed by inflation, no exact quotations existed, and the price of credit varied, and varies, within very wide limits.\nvalue of these reserves represented in most cases a greater percentage of the other assets at the end than at the beginning ofthat period, in spite of the great inflation of the credit figures during and after the war. As a rule, the Central Banks, which show a comparatively low (not more than 40 per cent) ratio of gold to other assets, are using interest-bearing substitutes for gold to a greater extent than those showing a high or comparatively high ratio (cf. Table R above).",
+          "limitation": "This archival text is a later account or its relation to the requested period is unverified. Do not present it as a contemporary primary source.",
+          "issues": []
+        }
+      },
+      "contentHash": "2dfdf579bc69febdc5ff6c2b97687de94cc9541602a9c895dd4da8de9bbd7353",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b04-inflation-original.docx",
+    "sha256": "d3872dda6d6bd66e7c5deae32a29fd39a5becb7a96daaaf42b0df05d807f6964",
+    "bookmarks": 10,
+    "links": 4
+  }
+}

@@ -1,0 +1,103 @@
+{
+ "coherence-check": {
+  "tier": "capable",
+  "requests": 7,
+  "succeeded": 4,
+  "failed": 3,
+  "seconds": 26.7,
+  "models": {
+   "gemini-helium": 4
+  }
+ },
+ "entailment-check": {
+  "tier": "capable",
+  "requests": 16,
+  "succeeded": 3,
+  "failed": 13,
+  "seconds": 74.4,
+  "models": {
+   "gemini-helium": 3
+  }
+ },
+ "outline": {
+  "tier": "capable",
+  "requests": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "seconds": 4.2,
+  "models": {
+   "gemini-helium": 1
+  }
+ },
+ "planning": {
+  "tier": "capable",
+  "requests": 2,
+  "succeeded": 1,
+  "failed": 1,
+  "seconds": 12.6,
+  "models": {
+   "gemini-helium": 1
+  }
+ },
+ "repair": {
+  "tier": "capable",
+  "requests": 5,
+  "succeeded": 1,
+  "failed": 4,
+  "seconds": 15.7,
+  "models": {
+   "gemini-helium": 1
+  }
+ },
+ "research-plan": {
+  "tier": "light",
+  "requests": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "seconds": 0.8,
+  "models": {
+   "gemini-3.5-flash-lite": 1
+  }
+ },
+ "review": {
+  "tier": "capable",
+  "requests": 22,
+  "succeeded": 2,
+  "failed": 20,
+  "seconds": 217.1,
+  "models": {
+   "gemini-helium": 2
+  }
+ },
+ "source-screen": {
+  "tier": "capable",
+  "requests": 14,
+  "succeeded": 3,
+  "failed": 11,
+  "seconds": 270.2,
+  "models": {
+   "gemini-3.5-flash": 1,
+   "gemini-helium": 2
+  }
+ },
+ "technical-check": {
+  "tier": "capable",
+  "requests": 5,
+  "succeeded": 4,
+  "failed": 1,
+  "seconds": 14.6,
+  "models": {
+   "gemini-helium": 4
+  }
+ },
+ "writing": {
+  "tier": "capable",
+  "requests": 4,
+  "succeeded": 4,
+  "failed": 0,
+  "seconds": 25.3,
+  "models": {
+   "gemini-helium": 4
+  }
+ }
+}

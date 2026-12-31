@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\tmp\srit-v15\run.py", line 183, in <module>
+    original_verify(out, True, [case])
+  File "C:\agent\repos\Srit-attendance-\scripts\verify_assignment_pdfs.py", line 517, in verify
+    raise SystemExit("Verification failed for: " + ", ".join(failures))
+SystemExit: Verification failed for: tidal

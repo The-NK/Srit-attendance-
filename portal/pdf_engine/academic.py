@@ -138,7 +138,7 @@ def audit(topic, plan):
             raise ValueError(f"Review motor assumptions and scope. Missing {missing}")
 
 
-_EDGE_TYPES = ("power", "data", "feedback")
+_EDGE_TYPES = ("power", "data", "feedback", "load", "flow", "relation")
 _INT_STR_RE = re.compile(r"^[+-]?\d+$")
 
 
@@ -337,7 +337,7 @@ def graph(data):
         rev_type = directed_seen.get((dst, src))
         if rev_type is not None:
             # Antiparallel links are valid only when a feedback path returns against a forward power/data edge.
-            if not ({etype, rev_type} & {"feedback"} and {etype, rev_type} & {"power", "data"}):
+            if not ({etype, rev_type} & {"feedback"} and {etype, rev_type} & {"power", "data", "load", "flow", "relation"}):
                 raise ValueError(
                     f"Edge {idx}: overlapping reverse '{etype}' edge between '{src}' and '{dst}' "
                     f"(conflicts with '{dst}' -> '{src}' '{rev_type}')."
@@ -379,7 +379,7 @@ def graph(data):
         while q_fb and not closed:
             cur, has_fwd = q_fb.pop()
             for nxt, et in out_edges[cur]:
-                next_fwd = has_fwd or (et in ("power", "data"))
+                next_fwd = has_fwd or (et in ("power", "data", "load", "flow", "relation"))
                 if nxt == u and next_fwd:
                     closed = True
                     break

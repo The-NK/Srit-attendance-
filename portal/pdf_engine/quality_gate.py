@@ -24,16 +24,19 @@ from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 from typing import Any, Iterable, Optional
 
+# Longest reference line (citation, two spaces and URL) that fits the printable width.
+REFERENCE_WIDTH = 260
+
 # -----------------------------------------------------------------------------
 # Glyph handling (characters absent from bundled Liberation Serif / Sans TTFs)
 # -----------------------------------------------------------------------------
 GLYPH_MAP = str.maketrans(
     {
         "ᵢ": "i", "ⱼ": "j", "ₖ": "k", "ₙ": "n", "ₘ": "m", "ₓ": "x", "ₐ": "a", "ₑ": "e", "ₒ": "o",
-        "ᵣ": "r", "ₜ": "t", "ᵤ": "u", "ᵥ": "v",
+        "ᵣ": "r", "ₜ": "t", "ᵤ": "u", "ᵥ": "v", "ₕ": "h", "ₗ": "l", "ₚ": "p", "ₛ": "s", "ⁱ": "i",
         "₊": "+", "₋": "-", "₌": "=", "₍": "(", "₎": ")",
         "⁰": "0", "⁺": "+", "⁻": "-", "⁼": "=", "⁽": "(", "⁾": ")",
-        "∏": "Π", "∙": "·", "⋅": "·", "∗": "*", "⇒": "=>", "⇐": "<=",
+        "∏": "Π", "∙": "·", "⋅": "·", "∗": "*", "⇒": "=>", "⇐": "<=", "₹": "Rs. ",
         "↦": "→", "⟶": "→", "⟵": "←", "⟷": "↔", "⟹": "=>", "⟺": "<=>", "≅": "≈", "≃": "≈",
         "∀": "for all ", "∃": "exists ", "∄": "not exists ", "∅": "empty set",
         "∋": " contains ", "∌": " not contains ",
@@ -146,6 +149,19 @@ def strip_citations(s: str) -> str:
     return re.sub(rf"\s*{_CIT_GROUP}", "", s)
 
 
+LATEX_FRACTION = r"\\?frac\{([^{}]+)\}\{([^{}]+)\}"
+
+
+def latex_fraction(match: re.Match[str]) -> str:
+    """Write \\frac{A}{B} inline, grouping a compound numerator or denominator: 1/(1 + jωRC)."""
+
+    def group(part: str) -> str:
+        part = part.strip()
+        return part if re.fullmatch(r"[\w.\\]+(?:\^[\w.]+)?|\([^()]*\)", part) else f"({part})"
+
+    return f"({group(match[1])}/{group(match[2])})"
+
+
 def normalize_math_and_prose(
     text: Any,
     *,
@@ -163,7 +179,7 @@ def normalize_math_and_prose(
     s = re.sub(r"\\?max_\{([^}]+)\}", r"max(\1)", s)
     s = re.sub(r"\\?min_\{([^}]+)\}", r"min(\1)", s)
     s = re.sub(r"\\?int_\{([^}]+)\}\^\{([^}]+)\}", r"∫(\1 to \2)", s)
-    s = re.sub(r"\\?frac\{([^{}]+)\}\{([^{}]+)\}", r"(\1/\2)", s)
+    s = re.sub(LATEX_FRACTION, latex_fraction, s)
     s = re.sub(r"\\?sqrt\{([^{}]+)\}", r"√(\1)", s)
     s = re.sub(r"\\(?:text|mathrm|mathbf|mathit)\{([^{}]+)\}", r"\1", s)
     for name, rep in _BACKSLASH_TOKENS:
@@ -207,13 +223,41 @@ def normalize_math_and_prose(
             s,
         )
     s = re.sub(
-        r"\b(arg\s*max|arg\s*min|max|min)([ᵢⱼₖₙₘₓₐₑₒᵣₜᵤᵥ]+)",
+        r"\b(arg\s*max|arg\s*min|max|min)([ᵢⱼₖₙₘₓₐₑₒᵣₜᵤᵥₕₗₚₛ]+)",
         lambda m: f"{m.group(1)}({m.group(2).translate(GLYPH_MAP)})",
         s,
     )
     s = re.sub(r"\b(arg\s*max|arg\s*min|max|min)_([A-Za-z0-9']+)\b", r"\1(\2)", s)
     s = _SUPERSCRIPT_RUN.sub(_superscripts, s)
+    # The bundled fonts have no rupee sign; the space keeps the amount visible to the number checks.
+    s = re.sub(r"₹\s*", "Rs. ", s)
     s = s.translate(GLYPH_MAP)
+    if "://" not in s:
+        # Typeset common unit powers without changing code or URLs.
+        s = re.sub(
+            r"(?<![\w^])(mm|cm|km|m|s)\^([23])(?![\w.])",
+            lambda m: m[1] + {"2": "²", "3": "³"}[m[2]],
+            s,
+        )
+        if not equation:
+            greek = {
+                "alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "Delta": "Δ",
+                "epsilon": "ε", "theta": "θ", "lambda": "λ", "mu": "μ", "pi": "π",
+                "sigma": "σ", "omega": "ω",
+            }
+            names = "|".join(greek)
+            # Only mathematical contexts: preserve ordinary phrases such as "six sigma".
+            s = re.sub(
+                rf"(?<![\w-])({names})(?=\s*(?:=|≤|≥|<|>|\)))",
+                lambda m: greek[m[1]] if (
+                    not m.string[:m.start()].rstrip().lower().endswith(("six", "alpha", "beta"))
+                    and (
+                        m.string[m.end():].lstrip().startswith(("=", "≤", "≥", "<", ">"))
+                        or re.search(r"\(\s*$", m.string[:m.start()])
+                    )
+                ) else m[0],
+                s,
+            )
     if "://" not in s:
         s = s.replace("->", "→").replace("<-", "←")
 
@@ -293,6 +337,10 @@ def phrase_problem(text: Any, context: str = "entry") -> Optional[str]:
         return f'{context} ends with a dangling mark: "{s}"'
     if s.count("(") > s.count(")") or s.count("[") > s.count("]"):
         return f'{context} has an unclosed bracket: "{s}"'
+    tokens = s.split()
+    if len(tokens) >= 2 and re.fullmatch(r"[=×·*/+\-−^<>≤≥]", tokens[-2]):
+        # An operand after an operator ("Fs = m × a") is a variable, not an unfinished word.
+        return None
     last_raw = re.sub(r"[^A-Za-z0-9-]+", "", unicodedata.normalize("NFKC", _last_token(s)))
     last = last_raw.lower()
     word_count = len(s.split())
@@ -361,9 +409,12 @@ class _Skip(Exception):
     pass
 
 
-_RHS_RE = re.compile(r"(?:=|≈|~)\s*(?P<rhs>(?:[+\-−–]\s*)?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?P<tail>\s*[%°]?)")
+_RHS_RE = re.compile(
+    r"(?:=|≈|~)\s*(?P<rhs>(?:[+\-−–]\s*)?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][+-]?\d{1,3}(?!\w|\.\d))?)"
+    r"(?P<tail>\s*[%°]?)"
+)
 _OPS = "+-−–×*/÷^"
-_SAFE_FUNCS = {"sin", "cos", "tan", "arctan", "atan", "sqrt", "ln", "log10", "exp", "deg"}
+_SAFE_FUNCS = {"sin", "cos", "tan", "arctan", "atan", "sqrt", "ln", "log2", "log10", "exp", "deg"}
 
 
 def _safe_eval_decimal(expr: str) -> Optional[Decimal]:
@@ -414,7 +465,7 @@ def _to_py(expr: str) -> str:
     e = re.sub(r"(\d+(?:\.\d+)?)\s*°", r"deg(\1)", e)
     e = e.replace("π", "pi")
     e = re.sub(r"(?<=\d)\s*(?=(?:tan|cos|sin)\s*\()", "*", e)
-    e = re.sub(r"\b(sin|cos|tan|arctan|atan|sqrt|ln|log10|exp)\s+(?=[\d(])(deg\([^)]*\)|[\d.]+|\([^)]*\))", r"\1(\2)", e)
+    e = re.sub(r"\b(sin|cos|tan|arctan|atan|sqrt|ln|log2|log10|exp)\s+(?=[\d(])(deg\([^)]*\)|[\d.]+|\([^)]*\))", r"\1(\2)", e)
     return e
 
 
@@ -461,6 +512,8 @@ def _eval_node(node: ast.AST, *, deg_out: bool = False) -> float:
             return math.log(v)
         if name == "log10":
             return math.log10(v)
+        if name == "log2":
+            return math.log2(v)
         return math.exp(v)
     raise _Skip()
 
@@ -478,7 +531,7 @@ def evaluate_numeric_expression(expr: str, *, deg_out: bool = False) -> Optional
     return float(val) if math.isfinite(val) else None
 
 
-_LHS_START = re.compile(r"(?:[+\-−–]|\d|\(|π|sin\b|cos\b|tan\b|arctan\b|atan\b|sqrt\b|ln\b|log10\b|exp\b)")
+_LHS_START = re.compile(r"(?:[+\-−–]|\d|\(|π|sin\b|cos\b|tan\b|arctan\b|atan\b|sqrt\b|ln\b|log2\b|log10\b|exp\b)")
 _LHS_CHARS = re.compile(r"[0-9.,+\-−–×*/÷^()°π\sA-Za-z]+$")
 
 
@@ -499,7 +552,7 @@ def _candidate_lhs(before: str, *, deg_out: bool = False) -> Optional[tuple[str,
         if seg[start] in "+-−–" and re.search(r"(?:[0-9)π]|\b[A-Za-z])$", prev):
             continue
         cand = seg[start:].strip()
-        if not re.search(r"[+\-−–×*/÷^]|sin|cos|tan|arctan|atan|sqrt|ln|log10|exp", cand.lstrip("+-−– ")):
+        if not re.search(r"[+\-−–×*/÷^]|sin|cos|tan|arctan|atan|sqrt|ln|log2|log10|exp", cand.lstrip("+-−– ")):
             continue
         dec = _safe_eval_decimal(cand)
         if dec is not None:
@@ -588,8 +641,10 @@ def check_inline_arithmetic(text: Any) -> list[str]:
                 errors.append(f'Arithmetic mismatch: "{lhs.strip()} = {rhs_s}" (calculated {dec_val}).')
         elif flt_val is not None:
             stated = float(rhs_norm)
-            decimals = len(rhs_norm.split(".")[1]) if "." in rhs_norm else 0
-            if abs(flt_val - stated) > 0.5 * 10 ** (-decimals) * (1 + 1e-9) + 1e-12:
+            # The last printed digit sets the tolerance, including for 1.602e-19.
+            exponent = Decimal(rhs_norm).as_tuple().exponent
+            decimals = -exponent if isinstance(exponent, int) else 0
+            if abs(flt_val - stated) > 0.5 * 10 ** (-decimals) * (1 + 1e-9) + min(1e-12, abs(stated) * 1e-12):
                 exact_str = f"{flt_val:.{max(decimals, 2)}f}" if abs(flt_val) >= 1e-3 else f"{flt_val:.{max(decimals, 3) + 1}g}"
                 errors.append(f'Arithmetic mismatch: "{lhs.strip()} = {rhs_s}" (exact value is {exact_str}).')
     return errors
@@ -802,6 +857,12 @@ def _polish_fig(blk: tuple[Any, ...], kind: Optional[str]) -> tuple[Any, ...]:
     return ("fig", key, cap, payload)
 
 
+def opens_first_subsection(parent: Any, child: Any) -> bool:
+    """A numbered chapter heading may be followed directly by its own first subsection."""
+    number = re.match(r"\s*(\d+)\.\s+\S", str(parent))
+    return bool(number) and re.match(rf"\s*{number[1]}\.1\s+\S", str(child)) is not None
+
+
 def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
     """Final pre-render pass across the entire report plan (raises ValueError on any defect)."""
     arith: list[str] = []
@@ -844,7 +905,10 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
 
     new_body: list[Any] = []
     for name, chapter, blocks in plan.get("body", []):
-        if not blocks or blocks[-1][0] == "h" or any(a[0] == b[0] == "h" for a, b in zip(blocks, blocks[1:])):
+        if not blocks or blocks[-1][0] == "h" or any(
+            a[0] == b[0] == "h" and not opens_first_subsection(a[1], b[1])
+            for a, b in zip(blocks, blocks[1:])
+        ):
             raise ValueError(f"Empty section or orphaned heading in {name}.")
         out_blocks: list[Any] = []
         for blk in blocks:
@@ -919,7 +983,7 @@ def validate_and_polish_plan(kind: str, plan: dict[str, Any]) -> dict[str, Any]:
 
     if plan.get("refs"):
         plan["refs"] = [check_complete_phrase(check_clean(r, kind=kind), "reference") for r in plan["refs"]]
-        if any(len(r) > 260 for r in plan["refs"]):
+        if any(len(r) > REFERENCE_WIDTH for r in plan["refs"]):
             raise ValueError("A reference exceeds the printable width and would be cut off.")
 
     if arith:
@@ -1009,6 +1073,22 @@ def default_body_pages(
     return []
 
 
+_CODE_LATEX_RE = re.compile(r"_\{|\^\{|\\(?:frac|sqrt|sum|prod|times|theta|gamma)(?![A-Za-z])|\$\$")
+_CODE_TEMPLATE_SLOT_RE = re.compile(r"\{\{\s*[A-Za-z_][\w .-]{0,40}\}\}")
+_F_STRING_RE = re.compile(r"""\b[fF][rR]?(['"])(?:(?!\1).)*\1""")
+
+
+def code_markup_artifact(code: str, latex: bool = True) -> Optional[re.Match[str]]:
+    """Find LaTeX or template-slot residue in a code block.
+
+    Identifiers such as sum_sq, nested literals such as {"D": {}} and f-strings such as
+    f"{a}_{b}" or f"{{x}}" are ordinary code, so f-string literals are ignored and only
+    template slots, braced sub- or superscripts and LaTeX commands count.
+    """
+    code = _F_STRING_RE.sub("", str(code))
+    return (latex and _CODE_LATEX_RE.search(code)) or _CODE_TEMPLATE_SLOT_RE.search(code)
+
+
 _RAW_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("raw LaTeX / markup", re.compile(r"sum_|prod_|_\{|\^\{|\^\*|\\[A-Za-z]+|\$|\{\{|\}\}|\*\*|###|[{}]")),
     ("placeholder text", re.compile(r"verify edition|course textbook & verified|\[insert|\[placeholder|lorem ipsum|\bNaN\b|\bundefined\b|\[null\]|\(cid:", re.I)),
@@ -1082,8 +1162,10 @@ def _density_metrics(
     pypdfium2 fallback if PyMuPDF is unavailable. Reports vertical span / occupied bands — not
     true ink or page-area coverage — and must be paired with visual review.
     """
-    start = 60.0 if style == "modern" else 48.0
-    end = 778.0
+    from portal.pdf_engine.report import FRAME_BOTTOM, frame_top
+
+    start = frame_top(style)
+    end = FRAME_BOTTOM
     frame_h = end - start
     out: dict[int, dict[str, float]] = {}
     off_page_errors: list[str] = []
@@ -1344,11 +1426,48 @@ def _split_references(pg: dict[str, Any], kind: Optional[str]) -> tuple[str, lis
     return before, refs
 
 
-def _audit_references(pages: list[dict[str, Any]], kind: Optional[str], errors: list[str], warnings: list[str]) -> None:
+def mask_program_lists(text: str) -> str:
+    """Exclude numeric lists in assignments and function arguments from citation checks."""
+    def replace(match):
+        prefix = text[:match.start()]
+        if re.search(r"(?<![<>=!])=\s*$", prefix):
+            return " "
+        depth = 0
+        for i in range(len(prefix) - 1, max(-1, len(prefix) - 160), -1):
+            char = prefix[i]
+            if char == ")":
+                depth += 1
+            elif char == "(":
+                if depth:
+                    depth -= 1
+                else:
+                    if re.search(r"\b[A-Za-z_]\w*$", prefix[:i]) and re.search(r"[(,]\s*$", prefix):
+                        return " "
+                    break
+        return match.group(0)
+
+    return re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", replace, text)
+
+
+def _audit_references(
+    pages: list[dict[str, Any]], kind: Optional[str], errors: list[str], warnings: list[str],
+    code_by_page: Optional[dict[int, list[str]]] = None,
+) -> None:
     refs: list[tuple[int, str]] = []
     cited_text: list[str] = []
     for i, pg in enumerate(pages):
         before, page_refs = _split_references(pg, kind)
+        for code in (code_by_page or {}).get(i + 1, []):
+            normalized_code = _norm_ws(code)
+            if normalized_code and normalized_code in before:
+                before = before.replace(normalized_code, " ", 1)
+            else:
+                # Wrapped code may be extracted line by line.
+                for line in code.splitlines():
+                    line = _norm_ws(line)
+                    if len(line) >= 8 and re.search(r"=|\(|\)|\b(?:return|assert|print)\b", line):
+                        before = before.replace(line, " ", 1)
+        before = mask_program_lists(before)
         if page_refs:
             refs = page_refs
             cited_text.append(before)
@@ -1363,17 +1482,36 @@ def _audit_references(pages: list[dict[str, Any]], kind: Optional[str], errors: 
     if kind == "mini" and not 3 <= len(refs) <= 5:
         errors.append(f"A mini project needs 3 to 5 references; found {len(refs)}.")
     for num, cit in refs:
-        body = re.sub(r"\s*https?://\S+", "", cit).strip()
+        # PDF text extraction separates a long URL wherever the renderer wraps it.
+        # Remove only continuation fragments that belong to that URL.
+        body = re.sub(
+            r"\s*https?://\S+(?:\s+(?=\S*[/?=&_%#-]|\S*\.[A-Za-z]{2,})[A-Za-z0-9./?=&_%#~:+-]+)*",
+            "",
+            cit,
+        ).strip()
         problem = phrase_problem(body, "reference")
         if problem:
             errors.append(f"Reference [{num}]: {problem}")
         if re.search(r"verify edition|course textbook|placeholder", body, re.I):
             errors.append(f"Reference [{num}] is placeholder text.")
     cited: set[int] = set()
+    prose = "\n".join(cited_text)
     for chunk in cited_text:
         for grp in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", chunk):
             for n_ in re.findall(r"\d+", grp):
                 cited.add(int(n_))
+    for num, cit in refs:
+        if num in cited:
+            continue
+        named = re.match(r"\s*(.+?)\s*\((\d{4})\)", cit)
+        if not named:
+            continue
+        author = re.split(r",| and ", named.group(1), maxsplit=1)[0].strip()
+        surname = author.split()[-1] if author.split() else ""
+        if len(surname) >= 3 and re.search(
+            rf"\b{re.escape(surname)}\b.{{0,40}}{named.group(2)}", prose, re.I,
+        ):
+            cited.add(num)
     over = sorted(c for c in cited if c > len(refs))
     if over:
         errors.append(f"Citation(s) {over} have no matching reference (list ends at [{len(refs)}]).")
@@ -1403,7 +1541,21 @@ def _audit_duplicates(pages: list[dict[str, Any]], kind: Optional[str], errors: 
             titles.setdefault(key, i)
 
 
-def _audit_captions(pages: list[dict[str, Any]], errors: list[str]) -> None:
+def _audit_captions(
+    pages: list[dict[str, Any]], errors: list[str], plan: Optional[dict[str, Any]] = None,
+) -> None:
+    planned: dict[str, list[str]] = {}
+    if plan:
+        groups = [plan.get("abstract") or []] + [
+            blocks or [] for _, _, blocks in (plan.get("body") or [])
+        ]
+        number = 0
+        for blocks in groups:
+            for block in blocks:
+                if block and block[0] == "fig" and len(block) > 2:
+                    number += 1
+                    planned.setdefault(str(number), []).append(_norm_key(str(block[2])))
+
     for i, pg in enumerate(pages, 1):
         lines = sorted((r for r in pg["rects"] if r[4]), key=lambda r: (-round(r[3]), r[0]))
         for idx, (l, b, r, t, txt) in enumerate(lines):
@@ -1411,7 +1563,18 @@ def _audit_captions(pages: list[dict[str, Any]], errors: list[str]) -> None:
             if not m:
                 continue
             full, bottom, top = txt.strip(), b, t
+            expected_captions = []
+            if m.group(1) == "Figure":
+                figure_id = re.match(r"^Figure\s+(\d+)\.\s+", txt)
+                expected_captions = planned.get(figure_id.group(1), []) if figure_id else []
             for nl, nb, nr, nt, ntxt in lines[idx + 1: idx + 4]:
+                # The rendered caption ends where the complete planned caption ends.
+                # A following paragraph may be close to it in compact layouts.
+                if expected_captions:
+                    printed = re.sub(r"^Figure\s+\d+\.\s+", "", full)
+                    if _norm_key(printed) in expected_captions:
+                        break
+
                 if re.match(r"^(Figure|Table)\s+\d+\.", ntxt):
                     break
                 if m.group(1) == "Figure":
@@ -1701,30 +1864,30 @@ def audit_pdf_bytes(
             if codes:
                 planned_code_by_page[start_p + i_b] = codes
 
-    _CODE_BAD_RE = re.compile(r"sum_|prod_|_\{|\^\{|\\(?:frac|sqrt|sum|times|theta|gamma)\b|\$\$|\{\{|\}\}")
     words: dict[int, int] = {}
     for idx, pg in enumerate(pages, 1):
-        txt = re.sub(r"https?://\S+|\S+@\S+", "", _norm_ws(pg["text"]))
+        raw_ws = _norm_ws(pg["text"])
+        txt = _norm_ws(re.sub(r"https?://\S+|\S+@\S+", "", raw_ws))
         words[idx] = len(txt.split())
         code_snips = planned_code_by_page.get(idx, [])
         for code_snip in code_snips:
-            m_cb = _CODE_BAD_RE.search(code_snip)
+            m_cb = code_markup_artifact(code_snip)
             if m_cb:
                 errors.append(f'Page {idx} code block contains raw LaTeX / markup: "{code_snip[max(0, m_cb.start() - 15): m_cb.end() + 15]}".')
+        raw_no_code = raw_ws
+        for code_snip in code_snips:
+            raw_no_code = raw_no_code.replace(_norm_ws(code_snip), "")
+        txt_no_code = _norm_ws(re.sub(r"https?://\S+|\S+@\S+", "", raw_no_code)) if code_snips else txt
         for label, pat in _RAW_PATTERNS:
             if label == "snake_case artefact":
                 scanned = re.sub(
                     r"\b(?:CREATE TABLE|INSERT INTO|SELECT|PRAGMA|UPDATE|DELETE FROM|ALTER TABLE)\b[^;]*;",
                     "",
-                    txt,
+                    txt_no_code,
                     flags=re.I,
                 )
-                for code_snip in code_snips:
-                    scanned = scanned.replace(_norm_ws(code_snip), "")
             elif label in ("raw LaTeX / markup", "broken punctuation") and code_snips:
-                scanned = txt
-                for code_snip in code_snips:
-                    scanned = scanned.replace(_norm_ws(code_snip), "")
+                scanned = txt_no_code
             else:
                 scanned = txt
             m = pat.search(scanned)
@@ -1735,9 +1898,9 @@ def audit_pdf_bytes(
 
     _audit_glyphs(pages, errors)
     _audit_geometry(pages, errors)
-    _audit_captions(pages, errors)
+    _audit_captions(pages, errors, plan=plan)
     _audit_footers(pages, detected_kind, errors)
-    _audit_references(pages, detected_kind, errors, warnings)
+    _audit_references(pages, detected_kind, errors, warnings, planned_code_by_page)
     _audit_duplicates(pages, detected_kind, errors)
     if detected_kind == "mini":
         _audit_contents(pages, errors, warnings)

@@ -1,0 +1,155 @@
+{
+ "analysis-check": {
+  "tier": "capable",
+  "requests": 11,
+  "succeeded": 6,
+  "failed": 5,
+  "seconds": 104.6,
+  "models": {
+   "gemini-3.5-flash": 1,
+   "gemini-helium": 5
+  }
+ },
+ "classification": {
+  "tier": "light",
+  "requests": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "seconds": 0.8,
+  "models": {
+   "gemini-3.1-flash-lite": 1
+  }
+ },
+ "coherence-check": {
+  "tier": "capable",
+  "requests": 28,
+  "succeeded": 11,
+  "failed": 17,
+  "seconds": 149.8,
+  "models": {
+   "gemini-helium": 11
+  }
+ },
+ "entailment-check": {
+  "tier": "capable",
+  "requests": 11,
+  "succeeded": 7,
+  "failed": 4,
+  "seconds": 55.5,
+  "models": {
+   "gemini-helium": 7
+  }
+ },
+ "layout-repair": {
+  "tier": "capable",
+  "requests": 14,
+  "succeeded": 4,
+  "failed": 10,
+  "seconds": 51.5,
+  "models": {
+   "gemini-helium": 4
+  }
+ },
+ "outline": {
+  "tier": "capable",
+  "requests": 2,
+  "succeeded": 1,
+  "failed": 1,
+  "seconds": 9.6,
+  "models": {
+   "gemini-helium": 1
+  }
+ },
+ "page-balance": {
+  "tier": "capable",
+  "requests": 3,
+  "succeeded": 1,
+  "failed": 2,
+  "seconds": 4.6,
+  "models": {
+   "gemini-helium": 1
+  }
+ },
+ "planning": {
+  "tier": "capable",
+  "requests": 2,
+  "succeeded": 2,
+  "failed": 0,
+  "seconds": 41.1,
+  "models": {
+   "gemini-3.5-flash": 1,
+   "gemini-helium": 1
+  }
+ },
+ "repair": {
+  "tier": "capable",
+  "requests": 10,
+  "succeeded": 7,
+  "failed": 3,
+  "seconds": 57.2,
+  "models": {
+   "gemini-helium": 7
+  }
+ },
+ "research-plan": {
+  "tier": "light",
+  "requests": 2,
+  "succeeded": 1,
+  "failed": 1,
+  "seconds": 3.6,
+  "models": {
+   "gemini-3.1-flash-lite": 1
+  }
+ },
+ "review": {
+  "tier": "capable",
+  "requests": 16,
+  "succeeded": 5,
+  "failed": 11,
+  "seconds": 106.8,
+  "models": {
+   "gemini-helium": 5
+  }
+ },
+ "source-screen": {
+  "tier": "capable",
+  "requests": 4,
+  "succeeded": 2,
+  "failed": 2,
+  "seconds": 120.6,
+  "models": {
+   "gemini-3.5-flash": 1,
+   "gemini-helium": 1
+  }
+ },
+ "summary": {
+  "tier": "capable",
+  "requests": 4,
+  "succeeded": 1,
+  "failed": 3,
+  "seconds": 12.2,
+  "models": {
+   "gemini-helium": 1
+  }
+ },
+ "technical-check": {
+  "tier": "capable",
+  "requests": 8,
+  "succeeded": 6,
+  "failed": 2,
+  "seconds": 46.8,
+  "models": {
+   "gemini-helium": 6
+  }
+ },
+ "writing": {
+  "tier": "capable",
+  "requests": 8,
+  "succeeded": 3,
+  "failed": 5,
+  "seconds": 84.7,
+  "models": {
+   "gemini-helium": 3
+  }
+ }
+}

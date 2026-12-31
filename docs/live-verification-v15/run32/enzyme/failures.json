@@ -1,0 +1,3 @@
+{
+  "enzyme": "HTTP 503: {\"detail\": \"Independent academic review is incomplete. Your work is saved; retry to continue. s3.0: invalid claim basis Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"Independent academic review is incomplete. Your work is saved; retry to continue. s3.0: invalid claim basis\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"533d63287249\"}}"
+}

@@ -119,15 +119,35 @@ async def stage(key, fn, *args, **kwargs):
         return value
 
 
+_renderer = None
+
+
+def renderer_fingerprint():
+    """Digest of the PDF engine source, so saved renders are redrawn after any layout change."""
+    global _renderer
+    if _renderer is None:
+        sources = sorted(Path(__file__).parent.glob("*.py"))
+        _renderer = hashlib.sha256(b"".join(p.name.encode() + p.read_bytes() for p in sources)).hexdigest()[:16]
+    return _renderer
+
+
 def render(fn, d, plan, template):
     job = current.get()
     if job is None:
         return fn(d, plan, template=template)
-    key = "render_pdf:" + d["style"] + digest(plan)
+    key = "render_pdf:" + d["style"] + digest(plan) + ":" + renderer_fingerprint()
     value = job.get(key)
     if isinstance(value, bytes) and value.startswith(b"%PDF"):
         return value
-    return job.put(key, fn(d, plan, template=template))
+    rendered = fn(d, plan, template=template)
+    with job.lock:
+        # Renders from another engine revision can never be reused, and every save rewrites them.
+        suffix = ":" + renderer_fingerprint()
+        renders = [k for k in job.data if k.startswith("render_pdf:")]
+        live = [k for k in renders if k.endswith(suffix)]
+        for old in [k for k in renders if not k.endswith(suffix)] + live[:max(0, len(live) - 23)]:
+            job.data.pop(old, None)
+    return job.put(key, rendered)
 
 
 class Drawing:
@@ -175,9 +195,14 @@ def diagram(fn):
         job = current.get()
         if job is None:
             return fn(canvas, *args, **kwargs)
-        key = "diagrams[" + digest((args, kwargs)) + "]"
+        # Saved drawing commands are valid only for the engine revision that produced them.
+        suffix = "]:" + renderer_fingerprint()
+        key = "diagrams[" + digest((args, kwargs)) + suffix
         ops = job.get(key)
         if ops is None:
+            with job.lock:
+                for old in [k for k in job.data if k.startswith("diagrams[") and not k.endswith(suffix)]:
+                    job.data.pop(old, None)
             recorder = Drawing(canvas)
             fn(recorder, *args, **kwargs)
             ops = job.put(key, recorder.ops)

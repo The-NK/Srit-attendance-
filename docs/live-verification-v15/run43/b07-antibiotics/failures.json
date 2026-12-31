@@ -1,0 +1,3 @@
+{
+  "b07-antibiotics": "HTTP 503: {\"detail\": \"The generated report did not pass verification. Your completed research is saved. Quality check failed (modern): Page 6: sparse or imbalanced body (span 79.6%, bands 44.8%, internal gap 25 pt). Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"The generated report did not pass verification. Your completed research is saved. Quality check failed (modern): Page 6: sparse or imbalanced body (span 79.6%, bands 44.8%, internal gap 25 pt).\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"69492edc1a65\"}}"
+}

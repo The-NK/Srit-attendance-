@@ -1,0 +1,422 @@
+{
+  "b15-webster": {
+    "status": 200,
+    "seconds": 649.98,
+    "revision": {
+      "commit": "95c59c7fb91cb21761d9ed35cf388b274fc749bc",
+      "workingTreeDirty": false,
+      "workingTreeChangesSha256": null,
+      "started": "2026-12-29T05:59:03-0800"
+    },
+    "title": "Optimizing Signal Timing at a Four-Arm Junction: A Webster Method Analysis",
+    "pagination": {
+      "requestedPages": 8,
+      "exhibitPages": 0,
+      "totalPages": 8,
+      "policy": "The requested page count is the total length of the PDF."
+    },
+    "reviewStatus": "passed",
+    "reviewedSections": 11,
+    "totalSections": 11,
+    "findings": [],
+    "styles": {
+      "classic": {
+        "pdf": "b15-webster-classic.pdf",
+        "sha256": "6fb3aa345419ee44a0d715369a44f4ea886cfc1fe2f13c7c8e09d2a2ee3df339",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": 9.5,
+          "technical_depth": 9.5,
+          "research_and_references": 9.5
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 90,
+            "body": false,
+            "verticalFill": 99.09,
+            "bandCoverage": 41.0,
+            "vectorDrawings": 9,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 268,
+            "body": true,
+            "verticalFill": 93.25,
+            "bandCoverage": 68.22,
+            "vectorDrawings": 33,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 281,
+            "body": true,
+            "verticalFill": 92.27,
+            "bandCoverage": 69.15,
+            "vectorDrawings": 35,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 388,
+            "body": true,
+            "verticalFill": 90.25,
+            "bandCoverage": 67.4,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 439,
+            "body": true,
+            "verticalFill": 92.77,
+            "bandCoverage": 67.67,
+            "vectorDrawings": 25,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 372,
+            "body": true,
+            "verticalFill": 91.32,
+            "bandCoverage": 64.73,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 400,
+            "body": true,
+            "verticalFill": 93.09,
+            "bandCoverage": 73.07,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 109,
+            "body": false,
+            "verticalFill": 97.75,
+            "bandCoverage": 38.68,
+            "vectorDrawings": 30,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "b15-webster-classic.docx",
+          "sha256": "7025f245954c49782911f3dcef45e5c2c8ddb4fd6566a306095a3cba7b0c29a2",
+          "editableParagraphs": 73,
+          "editableTables": 6,
+          "reportParagraphs": 22,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "modern": {
+        "pdf": "b15-webster-modern.pdf",
+        "sha256": "aeca8db89ce1e7768a25cdba4a14ec2ae277f7bdf6c58618f4be648c88b34416",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": 9.5,
+          "technical_depth": 9.5,
+          "research_and_references": 9.5
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 72,
+            "body": false,
+            "verticalFill": 94.77,
+            "bandCoverage": 29.07,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 281,
+            "body": true,
+            "verticalFill": 92.41,
+            "bandCoverage": 70.06,
+            "vectorDrawings": 21,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 294,
+            "body": true,
+            "verticalFill": 91.14,
+            "bandCoverage": 71.0,
+            "vectorDrawings": 32,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 401,
+            "body": true,
+            "verticalFill": 92.65,
+            "bandCoverage": 72.98,
+            "vectorDrawings": 15,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 452,
+            "body": true,
+            "verticalFill": 90.73,
+            "bandCoverage": 69.5,
+            "vectorDrawings": 15,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 385,
+            "body": true,
+            "verticalFill": 91.98,
+            "bandCoverage": 70.26,
+            "vectorDrawings": 16,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 413,
+            "body": true,
+            "verticalFill": 93.78,
+            "bandCoverage": 74.99,
+            "vectorDrawings": 14,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 122,
+            "body": false,
+            "verticalFill": 96.23,
+            "bandCoverage": 39.86,
+            "vectorDrawings": 20,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "b15-webster-modern.docx",
+          "sha256": "dab62ca7daf2d0de7bbe070c13b398ec849e3abb7c6150f8ad57e36cca260402",
+          "editableParagraphs": 75,
+          "editableTables": 6,
+          "reportParagraphs": 22,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "original": {
+        "pdf": "b15-webster-original.pdf",
+        "sha256": "21322bb02471929616e3fcf85ce375e627d3f1231c4e4e3e9ec90f319c103280",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": 9.5,
+          "technical_depth": 9.5,
+          "research_and_references": 9.5
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 60,
+            "body": false,
+            "verticalFill": 85.73,
+            "bandCoverage": 24.77,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 268,
+            "body": true,
+            "verticalFill": 94.16,
+            "bandCoverage": 68.08,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 281,
+            "body": true,
+            "verticalFill": 92.72,
+            "bandCoverage": 69.01,
+            "vectorDrawings": 30,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 388,
+            "body": true,
+            "verticalFill": 88.91,
+            "bandCoverage": 67.26,
+            "vectorDrawings": 13,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 439,
+            "body": true,
+            "verticalFill": 91.43,
+            "bandCoverage": 67.53,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 372,
+            "body": true,
+            "verticalFill": 92.87,
+            "bandCoverage": 64.59,
+            "vectorDrawings": 14,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 400,
+            "body": true,
+            "verticalFill": 97.55,
+            "bandCoverage": 77.86,
+            "vectorDrawings": 12,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 109,
+            "body": false,
+            "verticalFill": 98.61,
+            "bandCoverage": 38.58,
+            "vectorDrawings": 24,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "b15-webster-original.docx",
+          "sha256": "abdd71b9f26f2e9006c0b9e952e7a17cb68b91cf1d3b97d62a8ded765c67d08f",
+          "editableParagraphs": 73,
+          "editableTables": 6,
+          "reportParagraphs": 22,
+          "paragraphsNotMatchedExactly": []
+        }
+      }
+    },
+    "currentChecks": {
+      "status": "completed",
+      "findings": []
+    }
+  }
+}

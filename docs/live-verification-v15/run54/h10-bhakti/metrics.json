@@ -1,0 +1,1268 @@
+{
+  "h10-bhakti-modern": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 92.3,
+      "3": 91.9,
+      "4": 90.8,
+      "5": 92.7,
+      "6": 88.0,
+      "7": 90.7,
+      "8": 89.7
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 32.13,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.34,
+        "band_coverage_pct": 73.82,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.93,
+        "band_coverage_pct": 69.04,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 90.83,
+        "band_coverage_pct": 53.2,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.69,
+        "band_coverage_pct": 66.57,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 87.96,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 51.53,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 89.69,
+        "band_coverage_pct": 50.14,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 3.06,
+        "band_coverage_pct": 3.06,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 36.7,
+        "largest_internal_gap_pt": 272.0
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "9 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.23,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 87.96,
+        "ordinary_body_avg_span_pct": 91.08,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section summarizes the report's scope and argumentative focus consistently with the objectives.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report investigates the medieval Bhakti movement as a pivotal socio-historical phenomenon that utilized vernacular devotional poetry to challenge established caste hierarchies and religious orthodoxy.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "Spanning the 12th to 17th centuries, this period marked a significant shift in religious expression, moving away from elite, exclusive Sanskrit traditions toward accessible regional languages.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "By empowering individuals through direct spiritual autonomy, Bhakti poets such as Kabir and Mirabai created a legacy that, while originally theistic, serves as a vital historical resource for contemporary India.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The overview provides context on the Bhakti movement's regional development. Claims are consistent with foundational knowledge of the period.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The Bhakti movement represents a multifaceted regional development that gained momentum across the Indian subcontinent, specifically between the 12th and 17th centuries.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "Poets like Narsinh Mehta and Gangasati are prominent examples within the Gujarati tradition, whose works demonstrate that the movement was fundamentally rooted in the daily socio-cultural realities of the common people.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.1",
+              "claim": "The Bhakti movement evolved from centralized Sanskrit religious frameworks toward vernacular regional expressions that democratized spiritual access and enabled cross-cultural global engagement.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objectives are clearly stated and align with the research question. Citations for Ramanujan were split incorrectly in text, corrected here as valid scope.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this seminar report is to delineate how medieval Bhakti poetry functioned as a socio-political critique by shifting religious discourse from elitist, Sanskrit-mediated institutions to accessible vernacular forms.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "Ramanujan have facilitated the global circulation of regional Indian literature, the seminar report addresses how these translations reflect the priorities of contemporary secularism.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The introduction accurately references the provided source material and contextualizes the Bhakti movement's shift toward vernacular expression.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The emergence of the Bhakti movement between the 12th and 17th centuries represented a pivotal departure from dominant religious orthodoxies in India, signaling a shift toward vernacular devotional expression as a site of social critique [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The research investigates how Bhakti saints from the 12th to 17th centuries challenged caste hierarchies, religious orthodoxy, and social exclusion through vernacular devotional expression"
+            },
+            {
+              "block": "4.1",
+              "claim": "Consequently, these literary expressions functioned as a localized form of egalitarian activism that prefigured, though did not equate to, the ideological components of modern secular discourse [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The analysis reveals that Bhakti poetry articulated a proto-secular vision emphasizing individual spiritual autonomy, social equality, and religious pluralism that prefigured elements of modern secular thought."
+            },
+            {
+              "block": "4.2",
+              "claim": "Stakeholders in modern discourse often interpret these poems through a rationalist lens that may inadvertently overlook the deep-seated, non-rationalist theistic foundations that gave the original verse its power [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the paper also critically examines tensions between Bhakti's theistic foundations and secular rationalism"
+            },
+            {
+              "block": "4.2",
+              "claim": "Therefore, this seminar report argues that while the legacy of Bhakti provides a valuable resource for addressing modern issues like communalism and social exclusion, it must be approached with a sensitivity that acknowledges the distinct historical contexts of these medieval expressions without reducing them to mere symbols for contemporary secular advocacy [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The translation of classics is particularly meaningful when a native language is translated into English."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear argument for the utility of Bhakti poetry as a source for understanding marginalized social groups, maintaining consistency with the report's objectives.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "historians gain access to the lived experiences of non-elite groups who were historically excluded from formal religious discourse",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The research investigates how Bhakti saints from the 12th to 17th centuries challenged caste hierarchies, religious orthodoxy, and social exclusion through vernacular devotional expression"
+            },
+            {
+              "block": "5.2",
+              "claim": "The work of scholars who translate these classics, such as A.K. Ramanujan, ensures that the nuanced arguments found within vernacular poetry are not lost to history.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A. K. Ramanujan has also made a strong flow of translation in the post-colonial literature and Bhakti has been one of these literatures."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the risks of anachronism and translation-induced bias, aligning well with the report's stated methodological limitations.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "The tendency of contemporary scholars to retroactively identify \"secularism\" in these poems risks stripping the works of their original ontological commitments",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the paper also critically examines tensions between Bhakti's theistic foundations and secular rationalism, arguing that the movement's legacy represents not a seamless precursor to secularism but rather a complex historical resource"
+            },
+            {
+              "block": "6.1",
+              "claim": "the transition from a regional vernacular to an international language often results in the loss of nuanced cultural layers and implicit theological subtexts",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The translation of classics is particularly meaningful when a native language is translated into English."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion effectively bridges the medieval historical analysis with contemporary applications as outlined in the seminar objectives.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "The contemporary application of medieval Bhakti poetry extends beyond literary appreciation, serving as a dynamic historical resource for addressing modern challenges such as communalism and the navigation of religious identity in public life",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The findings suggest that revisiting Bhakti literature offers valuable perspectives for addressing current challenges to Indian secularism, including communalism, caste discrimination, and debates over religious identity in public life."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "This synthesis addresses the research question by balancing the movement's theistic roots with its potential for social critique, acknowledging the methodological constraints identified in the report.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "poets utilized vernacular languages to democratize spiritual access, effectively challenging entrenched caste hierarchies and orthodoxy during the medieval period",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The research investigates how Bhakti saints from the 12th to 17th centuries challenged caste hierarchies, religious orthodoxy, and social exclusion through vernacular devotional expression"
+            },
+            {
+              "block": "7.3",
+              "claim": "Over-generalization remains a significant risk given the geographic and linguistic breadth of the Bhakti movement, which evolved distinct characteristics across different Indian regions",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This article explores the devotional poems of Narsinh Mehta that are important even in the 21st century."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "The Bhakti Movement's Legacy in Contemporary Indian Secularism: Revisiting Mediaeval Devotional Poetry as Social Critique",
+          "authors": [
+            "Kallolickal"
+          ],
+          "year": 2025,
+          "doi": "10.63090/ijashrs/3139.8944.0006",
+          "url": "https://doi.org/10.63090/ijashrs/3139.8944.0006",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper examines the enduring influence of the medieval Bhakti movement on contemporary Indian secularism through a critical analysis of devotional poetry as social critique. The research investigates how Bhakti saints from the 12th to 17th centuries challenged caste hierarchies, religious orthodoxy, and social exclusion through vernacular devotional expression, and how these challenges resonate within modern secular discourse in India. Employing a theoretical framework that integrates postcolonial theory, literary criticism, and political philosophy, this study analyzes representative works from prominent Bhakti poets including Kabir, Mirabai, Basavanna, and Tukaram. The analysis reveals that Bhakti poetry articulated a proto-secular vision emphasizing individual spiritual autonomy, social equality, and religious pluralism that prefigured elements of modern secular thought. However, the paper also critically examines tensions between Bhakti's theistic foundations and secular rationalism, arguing that the movement's legacy represents not a seamless precursor to secularism but rather a complex historical resource for negotiating religious diversity and social justice in contemporary India. The findings suggest that revisiting Bhakti literature offers valuable perspectives for addressing current challenges to Indian secularism, including communalism, caste discrimination, and debates over religious identity in public life.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "BHAKTI MOVEMENT IN INDIA AND CONTRIBUTIONS TO GUJARATI BHAKTI POETRY BY NARSINH MEHTA AND GANGASATI",
+          "authors": [
+            "Upadhyay",
+            "Nimavat"
+          ],
+          "year": 2020,
+          "doi": "10.37867/te120412",
+          "url": "https://doi.org/10.37867/te120412",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The devotional literature we find in India's regional languages is sometimes referred to as Bhakti's literature. Since the poets from Bhakti Panth are more social and cultural, they are more thinkers and more social than literary figures. The translation of classics is particularly meaningful when a native language is translated into English. The classics are introduced to the world. In contemporary Shri Aurobindo and Dilp Chitre did, what Hsuan-tsang did for Sanskrit scripts. A. K. Ramanujan has also made a strong flow of translation in the post-colonial literature and Bhakti has been one of these literatures. This article explores the devotional poems of Narsinh Mehta that are important even in the 21st century.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "6e7e78e909fad2a655e302dcef14bdb9e8844c442d1d8d4c47a02ea20b68159e",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h10-bhakti-modern.docx",
+    "sha256": "d0b730fc91966e0684c1c4ce7c33dedf61e699388187781448c3d84afce12cb1",
+    "bookmarks": 10,
+    "links": 2
+  },
+  "h10-bhakti-classic": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 93.5,
+      "3": 92.6,
+      "4": 90.2,
+      "5": 92.0,
+      "6": 87.4,
+      "7": 90.1,
+      "8": 89.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 43.19,
+        "largest_internal_gap_pt": 172.2
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.46,
+        "band_coverage_pct": 73.7,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.57,
+        "band_coverage_pct": 67.22,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 90.18,
+        "band_coverage_pct": 51.64,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.02,
+        "band_coverage_pct": 64.79,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 87.36,
+        "band_coverage_pct": 48.36,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.1,
+        "band_coverage_pct": 50.0,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 89.06,
+        "band_coverage_pct": 48.63,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.33,
+        "band_coverage_pct": 2.33,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 35.58,
+        "largest_internal_gap_pt": 287.3
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "9 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.23,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 87.36,
+        "ordinary_body_avg_span_pct": 90.95,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section summarizes the report's scope and argumentative focus consistently with the objectives.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report investigates the medieval Bhakti movement as a pivotal socio-historical phenomenon that utilized vernacular devotional poetry to challenge established caste hierarchies and religious orthodoxy.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "Spanning the 12th to 17th centuries, this period marked a significant shift in religious expression, moving away from elite, exclusive Sanskrit traditions toward accessible regional languages.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "By empowering individuals through direct spiritual autonomy, Bhakti poets such as Kabir and Mirabai created a legacy that, while originally theistic, serves as a vital historical resource for contemporary India.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The overview provides context on the Bhakti movement's regional development. Claims are consistent with foundational knowledge of the period.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The Bhakti movement represents a multifaceted regional development that gained momentum across the Indian subcontinent, specifically between the 12th and 17th centuries.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "Poets like Narsinh Mehta and Gangasati are prominent examples within the Gujarati tradition, whose works demonstrate that the movement was fundamentally rooted in the daily socio-cultural realities of the common people.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.1",
+              "claim": "The Bhakti movement evolved from centralized Sanskrit religious frameworks toward vernacular regional expressions that democratized spiritual access and enabled cross-cultural global engagement.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objectives are clearly stated and align with the research question. Citations for Ramanujan were split incorrectly in text, corrected here as valid scope.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this seminar report is to delineate how medieval Bhakti poetry functioned as a socio-political critique by shifting religious discourse from elitist, Sanskrit-mediated institutions to accessible vernacular forms.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "Ramanujan have facilitated the global circulation of regional Indian literature, the seminar report addresses how these translations reflect the priorities of contemporary secularism.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The introduction accurately references the provided source material and contextualizes the Bhakti movement's shift toward vernacular expression.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The emergence of the Bhakti movement between the 12th and 17th centuries represented a pivotal departure from dominant religious orthodoxies in India, signaling a shift toward vernacular devotional expression as a site of social critique [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The research investigates how Bhakti saints from the 12th to 17th centuries challenged caste hierarchies, religious orthodoxy, and social exclusion through vernacular devotional expression"
+            },
+            {
+              "block": "4.1",
+              "claim": "Consequently, these literary expressions functioned as a localized form of egalitarian activism that prefigured, though did not equate to, the ideological components of modern secular discourse [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The analysis reveals that Bhakti poetry articulated a proto-secular vision emphasizing individual spiritual autonomy, social equality, and religious pluralism that prefigured elements of modern secular thought."
+            },
+            {
+              "block": "4.2",
+              "claim": "Stakeholders in modern discourse often interpret these poems through a rationalist lens that may inadvertently overlook the deep-seated, non-rationalist theistic foundations that gave the original verse its power [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the paper also critically examines tensions between Bhakti's theistic foundations and secular rationalism"
+            },
+            {
+              "block": "4.2",
+              "claim": "Therefore, this seminar report argues that while the legacy of Bhakti provides a valuable resource for addressing modern issues like communalism and social exclusion, it must be approached with a sensitivity that acknowledges the distinct historical contexts of these medieval expressions without reducing them to mere symbols for contemporary secular advocacy [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The translation of classics is particularly meaningful when a native language is translated into English."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear argument for the utility of Bhakti poetry as a source for understanding marginalized social groups, maintaining consistency with the report's objectives.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "historians gain access to the lived experiences of non-elite groups who were historically excluded from formal religious discourse",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The research investigates how Bhakti saints from the 12th to 17th centuries challenged caste hierarchies, religious orthodoxy, and social exclusion through vernacular devotional expression"
+            },
+            {
+              "block": "5.2",
+              "claim": "The work of scholars who translate these classics, such as A.K. Ramanujan, ensures that the nuanced arguments found within vernacular poetry are not lost to history.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A. K. Ramanujan has also made a strong flow of translation in the post-colonial literature and Bhakti has been one of these literatures."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the risks of anachronism and translation-induced bias, aligning well with the report's stated methodological limitations.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "The tendency of contemporary scholars to retroactively identify \"secularism\" in these poems risks stripping the works of their original ontological commitments",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the paper also critically examines tensions between Bhakti's theistic foundations and secular rationalism, arguing that the movement's legacy represents not a seamless precursor to secularism but rather a complex historical resource"
+            },
+            {
+              "block": "6.1",
+              "claim": "the transition from a regional vernacular to an international language often results in the loss of nuanced cultural layers and implicit theological subtexts",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The translation of classics is particularly meaningful when a native language is translated into English."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion effectively bridges the medieval historical analysis with contemporary applications as outlined in the seminar objectives.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "The contemporary application of medieval Bhakti poetry extends beyond literary appreciation, serving as a dynamic historical resource for addressing modern challenges such as communalism and the navigation of religious identity in public life",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The findings suggest that revisiting Bhakti literature offers valuable perspectives for addressing current challenges to Indian secularism, including communalism, caste discrimination, and debates over religious identity in public life."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "This synthesis addresses the research question by balancing the movement's theistic roots with its potential for social critique, acknowledging the methodological constraints identified in the report.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "poets utilized vernacular languages to democratize spiritual access, effectively challenging entrenched caste hierarchies and orthodoxy during the medieval period",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The research investigates how Bhakti saints from the 12th to 17th centuries challenged caste hierarchies, religious orthodoxy, and social exclusion through vernacular devotional expression"
+            },
+            {
+              "block": "7.3",
+              "claim": "Over-generalization remains a significant risk given the geographic and linguistic breadth of the Bhakti movement, which evolved distinct characteristics across different Indian regions",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This article explores the devotional poems of Narsinh Mehta that are important even in the 21st century."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "The Bhakti Movement's Legacy in Contemporary Indian Secularism: Revisiting Mediaeval Devotional Poetry as Social Critique",
+          "authors": [
+            "Kallolickal"
+          ],
+          "year": 2025,
+          "doi": "10.63090/ijashrs/3139.8944.0006",
+          "url": "https://doi.org/10.63090/ijashrs/3139.8944.0006",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper examines the enduring influence of the medieval Bhakti movement on contemporary Indian secularism through a critical analysis of devotional poetry as social critique. The research investigates how Bhakti saints from the 12th to 17th centuries challenged caste hierarchies, religious orthodoxy, and social exclusion through vernacular devotional expression, and how these challenges resonate within modern secular discourse in India. Employing a theoretical framework that integrates postcolonial theory, literary criticism, and political philosophy, this study analyzes representative works from prominent Bhakti poets including Kabir, Mirabai, Basavanna, and Tukaram. The analysis reveals that Bhakti poetry articulated a proto-secular vision emphasizing individual spiritual autonomy, social equality, and religious pluralism that prefigured elements of modern secular thought. However, the paper also critically examines tensions between Bhakti's theistic foundations and secular rationalism, arguing that the movement's legacy represents not a seamless precursor to secularism but rather a complex historical resource for negotiating religious diversity and social justice in contemporary India. The findings suggest that revisiting Bhakti literature offers valuable perspectives for addressing current challenges to Indian secularism, including communalism, caste discrimination, and debates over religious identity in public life.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "BHAKTI MOVEMENT IN INDIA AND CONTRIBUTIONS TO GUJARATI BHAKTI POETRY BY NARSINH MEHTA AND GANGASATI",
+          "authors": [
+            "Upadhyay",
+            "Nimavat"
+          ],
+          "year": 2020,
+          "doi": "10.37867/te120412",
+          "url": "https://doi.org/10.37867/te120412",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The devotional literature we find in India's regional languages is sometimes referred to as Bhakti's literature. Since the poets from Bhakti Panth are more social and cultural, they are more thinkers and more social than literary figures. The translation of classics is particularly meaningful when a native language is translated into English. The classics are introduced to the world. In contemporary Shri Aurobindo and Dilp Chitre did, what Hsuan-tsang did for Sanskrit scripts. A. K. Ramanujan has also made a strong flow of translation in the post-colonial literature and Bhakti has been one of these literatures. This article explores the devotional poems of Narsinh Mehta that are important even in the 21st century.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "6e7e78e909fad2a655e302dcef14bdb9e8844c442d1d8d4c47a02ea20b68159e",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h10-bhakti-classic.docx",
+    "sha256": "9c1b9926b72f526efe5a7508e0e8b94450156c45ff08db4c3db9d4d0f454b7c4",
+    "bookmarks": 10,
+    "links": 2
+  },
+  "h10-bhakti-original": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 88.1,
+      "3": 92.4,
+      "4": 91.5,
+      "5": 90.7,
+      "6": 86.0,
+      "7": 88.8,
+      "8": 87.7
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 87.79,
+        "band_coverage_pct": 37.4,
+        "largest_internal_gap_pt": 140.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 88.06,
+        "band_coverage_pct": 71.37,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.36,
+        "band_coverage_pct": 67.08,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.5,
+        "band_coverage_pct": 51.51,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.68,
+        "band_coverage_pct": 64.66,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 86.02,
+        "band_coverage_pct": 48.22,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 88.76,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 87.73,
+        "band_coverage_pct": 48.49,
+        "largest_internal_gap_pt": 29.1
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.19,
+        "band_coverage_pct": 2.19,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 35.47,
+        "largest_internal_gap_pt": 303.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.4
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.4,
+          "status": "assessed",
+          "findings": [
+            "9 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.23,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 86.02,
+        "ordinary_body_avg_span_pct": 89.56,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section summarizes the report's scope and argumentative focus consistently with the objectives.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report investigates the medieval Bhakti movement as a pivotal socio-historical phenomenon that utilized vernacular devotional poetry to challenge established caste hierarchies and religious orthodoxy.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "Spanning the 12th to 17th centuries, this period marked a significant shift in religious expression, moving away from elite, exclusive Sanskrit traditions toward accessible regional languages.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "By empowering individuals through direct spiritual autonomy, Bhakti poets such as Kabir and Mirabai created a legacy that, while originally theistic, serves as a vital historical resource for contemporary India.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The overview provides context on the Bhakti movement's regional development. Claims are consistent with foundational knowledge of the period.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The Bhakti movement represents a multifaceted regional development that gained momentum across the Indian subcontinent, specifically between the 12th and 17th centuries.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "Poets like Narsinh Mehta and Gangasati are prominent examples within the Gujarati tradition, whose works demonstrate that the movement was fundamentally rooted in the daily socio-cultural realities of the common people.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.1",
+              "claim": "The Bhakti movement evolved from centralized Sanskrit religious frameworks toward vernacular regional expressions that democratized spiritual access and enabled cross-cultural global engagement.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objectives are clearly stated and align with the research question. Citations for Ramanujan were split incorrectly in text, corrected here as valid scope.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this seminar report is to delineate how medieval Bhakti poetry functioned as a socio-political critique by shifting religious discourse from elitist, Sanskrit-mediated institutions to accessible vernacular forms.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "Ramanujan have facilitated the global circulation of regional Indian literature, the seminar report addresses how these translations reflect the priorities of contemporary secularism.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The introduction accurately references the provided source material and contextualizes the Bhakti movement's shift toward vernacular expression.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The emergence of the Bhakti movement between the 12th and 17th centuries represented a pivotal departure from dominant religious orthodoxies in India, signaling a shift toward vernacular devotional expression as a site of social critique [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The research investigates how Bhakti saints from the 12th to 17th centuries challenged caste hierarchies, religious orthodoxy, and social exclusion through vernacular devotional expression"
+            },
+            {
+              "block": "4.1",
+              "claim": "Consequently, these literary expressions functioned as a localized form of egalitarian activism that prefigured, though did not equate to, the ideological components of modern secular discourse [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The analysis reveals that Bhakti poetry articulated a proto-secular vision emphasizing individual spiritual autonomy, social equality, and religious pluralism that prefigured elements of modern secular thought."
+            },
+            {
+              "block": "4.2",
+              "claim": "Stakeholders in modern discourse often interpret these poems through a rationalist lens that may inadvertently overlook the deep-seated, non-rationalist theistic foundations that gave the original verse its power [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the paper also critically examines tensions between Bhakti's theistic foundations and secular rationalism"
+            },
+            {
+              "block": "4.2",
+              "claim": "Therefore, this seminar report argues that while the legacy of Bhakti provides a valuable resource for addressing modern issues like communalism and social exclusion, it must be approached with a sensitivity that acknowledges the distinct historical contexts of these medieval expressions without reducing them to mere symbols for contemporary secular advocacy [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The translation of classics is particularly meaningful when a native language is translated into English."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear argument for the utility of Bhakti poetry as a source for understanding marginalized social groups, maintaining consistency with the report's objectives.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "historians gain access to the lived experiences of non-elite groups who were historically excluded from formal religious discourse",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The research investigates how Bhakti saints from the 12th to 17th centuries challenged caste hierarchies, religious orthodoxy, and social exclusion through vernacular devotional expression"
+            },
+            {
+              "block": "5.2",
+              "claim": "The work of scholars who translate these classics, such as A.K. Ramanujan, ensures that the nuanced arguments found within vernacular poetry are not lost to history.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A. K. Ramanujan has also made a strong flow of translation in the post-colonial literature and Bhakti has been one of these literatures."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the risks of anachronism and translation-induced bias, aligning well with the report's stated methodological limitations.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "The tendency of contemporary scholars to retroactively identify \"secularism\" in these poems risks stripping the works of their original ontological commitments",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the paper also critically examines tensions between Bhakti's theistic foundations and secular rationalism, arguing that the movement's legacy represents not a seamless precursor to secularism but rather a complex historical resource"
+            },
+            {
+              "block": "6.1",
+              "claim": "the transition from a regional vernacular to an international language often results in the loss of nuanced cultural layers and implicit theological subtexts",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The translation of classics is particularly meaningful when a native language is translated into English."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The conclusion effectively bridges the medieval historical analysis with contemporary applications as outlined in the seminar objectives.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "The contemporary application of medieval Bhakti poetry extends beyond literary appreciation, serving as a dynamic historical resource for addressing modern challenges such as communalism and the navigation of religious identity in public life",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The findings suggest that revisiting Bhakti literature offers valuable perspectives for addressing current challenges to Indian secularism, including communalism, caste discrimination, and debates over religious identity in public life."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "This synthesis addresses the research question by balancing the movement's theistic roots with its potential for social critique, acknowledging the methodological constraints identified in the report.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "poets utilized vernacular languages to democratize spiritual access, effectively challenging entrenched caste hierarchies and orthodoxy during the medieval period",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The research investigates how Bhakti saints from the 12th to 17th centuries challenged caste hierarchies, religious orthodoxy, and social exclusion through vernacular devotional expression"
+            },
+            {
+              "block": "7.3",
+              "claim": "Over-generalization remains a significant risk given the geographic and linguistic breadth of the Bhakti movement, which evolved distinct characteristics across different Indian regions",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This article explores the devotional poems of Narsinh Mehta that are important even in the 21st century."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "The Bhakti Movement's Legacy in Contemporary Indian Secularism: Revisiting Mediaeval Devotional Poetry as Social Critique",
+          "authors": [
+            "Kallolickal"
+          ],
+          "year": 2025,
+          "doi": "10.63090/ijashrs/3139.8944.0006",
+          "url": "https://doi.org/10.63090/ijashrs/3139.8944.0006",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper examines the enduring influence of the medieval Bhakti movement on contemporary Indian secularism through a critical analysis of devotional poetry as social critique. The research investigates how Bhakti saints from the 12th to 17th centuries challenged caste hierarchies, religious orthodoxy, and social exclusion through vernacular devotional expression, and how these challenges resonate within modern secular discourse in India. Employing a theoretical framework that integrates postcolonial theory, literary criticism, and political philosophy, this study analyzes representative works from prominent Bhakti poets including Kabir, Mirabai, Basavanna, and Tukaram. The analysis reveals that Bhakti poetry articulated a proto-secular vision emphasizing individual spiritual autonomy, social equality, and religious pluralism that prefigured elements of modern secular thought. However, the paper also critically examines tensions between Bhakti's theistic foundations and secular rationalism, arguing that the movement's legacy represents not a seamless precursor to secularism but rather a complex historical resource for negotiating religious diversity and social justice in contemporary India. The findings suggest that revisiting Bhakti literature offers valuable perspectives for addressing current challenges to Indian secularism, including communalism, caste discrimination, and debates over religious identity in public life.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "BHAKTI MOVEMENT IN INDIA AND CONTRIBUTIONS TO GUJARATI BHAKTI POETRY BY NARSINH MEHTA AND GANGASATI",
+          "authors": [
+            "Upadhyay",
+            "Nimavat"
+          ],
+          "year": 2020,
+          "doi": "10.37867/te120412",
+          "url": "https://doi.org/10.37867/te120412",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The devotional literature we find in India's regional languages is sometimes referred to as Bhakti's literature. Since the poets from Bhakti Panth are more social and cultural, they are more thinkers and more social than literary figures. The translation of classics is particularly meaningful when a native language is translated into English. The classics are introduced to the world. In contemporary Shri Aurobindo and Dilp Chitre did, what Hsuan-tsang did for Sanskrit scripts. A. K. Ramanujan has also made a strong flow of translation in the post-colonial literature and Bhakti has been one of these literatures. This article explores the devotional poems of Narsinh Mehta that are important even in the 21st century.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "6e7e78e909fad2a655e302dcef14bdb9e8844c442d1d8d4c47a02ea20b68159e",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "h10-bhakti-original.docx",
+    "sha256": "1ea472eb71b820da88db40080072d8624c46f1c6de5f6fe8c57928b7c0438ccc",
+    "bookmarks": 10,
+    "links": 2
+  }
+}

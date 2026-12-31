@@ -4,6 +4,7 @@ import hmac
 import os
 import re
 import secrets
+import sqlite3
 import time
 import uuid
 from dataclasses import dataclass
@@ -43,9 +44,18 @@ def _verify_token(token: Optional[str], expected_kind: str) -> Optional[str]:
     if not token:
         return None
     parts = token.split(".")
-    if len(parts) != 5:
+    if len(parts) == 5:
+        kind, subject_id, exp_str, nonce, sig = parts
+        version = 0
+    elif len(parts) == 6 and expected_kind == "usr":
+        kind, subject_id, exp_str, nonce, version_str, sig = parts
+        try:
+            version = int(version_str)
+        except ValueError:
+            return None
+    else:
         return None
-    kind, subject_id, exp_str, nonce, sig = parts
+    kind = parts[0]
     if kind != expected_kind:
         return None
     try:
@@ -54,9 +64,11 @@ def _verify_token(token: Optional[str], expected_kind: str) -> Optional[str]:
         return None
     if exp < int(time.time()):
         return None
-    payload = f"{kind}.{subject_id}.{exp_str}.{nonce}"
+    payload = ".".join(parts[:-1])
     expected_sig = hmac.new(_signing_secret(), payload.encode("utf-8"), hashlib.sha256).hexdigest()
-    if not hmac.compare_digest(expected_sig, sig):
+    if not hmac.compare_digest(expected_sig.encode("ascii"), sig.encode("utf-8")):
+        return None
+    if expected_kind == "usr" and version != _user_session_version(subject_id):
         return None
     return subject_id
 
@@ -107,7 +119,7 @@ def is_author(request: Request) -> bool:
         return False
     key = hmac.new(secret.encode("utf-8"), b"srit-author-cookie-v1", hashlib.sha256).digest()
     expected_sig = hmac.new(key, f"{exp_str}.{nonce}".encode("utf-8"), hashlib.sha256).hexdigest()
-    return hmac.compare_digest(expected_sig, provided_sig)
+    return hmac.compare_digest(expected_sig.encode("ascii"), provided_sig.encode("utf-8"))
 
 
 def require_author(request: Request) -> None:
@@ -126,12 +138,63 @@ class PortalActor:
     new_guest_cookie: Optional[str] = None
 
 
+def _session_hash(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
 def resolve_actor(request: Request, create_guest: bool = True) -> PortalActor:
+    actor = _resolve_actor(request, create_guest)
+    from portal.reliability import trace
+
+    current = trace.get()
+    if current is not None:
+        current.actor = actor
+    return actor
+
+
+def _expired_session(request: Request) -> None:
+    request.state.student_session_expired = True
+    if request.method not in ("GET", "HEAD", "OPTIONS") and request.url.path not in (
+        "/api/tools/auth/login", "/api/tools/auth/register", "/api/tools/auth/logout",
+    ):
+        from portal.reliability import FailureKind, ReliabilityError
+
+        raise ReliabilityError(
+            FailureKind.UNAUTHORIZED, "SESSION_EXPIRED",
+            "Your student session has ended.",
+            "Sign in again to continue with your saved work.", 401,
+        )
+
+
+def revoke_user_session(request: Request) -> None:
+    token = request.cookies.get(USER_COOKIE_NAME)
+    if not token or not _verify_token(token, "usr"):
+        return
+    expires = int(token.split(".")[2])
+    with db_session() as conn:
+        conn.execute("DELETE FROM revoked_student_sessions WHERE expires_at < ?", (int(time.time()),))
+        conn.execute(
+            "INSERT OR IGNORE INTO revoked_student_sessions(token_hash, expires_at) VALUES(?,?)",
+            (_session_hash(token), expires),
+        )
+
+
+def _resolve_actor(request: Request, create_guest: bool = True) -> PortalActor:
     """Resolve verified identity (signed-in user, Author, or isolated signed guest session).
     Roll numbers NEVER authenticate anyone."""
     author = is_author(request)
 
-    user_id = _verify_token(request.cookies.get(USER_COOKIE_NAME), "usr")
+    token = request.cookies.get(USER_COOKIE_NAME)
+    user_id = _verify_token(token, "usr")
+    if user_id and token:
+        with db_session() as conn:
+            revoked = conn.execute(
+                "SELECT 1 FROM revoked_student_sessions WHERE token_hash=?", (_session_hash(token),)
+            ).fetchone()
+        if revoked:
+            user_id = None
+    if token and not user_id:
+        _expired_session(request)
     if user_id:
         with db_session() as conn:
             row = conn.execute(
@@ -147,6 +210,9 @@ def resolve_actor(request: Request, create_guest: bool = True) -> PortalActor:
                 email=row["email"],
                 display_name=row["display_name"],
             )
+
+    if user_id:
+        _expired_session(request)
 
     guest_id = _verify_token(request.cookies.get(GUEST_COOKIE_NAME), "gst")
     if guest_id:
@@ -185,10 +251,22 @@ def attach_guest_cookie_if_needed(response: Response, request: Request, actor: P
         )
 
 
+def _user_session_version(user_id: str) -> int:
+    with db_session() as conn:
+        row = conn.execute("SELECT session_version FROM student_account_recovery WHERE user_id=?", (user_id,)).fetchone()
+    return int(row["session_version"]) if row else 0
+
+
 def set_user_cookie(response: Response, request: Request, user_id: str) -> None:
+    token = _sign_token("usr", user_id)
+    version = _user_session_version(user_id)
+    if version:
+        payload = token.rsplit(".", 1)[0] + f".{version}"
+        sig = hmac.new(_signing_secret(), payload.encode("utf-8"), hashlib.sha256).hexdigest()
+        token = f"{payload}.{sig}"
     response.set_cookie(
         key=USER_COOKIE_NAME,
-        value=_sign_token("usr", user_id),
+        value=token,
         max_age=SESSION_TTL,
         httponly=True,
         samesite="lax",
@@ -206,6 +284,9 @@ def clear_guest_cookie(response: Response, request: Request) -> None:
 
 
 def register_user(email: str, password: str, display_name: str) -> dict:
+    from portal.account_security import validate_credentials
+
+    validate_credentials(email, password)
     clean_email = email.strip().lower()
     if not EMAIL_RE.match(clean_email):
         raise HTTPException(status_code=400, detail="Please enter a valid email address.")
@@ -220,20 +301,29 @@ def register_user(email: str, password: str, display_name: str) -> dict:
         existing = conn.execute("SELECT id FROM users WHERE email = ?", (clean_email,)).fetchone()
         if existing:
             raise HTTPException(status_code=409, detail="An account with this email already exists.")
-        conn.execute(
-            "INSERT INTO users (id, email, display_name, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
-            (uid, clean_email, clean_name, pw_hash, now),
-        )
+        try:
+            conn.execute(
+                "INSERT INTO users (id, email, display_name, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
+                (uid, clean_email, clean_name, pw_hash, now),
+            )
+        except sqlite3.IntegrityError:
+            raise HTTPException(status_code=409, detail="An account with this email already exists.") from None
     return {"id": uid, "email": clean_email, "displayName": clean_name}
 
 
 def authenticate_user(email: str, password: str) -> dict:
+    from portal.account_security import check_limit, record_failure, reset_failures, validate_credentials
+
+    validate_credentials(email, password)
     clean_email = email.strip().lower()
+    check_limit("login", clean_email, 10)
     with db_session() as conn:
         row = conn.execute(
             "SELECT id, email, display_name, password_hash FROM users WHERE email = ?",
             (clean_email,),
         ).fetchone()
     if not row or not verify_password(password, row["password_hash"]):
+        record_failure("login", clean_email)
         raise HTTPException(status_code=401, detail="Invalid email or password.")
+    reset_failures("login", clean_email)
     return {"id": row["id"], "email": row["email"], "displayName": row["display_name"]}

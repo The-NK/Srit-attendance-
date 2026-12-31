@@ -1,0 +1,3 @@
+{
+  "h07-rc-beam": "HTTP 503: {\"detail\": \"The generated report did not pass verification. Your completed research is saved. Operation and Analysis: remove generated faculty details, signatures or approval statements. Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"The generated report did not pass verification. Your completed research is saved. Operation and Analysis: remove generated faculty details, signatures or approval statements.\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"43c318dc6350\"}}"
+}

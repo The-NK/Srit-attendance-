@@ -1,0 +1,2270 @@
+{
+  "b18-rcfilter-modern": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "8": 90.4,
+      "9": 94.5,
+      "10": 96.7,
+      "11": 94.3,
+      "12": 91.5
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 36.17,
+        "largest_internal_gap_pt": 131.6
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 74.43,
+        "band_coverage_pct": 46.91,
+        "largest_internal_gap_pt": 20.4
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 91.3,
+        "band_coverage_pct": 23.9,
+        "largest_internal_gap_pt": 176.2
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 21.33,
+        "largest_internal_gap_pt": 189.7
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 39.68,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 88.4,
+        "band_coverage_pct": 53.76,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 88.31,
+        "band_coverage_pct": 64.93,
+        "largest_internal_gap_pt": 24.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 90.39,
+        "band_coverage_pct": 54.8,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 94.48,
+        "band_coverage_pct": 71.98,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 96.68,
+        "band_coverage_pct": 74.21,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 94.28,
+        "band_coverage_pct": 70.06,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 91.53,
+        "band_coverage_pct": 60.38,
+        "largest_internal_gap_pt": 23.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.3,
+        "research_and_references": 9.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 12, Conclusion: These effects are mentioned but not quantified in the analysis; ensure they remain qualified as general design considerations."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 13 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 12, Conclusion: These effects are mentioned but not quantified in the analysis; ensure they remain qualified as general design considerations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.2,
+          "status": "assessed",
+          "findings": [
+            "4 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.33,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 90.39,
+        "ordinary_body_avg_span_pct": 93.96,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 25.1,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [
+        {
+          "sectionId": "s5.0",
+          "page": 12,
+          "section": "Conclusion",
+          "block": "5.1",
+          "category": "technical detail",
+          "severity": "minor",
+          "message": "These effects are mentioned but not quantified in the analysis; ensure they remain qualified as general design considerations.",
+          "evidence": "Designers must therefore account for the dielectric absorption of capacitors and the thermal coefficient of resistors"
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.9",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This paragraph repeats material from 4.1 Operation of the Model. Replace it with distinct analysis that answers this section's heading.",
+              "evidence": "The resulting time constant \u03c4 is 0.001 s, leading to a cut-off frequency of 159.15 Hz, an amplitude ratio of 0.15718, and an attenuation of -16.072 dB [1, 2, 3]."
+            },
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.8",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Sources 1, 2, and 3 do not contain these specific design values; R=10k and C=100nF are user-supplied illustrative parameters, not results from these papers.",
+              "evidence": "resistance R equals 10000 \u03a9 and capacitance C equals 1e-07 F driven at 1000 Hz [1, 2, 3]"
+            },
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.9",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "The calculated attenuation is specific to the illustrative parameters and is not a finding supported by the cited literature.",
+              "evidence": "attenuation of -16.072 dB [1, 2, 3]"
+            },
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.8",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Educational assumptions apply for this illustrative design choice where resistance R equals 10000 \u03a9 and capacitance C equals 1e-07 F driven at 1000 Hz [1, 2, 3]."
+            },
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.9",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The resulting time constant \u03c4 is 0.001 s, leading to a cut-off frequency of 159.15 Hz, an amplitude ratio of 0.15718, and an attenuation of -16.072 dB [1, 2, 3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Source 1 discusses phase tracking for localization and Source 2 discusses CMOS active filters; neither explicitly discusses the destabilization of feedback systems by RC phase lag.",
+              "evidence": "excessive phase lag can destabilize feedback systems if uncompensated [1, 2]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "the inherent phase shift introduced by the reactive component requires careful consideration, as excessive phase lag can destabilize feedback systems if uncompensated [1, 2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract provides a comprehensive and technically accurate summary of the report's design objectives, methodology, and quantitative findings, correctly aligning with the student's notes and the calculated results.",
+          "claims": [
+            {
+              "block": "0.1",
+              "claim": "This mini project investigates the analytical design of a passive resistor-capacitor low-pass filter to condition transducer signals prior to digitization.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "The governing circuit architecture utilizes a series resistor and a shunt capacitor configured as a frequency-dependent voltage divider.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "With a resistance of 10000 \u03a9 and a capacitance of 1e-7 F, the design establishes a characteristic time constant of 0.001 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "The resulting cut-off frequency is 159.15 Hz, yielding an illustrative attenuation level of -16.072 dB for interfering noise signals located at 1000 Hz.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.3",
+              "claim": "While passive RC networks offer exceptional simplicity and cost-effectiveness, their performance is bounded by component tolerances and output loading effects.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Time Constant | Product of R and C | Determines system response time",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Cut-off Frequency | Inverse of 2\u03c0\u03c4 | Defines the passband boundary",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Clearly introduces the problem and the basic hardware structure.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Passive RC low-pass filters provide a compact, reliable front-end conditioning method to attenuate unwanted spectral components before digitization.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Accurately describes the electrical behavior of the RC voltage divider.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "As signal frequency rises, the capacitive reactance decreases, shunting higher-frequency alternating current components to ground while letting direct current pass.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Identifies the physical components and selection criteria correctly.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Selection prioritizes thermal stability, low voltage coefficients, and tight capacitance tolerances to maintain predictable cut-off frequencies.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Successfully links the application to the provided source on motor drives.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Hall-effect sensor interfaces in motor drives employ these filters to prevent false commutations and control instabilities.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "hall-effect sensor signals are often degraded by high-frequency switching noise from the inverter, which can cause false commutations and control errors."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Relates the engineering task to broader infrastructure goals as required.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "Deploying robust analog conditioning directly supports Sustainable Development Goal 9 by fostering resilient industrial infrastructure.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Synthesizes literature findings from provided abstracts correctly.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Park et al. examine single-precision output low-pass filters within an input-referenced lock-in amplifier sensor interface",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the in-phase mixer recovers amplitude through a single-precision output low-pass filter."
+            },
+            {
+              "block": "2.1",
+              "claim": "Second-order active filters implemented in CMOS technology offer high frequency ranges for low-frequency signal processing",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "focuses on frequency range measurement at cut off frequency of Hz of second order low pass filter with designed using CMOS technology"
+            },
+            {
+              "block": "2.1",
+              "claim": "Anwar et al. demonstrate hardware-based hall signal conditioning using passive RC networks to reject inverter-induced switching noise",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "proposes a hardware-based hall signal conditioning method that integrates RC low-pass filters... to attenuate inverter-induced noise"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Justifies the study using identified real-world interference problems.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Hardware-level low-pass filtering is essential to suppress switching noise prior to analog-to-digital conversion, thereby preventing false triggering",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "hall-effect sensor signals are often degraded by high-frequency switching noise from the inverter, which can cause false commutations and control errors."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Provides a logical trade-off analysis between topology types.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Active filter designs provide voltage gain and sharp rolloffs but require active components, power supplies, and silicon area",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This second order active low pass filter provides high amplification at the output... implemented and simulated on 180nm Cadence tool"
+            },
+            {
+              "block": "2.6",
+              "claim": "passive RC filters offer inherent simplicity, zero quiescent power consumption, and high reliability in harsh environments",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "unlike existing approaches that rely primarily on algorithmic noise rejection or digital filtering, the proposed solution offers a compact, low-latency hardware implementation"
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Connects phase management needs to the cited integrated solution.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Integrated lock-in demodulation schemes compensate for phase lag introduced by intermediate limiter stages to preserve signal integrity",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "input-derived phase-tracking demodulation that relaxes comparator speed by correcting its lag after reference generation."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Accurately defines the transfer function and structural topology of a first-order RC low-pass filter.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The passive RC low-pass filter functions as a linear time-invariant system governed by first-order differential equations.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "H(j\u03c9) = (1/(1 + j\u03c9 RC))",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies the functional roles of the series resistor and shunt capacitor in noise suppression.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The circuit utilizes a series resistor for current-limiting impedance and a shunt capacitor for frequency-dependent storage.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "Describes the impedance-based shunting mechanism accurately.",
+          "claims": [
+            {
+              "block": "3.7",
+              "claim": "As frequency rises, capacitive reactance drops, shunting high-frequency currents from the output and reducing signal amplitude.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "The procedure and example calculations are mathematically sound and consistent with user-supplied values.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "10000 ohms and 1e-7 farads yield a 0.001 second time constant and a 159.15 Hz cut-off.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "Appropriately notes loading constraints and verifies attenuation results.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "Verification shows attenuation at 1 kHz reaches -16.072 dB, confirming effective noise rejection for sensor conditioning.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "The section accurately applies the specified parameters to the analytical model.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "Educational assumptions apply for this illustrative design choice where resistance R equals 10000 ohms and capacitance C equals 100 nanofarads, driven at a test frequency of 1000 Hz.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "4.9",
+              "claim": "The calculation shows that at 1000 Hz, the signal is significantly reduced compared to the low-frequency response, effectively suppressing high-frequency interference.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Conclusions are well-supported by the calculations and the cited literature.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The theoretical derivations confirm that circuit behavior is governed by component values, ensuring predictable filtering for industrial applications [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study proposes a hardware-based hall signal conditioning method that integrates RC low-pass filters... to attenuate inverter-induced noise"
+            },
+            {
+              "block": "5.2",
+              "claim": "In the illustrative worked result, the filter achieved an attenuation of -16.072 dB at 1000 Hz, demonstrating the effectiveness of the design for front-end analog interfaces.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Future studies could explore active filter topologies to provide gain and sharper roll-off characteristics while maintaining the signal integrity established by this fundamental passive design approach.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "technical detail",
+              "severity": "minor",
+              "message": "These effects are mentioned but not quantified in the analysis; ensure they remain qualified as general design considerations.",
+              "evidence": "Designers must therefore account for the dielectric absorption of capacitors and the thermal coefficient of resistors"
+            }
+          ]
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "This section provides an accurate quantitative analysis of the RC filter using the provided parameters. Calculations are correct and consistent with the student's notes.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The filter operates by offering high impedance at low frequencies, allowing direct current and baseband sensor signals to pass while shunting high-frequency noise components to ground.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "This frequency-domain behavior relies entirely on the continuous charging and discharging cycles of the capacitor through the series resistor under sinusoidal excitation.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Inputs: resistance R = 10000 \u03a9; capacitance C = 1e-07 F; signal frequency f = 1000 Hz.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Cut-off frequency: fc = 1 / (2 \u00d7 3.1415926535 \u00d7 tau) = 1 / (2 \u00d7 3.1415926535 \u00d7 0.001) = 159.15 Hz.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Attenuation in dB: A = 20 \u00d7 log10(H) = 20 \u00d7 log10(0.15718) = -16.072 dB.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "cut-off frequency | fc = 1 / (2 \u00d7 3.1415926535 \u00d7 tau) | 159.15 Hz",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "The section accurately describes the first-order sensitivity of the RC network's time constant to its constituent component values.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "Performance sensitivity analysis reveals that component tolerance variations directly shift the cut-off frequency and high-frequency attenuation performance.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.12",
+              "claim": "If resistor or capacitor values deviate by ten percent, the corresponding time constant shifts proportionally, altering the exact phase lag and attenuation at the target frequency.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.13": {
+          "verdict": "pass",
+          "assessment": "The section correctly contrasts the benefits of passive RC filters with their inherent physical and electrical limitations.",
+          "claims": [
+            {
+              "block": "4.14",
+              "claim": "This passive filtering approach offers exceptional circuit simplicity, zero dc power consumption, and high reliability for harsh industrial sensor environments.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.15",
+              "claim": "However, limitations include fixed insertion loss, susceptibility to output loading effects, and the absence of steep roll-off characteristics typical of higher-order active filter topologies.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "A Low-Power Lock-In Amplifier-Based Electromagnetic Sensor Interface IC with Input-Derived Phase-Tracking Demodulation for 3D Localization",
+          "authors": [
+            "Park",
+            "Je",
+            "Jung"
+          ],
+          "year": 2026,
+          "doi": "10.3390/s26237554",
+          "url": "https://doi.org/10.3390/s26237554",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Three-dimensional (3D) electromagnetic (EM) localization requires a compact receiver that resolves weak coil signals within a limited power budget. In an input-referenced lock-in amplifier, a fast comparator suppresses reference delay but consumes power, whereas a low-current limiter introduces amplitude- and load-dependent phase error. This paper presents input-derived phase-tracking demodulation that relaxes comparator speed by correcting its lag after reference generation. The received carrier supplies the reference frequency; fixed quadrature conditioning, inversion and adjustable delays align a deliberately slow limiter output with the amplified measurement signal modulo one carrier period. A quadrature mixer closes the phase-control loop, while the in-phase mixer recovers amplitude through a single-precision output low-pass filter. This arrangement compensates both limiter lag and gain-path phase changes without a shared transmitter clock or a frequency-tuned receiver oscillator. Intermediate limiter stages also provide signal-strength information for adaptive gain. The proposed interface integrated circuit (IC) is implemented in a 0.18-\u00b5m CMOS process with a supply voltage of 1.8 V. Post-layout simulation over a peak differential input range of 30 \u00b5V\u201330 mV yields a maximum sampled phase error of 2.504\u00b0, corresponding to 0.0955% phase-only amplitude loss. The simulated power of one receive channel is 338.5 \u00b5W, and its active area is 0.479 mm2.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Second Order Low Pass RC Active Filter for Low Frequency Signal Processing",
+          "authors": [],
+          "year": 2020,
+          "doi": "10.35291/2454-9150.2020.0467",
+          "url": "https://doi.org/10.35291/2454-9150.2020.0467",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The different parameters define the characteristics of filter for various applications like: Biomedical applications, Defense communication systems, Wireless Communication systems etc. The mostly measured parameters for filter designing are frequency range, cut off frequency, gain, power consumption, and noise. In this paper, our work focuses on frequency range measurement at cut off frequency of Hz of second order low pass filter with designed using CMOS technology for IC fabrication. The proposed circuit gives the high frequency range at low frequency (100Hz \u2013 10MHz) with 1mV 50Hz low power supply using complementary compound pair on the value of R=1K and C=10pH. This second order active low pass filter provides high amplification at the output with 4.861V. It is implemented and simulated on 180nm Cadence tool in terms of wide frequency range or band at cut off frequency of Hz to MHz.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Robust hall sensor signal conditioning for BLDC motor control using RC filters and optocoupler isolation",
+          "authors": [
+            "Anwar",
+            "Abdessamad",
+            "Hassan",
+            "Abdellah",
+            "Marouane",
+            "Yassine"
+          ],
+          "year": 2026,
+          "doi": "10.11591/ijape.v15.i1.pp373-382",
+          "url": "https://doi.org/10.11591/ijape.v15.i1.pp373-382",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Brushless DC (BLDC) motors require accurate rotor position feedback to guarantee reliable electronic commutation. However, hall-effect sensor signals are often degraded by high-frequency switching noise from the inverter, which can cause false commutations and control errors. Moreover, a direct connection to control hardware may introduce ground loops and jeopardize sensitive electronics. This study proposes a hardware-based hall signal conditioning method that integrates RC low-pass filters, designed with a 1.59 kHz cutoff frequency, to attenuate inverter-induced noise, and 4N35 optocouplers to provide galvanic isolation. Unlike existing approaches that rely primarily on algorithmic noise rejection or digital filtering, the proposed solution offers a compact, low-latency hardware implementation suitable for real-time embedded control. Experimental validation using a dSPACE DS1104 board shows a 14.7 dB improvement in signal-to-noise ratio (SNR) and a 36% reduction in timing jitter, ensuring clean and isolated hall signals for stable six-step commutation. These improvements directly translate into smoother torque production, enhanced speed stability, and increased protection of control electronics, making the method applicable to both research and industrial BLDC motor systems operating in noisy environments.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "e176a8e0c4b59c7563a3c1ede3178171cf1e08dbddd29fef62d664fbe82fa5c0",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b18-rcfilter-modern.docx",
+    "sha256": "8ba3506f9f14e89084417081744c93742f50465460b95175fec0b9578c75a937",
+    "bookmarks": 12,
+    "links": 36
+  },
+  "b18-rcfilter-classic": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "8": 91.4,
+      "9": 91.1,
+      "10": 95.8,
+      "11": 97.0,
+      "12": 90.9
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 96.11,
+        "band_coverage_pct": 40.85,
+        "largest_internal_gap_pt": 166.2
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 82.02,
+        "band_coverage_pct": 49.38,
+        "largest_internal_gap_pt": 33.3
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 92.84,
+        "band_coverage_pct": 23.15,
+        "largest_internal_gap_pt": 175.4
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 92.29,
+        "band_coverage_pct": 20.63,
+        "largest_internal_gap_pt": 189.7
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.4,
+        "band_coverage_pct": 38.51,
+        "largest_internal_gap_pt": 121.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 87.79,
+        "band_coverage_pct": 52.19,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 89.9,
+        "band_coverage_pct": 65.23,
+        "largest_internal_gap_pt": 38.9
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.44,
+        "band_coverage_pct": 51.99,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 91.14,
+        "band_coverage_pct": 68.88,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 95.82,
+        "band_coverage_pct": 69.29,
+        "largest_internal_gap_pt": 35.5
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 97.01,
+        "band_coverage_pct": 71.99,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 90.89,
+        "band_coverage_pct": 58.9,
+        "largest_internal_gap_pt": 34.7
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.3,
+        "research_and_references": 9.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 12, Conclusion: These effects are mentioned but not quantified in the analysis; ensure they remain qualified as general design considerations."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 13 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 12, Conclusion: These effects are mentioned but not quantified in the analysis; ensure they remain qualified as general design considerations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.2,
+          "status": "assessed",
+          "findings": [
+            "4 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.33,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 91.14,
+        "ordinary_body_avg_span_pct": 93.85,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 36.3,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [
+        {
+          "sectionId": "s5.0",
+          "page": 12,
+          "section": "Conclusion",
+          "block": "5.1",
+          "category": "technical detail",
+          "severity": "minor",
+          "message": "These effects are mentioned but not quantified in the analysis; ensure they remain qualified as general design considerations.",
+          "evidence": "Designers must therefore account for the dielectric absorption of capacitors and the thermal coefficient of resistors"
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.9",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This paragraph repeats material from 4.1 Operation of the Model. Replace it with distinct analysis that answers this section's heading.",
+              "evidence": "The resulting time constant \u03c4 is 0.001 s, leading to a cut-off frequency of 159.15 Hz, an amplitude ratio of 0.15718, and an attenuation of -16.072 dB [1, 2, 3]."
+            },
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.8",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Sources 1, 2, and 3 do not contain these specific design values; R=10k and C=100nF are user-supplied illustrative parameters, not results from these papers.",
+              "evidence": "resistance R equals 10000 \u03a9 and capacitance C equals 1e-07 F driven at 1000 Hz [1, 2, 3]"
+            },
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.9",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "The calculated attenuation is specific to the illustrative parameters and is not a finding supported by the cited literature.",
+              "evidence": "attenuation of -16.072 dB [1, 2, 3]"
+            },
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.8",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Educational assumptions apply for this illustrative design choice where resistance R equals 10000 \u03a9 and capacitance C equals 1e-07 F driven at 1000 Hz [1, 2, 3]."
+            },
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.9",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The resulting time constant \u03c4 is 0.001 s, leading to a cut-off frequency of 159.15 Hz, an amplitude ratio of 0.15718, and an attenuation of -16.072 dB [1, 2, 3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Source 1 discusses phase tracking for localization and Source 2 discusses CMOS active filters; neither explicitly discusses the destabilization of feedback systems by RC phase lag.",
+              "evidence": "excessive phase lag can destabilize feedback systems if uncompensated [1, 2]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "the inherent phase shift introduced by the reactive component requires careful consideration, as excessive phase lag can destabilize feedback systems if uncompensated [1, 2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract provides a comprehensive and technically accurate summary of the report's design objectives, methodology, and quantitative findings, correctly aligning with the student's notes and the calculated results.",
+          "claims": [
+            {
+              "block": "0.1",
+              "claim": "This mini project investigates the analytical design of a passive resistor-capacitor low-pass filter to condition transducer signals prior to digitization.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "The governing circuit architecture utilizes a series resistor and a shunt capacitor configured as a frequency-dependent voltage divider.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "With a resistance of 10000 \u03a9 and a capacitance of 1e-7 F, the design establishes a characteristic time constant of 0.001 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "The resulting cut-off frequency is 159.15 Hz, yielding an illustrative attenuation level of -16.072 dB for interfering noise signals located at 1000 Hz.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.3",
+              "claim": "While passive RC networks offer exceptional simplicity and cost-effectiveness, their performance is bounded by component tolerances and output loading effects.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Time Constant | Product of R and C | Determines system response time",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Cut-off Frequency | Inverse of 2\u03c0\u03c4 | Defines the passband boundary",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Clearly introduces the problem and the basic hardware structure.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Passive RC low-pass filters provide a compact, reliable front-end conditioning method to attenuate unwanted spectral components before digitization.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Accurately describes the electrical behavior of the RC voltage divider.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "As signal frequency rises, the capacitive reactance decreases, shunting higher-frequency alternating current components to ground while letting direct current pass.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Identifies the physical components and selection criteria correctly.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Selection prioritizes thermal stability, low voltage coefficients, and tight capacitance tolerances to maintain predictable cut-off frequencies.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Successfully links the application to the provided source on motor drives.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Hall-effect sensor interfaces in motor drives employ these filters to prevent false commutations and control instabilities.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "hall-effect sensor signals are often degraded by high-frequency switching noise from the inverter, which can cause false commutations and control errors."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Relates the engineering task to broader infrastructure goals as required.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "Deploying robust analog conditioning directly supports Sustainable Development Goal 9 by fostering resilient industrial infrastructure.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Synthesizes literature findings from provided abstracts correctly.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Park et al. examine single-precision output low-pass filters within an input-referenced lock-in amplifier sensor interface",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the in-phase mixer recovers amplitude through a single-precision output low-pass filter."
+            },
+            {
+              "block": "2.1",
+              "claim": "Second-order active filters implemented in CMOS technology offer high frequency ranges for low-frequency signal processing",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "focuses on frequency range measurement at cut off frequency of Hz of second order low pass filter with designed using CMOS technology"
+            },
+            {
+              "block": "2.1",
+              "claim": "Anwar et al. demonstrate hardware-based hall signal conditioning using passive RC networks to reject inverter-induced switching noise",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "proposes a hardware-based hall signal conditioning method that integrates RC low-pass filters... to attenuate inverter-induced noise"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Justifies the study using identified real-world interference problems.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Hardware-level low-pass filtering is essential to suppress switching noise prior to analog-to-digital conversion, thereby preventing false triggering",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "hall-effect sensor signals are often degraded by high-frequency switching noise from the inverter, which can cause false commutations and control errors."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Provides a logical trade-off analysis between topology types.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Active filter designs provide voltage gain and sharp rolloffs but require active components, power supplies, and silicon area",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This second order active low pass filter provides high amplification at the output... implemented and simulated on 180nm Cadence tool"
+            },
+            {
+              "block": "2.6",
+              "claim": "passive RC filters offer inherent simplicity, zero quiescent power consumption, and high reliability in harsh environments",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "unlike existing approaches that rely primarily on algorithmic noise rejection or digital filtering, the proposed solution offers a compact, low-latency hardware implementation"
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Connects phase management needs to the cited integrated solution.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Integrated lock-in demodulation schemes compensate for phase lag introduced by intermediate limiter stages to preserve signal integrity",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "input-derived phase-tracking demodulation that relaxes comparator speed by correcting its lag after reference generation."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Accurately defines the transfer function and structural topology of a first-order RC low-pass filter.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The passive RC low-pass filter functions as a linear time-invariant system governed by first-order differential equations.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "H(j\u03c9) = (1/(1 + j\u03c9 RC))",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies the functional roles of the series resistor and shunt capacitor in noise suppression.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The circuit utilizes a series resistor for current-limiting impedance and a shunt capacitor for frequency-dependent storage.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "Describes the impedance-based shunting mechanism accurately.",
+          "claims": [
+            {
+              "block": "3.7",
+              "claim": "As frequency rises, capacitive reactance drops, shunting high-frequency currents from the output and reducing signal amplitude.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "The procedure and example calculations are mathematically sound and consistent with user-supplied values.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "10000 ohms and 1e-7 farads yield a 0.001 second time constant and a 159.15 Hz cut-off.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "Appropriately notes loading constraints and verifies attenuation results.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "Verification shows attenuation at 1 kHz reaches -16.072 dB, confirming effective noise rejection for sensor conditioning.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "The section accurately applies the specified parameters to the analytical model.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "Educational assumptions apply for this illustrative design choice where resistance R equals 10000 ohms and capacitance C equals 100 nanofarads, driven at a test frequency of 1000 Hz.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "4.9",
+              "claim": "The calculation shows that at 1000 Hz, the signal is significantly reduced compared to the low-frequency response, effectively suppressing high-frequency interference.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Conclusions are well-supported by the calculations and the cited literature.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The theoretical derivations confirm that circuit behavior is governed by component values, ensuring predictable filtering for industrial applications [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study proposes a hardware-based hall signal conditioning method that integrates RC low-pass filters... to attenuate inverter-induced noise"
+            },
+            {
+              "block": "5.2",
+              "claim": "In the illustrative worked result, the filter achieved an attenuation of -16.072 dB at 1000 Hz, demonstrating the effectiveness of the design for front-end analog interfaces.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Future studies could explore active filter topologies to provide gain and sharper roll-off characteristics while maintaining the signal integrity established by this fundamental passive design approach.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "technical detail",
+              "severity": "minor",
+              "message": "These effects are mentioned but not quantified in the analysis; ensure they remain qualified as general design considerations.",
+              "evidence": "Designers must therefore account for the dielectric absorption of capacitors and the thermal coefficient of resistors"
+            }
+          ]
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "This section provides an accurate quantitative analysis of the RC filter using the provided parameters. Calculations are correct and consistent with the student's notes.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The filter operates by offering high impedance at low frequencies, allowing direct current and baseband sensor signals to pass while shunting high-frequency noise components to ground.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "This frequency-domain behavior relies entirely on the continuous charging and discharging cycles of the capacitor through the series resistor under sinusoidal excitation.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Inputs: resistance R = 10000 \u03a9; capacitance C = 1e-07 F; signal frequency f = 1000 Hz.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Cut-off frequency: fc = 1 / (2 \u00d7 3.1415926535 \u00d7 tau) = 1 / (2 \u00d7 3.1415926535 \u00d7 0.001) = 159.15 Hz.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Attenuation in dB: A = 20 \u00d7 log10(H) = 20 \u00d7 log10(0.15718) = -16.072 dB.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "cut-off frequency | fc = 1 / (2 \u00d7 3.1415926535 \u00d7 tau) | 159.15 Hz",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "The section accurately describes the first-order sensitivity of the RC network's time constant to its constituent component values.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "Performance sensitivity analysis reveals that component tolerance variations directly shift the cut-off frequency and high-frequency attenuation performance.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.12",
+              "claim": "If resistor or capacitor values deviate by ten percent, the corresponding time constant shifts proportionally, altering the exact phase lag and attenuation at the target frequency.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.13": {
+          "verdict": "pass",
+          "assessment": "The section correctly contrasts the benefits of passive RC filters with their inherent physical and electrical limitations.",
+          "claims": [
+            {
+              "block": "4.14",
+              "claim": "This passive filtering approach offers exceptional circuit simplicity, zero dc power consumption, and high reliability for harsh industrial sensor environments.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.15",
+              "claim": "However, limitations include fixed insertion loss, susceptibility to output loading effects, and the absence of steep roll-off characteristics typical of higher-order active filter topologies.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "A Low-Power Lock-In Amplifier-Based Electromagnetic Sensor Interface IC with Input-Derived Phase-Tracking Demodulation for 3D Localization",
+          "authors": [
+            "Park",
+            "Je",
+            "Jung"
+          ],
+          "year": 2026,
+          "doi": "10.3390/s26237554",
+          "url": "https://doi.org/10.3390/s26237554",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Three-dimensional (3D) electromagnetic (EM) localization requires a compact receiver that resolves weak coil signals within a limited power budget. In an input-referenced lock-in amplifier, a fast comparator suppresses reference delay but consumes power, whereas a low-current limiter introduces amplitude- and load-dependent phase error. This paper presents input-derived phase-tracking demodulation that relaxes comparator speed by correcting its lag after reference generation. The received carrier supplies the reference frequency; fixed quadrature conditioning, inversion and adjustable delays align a deliberately slow limiter output with the amplified measurement signal modulo one carrier period. A quadrature mixer closes the phase-control loop, while the in-phase mixer recovers amplitude through a single-precision output low-pass filter. This arrangement compensates both limiter lag and gain-path phase changes without a shared transmitter clock or a frequency-tuned receiver oscillator. Intermediate limiter stages also provide signal-strength information for adaptive gain. The proposed interface integrated circuit (IC) is implemented in a 0.18-\u00b5m CMOS process with a supply voltage of 1.8 V. Post-layout simulation over a peak differential input range of 30 \u00b5V\u201330 mV yields a maximum sampled phase error of 2.504\u00b0, corresponding to 0.0955% phase-only amplitude loss. The simulated power of one receive channel is 338.5 \u00b5W, and its active area is 0.479 mm2.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Second Order Low Pass RC Active Filter for Low Frequency Signal Processing",
+          "authors": [],
+          "year": 2020,
+          "doi": "10.35291/2454-9150.2020.0467",
+          "url": "https://doi.org/10.35291/2454-9150.2020.0467",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The different parameters define the characteristics of filter for various applications like: Biomedical applications, Defense communication systems, Wireless Communication systems etc. The mostly measured parameters for filter designing are frequency range, cut off frequency, gain, power consumption, and noise. In this paper, our work focuses on frequency range measurement at cut off frequency of Hz of second order low pass filter with designed using CMOS technology for IC fabrication. The proposed circuit gives the high frequency range at low frequency (100Hz \u2013 10MHz) with 1mV 50Hz low power supply using complementary compound pair on the value of R=1K and C=10pH. This second order active low pass filter provides high amplification at the output with 4.861V. It is implemented and simulated on 180nm Cadence tool in terms of wide frequency range or band at cut off frequency of Hz to MHz.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Robust hall sensor signal conditioning for BLDC motor control using RC filters and optocoupler isolation",
+          "authors": [
+            "Anwar",
+            "Abdessamad",
+            "Hassan",
+            "Abdellah",
+            "Marouane",
+            "Yassine"
+          ],
+          "year": 2026,
+          "doi": "10.11591/ijape.v15.i1.pp373-382",
+          "url": "https://doi.org/10.11591/ijape.v15.i1.pp373-382",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Brushless DC (BLDC) motors require accurate rotor position feedback to guarantee reliable electronic commutation. However, hall-effect sensor signals are often degraded by high-frequency switching noise from the inverter, which can cause false commutations and control errors. Moreover, a direct connection to control hardware may introduce ground loops and jeopardize sensitive electronics. This study proposes a hardware-based hall signal conditioning method that integrates RC low-pass filters, designed with a 1.59 kHz cutoff frequency, to attenuate inverter-induced noise, and 4N35 optocouplers to provide galvanic isolation. Unlike existing approaches that rely primarily on algorithmic noise rejection or digital filtering, the proposed solution offers a compact, low-latency hardware implementation suitable for real-time embedded control. Experimental validation using a dSPACE DS1104 board shows a 14.7 dB improvement in signal-to-noise ratio (SNR) and a 36% reduction in timing jitter, ensuring clean and isolated hall signals for stable six-step commutation. These improvements directly translate into smoother torque production, enhanced speed stability, and increased protection of control electronics, making the method applicable to both research and industrial BLDC motor systems operating in noisy environments.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "e176a8e0c4b59c7563a3c1ede3178171cf1e08dbddd29fef62d664fbe82fa5c0",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b18-rcfilter-classic.docx",
+    "sha256": "33df0418031973b13249f06c7cd8b10dcbaa1bc58f68137964e56e7ba5f23763",
+    "bookmarks": 12,
+    "links": 36
+  },
+  "b18-rcfilter-original": {
+    "ok": true,
+    "pages": 12,
+    "warnings": [],
+    "fill": {
+      "8": 91.7,
+      "9": 92.4,
+      "10": 94.7,
+      "11": 98.2,
+      "12": 92.5
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 41.88,
+        "largest_internal_gap_pt": 144.4
+      },
+      {
+        "page": 2,
+        "body": false,
+        "vertical_fill_pct": 80.68,
+        "band_coverage_pct": 49.24,
+        "largest_internal_gap_pt": 24.5
+      },
+      {
+        "page": 3,
+        "body": false,
+        "vertical_fill_pct": 95.15,
+        "band_coverage_pct": 25.35,
+        "largest_internal_gap_pt": 191.6
+      },
+      {
+        "page": 4,
+        "body": false,
+        "vertical_fill_pct": 51.52,
+        "band_coverage_pct": 14.3,
+        "largest_internal_gap_pt": 103.5
+      },
+      {
+        "page": 5,
+        "body": false,
+        "vertical_fill_pct": 93.99,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 132.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 86.46,
+        "band_coverage_pct": 52.05,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": false,
+        "vertical_fill_pct": 89.01,
+        "band_coverage_pct": 61.26,
+        "largest_internal_gap_pt": 10.2
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.67,
+        "band_coverage_pct": 51.85,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 92.4,
+        "band_coverage_pct": 68.74,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 94.72,
+        "band_coverage_pct": 69.29,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 98.15,
+        "band_coverage_pct": 73.84,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 92.53,
+        "band_coverage_pct": 58.78,
+        "largest_internal_gap_pt": 26.0
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.3,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.3,
+        "research_and_references": 9.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 12, Conclusion: These effects are mentioned but not quantified in the analysis; ensure they remain qualified as general design considerations."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 4 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 13 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.3,
+          "status": "assessed",
+          "findings": [
+            "Page 12, Conclusion: These effects are mentioned but not quantified in the analysis; ensure they remain qualified as general design considerations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.2,
+          "status": "assessed",
+          "findings": [
+            "4 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.33,
+      "metrics": {
+        "pages": 12,
+        "ordinary_body_min_span_pct": 91.67,
+        "ordinary_body_avg_span_pct": 94.23,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 27.5,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 20,
+      "totalSections": 20,
+      "findings": [
+        {
+          "sectionId": "s5.0",
+          "page": 12,
+          "section": "Conclusion",
+          "block": "5.1",
+          "category": "technical detail",
+          "severity": "minor",
+          "message": "These effects are mentioned but not quantified in the analysis; ensure they remain qualified as general design considerations.",
+          "evidence": "Designers must therefore account for the dielectric absorption of capacitors and the thermal coefficient of resistors"
+        }
+      ],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.9",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This paragraph repeats material from 4.1 Operation of the Model. Replace it with distinct analysis that answers this section's heading.",
+              "evidence": "The resulting time constant \u03c4 is 0.001 s, leading to a cut-off frequency of 159.15 Hz, an amplitude ratio of 0.15718, and an attenuation of -16.072 dB [1, 2, 3]."
+            },
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.8",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Sources 1, 2, and 3 do not contain these specific design values; R=10k and C=100nF are user-supplied illustrative parameters, not results from these papers.",
+              "evidence": "resistance R equals 10000 \u03a9 and capacitance C equals 1e-07 F driven at 1000 Hz [1, 2, 3]"
+            },
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.9",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "The calculated attenuation is specific to the illustrative parameters and is not a finding supported by the cited literature.",
+              "evidence": "attenuation of -16.072 dB [1, 2, 3]"
+            },
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.8",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Educational assumptions apply for this illustrative design choice where resistance R equals 10000 \u03a9 and capacitance C equals 1e-07 F driven at 1000 Hz [1, 2, 3]."
+            },
+            {
+              "sectionId": "s4.7",
+              "page": 11,
+              "section": "4.2 Illustrative Worked Analysis",
+              "block": "4.9",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The resulting time constant \u03c4 is 0.001 s, leading to a cut-off frequency of 159.15 Hz, an amplitude ratio of 0.15718, and an attenuation of -16.072 dB [1, 2, 3]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "unsupported citation",
+              "severity": "major",
+              "message": "Source 1 discusses phase tracking for localization and Source 2 discusses CMOS active filters; neither explicitly discusses the destabilization of feedback systems by RC phase lag.",
+              "evidence": "excessive phase lag can destabilize feedback systems if uncompensated [1, 2]"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "the inherent phase shift introduced by the reactive component requires careful consideration, as excessive phase lag can destabilize feedback systems if uncompensated [1, 2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s0.0": {
+          "verdict": "pass",
+          "assessment": "The abstract provides a comprehensive and technically accurate summary of the report's design objectives, methodology, and quantitative findings, correctly aligning with the student's notes and the calculated results.",
+          "claims": [
+            {
+              "block": "0.1",
+              "claim": "This mini project investigates the analytical design of a passive resistor-capacitor low-pass filter to condition transducer signals prior to digitization.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "0.1",
+              "claim": "The governing circuit architecture utilizes a series resistor and a shunt capacitor configured as a frequency-dependent voltage divider.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "With a resistance of 10000 \u03a9 and a capacitance of 1e-7 F, the design establishes a characteristic time constant of 0.001 s.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.2",
+              "claim": "The resulting cut-off frequency is 159.15 Hz, yielding an illustrative attenuation level of -16.072 dB for interfering noise signals located at 1000 Hz.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "0.3",
+              "claim": "While passive RC networks offer exceptional simplicity and cost-effectiveness, their performance is bounded by component tolerances and output loading effects.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Time Constant | Product of R and C | Determines system response time",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "0.4",
+              "claim": "Cut-off Frequency | Inverse of 2\u03c0\u03c4 | Defines the passband boundary",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Clearly introduces the problem and the basic hardware structure.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Passive RC low-pass filters provide a compact, reliable front-end conditioning method to attenuate unwanted spectral components before digitization.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.3": {
+          "verdict": "pass",
+          "assessment": "Accurately describes the electrical behavior of the RC voltage divider.",
+          "claims": [
+            {
+              "block": "1.4",
+              "claim": "As signal frequency rises, the capacitive reactance decreases, shunting higher-frequency alternating current components to ground while letting direct current pass.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.5": {
+          "verdict": "pass",
+          "assessment": "Identifies the physical components and selection criteria correctly.",
+          "claims": [
+            {
+              "block": "1.6",
+              "claim": "Selection prioritizes thermal stability, low voltage coefficients, and tight capacitance tolerances to maintain predictable cut-off frequencies.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.7": {
+          "verdict": "pass",
+          "assessment": "Successfully links the application to the provided source on motor drives.",
+          "claims": [
+            {
+              "block": "1.8",
+              "claim": "Hall-effect sensor interfaces in motor drives employ these filters to prevent false commutations and control instabilities.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "hall-effect sensor signals are often degraded by high-frequency switching noise from the inverter, which can cause false commutations and control errors."
+            }
+          ],
+          "findings": []
+        },
+        "s1.9": {
+          "verdict": "pass",
+          "assessment": "Relates the engineering task to broader infrastructure goals as required.",
+          "claims": [
+            {
+              "block": "1.10",
+              "claim": "Deploying robust analog conditioning directly supports Sustainable Development Goal 9 by fostering resilient industrial infrastructure.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Synthesizes literature findings from provided abstracts correctly.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Park et al. examine single-precision output low-pass filters within an input-referenced lock-in amplifier sensor interface",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the in-phase mixer recovers amplitude through a single-precision output low-pass filter."
+            },
+            {
+              "block": "2.1",
+              "claim": "Second-order active filters implemented in CMOS technology offer high frequency ranges for low-frequency signal processing",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "focuses on frequency range measurement at cut off frequency of Hz of second order low pass filter with designed using CMOS technology"
+            },
+            {
+              "block": "2.1",
+              "claim": "Anwar et al. demonstrate hardware-based hall signal conditioning using passive RC networks to reject inverter-induced switching noise",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "proposes a hardware-based hall signal conditioning method that integrates RC low-pass filters... to attenuate inverter-induced noise"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Justifies the study using identified real-world interference problems.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "Hardware-level low-pass filtering is essential to suppress switching noise prior to analog-to-digital conversion, thereby preventing false triggering",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "hall-effect sensor signals are often degraded by high-frequency switching noise from the inverter, which can cause false commutations and control errors."
+            }
+          ],
+          "findings": []
+        },
+        "s2.5": {
+          "verdict": "pass",
+          "assessment": "Provides a logical trade-off analysis between topology types.",
+          "claims": [
+            {
+              "block": "2.6",
+              "claim": "Active filter designs provide voltage gain and sharp rolloffs but require active components, power supplies, and silicon area",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This second order active low pass filter provides high amplification at the output... implemented and simulated on 180nm Cadence tool"
+            },
+            {
+              "block": "2.6",
+              "claim": "passive RC filters offer inherent simplicity, zero quiescent power consumption, and high reliability in harsh environments",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "unlike existing approaches that rely primarily on algorithmic noise rejection or digital filtering, the proposed solution offers a compact, low-latency hardware implementation"
+            }
+          ],
+          "findings": []
+        },
+        "s2.7": {
+          "verdict": "pass",
+          "assessment": "Connects phase management needs to the cited integrated solution.",
+          "claims": [
+            {
+              "block": "2.8",
+              "claim": "Integrated lock-in demodulation schemes compensate for phase lag introduced by intermediate limiter stages to preserve signal integrity",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "input-derived phase-tracking demodulation that relaxes comparator speed by correcting its lag after reference generation."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Accurately defines the transfer function and structural topology of a first-order RC low-pass filter.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "The passive RC low-pass filter functions as a linear time-invariant system governed by first-order differential equations.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "H(j\u03c9) = (1/(1 + j\u03c9 RC))",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.4": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies the functional roles of the series resistor and shunt capacitor in noise suppression.",
+          "claims": [
+            {
+              "block": "3.5",
+              "claim": "The circuit utilizes a series resistor for current-limiting impedance and a shunt capacitor for frequency-dependent storage.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.6": {
+          "verdict": "pass",
+          "assessment": "Describes the impedance-based shunting mechanism accurately.",
+          "claims": [
+            {
+              "block": "3.7",
+              "claim": "As frequency rises, capacitive reactance drops, shunting high-frequency currents from the output and reducing signal amplitude.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.8": {
+          "verdict": "pass",
+          "assessment": "The procedure and example calculations are mathematically sound and consistent with user-supplied values.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "10000 ohms and 1e-7 farads yield a 0.001 second time constant and a 159.15 Hz cut-off.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.10": {
+          "verdict": "pass",
+          "assessment": "Appropriately notes loading constraints and verifies attenuation results.",
+          "claims": [
+            {
+              "block": "3.11",
+              "claim": "Verification shows attenuation at 1 kHz reaches -16.072 dB, confirming effective noise rejection for sensor conditioning.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "The section accurately applies the specified parameters to the analytical model.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "Educational assumptions apply for this illustrative design choice where resistance R equals 10000 ohms and capacitance C equals 100 nanofarads, driven at a test frequency of 1000 Hz.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "4.9",
+              "claim": "The calculation shows that at 1000 Hz, the signal is significantly reduced compared to the low-frequency response, effectively suppressing high-frequency interference.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Conclusions are well-supported by the calculations and the cited literature.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "The theoretical derivations confirm that circuit behavior is governed by component values, ensuring predictable filtering for industrial applications [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study proposes a hardware-based hall signal conditioning method that integrates RC low-pass filters... to attenuate inverter-induced noise"
+            },
+            {
+              "block": "5.2",
+              "claim": "In the illustrative worked result, the filter achieved an attenuation of -16.072 dB at 1000 Hz, demonstrating the effectiveness of the design for front-end analog interfaces.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "5.2",
+              "claim": "Future studies could explore active filter topologies to provide gain and sharper roll-off characteristics while maintaining the signal integrity established by this fundamental passive design approach.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 12,
+              "section": "Conclusion",
+              "block": "5.1",
+              "category": "technical detail",
+              "severity": "minor",
+              "message": "These effects are mentioned but not quantified in the analysis; ensure they remain qualified as general design considerations.",
+              "evidence": "Designers must therefore account for the dielectric absorption of capacitors and the thermal coefficient of resistors"
+            }
+          ]
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "This section provides an accurate quantitative analysis of the RC filter using the provided parameters. Calculations are correct and consistent with the student's notes.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The filter operates by offering high impedance at low frequencies, allowing direct current and baseband sensor signals to pass while shunting high-frequency noise components to ground.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "This frequency-domain behavior relies entirely on the continuous charging and discharging cycles of the capacitor through the series resistor under sinusoidal excitation.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "Inputs: resistance R = 10000 \u03a9; capacitance C = 1e-07 F; signal frequency f = 1000 Hz.",
+              "basis": "user-supplied",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Cut-off frequency: fc = 1 / (2 \u00d7 3.1415926535 \u00d7 tau) = 1 / (2 \u00d7 3.1415926535 \u00d7 0.001) = 159.15 Hz.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Attenuation in dB: A = 20 \u00d7 log10(H) = 20 \u00d7 log10(0.15718) = -16.072 dB.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "cut-off frequency | fc = 1 / (2 \u00d7 3.1415926535 \u00d7 tau) | 159.15 Hz",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "The section accurately describes the first-order sensitivity of the RC network's time constant to its constituent component values.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "Performance sensitivity analysis reveals that component tolerance variations directly shift the cut-off frequency and high-frequency attenuation performance.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.12",
+              "claim": "If resistor or capacitor values deviate by ten percent, the corresponding time constant shifts proportionally, altering the exact phase lag and attenuation at the target frequency.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.13": {
+          "verdict": "pass",
+          "assessment": "The section correctly contrasts the benefits of passive RC filters with their inherent physical and electrical limitations.",
+          "claims": [
+            {
+              "block": "4.14",
+              "claim": "This passive filtering approach offers exceptional circuit simplicity, zero dc power consumption, and high reliability for harsh industrial sensor environments.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.15",
+              "claim": "However, limitations include fixed insertion loss, susceptibility to output loading effects, and the absence of steep roll-off characteristics typical of higher-order active filter topologies.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "A Low-Power Lock-In Amplifier-Based Electromagnetic Sensor Interface IC with Input-Derived Phase-Tracking Demodulation for 3D Localization",
+          "authors": [
+            "Park",
+            "Je",
+            "Jung"
+          ],
+          "year": 2026,
+          "doi": "10.3390/s26237554",
+          "url": "https://doi.org/10.3390/s26237554",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Three-dimensional (3D) electromagnetic (EM) localization requires a compact receiver that resolves weak coil signals within a limited power budget. In an input-referenced lock-in amplifier, a fast comparator suppresses reference delay but consumes power, whereas a low-current limiter introduces amplitude- and load-dependent phase error. This paper presents input-derived phase-tracking demodulation that relaxes comparator speed by correcting its lag after reference generation. The received carrier supplies the reference frequency; fixed quadrature conditioning, inversion and adjustable delays align a deliberately slow limiter output with the amplified measurement signal modulo one carrier period. A quadrature mixer closes the phase-control loop, while the in-phase mixer recovers amplitude through a single-precision output low-pass filter. This arrangement compensates both limiter lag and gain-path phase changes without a shared transmitter clock or a frequency-tuned receiver oscillator. Intermediate limiter stages also provide signal-strength information for adaptive gain. The proposed interface integrated circuit (IC) is implemented in a 0.18-\u00b5m CMOS process with a supply voltage of 1.8 V. Post-layout simulation over a peak differential input range of 30 \u00b5V\u201330 mV yields a maximum sampled phase error of 2.504\u00b0, corresponding to 0.0955% phase-only amplitude loss. The simulated power of one receive channel is 338.5 \u00b5W, and its active area is 0.479 mm2.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Second Order Low Pass RC Active Filter for Low Frequency Signal Processing",
+          "authors": [],
+          "year": 2020,
+          "doi": "10.35291/2454-9150.2020.0467",
+          "url": "https://doi.org/10.35291/2454-9150.2020.0467",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The different parameters define the characteristics of filter for various applications like: Biomedical applications, Defense communication systems, Wireless Communication systems etc. The mostly measured parameters for filter designing are frequency range, cut off frequency, gain, power consumption, and noise. In this paper, our work focuses on frequency range measurement at cut off frequency of Hz of second order low pass filter with designed using CMOS technology for IC fabrication. The proposed circuit gives the high frequency range at low frequency (100Hz \u2013 10MHz) with 1mV 50Hz low power supply using complementary compound pair on the value of R=1K and C=10pH. This second order active low pass filter provides high amplification at the output with 4.861V. It is implemented and simulated on 180nm Cadence tool in terms of wide frequency range or band at cut off frequency of Hz to MHz.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Robust hall sensor signal conditioning for BLDC motor control using RC filters and optocoupler isolation",
+          "authors": [
+            "Anwar",
+            "Abdessamad",
+            "Hassan",
+            "Abdellah",
+            "Marouane",
+            "Yassine"
+          ],
+          "year": 2026,
+          "doi": "10.11591/ijape.v15.i1.pp373-382",
+          "url": "https://doi.org/10.11591/ijape.v15.i1.pp373-382",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Brushless DC (BLDC) motors require accurate rotor position feedback to guarantee reliable electronic commutation. However, hall-effect sensor signals are often degraded by high-frequency switching noise from the inverter, which can cause false commutations and control errors. Moreover, a direct connection to control hardware may introduce ground loops and jeopardize sensitive electronics. This study proposes a hardware-based hall signal conditioning method that integrates RC low-pass filters, designed with a 1.59 kHz cutoff frequency, to attenuate inverter-induced noise, and 4N35 optocouplers to provide galvanic isolation. Unlike existing approaches that rely primarily on algorithmic noise rejection or digital filtering, the proposed solution offers a compact, low-latency hardware implementation suitable for real-time embedded control. Experimental validation using a dSPACE DS1104 board shows a 14.7 dB improvement in signal-to-noise ratio (SNR) and a 36% reduction in timing jitter, ensuring clean and isolated hall signals for stable six-step commutation. These improvements directly translate into smoother torque production, enhanced speed stability, and increased protection of control electronics, making the method applicable to both research and industrial BLDC motor systems operating in noisy environments.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "e176a8e0c4b59c7563a3c1ede3178171cf1e08dbddd29fef62d664fbe82fa5c0",
+      "flagged": 1,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b18-rcfilter-original.docx",
+    "sha256": "52f26e4522d618d43687bcc6a74f1c6f6242d659efc268d0f27c2ba3c240ef7d",
+    "bookmarks": 12,
+    "links": 36
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "authentication": {
+    "status": "passed",
+    "detail": "Registration, duplicate isolation, logout, revoked-session rejection, wrong-password rejection and login.",
+    "seconds": 0.34
+  },
+  "notes": {
+    "status": "passed",
+    "detail": "PDF upload, search, shared download, preview, page rendering, rating, invalid upload rejection and owner-only deletion.",
+    "seconds": 0.22
+  },
+  "attendance": {
+    "status": "passed",
+    "detail": "Homepage, tool pages, origin protection, synthetic attendance response and restricted diagnostics.",
+    "seconds": 0.08
+  },
+  "assistant": {
+    "status": "passed",
+    "detail": "Live calculation, contextual follow-up, college-information question, private history and clearing.",
+    "seconds": 21.83
+  },
+  "presentations": {
+    "status": "passed",
+    "detail": [
+      {
+        "topic": "Tidal stream turbines",
+        "slides": 6,
+        "theme": "cobalt",
+        "file": "presentation-1.pptx",
+        "aiUsed": true
+      },
+      {
+        "topic": "The spread of the printing press in early modern Europe",
+        "slides": 5,
+        "theme": "emerald",
+        "file": "presentation-2.pptx",
+        "aiUsed": true
+      }
+    ],
+    "seconds": 83.92
+  }
+}

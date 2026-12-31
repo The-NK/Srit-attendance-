@@ -1,0 +1,13 @@
+MISSING [(Decimal('-16.072'), 'db'), (Decimal('3'), 'db')]
+[abstract] [(Decimal('-16.072'), 'db')] :: ["p", "A concrete numerical evaluation is conducted using illustrative design parameters of 10000 kg·m²/(s³·A²) resistance and 1e-07 s⁴·A²/(kg·m²) capacitance. For an illustrative signal frequency of 1000 1/s, the analysis determines a time constant of 0.001 s, a cut-off frequency of 159.15 1/s, and a resulting attenuation of -16.072 dB. Sensitivity evaluations further assess how component tolerances influence overall frequency selectivity."]
+[abstract] [(Decimal('3'), 'db')] :: ["table", [["Criterion", "Analytical Procedure", "Measurement Objective"], ["Cut-off Frequency", "1 / (2 × pi × R × C)", "Define 3dB attenuation point"], ["Time Constant", "Product of R and C", "Determine transient response"], ["Attenuation", "20 × log10(H)", "Quantify noise suppression at f"], ["Signal Ratio", "Voltage divider ratio", "Assess passband insertion loss"]], [0.24, 0.38, 0.38], "RC Filter Design and Performance Criteria"]
+
+MISSING [(Decimal('-16.072'), 'db')]
+[Operation and Analysis] [(Decimal('-16.072'), 'db')] :: ["p", "Using illustrative design choices with resistance R = 10000 kg·m²/(s³·A²) and capacitance C = 1e-07 s⁴·A²/(kg·m²), the time constant evaluates to 0.001 s. At a signal frequency f = 1000 1/s, the cut-off frequency is 159.15 1/s, yielding an amplitude ratio of 0.15718 and an attenuation of -16.072 dB."]
+
+MISSING [(Decimal('-16.072'), 'db')]
+[Operation and Analysis] [(Decimal('-16.072'), 'db')] :: ["p", "Using illustrative design choices with resistance R = 10000 kg·m²/(s³·A²) and capacitance C = 1e-07 s⁴·A²/(kg·m²), the time constant evaluates to 0.001 s. At a signal frequency f = 1000 1/s and a cut-off frequency of 159.15 1/s, the amplitude ratio is 0.15718. Based on the standard logarithmic transfer function conversion, the signal attenuation is determined to be -16.072 dB."]
+
+MISSING [(Decimal('-16.072'), 'db')]
+[Operation and Analysis] [(Decimal('-16.072'), 'db')] :: ["p", "Using illustrative design choices with resistance R = 10000 kg·m²/(s³·A²) and capacitance C = 1e-07 s⁴·A²/(kg·m²), the time constant evaluates to 0.001 s. At a signal frequency f = 1000 1/s and a cut-off frequency of 159.15 1/s, the amplitude ratio is 0.15718. The decibel reduction for this specific low-pass filter configuration at the given frequency is -16.072 dB."]
+

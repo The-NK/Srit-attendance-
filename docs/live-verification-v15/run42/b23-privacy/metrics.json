@@ -1,0 +1,1484 @@
+{
+  "b23-privacy-modern": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 93.5,
+      "3": 87.2,
+      "4": 92.4,
+      "5": 90.3,
+      "6": 91.6,
+      "7": 90.7,
+      "8": 90.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 32.13,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.53,
+        "band_coverage_pct": 75.49,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 87.21,
+        "band_coverage_pct": 55.61,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.44,
+        "band_coverage_pct": 68.25,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.32,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.58,
+        "band_coverage_pct": 54.87,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 51.53,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 90.75,
+        "band_coverage_pct": 55.15,
+        "largest_internal_gap_pt": 23.6
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 3.06,
+        "band_coverage_pct": 3.06,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 35.21,
+        "largest_internal_gap_pt": 285.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.7
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.7,
+          "status": "assessed",
+          "findings": [
+            "13 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.28,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 87.21,
+        "ordinary_body_avg_span_pct": 90.97,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Summary accurately outlines the seminar's focus on India's data protection transition, DPDP Act 2023, and structural tensions without unsupported claims.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report examines the evolving architecture of data protection in India, focusing on the transition from a fragmented regulatory landscape to the foundational statutory framework established by the Digital Personal Data Protection Act (DPDP Act) of 2023.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Furthermore, the report explores the divergence in compliance preparedness across legal, banking, and corporate sectors.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Overview accurately reflects the legal transition and cites the sources appropriately for scoping research and stakeholder studies.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Empirical studies involving stakeholders from the legal, corporate, and banking domains suggest that while the Act provides a necessary baseline, clarity regarding grievance redressal and the balance between data-intensive innovation and privacy remains varied.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "2.1",
+              "claim": "This regulatory shift is essential for fostering public trust in the emerging digital infrastructure, as identified in recent scoping research regarding systemic implementation challenges [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Existing guidelines provide a foundational but incomplete framework for the safe and ethical deployment of AI diagnostics in Indian public health."
+            },
+            {
+              "block": "2.1",
+              "claim": "This regulatory shift is essential for fostering public trust in the emerging digital infrastructure, as identified in recent scoping research regarding systemic implementation challenges [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The paper argues that, with the Act and its Rules awaiting enforcement, aligning legislative intent with stakeholder experiences is crucial to ensure practical efficacy in India\u2019s digital economy."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives align directly with the planned research questions and properly tie citations to their respective scopes.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "A secondary objective is to analyze the specific provisions, duties, and exemptions codified within the Digital Personal Data Protection Act 2023 [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI."
+            },
+            {
+              "block": "3.1",
+              "claim": "A secondary objective is to analyze the specific provisions, duties, and exemptions codified within the Digital Personal Data Protection Act 2023 [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            },
+            {
+              "block": "3.2",
+              "claim": "A third objective focuses on evaluating sectoral stakeholder perceptions and compliance preparedness across legal, banking, and corporate domains [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Drawing on a survey from 380 respondents\u2014lawyers, employees of corporations, bank employees, and laypersons, the paper employs IBM SPSS, to examine the perception of Act\u2019s impact on ease of business and innovation... The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "3.3",
+              "claim": "Finally, the report assesses the tensions between universalist ethical principles and situated socio-technical challenges, particularly within public health artificial intelligence initiatives [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Key tensions emerge between the universalist principles of international guidelines and the need for a \u201csituated ethics\u201d approach that addresses India\u2019s unique challenges, including the digital divide, data quality issues, and the difficulty of operationalizing meaningful consent."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Introduction correctly contextualizes the regulatory background and utilizes citations matching the available source abstracts.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The legal architecture governing privacy in India has undergone a profound transformation, anchored by the landmark recognition of informational privacy as a fundamental right by the Supreme Court [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            },
+            {
+              "block": "4.1",
+              "claim": "As documented in recent policy and scoping reviews, national frameworks operate alongside sector-specific ethical guidelines, such as those issued by the Indian Council of Medical Research, creating a multifaceted compliance environment [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The analysis reveals a fragmented Indian governance landscape, characterized by a principles-based national AI strategy (#AIforAll), sector-specific ethical guidelines (ICMR), and a new, general-purpose data protection law (DPDP Act)."
+            },
+            {
+              "block": "4.2",
+              "claim": "Empirical research involving legal, banking, and corporate professionals indicates divergent levels of awareness and varying degrees of preparedness regarding compliance obligations and grievance redressal mechanisms [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "4.2",
+              "claim": "Furthermore, comparative analyses with international frameworks, such as the European Union's risk-based model, reveal fundamental tensions between universalist data protection standards and India's unique socio-technical challenges, including the digital divide and data quality issues [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "International frameworks serve as comparative reference points; the EU AI Act, in particular, offers a contrasting granular, risk-based regulatory model. Key tensions emerge between the universalist principles of international guidelines and the need for a \u201csituated ethics\u201d approach that addresses India\u2019s unique challenges, including the digital divide, data quality issues, and the difficulty of operationalizing meaningful consent."
+            },
+            {
+              "block": "4.3",
+              "claim": "Ultimately, the introduction of the Digital Personal Data Protection Act marks a watershed moment, yet its ultimate success will depend on rigorous administrative rulemaking and enforcement [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The paper argues that, with the Act and its Rules awaiting enforcement, aligning legislative intent with stakeholder experiences is crucial to ensure practical efficacy in India\u2019s digital economy."
+            },
+            {
+              "block": "4.3",
+              "claim": "Bridging the gap between legislative design and practical implementation necessitates cooperative engagement among regulators, industry stakeholders, and civil society [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "There is a critical need to bridge the gap between high-level principles and on-the-ground implementation. This requires developing sector-specific regulations under the DPDP Act, establishing robust standards for data and algorithmic audits, and fostering a cooperative federalism approach..."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section articulates advantages of the data fiduciary framework under the DPDP Act 2023, citing source [2] appropriately for constitutional privacy rights and grievance redressal mechanisms.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "By grounding statutory obligations in the constitutional recognition of informational privacy, the legislative framework establishes enforceable rights that empower individuals to seek grievance redressal against unauthorized data processing [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section discusses regulatory disadvantages and exemptions under the DPDP Act 2023, referencing sources [1] and [2] for public health exemptions and privacy impacts.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "A primary concern involves the broad statutory exemptions granted to public health and research activities under the Digital Personal Data Protection Act 2023, which create critical legal ambiguities for data-intensive artificial intelligence applications [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI."
+            },
+            {
+              "block": "6.0",
+              "claim": "Consequently, data subjects may find their personal health records processed by public or private entities without equivalent transparency or recourse, undermining the comprehensive scope of the fundamental right to informational privacy [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            },
+            {
+              "block": "6.1",
+              "claim": "Standard digital notice mechanisms often fail to account for the prevailing digital divide, varying levels of digital literacy, and linguistic multiplicity across Indian states, rendering blanket consent paradigms largely symbolic rather than voluntary or informed [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Key tensions emerge between the universalist principles of international guidelines and the need for a \u201csituated ethics\u201d approach that addresses India\u2019s unique challenges, including the digital divide, data quality issues, and the difficulty of operationalizing meaningful consent."
+            },
+            {
+              "block": "6.2",
+              "claim": "Legal, banking, and corporate professionals exhibit divergent levels of understanding regarding their compliance obligations, indicating that legislative intent has not yet translated into uniform operational readiness [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "6.2",
+              "claim": "Without targeted sector-specific regulations and robust independent auditing standards, the gap between high-level statutory principles and on-the-ground implementation will continue to widen [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "There is a critical need to bridge the gap between high-level principles and on-the-ground implementation. This requires developing sector-specific regulations under the DPDP Act, establishing robust standards for data and algorithmic audits"
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The application section correctly references source [1] regarding public health AI diagnostics and statutory exemptions under the DPDP Act.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "In the public health domain, the integration of AI-driven diagnostic tools has prompted a shift toward rigorous data governance, yet researchers highlight significant ambiguities within the Act [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis and conclusion integrate survey findings from source [2] and scoping findings from source [1], accurately reflecting the limitations and empirical evidence.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "A survey of 380 respondents\u2014encompassing legal practitioners, banking officials, and corporate staff\u2014indicates that while the Act is recognized as a watershed for informational privacy, there is marked divergence in organizational preparedness and grievance expectations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Drawing on a survey from 380 respondents\u2014lawyers, employees of corporations, bank employees, and laypersons... The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "7.3",
+              "claim": "By grounding data rights in Supreme Court jurisprudence, the state has established essential baseline obligations, though the coexistence of categorical exemptions and sector-specific protocols introduces interpretative instability [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI."
+            },
+            {
+              "block": "7.3",
+              "claim": "By grounding data rights in Supreme Court jurisprudence, the state has established essential baseline obligations, though the coexistence of categorical exemptions and sector-specific protocols introduces interpretative instability [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            },
+            {
+              "block": "7.4",
+              "claim": "Current evidence is limited by the absence of longitudinal compliance data and the nascent stage of the DPDP Act\u2019s implementation [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The paper argues that, with the Act and its Rules awaiting enforcement, aligning legislative intent with stakeholder experiences is crucial to ensure practical efficacy in India\u2019s digital economy."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "AI ethics in Indian healthcare: a scoping review of national and international guidelines on privacy, data protection, and security",
+          "authors": [
+            "Joshi",
+            "Baisil",
+            "Kini B",
+            "Mehta",
+            "Datta"
+          ],
+          "year": 2026,
+          "doi": "10.1186/s12910-026-01435-1",
+          "url": "https://doi.org/10.1186/s12910-026-01435-1",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Objective To systematically map and critically analyze the provisions within Indian national frameworks (Digital Personal Data Protection Act 2023, ICMR guidelines) and key international ethical AI guidelines that address privacy and data security for AI-driven diagnostic tools, specifically within the Indian public health context. Methods A scoping review was conducted following the PRISMA-ScR framework. A comprehensive search of government publications, intergovernmental organization reports, and academic literature was performed to identify relevant national and international guidelines. Data were charted and synthesized thematically. Results The analysis reveals a fragmented Indian governance landscape, characterized by a principles-based national AI strategy (#AIforAll), sector-specific ethical guidelines (ICMR), and a new, general-purpose data protection law (DPDP Act). While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI. International frameworks serve as comparative reference points; the EU AI Act, in particular, offers a contrasting granular, risk-based regulatory model. Key tensions emerge between the universalist principles of international guidelines and the need for a \u201csituated ethics\u201d approach that addresses India\u2019s unique challenges, including the digital divide, data quality issues, and the difficulty of operationalizing meaningful consent. Conclusion Existing guidelines provide a foundational but incomplete framework for the safe and ethical deployment of AI diagnostics in Indian public health. There is a critical need to bridge the gap between high-level principles and on-the-ground implementation. This requires developing sector-specific regulations under the DPDP Act, establishing robust standards for data and algorithmic audits, and fostering a cooperative federalism approach that harmonizes international standards with the socio-technical and constitutional realities of India.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Stakeholder perceptions of India\u2019s Digital Personal Data Protection Act of 2023: an empirical study across legal, banking, and corporate sectors",
+          "authors": [
+            "Ahmed",
+            "Nasir"
+          ],
+          "year": 2026,
+          "doi": "10.3389/fsoc.2026.1753383",
+          "url": "https://doi.org/10.3389/fsoc.2026.1753383",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right. As India\u2019s first cross-sectoral law on privacy, the Act has come under close scrutiny amidst the proliferation of the data-intensive technologies. Drawing on a survey from 380 respondents\u2014lawyers, employees of corporations, bank employees, and laypersons, the paper employs IBM SPSS, to examine the perception of Act\u2019s impact on ease of business and innovation; its effectiveness in protecting data privacy, its capacity to balance privacy with business needs; adequacy of its grievance redressal mechanism, and levels of rights-awareness. The findings reveal sectoral variations in the understanding, expectations and compliance preparedness. The paper argues that, with the Act and its Rules awaiting enforcement, aligning legislative intent with stakeholder experiences is crucial to ensure practical efficacy in India\u2019s digital economy.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "39d0afd2e1ce3e05576d56678276bf0dc383719cdc64a3364f66203e29b188c5",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b23-privacy-modern.docx",
+    "sha256": "1c09aa9d44e6cea5cc34837768225a333c9f2aabce81800355accb6c9c4f79c8",
+    "bookmarks": 10,
+    "links": 2
+  },
+  "b23-privacy-classic": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 94.6,
+      "3": 86.6,
+      "4": 91.8,
+      "5": 89.7,
+      "6": 90.9,
+      "7": 90.1,
+      "8": 92.4
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 43.19,
+        "largest_internal_gap_pt": 172.2
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.62,
+        "band_coverage_pct": 75.34,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 86.63,
+        "band_coverage_pct": 54.01,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.77,
+        "band_coverage_pct": 66.44,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 89.69,
+        "band_coverage_pct": 48.36,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 90.92,
+        "band_coverage_pct": 53.29,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.1,
+        "band_coverage_pct": 50.0,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 92.36,
+        "band_coverage_pct": 53.56,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.33,
+        "band_coverage_pct": 2.33,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 34.11,
+        "largest_internal_gap_pt": 300.8
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.7
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.7,
+          "status": "assessed",
+          "findings": [
+            "13 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.28,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 86.63,
+        "ordinary_body_avg_span_pct": 90.62,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Summary accurately outlines the seminar's focus on India's data protection transition, DPDP Act 2023, and structural tensions without unsupported claims.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report examines the evolving architecture of data protection in India, focusing on the transition from a fragmented regulatory landscape to the foundational statutory framework established by the Digital Personal Data Protection Act (DPDP Act) of 2023.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Furthermore, the report explores the divergence in compliance preparedness across legal, banking, and corporate sectors.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Overview accurately reflects the legal transition and cites the sources appropriately for scoping research and stakeholder studies.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Empirical studies involving stakeholders from the legal, corporate, and banking domains suggest that while the Act provides a necessary baseline, clarity regarding grievance redressal and the balance between data-intensive innovation and privacy remains varied.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "2.1",
+              "claim": "This regulatory shift is essential for fostering public trust in the emerging digital infrastructure, as identified in recent scoping research regarding systemic implementation challenges [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Existing guidelines provide a foundational but incomplete framework for the safe and ethical deployment of AI diagnostics in Indian public health."
+            },
+            {
+              "block": "2.1",
+              "claim": "This regulatory shift is essential for fostering public trust in the emerging digital infrastructure, as identified in recent scoping research regarding systemic implementation challenges [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The paper argues that, with the Act and its Rules awaiting enforcement, aligning legislative intent with stakeholder experiences is crucial to ensure practical efficacy in India\u2019s digital economy."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives align directly with the planned research questions and properly tie citations to their respective scopes.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "A secondary objective is to analyze the specific provisions, duties, and exemptions codified within the Digital Personal Data Protection Act 2023 [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI."
+            },
+            {
+              "block": "3.1",
+              "claim": "A secondary objective is to analyze the specific provisions, duties, and exemptions codified within the Digital Personal Data Protection Act 2023 [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            },
+            {
+              "block": "3.2",
+              "claim": "A third objective focuses on evaluating sectoral stakeholder perceptions and compliance preparedness across legal, banking, and corporate domains [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Drawing on a survey from 380 respondents\u2014lawyers, employees of corporations, bank employees, and laypersons, the paper employs IBM SPSS, to examine the perception of Act\u2019s impact on ease of business and innovation... The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "3.3",
+              "claim": "Finally, the report assesses the tensions between universalist ethical principles and situated socio-technical challenges, particularly within public health artificial intelligence initiatives [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Key tensions emerge between the universalist principles of international guidelines and the need for a \u201csituated ethics\u201d approach that addresses India\u2019s unique challenges, including the digital divide, data quality issues, and the difficulty of operationalizing meaningful consent."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Introduction correctly contextualizes the regulatory background and utilizes citations matching the available source abstracts.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The legal architecture governing privacy in India has undergone a profound transformation, anchored by the landmark recognition of informational privacy as a fundamental right by the Supreme Court [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            },
+            {
+              "block": "4.1",
+              "claim": "As documented in recent policy and scoping reviews, national frameworks operate alongside sector-specific ethical guidelines, such as those issued by the Indian Council of Medical Research, creating a multifaceted compliance environment [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The analysis reveals a fragmented Indian governance landscape, characterized by a principles-based national AI strategy (#AIforAll), sector-specific ethical guidelines (ICMR), and a new, general-purpose data protection law (DPDP Act)."
+            },
+            {
+              "block": "4.2",
+              "claim": "Empirical research involving legal, banking, and corporate professionals indicates divergent levels of awareness and varying degrees of preparedness regarding compliance obligations and grievance redressal mechanisms [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "4.2",
+              "claim": "Furthermore, comparative analyses with international frameworks, such as the European Union's risk-based model, reveal fundamental tensions between universalist data protection standards and India's unique socio-technical challenges, including the digital divide and data quality issues [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "International frameworks serve as comparative reference points; the EU AI Act, in particular, offers a contrasting granular, risk-based regulatory model. Key tensions emerge between the universalist principles of international guidelines and the need for a \u201csituated ethics\u201d approach that addresses India\u2019s unique challenges, including the digital divide, data quality issues, and the difficulty of operationalizing meaningful consent."
+            },
+            {
+              "block": "4.3",
+              "claim": "Ultimately, the introduction of the Digital Personal Data Protection Act marks a watershed moment, yet its ultimate success will depend on rigorous administrative rulemaking and enforcement [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The paper argues that, with the Act and its Rules awaiting enforcement, aligning legislative intent with stakeholder experiences is crucial to ensure practical efficacy in India\u2019s digital economy."
+            },
+            {
+              "block": "4.3",
+              "claim": "Bridging the gap between legislative design and practical implementation necessitates cooperative engagement among regulators, industry stakeholders, and civil society [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "There is a critical need to bridge the gap between high-level principles and on-the-ground implementation. This requires developing sector-specific regulations under the DPDP Act, establishing robust standards for data and algorithmic audits, and fostering a cooperative federalism approach..."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section articulates advantages of the data fiduciary framework under the DPDP Act 2023, citing source [2] appropriately for constitutional privacy rights and grievance redressal mechanisms.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "By grounding statutory obligations in the constitutional recognition of informational privacy, the legislative framework establishes enforceable rights that empower individuals to seek grievance redressal against unauthorized data processing [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section discusses regulatory disadvantages and exemptions under the DPDP Act 2023, referencing sources [1] and [2] for public health exemptions and privacy impacts.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "A primary concern involves the broad statutory exemptions granted to public health and research activities under the Digital Personal Data Protection Act 2023, which create critical legal ambiguities for data-intensive artificial intelligence applications [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI."
+            },
+            {
+              "block": "6.0",
+              "claim": "Consequently, data subjects may find their personal health records processed by public or private entities without equivalent transparency or recourse, undermining the comprehensive scope of the fundamental right to informational privacy [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            },
+            {
+              "block": "6.1",
+              "claim": "Standard digital notice mechanisms often fail to account for the prevailing digital divide, varying levels of digital literacy, and linguistic multiplicity across Indian states, rendering blanket consent paradigms largely symbolic rather than voluntary or informed [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Key tensions emerge between the universalist principles of international guidelines and the need for a \u201csituated ethics\u201d approach that addresses India\u2019s unique challenges, including the digital divide, data quality issues, and the difficulty of operationalizing meaningful consent."
+            },
+            {
+              "block": "6.2",
+              "claim": "Legal, banking, and corporate professionals exhibit divergent levels of understanding regarding their compliance obligations, indicating that legislative intent has not yet translated into uniform operational readiness [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "6.2",
+              "claim": "Without targeted sector-specific regulations and robust independent auditing standards, the gap between high-level statutory principles and on-the-ground implementation will continue to widen [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "There is a critical need to bridge the gap between high-level principles and on-the-ground implementation. This requires developing sector-specific regulations under the DPDP Act, establishing robust standards for data and algorithmic audits"
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The application section correctly references source [1] regarding public health AI diagnostics and statutory exemptions under the DPDP Act.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "In the public health domain, the integration of AI-driven diagnostic tools has prompted a shift toward rigorous data governance, yet researchers highlight significant ambiguities within the Act [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis and conclusion integrate survey findings from source [2] and scoping findings from source [1], accurately reflecting the limitations and empirical evidence.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "A survey of 380 respondents\u2014encompassing legal practitioners, banking officials, and corporate staff\u2014indicates that while the Act is recognized as a watershed for informational privacy, there is marked divergence in organizational preparedness and grievance expectations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Drawing on a survey from 380 respondents\u2014lawyers, employees of corporations, bank employees, and laypersons... The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "7.3",
+              "claim": "By grounding data rights in Supreme Court jurisprudence, the state has established essential baseline obligations, though the coexistence of categorical exemptions and sector-specific protocols introduces interpretative instability [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI."
+            },
+            {
+              "block": "7.3",
+              "claim": "By grounding data rights in Supreme Court jurisprudence, the state has established essential baseline obligations, though the coexistence of categorical exemptions and sector-specific protocols introduces interpretative instability [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            },
+            {
+              "block": "7.4",
+              "claim": "Current evidence is limited by the absence of longitudinal compliance data and the nascent stage of the DPDP Act\u2019s implementation [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The paper argues that, with the Act and its Rules awaiting enforcement, aligning legislative intent with stakeholder experiences is crucial to ensure practical efficacy in India\u2019s digital economy."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "AI ethics in Indian healthcare: a scoping review of national and international guidelines on privacy, data protection, and security",
+          "authors": [
+            "Joshi",
+            "Baisil",
+            "Kini B",
+            "Mehta",
+            "Datta"
+          ],
+          "year": 2026,
+          "doi": "10.1186/s12910-026-01435-1",
+          "url": "https://doi.org/10.1186/s12910-026-01435-1",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Objective To systematically map and critically analyze the provisions within Indian national frameworks (Digital Personal Data Protection Act 2023, ICMR guidelines) and key international ethical AI guidelines that address privacy and data security for AI-driven diagnostic tools, specifically within the Indian public health context. Methods A scoping review was conducted following the PRISMA-ScR framework. A comprehensive search of government publications, intergovernmental organization reports, and academic literature was performed to identify relevant national and international guidelines. Data were charted and synthesized thematically. Results The analysis reveals a fragmented Indian governance landscape, characterized by a principles-based national AI strategy (#AIforAll), sector-specific ethical guidelines (ICMR), and a new, general-purpose data protection law (DPDP Act). While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI. International frameworks serve as comparative reference points; the EU AI Act, in particular, offers a contrasting granular, risk-based regulatory model. Key tensions emerge between the universalist principles of international guidelines and the need for a \u201csituated ethics\u201d approach that addresses India\u2019s unique challenges, including the digital divide, data quality issues, and the difficulty of operationalizing meaningful consent. Conclusion Existing guidelines provide a foundational but incomplete framework for the safe and ethical deployment of AI diagnostics in Indian public health. There is a critical need to bridge the gap between high-level principles and on-the-ground implementation. This requires developing sector-specific regulations under the DPDP Act, establishing robust standards for data and algorithmic audits, and fostering a cooperative federalism approach that harmonizes international standards with the socio-technical and constitutional realities of India.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Stakeholder perceptions of India\u2019s Digital Personal Data Protection Act of 2023: an empirical study across legal, banking, and corporate sectors",
+          "authors": [
+            "Ahmed",
+            "Nasir"
+          ],
+          "year": 2026,
+          "doi": "10.3389/fsoc.2026.1753383",
+          "url": "https://doi.org/10.3389/fsoc.2026.1753383",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right. As India\u2019s first cross-sectoral law on privacy, the Act has come under close scrutiny amidst the proliferation of the data-intensive technologies. Drawing on a survey from 380 respondents\u2014lawyers, employees of corporations, bank employees, and laypersons, the paper employs IBM SPSS, to examine the perception of Act\u2019s impact on ease of business and innovation; its effectiveness in protecting data privacy, its capacity to balance privacy with business needs; adequacy of its grievance redressal mechanism, and levels of rights-awareness. The findings reveal sectoral variations in the understanding, expectations and compliance preparedness. The paper argues that, with the Act and its Rules awaiting enforcement, aligning legislative intent with stakeholder experiences is crucial to ensure practical efficacy in India\u2019s digital economy.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "39d0afd2e1ce3e05576d56678276bf0dc383719cdc64a3364f66203e29b188c5",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b23-privacy-classic.docx",
+    "sha256": "0b1f913267fcbd6a2ffd2989d294a3620738061c431c3350871c64f3dc481c27",
+    "bookmarks": 10,
+    "links": 2
+  },
+  "b23-privacy-original": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 92.0,
+      "3": 85.3,
+      "4": 90.4,
+      "5": 88.4,
+      "6": 91.5,
+      "7": 88.8,
+      "8": 91.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 87.79,
+        "band_coverage_pct": 34.52,
+        "largest_internal_gap_pt": 140.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.03,
+        "band_coverage_pct": 73.01,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 85.29,
+        "band_coverage_pct": 53.88,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 90.44,
+        "band_coverage_pct": 66.3,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 88.35,
+        "band_coverage_pct": 48.22,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.5,
+        "band_coverage_pct": 53.15,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 88.76,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.02,
+        "band_coverage_pct": 53.42,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.19,
+        "band_coverage_pct": 2.19,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 34.0,
+        "largest_internal_gap_pt": 316.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.7
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.7,
+          "status": "assessed",
+          "findings": [
+            "13 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.28,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 85.29,
+        "ordinary_body_avg_span_pct": 89.39,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Summary accurately outlines the seminar's focus on India's data protection transition, DPDP Act 2023, and structural tensions without unsupported claims.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report examines the evolving architecture of data protection in India, focusing on the transition from a fragmented regulatory landscape to the foundational statutory framework established by the Digital Personal Data Protection Act (DPDP Act) of 2023.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "Furthermore, the report explores the divergence in compliance preparedness across legal, banking, and corporate sectors.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Overview accurately reflects the legal transition and cites the sources appropriately for scoping research and stakeholder studies.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Empirical studies involving stakeholders from the legal, corporate, and banking domains suggest that while the Act provides a necessary baseline, clarity regarding grievance redressal and the balance between data-intensive innovation and privacy remains varied.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "2.1",
+              "claim": "This regulatory shift is essential for fostering public trust in the emerging digital infrastructure, as identified in recent scoping research regarding systemic implementation challenges [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Existing guidelines provide a foundational but incomplete framework for the safe and ethical deployment of AI diagnostics in Indian public health."
+            },
+            {
+              "block": "2.1",
+              "claim": "This regulatory shift is essential for fostering public trust in the emerging digital infrastructure, as identified in recent scoping research regarding systemic implementation challenges [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The paper argues that, with the Act and its Rules awaiting enforcement, aligning legislative intent with stakeholder experiences is crucial to ensure practical efficacy in India\u2019s digital economy."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives align directly with the planned research questions and properly tie citations to their respective scopes.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "A secondary objective is to analyze the specific provisions, duties, and exemptions codified within the Digital Personal Data Protection Act 2023 [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI."
+            },
+            {
+              "block": "3.1",
+              "claim": "A secondary objective is to analyze the specific provisions, duties, and exemptions codified within the Digital Personal Data Protection Act 2023 [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            },
+            {
+              "block": "3.2",
+              "claim": "A third objective focuses on evaluating sectoral stakeholder perceptions and compliance preparedness across legal, banking, and corporate domains [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Drawing on a survey from 380 respondents\u2014lawyers, employees of corporations, bank employees, and laypersons, the paper employs IBM SPSS, to examine the perception of Act\u2019s impact on ease of business and innovation... The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "3.3",
+              "claim": "Finally, the report assesses the tensions between universalist ethical principles and situated socio-technical challenges, particularly within public health artificial intelligence initiatives [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Key tensions emerge between the universalist principles of international guidelines and the need for a \u201csituated ethics\u201d approach that addresses India\u2019s unique challenges, including the digital divide, data quality issues, and the difficulty of operationalizing meaningful consent."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Introduction correctly contextualizes the regulatory background and utilizes citations matching the available source abstracts.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The legal architecture governing privacy in India has undergone a profound transformation, anchored by the landmark recognition of informational privacy as a fundamental right by the Supreme Court [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            },
+            {
+              "block": "4.1",
+              "claim": "As documented in recent policy and scoping reviews, national frameworks operate alongside sector-specific ethical guidelines, such as those issued by the Indian Council of Medical Research, creating a multifaceted compliance environment [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The analysis reveals a fragmented Indian governance landscape, characterized by a principles-based national AI strategy (#AIforAll), sector-specific ethical guidelines (ICMR), and a new, general-purpose data protection law (DPDP Act)."
+            },
+            {
+              "block": "4.2",
+              "claim": "Empirical research involving legal, banking, and corporate professionals indicates divergent levels of awareness and varying degrees of preparedness regarding compliance obligations and grievance redressal mechanisms [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "4.2",
+              "claim": "Furthermore, comparative analyses with international frameworks, such as the European Union's risk-based model, reveal fundamental tensions between universalist data protection standards and India's unique socio-technical challenges, including the digital divide and data quality issues [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "International frameworks serve as comparative reference points; the EU AI Act, in particular, offers a contrasting granular, risk-based regulatory model. Key tensions emerge between the universalist principles of international guidelines and the need for a \u201csituated ethics\u201d approach that addresses India\u2019s unique challenges, including the digital divide, data quality issues, and the difficulty of operationalizing meaningful consent."
+            },
+            {
+              "block": "4.3",
+              "claim": "Ultimately, the introduction of the Digital Personal Data Protection Act marks a watershed moment, yet its ultimate success will depend on rigorous administrative rulemaking and enforcement [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The paper argues that, with the Act and its Rules awaiting enforcement, aligning legislative intent with stakeholder experiences is crucial to ensure practical efficacy in India\u2019s digital economy."
+            },
+            {
+              "block": "4.3",
+              "claim": "Bridging the gap between legislative design and practical implementation necessitates cooperative engagement among regulators, industry stakeholders, and civil society [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "There is a critical need to bridge the gap between high-level principles and on-the-ground implementation. This requires developing sector-specific regulations under the DPDP Act, establishing robust standards for data and algorithmic audits, and fostering a cooperative federalism approach..."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section articulates advantages of the data fiduciary framework under the DPDP Act 2023, citing source [2] appropriately for constitutional privacy rights and grievance redressal mechanisms.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "By grounding statutory obligations in the constitutional recognition of informational privacy, the legislative framework establishes enforceable rights that empower individuals to seek grievance redressal against unauthorized data processing [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section discusses regulatory disadvantages and exemptions under the DPDP Act 2023, referencing sources [1] and [2] for public health exemptions and privacy impacts.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "A primary concern involves the broad statutory exemptions granted to public health and research activities under the Digital Personal Data Protection Act 2023, which create critical legal ambiguities for data-intensive artificial intelligence applications [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI."
+            },
+            {
+              "block": "6.0",
+              "claim": "Consequently, data subjects may find their personal health records processed by public or private entities without equivalent transparency or recourse, undermining the comprehensive scope of the fundamental right to informational privacy [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            },
+            {
+              "block": "6.1",
+              "claim": "Standard digital notice mechanisms often fail to account for the prevailing digital divide, varying levels of digital literacy, and linguistic multiplicity across Indian states, rendering blanket consent paradigms largely symbolic rather than voluntary or informed [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Key tensions emerge between the universalist principles of international guidelines and the need for a \u201csituated ethics\u201d approach that addresses India\u2019s unique challenges, including the digital divide, data quality issues, and the difficulty of operationalizing meaningful consent."
+            },
+            {
+              "block": "6.2",
+              "claim": "Legal, banking, and corporate professionals exhibit divergent levels of understanding regarding their compliance obligations, indicating that legislative intent has not yet translated into uniform operational readiness [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "6.2",
+              "claim": "Without targeted sector-specific regulations and robust independent auditing standards, the gap between high-level statutory principles and on-the-ground implementation will continue to widen [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "There is a critical need to bridge the gap between high-level principles and on-the-ground implementation. This requires developing sector-specific regulations under the DPDP Act, establishing robust standards for data and algorithmic audits"
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The application section correctly references source [1] regarding public health AI diagnostics and statutory exemptions under the DPDP Act.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "In the public health domain, the integration of AI-driven diagnostic tools has prompted a shift toward rigorous data governance, yet researchers highlight significant ambiguities within the Act [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis and conclusion integrate survey findings from source [2] and scoping findings from source [1], accurately reflecting the limitations and empirical evidence.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "A survey of 380 respondents\u2014encompassing legal practitioners, banking officials, and corporate staff\u2014indicates that while the Act is recognized as a watershed for informational privacy, there is marked divergence in organizational preparedness and grievance expectations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Drawing on a survey from 380 respondents\u2014lawyers, employees of corporations, bank employees, and laypersons... The findings reveal sectoral variations in the understanding, expectations and compliance preparedness."
+            },
+            {
+              "block": "7.3",
+              "claim": "By grounding data rights in Supreme Court jurisprudence, the state has established essential baseline obligations, though the coexistence of categorical exemptions and sector-specific protocols introduces interpretative instability [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI."
+            },
+            {
+              "block": "7.3",
+              "claim": "By grounding data rights in Supreme Court jurisprudence, the state has established essential baseline obligations, though the coexistence of categorical exemptions and sector-specific protocols introduces interpretative instability [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right."
+            },
+            {
+              "block": "7.4",
+              "claim": "Current evidence is limited by the absence of longitudinal compliance data and the nascent stage of the DPDP Act\u2019s implementation [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The paper argues that, with the Act and its Rules awaiting enforcement, aligning legislative intent with stakeholder experiences is crucial to ensure practical efficacy in India\u2019s digital economy."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "AI ethics in Indian healthcare: a scoping review of national and international guidelines on privacy, data protection, and security",
+          "authors": [
+            "Joshi",
+            "Baisil",
+            "Kini B",
+            "Mehta",
+            "Datta"
+          ],
+          "year": 2026,
+          "doi": "10.1186/s12910-026-01435-1",
+          "url": "https://doi.org/10.1186/s12910-026-01435-1",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Objective To systematically map and critically analyze the provisions within Indian national frameworks (Digital Personal Data Protection Act 2023, ICMR guidelines) and key international ethical AI guidelines that address privacy and data security for AI-driven diagnostic tools, specifically within the Indian public health context. Methods A scoping review was conducted following the PRISMA-ScR framework. A comprehensive search of government publications, intergovernmental organization reports, and academic literature was performed to identify relevant national and international guidelines. Data were charted and synthesized thematically. Results The analysis reveals a fragmented Indian governance landscape, characterized by a principles-based national AI strategy (#AIforAll), sector-specific ethical guidelines (ICMR), and a new, general-purpose data protection law (DPDP Act). While the DPDP Act establishes foundational data fiduciary obligations, its broad exemptions for public health and research create ambiguities for data-intensive AI. International frameworks serve as comparative reference points; the EU AI Act, in particular, offers a contrasting granular, risk-based regulatory model. Key tensions emerge between the universalist principles of international guidelines and the need for a \u201csituated ethics\u201d approach that addresses India\u2019s unique challenges, including the digital divide, data quality issues, and the difficulty of operationalizing meaningful consent. Conclusion Existing guidelines provide a foundational but incomplete framework for the safe and ethical deployment of AI diagnostics in Indian public health. There is a critical need to bridge the gap between high-level principles and on-the-ground implementation. This requires developing sector-specific regulations under the DPDP Act, establishing robust standards for data and algorithmic audits, and fostering a cooperative federalism approach that harmonizes international standards with the socio-technical and constitutional realities of India.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Stakeholder perceptions of India\u2019s Digital Personal Data Protection Act of 2023: an empirical study across legal, banking, and corporate sectors",
+          "authors": [
+            "Ahmed",
+            "Nasir"
+          ],
+          "year": 2026,
+          "doi": "10.3389/fsoc.2026.1753383",
+          "url": "https://doi.org/10.3389/fsoc.2026.1753383",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The Digital Personal Data Protection Act, 2023 marks a watershed in the India\u2019s data protection regime, building on Supreme Court\u2019s recognition of right to privacy including informational privacy, as a fundamental right. As India\u2019s first cross-sectoral law on privacy, the Act has come under close scrutiny amidst the proliferation of the data-intensive technologies. Drawing on a survey from 380 respondents\u2014lawyers, employees of corporations, bank employees, and laypersons, the paper employs IBM SPSS, to examine the perception of Act\u2019s impact on ease of business and innovation; its effectiveness in protecting data privacy, its capacity to balance privacy with business needs; adequacy of its grievance redressal mechanism, and levels of rights-awareness. The findings reveal sectoral variations in the understanding, expectations and compliance preparedness. The paper argues that, with the Act and its Rules awaiting enforcement, aligning legislative intent with stakeholder experiences is crucial to ensure practical efficacy in India\u2019s digital economy.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "39d0afd2e1ce3e05576d56678276bf0dc383719cdc64a3364f66203e29b188c5",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b23-privacy-original.docx",
+    "sha256": "a5936086869157f778071b380c3fd454ebd2163045583611d0afe6a1eb69ec26",
+    "bookmarks": 10,
+    "links": 2
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "b12-narayan": "HTTP 503: {\"detail\": \"The generated report did not pass verification. Your completed research is saved. A reference exceeds the printable width and would be cut off. Retry to continue from your saved work.\", \"error\": {\"category\": \"recoverable\", \"code\": \"ACADEMIC_VERIFICATION_INCOMPLETE\", \"message\": \"The generated report did not pass verification. Your completed research is saved. A reference exceeds the printable width and would be cut off.\", \"nextAction\": \"Retry to continue from your saved work.\", \"retryable\": true, \"reference\": \"2966df0c413d\"}}"
+}

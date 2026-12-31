@@ -1,0 +1,876 @@
+{
+  "dijkstra": {
+    "status": 200,
+    "seconds": 43.42,
+    "revision": {
+      "commit": "3250b07254a8e9cb221942b277da33ce3190dacd",
+      "workingTreeDirty": false,
+      "workingTreeChangesSha256": null,
+      "started": "2026-12-27T21:54:30-0800"
+    },
+    "title": "Dijkstra's Algorithm for Shortest Paths in Weighted Graphs",
+    "pagination": {
+      "requestedPages": 8,
+      "exhibitPages": 0,
+      "totalPages": 8,
+      "policy": "The requested page count is the total length of the PDF."
+    },
+    "reviewStatus": "passed",
+    "reviewedSections": 11,
+    "totalSections": 11,
+    "findings": [],
+    "styles": {
+      "classic": {
+        "pdf": "dijkstra-classic.pdf",
+        "sha256": "e83833c0f6a9864cc345085c1ce8b956be49fdf883e711c7be7600bd66372c11",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": 9.5,
+          "technical_depth": 9.5,
+          "research_and_references": 9.0
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 89,
+            "body": false,
+            "verticalFill": 99.09,
+            "bandCoverage": 41.55,
+            "vectorDrawings": 9,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 295,
+            "body": true,
+            "verticalFill": 94.42,
+            "bandCoverage": 69.86,
+            "vectorDrawings": 33,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 231,
+            "body": true,
+            "verticalFill": 87.56,
+            "bandCoverage": 59.7,
+            "vectorDrawings": 34,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 294,
+            "body": true,
+            "verticalFill": 93.33,
+            "bandCoverage": 78.3,
+            "vectorDrawings": 23,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 409,
+            "body": true,
+            "verticalFill": 96.39,
+            "bandCoverage": 72.33,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 460,
+            "body": true,
+            "verticalFill": 94.32,
+            "bandCoverage": 68.97,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 248,
+            "body": true,
+            "verticalFill": 83.45,
+            "bandCoverage": 50.68,
+            "vectorDrawings": 15,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 85,
+            "body": false,
+            "verticalFill": 97.75,
+            "bandCoverage": 38.68,
+            "vectorDrawings": 30,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "dijkstra-classic.docx",
+          "sha256": "fbdd6af5acead6cf0309613a1e68d159ffc3727b5d482770fa2e298d810fbb50",
+          "editableParagraphs": 70,
+          "editableTables": 6,
+          "reportParagraphs": 20,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "modern": {
+        "pdf": "dijkstra-modern.pdf",
+        "sha256": "b5c080c20d120f606cf28c21c6693117fb95ffe532255e22ddb4dbbfd6dfe57e",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": 9.5,
+          "technical_depth": 9.5,
+          "research_and_references": 9.0
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 71,
+            "body": false,
+            "verticalFill": 94.77,
+            "bandCoverage": 30.46,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 308,
+            "body": true,
+            "verticalFill": 92.21,
+            "bandCoverage": 71.73,
+            "vectorDrawings": 21,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 244,
+            "body": true,
+            "verticalFill": 88.16,
+            "bandCoverage": 61.39,
+            "vectorDrawings": 31,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 307,
+            "body": true,
+            "verticalFill": 94.02,
+            "bandCoverage": 80.31,
+            "vectorDrawings": 14,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 422,
+            "body": true,
+            "verticalFill": 93.01,
+            "bandCoverage": 68.94,
+            "vectorDrawings": 11,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 473,
+            "body": true,
+            "verticalFill": 95.04,
+            "bandCoverage": 74.58,
+            "vectorDrawings": 16,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 261,
+            "body": true,
+            "verticalFill": 83.98,
+            "bandCoverage": 52.23,
+            "vectorDrawings": 11,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 98,
+            "body": false,
+            "verticalFill": 96.23,
+            "bandCoverage": 39.86,
+            "vectorDrawings": 20,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "dijkstra-modern.docx",
+          "sha256": "310644a8f1fd7f6cc84afe9433e121259fae850e49432e3e34c7758c9066b9dd",
+          "editableParagraphs": 72,
+          "editableTables": 6,
+          "reportParagraphs": 20,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "original": {
+        "pdf": "dijkstra-original.pdf",
+        "sha256": "29c41adf4a02cb1a1f9fb021d316dcfa252e61c75f504ca526232e250306ae04",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": 9.5,
+          "technical_depth": 9.5,
+          "research_and_references": 9.0
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 59,
+            "body": false,
+            "verticalFill": 85.73,
+            "bandCoverage": 24.77,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 293,
+            "body": true,
+            "verticalFill": 90.66,
+            "bandCoverage": 67.53,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 231,
+            "body": true,
+            "verticalFill": 86.22,
+            "bandCoverage": 59.56,
+            "vectorDrawings": 29,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 294,
+            "body": true,
+            "verticalFill": 91.99,
+            "bandCoverage": 78.16,
+            "vectorDrawings": 16,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 409,
+            "body": true,
+            "verticalFill": 95.05,
+            "bandCoverage": 72.19,
+            "vectorDrawings": 13,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 460,
+            "body": true,
+            "verticalFill": 96.38,
+            "bandCoverage": 68.84,
+            "vectorDrawings": 14,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 248,
+            "body": true,
+            "verticalFill": 82.11,
+            "bandCoverage": 50.55,
+            "vectorDrawings": 9,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 85,
+            "body": false,
+            "verticalFill": 98.61,
+            "bandCoverage": 38.58,
+            "vectorDrawings": 24,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "dijkstra-original.docx",
+          "sha256": "0c49d1452d3ac835d52dd2be741a1de23ffeca66f06f8ff904cadabf02026dd8",
+          "editableParagraphs": 70,
+          "editableTables": 6,
+          "reportParagraphs": 20,
+          "paragraphsNotMatchedExactly": []
+        }
+      }
+    },
+    "currentChecks": {
+      "status": "incomplete",
+      "reason": "The signed source evidence could not be read in this process."
+    }
+  },
+  "printing": {
+    "status": 200,
+    "seconds": 69.32,
+    "revision": {
+      "commit": "3250b07254a8e9cb221942b277da33ce3190dacd",
+      "workingTreeDirty": false,
+      "workingTreeChangesSha256": null,
+      "started": "2026-12-27T21:54:30-0800"
+    },
+    "title": "The Spread of Movable Type Printing in Fifteenth-Century Europe",
+    "pagination": {
+      "requestedPages": 9,
+      "exhibitPages": 1,
+      "totalPages": 10,
+      "policy": "The seminar template contains 9 pages. Uploaded photos are appended on additional exhibit pages, with up to two photos per page."
+    },
+    "reviewStatus": "passed",
+    "reviewedSections": 8,
+    "totalSections": 8,
+    "findings": [],
+    "styles": {
+      "classic": {
+        "pdf": "printing-classic.pdf",
+        "sha256": "dabe7f672759eb617a9c507aa2a6c2ed4543e5ed26cfe2b31af4670f49d63500",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": null,
+          "technical_depth": 9.5,
+          "research_and_references": 8.2
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "not-applicable",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 93,
+            "body": false,
+            "verticalFill": 99.09,
+            "bandCoverage": 43.19,
+            "vectorDrawings": 9,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 257,
+            "body": true,
+            "verticalFill": 95.58,
+            "bandCoverage": 77.12,
+            "vectorDrawings": 45,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 312,
+            "body": true,
+            "verticalFill": 91.49,
+            "bandCoverage": 57.19,
+            "vectorDrawings": 17,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 379,
+            "body": true,
+            "verticalFill": 90.58,
+            "bandCoverage": 56.58,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 349,
+            "body": true,
+            "verticalFill": 92.43,
+            "bandCoverage": 50.0,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 374,
+            "body": true,
+            "verticalFill": 91.27,
+            "bandCoverage": 54.93,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 339,
+            "body": true,
+            "verticalFill": 90.1,
+            "bandCoverage": 50.0,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 310,
+            "body": true,
+            "verticalFill": 89.06,
+            "bandCoverage": 48.63,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 4,
+            "body": false,
+            "verticalFill": 2.33,
+            "bandCoverage": 2.33,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 10,
+            "words": 90,
+            "body": false,
+            "verticalFill": 97.75,
+            "bandCoverage": 37.04,
+            "vectorDrawings": 29,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "printing-classic.docx",
+          "sha256": "bda49de7578663ac6bdfdeff2b814ea193455db5fe18c44dbf6acc24f8d6651c",
+          "editableParagraphs": 57,
+          "editableTables": 3,
+          "reportParagraphs": 19,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "modern": {
+        "pdf": "printing-modern.pdf",
+        "sha256": "b58e89c82d2491a288f9d779254f625c94538b96b393ba2135adebc62bc77b9c",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": null,
+          "technical_depth": 9.5,
+          "research_and_references": 8.2
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "not-applicable",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 75,
+            "body": false,
+            "verticalFill": 94.77,
+            "bandCoverage": 31.57,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 270,
+            "body": true,
+            "verticalFill": 94.5,
+            "bandCoverage": 77.3,
+            "vectorDrawings": 29,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 325,
+            "body": true,
+            "verticalFill": 92.16,
+            "bandCoverage": 58.84,
+            "vectorDrawings": 14,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 392,
+            "body": true,
+            "verticalFill": 91.23,
+            "bandCoverage": 58.22,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 362,
+            "body": true,
+            "verticalFill": 90.35,
+            "bandCoverage": 51.53,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 387,
+            "body": true,
+            "verticalFill": 91.93,
+            "bandCoverage": 56.55,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 352,
+            "body": true,
+            "verticalFill": 90.74,
+            "bandCoverage": 51.53,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 323,
+            "body": true,
+            "verticalFill": 89.69,
+            "bandCoverage": 50.14,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 17,
+            "body": false,
+            "verticalFill": 3.06,
+            "bandCoverage": 3.06,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 10,
+            "words": 103,
+            "body": false,
+            "verticalFill": 96.23,
+            "bandCoverage": 38.19,
+            "vectorDrawings": 19,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "printing-modern.docx",
+          "sha256": "b4bef76884b14e0ed2200c4a11aec91425cb2d06ccf94a6db1609df21cd5dac8",
+          "editableParagraphs": 59,
+          "editableTables": 3,
+          "reportParagraphs": 19,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "original": {
+        "pdf": "printing-original.pdf",
+        "sha256": "6d6c045314fd66fab67abd8c5d86622a24fe9b064481b499a3bdb84cd87a05e6",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.0,
+          "numerical_accuracy": null,
+          "technical_depth": 9.5,
+          "research_and_references": 8.2
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "not-applicable",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 84,
+            "body": false,
+            "verticalFill": 87.79,
+            "bandCoverage": 37.4,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 253,
+            "body": true,
+            "verticalFill": 92.31,
+            "bandCoverage": 74.79,
+            "vectorDrawings": 27,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 312,
+            "body": true,
+            "verticalFill": 90.15,
+            "bandCoverage": 57.05,
+            "vectorDrawings": 12,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 379,
+            "body": true,
+            "verticalFill": 92.05,
+            "bandCoverage": 56.44,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 349,
+            "body": true,
+            "verticalFill": 91.09,
+            "bandCoverage": 49.86,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 374,
+            "body": true,
+            "verticalFill": 92.19,
+            "bandCoverage": 54.79,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 339,
+            "body": true,
+            "verticalFill": 88.76,
+            "bandCoverage": 49.86,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 310,
+            "body": true,
+            "verticalFill": 87.73,
+            "bandCoverage": 48.49,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 4,
+            "body": false,
+            "verticalFill": 2.19,
+            "bandCoverage": 2.19,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 10,
+            "words": 90,
+            "body": false,
+            "verticalFill": 98.61,
+            "bandCoverage": 36.93,
+            "vectorDrawings": 23,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "printing-original.docx",
+          "sha256": "0ff0b0e91a07f6b74124aec05c11763a492726c73bd678842d016d97255abf7a",
+          "editableParagraphs": 57,
+          "editableTables": 3,
+          "reportParagraphs": 19,
+          "paragraphsNotMatchedExactly": []
+        }
+      }
+    },
+    "currentChecks": {
+      "status": "incomplete",
+      "reason": "The signed source evidence could not be read in this process."
+    }
+  }
+}

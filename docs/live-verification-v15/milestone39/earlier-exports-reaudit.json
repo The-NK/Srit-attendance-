@@ -1,0 +1,629 @@
+{
+ "commit": "96726c0",
+ "exports": 48,
+ "flagged": 35,
+ "note": "Deterministic re-audit. No earlier export has fresh independent verification, so none is reused.",
+ "cases": {
+  "b01-rainwater": {
+   "run": "run48",
+   "signatureValid": false,
+   "earlierScreenFindings": 9,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "The worked calculation sits under \"4.1 Model Operation\" while a later section is set aside for it."
+    }
+   ],
+   "reusable": false
+  },
+  "b02-powerfactor": {
+   "run": "run44",
+   "signatureValid": false,
+   "earlierScreenFindings": 4,
+   "findings": [
+    {
+     "category": "diagrams_and_charts",
+     "penalty": 2.0,
+     "finding": "\"Architecture of an industrial system utilizing shunt capacitor banks for compensation.\" draws a feedback loop that the described method does not have."
+    },
+    {
+     "category": "research_and_references",
+     "penalty": 0.75,
+     "finding": "1 sentences copy a source's wording without quotation marks."
+    }
+   ],
+   "reusable": false
+  },
+  "b03-corrosion": {
+   "run": "run42",
+   "signatureValid": false,
+   "earlierScreenFindings": 9,
+   "findings": [],
+   "reusable": false
+  },
+  "b04-inflation": {
+   "run": "run45",
+   "signatureValid": false,
+   "earlierScreenFindings": 8,
+   "findings": [
+    {
+     "category": "research_and_references",
+     "penalty": 0.75,
+     "finding": "1 sentences copy a source's wording without quotation marks."
+    }
+   ],
+   "reusable": false
+  },
+  "b05-memory": {
+   "run": "run46",
+   "signatureValid": false,
+   "earlierScreenFindings": 10,
+   "findings": [
+    {
+     "category": "diagrams_and_charts",
+     "penalty": 2.0,
+     "finding": "\"Proposed architecture for managing item features and ordinal positions in SWM.\" draws a feedback loop that the described method does not have."
+    },
+    {
+     "category": "research_and_references",
+     "penalty": 1.5,
+     "finding": "2 sentences copy a source's wording without quotation marks."
+    },
+    {
+     "category": "research_and_references",
+     "penalty": 0.5,
+     "finding": "Every source for this interpretive report was read only as an abstract."
+    }
+   ],
+   "reusable": false
+  },
+  "b06-microplastics": {
+   "run": "run44",
+   "signatureValid": false,
+   "earlierScreenFindings": 14,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "Calculated results appear before the methodology section."
+    },
+    {
+     "category": "diagrams_and_charts",
+     "penalty": 2.0,
+     "finding": "\"Architecture of microplastic transport pathways from terrestrial sources to aquatic sinks.\" draws a feedback loop that the described method does not have."
+    }
+   ],
+   "reusable": false
+  },
+  "b07-antibiotics": {
+   "run": "run49",
+   "signatureValid": false,
+   "earlierScreenFindings": 12,
+   "findings": [],
+   "reusable": false
+  },
+  "b08-spring": {
+   "run": "run44",
+   "signatureValid": false,
+   "earlierScreenFindings": 7,
+   "findings": [],
+   "reusable": false
+  },
+  "b09-hashing": {
+   "run": "run42",
+   "signatureValid": false,
+   "earlierScreenFindings": 1,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "Calculated results appear before the methodology section."
+    }
+   ],
+   "reusable": false
+  },
+  "b10-photoelectric": {
+   "run": "run49",
+   "signatureValid": false,
+   "earlierScreenFindings": 5,
+   "findings": [],
+   "reusable": false
+  },
+  "b11-irrigation": {
+   "run": "run44",
+   "signatureValid": false,
+   "earlierScreenFindings": 11,
+   "findings": [],
+   "reusable": false
+  },
+  "b12-narayan": {
+   "run": "run46",
+   "signatureValid": false,
+   "earlierScreenFindings": 0,
+   "findings": [
+    {
+     "category": "technical_depth",
+     "penalty": 1.2,
+     "finding": "3 sentences offer generic commentary, for example: \"Through these structured aims, the seminar provides a rigorous framework for understanding the intricate…\""
+    },
+    {
+     "category": "research_and_references",
+     "penalty": 1.5,
+     "finding": "Only 6 of 72 body sentences in this source-based report cite evidence."
+    }
+   ],
+   "reusable": false
+  },
+  "b13-tunnelling": {
+   "run": "run48",
+   "signatureValid": false,
+   "earlierScreenFindings": 6,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "Calculated results appear before the methodology section."
+    }
+   ],
+   "reusable": false
+  },
+  "b14-rooftop-solar": {
+   "run": "run43",
+   "signatureValid": false,
+   "earlierScreenFindings": 2,
+   "findings": [],
+   "reusable": false
+  },
+  "b15-webster": {
+   "run": "run129",
+   "signatureValid": true,
+   "earlierScreenFindings": null,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "The section \"4. Objective\" states no aim."
+    },
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "Calculated results appear before the methodology section."
+    },
+    {
+     "category": "diagrams_and_charts",
+     "penalty": 2.0,
+     "finding": "\"This architecture illustrates the Webster method workflow, where traffic flow inputs and lost time…\" draws a feedback loop that the described method does not have."
+    }
+   ],
+   "reusable": false
+  },
+  "b16-overfitting": {
+   "run": "run50",
+   "signatureValid": false,
+   "earlierScreenFindings": 6,
+   "findings": [
+    {
+     "category": "numerical_accuracy",
+     "penalty": 3.0,
+     "finding": "The calculation model is unsound: Input n counts repeated cross-validation folds as independent observations. Repeated folds share data, so dividing by their square root understates the standard error. Use an independent sample, or describe the spread without a confidence interval."
+    }
+   ],
+   "reusable": false
+  },
+  "b17-crispr": {
+   "run": "run42",
+   "signatureValid": false,
+   "earlierScreenFindings": 8,
+   "findings": [
+    {
+     "category": "research_and_references",
+     "penalty": 0.5,
+     "finding": "Every source for this interpretive report was read only as an abstract."
+    }
+   ],
+   "reusable": false
+  },
+  "b18-rcfilter": {
+   "run": "run47",
+   "signatureValid": false,
+   "earlierScreenFindings": 5,
+   "findings": [
+    {
+     "category": "technical_depth",
+     "penalty": 2.5,
+     "finding": "5 sections hold fewer than 30 words, for example \"1.4 Applications\"."
+    }
+   ],
+   "reusable": false
+  },
+  "b19-eoq": {
+   "run": "run51",
+   "signatureValid": false,
+   "earlierScreenFindings": 5,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "Calculated results appear before the methodology section."
+    },
+    {
+     "category": "diagrams_and_charts",
+     "penalty": 2.0,
+     "finding": "\"The EOQ model closes the loop between market demand and inventory storage.\" draws a feedback loop that the described method does not have."
+    }
+   ],
+   "reusable": false
+  },
+  "b20-monsoon": {
+   "run": "run44",
+   "signatureValid": false,
+   "earlierScreenFindings": 7,
+   "findings": [
+    {
+     "category": "research_and_references",
+     "penalty": 0.75,
+     "finding": "1 sentences copy a source's wording without quotation marks."
+    },
+    {
+     "category": "research_and_references",
+     "penalty": 0.5,
+     "finding": "Every source for this interpretive report was read only as an abstract."
+    }
+   ],
+   "reusable": false
+  },
+  "b21-newton": {
+   "run": "run44",
+   "signatureValid": false,
+   "earlierScreenFindings": 12,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "Calculated results appear before the methodology section."
+    }
+   ],
+   "reusable": false
+  },
+  "b22-refrigeration": {
+   "run": "run42",
+   "signatureValid": false,
+   "earlierScreenFindings": 18,
+   "findings": [
+    {
+     "category": "technical_depth",
+     "penalty": 1.5,
+     "finding": "3 sentences restate points made earlier, for example: \"The vapour compression refrigeration model is governed by continuous circulation through four components: evaporator,…\""
+    }
+   ],
+   "reusable": false
+  },
+  "b23-privacy": {
+   "run": "run42",
+   "signatureValid": false,
+   "earlierScreenFindings": 10,
+   "findings": [],
+   "reusable": false
+  },
+  "bayes": {
+   "run": "run41",
+   "signatureValid": false,
+   "earlierScreenFindings": 2,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "Calculated results appear before the methodology section."
+    },
+    {
+     "category": "diagrams_and_charts",
+     "penalty": 0.5,
+     "finding": "A diagram uses generic labels in place of subject-specific ones."
+    }
+   ],
+   "reusable": false
+  },
+  "bloom": {
+   "run": "run38",
+   "signatureValid": false,
+   "earlierScreenFindings": 9,
+   "findings": [],
+   "reusable": false
+  },
+  "dijkstra": {
+   "run": "run40",
+   "signatureValid": false,
+   "earlierScreenFindings": 1,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "Calculated results appear before the methodology section."
+    }
+   ],
+   "reusable": false
+  },
+  "enzyme": {
+   "run": "run41",
+   "signatureValid": false,
+   "earlierScreenFindings": 11,
+   "findings": [
+    {
+     "category": "diagrams_and_charts",
+     "penalty": 2.0,
+     "finding": "\"The assay workflow connects tissue preparation with spectrophotometric analysis.\" draws a feedback loop that the described method does not have."
+    }
+   ],
+   "reusable": false
+  },
+  "h01-base-isolation": {
+   "run": "run123",
+   "signatureValid": true,
+   "earlierScreenFindings": null,
+   "findings": [
+    {
+     "category": "diagrams_and_charts",
+     "penalty": 0.5,
+     "finding": "A diagram uses generic labels in place of subject-specific ones."
+    }
+   ],
+   "reusable": false
+  },
+  "h02-huffman": {
+   "run": "run64",
+   "signatureValid": false,
+   "earlierScreenFindings": 9,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "Calculated results appear before the methodology section."
+    }
+   ],
+   "reusable": false
+  },
+  "h03-green-revolution": {
+   "run": "run130",
+   "signatureValid": true,
+   "earlierScreenFindings": null,
+   "findings": [
+    {
+     "category": "research_and_references",
+     "penalty": 1.5,
+     "finding": "Only 8 of 65 body sentences in this source-based report cite evidence."
+    }
+   ],
+   "reusable": false
+  },
+  "h04-osmosis": {
+   "run": "run54",
+   "signatureValid": false,
+   "earlierScreenFindings": 1,
+   "findings": [],
+   "reusable": false
+  },
+  "h05-pendulum": {
+   "run": "run61",
+   "signatureValid": false,
+   "earlierScreenFindings": 2,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "Calculated results appear before the methodology section."
+    }
+   ],
+   "reusable": false
+  },
+  "h06-consensus": {
+   "run": "run58",
+   "signatureValid": false,
+   "earlierScreenFindings": 3,
+   "findings": [
+    {
+     "category": "numerical_accuracy",
+     "penalty": 3.0,
+     "finding": "The calculation model is unsound: Input H (network hash rate) is a rate per unit time but is declared dimensionless. Declare its unit, such as 1/s, and keep the time basis explicit in every step."
+    }
+   ],
+   "reusable": false
+  },
+  "h07-rc-beam": {
+   "run": "run122",
+   "signatureValid": true,
+   "earlierScreenFindings": null,
+   "findings": [
+    {
+     "category": "technical_depth",
+     "penalty": 1.0,
+     "finding": "2 sentences restate points made earlier, for example: \"The study of damage areas identifies three distinct parts: the blasting crater, the front…\""
+    }
+   ],
+   "reusable": false
+  },
+  "h08-nudges": {
+   "run": "run55",
+   "signatureValid": false,
+   "earlierScreenFindings": 2,
+   "findings": [
+    {
+     "category": "research_and_references",
+     "penalty": 0.5,
+     "finding": "Every source for this interpretive report was read only as an abstract."
+    }
+   ],
+   "reusable": false
+  },
+  "h09-resistors": {
+   "run": "run54",
+   "signatureValid": false,
+   "earlierScreenFindings": 7,
+   "findings": [
+    {
+     "category": "technical_depth",
+     "penalty": 1.5,
+     "finding": "3 sections hold fewer than 30 words, for example \"3.3 Relationships\"."
+    },
+    {
+     "category": "diagrams_and_charts",
+     "penalty": 0.5,
+     "finding": "A diagram uses generic labels in place of subject-specific ones."
+    }
+   ],
+   "reusable": false
+  },
+  "h10-bhakti": {
+   "run": "run54",
+   "signatureValid": false,
+   "earlierScreenFindings": 4,
+   "findings": [
+    {
+     "category": "research_and_references",
+     "penalty": 1.5,
+     "finding": "Only 8 of 66 body sentences in this source-based report cite evidence."
+    }
+   ],
+   "reusable": false
+  },
+  "heat": {
+   "run": "run38",
+   "signatureValid": false,
+   "earlierScreenFindings": 13,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 0.5,
+     "finding": "A paragraph opens with \"These engineering measures\" although nothing before it supplies the reference."
+    },
+    {
+     "category": "research_and_references",
+     "penalty": 3.0,
+     "finding": "5 sentences copy a source's wording without quotation marks."
+    }
+   ],
+   "reusable": false
+  },
+  "lichen": {
+   "run": "run38",
+   "signatureValid": false,
+   "earlierScreenFindings": 8,
+   "findings": [],
+   "reusable": false
+  },
+  "m01-photo-paraphrase": {
+   "run": "run50",
+   "signatureValid": false,
+   "earlierScreenFindings": 2,
+   "findings": [],
+   "reusable": false
+  },
+  "m02-photo-numeric": {
+   "run": "run50",
+   "signatureValid": false,
+   "earlierScreenFindings": 1,
+   "findings": [],
+   "reusable": false
+  },
+  "m03-eoq-type": {
+   "run": "run53",
+   "signatureValid": false,
+   "earlierScreenFindings": 17,
+   "findings": [
+    {
+     "category": "technical_depth",
+     "penalty": 2.5,
+     "finding": "5 sections hold fewer than 30 words, for example \"1.5 Sustainable development goals addressed\"."
+    }
+   ],
+   "reusable": false
+  },
+  "m04-eoq-pages": {
+   "run": "run51",
+   "signatureValid": false,
+   "earlierScreenFindings": 6,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "The section \"4. Objective\" states no aim."
+    },
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "Calculated results appear before the methodology section."
+    }
+   ],
+   "reusable": false
+  },
+  "m05-eoq-paraphrase": {
+   "run": "run51",
+   "signatureValid": false,
+   "earlierScreenFindings": 9,
+   "findings": [
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "The section \"4. Objective\" states no aim."
+    },
+    {
+     "category": "academic_presentation",
+     "penalty": 1.0,
+     "finding": "Calculated results appear before the methodology section."
+    }
+   ],
+   "reusable": false
+  },
+  "printing": {
+   "run": "run40",
+   "signatureValid": false,
+   "earlierScreenFindings": 20,
+   "findings": [
+    {
+     "category": "research_and_references",
+     "penalty": 0.75,
+     "finding": "1 sentences copy a source's wording without quotation marks."
+    },
+    {
+     "category": "research_and_references",
+     "penalty": 0.5,
+     "finding": "Every source for this interpretive report was read only as an abstract."
+    }
+   ],
+   "reusable": false
+  },
+  "salt": {
+   "run": "run38",
+   "signatureValid": false,
+   "earlierScreenFindings": 8,
+   "findings": [
+    {
+     "category": "research_and_references",
+     "penalty": 1.5,
+     "finding": "Only 4 of 70 body sentences in this source-based report cite evidence."
+    }
+   ],
+   "reusable": false
+  },
+  "tidal": {
+   "run": "run38",
+   "signatureValid": false,
+   "earlierScreenFindings": 13,
+   "findings": [
+    {
+     "category": "technical_depth",
+     "penalty": 2.5,
+     "finding": "5 sections hold fewer than 30 words, for example \"3.1 Model Architecture\"."
+    }
+   ],
+   "reusable": false
+  },
+  "truss": {
+   "run": "run41",
+   "signatureValid": false,
+   "earlierScreenFindings": 14,
+   "findings": [],
+   "reusable": false
+  }
+ }
+}

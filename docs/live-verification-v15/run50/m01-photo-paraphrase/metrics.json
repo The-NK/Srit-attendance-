@@ -1,0 +1,1142 @@
+{
+  "m01-photo-paraphrase-modern": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 91.9,
+      "3": 91.7,
+      "4": 92.0,
+      "5": 93.9
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 30.46,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 68.38,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.67,
+        "band_coverage_pct": 74.62,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.97,
+        "band_coverage_pct": 64.21,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.86,
+        "band_coverage_pct": 72.4,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 33.9,
+        "largest_internal_gap_pt": 245.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.7
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 10 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.7,
+          "status": "assessed",
+          "findings": [
+            "2 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.31,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 91.67,
+        "ordinary_body_avg_span_pct": 91.83,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "7.2 Benefits",
+              "block": "4.3",
+              "category": "missing analysis",
+              "severity": "major",
+              "message": "This section is headed Benefits but does not explain any benefit. Explain the practical implications of the analysis.",
+              "evidence": "The resulting stopping potential is 0.7996 V. These findings confirm the energy conservation law, where the individual photon energy dictates the kinetic capability of the photoelectron, validated by mechanisms where light-matter interactions, such as surface plasmon excitation, detect hot electrons [1]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately defines the photoelectric effect and context, though citation 1 is marginally relevant as it discusses detection of hot electrons via surface plasmon excitation.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "The study of this interaction provides insight into the electronic density and state of various metals, as observed in applications involving surface plasmon excitation [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Light emission via surface plasmon excitation can be used as a sensitive detector for hot electrons in metal\u2010insulator\u2010metal structures."
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Overview provides necessary context for the calculations and properly acknowledges the use of illustrative parameters.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "Such analysis mirrors investigative techniques used in detecting hot electrons through surface plasmon interactions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Light emission via surface plasmon excitation can be used as a sensitive detector for hot electrons in metal\u2010insulator\u2010metal structures."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objective clearly aligns with the planned study goals.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective is to investigate how incident electromagnetic radiation interacts with metallic surfaces to induce electron emission, specifically quantifying the energy transfer mechanism.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "Scope correctly identifies the limitations of the illustrative study.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "This case study focuses on the interaction between monochromatic light at a wavelength of 400 nm and an idealized metal surface characterized by a work function of 2.3 eV.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Calculations follow standard physics correctly given the assumed input parameters.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "Photon energy: Ep = (h \u00d7 c) / wavelength = (4.1357e-15 \u00d7 299792458) / 4e-07 = 3.0996 eV.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The results accurately reflect the calculations derived in the methodology using the specified parameters.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The calculated results demonstrate that a 400 nm photon provides 3.0996 eV of energy, which exceeds the metal's 2.3 eV work function to yield a maximum kinetic energy of 0.7996 eV for ejected electrons.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "This section correctly differentiates between intensity and frequency effects while linking to broader applications in nanophotonics.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "The calculated stopping potential of 0.7996 V provides a precise metric for designing optoelectronic sensors and photocathodes.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "These findings also facilitate the use of light-matter interactions, such as surface plasmon excitation, to detect and analyze hot electrons within metal-insulator-metal structures [1]",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Light emission via surface plasmon excitation can be used as a sensitive detector for hot electrons in metal\u2010insulator\u2010metal structures."
+            },
+            {
+              "block": "4.4",
+              "claim": "Comparison of photoelectric variables under different source modifications.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The section accurately explains the physical independence of stopping potential from intensity, meeting the planned objectives.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "The solution lies in the single-photon interaction principle: higher intensity increases the total photocurrent without affecting the maximum kinetic energy of individual electrons.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "The conclusion effectively summarizes the quantitative findings and acknowledges the idealizations mentioned in the scope.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "The analysis synthesized that maximum photoelectron kinetic energy is an exclusive function of incident frequency and material work function, with the quantitative findings confirming a stopping potential of 0.7996 V for the specified parameters.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a correct theoretical foundation for the photoelectric effect, accurately defining the energy conservation equation and photon energy calculation consistent with the case study parameters.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The principle of energy conservation dictates the behavior of electrons during photon absorption.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "The governing law is expressed by Einstein\u2019s photoelectric equation: E(p) = W + K(max), where E(p) represents the energy of the incident photon in eV, W is the work function of the metal in eV, and K(max) is the maximum kinetic energy of the ejected electron in eV.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "This model assumes an ideal system where individual photons transfer energy through a single, discrete collision with an electron.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "In this framework, the photon energy is calculated as E(p) = (h \u00d7 c) / \u03bb, with h being the Planck constant, c the speed of light, and \u03bb the incident wavelength.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "These equations apply strictly when the incident frequency is sufficient to overcome the binding energy defined by W, ensuring that emission occurs only under threshold-crossing conditions.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.1",
+              "claim": "The diagram illustrates the idealized photoelectric process where an incident photon interacts with a metal surface to eject an electron, the energy of which determines the stopping potential required to arrest its motion.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Optical Determination of Mean Free Path of Hot Electrons in Metals",
+          "authors": [
+            "Kro\u00f3",
+            "Szentirmay",
+            "F\u00e9lszerfalvi"
+          ],
+          "year": 1980,
+          "doi": "10.1002/pssb.2221020119",
+          "url": "https://doi.org/10.1002/pssb.2221020119",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Light emission via surface plasmon excitation can be used as a sensitive detector for hot electrons in metal\u2010insulator\u2010metal structures. Ballistic and electron\u2010electron scattering mean free pathvalues obtained for silver with this method in the 2.19 to 2.44 eV energy range are in good agreement with theoretical predictions.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "adb013b48a7012f5e42306f0414adfd900c1c8d5c8c77eef70b4b7c6c07c1791",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "m01-photo-paraphrase-modern.docx",
+    "sha256": "b74ba208d80e292ac9ea0e6c97bfef7d808848e209dce49cfbea62d7cef28a29",
+    "bookmarks": 6,
+    "links": 1
+  },
+  "m01-photo-paraphrase-classic": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 93.8,
+      "3": 91.0,
+      "4": 91.3,
+      "5": 93.2
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.8,
+        "band_coverage_pct": 66.58,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.01,
+        "band_coverage_pct": 72.71,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.31,
+        "band_coverage_pct": 62.47,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.16,
+        "band_coverage_pct": 70.52,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 32.82,
+        "largest_internal_gap_pt": 261.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.7
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 10 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.7,
+          "status": "assessed",
+          "findings": [
+            "2 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.31,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 91.01,
+        "ordinary_body_avg_span_pct": 92.04,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "7.2 Benefits",
+              "block": "4.3",
+              "category": "missing analysis",
+              "severity": "major",
+              "message": "This section is headed Benefits but does not explain any benefit. Explain the practical implications of the analysis.",
+              "evidence": "The resulting stopping potential is 0.7996 V. These findings confirm the energy conservation law, where the individual photon energy dictates the kinetic capability of the photoelectron, validated by mechanisms where light-matter interactions, such as surface plasmon excitation, detect hot electrons [1]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately defines the photoelectric effect and context, though citation 1 is marginally relevant as it discusses detection of hot electrons via surface plasmon excitation.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "The study of this interaction provides insight into the electronic density and state of various metals, as observed in applications involving surface plasmon excitation [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Light emission via surface plasmon excitation can be used as a sensitive detector for hot electrons in metal\u2010insulator\u2010metal structures."
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Overview provides necessary context for the calculations and properly acknowledges the use of illustrative parameters.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "Such analysis mirrors investigative techniques used in detecting hot electrons through surface plasmon interactions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Light emission via surface plasmon excitation can be used as a sensitive detector for hot electrons in metal\u2010insulator\u2010metal structures."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objective clearly aligns with the planned study goals.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective is to investigate how incident electromagnetic radiation interacts with metallic surfaces to induce electron emission, specifically quantifying the energy transfer mechanism.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "Scope correctly identifies the limitations of the illustrative study.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "This case study focuses on the interaction between monochromatic light at a wavelength of 400 nm and an idealized metal surface characterized by a work function of 2.3 eV.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Calculations follow standard physics correctly given the assumed input parameters.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "Photon energy: Ep = (h \u00d7 c) / wavelength = (4.1357e-15 \u00d7 299792458) / 4e-07 = 3.0996 eV.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The results accurately reflect the calculations derived in the methodology using the specified parameters.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The calculated results demonstrate that a 400 nm photon provides 3.0996 eV of energy, which exceeds the metal's 2.3 eV work function to yield a maximum kinetic energy of 0.7996 eV for ejected electrons.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "This section correctly differentiates between intensity and frequency effects while linking to broader applications in nanophotonics.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "The calculated stopping potential of 0.7996 V provides a precise metric for designing optoelectronic sensors and photocathodes.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "These findings also facilitate the use of light-matter interactions, such as surface plasmon excitation, to detect and analyze hot electrons within metal-insulator-metal structures [1]",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Light emission via surface plasmon excitation can be used as a sensitive detector for hot electrons in metal\u2010insulator\u2010metal structures."
+            },
+            {
+              "block": "4.4",
+              "claim": "Comparison of photoelectric variables under different source modifications.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The section accurately explains the physical independence of stopping potential from intensity, meeting the planned objectives.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "The solution lies in the single-photon interaction principle: higher intensity increases the total photocurrent without affecting the maximum kinetic energy of individual electrons.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "The conclusion effectively summarizes the quantitative findings and acknowledges the idealizations mentioned in the scope.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "The analysis synthesized that maximum photoelectron kinetic energy is an exclusive function of incident frequency and material work function, with the quantitative findings confirming a stopping potential of 0.7996 V for the specified parameters.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a correct theoretical foundation for the photoelectric effect, accurately defining the energy conservation equation and photon energy calculation consistent with the case study parameters.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The principle of energy conservation dictates the behavior of electrons during photon absorption.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "The governing law is expressed by Einstein\u2019s photoelectric equation: E(p) = W + K(max), where E(p) represents the energy of the incident photon in eV, W is the work function of the metal in eV, and K(max) is the maximum kinetic energy of the ejected electron in eV.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "This model assumes an ideal system where individual photons transfer energy through a single, discrete collision with an electron.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "In this framework, the photon energy is calculated as E(p) = (h \u00d7 c) / \u03bb, with h being the Planck constant, c the speed of light, and \u03bb the incident wavelength.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "These equations apply strictly when the incident frequency is sufficient to overcome the binding energy defined by W, ensuring that emission occurs only under threshold-crossing conditions.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.1",
+              "claim": "The diagram illustrates the idealized photoelectric process where an incident photon interacts with a metal surface to eject an electron, the energy of which determines the stopping potential required to arrest its motion.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Optical Determination of Mean Free Path of Hot Electrons in Metals",
+          "authors": [
+            "Kro\u00f3",
+            "Szentirmay",
+            "F\u00e9lszerfalvi"
+          ],
+          "year": 1980,
+          "doi": "10.1002/pssb.2221020119",
+          "url": "https://doi.org/10.1002/pssb.2221020119",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Light emission via surface plasmon excitation can be used as a sensitive detector for hot electrons in metal\u2010insulator\u2010metal structures. Ballistic and electron\u2010electron scattering mean free pathvalues obtained for silver with this method in the 2.19 to 2.44 eV energy range are in good agreement with theoretical predictions.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "adb013b48a7012f5e42306f0414adfd900c1c8d5c8c77eef70b4b7c6c07c1791",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "m01-photo-paraphrase-classic.docx",
+    "sha256": "66eaf4a9b0ab0807cdaa37a49f175d76b5bc6d17e000bc852b2795aa3b9e61f1",
+    "bookmarks": 6,
+    "links": 1
+  },
+  "m01-photo-paraphrase-original": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 85.7,
+      "3": 91.8,
+      "4": 93.2,
+      "5": 91.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 64.25,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.84,
+        "band_coverage_pct": 72.58,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 93.24,
+        "band_coverage_pct": 62.33,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.83,
+        "band_coverage_pct": 70.38,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 32.71,
+        "largest_internal_gap_pt": 277.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.7
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 10 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.7,
+          "status": "assessed",
+          "findings": [
+            "2 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.31,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 85.73,
+        "ordinary_body_avg_span_pct": 90.27,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "7.2 Benefits",
+              "block": "4.3",
+              "category": "missing analysis",
+              "severity": "major",
+              "message": "This section is headed Benefits but does not explain any benefit. Explain the practical implications of the analysis.",
+              "evidence": "The resulting stopping potential is 0.7996 V. These findings confirm the energy conservation law, where the individual photon energy dictates the kinetic capability of the photoelectron, validated by mechanisms where light-matter interactions, such as surface plasmon excitation, detect hot electrons [1]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately defines the photoelectric effect and context, though citation 1 is marginally relevant as it discusses detection of hot electrons via surface plasmon excitation.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "The study of this interaction provides insight into the electronic density and state of various metals, as observed in applications involving surface plasmon excitation [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Light emission via surface plasmon excitation can be used as a sensitive detector for hot electrons in metal\u2010insulator\u2010metal structures."
+            }
+          ],
+          "findings": []
+        },
+        "s2.2": {
+          "verdict": "pass",
+          "assessment": "Overview provides necessary context for the calculations and properly acknowledges the use of illustrative parameters.",
+          "claims": [
+            {
+              "block": "2.3",
+              "claim": "Such analysis mirrors investigative techniques used in detecting hot electrons through surface plasmon interactions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Light emission via surface plasmon excitation can be used as a sensitive detector for hot electrons in metal\u2010insulator\u2010metal structures."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objective clearly aligns with the planned study goals.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective is to investigate how incident electromagnetic radiation interacts with metallic surfaces to induce electron emission, specifically quantifying the energy transfer mechanism.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "Scope correctly identifies the limitations of the illustrative study.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "This case study focuses on the interaction between monochromatic light at a wavelength of 400 nm and an idealized metal surface characterized by a work function of 2.3 eV.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Calculations follow standard physics correctly given the assumed input parameters.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "Photon energy: Ep = (h \u00d7 c) / wavelength = (4.1357e-15 \u00d7 299792458) / 4e-07 = 3.0996 eV.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The results accurately reflect the calculations derived in the methodology using the specified parameters.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The calculated results demonstrate that a 400 nm photon provides 3.0996 eV of energy, which exceeds the metal's 2.3 eV work function to yield a maximum kinetic energy of 0.7996 eV for ejected electrons.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "This section correctly differentiates between intensity and frequency effects while linking to broader applications in nanophotonics.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "The calculated stopping potential of 0.7996 V provides a precise metric for designing optoelectronic sensors and photocathodes.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "These findings also facilitate the use of light-matter interactions, such as surface plasmon excitation, to detect and analyze hot electrons within metal-insulator-metal structures [1]",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Light emission via surface plasmon excitation can be used as a sensitive detector for hot electrons in metal\u2010insulator\u2010metal structures."
+            },
+            {
+              "block": "4.4",
+              "claim": "Comparison of photoelectric variables under different source modifications.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The section accurately explains the physical independence of stopping potential from intensity, meeting the planned objectives.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "The solution lies in the single-photon interaction principle: higher intensity increases the total photocurrent without affecting the maximum kinetic energy of individual electrons.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "The conclusion effectively summarizes the quantitative findings and acknowledges the idealizations mentioned in the scope.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "The analysis synthesized that maximum photoelectron kinetic energy is an exclusive function of incident frequency and material work function, with the quantitative findings confirming a stopping potential of 0.7996 V for the specified parameters.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a correct theoretical foundation for the photoelectric effect, accurately defining the energy conservation equation and photon energy calculation consistent with the case study parameters.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The principle of energy conservation dictates the behavior of electrons during photon absorption.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "The governing law is expressed by Einstein\u2019s photoelectric equation: E(p) = W + K(max), where E(p) represents the energy of the incident photon in eV, W is the work function of the metal in eV, and K(max) is the maximum kinetic energy of the ejected electron in eV.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "This model assumes an ideal system where individual photons transfer energy through a single, discrete collision with an electron.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "In this framework, the photon energy is calculated as E(p) = (h \u00d7 c) / \u03bb, with h being the Planck constant, c the speed of light, and \u03bb the incident wavelength.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.0",
+              "claim": "These equations apply strictly when the incident frequency is sufficient to overcome the binding energy defined by W, ensuring that emission occurs only under threshold-crossing conditions.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.1",
+              "claim": "The diagram illustrates the idealized photoelectric process where an incident photon interacts with a metal surface to eject an electron, the energy of which determines the stopping potential required to arrest its motion.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Optical Determination of Mean Free Path of Hot Electrons in Metals",
+          "authors": [
+            "Kro\u00f3",
+            "Szentirmay",
+            "F\u00e9lszerfalvi"
+          ],
+          "year": 1980,
+          "doi": "10.1002/pssb.2221020119",
+          "url": "https://doi.org/10.1002/pssb.2221020119",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Light emission via surface plasmon excitation can be used as a sensitive detector for hot electrons in metal\u2010insulator\u2010metal structures. Ballistic and electron\u2010electron scattering mean free pathvalues obtained for silver with this method in the 2.19 to 2.44 eV energy range are in good agreement with theoretical predictions.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "adb013b48a7012f5e42306f0414adfd900c1c8d5c8c77eef70b4b7c6c07c1791",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "m01-photo-paraphrase-original.docx",
+    "sha256": "679b00b46b963854379cf76a2f04c106253918538f1a781e279308f6028dd5b2",
+    "bookmarks": 6,
+    "links": 1
+  }
+}

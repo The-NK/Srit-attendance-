@@ -1,0 +1,264 @@
+{
+  "deck": {
+    "id": "8b9210cef89441ce",
+    "sourceDraftId": null,
+    "title": "Tidal stream turbines — revised",
+    "slideCount": 6,
+    "simplicity": "Balanced",
+    "tone": "Technical",
+    "deck": {
+      "title": "Tidal stream turbines — revised",
+      "courseTitle": "General Studies",
+      "presenterName": "Verification Student",
+      "presenterRoll": "",
+      "department": "",
+      "slideCount": 6,
+      "simplicity": "Balanced",
+      "tone": "Technical",
+      "theme": "cobalt",
+      "slides": [
+        {
+          "title": "Tidal Stream Turbines: Engineering Principles and Hydrodynamic Integration",
+          "subtitle": "Analysis of kinetic energy extraction from marine currents for predictable renewable power generation.",
+          "layout": "title",
+          "bullets": [],
+          "speakerNotes": "Welcome to this presentation on tidal stream turbines. Unlike conventional tidal barrage systems that rely on potential energy from height differentials, tidal stream turbines harvest kinetic energy from moving water. This technology is increasingly relevant as grid operators seek predictable, high-density renewable energy sources to complement intermittent wind and solar inputs. Today we will explore the mechanical foundations, current technologies, and the challenges facing the deployment of these underwater systems."
+        },
+        {
+          "title": "Fundamental Physics of Tidal Energy Extraction",
+          "subtitle": "Applying Betz's Law and fluid dynamics to high-density marine environments.",
+          "layout": "content",
+          "bullets": [
+            "Power extraction scales with fluid density and the cube of flow velocity.",
+            "Seawater density provides significantly higher kinetic energy potential than air.",
+            "Theoretical power extraction is constrained by the Betz Limit of 59.3%.",
+            "High mass density allows for compact rotor designs compared to wind turbines.",
+            "Hydrodynamic loads are dominated by site-specific turbulence and shear profiles."
+          ],
+          "speakerNotes": "The core physics of tidal turbines mirrors wind energy, but the scale of forces is distinct. Because water is approximately 800 times denser than air, a smaller rotor can capture substantial kinetic energy. The power equation P = 0.5 * rho * A * v^3 demonstrates that while velocity is the most sensitive variable, the density constant 'rho' ensures high energy availability even at modest current speeds. This density, however, introduces extreme structural loads. We focus here on the relationship between fluid properties and power output rather than specific site thresholds, which are highly variable based on bathymetry and local hydrodynamics.",
+          "example": "An illustrative 1-meter rotor diameter in a 2 m/s current generates substantially more power than an identical rotor in a 2 m/s wind stream, directly due to the 800:1 density ratio between water and air."
+        },
+        {
+          "title": "Comparison of Turbine Architectures",
+          "subtitle": "Evaluating Horizontal Axis vs. Vertical Axis configurations.",
+          "layout": "two_column",
+          "bullets": [],
+          "speakerNotes": "Current industry standards lean toward Horizontal Axis Tidal Turbines because of their proven efficiency. However, Vertical Axis designs offer compelling advantages in maintenance; by placing the generator above the water, operators can avoid expensive subsea interventions. The choice between these depends on the specific site characteristics, such as depth and the regularity of the tidal flow direction.",
+          "leftBullets": [
+            "Most common design, analogous to modern wind turbines.",
+            "Higher hydrodynamic efficiency in steady laminar flows.",
+            "Requires yaw mechanisms to align with bi-directional tides.",
+            "Sophisticated blade pitch control for load management."
+          ],
+          "rightBullets": [
+            "Omnidirectional capability simplifies structural design.",
+            "Power take-off components can be located above the waterline.",
+            "Lower efficiency due to varying angles of attack.",
+            "Susceptible to higher cyclic loading and pulsation."
+          ],
+          "leftHeading": "Horizontal Axis (HATT)",
+          "rightHeading": "Vertical Axis (VATT)"
+        },
+        {
+          "title": "The Power Conversion Process",
+          "subtitle": "From hydrodynamic lift to grid-compliant electrical output.",
+          "layout": "diagram",
+          "bullets": [],
+          "speakerNotes": "The conversion process begins with the blades capturing lift from the tidal flow. This torque is transmitted through a drivetrain—either a gearbox to increase RPM or a direct-drive permanent magnet generator. Because tidal speeds vary, the resulting AC frequency is inconsistent. Power electronics (converters) are essential to rectify this into DC and then back to a stable AC frequency that matches the national grid requirements.",
+          "diagram": {
+            "type": "flow",
+            "title": "Energy Transformation Pathway",
+            "nodes": [
+              {
+                "id": "n1",
+                "label": "Rotor Blades",
+                "sublabel": "Lift Generation"
+              },
+              {
+                "id": "n2",
+                "label": "Drivetrain",
+                "sublabel": "Gearbox/Direct Drive"
+              },
+              {
+                "id": "n3",
+                "label": "Generator",
+                "sublabel": "AC Production"
+              },
+              {
+                "id": "n4",
+                "label": "Converter",
+                "sublabel": "Frequency Sync"
+              }
+            ],
+            "edges": [
+              {
+                "from": "n1",
+                "to": "n2"
+              },
+              {
+                "from": "n2",
+                "to": "n3"
+              },
+              {
+                "from": "n3",
+                "to": "n4"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Operational Challenges and Constraints",
+          "subtitle": "Mitigating the harsh realities of the marine environment.",
+          "layout": "table",
+          "bullets": [],
+          "speakerNotes": "The subsea environment is incredibly hostile. Biofouling—the growth of organisms like barnacles—can change the hydrodynamic profile of blades, significantly dropping performance. Cavitation is another major concern; if pressure drops too low on the blade tip, vapor bubbles form and collapse, pitting the surface of the material. Addressing these through specialized materials and coatings is a primary driver of current research and development costs.",
+          "table": {
+            "headers": [
+              "Challenge",
+              "Impact",
+              "Mitigation Strategy"
+            ],
+            "rows": [
+              [
+                "Biofouling",
+                "Reduced efficiency",
+                "Anti-fouling coatings"
+              ],
+              [
+                "Cavitation",
+                "Blade erosion",
+                "Depth-specific design"
+              ],
+              [
+                "Corrosion",
+                "Structural failure",
+                "Sacrificial anodes"
+              ],
+              [
+                "Maintenance",
+                "High OPEX",
+                "Modular component swaps"
+              ],
+              [
+                "Environment",
+                "Marine life risk",
+                "Acoustic monitoring"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Conclusion: The Strategic Role of Tidal Stream Energy",
+          "subtitle": "Summary of technical takeaways and the path toward commercial viability.",
+          "layout": "closing",
+          "bullets": [
+            "Tidal cycles offer high predictability for grid balancing compared to weather-dependent renewables.",
+            "Advancements in composite materials are extending component service life in corrosive environments.",
+            "Cost reduction depends on achieving economies of scale through modular array deployments.",
+            "Environmental monitoring indicates manageable impacts on local marine ecosystems.",
+            "Hybridization with offshore wind can leverage shared subsea infrastructure and maintenance."
+          ],
+          "speakerNotes": "In conclusion, tidal stream turbines represent a highly predictable and energy-dense renewable resource. While the Levelized Cost of Energy (LCOE) remains higher than established offshore wind, the deterministic nature of tidal cycles allows for more accurate grid scheduling and reduced backup capacity requirements. Future growth will likely focus on large-scale arrays and the development of shared infrastructure to drive down capital expenditures. Economic models suggest that as cumulative capacity increases, learning rates between 10% and 15% can be expected, similar to early-stage offshore wind development. As we refine our understanding of fluid-structure interactions in the deep ocean, tidal energy is positioned to become a stabilizing cornerstone of the marine energy portfolio.",
+          "example": "Illustrative model: Cost reduction typically follows a learning rate of 10-15% per doubling of installed capacity, aided by shared subsea cabling and installation vessels."
+        }
+      ],
+      "sources": [],
+      "sourceNotes": "",
+      "chartEvidence": [],
+      "version": 3
+    },
+    "createdAt": 1798561985,
+    "updatedAt": 1798561987,
+    "revision": "1528646f92a56d6cc46c19389b33265875e7e5c3c1341c91783933019ac2ec6b"
+  },
+  "exported": [
+    {
+      "text": [
+        "Tidal stream turbines — revised",
+        "1 / 6",
+        "GENERAL STUDIES",
+        "Tidal Stream Turbines: Engineering Principles and Hydrodynamic Integration",
+        "Analysis of kinetic energy extraction from marine currents for predictable renewable power generation.",
+        "Verification Student\nSrinivasa Ramanujan Institute of Technology (Autonomous)"
+      ],
+      "speakerNotes": "Welcome to this presentation on tidal stream turbines. Unlike conventional tidal barrage systems that rely on potential energy from height differentials, tidal stream turbines harvest kinetic energy from moving water. This technology is increasingly relevant as grid operators seek predictable, high-density renewable energy sources to complement intermittent wind and solar inputs. Today we will explore the mechanical foundations, current technologies, and the challenges facing the deployment of these underwater systems."
+    },
+    {
+      "text": [
+        "Tidal stream turbines — revised",
+        "2 / 6",
+        "Fundamental Physics of Tidal Energy Extraction",
+        "Applying Betz's Law and fluid dynamics to high-density marine environments.",
+        "Example: An illustrative 1-meter rotor diameter in a 2 m/s current generates substantially more power than an identical rotor in a 2 m/s wind stream, directly due to the 800:1 density ratio between water and air.",
+        "01",
+        "Power extraction scales with fluid density and the cube of flow velocity.",
+        "02",
+        "Seawater density provides significantly higher kinetic energy potential than air.",
+        "03",
+        "Theoretical power extraction is constrained by the Betz Limit of 59.3%.",
+        "04",
+        "High mass density allows for compact rotor designs compared to wind turbines.",
+        "05",
+        "Hydrodynamic loads are dominated by site-specific turbulence and shear profiles."
+      ],
+      "speakerNotes": "The core physics of tidal turbines mirrors wind energy, but the scale of forces is distinct. Because water is approximately 800 times denser than air, a smaller rotor can capture substantial kinetic energy. The power equation P = 0.5 * rho * A * v^3 demonstrates that while velocity is the most sensitive variable, the density constant 'rho' ensures high energy availability even at modest current speeds. This density, however, introduces extreme structural loads. We focus here on the relationship between fluid properties and power output rather than specific site thresholds, which are highly variable based on bathymetry and local hydrodynamics."
+    },
+    {
+      "text": [
+        "Tidal stream turbines — revised",
+        "3 / 6",
+        "Comparison of Turbine Architectures",
+        "Evaluating Horizontal Axis vs. Vertical Axis configurations.",
+        "Horizontal Axis (HATT)",
+        "Most common design, analogous to modern wind turbines.\nHigher hydrodynamic efficiency in steady laminar flows.\nRequires yaw mechanisms to align with bi-directional tides.\nSophisticated blade pitch control for load management.",
+        "Vertical Axis (VATT)",
+        "Omnidirectional capability simplifies structural design.\nPower take-off components can be located above the waterline.\nLower efficiency due to varying angles of attack.\nSusceptible to higher cyclic loading and pulsation."
+      ],
+      "speakerNotes": "Current industry standards lean toward Horizontal Axis Tidal Turbines because of their proven efficiency. However, Vertical Axis designs offer compelling advantages in maintenance; by placing the generator above the water, operators can avoid expensive subsea interventions. The choice between these depends on the specific site characteristics, such as depth and the regularity of the tidal flow direction."
+    },
+    {
+      "text": [
+        "Tidal stream turbines — revised",
+        "4 / 6",
+        "The Power Conversion Process",
+        "From hydrodynamic lift to grid-compliant electrical output.",
+        "Energy Transformation Pathway",
+        "Rotor Blades\nLift Generation",
+        "Drivetrain\nGearbox/Direct Drive",
+        "Generator\nAC Production",
+        "Converter\nFrequency Sync"
+      ],
+      "speakerNotes": "The conversion process begins with the blades capturing lift from the tidal flow. This torque is transmitted through a drivetrain—either a gearbox to increase RPM or a direct-drive permanent magnet generator. Because tidal speeds vary, the resulting AC frequency is inconsistent. Power electronics (converters) are essential to rectify this into DC and then back to a stable AC frequency that matches the national grid requirements."
+    },
+    {
+      "text": [
+        "Tidal stream turbines — revised",
+        "5 / 6",
+        "Operational Challenges and Constraints",
+        "Mitigating the harsh realities of the marine environment."
+      ],
+      "speakerNotes": "The subsea environment is incredibly hostile. Biofouling—the growth of organisms like barnacles—can change the hydrodynamic profile of blades, significantly dropping performance. Cavitation is another major concern; if pressure drops too low on the blade tip, vapor bubbles form and collapse, pitting the surface of the material. Addressing these through specialized materials and coatings is a primary driver of current research and development costs."
+    },
+    {
+      "text": [
+        "Tidal stream turbines — revised",
+        "6 / 6",
+        "Conclusion: The Strategic Role of Tidal Stream Energy",
+        "Summary of technical takeaways and the path toward commercial viability.",
+        "01",
+        "Tidal cycles offer high predictability for grid balancing compared to weather-dependent renewables.",
+        "02",
+        "Advancements in composite materials are extending component service life in corrosive environments.",
+        "03",
+        "Cost reduction depends on achieving economies of scale through modular array deployments.",
+        "04",
+        "Environmental monitoring indicates manageable impacts on local marine ecosystems.",
+        "05",
+        "Hybridization with offshore wind can leverage shared subsea infrastructure and maintenance.",
+        "06",
+        "Illustrative model: Cost reduction typically follows a learning rate of 10-15% per doubling of installed capacity, aided by shared subsea cabling and installation vessels."
+      ],
+      "speakerNotes": "In conclusion, tidal stream turbines represent a highly predictable and energy-dense renewable resource. While the Levelized Cost of Energy (LCOE) remains higher than established offshore wind, the deterministic nature of tidal cycles allows for more accurate grid scheduling and reduced backup capacity requirements. Future growth will likely focus on large-scale arrays and the development of shared infrastructure to drive down capital expenditures. Economic models suggest that as cumulative capacity increases, learning rates between 10% and 15% can be expected, similar to early-stage offshore wind development. As we refine our understanding of fluid-structure interactions in the deep ocean, tidal energy is positioned to become a stabilizing cornerstone of the marine energy portfolio."
+    }
+  ]
+}

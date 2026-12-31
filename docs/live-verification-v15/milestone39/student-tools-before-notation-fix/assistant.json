@@ -1,0 +1,73 @@
+[
+  {
+    "question": "Calculate the kinetic energy of a 4 kg object moving at 3 m/s. Show the formula and units.",
+    "ok": true,
+    "reply": "### Calculation of Kinetic Energy\n\n**Kinetic Energy (KE)** is the energy possessed by an object due to its motion. It is a scalar quantity measured in **Joules (J)**.\n\n**Given Data:**\n- Mass (**m**) = 4 kg\n- Velocity (**v**) = 3 m/s\n\n**Formula:**\nThe formula for kinetic energy is:\n\n**KE = ½ × m × v²**\n\n**Step-by-Step Calculation:**\n1. Square the velocity: 3² = 9 m²/s².\n2. Multiply by the mass: 4 kg × 9 m²/s² = 36 kg·m²/s².\n3. Multiply by ½: ½ × 36 = 18.\n\n**Final Result:**\nKE = ½ × 4 × (3)²\nKE = 2 × 9\n**KE = 18 Joules (J)**\n\nIn this case, the object has 18 units of energy available to do work based on its mass and current speed.",
+    "sources": [],
+    "aiUsed": true,
+    "contentType": "ai_generated",
+    "verifiedCalculations": [
+      {
+        "expression": "0.5 * 4 * (3 * 3)",
+        "result": "18"
+      }
+    ],
+    "preferences": {
+      "topic": "Physics",
+      "difficulty": "intermediate",
+      "language": "English",
+      "examMarks": null,
+      "answerLength": "concise"
+    },
+    "clearVersion": 0,
+    "userMessageId": 1,
+    "assistantMessageId": 2
+  },
+  {
+    "question": "What happens to that energy if the speed of the same object doubles?",
+    "ok": true,
+    "reply": "### Impact of Doubling Speed on Kinetic Energy\n\nWhen the velocity of an object doubles, the **Kinetic Energy (KE)** increases by a factor of four. This is because kinetic energy is proportional to the **square of the velocity** ($KE \\propto v^2$).\n\n**Given Data:**\n- Mass (**m**) = 4 kg\n- Initial Velocity ($v_1$) = 3 m/s\n- New Velocity ($v_2$) = 2 × 3 = 6 m/s\n\n**Step-by-Step Calculation:**\n1.  **Identify the Formula:** $KE = ½ × m × v^2$\n2.  **Substitute New Values:** $KE = ½ × 4 × (6)^2$\n3.  **Square the Velocity:** $6^2 = 36$\n4.  **Final Calculation:** $2 × 36 = 72$\n\n**Final Result:**\n**KE = 72 Joules (J)**\n\n**Comparison:**\n- Original KE = 18 J\n- New KE = 72 J\n- Ratio: $72 / 18 = 4$\n\nIn conclusion, doubling the speed results in **four times** the original energy ($2^2 = 4$). This exponential relationship highlights why high-speed impacts are significantly more energetic and potentially damaging.",
+    "sources": [],
+    "aiUsed": true,
+    "contentType": "ai_generated",
+    "verifiedCalculations": [
+      {
+        "expression": "0.5 * 4 * (6^2)",
+        "result": "72"
+      },
+      {
+        "expression": "72 / 18",
+        "result": "4"
+      }
+    ],
+    "preferences": {
+      "topic": "Physics",
+      "difficulty": "intermediate",
+      "language": "English",
+      "examMarks": null,
+      "answerLength": "concise"
+    },
+    "clearVersion": 0,
+    "userMessageId": 3,
+    "assistantMessageId": 4
+  },
+  {
+    "question": "What is the exact date of the next SRIT semester examination?",
+    "ok": true,
+    "reply": "I cannot confirm this SRIT-specific detail because there is no maintained official SRIT notice on file in this portal matching your question. Please check the official SRIT website, SRIT ECAP portal, or your department notice board for confirmed schedules, regulations, results, or attendance rules.",
+    "sources": [],
+    "aiUsed": false,
+    "contentType": "unconfirmed",
+    "verifiedCalculations": [],
+    "preferences": {
+      "topic": "",
+      "difficulty": "intermediate",
+      "language": "English",
+      "examMarks": null,
+      "answerLength": "concise"
+    },
+    "clearVersion": 0,
+    "userMessageId": 5,
+    "assistantMessageId": 6
+  }
+]

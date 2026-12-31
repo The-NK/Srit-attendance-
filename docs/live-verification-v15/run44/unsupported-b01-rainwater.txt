@@ -1,0 +1,3 @@
+MISSING [(Decimal('5'), '%')]
+[Operation and Analysis] [(Decimal('5'), '%')] :: ["p", "The worked analysis demonstrates that the specified catchment configuration yields a volumetric supply that exceeds the school's annual demand under steady-state assumptions. The calculated annual harvestable volume, determined using the supply-side methodology [1], provides a net surplus that suggests the system is capable of achieving high reliability for non-potable uses. The estimated storage requirement represents approximately 5% of the annual yield, serving as a baseline for determining reservoir capacity to buffer seasonal precipitation gaps."]
+

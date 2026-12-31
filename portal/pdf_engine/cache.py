@@ -72,6 +72,7 @@ def store_rendered_variants(
     template_revision: int,
     report_title: str,
     binaries: dict[str, bytes],
+    snapshot: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
     """Persist all 3 immutable PDF binaries under one owner-scoped renderId."""
     with _cache_lock:
@@ -111,6 +112,13 @@ def store_rendered_variants(
 
         total_pages = next(iter(counts_set))
         now = int(time.time())
+        snapshot_hash = None
+        if snapshot is not None:
+            from portal.pdf_engine.checkpoints import pack
+
+            encoded = json.dumps(pack(snapshot), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            (target_dir / "content.json").write_bytes(encoded)
+            snapshot_hash = hashlib.sha256(encoded).hexdigest()
         meta = {
             "renderId": render_id,
             "ownerId": owner_id,
@@ -123,6 +131,9 @@ def store_rendered_variants(
             "createdAt": now,
             "expiresAt": now + DEFAULT_TTL_SECONDS,
         }
+        if snapshot_hash:
+            meta["contentSha256"] = snapshot_hash
+            meta["pdfSha256"] = {style: hashlib.sha256(data).hexdigest() for style, data in binaries.items()}
         (target_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
         return meta
 

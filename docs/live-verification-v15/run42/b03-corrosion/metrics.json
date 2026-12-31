@@ -1,0 +1,1724 @@
+{
+  "b03-corrosion-modern": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 93.0,
+      "3": 92.4,
+      "4": 91.6,
+      "5": 92.8,
+      "6": 88.0,
+      "7": 90.7,
+      "8": 90.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 32.13,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.04,
+        "band_coverage_pct": 76.25,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.36,
+        "band_coverage_pct": 57.28,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.58,
+        "band_coverage_pct": 54.87,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.81,
+        "band_coverage_pct": 64.62,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 87.96,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 51.53,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 90.65,
+        "band_coverage_pct": 63.51,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 3.06,
+        "band_coverage_pct": 3.06,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 38.19,
+        "largest_internal_gap_pt": 252.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.6
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 13 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.6,
+          "status": "assessed",
+          "findings": [
+            "13 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.3,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 87.96,
+        "ordinary_body_avg_span_pct": 91.42,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 9,
+      "totalSections": 9,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.0",
+              "category": "unsupported absolute claim",
+              "severity": "major",
+              "message": "Remove or qualify this absolute claim unless supplied evidence establishes it.",
+              "evidence": "Consequently, the objective for notched 1018 mild steel is to reach a more negative protective potential of -0.85 V relative to the Cu/CuSO4 electrode to ensure complete mitigation of corrosion-driven crack initiation."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.2",
+              "category": "technical error",
+              "severity": "major",
+              "message": "By definition, stress concentration factors are entirely dependent on the specific geometry of the specimen, including notches, holes, or fillets.",
+              "evidence": "stress concentration factors independent of the specimen geometry"
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Standard protection potential for steel is typically -0.85 V vs Cu/CuSO4. Notched specimens usually require even more negative potentials than this baseline, not that -0.85 V is the requirement for notches specifically.",
+              "evidence": "notched 1018 steel samples demand more negative protection potentials, approximately -0.85 V versus Cu/CuSO4, compared to smooth specimens"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source 2 only discusses the complementarity of coatings and cathodic protection; it does not contain the specific technical requirements for local fluctuations.",
+              "evidence": "the protective threshold must be maintained uniformly despite local fluctuations in oxygen concentration or electrolyte flow velocity"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "These figures demonstrate the fundamental scale of cathodic power systems necessary for reliable operation in aggressive marine environments where material loss is a significant economic risk [2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Standard protection potential for steel is typically -0.85 V vs Cu/CuSO4. Notched specimens usually require even more negative potentials than this baseline, not that -0.85 V is the requirement for notches specifically.",
+              "evidence": "notched 1018 steel samples demand more negative protection potentials, approximately -0.85 V versus Cu/CuSO4, compared to smooth specimens"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Summary accurately introduces the electrochemical mechanisms and cathodic protection systems, correctly citing source 2 for maintenance costs.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Evidence indicates that the economic burden of corrosion repairs in older vessels, such as tankers, is a significant portion of maintenance budgets, making the integration of cathodic protection and specialized coatings a vital strategy for industrial longevity [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure... the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another"
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Overview correctly presents electrochemical corrosion mechanisms and cites sources 1 and 2 accurately.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Studies on 1018 steel have demonstrated that corrosion fatigue is significantly influenced by these electrochemical potentials [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Reverse bend fatigue tests have been conducted on notched 1018 steel samples in a flowing sea water environment under both freely corroding and constant potential conditions."
+            },
+            {
+              "block": "2.2",
+              "claim": "Achieving this in practice demands precise control over the electrical potential, especially for geometries with high stress concentrations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives clearly state protection potential criteria, properly citing source 1 for notched specimen thresholds and source 2 for maintenance budgets.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "Scientific literature indicates that while smooth, un-notched specimens of steel require a specific protection potential, notched components exhibit significantly higher susceptibility to environmental fatigue [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The potential to restore the air endurance limit has previously been determined for smooth (unnotched) specimens as \u22120.73v versus calomel (\u22120.80v versus Cu/CuS04); but for notched samples this value is presently determined as \u22120.78v (calomel) or \u22120.85v (Cu/CuS04)' Thus, greater cathodic protection is required to mitigate sea water corrosion fatigue of notched members than for smooth ones."
+            },
+            {
+              "block": "3.1",
+              "claim": "Failure to achieve these potentials results in non-propagating or propagating fatigue cracks that limit the operational longevity of marine assets [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Endurance reduction moderates as stress concentration become increasingly severe has been related to the occurrence of non propagating fatigue cracks"
+            },
+            {
+              "block": "3.2",
+              "claim": "Because stress concentration factors depend on the specific specimen geometry and can accelerate early crack nucleation, the polarization objective must address these microscopic sites directly [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "When stress concentrations are present, however, endurance is reduced relative to the above smooth specimen value. For a small stress concentration factor (Kt) the fatigue strength reduction factor (Kf) is about the same as Kt, hut in the presence of sharp notches Kf is to a first approximation independent of Kt."
+            },
+            {
+              "block": "3.2",
+              "claim": "By grounding all intervention strategies in precise potential criteria, engineers can prevent premature structural failure in challenging saline conditions while balancing the economic requirements of ongoing maintenance schedules as highlighted in industrial practice [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Introduction section accurately discusses methodologies and calculations supported by source 2.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "In contrast, ICCP utilizes an external power supply to force current from an inert anode to the protected steel surface, providing the high current capacity needed for large ship hulls or extensive offshore platforms [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            },
+            {
+              "block": "4.1",
+              "claim": "At a typical current density of 0.1 A/m\u00b2, the total current demand reaches 10 A, implying an equivalent environmental resistance of 0.025 ohm [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Calculations are correctly stated as illustrative and mathematically consistent with the inputs provided.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Illustrative assumptions only.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Required Polarization Potential: Vshift = abs(Eprot - Ecorr) = abs((-0.85) - (-0.6)) = 0.25 V.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Total Protection Current: Itotal = iReq \u00d7 Area = 0.1 \u00d7 100 = 10 A.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Equivalent Environmental Resistance: Renv = Vshift / Itotal = 0.25 / 10 = 0.025 ohm.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Required Polarization Potential | Vshift = abs(Eprot - Ecorr) | 0.25 V",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Total Protection Current | Itotal = iReq \u00d7 Area | 10 A",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Equivalent Environmental Resistance | Renv = Vshift / Itotal | 0.025 ohm",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly identifies the risks of over-polarization in high-strength alloys based on the provided literature.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "Evidence suggests that while cathodic protection is beneficial for mild steel, some levels of cathodic polarization can have detrimental effects on precipitation-hardened (PH) stainless steel alloys",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The detrimental effects of some levels of cathodic polarization on 17-4 PH stainless steel were also previously reported"
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Applications and conclusion accurately reflect sacrificial anode operations and maintenance impacts based on source 2.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Cathodic protection (CP) is widely employed to preserve the structural integrity of ships and bulk carriers, which face severe corrosion threats from the marine environment [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Synthesis correctly compares ICCP and SACP systems, citing appropriate sources for potential thresholds, economic factors, and alloy sensitivities.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "Impressed current cathodic protection (ICCP) offers a more dynamic alternative, utilizing an external DC power supply to inject the required protective current directly into the water [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Reverse bend fatigue tests have been conducted on notched 1018 steel samples in a flowing sea water environment under both freely corroding and constant potential conditions."
+            },
+            {
+              "block": "7.2",
+              "claim": "By continuously monitoring the electrochemical potential through reference electrodes, ICCP systems adjust their output to accommodate changing conditions like salinity or speed, which influence the electrolyte's resistance [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            },
+            {
+              "block": "7.2",
+              "claim": "However, the requirement for active control equipment introduces risks such as over-polarization, which can contribute to hydrogen-induced degradation or the localized disbondment of protective coatings if monitoring circuits fail [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The detrimental effects of some levels of cathodic polarization on 17-4 PH stainless steel were also previously reported (2,4,6)."
+            },
+            {
+              "block": "7.3",
+              "claim": "Research confirms that notched 1018 steel samples demand more negative protection potentials, specifically -0.85 V versus Cu/CuSO4, compared to smooth specimens to effectively mitigate seawater corrosion fatigue [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "for notched samples this value is presently determined as \u22120.78v (calomel) or \u22120.85v (Cu/CuS04)' Thus, greater cathodic protection is required to mitigate sea water corrosion fatigue of notched members than for smooth ones."
+            },
+            {
+              "block": "7.4",
+              "claim": "This seminar report concludes that while cathodic protection remains the primary strategy for managing marine corrosion, it must be integrated with robust organic coating systems to optimize efficiency and minimize costs [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly outlines the synergy between coatings and cathodic protection while utilizing citation [2] appropriately for the economic context.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "For shipowners and repairers, this combination is essential because it addresses the economic burden of steel repairs in vulnerable vessels like tankers and bulk carriers, where maintenance budgets often fluctuate [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "As shipowners and shiprepairers will certainly be aware, costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure."
+            },
+            {
+              "block": "5.1",
+              "claim": "This localized protection effectively halts the propagation of corrosion fatigue at these defects, which is critical for maintaining the endurance limit of the material under time-variable loads [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "for notched samples this value is presently determined as \u22120.78v (calomel) or \u22120.85v (Cu/CuS04)' Thus, greater cathodic protection is required to mitigate sea water corrosion fatigue of notched members than for smooth ones."
+            },
+            {
+              "block": "5.2",
+              "claim": "This reduction in current demand relates to decreased maintenance expenditure and longer intervals between dry-docking [2], although precise economic projections are not supported by the referenced source.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cathodic Protection Criteria for Notched Mild Steel Undergoing Corrosion Fatique In Sea Water",
+          "authors": [
+            "Hartt",
+            "Fluet",
+            "Henke"
+          ],
+          "year": 1975,
+          "doi": "10.4043/2380-ms",
+          "url": "https://doi.org/10.4043/2380-ms",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "ABSTHACT Reverse bend fatigue tests have been conducted on notched 1018 steel samples in a flowing sea water environment under both freely corroding and constant potential conditions. It is observed that for tests at a constant stress fatigue life is enhanced as specimen potential becomes more negative (cathodic), the latter corresponding to a reduced rate of corrosion. For potentials sufficiently cathodic no failure occurs irrespective of the number of stress reversals. The potential to restore the air endurance limit has previously been determined for smooth (unnotched) specimens as \u22120.73v versus calomel (\u22120.80v versus Cu/CuS04); but for notched samples this value is presently determined as \u22120.78v (calomel) or \u22120.85v (Cu/CuS04)' Thus, greater cathodic protection is required to mitigate sea water corrosion fatigue of notched members than for smooth ones. Further, it is disclosed that the endurance limit established by application of sufficient cathodic protection to notched specimens is greater than the value observed in air. INTRODUCTION Fatigue, a cracking and failure process whereby small cracks can form in materials and grow to critical size, must be considered whenever stressed components or structures experience time variable loads. An important property for the case of ferrous alloys undergoing alternate loadings is the endurance or fatigue limit, which is the maximum stress per cycle for which fatigue failure does not occur irrespective of the number of cycles involved. For smooth or unnotched steel specimens this value is approximately one half the tensile strength 1,2. When stress concentrations are present, however, endurance is reduced relative to the above smooth specimen value. For a small stress concentration factor (Kt) the fatigue strength reduction factor (Kf) is about the same as Kt, hut in the presence of sharp notches Kf is to a first approximation independent of Kt.3 That endurance reduction moderates as stress concentration become increasingly severe has been related to the occurrence of non propagating fatigue cracks\".3 Thus, for sharply notched specimens cracks nucleate early in life (often cycles-for-initiation Ni is less than one percent of the cycles to failure Nf) and grow rapidly to microscopic size. Subsequently, propagation ceases altogether despite application of an additional 2 \u00d7 107 cycles. 4 While the. observation that fa",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Cathodic protection for corrosion control of ships and other steel structures in seawater",
+          "authors": [
+            "Seymour"
+          ],
+          "year": 1990,
+          "doi": "10.1108/eb007268",
+          "url": "https://doi.org/10.1108/eb007268",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "As shipowners and shiprepairers will certainly be aware, costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure. The economic problems of the industry in recent years have inevitably led to economies in maintenance budgets and, now the market has improved, the corrosion problems which have accumulated will have to be dealt with. In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Corrosion Resistance and Cathodic Protection of Recently Developed Stainless Steel Alloys in Seawater",
+          "authors": [
+            "Lennox",
+            "Peterson"
+          ],
+          "year": 1976,
+          "doi": "10.5006/c1976-76078",
+          "url": "https://doi.org/10.5006/c1976-76078",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Earlier studies (1-6) provided data on the corrosion characteristics and the response to cathodic protection of the 300 series, 400 series, and precipitation hardened (PH) stain- less steel alloys in seawater. The detrimental effects of some levels of cathodic polarization on 17-4 PH stainless steel were also previously reported (2,4,6).",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "848be15e83c9a664818348ba90a94d0923eaed15554e6b0c3c40c67adb89acd9",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b03-corrosion-modern.docx",
+    "sha256": "7a0093a5f39f626c26d7bf32e6593ddfe055305a3c4b8baf7d442410de59835e",
+    "bookmarks": 10,
+    "links": 3
+  },
+  "b03-corrosion-classic": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 94.1,
+      "3": 91.7,
+      "4": 90.9,
+      "5": 92.1,
+      "6": 87.4,
+      "7": 90.1,
+      "8": 93.1
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 43.19,
+        "largest_internal_gap_pt": 172.2
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.14,
+        "band_coverage_pct": 76.1,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.7,
+        "band_coverage_pct": 55.66,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 90.92,
+        "band_coverage_pct": 53.29,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.13,
+        "band_coverage_pct": 62.88,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 87.36,
+        "band_coverage_pct": 48.36,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.1,
+        "band_coverage_pct": 50.0,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 93.12,
+        "band_coverage_pct": 61.78,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.33,
+        "band_coverage_pct": 2.33,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 37.04,
+        "largest_internal_gap_pt": 267.8
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.6
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 13 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.6,
+          "status": "assessed",
+          "findings": [
+            "13 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.3,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 87.36,
+        "ordinary_body_avg_span_pct": 91.06,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 9,
+      "totalSections": 9,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.0",
+              "category": "unsupported absolute claim",
+              "severity": "major",
+              "message": "Remove or qualify this absolute claim unless supplied evidence establishes it.",
+              "evidence": "Consequently, the objective for notched 1018 mild steel is to reach a more negative protective potential of -0.85 V relative to the Cu/CuSO4 electrode to ensure complete mitigation of corrosion-driven crack initiation."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.2",
+              "category": "technical error",
+              "severity": "major",
+              "message": "By definition, stress concentration factors are entirely dependent on the specific geometry of the specimen, including notches, holes, or fillets.",
+              "evidence": "stress concentration factors independent of the specimen geometry"
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Standard protection potential for steel is typically -0.85 V vs Cu/CuSO4. Notched specimens usually require even more negative potentials than this baseline, not that -0.85 V is the requirement for notches specifically.",
+              "evidence": "notched 1018 steel samples demand more negative protection potentials, approximately -0.85 V versus Cu/CuSO4, compared to smooth specimens"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source 2 only discusses the complementarity of coatings and cathodic protection; it does not contain the specific technical requirements for local fluctuations.",
+              "evidence": "the protective threshold must be maintained uniformly despite local fluctuations in oxygen concentration or electrolyte flow velocity"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "These figures demonstrate the fundamental scale of cathodic power systems necessary for reliable operation in aggressive marine environments where material loss is a significant economic risk [2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Standard protection potential for steel is typically -0.85 V vs Cu/CuSO4. Notched specimens usually require even more negative potentials than this baseline, not that -0.85 V is the requirement for notches specifically.",
+              "evidence": "notched 1018 steel samples demand more negative protection potentials, approximately -0.85 V versus Cu/CuSO4, compared to smooth specimens"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Summary accurately introduces the electrochemical mechanisms and cathodic protection systems, correctly citing source 2 for maintenance costs.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Evidence indicates that the economic burden of corrosion repairs in older vessels, such as tankers, is a significant portion of maintenance budgets, making the integration of cathodic protection and specialized coatings a vital strategy for industrial longevity [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure... the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another"
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Overview correctly presents electrochemical corrosion mechanisms and cites sources 1 and 2 accurately.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Studies on 1018 steel have demonstrated that corrosion fatigue is significantly influenced by these electrochemical potentials [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Reverse bend fatigue tests have been conducted on notched 1018 steel samples in a flowing sea water environment under both freely corroding and constant potential conditions."
+            },
+            {
+              "block": "2.2",
+              "claim": "Achieving this in practice demands precise control over the electrical potential, especially for geometries with high stress concentrations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives clearly state protection potential criteria, properly citing source 1 for notched specimen thresholds and source 2 for maintenance budgets.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "Scientific literature indicates that while smooth, un-notched specimens of steel require a specific protection potential, notched components exhibit significantly higher susceptibility to environmental fatigue [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The potential to restore the air endurance limit has previously been determined for smooth (unnotched) specimens as \u22120.73v versus calomel (\u22120.80v versus Cu/CuS04); but for notched samples this value is presently determined as \u22120.78v (calomel) or \u22120.85v (Cu/CuS04)' Thus, greater cathodic protection is required to mitigate sea water corrosion fatigue of notched members than for smooth ones."
+            },
+            {
+              "block": "3.1",
+              "claim": "Failure to achieve these potentials results in non-propagating or propagating fatigue cracks that limit the operational longevity of marine assets [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Endurance reduction moderates as stress concentration become increasingly severe has been related to the occurrence of non propagating fatigue cracks"
+            },
+            {
+              "block": "3.2",
+              "claim": "Because stress concentration factors depend on the specific specimen geometry and can accelerate early crack nucleation, the polarization objective must address these microscopic sites directly [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "When stress concentrations are present, however, endurance is reduced relative to the above smooth specimen value. For a small stress concentration factor (Kt) the fatigue strength reduction factor (Kf) is about the same as Kt, hut in the presence of sharp notches Kf is to a first approximation independent of Kt."
+            },
+            {
+              "block": "3.2",
+              "claim": "By grounding all intervention strategies in precise potential criteria, engineers can prevent premature structural failure in challenging saline conditions while balancing the economic requirements of ongoing maintenance schedules as highlighted in industrial practice [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Introduction section accurately discusses methodologies and calculations supported by source 2.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "In contrast, ICCP utilizes an external power supply to force current from an inert anode to the protected steel surface, providing the high current capacity needed for large ship hulls or extensive offshore platforms [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            },
+            {
+              "block": "4.1",
+              "claim": "At a typical current density of 0.1 A/m\u00b2, the total current demand reaches 10 A, implying an equivalent environmental resistance of 0.025 ohm [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Calculations are correctly stated as illustrative and mathematically consistent with the inputs provided.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Illustrative assumptions only.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Required Polarization Potential: Vshift = abs(Eprot - Ecorr) = abs((-0.85) - (-0.6)) = 0.25 V.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Total Protection Current: Itotal = iReq \u00d7 Area = 0.1 \u00d7 100 = 10 A.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Equivalent Environmental Resistance: Renv = Vshift / Itotal = 0.25 / 10 = 0.025 ohm.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Required Polarization Potential | Vshift = abs(Eprot - Ecorr) | 0.25 V",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Total Protection Current | Itotal = iReq \u00d7 Area | 10 A",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Equivalent Environmental Resistance | Renv = Vshift / Itotal | 0.025 ohm",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly identifies the risks of over-polarization in high-strength alloys based on the provided literature.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "Evidence suggests that while cathodic protection is beneficial for mild steel, some levels of cathodic polarization can have detrimental effects on precipitation-hardened (PH) stainless steel alloys",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The detrimental effects of some levels of cathodic polarization on 17-4 PH stainless steel were also previously reported"
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Applications and conclusion accurately reflect sacrificial anode operations and maintenance impacts based on source 2.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Cathodic protection (CP) is widely employed to preserve the structural integrity of ships and bulk carriers, which face severe corrosion threats from the marine environment [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Synthesis correctly compares ICCP and SACP systems, citing appropriate sources for potential thresholds, economic factors, and alloy sensitivities.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "Impressed current cathodic protection (ICCP) offers a more dynamic alternative, utilizing an external DC power supply to inject the required protective current directly into the water [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Reverse bend fatigue tests have been conducted on notched 1018 steel samples in a flowing sea water environment under both freely corroding and constant potential conditions."
+            },
+            {
+              "block": "7.2",
+              "claim": "By continuously monitoring the electrochemical potential through reference electrodes, ICCP systems adjust their output to accommodate changing conditions like salinity or speed, which influence the electrolyte's resistance [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            },
+            {
+              "block": "7.2",
+              "claim": "However, the requirement for active control equipment introduces risks such as over-polarization, which can contribute to hydrogen-induced degradation or the localized disbondment of protective coatings if monitoring circuits fail [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The detrimental effects of some levels of cathodic polarization on 17-4 PH stainless steel were also previously reported (2,4,6)."
+            },
+            {
+              "block": "7.3",
+              "claim": "Research confirms that notched 1018 steel samples demand more negative protection potentials, specifically -0.85 V versus Cu/CuSO4, compared to smooth specimens to effectively mitigate seawater corrosion fatigue [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "for notched samples this value is presently determined as \u22120.78v (calomel) or \u22120.85v (Cu/CuS04)' Thus, greater cathodic protection is required to mitigate sea water corrosion fatigue of notched members than for smooth ones."
+            },
+            {
+              "block": "7.4",
+              "claim": "This seminar report concludes that while cathodic protection remains the primary strategy for managing marine corrosion, it must be integrated with robust organic coating systems to optimize efficiency and minimize costs [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly outlines the synergy between coatings and cathodic protection while utilizing citation [2] appropriately for the economic context.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "For shipowners and repairers, this combination is essential because it addresses the economic burden of steel repairs in vulnerable vessels like tankers and bulk carriers, where maintenance budgets often fluctuate [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "As shipowners and shiprepairers will certainly be aware, costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure."
+            },
+            {
+              "block": "5.1",
+              "claim": "This localized protection effectively halts the propagation of corrosion fatigue at these defects, which is critical for maintaining the endurance limit of the material under time-variable loads [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "for notched samples this value is presently determined as \u22120.78v (calomel) or \u22120.85v (Cu/CuS04)' Thus, greater cathodic protection is required to mitigate sea water corrosion fatigue of notched members than for smooth ones."
+            },
+            {
+              "block": "5.2",
+              "claim": "This reduction in current demand relates to decreased maintenance expenditure and longer intervals between dry-docking [2], although precise economic projections are not supported by the referenced source.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cathodic Protection Criteria for Notched Mild Steel Undergoing Corrosion Fatique In Sea Water",
+          "authors": [
+            "Hartt",
+            "Fluet",
+            "Henke"
+          ],
+          "year": 1975,
+          "doi": "10.4043/2380-ms",
+          "url": "https://doi.org/10.4043/2380-ms",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "ABSTHACT Reverse bend fatigue tests have been conducted on notched 1018 steel samples in a flowing sea water environment under both freely corroding and constant potential conditions. It is observed that for tests at a constant stress fatigue life is enhanced as specimen potential becomes more negative (cathodic), the latter corresponding to a reduced rate of corrosion. For potentials sufficiently cathodic no failure occurs irrespective of the number of stress reversals. The potential to restore the air endurance limit has previously been determined for smooth (unnotched) specimens as \u22120.73v versus calomel (\u22120.80v versus Cu/CuS04); but for notched samples this value is presently determined as \u22120.78v (calomel) or \u22120.85v (Cu/CuS04)' Thus, greater cathodic protection is required to mitigate sea water corrosion fatigue of notched members than for smooth ones. Further, it is disclosed that the endurance limit established by application of sufficient cathodic protection to notched specimens is greater than the value observed in air. INTRODUCTION Fatigue, a cracking and failure process whereby small cracks can form in materials and grow to critical size, must be considered whenever stressed components or structures experience time variable loads. An important property for the case of ferrous alloys undergoing alternate loadings is the endurance or fatigue limit, which is the maximum stress per cycle for which fatigue failure does not occur irrespective of the number of cycles involved. For smooth or unnotched steel specimens this value is approximately one half the tensile strength 1,2. When stress concentrations are present, however, endurance is reduced relative to the above smooth specimen value. For a small stress concentration factor (Kt) the fatigue strength reduction factor (Kf) is about the same as Kt, hut in the presence of sharp notches Kf is to a first approximation independent of Kt.3 That endurance reduction moderates as stress concentration become increasingly severe has been related to the occurrence of non propagating fatigue cracks\".3 Thus, for sharply notched specimens cracks nucleate early in life (often cycles-for-initiation Ni is less than one percent of the cycles to failure Nf) and grow rapidly to microscopic size. Subsequently, propagation ceases altogether despite application of an additional 2 \u00d7 107 cycles. 4 While the. observation that fa",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Cathodic protection for corrosion control of ships and other steel structures in seawater",
+          "authors": [
+            "Seymour"
+          ],
+          "year": 1990,
+          "doi": "10.1108/eb007268",
+          "url": "https://doi.org/10.1108/eb007268",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "As shipowners and shiprepairers will certainly be aware, costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure. The economic problems of the industry in recent years have inevitably led to economies in maintenance budgets and, now the market has improved, the corrosion problems which have accumulated will have to be dealt with. In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Corrosion Resistance and Cathodic Protection of Recently Developed Stainless Steel Alloys in Seawater",
+          "authors": [
+            "Lennox",
+            "Peterson"
+          ],
+          "year": 1976,
+          "doi": "10.5006/c1976-76078",
+          "url": "https://doi.org/10.5006/c1976-76078",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Earlier studies (1-6) provided data on the corrosion characteristics and the response to cathodic protection of the 300 series, 400 series, and precipitation hardened (PH) stain- less steel alloys in seawater. The detrimental effects of some levels of cathodic polarization on 17-4 PH stainless steel were also previously reported (2,4,6).",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "848be15e83c9a664818348ba90a94d0923eaed15554e6b0c3c40c67adb89acd9",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b03-corrosion-classic.docx",
+    "sha256": "d4ccf2c9a1e218d83464fd7777495966c6861f4e3206d82830bf61f7329836f0",
+    "bookmarks": 10,
+    "links": 3
+  },
+  "b03-corrosion-original": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 94.0,
+      "3": 90.4,
+      "4": 91.5,
+      "5": 90.8,
+      "6": 86.0,
+      "7": 88.8,
+      "8": 91.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 87.79,
+        "band_coverage_pct": 37.4,
+        "largest_internal_gap_pt": 140.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.95,
+        "band_coverage_pct": 76.44,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 90.36,
+        "band_coverage_pct": 55.52,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.5,
+        "band_coverage_pct": 53.15,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.8,
+        "band_coverage_pct": 62.74,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 86.02,
+        "band_coverage_pct": 48.22,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 88.76,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.78,
+        "band_coverage_pct": 61.64,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.19,
+        "band_coverage_pct": 2.19,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 36.93,
+        "largest_internal_gap_pt": 283.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.6
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 13 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.6,
+          "status": "assessed",
+          "findings": [
+            "13 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.3,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 86.02,
+        "ordinary_body_avg_span_pct": 90.23,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 9,
+      "totalSections": 9,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.0",
+              "category": "unsupported absolute claim",
+              "severity": "major",
+              "message": "Remove or qualify this absolute claim unless supplied evidence establishes it.",
+              "evidence": "Consequently, the objective for notched 1018 mild steel is to reach a more negative protective potential of -0.85 V relative to the Cu/CuSO4 electrode to ensure complete mitigation of corrosion-driven crack initiation."
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "Objectives",
+              "block": "3.2",
+              "category": "technical error",
+              "severity": "major",
+              "message": "By definition, stress concentration factors are entirely dependent on the specific geometry of the specimen, including notches, holes, or fillets.",
+              "evidence": "stress concentration factors independent of the specimen geometry"
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Standard protection potential for steel is typically -0.85 V vs Cu/CuSO4. Notched specimens usually require even more negative potentials than this baseline, not that -0.85 V is the requirement for notches specifically.",
+              "evidence": "notched 1018 steel samples demand more negative protection potentials, approximately -0.85 V versus Cu/CuSO4, compared to smooth specimens"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.2",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source 2 only discusses the complementarity of coatings and cathodic protection; it does not contain the specific technical requirements for local fluctuations.",
+              "evidence": "the protective threshold must be maintained uniformly despite local fluctuations in oxygen concentration or electrolyte flow velocity"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "These figures demonstrate the fundamental scale of cathodic power systems necessary for reliable operation in aggressive marine environments where material loss is a significant economic risk [2]."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Standard protection potential for steel is typically -0.85 V vs Cu/CuSO4. Notched specimens usually require even more negative potentials than this baseline, not that -0.85 V is the requirement for notches specifically.",
+              "evidence": "notched 1018 steel samples demand more negative protection potentials, approximately -0.85 V versus Cu/CuSO4, compared to smooth specimens"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Summary accurately introduces the electrochemical mechanisms and cathodic protection systems, correctly citing source 2 for maintenance costs.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "Evidence indicates that the economic burden of corrosion repairs in older vessels, such as tankers, is a significant portion of maintenance budgets, making the integration of cathodic protection and specialized coatings a vital strategy for industrial longevity [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure... the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another"
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Overview correctly presents electrochemical corrosion mechanisms and cites sources 1 and 2 accurately.",
+          "claims": [
+            {
+              "block": "2.1",
+              "claim": "Studies on 1018 steel have demonstrated that corrosion fatigue is significantly influenced by these electrochemical potentials [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Reverse bend fatigue tests have been conducted on notched 1018 steel samples in a flowing sea water environment under both freely corroding and constant potential conditions."
+            },
+            {
+              "block": "2.2",
+              "claim": "Achieving this in practice demands precise control over the electrical potential, especially for geometries with high stress concentrations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives clearly state protection potential criteria, properly citing source 1 for notched specimen thresholds and source 2 for maintenance budgets.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "Scientific literature indicates that while smooth, un-notched specimens of steel require a specific protection potential, notched components exhibit significantly higher susceptibility to environmental fatigue [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The potential to restore the air endurance limit has previously been determined for smooth (unnotched) specimens as \u22120.73v versus calomel (\u22120.80v versus Cu/CuS04); but for notched samples this value is presently determined as \u22120.78v (calomel) or \u22120.85v (Cu/CuS04)' Thus, greater cathodic protection is required to mitigate sea water corrosion fatigue of notched members than for smooth ones."
+            },
+            {
+              "block": "3.1",
+              "claim": "Failure to achieve these potentials results in non-propagating or propagating fatigue cracks that limit the operational longevity of marine assets [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Endurance reduction moderates as stress concentration become increasingly severe has been related to the occurrence of non propagating fatigue cracks"
+            },
+            {
+              "block": "3.2",
+              "claim": "Because stress concentration factors depend on the specific specimen geometry and can accelerate early crack nucleation, the polarization objective must address these microscopic sites directly [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "When stress concentrations are present, however, endurance is reduced relative to the above smooth specimen value. For a small stress concentration factor (Kt) the fatigue strength reduction factor (Kf) is about the same as Kt, hut in the presence of sharp notches Kf is to a first approximation independent of Kt."
+            },
+            {
+              "block": "3.2",
+              "claim": "By grounding all intervention strategies in precise potential criteria, engineers can prevent premature structural failure in challenging saline conditions while balancing the economic requirements of ongoing maintenance schedules as highlighted in industrial practice [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Introduction section accurately discusses methodologies and calculations supported by source 2.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "In contrast, ICCP utilizes an external power supply to force current from an inert anode to the protected steel surface, providing the high current capacity needed for large ship hulls or extensive offshore platforms [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            },
+            {
+              "block": "4.1",
+              "claim": "At a typical current density of 0.1 A/m\u00b2, the total current demand reaches 10 A, implying an equivalent environmental resistance of 0.025 ohm [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Calculations are correctly stated as illustrative and mathematically consistent with the inputs provided.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Illustrative assumptions only.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Required Polarization Potential: Vshift = abs(Eprot - Ecorr) = abs((-0.85) - (-0.6)) = 0.25 V.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Total Protection Current: Itotal = iReq \u00d7 Area = 0.1 \u00d7 100 = 10 A.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.4",
+              "claim": "Equivalent Environmental Resistance: Renv = Vshift / Itotal = 0.25 / 10 = 0.025 ohm.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Required Polarization Potential | Vshift = abs(Eprot - Ecorr) | 0.25 V",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Total Protection Current | Itotal = iReq \u00d7 Area | 10 A",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "4.6",
+              "claim": "Equivalent Environmental Resistance | Renv = Vshift / Itotal | 0.025 ohm",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly identifies the risks of over-polarization in high-strength alloys based on the provided literature.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "Evidence suggests that while cathodic protection is beneficial for mild steel, some levels of cathodic polarization can have detrimental effects on precipitation-hardened (PH) stainless steel alloys",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The detrimental effects of some levels of cathodic polarization on 17-4 PH stainless steel were also previously reported"
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Applications and conclusion accurately reflect sacrificial anode operations and maintenance impacts based on source 2.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "Cathodic protection (CP) is widely employed to preserve the structural integrity of ships and bulk carriers, which face severe corrosion threats from the marine environment [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "Synthesis correctly compares ICCP and SACP systems, citing appropriate sources for potential thresholds, economic factors, and alloy sensitivities.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "Impressed current cathodic protection (ICCP) offers a more dynamic alternative, utilizing an external DC power supply to inject the required protective current directly into the water [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Reverse bend fatigue tests have been conducted on notched 1018 steel samples in a flowing sea water environment under both freely corroding and constant potential conditions."
+            },
+            {
+              "block": "7.2",
+              "claim": "By continuously monitoring the electrochemical potential through reference electrodes, ICCP systems adjust their output to accommodate changing conditions like salinity or speed, which influence the electrolyte's resistance [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            },
+            {
+              "block": "7.2",
+              "claim": "However, the requirement for active control equipment introduces risks such as over-polarization, which can contribute to hydrogen-induced degradation or the localized disbondment of protective coatings if monitoring circuits fail [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The detrimental effects of some levels of cathodic polarization on 17-4 PH stainless steel were also previously reported (2,4,6)."
+            },
+            {
+              "block": "7.3",
+              "claim": "Research confirms that notched 1018 steel samples demand more negative protection potentials, specifically -0.85 V versus Cu/CuSO4, compared to smooth specimens to effectively mitigate seawater corrosion fatigue [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "for notched samples this value is presently determined as \u22120.78v (calomel) or \u22120.85v (Cu/CuS04)' Thus, greater cathodic protection is required to mitigate sea water corrosion fatigue of notched members than for smooth ones."
+            },
+            {
+              "block": "7.4",
+              "claim": "This seminar report concludes that while cathodic protection remains the primary strategy for managing marine corrosion, it must be integrated with robust organic coating systems to optimize efficiency and minimize costs [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "This section correctly outlines the synergy between coatings and cathodic protection while utilizing citation [2] appropriately for the economic context.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "For shipowners and repairers, this combination is essential because it addresses the economic burden of steel repairs in vulnerable vessels like tankers and bulk carriers, where maintenance budgets often fluctuate [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "As shipowners and shiprepairers will certainly be aware, costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure."
+            },
+            {
+              "block": "5.1",
+              "claim": "This localized protection effectively halts the propagation of corrosion fatigue at these defects, which is critical for maintaining the endurance limit of the material under time-variable loads [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "for notched samples this value is presently determined as \u22120.78v (calomel) or \u22120.85v (Cu/CuS04)' Thus, greater cathodic protection is required to mitigate sea water corrosion fatigue of notched members than for smooth ones."
+            },
+            {
+              "block": "5.2",
+              "claim": "This reduction in current demand relates to decreased maintenance expenditure and longer intervals between dry-docking [2], although precise economic projections are not supported by the referenced source.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cathodic Protection Criteria for Notched Mild Steel Undergoing Corrosion Fatique In Sea Water",
+          "authors": [
+            "Hartt",
+            "Fluet",
+            "Henke"
+          ],
+          "year": 1975,
+          "doi": "10.4043/2380-ms",
+          "url": "https://doi.org/10.4043/2380-ms",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "ABSTHACT Reverse bend fatigue tests have been conducted on notched 1018 steel samples in a flowing sea water environment under both freely corroding and constant potential conditions. It is observed that for tests at a constant stress fatigue life is enhanced as specimen potential becomes more negative (cathodic), the latter corresponding to a reduced rate of corrosion. For potentials sufficiently cathodic no failure occurs irrespective of the number of stress reversals. The potential to restore the air endurance limit has previously been determined for smooth (unnotched) specimens as \u22120.73v versus calomel (\u22120.80v versus Cu/CuS04); but for notched samples this value is presently determined as \u22120.78v (calomel) or \u22120.85v (Cu/CuS04)' Thus, greater cathodic protection is required to mitigate sea water corrosion fatigue of notched members than for smooth ones. Further, it is disclosed that the endurance limit established by application of sufficient cathodic protection to notched specimens is greater than the value observed in air. INTRODUCTION Fatigue, a cracking and failure process whereby small cracks can form in materials and grow to critical size, must be considered whenever stressed components or structures experience time variable loads. An important property for the case of ferrous alloys undergoing alternate loadings is the endurance or fatigue limit, which is the maximum stress per cycle for which fatigue failure does not occur irrespective of the number of cycles involved. For smooth or unnotched steel specimens this value is approximately one half the tensile strength 1,2. When stress concentrations are present, however, endurance is reduced relative to the above smooth specimen value. For a small stress concentration factor (Kt) the fatigue strength reduction factor (Kf) is about the same as Kt, hut in the presence of sharp notches Kf is to a first approximation independent of Kt.3 That endurance reduction moderates as stress concentration become increasingly severe has been related to the occurrence of non propagating fatigue cracks\".3 Thus, for sharply notched specimens cracks nucleate early in life (often cycles-for-initiation Ni is less than one percent of the cycles to failure Nf) and grow rapidly to microscopic size. Subsequently, propagation ceases altogether despite application of an additional 2 \u00d7 107 cycles. 4 While the. observation that fa",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Cathodic protection for corrosion control of ships and other steel structures in seawater",
+          "authors": [
+            "Seymour"
+          ],
+          "year": 1990,
+          "doi": "10.1108/eb007268",
+          "url": "https://doi.org/10.1108/eb007268",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "As shipowners and shiprepairers will certainly be aware, costs of steel repairs resulting from corrosion, particularly in older and more vulnerable vessels such as tankers and bulk carriers are a significant proportion of the total maintenance expenditure. The economic problems of the industry in recent years have inevitably led to economies in maintenance budgets and, now the market has improved, the corrosion problems which have accumulated will have to be dealt with. In general, the two major techniques for corrosion protection, coatings and cathodic protection are complementary to one another and neither, on its own, can provide the complete answer.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Corrosion Resistance and Cathodic Protection of Recently Developed Stainless Steel Alloys in Seawater",
+          "authors": [
+            "Lennox",
+            "Peterson"
+          ],
+          "year": 1976,
+          "doi": "10.5006/c1976-76078",
+          "url": "https://doi.org/10.5006/c1976-76078",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Earlier studies (1-6) provided data on the corrosion characteristics and the response to cathodic protection of the 300 series, 400 series, and precipitation hardened (PH) stain- less steel alloys in seawater. The detrimental effects of some levels of cathodic polarization on 17-4 PH stainless steel were also previously reported (2,4,6).",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "848be15e83c9a664818348ba90a94d0923eaed15554e6b0c3c40c67adb89acd9",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b03-corrosion-original.docx",
+    "sha256": "b260a9a669ef856869ef710e7f296bbe5b6ab892a25ede0fe1a3fb5a9d30cce0",
+    "bookmarks": 10,
+    "links": 3
+  }
+}

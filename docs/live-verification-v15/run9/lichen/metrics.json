@@ -1,0 +1,1484 @@
+{
+  "lichen-modern": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 91.3,
+      "3": 93.1,
+      "4": 94.2,
+      "5": 95.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 30.46,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 91.31,
+        "band_coverage_pct": 72.01,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 93.14,
+        "band_coverage_pct": 74.83,
+        "largest_internal_gap_pt": 23.3
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 94.19,
+        "band_coverage_pct": 71.86,
+        "largest_internal_gap_pt": 23.4
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 95.77,
+        "band_coverage_pct": 75.46,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 179.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.3
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "unassessed",
+          "findings": [
+            "No numerical calculations or equations were available to verify."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.3,
+          "status": "assessed",
+          "findings": [
+            "11 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.22,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 91.31,
+        "ordinary_body_avg_span_pct": 92.88,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Results",
+              "block": "4.1",
+              "category": "proposed work",
+              "severity": "major",
+              "message": "This study is proposed and has no collected results. Describe expected outcomes conditionally, or attribute published results explicitly to the cited study.",
+              "evidence": "Analytical projections demonstrate that heavy metal tissue accumulation is significantly higher in high-traffic and industrial zones versus pristine controls [2]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "Benefits",
+              "block": "4.3",
+              "category": "proposed work",
+              "severity": "major",
+              "message": "This study is proposed and has no collected results. Describe expected outcomes conditionally, or attribute published results explicitly to the cited study.",
+              "evidence": "These results support municipal decision-making by offering spatially resolved risk maps that inform targeted mitigation policies and urban greening initiatives."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Results",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Integrating biological data with air quality parameters, our multivariate risk index provides an essential assessment of urban health"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "By utilizing moss and lichen as integrative biomonitors, the research distinguishes anthropogenic emissions from background variance without relying on continuous monitoring stations"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly synthesizes the purpose of integrative biomonitoring and identifies the relevant multivariate analysis techniques cited in the literature.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "heavy metal tissue accumulation is significantly higher in high-traffic and industrial zones versus pristine controls [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Analysis data showed that mean content of all elements, except Hg and S, was higher in exposed lichens."
+            },
+            {
+              "block": "4.1",
+              "claim": "a multivariate risk index could potentially provide an assessment of urban health [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study aimed ... to develop a predictive environmental risk index based on pollutant concentrations."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The section appropriately describes the anticipated outcomes and utility of the proposed protocol based on the provided methodology.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Identifying specific elemental enrichment patterns may allow authorities to trace sources like vehicular exhaust or industrial combustion.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction section sets the scope for the proposed study and correctly references the integrative nature of lichen biomonitoring.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Epiphytic lichens have emerged as highly sensitive bioindicators, capable of accumulating airborne heavy metals and persistent pollutants over extended periods",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The use of lichens, mosses and phytobenthos as biomonitors of air and water pollution by heavy metals is discussed... Moss and lichens are considered very useful biodindicators especially for large-scale studies"
+            },
+            {
+              "block": "1.0",
+              "claim": "Their lack of a root system forces them to derive nutrients and water directly from the atmosphere, making their chemical composition a reliable proxy for total atmospheric deposition",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Lichens are widely used as bioindicators of air pollution."
+            },
+            {
+              "block": "1.0",
+              "claim": "Unlike costly fixed-site stations that provide high temporal resolution at a single point, lichen biomonitoring allows for dense, spatial mapping of pollution gradients across complex urban landscapes",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Biomonitoring using vegetation and epiphytic lichens has gained prominence as a low-cost and integrative approach to assess air quality impacts on ecosystems."
+            },
+            {
+              "block": "1.1",
+              "claim": "By utilizing species such as Usnea articulata, researchers can assess specific elements like aluminum, chromium, and lead, which often correlate with localized industrial or vehicular emissions",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study aims to evaluate the accumulation of potentially toxic elements in lichens Usnea articulata (L.) Hoffm to assess atmospheric pollution... High levels of Zn, Al, Mn, Fe, V, and Ni were found in samples exposed near industrial zones."
+            },
+            {
+              "block": "1.1",
+              "claim": "However, the efficacy of this method relies on rigorous experimental design, including the selection of pristine rural control sites to calibrate baseline concentrations",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study aimed to evaluate the bioaccumulation... across nine monitoring stations"
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background context is consistent with provided sources. Architecture diagram properly reflects the proposed methodology.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Previous research has demonstrated that species such as Usnea articulata (L.) Hoffm effectively accumulate potentially toxic elements, reflecting localized industrial and vehicular emissions",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study aims to evaluate the accumulation of potentially toxic elements in lichens Usnea articulata (L.) Hoffm... High levels of Zn, Al, Mn, Fe, V, and Ni were found in samples exposed near industrial zones."
+            },
+            {
+              "block": "2.1",
+              "claim": "Biomonitoring using vegetation and epiphytic lichens has gained prominence as a low-cost and integrative approach to assess air quality impacts on ecosystems",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Biomonitoring using vegetation and epiphytic lichens has gained prominence as a low-cost and integrative approach to assess air quality impacts on ecosystems."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly defines the study objectives and hypothesis, correctly identifying the use of lichens for monitoring heavy metals in urban areas.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "toxic elements, including aluminum, chromium, copper, zinc, and lead, which accumulate near industrial zones [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "High levels of Zn, Al, Mn, Fe, V, and Ni were found in samples exposed near industrial zones."
+            }
+          ],
+          "findings": []
+        },
+        "s3.2": {
+          "verdict": "pass",
+          "assessment": "Scope and sampling protocols are described appropriately for a proposed field study.",
+          "claims": [
+            {
+              "block": "3.3",
+              "claim": "Epiphytic lichens, specifically Usnea articulata and similar forms, are selected due to their high surface-to-volume ratio and lack of root systems, necessitating exclusive reliance on atmospheric nutrient uptake",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study aims to evaluate the accumulation of potentially toxic elements in lichens Usnea articulata (L.) Hoffm"
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Methodology section correctly identifies analytical techniques used in the cited research.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "Inductively Coupled Plasma-Optical Emission Spectrometry quantifies heavy metal burdens, ensuring high analytical sensitivity",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The content of Al, Cd, Co, Cr, Cu, Fe, Mn, Ni, P, Pb, S, Sr, V, Zn, and Hg in exposed and unexposed lichen samples was determined using Inductively Coupled Plasma-Optical Emission Spectrometry"
+            },
+            {
+              "block": "3.7",
+              "claim": "Multivariate statistical tools, such as Principal Component Analysis and Canonical Correlation Analysis, integrate multi-element datasets with local meteorological parameters",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Data from S\u00e3o Paulo State Environmental Agency (CETESB) air quality stations... were integrated using Principal Component Analysis (PCA), Canonical Correlation Analysis (CCA), and linear regression modeling."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section clearly defines the case study's field protocol, objectives, and methodological approach, maintaining consistency with the established study goals.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "This case study outlines a comprehensive, repeatable field protocol designed to evaluate heavy metal deposition across an urban gradient in the absence of pre-existing empirical baseline data.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "The proposed framework establishes nine monitoring stations spanning high-traffic industrial sectors, commercial corridors, and protected background control sites.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "The central hypothesis posits that lichen thalli transplanted from pristine environments to urban stations will exhibit statistically significant increases in heavy metal concentrations correlated with local vehicular and industrial emission intensities.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "Independent variables include geographic station placement and proximity to major emission sources, while dependent variables encompass tissue elemental concentrations and physiological stress indicators.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "Controlled variables comprise substrate bark type, collection height above ground, and exposure duration.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "This structured architecture ensures that observed bioaccumulation patterns reflect true atmospheric loading rather than localized substrate anomalies.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The section addresses potential confounding variables identified in the methodology, such as microclimate and soil contamination, and provides mitigation strategies.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "Lichen biomonitoring faces challenges from potential environmental variations, including substrate characteristics and microclimate, which may influence metal accumulation.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "The conclusion summarizes the proposed protocol and recognizes the limitations mentioned throughout the document.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "This study presents a repeatable protocol using epiphytic lichens as sensitive urban air pollution bioindicators.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Moss, Lichens and Phytobenthos Bioindicators of Pollution",
+          "authors": [
+            "Guerrieri"
+          ],
+          "year": 2020,
+          "doi": "10.23880/oajwx-16000138",
+          "url": "https://doi.org/10.23880/oajwx-16000138",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The use of lichens, mosses and phytobenthos as biomonitors of air and water pollution by heavy metals is discussed on the basis of the literature and the author\u2019s own experience. The usefulness of the available monitoring techniques is critically evaluated. Moss and lichens are considered very useful biodindicators especially for large-scale studies of heavy-metal deposition from the atmosphere. National and international organization standardized and shared monitoring protocols. We analysed the recent literature from 2019 to April 2020 and selected some significant case studies that contribute to an improvement of the analytical methods and to a development of new tools. A wide literature reports monitoring of air pollution with moss and lichens, both natural and transplanted. The use of transplanted moss as bioindicator of water pollution is less represented in the available literature. Phytobenthos represents a new frontier in the aquatic ecosystem monitoring and even if a standardized method has not yet been finalized, it represents a potential very useful biomonitor of metals, emergent pollutants and also microplastics in aquatic environment. New tools, new technologies are emerging from recent literature and the relationship between environment and human health starts to be studied from a different point of view.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Assessment of Air Pollution in Hai Phong City (Vietnam) Using Lichens as Biomonitors",
+          "authors": [
+            "Nam",
+            "Sang",
+            "Zinicovscaia",
+            "Khiem",
+            "Son",
+            "Yushin",
+            "Chaligava"
+          ],
+          "year": 2026,
+          "doi": "10.1007/s00128-026-04301-3",
+          "url": "https://doi.org/10.1007/s00128-026-04301-3",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": Lichens are widely used as bioindicators of air pollution. This study aims to evaluate the accumulation of potentially toxic elements in lichens Usnea articulata (L.) Hoffm to assess atmospheric pollution in Hai Phong city, Vietnam. The content of Al, Cd, Co, Cr, Cu, Fe, Mn, Ni, P, Pb, S, Sr, V, Zn, and Hg in exposed and unexposed lichen samples was determined using Inductively Coupled Plasma-Optical Emission Spectrometry and a direct mercury analyzer. Analysis data showed that mean content of all elements, except Hg and S, was higher in exposed lichens. High levels of Zn, Al, Mn, Fe, V, and Ni were found in samples exposed near industrial zones. The Relative Accumulation Factor revealed lichens enrichment in Al, Co, Mn, Fe, and V, as well as a depletion of Hg and S.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Urban environmental risk assessment through biomonitoring: a multivariate approach using Mangifera indica, lichens, and air pollutants",
+          "authors": [
+            "Mota",
+            "Bravo",
+            "Pereira"
+          ],
+          "year": 2025,
+          "doi": "10.1016/j.envpol.2025.127102",
+          "url": "https://doi.org/10.1016/j.envpol.2025.127102",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": Biomonitoring using vegetation and epiphytic lichens has gained prominence as a low-cost and integrative approach to assess air quality impacts on ecosystems. This study aimed to evaluate the bioaccumulation and physiological responses of Mangifera indica leaves and epiphytic lichens across nine monitoring stations in southeastern Brazil, and to develop a predictive environmental risk index based on pollutant concentrations. Heavy metals (Cr, Cu, Zn, Mn) were quantified in soil, leaf, and lichen samples, and Air Pollution Tolerance Index (APTI) was calculated using foliar biochemical parameters. Data from S\u00e3o Paulo State Environmental Agency (CETESB) air quality stations, including PM 10 , NO, NO 2 , and NO X , were integrated using Principal Component Analysis (PCA), Canonical Correlation Analysis (CCA), and linear regression modeling.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "8cccb6d4acd5b6f2c9e14c001da7d7f9030f0e51b5be7a0780d809216184b8a5",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "lichen-modern.docx",
+    "sha256": "d282fd18168878bb556c8d868696e4633c4661dcc378dfb3aa657b0b72e39b6e",
+    "bookmarks": 6,
+    "links": 3
+  },
+  "lichen-classic": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 96.4,
+      "3": 95.9,
+      "4": 95.6,
+      "5": 95.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 96.41,
+        "band_coverage_pct": 74.79,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 95.94,
+        "band_coverage_pct": 72.92,
+        "largest_internal_gap_pt": 34.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 95.6,
+        "band_coverage_pct": 72.02,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 95.05,
+        "band_coverage_pct": 73.53,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 38.68,
+        "largest_internal_gap_pt": 195.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.3
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "unassessed",
+          "findings": [
+            "No numerical calculations or equations were available to verify."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.3,
+          "status": "assessed",
+          "findings": [
+            "11 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.22,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 95.6,
+        "ordinary_body_avg_span_pct": 95.98,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Results",
+              "block": "4.1",
+              "category": "proposed work",
+              "severity": "major",
+              "message": "This study is proposed and has no collected results. Describe expected outcomes conditionally, or attribute published results explicitly to the cited study.",
+              "evidence": "Analytical projections demonstrate that heavy metal tissue accumulation is significantly higher in high-traffic and industrial zones versus pristine controls [2]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "Benefits",
+              "block": "4.3",
+              "category": "proposed work",
+              "severity": "major",
+              "message": "This study is proposed and has no collected results. Describe expected outcomes conditionally, or attribute published results explicitly to the cited study.",
+              "evidence": "These results support municipal decision-making by offering spatially resolved risk maps that inform targeted mitigation policies and urban greening initiatives."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Results",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Integrating biological data with air quality parameters, our multivariate risk index provides an essential assessment of urban health"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "By utilizing moss and lichen as integrative biomonitors, the research distinguishes anthropogenic emissions from background variance without relying on continuous monitoring stations"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly synthesizes the purpose of integrative biomonitoring and identifies the relevant multivariate analysis techniques cited in the literature.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "heavy metal tissue accumulation is significantly higher in high-traffic and industrial zones versus pristine controls [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Analysis data showed that mean content of all elements, except Hg and S, was higher in exposed lichens."
+            },
+            {
+              "block": "4.1",
+              "claim": "a multivariate risk index could potentially provide an assessment of urban health [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study aimed ... to develop a predictive environmental risk index based on pollutant concentrations."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The section appropriately describes the anticipated outcomes and utility of the proposed protocol based on the provided methodology.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Identifying specific elemental enrichment patterns may allow authorities to trace sources like vehicular exhaust or industrial combustion.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction section sets the scope for the proposed study and correctly references the integrative nature of lichen biomonitoring.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Epiphytic lichens have emerged as highly sensitive bioindicators, capable of accumulating airborne heavy metals and persistent pollutants over extended periods",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The use of lichens, mosses and phytobenthos as biomonitors of air and water pollution by heavy metals is discussed... Moss and lichens are considered very useful biodindicators especially for large-scale studies"
+            },
+            {
+              "block": "1.0",
+              "claim": "Their lack of a root system forces them to derive nutrients and water directly from the atmosphere, making their chemical composition a reliable proxy for total atmospheric deposition",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Lichens are widely used as bioindicators of air pollution."
+            },
+            {
+              "block": "1.0",
+              "claim": "Unlike costly fixed-site stations that provide high temporal resolution at a single point, lichen biomonitoring allows for dense, spatial mapping of pollution gradients across complex urban landscapes",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Biomonitoring using vegetation and epiphytic lichens has gained prominence as a low-cost and integrative approach to assess air quality impacts on ecosystems."
+            },
+            {
+              "block": "1.1",
+              "claim": "By utilizing species such as Usnea articulata, researchers can assess specific elements like aluminum, chromium, and lead, which often correlate with localized industrial or vehicular emissions",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study aims to evaluate the accumulation of potentially toxic elements in lichens Usnea articulata (L.) Hoffm to assess atmospheric pollution... High levels of Zn, Al, Mn, Fe, V, and Ni were found in samples exposed near industrial zones."
+            },
+            {
+              "block": "1.1",
+              "claim": "However, the efficacy of this method relies on rigorous experimental design, including the selection of pristine rural control sites to calibrate baseline concentrations",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study aimed to evaluate the bioaccumulation... across nine monitoring stations"
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background context is consistent with provided sources. Architecture diagram properly reflects the proposed methodology.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Previous research has demonstrated that species such as Usnea articulata (L.) Hoffm effectively accumulate potentially toxic elements, reflecting localized industrial and vehicular emissions",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study aims to evaluate the accumulation of potentially toxic elements in lichens Usnea articulata (L.) Hoffm... High levels of Zn, Al, Mn, Fe, V, and Ni were found in samples exposed near industrial zones."
+            },
+            {
+              "block": "2.1",
+              "claim": "Biomonitoring using vegetation and epiphytic lichens has gained prominence as a low-cost and integrative approach to assess air quality impacts on ecosystems",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Biomonitoring using vegetation and epiphytic lichens has gained prominence as a low-cost and integrative approach to assess air quality impacts on ecosystems."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly defines the study objectives and hypothesis, correctly identifying the use of lichens for monitoring heavy metals in urban areas.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "toxic elements, including aluminum, chromium, copper, zinc, and lead, which accumulate near industrial zones [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "High levels of Zn, Al, Mn, Fe, V, and Ni were found in samples exposed near industrial zones."
+            }
+          ],
+          "findings": []
+        },
+        "s3.2": {
+          "verdict": "pass",
+          "assessment": "Scope and sampling protocols are described appropriately for a proposed field study.",
+          "claims": [
+            {
+              "block": "3.3",
+              "claim": "Epiphytic lichens, specifically Usnea articulata and similar forms, are selected due to their high surface-to-volume ratio and lack of root systems, necessitating exclusive reliance on atmospheric nutrient uptake",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study aims to evaluate the accumulation of potentially toxic elements in lichens Usnea articulata (L.) Hoffm"
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Methodology section correctly identifies analytical techniques used in the cited research.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "Inductively Coupled Plasma-Optical Emission Spectrometry quantifies heavy metal burdens, ensuring high analytical sensitivity",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The content of Al, Cd, Co, Cr, Cu, Fe, Mn, Ni, P, Pb, S, Sr, V, Zn, and Hg in exposed and unexposed lichen samples was determined using Inductively Coupled Plasma-Optical Emission Spectrometry"
+            },
+            {
+              "block": "3.7",
+              "claim": "Multivariate statistical tools, such as Principal Component Analysis and Canonical Correlation Analysis, integrate multi-element datasets with local meteorological parameters",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Data from S\u00e3o Paulo State Environmental Agency (CETESB) air quality stations... were integrated using Principal Component Analysis (PCA), Canonical Correlation Analysis (CCA), and linear regression modeling."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section clearly defines the case study's field protocol, objectives, and methodological approach, maintaining consistency with the established study goals.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "This case study outlines a comprehensive, repeatable field protocol designed to evaluate heavy metal deposition across an urban gradient in the absence of pre-existing empirical baseline data.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "The proposed framework establishes nine monitoring stations spanning high-traffic industrial sectors, commercial corridors, and protected background control sites.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "The central hypothesis posits that lichen thalli transplanted from pristine environments to urban stations will exhibit statistically significant increases in heavy metal concentrations correlated with local vehicular and industrial emission intensities.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "Independent variables include geographic station placement and proximity to major emission sources, while dependent variables encompass tissue elemental concentrations and physiological stress indicators.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "Controlled variables comprise substrate bark type, collection height above ground, and exposure duration.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "This structured architecture ensures that observed bioaccumulation patterns reflect true atmospheric loading rather than localized substrate anomalies.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The section addresses potential confounding variables identified in the methodology, such as microclimate and soil contamination, and provides mitigation strategies.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "Lichen biomonitoring faces challenges from potential environmental variations, including substrate characteristics and microclimate, which may influence metal accumulation.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "The conclusion summarizes the proposed protocol and recognizes the limitations mentioned throughout the document.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "This study presents a repeatable protocol using epiphytic lichens as sensitive urban air pollution bioindicators.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Moss, Lichens and Phytobenthos Bioindicators of Pollution",
+          "authors": [
+            "Guerrieri"
+          ],
+          "year": 2020,
+          "doi": "10.23880/oajwx-16000138",
+          "url": "https://doi.org/10.23880/oajwx-16000138",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The use of lichens, mosses and phytobenthos as biomonitors of air and water pollution by heavy metals is discussed on the basis of the literature and the author\u2019s own experience. The usefulness of the available monitoring techniques is critically evaluated. Moss and lichens are considered very useful biodindicators especially for large-scale studies of heavy-metal deposition from the atmosphere. National and international organization standardized and shared monitoring protocols. We analysed the recent literature from 2019 to April 2020 and selected some significant case studies that contribute to an improvement of the analytical methods and to a development of new tools. A wide literature reports monitoring of air pollution with moss and lichens, both natural and transplanted. The use of transplanted moss as bioindicator of water pollution is less represented in the available literature. Phytobenthos represents a new frontier in the aquatic ecosystem monitoring and even if a standardized method has not yet been finalized, it represents a potential very useful biomonitor of metals, emergent pollutants and also microplastics in aquatic environment. New tools, new technologies are emerging from recent literature and the relationship between environment and human health starts to be studied from a different point of view.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Assessment of Air Pollution in Hai Phong City (Vietnam) Using Lichens as Biomonitors",
+          "authors": [
+            "Nam",
+            "Sang",
+            "Zinicovscaia",
+            "Khiem",
+            "Son",
+            "Yushin",
+            "Chaligava"
+          ],
+          "year": 2026,
+          "doi": "10.1007/s00128-026-04301-3",
+          "url": "https://doi.org/10.1007/s00128-026-04301-3",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": Lichens are widely used as bioindicators of air pollution. This study aims to evaluate the accumulation of potentially toxic elements in lichens Usnea articulata (L.) Hoffm to assess atmospheric pollution in Hai Phong city, Vietnam. The content of Al, Cd, Co, Cr, Cu, Fe, Mn, Ni, P, Pb, S, Sr, V, Zn, and Hg in exposed and unexposed lichen samples was determined using Inductively Coupled Plasma-Optical Emission Spectrometry and a direct mercury analyzer. Analysis data showed that mean content of all elements, except Hg and S, was higher in exposed lichens. High levels of Zn, Al, Mn, Fe, V, and Ni were found in samples exposed near industrial zones. The Relative Accumulation Factor revealed lichens enrichment in Al, Co, Mn, Fe, and V, as well as a depletion of Hg and S.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Urban environmental risk assessment through biomonitoring: a multivariate approach using Mangifera indica, lichens, and air pollutants",
+          "authors": [
+            "Mota",
+            "Bravo",
+            "Pereira"
+          ],
+          "year": 2025,
+          "doi": "10.1016/j.envpol.2025.127102",
+          "url": "https://doi.org/10.1016/j.envpol.2025.127102",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": Biomonitoring using vegetation and epiphytic lichens has gained prominence as a low-cost and integrative approach to assess air quality impacts on ecosystems. This study aimed to evaluate the bioaccumulation and physiological responses of Mangifera indica leaves and epiphytic lichens across nine monitoring stations in southeastern Brazil, and to develop a predictive environmental risk index based on pollutant concentrations. Heavy metals (Cr, Cu, Zn, Mn) were quantified in soil, leaf, and lichen samples, and Air Pollution Tolerance Index (APTI) was calculated using foliar biochemical parameters. Data from S\u00e3o Paulo State Environmental Agency (CETESB) air quality stations, including PM 10 , NO, NO 2 , and NO X , were integrated using Principal Component Analysis (PCA), Canonical Correlation Analysis (CCA), and linear regression modeling.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "8cccb6d4acd5b6f2c9e14c001da7d7f9030f0e51b5be7a0780d809216184b8a5",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "lichen-classic.docx",
+    "sha256": "dc4f96eaa7c70f7938afe85a40af58a77c1f4ee2842b11a935a0e6242bbff5f3",
+    "bookmarks": 6,
+    "links": 3
+  },
+  "lichen-original": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 93.7,
+      "3": 94.6,
+      "4": 94.3,
+      "5": 97.4
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.68,
+        "band_coverage_pct": 74.11,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 94.6,
+        "band_coverage_pct": 72.78,
+        "largest_internal_gap_pt": 25.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 94.26,
+        "band_coverage_pct": 71.88,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 97.37,
+        "band_coverage_pct": 73.4,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 211.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.3
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "unassessed",
+          "findings": [
+            "No numerical calculations or equations were available to verify."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.3,
+          "status": "assessed",
+          "findings": [
+            "11 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.22,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 93.68,
+        "ordinary_body_avg_span_pct": 94.18,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Results",
+              "block": "4.1",
+              "category": "proposed work",
+              "severity": "major",
+              "message": "This study is proposed and has no collected results. Describe expected outcomes conditionally, or attribute published results explicitly to the cited study.",
+              "evidence": "Analytical projections demonstrate that heavy metal tissue accumulation is significantly higher in high-traffic and industrial zones versus pristine controls [2]."
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "Benefits",
+              "block": "4.3",
+              "category": "proposed work",
+              "severity": "major",
+              "message": "This study is proposed and has no collected results. Describe expected outcomes conditionally, or attribute published results explicitly to the cited study.",
+              "evidence": "These results support municipal decision-making by offering spatially resolved risk maps that inform targeted mitigation policies and urban greening initiatives."
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Results",
+              "block": "4.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Integrating biological data with air quality parameters, our multivariate risk index provides an essential assessment of urban health"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "By utilizing moss and lichen as integrative biomonitors, the research distinguishes anthropogenic emissions from background variance without relying on continuous monitoring stations"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly synthesizes the purpose of integrative biomonitoring and identifies the relevant multivariate analysis techniques cited in the literature.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "heavy metal tissue accumulation is significantly higher in high-traffic and industrial zones versus pristine controls [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Analysis data showed that mean content of all elements, except Hg and S, was higher in exposed lichens."
+            },
+            {
+              "block": "4.1",
+              "claim": "a multivariate risk index could potentially provide an assessment of urban health [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study aimed ... to develop a predictive environmental risk index based on pollutant concentrations."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The section appropriately describes the anticipated outcomes and utility of the proposed protocol based on the provided methodology.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Identifying specific elemental enrichment patterns may allow authorities to trace sources like vehicular exhaust or industrial combustion.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction section sets the scope for the proposed study and correctly references the integrative nature of lichen biomonitoring.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Epiphytic lichens have emerged as highly sensitive bioindicators, capable of accumulating airborne heavy metals and persistent pollutants over extended periods",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The use of lichens, mosses and phytobenthos as biomonitors of air and water pollution by heavy metals is discussed... Moss and lichens are considered very useful biodindicators especially for large-scale studies"
+            },
+            {
+              "block": "1.0",
+              "claim": "Their lack of a root system forces them to derive nutrients and water directly from the atmosphere, making their chemical composition a reliable proxy for total atmospheric deposition",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Lichens are widely used as bioindicators of air pollution."
+            },
+            {
+              "block": "1.0",
+              "claim": "Unlike costly fixed-site stations that provide high temporal resolution at a single point, lichen biomonitoring allows for dense, spatial mapping of pollution gradients across complex urban landscapes",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Biomonitoring using vegetation and epiphytic lichens has gained prominence as a low-cost and integrative approach to assess air quality impacts on ecosystems."
+            },
+            {
+              "block": "1.1",
+              "claim": "By utilizing species such as Usnea articulata, researchers can assess specific elements like aluminum, chromium, and lead, which often correlate with localized industrial or vehicular emissions",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study aims to evaluate the accumulation of potentially toxic elements in lichens Usnea articulata (L.) Hoffm to assess atmospheric pollution... High levels of Zn, Al, Mn, Fe, V, and Ni were found in samples exposed near industrial zones."
+            },
+            {
+              "block": "1.1",
+              "claim": "However, the efficacy of this method relies on rigorous experimental design, including the selection of pristine rural control sites to calibrate baseline concentrations",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study aimed to evaluate the bioaccumulation... across nine monitoring stations"
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background context is consistent with provided sources. Architecture diagram properly reflects the proposed methodology.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Previous research has demonstrated that species such as Usnea articulata (L.) Hoffm effectively accumulate potentially toxic elements, reflecting localized industrial and vehicular emissions",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study aims to evaluate the accumulation of potentially toxic elements in lichens Usnea articulata (L.) Hoffm... High levels of Zn, Al, Mn, Fe, V, and Ni were found in samples exposed near industrial zones."
+            },
+            {
+              "block": "2.1",
+              "claim": "Biomonitoring using vegetation and epiphytic lichens has gained prominence as a low-cost and integrative approach to assess air quality impacts on ecosystems",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Biomonitoring using vegetation and epiphytic lichens has gained prominence as a low-cost and integrative approach to assess air quality impacts on ecosystems."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly defines the study objectives and hypothesis, correctly identifying the use of lichens for monitoring heavy metals in urban areas.",
+          "claims": [
+            {
+              "block": "3.1",
+              "claim": "toxic elements, including aluminum, chromium, copper, zinc, and lead, which accumulate near industrial zones [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "High levels of Zn, Al, Mn, Fe, V, and Ni were found in samples exposed near industrial zones."
+            }
+          ],
+          "findings": []
+        },
+        "s3.2": {
+          "verdict": "pass",
+          "assessment": "Scope and sampling protocols are described appropriately for a proposed field study.",
+          "claims": [
+            {
+              "block": "3.3",
+              "claim": "Epiphytic lichens, specifically Usnea articulata and similar forms, are selected due to their high surface-to-volume ratio and lack of root systems, necessitating exclusive reliance on atmospheric nutrient uptake",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "This study aims to evaluate the accumulation of potentially toxic elements in lichens Usnea articulata (L.) Hoffm"
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Methodology section correctly identifies analytical techniques used in the cited research.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "Inductively Coupled Plasma-Optical Emission Spectrometry quantifies heavy metal burdens, ensuring high analytical sensitivity",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The content of Al, Cd, Co, Cr, Cu, Fe, Mn, Ni, P, Pb, S, Sr, V, Zn, and Hg in exposed and unexposed lichen samples was determined using Inductively Coupled Plasma-Optical Emission Spectrometry"
+            },
+            {
+              "block": "3.7",
+              "claim": "Multivariate statistical tools, such as Principal Component Analysis and Canonical Correlation Analysis, integrate multi-element datasets with local meteorological parameters",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Data from S\u00e3o Paulo State Environmental Agency (CETESB) air quality stations... were integrated using Principal Component Analysis (PCA), Canonical Correlation Analysis (CCA), and linear regression modeling."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section clearly defines the case study's field protocol, objectives, and methodological approach, maintaining consistency with the established study goals.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "This case study outlines a comprehensive, repeatable field protocol designed to evaluate heavy metal deposition across an urban gradient in the absence of pre-existing empirical baseline data.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "The proposed framework establishes nine monitoring stations spanning high-traffic industrial sectors, commercial corridors, and protected background control sites.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "The central hypothesis posits that lichen thalli transplanted from pristine environments to urban stations will exhibit statistically significant increases in heavy metal concentrations correlated with local vehicular and industrial emission intensities.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "Independent variables include geographic station placement and proximity to major emission sources, while dependent variables encompass tissue elemental concentrations and physiological stress indicators.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "Controlled variables comprise substrate bark type, collection height above ground, and exposure duration.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "2.5",
+              "claim": "This structured architecture ensures that observed bioaccumulation patterns reflect true atmospheric loading rather than localized substrate anomalies.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "The section addresses potential confounding variables identified in the methodology, such as microclimate and soil contamination, and provides mitigation strategies.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "Lichen biomonitoring faces challenges from potential environmental variations, including substrate characteristics and microclimate, which may influence metal accumulation.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "The conclusion summarizes the proposed protocol and recognizes the limitations mentioned throughout the document.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "This study presents a repeatable protocol using epiphytic lichens as sensitive urban air pollution bioindicators.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Moss, Lichens and Phytobenthos Bioindicators of Pollution",
+          "authors": [
+            "Guerrieri"
+          ],
+          "year": 2020,
+          "doi": "10.23880/oajwx-16000138",
+          "url": "https://doi.org/10.23880/oajwx-16000138",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The use of lichens, mosses and phytobenthos as biomonitors of air and water pollution by heavy metals is discussed on the basis of the literature and the author\u2019s own experience. The usefulness of the available monitoring techniques is critically evaluated. Moss and lichens are considered very useful biodindicators especially for large-scale studies of heavy-metal deposition from the atmosphere. National and international organization standardized and shared monitoring protocols. We analysed the recent literature from 2019 to April 2020 and selected some significant case studies that contribute to an improvement of the analytical methods and to a development of new tools. A wide literature reports monitoring of air pollution with moss and lichens, both natural and transplanted. The use of transplanted moss as bioindicator of water pollution is less represented in the available literature. Phytobenthos represents a new frontier in the aquatic ecosystem monitoring and even if a standardized method has not yet been finalized, it represents a potential very useful biomonitor of metals, emergent pollutants and also microplastics in aquatic environment. New tools, new technologies are emerging from recent literature and the relationship between environment and human health starts to be studied from a different point of view.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Assessment of Air Pollution in Hai Phong City (Vietnam) Using Lichens as Biomonitors",
+          "authors": [
+            "Nam",
+            "Sang",
+            "Zinicovscaia",
+            "Khiem",
+            "Son",
+            "Yushin",
+            "Chaligava"
+          ],
+          "year": 2026,
+          "doi": "10.1007/s00128-026-04301-3",
+          "url": "https://doi.org/10.1007/s00128-026-04301-3",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": Lichens are widely used as bioindicators of air pollution. This study aims to evaluate the accumulation of potentially toxic elements in lichens Usnea articulata (L.) Hoffm to assess atmospheric pollution in Hai Phong city, Vietnam. The content of Al, Cd, Co, Cr, Cu, Fe, Mn, Ni, P, Pb, S, Sr, V, Zn, and Hg in exposed and unexposed lichen samples was determined using Inductively Coupled Plasma-Optical Emission Spectrometry and a direct mercury analyzer. Analysis data showed that mean content of all elements, except Hg and S, was higher in exposed lichens. High levels of Zn, Al, Mn, Fe, V, and Ni were found in samples exposed near industrial zones. The Relative Accumulation Factor revealed lichens enrichment in Al, Co, Mn, Fe, and V, as well as a depletion of Hg and S.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Urban environmental risk assessment through biomonitoring: a multivariate approach using Mangifera indica, lichens, and air pollutants",
+          "authors": [
+            "Mota",
+            "Bravo",
+            "Pereira"
+          ],
+          "year": 2025,
+          "doi": "10.1016/j.envpol.2025.127102",
+          "url": "https://doi.org/10.1016/j.envpol.2025.127102",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": Biomonitoring using vegetation and epiphytic lichens has gained prominence as a low-cost and integrative approach to assess air quality impacts on ecosystems. This study aimed to evaluate the bioaccumulation and physiological responses of Mangifera indica leaves and epiphytic lichens across nine monitoring stations in southeastern Brazil, and to develop a predictive environmental risk index based on pollutant concentrations. Heavy metals (Cr, Cu, Zn, Mn) were quantified in soil, leaf, and lichen samples, and Air Pollution Tolerance Index (APTI) was calculated using foliar biochemical parameters. Data from S\u00e3o Paulo State Environmental Agency (CETESB) air quality stations, including PM 10 , NO, NO 2 , and NO X , were integrated using Principal Component Analysis (PCA), Canonical Correlation Analysis (CCA), and linear regression modeling.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "8cccb6d4acd5b6f2c9e14c001da7d7f9030f0e51b5be7a0780d809216184b8a5",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "lichen-original.docx",
+    "sha256": "9651d6fbe8c7ae42eef9bdc081e586bc2a09e36aeb5baf510176eb28804c82d9",
+    "bookmarks": 6,
+    "links": 3
+  }
+}

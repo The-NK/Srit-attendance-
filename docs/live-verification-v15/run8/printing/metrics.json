@@ -1,0 +1,1429 @@
+{
+  "printing-modern": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [
+      "Reference(s) [4] are never cited in the text."
+    ],
+    "fill": {
+      "2": 93.2,
+      "3": 93.4,
+      "4": 93.5,
+      "5": 85.2,
+      "6": 91.9,
+      "7": 92.1,
+      "8": 91.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 29.62,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.18,
+        "band_coverage_pct": 75.63,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 93.35,
+        "band_coverage_pct": 68.54,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 93.53,
+        "band_coverage_pct": 54.87,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 85.17,
+        "band_coverage_pct": 48.19,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.93,
+        "band_coverage_pct": 56.55,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 92.14,
+        "band_coverage_pct": 58.22,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.76,
+        "band_coverage_pct": 65.18,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 3.06,
+        "band_coverage_pct": 3.06,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 41.17,
+        "largest_internal_gap_pt": 219.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 7.7
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 7.7,
+          "status": "assessed",
+          "findings": [
+            "References not cited in the prose: 4.",
+            "7 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.12,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 85.17,
+        "ordinary_body_avg_span_pct": 91.55,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 1
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 9.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "scholars observe that the search for rare manuscripts became a distinct professional endeavor, distinguishing the printing house from the traditional scribal scriptorium through the scalability of the technology"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.1",
+              "category": "repetition",
+              "severity": "major",
+              "message": "Remove overlapping narrative details already established in the summary to avoid redundancy.",
+              "evidence": "The content regarding the 1476 Missale Romanum and Ulrich Han is redundant with section s1.0, block 1.0."
+            },
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications",
+              "block": "7.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "As demonstrated through the collaborative production of the Missale Romanum, the partnership between a printer like Ulrich Han and a sponsor like Pope Sixtus IV illustrates how institutional agendas could legitimize and finance technological advancement"
+            },
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications",
+              "block": "7.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The economic framework described by Jensen reinforces this perspective, highlighting that the search for rare texts\u2014a process involving significant fiscal risk\u2014became a viable, even necessary, business strategy under the scalable model of the printing press, whereas it remained prohibitively costly for scribal producers"
+            },
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications",
+              "block": "7.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This seminar report reveals that the transition to print involved complex negotiations, as commercial printers frequently relied on the ideological resources of monastic communities, which were themselves diverse, scattered, and deeply engaged in localized transmission tasks"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a summary of the report using provided sources appropriately, though the scope is limited by the abstract-only nature of the cited references.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Ulrich Han provided the German-emigr\u00e9 technical expertise, the Franciscan community at Santa Maria in Aracoeli performed the editorial work, and Pope Sixtus IV offered necessary institutional prestige and financial sponsorship",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It considers the key figures involved in the production of this landmark publication: the German \u00e9migr\u00e9, Ulrich Han, who printed the book, the Franciscan community at Santa Maria in Aracoeli, which edited the book, and Pope Sixtus IV, who evidently served as the book\u2019s sponsor."
+            },
+            {
+              "block": "1.1",
+              "claim": "monastic printing was not an isolated phenomenon limited to specific regions, but a practice integrated into the cultural life of various European cloisters",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Monastic printing is not a strictly German phenomenon; scattered examples are to be found across Europe."
+            },
+            {
+              "block": "1.1",
+              "claim": "the commercial production of printed books could enable business models that integrated the search for texts",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "we will seek to understand better the circumstances under which the commercial production of printed books could enable a business model, one amongst many, that not only made such a search possible but even required it."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Coherent overview; maintains consistency with the provided chapter sources.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "printing technology was rapidly adopted by monastic communities across the continent",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Monastic printing is not a strictly German phenomenon; scattered examples are to be found across Europe."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section outlines objectives clearly; no citations were required for this introductory framing.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective is to evaluate how the economic motivations of printers, particularly concerning the labor-intensive acquisition of rare manuscripts, provided a necessary catalyst for the spread of printing.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "Through this evaluation, the report addresses the fundamental question of whether the spread of printing was an organic market evolution or a directed cultural development.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section contextualizes the report's timeframe and stakeholders; it avoids unsupported factual claims.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The invention of movable type printing around 1450 triggered a transformative shift in the European information landscape, extending far beyond the initial innovations in the Rhineland.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "The challenge lies in reconciling these fragmented historical accounts, as contemporary sources often emphasize the technical novelty of the press while later scholarly evaluations focus on the socioeconomic implications of its usage.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section effectively synthesizes the economic model of manuscript acquisition with the scalability of the printing press, citing the provided research.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "the print shop functioned as a hub that could justify the significant investment of locating rare or unknown manuscripts",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "we will seek to understand better the circumstances under which the commercial production of printed books could enable a business model, one amongst many, that not only made such a search possible but even required it."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately uses the provided source to describe monastic printing characteristics, appropriately noting the limited evidence scope of the source.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "monastic printing houses contributed significantly to the spread of technology in the fifteenth century, they faced distinct challenges categorized as ephemerality, marginality, and provinciality",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The chapter explores the aspects like \u2018ephemerality\u2019, \u2018marginality\u2019 and \u2018provinciality\u2019, both in social as well as in regional perspective."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly synthesizes the roles of stakeholders based on the provided sources.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "the partnership between a printer like Ulrich Han, the Franciscan community of Santa Maria in Aracoeli, and the sponsorship of Pope Sixtus IV illustrates how institutional agendas could facilitate technological advancement",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It considers the key figures involved in the production of this landmark publication: the German \u00e9migr\u00e9, Ulrich Han, who printed the book, the Franciscan community at Santa Maria in Aracoeli, which edited the book, and Pope Sixtus IV, who evidently served as the book\u2019s sponsor."
+            },
+            {
+              "block": "7.0",
+              "claim": "Jensen highlights that for commercial producers, the search for texts whose survival was uncertain could become a viable business strategy, whereas such efforts would have been unviable for producers of manuscript books",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "we also aim to understand more clearly why this could be a potential path towards profit for commercial producers of printed books, while it would have been unviable for commercial producers of manuscript books."
+            },
+            {
+              "block": "7.0",
+              "claim": "commercial printers functioned within a landscape shaped by the diverse, localized transmission tasks of monastic communities",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It examines their contribution regarding the transmission of texts. The chapter explores the aspects like \u2018ephemerality\u2019, \u2018marginality\u2019 and \u2018provinciality\u2019"
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis provides a logical conclusion based on the previously discussed themes.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "Commercial printers operated within a market logic that prioritized the potential for repeated impressions to offset the high overhead of manuscript acquisition and technical setup.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "conclusions about the exact profitability of early printing remain illustrative.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Sixtus IV and the Beginning of Music Printing in Fifteenth-Century Rome",
+          "authors": [
+            "Bernstein"
+          ],
+          "year": 2023,
+          "doi": "10.1093/oso/9780197669617.003.0004",
+          "url": "https://doi.org/10.1093/oso/9780197669617.003.0004",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Chapter 3 explores the beginning of music printing in Rome by focusing on the Missale Romanum of 1476, the first dated book to contain music notation printed from movable type. It considers the key figures involved in the production of this landmark publication: the German \u00e9migr\u00e9, Ulrich Han, who printed the book, the Franciscan community at Santa Maria in Aracoeli, which edited the book, and Pope Sixtus IV, who evidently served as the book\u2019s sponsor. It appears that Sixtus IV sought to have the missal published not only for his own prestige, but also as part of a Franciscan agenda of religious reform during a crucial time in Church politics.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "A Golden Age? Monastic Printing Houses in the Fifteenth Century",
+          "authors": [
+            "Eisermann"
+          ],
+          "year": 2013,
+          "doi": "10.1163/9789004235755_003",
+          "url": "https://doi.org/10.1163/9789004235755_003",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": This chapter deals with one particular aspect of the large framework by focusing on how certain social and cultural elites of late-medieval society-namely, the aforementioned monks, friars, and brethren-employed for their purposes the new technology of printing. It examines their contribution regarding the transmission of texts. The chapter explores the aspects like \u2018ephemerality\u2019, \u2018marginality\u2019 and \u2018provinciality\u2019, both in social as well as in regional perspective. Monastic printing is not a strictly German phenomenon; scattered examples are to be found across Europe.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Searching for Manuscripts and Running a Business: Printing and the Search for Texts in the Fifteenth Century",
+          "authors": [
+            "Jensen"
+          ],
+          "year": 2024,
+          "doi": "10.54103/interfaces-12-09",
+          "url": "https://doi.org/10.54103/interfaces-12-09",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This contribution seeks to examine how the commercial production of printed books interacted with the search for manuscripts of texts not otherwise known to survive, during the first fifty years after the European invention of printing. Searching for manuscripts is thus considered from the perspective of it being an economic activity. Producers of manuscript and of printed books alike had to locate and acquire a text to work from. This could range from the easy acquisition of a local exemplar, the acquisition of exemplars from known but distant locations, to the search for texts whose location was unknown, and all the way to the search for exemplars of texts whose survival was uncertain. By exploring the most ambitious types of search within this broader context, we will seek to understand better the circumstances under which the commercial production of printed books could enable a business model, one amongst many, that not only made such a search possible but even required it. We will seek to establish when the associated direct and indirect cost of an ambitious search could be a worthwhile investment, or at least could seem to be. In doing so we also aim to understand more clearly why this could be a potential path towards profit for commercial producers of printed books, while it would have been unviable for commercial producers of manuscript books.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Geffroy Gustave. Anterior After Mus\u00e9es D' Europe 3 LondreGeffroy Gustave (1500). Internet Archive.",
+          "url": "https://archive.org/details/les-musees-d-europe-3-londres-.-geffroy-gustave-bpt-6k-64294605_20231006_1456",
+          "metadataStatus": "unverified",
+          "evidenceScope": "none",
+          "passage": ""
+        }
+      },
+      "contentHash": "9e49fce5555cfe4c11212170aa023e87f99303b33e045e34b1d094ec999b3249",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "printing-modern.docx",
+    "sha256": "bb9e5c7ed88e7a88cd6309505d74f37332702974313238a424394fd4a4cadc7a",
+    "bookmarks": 10,
+    "links": 4
+  },
+  "printing-classic": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [
+      "Reference(s) [4] are never cited in the text."
+    ],
+    "fill": {
+      "2": 94.3,
+      "3": 94.9,
+      "4": 95.6,
+      "5": 84.6,
+      "6": 93.5,
+      "7": 93.8,
+      "8": 94.1
+    },
+    "underutilizedPages": [
+      5
+    ],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 172.2
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.28,
+        "band_coverage_pct": 75.48,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 94.86,
+        "band_coverage_pct": 66.73,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 95.58,
+        "band_coverage_pct": 53.29,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 84.62,
+        "band_coverage_pct": 46.71,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 93.53,
+        "band_coverage_pct": 54.93,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 93.8,
+        "band_coverage_pct": 56.58,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 94.07,
+        "band_coverage_pct": 63.42,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.33,
+        "band_coverage_pct": 2.33,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 39.97,
+        "largest_internal_gap_pt": 234.8
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 7.7
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Pages with limited content: 5."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 7.7,
+          "status": "assessed",
+          "findings": [
+            "References not cited in the prose: 4.",
+            "7 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.12,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 84.62,
+        "ordinary_body_avg_span_pct": 92.78,
+        "ordinary_body_below_85": [
+          5
+        ],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 1
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 9.3,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 9.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "scholars observe that the search for rare manuscripts became a distinct professional endeavor, distinguishing the printing house from the traditional scribal scriptorium through the scalability of the technology"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.1",
+              "category": "repetition",
+              "severity": "major",
+              "message": "Remove overlapping narrative details already established in the summary to avoid redundancy.",
+              "evidence": "The content regarding the 1476 Missale Romanum and Ulrich Han is redundant with section s1.0, block 1.0."
+            },
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications",
+              "block": "7.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "As demonstrated through the collaborative production of the Missale Romanum, the partnership between a printer like Ulrich Han and a sponsor like Pope Sixtus IV illustrates how institutional agendas could legitimize and finance technological advancement"
+            },
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications",
+              "block": "7.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The economic framework described by Jensen reinforces this perspective, highlighting that the search for rare texts\u2014a process involving significant fiscal risk\u2014became a viable, even necessary, business strategy under the scalable model of the printing press, whereas it remained prohibitively costly for scribal producers"
+            },
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications",
+              "block": "7.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This seminar report reveals that the transition to print involved complex negotiations, as commercial printers frequently relied on the ideological resources of monastic communities, which were themselves diverse, scattered, and deeply engaged in localized transmission tasks"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a summary of the report using provided sources appropriately, though the scope is limited by the abstract-only nature of the cited references.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Ulrich Han provided the German-emigr\u00e9 technical expertise, the Franciscan community at Santa Maria in Aracoeli performed the editorial work, and Pope Sixtus IV offered necessary institutional prestige and financial sponsorship",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It considers the key figures involved in the production of this landmark publication: the German \u00e9migr\u00e9, Ulrich Han, who printed the book, the Franciscan community at Santa Maria in Aracoeli, which edited the book, and Pope Sixtus IV, who evidently served as the book\u2019s sponsor."
+            },
+            {
+              "block": "1.1",
+              "claim": "monastic printing was not an isolated phenomenon limited to specific regions, but a practice integrated into the cultural life of various European cloisters",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Monastic printing is not a strictly German phenomenon; scattered examples are to be found across Europe."
+            },
+            {
+              "block": "1.1",
+              "claim": "the commercial production of printed books could enable business models that integrated the search for texts",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "we will seek to understand better the circumstances under which the commercial production of printed books could enable a business model, one amongst many, that not only made such a search possible but even required it."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Coherent overview; maintains consistency with the provided chapter sources.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "printing technology was rapidly adopted by monastic communities across the continent",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Monastic printing is not a strictly German phenomenon; scattered examples are to be found across Europe."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section outlines objectives clearly; no citations were required for this introductory framing.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective is to evaluate how the economic motivations of printers, particularly concerning the labor-intensive acquisition of rare manuscripts, provided a necessary catalyst for the spread of printing.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "Through this evaluation, the report addresses the fundamental question of whether the spread of printing was an organic market evolution or a directed cultural development.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section contextualizes the report's timeframe and stakeholders; it avoids unsupported factual claims.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The invention of movable type printing around 1450 triggered a transformative shift in the European information landscape, extending far beyond the initial innovations in the Rhineland.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "The challenge lies in reconciling these fragmented historical accounts, as contemporary sources often emphasize the technical novelty of the press while later scholarly evaluations focus on the socioeconomic implications of its usage.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section effectively synthesizes the economic model of manuscript acquisition with the scalability of the printing press, citing the provided research.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "the print shop functioned as a hub that could justify the significant investment of locating rare or unknown manuscripts",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "we will seek to understand better the circumstances under which the commercial production of printed books could enable a business model, one amongst many, that not only made such a search possible but even required it."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately uses the provided source to describe monastic printing characteristics, appropriately noting the limited evidence scope of the source.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "monastic printing houses contributed significantly to the spread of technology in the fifteenth century, they faced distinct challenges categorized as ephemerality, marginality, and provinciality",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The chapter explores the aspects like \u2018ephemerality\u2019, \u2018marginality\u2019 and \u2018provinciality\u2019, both in social as well as in regional perspective."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly synthesizes the roles of stakeholders based on the provided sources.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "the partnership between a printer like Ulrich Han, the Franciscan community of Santa Maria in Aracoeli, and the sponsorship of Pope Sixtus IV illustrates how institutional agendas could facilitate technological advancement",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It considers the key figures involved in the production of this landmark publication: the German \u00e9migr\u00e9, Ulrich Han, who printed the book, the Franciscan community at Santa Maria in Aracoeli, which edited the book, and Pope Sixtus IV, who evidently served as the book\u2019s sponsor."
+            },
+            {
+              "block": "7.0",
+              "claim": "Jensen highlights that for commercial producers, the search for texts whose survival was uncertain could become a viable business strategy, whereas such efforts would have been unviable for producers of manuscript books",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "we also aim to understand more clearly why this could be a potential path towards profit for commercial producers of printed books, while it would have been unviable for commercial producers of manuscript books."
+            },
+            {
+              "block": "7.0",
+              "claim": "commercial printers functioned within a landscape shaped by the diverse, localized transmission tasks of monastic communities",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It examines their contribution regarding the transmission of texts. The chapter explores the aspects like \u2018ephemerality\u2019, \u2018marginality\u2019 and \u2018provinciality\u2019"
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis provides a logical conclusion based on the previously discussed themes.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "Commercial printers operated within a market logic that prioritized the potential for repeated impressions to offset the high overhead of manuscript acquisition and technical setup.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "conclusions about the exact profitability of early printing remain illustrative.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Sixtus IV and the Beginning of Music Printing in Fifteenth-Century Rome",
+          "authors": [
+            "Bernstein"
+          ],
+          "year": 2023,
+          "doi": "10.1093/oso/9780197669617.003.0004",
+          "url": "https://doi.org/10.1093/oso/9780197669617.003.0004",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Chapter 3 explores the beginning of music printing in Rome by focusing on the Missale Romanum of 1476, the first dated book to contain music notation printed from movable type. It considers the key figures involved in the production of this landmark publication: the German \u00e9migr\u00e9, Ulrich Han, who printed the book, the Franciscan community at Santa Maria in Aracoeli, which edited the book, and Pope Sixtus IV, who evidently served as the book\u2019s sponsor. It appears that Sixtus IV sought to have the missal published not only for his own prestige, but also as part of a Franciscan agenda of religious reform during a crucial time in Church politics.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "A Golden Age? Monastic Printing Houses in the Fifteenth Century",
+          "authors": [
+            "Eisermann"
+          ],
+          "year": 2013,
+          "doi": "10.1163/9789004235755_003",
+          "url": "https://doi.org/10.1163/9789004235755_003",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": This chapter deals with one particular aspect of the large framework by focusing on how certain social and cultural elites of late-medieval society-namely, the aforementioned monks, friars, and brethren-employed for their purposes the new technology of printing. It examines their contribution regarding the transmission of texts. The chapter explores the aspects like \u2018ephemerality\u2019, \u2018marginality\u2019 and \u2018provinciality\u2019, both in social as well as in regional perspective. Monastic printing is not a strictly German phenomenon; scattered examples are to be found across Europe.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Searching for Manuscripts and Running a Business: Printing and the Search for Texts in the Fifteenth Century",
+          "authors": [
+            "Jensen"
+          ],
+          "year": 2024,
+          "doi": "10.54103/interfaces-12-09",
+          "url": "https://doi.org/10.54103/interfaces-12-09",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This contribution seeks to examine how the commercial production of printed books interacted with the search for manuscripts of texts not otherwise known to survive, during the first fifty years after the European invention of printing. Searching for manuscripts is thus considered from the perspective of it being an economic activity. Producers of manuscript and of printed books alike had to locate and acquire a text to work from. This could range from the easy acquisition of a local exemplar, the acquisition of exemplars from known but distant locations, to the search for texts whose location was unknown, and all the way to the search for exemplars of texts whose survival was uncertain. By exploring the most ambitious types of search within this broader context, we will seek to understand better the circumstances under which the commercial production of printed books could enable a business model, one amongst many, that not only made such a search possible but even required it. We will seek to establish when the associated direct and indirect cost of an ambitious search could be a worthwhile investment, or at least could seem to be. In doing so we also aim to understand more clearly why this could be a potential path towards profit for commercial producers of printed books, while it would have been unviable for commercial producers of manuscript books.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Geffroy Gustave. Anterior After Mus\u00e9es D' Europe 3 LondreGeffroy Gustave (1500). Internet Archive.",
+          "url": "https://archive.org/details/les-musees-d-europe-3-londres-.-geffroy-gustave-bpt-6k-64294605_20231006_1456",
+          "metadataStatus": "unverified",
+          "evidenceScope": "none",
+          "passage": ""
+        }
+      },
+      "contentHash": "9e49fce5555cfe4c11212170aa023e87f99303b33e045e34b1d094ec999b3249",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "printing-classic.docx",
+    "sha256": "0e5d61a0d2716a9277c8292d599e83aa2e3633fd6e71cad7496a57aaa4a53911",
+    "bookmarks": 10,
+    "links": 4
+  },
+  "printing-original": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [
+      "Reference(s) [4] are never cited in the text."
+    ],
+    "fill": {
+      "2": 91.3,
+      "3": 95.7,
+      "4": 94.2,
+      "5": 83.3,
+      "6": 94.2,
+      "7": 94.8,
+      "8": 95.7
+    },
+    "underutilizedPages": [
+      5
+    ],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 87.79,
+        "band_coverage_pct": 37.4,
+        "largest_internal_gap_pt": 140.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 91.35,
+        "band_coverage_pct": 73.15,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 95.72,
+        "band_coverage_pct": 66.59,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 94.24,
+        "band_coverage_pct": 53.15,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 83.29,
+        "band_coverage_pct": 46.58,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 94.16,
+        "band_coverage_pct": 54.79,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 94.79,
+        "band_coverage_pct": 56.44,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 95.71,
+        "band_coverage_pct": 63.29,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.19,
+        "band_coverage_pct": 2.19,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 250.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 7.7
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Pages with limited content: 5."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 7.7,
+          "status": "assessed",
+          "findings": [
+            "References not cited in the prose: 4.",
+            "7 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.12,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 83.29,
+        "ordinary_body_avg_span_pct": 92.26,
+        "ordinary_body_below_85": [
+          5
+        ],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 1
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 9.3,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 9.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "Summary of the Seminar",
+              "block": "1.1",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "scholars observe that the search for rare manuscripts became a distinct professional endeavor, distinguishing the printing house from the traditional scribal scriptorium through the scalability of the technology"
+            },
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.1",
+              "category": "repetition",
+              "severity": "major",
+              "message": "Remove overlapping narrative details already established in the summary to avoid redundancy.",
+              "evidence": "The content regarding the 1476 Missale Romanum and Ulrich Han is redundant with section s1.0, block 1.0."
+            },
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications",
+              "block": "7.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "As demonstrated through the collaborative production of the Missale Romanum, the partnership between a printer like Ulrich Han and a sponsor like Pope Sixtus IV illustrates how institutional agendas could legitimize and finance technological advancement"
+            },
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications",
+              "block": "7.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "The economic framework described by Jensen reinforces this perspective, highlighting that the search for rare texts\u2014a process involving significant fiscal risk\u2014became a viable, even necessary, business strategy under the scalable model of the printing press, whereas it remained prohibitively costly for scribal producers"
+            },
+            {
+              "sectionId": "s7.0",
+              "page": 8,
+              "section": "Applications",
+              "block": "7.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "This seminar report reveals that the transition to print involved complex negotiations, as commercial printers frequently relied on the ideological resources of monastic communities, which were themselves diverse, scattered, and deeply engaged in localized transmission tasks"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "The section provides a summary of the report using provided sources appropriately, though the scope is limited by the abstract-only nature of the cited references.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Ulrich Han provided the German-emigr\u00e9 technical expertise, the Franciscan community at Santa Maria in Aracoeli performed the editorial work, and Pope Sixtus IV offered necessary institutional prestige and financial sponsorship",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It considers the key figures involved in the production of this landmark publication: the German \u00e9migr\u00e9, Ulrich Han, who printed the book, the Franciscan community at Santa Maria in Aracoeli, which edited the book, and Pope Sixtus IV, who evidently served as the book\u2019s sponsor."
+            },
+            {
+              "block": "1.1",
+              "claim": "monastic printing was not an isolated phenomenon limited to specific regions, but a practice integrated into the cultural life of various European cloisters",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Monastic printing is not a strictly German phenomenon; scattered examples are to be found across Europe."
+            },
+            {
+              "block": "1.1",
+              "claim": "the commercial production of printed books could enable business models that integrated the search for texts",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "we will seek to understand better the circumstances under which the commercial production of printed books could enable a business model, one amongst many, that not only made such a search possible but even required it."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Coherent overview; maintains consistency with the provided chapter sources.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "printing technology was rapidly adopted by monastic communities across the continent",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Monastic printing is not a strictly German phenomenon; scattered examples are to be found across Europe."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section outlines objectives clearly; no citations were required for this introductory framing.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective is to evaluate how the economic motivations of printers, particularly concerning the labor-intensive acquisition of rare manuscripts, provided a necessary catalyst for the spread of printing.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "3.2",
+              "claim": "Through this evaluation, the report addresses the fundamental question of whether the spread of printing was an organic market evolution or a directed cultural development.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The section contextualizes the report's timeframe and stakeholders; it avoids unsupported factual claims.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The invention of movable type printing around 1450 triggered a transformative shift in the European information landscape, extending far beyond the initial innovations in the Rhineland.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.2",
+              "claim": "The challenge lies in reconciling these fragmented historical accounts, as contemporary sources often emphasize the technical novelty of the press while later scholarly evaluations focus on the socioeconomic implications of its usage.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section effectively synthesizes the economic model of manuscript acquisition with the scalability of the printing press, citing the provided research.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "the print shop functioned as a hub that could justify the significant investment of locating rare or unknown manuscripts",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "we will seek to understand better the circumstances under which the commercial production of printed books could enable a business model, one amongst many, that not only made such a search possible but even required it."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately uses the provided source to describe monastic printing characteristics, appropriately noting the limited evidence scope of the source.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "monastic printing houses contributed significantly to the spread of technology in the fifteenth century, they faced distinct challenges categorized as ephemerality, marginality, and provinciality",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The chapter explores the aspects like \u2018ephemerality\u2019, \u2018marginality\u2019 and \u2018provinciality\u2019, both in social as well as in regional perspective."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly synthesizes the roles of stakeholders based on the provided sources.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "the partnership between a printer like Ulrich Han, the Franciscan community of Santa Maria in Aracoeli, and the sponsorship of Pope Sixtus IV illustrates how institutional agendas could facilitate technological advancement",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It considers the key figures involved in the production of this landmark publication: the German \u00e9migr\u00e9, Ulrich Han, who printed the book, the Franciscan community at Santa Maria in Aracoeli, which edited the book, and Pope Sixtus IV, who evidently served as the book\u2019s sponsor."
+            },
+            {
+              "block": "7.0",
+              "claim": "Jensen highlights that for commercial producers, the search for texts whose survival was uncertain could become a viable business strategy, whereas such efforts would have been unviable for producers of manuscript books",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "we also aim to understand more clearly why this could be a potential path towards profit for commercial producers of printed books, while it would have been unviable for commercial producers of manuscript books."
+            },
+            {
+              "block": "7.0",
+              "claim": "commercial printers functioned within a landscape shaped by the diverse, localized transmission tasks of monastic communities",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It examines their contribution regarding the transmission of texts. The chapter explores the aspects like \u2018ephemerality\u2019, \u2018marginality\u2019 and \u2018provinciality\u2019"
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The synthesis provides a logical conclusion based on the previously discussed themes.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "Commercial printers operated within a market logic that prioritized the potential for repeated impressions to offset the high overhead of manuscript acquisition and technical setup.",
+              "basis": "proposed",
+              "supported": true
+            },
+            {
+              "block": "7.3",
+              "claim": "conclusions about the exact profitability of early printing remain illustrative.",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Sixtus IV and the Beginning of Music Printing in Fifteenth-Century Rome",
+          "authors": [
+            "Bernstein"
+          ],
+          "year": 2023,
+          "doi": "10.1093/oso/9780197669617.003.0004",
+          "url": "https://doi.org/10.1093/oso/9780197669617.003.0004",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Chapter 3 explores the beginning of music printing in Rome by focusing on the Missale Romanum of 1476, the first dated book to contain music notation printed from movable type. It considers the key figures involved in the production of this landmark publication: the German \u00e9migr\u00e9, Ulrich Han, who printed the book, the Franciscan community at Santa Maria in Aracoeli, which edited the book, and Pope Sixtus IV, who evidently served as the book\u2019s sponsor. It appears that Sixtus IV sought to have the missal published not only for his own prestige, but also as part of a Franciscan agenda of religious reform during a crucial time in Church politics.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "A Golden Age? Monastic Printing Houses in the Fifteenth Century",
+          "authors": [
+            "Eisermann"
+          ],
+          "year": 2013,
+          "doi": "10.1163/9789004235755_003",
+          "url": "https://doi.org/10.1163/9789004235755_003",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": This chapter deals with one particular aspect of the large framework by focusing on how certain social and cultural elites of late-medieval society-namely, the aforementioned monks, friars, and brethren-employed for their purposes the new technology of printing. It examines their contribution regarding the transmission of texts. The chapter explores the aspects like \u2018ephemerality\u2019, \u2018marginality\u2019 and \u2018provinciality\u2019, both in social as well as in regional perspective. Monastic printing is not a strictly German phenomenon; scattered examples are to be found across Europe.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Searching for Manuscripts and Running a Business: Printing and the Search for Texts in the Fifteenth Century",
+          "authors": [
+            "Jensen"
+          ],
+          "year": 2024,
+          "doi": "10.54103/interfaces-12-09",
+          "url": "https://doi.org/10.54103/interfaces-12-09",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This contribution seeks to examine how the commercial production of printed books interacted with the search for manuscripts of texts not otherwise known to survive, during the first fifty years after the European invention of printing. Searching for manuscripts is thus considered from the perspective of it being an economic activity. Producers of manuscript and of printed books alike had to locate and acquire a text to work from. This could range from the easy acquisition of a local exemplar, the acquisition of exemplars from known but distant locations, to the search for texts whose location was unknown, and all the way to the search for exemplars of texts whose survival was uncertain. By exploring the most ambitious types of search within this broader context, we will seek to understand better the circumstances under which the commercial production of printed books could enable a business model, one amongst many, that not only made such a search possible but even required it. We will seek to establish when the associated direct and indirect cost of an ambitious search could be a worthwhile investment, or at least could seem to be. In doing so we also aim to understand more clearly why this could be a potential path towards profit for commercial producers of printed books, while it would have been unviable for commercial producers of manuscript books.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "4": {
+          "title": "Geffroy Gustave. Anterior After Mus\u00e9es D' Europe 3 LondreGeffroy Gustave (1500). Internet Archive.",
+          "url": "https://archive.org/details/les-musees-d-europe-3-londres-.-geffroy-gustave-bpt-6k-64294605_20231006_1456",
+          "metadataStatus": "unverified",
+          "evidenceScope": "none",
+          "passage": ""
+        }
+      },
+      "contentHash": "9e49fce5555cfe4c11212170aa023e87f99303b33e045e34b1d094ec999b3249",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "printing-original.docx",
+    "sha256": "f04c7ae094c87f5db92c5cf031842a4ee88db1a46f3bc1661cac09c6d68c9742",
+    "bookmarks": 10,
+    "links": 4
+  }
+}

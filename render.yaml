@@ -22,6 +22,10 @@ services:
         value: "15"
       - key: ENABLE_STUDENT_TOOLS
         value: "true"
+      - key: ENABLE_NOTES_SHARING
+        value: "false"
+      - key: ENABLE_AI_ASSISTANT
+        value: "false"
       - key: AI_PROVIDER
         value: "auto"
       - key: GEMINI_API_KEY

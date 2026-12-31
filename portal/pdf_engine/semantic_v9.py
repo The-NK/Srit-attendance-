@@ -316,6 +316,49 @@ def performance_claim_issues(plan):
     records = plan.get("numericEvidence") or []
     if not isinstance(records, list):
         return ["Malformed numericEvidence list."]
+    from . import evidence
+    from .provenance import equivalent_quantity, number as prov_number, quantities as prov_quantities, unit as prov_unit
+
+    contract = evidence.active.get() or evidence.trusted(plan.get("evidenceContract"))
+    ledger = (contract.get("researchLedger") or []) if isinstance(contract, dict) else []
+    groups = [plan.get("abstract", [])] + [
+        blocks for _, _, blocks in plan.get("body", [])
+    ]
+    sources = [b[3] for group in groups for b in group if b[0] == "ref" and len(b) > 3]
+    if not sources:
+        sources = [
+            (re.findall(r"https://\S+", ref) or [""])[-1]
+            for ref in plan.get("refs", [])
+        ]
+
+    first_person_measure = re.compile(
+        r"\b(?:we|our|i|the students?)\b.{0,60}"
+        r"\b(?:measured|observed|recorded|benchmark(?:ed)?|conducted|performed)\b",
+        re.I,
+    )
+
+    def _ledger_supported(sentence: str, value_str: str, raw_unit: str) -> bool:
+        if not ledger or not sources or first_person_measure.search(sentence):
+            return False
+        pair = (prov_number(value_str), prov_unit(raw_unit))
+        for group_cites in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", sentence):
+            for n in map(int, re.findall(r"\d+", group_cites)):
+                if not 1 <= n <= len(sources):
+                    continue
+                for entry in ledger:
+                    if (
+                        entry.get("citation") != n
+                        or not entry.get("url")
+                        or entry.get("url") != sources[n - 1]
+                        or entry.get("metadataStatus") != "verified"
+                        or entry.get("periodMismatch")
+                    ):
+                        continue
+                    available = prov_quantities(str(entry.get("passage") or ""))
+                    if pair in available or equivalent_quantity(pair, available):
+                        return True
+        return False
+
     chunks = []
     for block in plan.get("abstract", []):
         if block[0] == "p":
@@ -333,10 +376,14 @@ def performance_claim_issues(plan):
                     if um:
                         for row in b[1][1:]:
                             if j < len(row):
+                                row_cites = " ".join(
+                                    re.findall(r"\[\d+(?:\s*,\s*\d+)*\]", " ".join(str(c) for c in row))
+                                )
                                 for n in re.findall(r"\d+(?:\.\d+)?", str(row[j])):
-                                    chunks.append(
-                                        str(head) + " " + n + " " + um.group(1)
-                                    )
+                                    chunk = str(head) + " " + n + " " + um.group(1)
+                                    if row_cites:
+                                        chunk = f"{chunk} {row_cites}"
+                                    chunks.append(chunk)
     err = []
     for sentence in chunks:
         if not _PERF.search(sentence):
@@ -344,7 +391,9 @@ def performance_claim_issues(plan):
         for m in _QUANTITY.finditer(sentence):
             value = float(m[1].replace(",", ""))
             unit = m[2]
-            if not any(_evidence_supported(r, value, unit) for r in records):
+            if not any(_evidence_supported(r, value, unit) for r in records) and not _ledger_supported(
+                sentence, m[1], unit
+            ):
                 err.append(
                     f"Unsupported performance quantity {m[1]} {unit}: supply independently verified evidence."
                 )

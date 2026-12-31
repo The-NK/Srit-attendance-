@@ -1,0 +1,93 @@
+{
+  "b02-powerfactor": {
+    "modern": {
+      "ok": true,
+      "errors": [],
+      "pages": 6,
+      "page2Fill": 92.0,
+      "bodyFills": {
+        "2": 92.0,
+        "3": 94.81,
+        "4": 92.78,
+        "5": 95.1
+      },
+      "page2HasCourseDetails": true,
+      "page2Head": "SRIT CASE STUDY EEE / 2026-2027 Course details Title of the Course Electrical Engineering Course Code GEN101 Class, Semester, Section II B.Tech, Semester I Course Type Theory Regulation SRIT R23 Course Coordinator Example Coordinator Name of the Student Example Student Roll Number TEST01 Title of the Case study Power Factor Correction with Capacitor Banks in Small Industries 1. Introduction Indust"
+    },
+    "classic": {
+      "ok": true,
+      "errors": [],
+      "pages": 6,
+      "page2Fill": 91.33,
+      "bodyFills": {
+        "2": 91.33,
+        "3": 96.32,
+        "4": 96.16,
+        "5": 94.39
+      },
+      "page2HasCourseDetails": true,
+      "page2Head": "COURSE DETAILS Title of the Course Electrical Engineering Course Code GEN101 Class, Semester, Section II B.Tech, Semester I Course Type Theory Regulation SRIT R23 Course Coordinator Example Coordinator Name of the Student Example Student Roll Number TEST01 Title of the Case study Power Factor Correction with Capacitor Banks in Small Industries 1. Introduction Industrial power distribution systems "
+    },
+    "original": {
+      "ok": true,
+      "errors": [],
+      "pages": 6,
+      "page2Fill": 89.45,
+      "bodyFills": {
+        "2": 89.45,
+        "3": 94.98,
+        "4": 94.82,
+        "5": 97.74
+      },
+      "page2HasCourseDetails": true,
+      "page2Head": "Course details Title of the Course Electrical Engineering Course Code GEN101 Class, Semester, Section II B.Tech, Semester I Course Type Theory Regulation SRIT R23 Course Coordinator Example Coordinator Title of the Case study Power Factor Correction with Capacitor Banks in Small Industries Name of the Student Example Student Roll Number TEST01 1. Introduction Industrial power distribution systems "
+    }
+  },
+  "h02-huffman": {
+    "modern": {
+      "ok": true,
+      "errors": [],
+      "pages": 7,
+      "page2Fill": 87.68,
+      "bodyFills": {
+        "2": 87.68,
+        "3": 93.34,
+        "4": 91.84,
+        "5": 93.91,
+        "6": 90.7
+      },
+      "page2HasCourseDetails": true,
+      "page2Head": "SRIT CASE STUDY CSE / 2026-2027 Course details Title of the Course Computer Science Course Code GEN101 Class, Semester, Section II B.Tech, Semester I Course Type Theory Regulation SRIT R23 Course Coordinator Example Coordinator Name of the Student Example Student Roll Number TEST01 Title of the Case study Huffman Coding for Lossless Text Compression 1. Introduction Huffman coding functions as a fu"
+    },
+    "classic": {
+      "ok": true,
+      "errors": [],
+      "pages": 7,
+      "page2Fill": 87.09,
+      "bodyFills": {
+        "2": 87.09,
+        "3": 92.65,
+        "4": 91.18,
+        "5": 93.21,
+        "6": 92.34
+      },
+      "page2HasCourseDetails": true,
+      "page2Head": "COURSE DETAILS Title of the Course Computer Science Course Code GEN101 Class, Semester, Section II B.Tech, Semester I Course Type Theory Regulation SRIT R23 Course Coordinator Example Coordinator Name of the Student Example Student Roll Number TEST01 Title of the Case study Huffman Coding for Lossless Text Compression 1. Introduction Huffman coding functions as a fundamental lossless data compress"
+    },
+    "original": {
+      "ok": true,
+      "errors": [],
+      "pages": 7,
+      "page2Fill": 85.2,
+      "bodyFills": {
+        "2": 85.2,
+        "3": 91.32,
+        "4": 91.67,
+        "5": 91.88,
+        "6": 91.01
+      },
+      "page2HasCourseDetails": true,
+      "page2Head": "Course details Title of the Course Computer Science Course Code GEN101 Class, Semester, Section II B.Tech, Semester I Course Type Theory Regulation SRIT R23 Course Coordinator Example Coordinator Title of the Case study Huffman Coding for Lossless Text Compression Name of the Student Example Student Roll Number TEST01 1. Introduction Huffman coding functions as a fundamental lossless data compress"
+    }
+  }
+}

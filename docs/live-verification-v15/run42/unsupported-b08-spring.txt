@@ -1,0 +1,6 @@
+MISSING [(Decimal('1.5'), 'mm'), (Decimal('2.1'), 'mm'), (Decimal('1000'), 'mpa')]
+[Principles and Mathematical Analysis (part 2 of 2)] [(Decimal('1.5'), 'mm'), (Decimal('2.1'), 'mm'), (Decimal('1000'), 'mpa')] :: ["table", [["Parameter", "Constraint Limit", "Verification Status"], ["Spring Index", "4.0 to 12.0", "Passed (8.0)"], ["Shear Stress", "< 1000 MPa", "Passed (482 MPa)"], ["Solid Clearance", "> 1.5 mm per coil", "Passed (2.1 mm)"]], [0.24, 0.38, 0.38], "Subsystem Parameters and Verification Checks"]
+
+MISSING [(Decimal('1.5'), 'mm'), (Decimal('2.1'), 'mm'), (Decimal('1000'), 'mpa')]
+[Principles and Mathematical Analysis] [(Decimal('1.5'), 'mm'), (Decimal('2.1'), 'mm'), (Decimal('1000'), 'mpa')] :: ["table", [["Parameter", "Constraint Limit", "Verification Status"], ["Spring Index", "4.0 to 12.0", "Passed (8.0)"], ["Shear Stress", "< 1000 MPa", "Passed (482 MPa)"], ["Solid Clearance", "> 1.5 mm per coil", "Passed (2.1 mm)"]], [0.24, 0.38, 0.38], "Subsystem Parameters and Verification Checks"]
+

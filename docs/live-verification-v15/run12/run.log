@@ -1,0 +1,63 @@
+START tidal 06:34:22
+RESUMED tidal 1 checkpoints
+API 06:34:49 gemini-helium text ReadTimeout 25.0s
+2026-12-27 06:34:49,369 WARNING srit-portal.ai Network failure for gemini-helium
+API 06:34:49 gemini-3.8-flash text 429 0.1s
+2026-12-27 06:34:49,472 WARNING srit-portal.ai Gemini HTTP 429 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+API 06:34:50 gemini-3.5-flash-lite text 503 0.8s
+2026-12-27 06:34:50,263 WARNING srit-portal.ai Gemini HTTP 503 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 06:34:50 gemini-3-flash-preview text 429 0.1s
+2026-12-27 06:34:50,325 WARNING srit-portal.ai Gemini HTTP 429 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+API 06:34:50 gemini-3.5-flash text 429 0.0s
+2026-12-27 06:34:50,374 WARNING srit-portal.ai Gemini HTTP 429 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+API 06:34:54 gemini-3.1-flash-lite text 200 4.1s
+API 06:34:58 gemini-3.1-flash-lite text 200 4.0s
+API 06:35:02 gemini-3.1-flash-lite text 200 3.6s
+API 06:35:05 gemini-3.1-flash-lite text 200 2.8s
+API 06:35:09 gemini-3.1-flash-lite text 200 6.3s
+2026-12-27 06:35:09,074 WARNING srit-portal.ai Incomplete structured response from gemini-3.1-flash-lite
+API 06:35:09 gemini-2.5-flash text 404 0.1s
+2026-12-27 06:35:09,137 WARNING srit-portal.ai Gemini HTTP 404 status=NOT_FOUND message=This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-12-27 06:35:09,137 WARNING srit-portal.ai Gemini upstream HTTP 404 (gateway=studio, model=gemini-2.5-flash): This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and 
+API 06:35:13 gemini-3.1-flash-lite text 200 7.2s
+API 06:35:14 gemini-3.1-flash-lite text 200 3.3s
+API 06:35:15 gemini-3.1-flash-lite text 200 0.8s
+API 06:35:18 gemini-3.1-flash-lite text 200 2.2s
+API 06:35:19 gemini-3.1-flash-lite text 200 0.9s
+RENDER tidal 503 55.37
+END tidal 06:35:19
+START bloom 06:35:19
+RESUMED bloom 1 checkpoints
+API 06:35:23 gemini-3.1-flash-lite text 200 3.3s
+API 06:35:25 gemini-3.1-flash-lite text 200 2.7s
+API 06:35:29 gemini-3.1-flash-lite text 200 2.7s
+API 06:35:29 gemini-3.1-flash-lite text 200 3.6s
+2026-12-27 06:35:29,798 WARNING srit-portal.ai Incomplete structured response from gemini-3.1-flash-lite
+API 06:35:34 gemini-3.1-flash-lite text 200 3.0s
+API 06:35:41 gemini-3.1-flash-lite text 200 6.3s
+RENDER bloom 503 22.42
+END bloom 06:35:41
+START bayes 06:35:41
+RESUMED bayes 1 checkpoints
+API 06:35:46 gemini-3.1-flash-lite text 200 3.8s
+2026-12-27 06:35:46,013 ERROR portal.routes_assignments Assignment rendering failed reference=6f5f923fe1f2 type=UndefinedUnitError
+RENDER bayes 500 4.26
+END bayes 06:35:46
+START dijkstra 06:35:46
+RESUMED dijkstra 1 checkpoints
+API 06:35:49 gemini-3.1-flash-lite text 200 3.4s
+2026-12-27 06:35:49,903 ERROR portal.routes_assignments Assignment rendering failed reference=808bc371806d type=UndefinedUnitError
+RENDER dijkstra 500 3.84
+END dijkstra 06:35:49
+START enzyme 06:35:49
+RESUMED enzyme 1 checkpoints
+API 06:35:53 gemini-3.1-flash-lite text 200 2.5s
+API 06:35:55 gemini-3.1-flash-lite text 200 2.2s
+API 06:35:58 gemini-3.1-flash-lite text 200 1.7s
+API 06:35:59 gemini-3.1-flash-lite text 200 3.9s
+API 06:36:00 gemini-3.1-flash-lite text 200 4.6s
+2026-12-27 06:36:00,348 WARNING srit-portal.ai Incomplete structured response from gemini-3.1-flash-lite
+API 06:36:00 gemini-helium text 429 0.0s
+2026-12-27 06:36:00,395 WARNING srit-portal.ai Gemini HTTP 429 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+API 06:36:00 gemini-3.1-flash-lite text 200 4.3s
+API 06:36:03 gemini-3.5-flash-lite text 200 3.3s

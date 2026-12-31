@@ -1,0 +1,1490 @@
+{
+  "bloom-modern": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 93.4,
+      "3": 93.0,
+      "4": 92.6,
+      "5": 95.5
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 30.46,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.39,
+        "band_coverage_pct": 71.59,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 93.01,
+        "band_coverage_pct": 72.79,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.55,
+        "band_coverage_pct": 64.07,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 95.48,
+        "band_coverage_pct": 72.33,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 179.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.0,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "2 calculations or worked formulas were recomputed; 0 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: complexity."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "12 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.14,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 92.55,
+        "ordinary_body_avg_span_pct": 92.98,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.2",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 1 abstract mentions comparing false positives for jenkins and murmur hashes, but does not provide mathematical trade-offs between space allocation and error rates.",
+              "evidence": "[1]"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 1 mentions memory efficiency in an Apache Nutch context, but does not state that filters avoid loading complete URI catalogs into volatile RAM.",
+              "evidence": "[1]"
+            },
+            {
+              "sectionId": "s2.3",
+              "page": 3,
+              "section": "3. Case study overview",
+              "block": "2.4",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 3 does not discuss hashing URLs k times, implementation details, or O(k) complexity.",
+              "evidence": "[3]"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 3 discusses counting bloom filters for count thresholding, not web crawler URL deduplication or bit array operational boundaries.",
+              "evidence": "[3]"
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "7.2 Benefits",
+              "block": "4.3",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source [1] only states the Bloom filter is memory-efficient; it does not mention volatile memory or explicit comparisons with conventional hash sets in this manner.",
+              "evidence": "allowing larger working sets to reside fully in fast volatile memory [1]."
+            },
+            {
+              "sectionId": "s4.5",
+              "page": 5,
+              "section": "8. Challenges & Solutions",
+              "block": "4.6",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source [3] mentions false positives generally but does not discuss missed fetch opportunities in web crawlers.",
+              "evidence": "cause missed fetch opportunities [3]."
+            },
+            {
+              "sectionId": "s4.8",
+              "page": 5,
+              "section": "9. Conclusion",
+              "block": "4.9",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source [3] does not explicitly support the claim regarding bit allocation and hash function counts being balanced against expected insertion volumes.",
+              "evidence": "balanced against expected insertion volumes [3]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section introduces Bloom filters appropriately with sound foundational knowledge and cites the reference correctly for general crawler background.",
+          "claims": [
+            {
+              "block": "1.2",
+              "claim": "This document examines the utility of these structures for optimizing crawler storage architectures within modern data retrieval systems [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In this paper, a detailed study of an open-source map-reduce based web crawler, Apache Nutch has been done. In addition, the bloom filter methodology for de-duplicated URL list generation and updating in each iteration of the crawl, has been implemented."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background and Python implementation are clear and functionally consistent with standard Bloom filter behavior.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Bloom filters provide a memory-efficient layer by storing a representation of visited nodes, allowing the system to quickly distinguish novel paths from duplicates [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It has also been shown that the usage of this additional data structure, bloom filter in the proposed approach is memory-efficient."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section clearly describes the filter logic, invariants, and edge cases of the implementation.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "The filter logic involves mapping URLs into an m-bit vector.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "The Python implementation provided below illustrates the core logic: it uses the sum of character codes as a primitive hash and verifies membership by checking if corresponding bits are set.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "The primary invariant is that bits only transition from zero to one; deletion is impossible without further extensions.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "Edge cases include empty string inputs and small bit arrays, where collisions increase significantly.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objective clearly targets parameter optimization and memory minimization.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this investigation is to evaluate how Bloom filter parameter configurations minimize memory footprints while maintaining acceptable false positive rates during large-scale web crawler URL deduplication tasks.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In addition, the bloom filter methodology for de-duplicated URL list generation and updating in each iteration of the crawl, has been implemented."
+            }
+          ],
+          "findings": []
+        },
+        "s3.2": {
+          "verdict": "pass",
+          "assessment": "The scope section appropriately defines analytical boundaries and limitations.",
+          "claims": [
+            {
+              "block": "3.3",
+              "claim": "The analytical scope is strictly confined to binary existence testing, false positive probability derivations, and comparative memory utilization metrics derived from illustrative web crawling workloads.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Methodology correctly presents calculations and verification of false positive probabilities.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Prob1: P1 = (1 - exp(-k \u00d7 n / m\u2081))^k = (1 - exp(-7 \u00d7 1000 / 10000))^7 = 0.0081937.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Results section correctly highlights memory compression benefits.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Probabilistic storage structures yield substantial memory compression when managing millions of uniform resource identifiers in distributed crawler pipelines [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It has also been shown that the usage of this additional data structure, bloom filter in the proposed approach is memory-efficient."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Benefits section correctly references source material regarding multi-layer filters and memory reduction.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "By avoiding explicit string storage, memory usage drops significantly compared to conventional hash sets [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It has also been shown that the usage of this additional data structure, bloom filter in the proposed approach is memory-efficient."
+            },
+            {
+              "block": "4.3",
+              "claim": "Multi-layer filter adaptations further refine these architectural gains by reducing error rates without degrading operational speed [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The experimental result shows that the false positive of multi-layer bloom filter algorithm is significantly lower than that of classical bloom filter algorithm, while the efficiency of the former is almost the same as the later."
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "Challenges and solutions are well aligned with cited literature on counting and multi-layer filters.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "A primary limitation of standard probabilistic filters is their susceptibility to false positive matches [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A bloom filter is an extremely useful tool applicable to various fields of electronics and computers; it enables highly efficient search of extremely large data sets with no false negatives but a possibly small number of false positives."
+            },
+            {
+              "block": "4.6",
+              "claim": "To mitigate this issue, system architects deploy multi-layer filtering structures that cross-reference secondary bit arrays before final rejection occurs [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A duplicated URL detection approach based on multi-layer bloom filter algorithm is proposed in this paper, which divides an entire URL into some layers and stores them in multi-layer bloom filter."
+            },
+            {
+              "block": "4.7",
+              "claim": "Furthermore, standard filters lack native deletion support, a challenge addressed in advanced designs by transitioning to counting variants when dynamic URL expiration is required [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A counting bloom filter is a variant of a bloom filter that is typically used to permit deletions as well as additions of elements to a target data set."
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Conclusion accurately summarizes the findings and aligns with the referenced sources.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "This case study examined the application of Bloom filters for duplicate URL detection in web crawling architectures [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In this paper, a detailed study of an open-source map-reduce based web crawler, Apache Nutch has been done. In addition, the bloom filter methodology for de-duplicated URL list generation and updating in each iteration of the crawl, has been implemented."
+            },
+            {
+              "block": "4.9",
+              "claim": "The analysis demonstrated that probabilistic bit arrays achieve significant memory compression relative to deterministic hash sets [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A bloom filter is an extremely useful tool applicable to various fields of electronics and computers; it enables highly efficient search of extremely large data sets with no false negatives but a possibly small number of false positives."
+            },
+            {
+              "block": "4.10",
+              "claim": "Practical limitations include the inability to delete elements in standard filter variants and the necessity of tuning parameters prior to deployment, suggesting that multi-layer or counting extensions should be considered for dynamic workloads.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A duplicated URL detection approach based on multi-layer bloom filter algorithm is proposed in this paper, which divides an entire URL into some layers and stores them in multi-layer bloom filter."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Application of Bloom Filter for Duplicate URL Detection in a Web Crawler",
+          "authors": [
+            "Kapoor",
+            "Arora"
+          ],
+          "year": 2016,
+          "doi": "10.1109/cic.2016.042",
+          "url": "https://doi.org/10.1109/cic.2016.042",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": A web crawler is an important component for web based information retrieval system. In this paper, a detailed study of an open-source map-reduce based web crawler, Apache Nutch has been done. In addition, the bloom filter methodology for de-duplicated URL list generation and updating in each iteration of the crawl, has been implemented. The bloom based approach is compared with the existing URL fetch-time approach (inherent to Nutch) in terms of time. Further, two types of hashes-jenkins hash and murmur hash have been used in the bloom filter; their performance in terms of time, false positive has been compared with each other. It has also been shown that the usage of this additional data structure, bloom filter in the proposed approach is memory-efficient.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "A multi-layer bloom filter for duplicated URL detection",
+          "authors": [
+            "Cen Zhiwang",
+            "Xu Jungang",
+            "Sun Jian"
+          ],
+          "year": 2010,
+          "doi": "10.1109/icacte.2010.5578947",
+          "url": "https://doi.org/10.1109/icacte.2010.5578947",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": It is of great significance to improve the speed of data collecting and updating in a web crawler because there are a large number of web pages in Internet. A duplicated URL detection approach based on multi-layer bloom filter algorithm is proposed in this paper, which divides an entire URL into some layers and stores them in multi-layer bloom filter. The experimental result shows that the false positive of multi-layer bloom filter algorithm is significantly lower than that of classical bloom filter algorithm, while the efficiency of the former is almost the same as the later.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Analysis of Counting Bloom Filters Used for Count Thresholding",
+          "authors": [
+            "Kim",
+            "Jeong",
+            "Lee",
+            "Lee"
+          ],
+          "year": 2019,
+          "doi": "10.3390/electronics8070779",
+          "url": "https://doi.org/10.3390/electronics8070779",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "A bloom filter is an extremely useful tool applicable to various fields of electronics and computers; it enables highly efficient search of extremely large data sets with no false negatives but a possibly small number of false positives. A counting bloom filter is a variant of a bloom filter that is typically used to permit deletions as well as additions of elements to a target data set. However, it is also sometimes useful to use a counting bloom filter as an approximate counting mechanism that can be used, for example, to determine when a specific web page has been referenced more than a specific number of times or when a memory address is a \u201chot\u201d address. This paper derives, for the first time, highly accurate approximate false positive probabilities and optimal numbers of hash functions for counting bloom filters used in count thresholding applications. The analysis is confirmed by comparisons to existing theoretical results, which show an error, with respect to exact analysis, of less than 0.48% for typical parameter values.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "e8c7372815a38ab6fd798ac5e00e48885209912de3ce0d979feadb10097fbef7",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "bloom-modern.docx",
+    "sha256": "290543d1494b9ad7179862ed4fa24c19cc7d8089275b5c6e9529818d2ca523f3",
+    "bookmarks": 6,
+    "links": 3
+  },
+  "bloom-classic": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 94.3,
+      "3": 94.1,
+      "4": 95.6,
+      "5": 96.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.35,
+        "band_coverage_pct": 69.73,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 94.09,
+        "band_coverage_pct": 70.9,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 95.55,
+        "band_coverage_pct": 62.33,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 96.62,
+        "band_coverage_pct": 71.96,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 38.68,
+        "largest_internal_gap_pt": 195.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.0,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "2 calculations or worked formulas were recomputed; 0 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: complexity."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "12 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.14,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 94.09,
+        "ordinary_body_avg_span_pct": 94.66,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.2",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 1 abstract mentions comparing false positives for jenkins and murmur hashes, but does not provide mathematical trade-offs between space allocation and error rates.",
+              "evidence": "[1]"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 1 mentions memory efficiency in an Apache Nutch context, but does not state that filters avoid loading complete URI catalogs into volatile RAM.",
+              "evidence": "[1]"
+            },
+            {
+              "sectionId": "s2.3",
+              "page": 3,
+              "section": "3. Case study overview",
+              "block": "2.4",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 3 does not discuss hashing URLs k times, implementation details, or O(k) complexity.",
+              "evidence": "[3]"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 3 discusses counting bloom filters for count thresholding, not web crawler URL deduplication or bit array operational boundaries.",
+              "evidence": "[3]"
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "7.2 Benefits",
+              "block": "4.3",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source [1] only states the Bloom filter is memory-efficient; it does not mention volatile memory or explicit comparisons with conventional hash sets in this manner.",
+              "evidence": "allowing larger working sets to reside fully in fast volatile memory [1]."
+            },
+            {
+              "sectionId": "s4.5",
+              "page": 5,
+              "section": "8. Challenges & Solutions",
+              "block": "4.6",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source [3] mentions false positives generally but does not discuss missed fetch opportunities in web crawlers.",
+              "evidence": "cause missed fetch opportunities [3]."
+            },
+            {
+              "sectionId": "s4.8",
+              "page": 5,
+              "section": "9. Conclusion",
+              "block": "4.9",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source [3] does not explicitly support the claim regarding bit allocation and hash function counts being balanced against expected insertion volumes.",
+              "evidence": "balanced against expected insertion volumes [3]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section introduces Bloom filters appropriately with sound foundational knowledge and cites the reference correctly for general crawler background.",
+          "claims": [
+            {
+              "block": "1.2",
+              "claim": "This document examines the utility of these structures for optimizing crawler storage architectures within modern data retrieval systems [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In this paper, a detailed study of an open-source map-reduce based web crawler, Apache Nutch has been done. In addition, the bloom filter methodology for de-duplicated URL list generation and updating in each iteration of the crawl, has been implemented."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background and Python implementation are clear and functionally consistent with standard Bloom filter behavior.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Bloom filters provide a memory-efficient layer by storing a representation of visited nodes, allowing the system to quickly distinguish novel paths from duplicates [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It has also been shown that the usage of this additional data structure, bloom filter in the proposed approach is memory-efficient."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section clearly describes the filter logic, invariants, and edge cases of the implementation.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "The filter logic involves mapping URLs into an m-bit vector.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "The Python implementation provided below illustrates the core logic: it uses the sum of character codes as a primitive hash and verifies membership by checking if corresponding bits are set.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "The primary invariant is that bits only transition from zero to one; deletion is impossible without further extensions.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "Edge cases include empty string inputs and small bit arrays, where collisions increase significantly.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objective clearly targets parameter optimization and memory minimization.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this investigation is to evaluate how Bloom filter parameter configurations minimize memory footprints while maintaining acceptable false positive rates during large-scale web crawler URL deduplication tasks.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In addition, the bloom filter methodology for de-duplicated URL list generation and updating in each iteration of the crawl, has been implemented."
+            }
+          ],
+          "findings": []
+        },
+        "s3.2": {
+          "verdict": "pass",
+          "assessment": "The scope section appropriately defines analytical boundaries and limitations.",
+          "claims": [
+            {
+              "block": "3.3",
+              "claim": "The analytical scope is strictly confined to binary existence testing, false positive probability derivations, and comparative memory utilization metrics derived from illustrative web crawling workloads.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Methodology correctly presents calculations and verification of false positive probabilities.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Prob1: P1 = (1 - exp(-k \u00d7 n / m\u2081))^k = (1 - exp(-7 \u00d7 1000 / 10000))^7 = 0.0081937.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Results section correctly highlights memory compression benefits.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Probabilistic storage structures yield substantial memory compression when managing millions of uniform resource identifiers in distributed crawler pipelines [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It has also been shown that the usage of this additional data structure, bloom filter in the proposed approach is memory-efficient."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Benefits section correctly references source material regarding multi-layer filters and memory reduction.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "By avoiding explicit string storage, memory usage drops significantly compared to conventional hash sets [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It has also been shown that the usage of this additional data structure, bloom filter in the proposed approach is memory-efficient."
+            },
+            {
+              "block": "4.3",
+              "claim": "Multi-layer filter adaptations further refine these architectural gains by reducing error rates without degrading operational speed [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The experimental result shows that the false positive of multi-layer bloom filter algorithm is significantly lower than that of classical bloom filter algorithm, while the efficiency of the former is almost the same as the later."
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "Challenges and solutions are well aligned with cited literature on counting and multi-layer filters.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "A primary limitation of standard probabilistic filters is their susceptibility to false positive matches [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A bloom filter is an extremely useful tool applicable to various fields of electronics and computers; it enables highly efficient search of extremely large data sets with no false negatives but a possibly small number of false positives."
+            },
+            {
+              "block": "4.6",
+              "claim": "To mitigate this issue, system architects deploy multi-layer filtering structures that cross-reference secondary bit arrays before final rejection occurs [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A duplicated URL detection approach based on multi-layer bloom filter algorithm is proposed in this paper, which divides an entire URL into some layers and stores them in multi-layer bloom filter."
+            },
+            {
+              "block": "4.7",
+              "claim": "Furthermore, standard filters lack native deletion support, a challenge addressed in advanced designs by transitioning to counting variants when dynamic URL expiration is required [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A counting bloom filter is a variant of a bloom filter that is typically used to permit deletions as well as additions of elements to a target data set."
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Conclusion accurately summarizes the findings and aligns with the referenced sources.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "This case study examined the application of Bloom filters for duplicate URL detection in web crawling architectures [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In this paper, a detailed study of an open-source map-reduce based web crawler, Apache Nutch has been done. In addition, the bloom filter methodology for de-duplicated URL list generation and updating in each iteration of the crawl, has been implemented."
+            },
+            {
+              "block": "4.9",
+              "claim": "The analysis demonstrated that probabilistic bit arrays achieve significant memory compression relative to deterministic hash sets [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A bloom filter is an extremely useful tool applicable to various fields of electronics and computers; it enables highly efficient search of extremely large data sets with no false negatives but a possibly small number of false positives."
+            },
+            {
+              "block": "4.10",
+              "claim": "Practical limitations include the inability to delete elements in standard filter variants and the necessity of tuning parameters prior to deployment, suggesting that multi-layer or counting extensions should be considered for dynamic workloads.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A duplicated URL detection approach based on multi-layer bloom filter algorithm is proposed in this paper, which divides an entire URL into some layers and stores them in multi-layer bloom filter."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Application of Bloom Filter for Duplicate URL Detection in a Web Crawler",
+          "authors": [
+            "Kapoor",
+            "Arora"
+          ],
+          "year": 2016,
+          "doi": "10.1109/cic.2016.042",
+          "url": "https://doi.org/10.1109/cic.2016.042",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": A web crawler is an important component for web based information retrieval system. In this paper, a detailed study of an open-source map-reduce based web crawler, Apache Nutch has been done. In addition, the bloom filter methodology for de-duplicated URL list generation and updating in each iteration of the crawl, has been implemented. The bloom based approach is compared with the existing URL fetch-time approach (inherent to Nutch) in terms of time. Further, two types of hashes-jenkins hash and murmur hash have been used in the bloom filter; their performance in terms of time, false positive has been compared with each other. It has also been shown that the usage of this additional data structure, bloom filter in the proposed approach is memory-efficient.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "A multi-layer bloom filter for duplicated URL detection",
+          "authors": [
+            "Cen Zhiwang",
+            "Xu Jungang",
+            "Sun Jian"
+          ],
+          "year": 2010,
+          "doi": "10.1109/icacte.2010.5578947",
+          "url": "https://doi.org/10.1109/icacte.2010.5578947",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": It is of great significance to improve the speed of data collecting and updating in a web crawler because there are a large number of web pages in Internet. A duplicated URL detection approach based on multi-layer bloom filter algorithm is proposed in this paper, which divides an entire URL into some layers and stores them in multi-layer bloom filter. The experimental result shows that the false positive of multi-layer bloom filter algorithm is significantly lower than that of classical bloom filter algorithm, while the efficiency of the former is almost the same as the later.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Analysis of Counting Bloom Filters Used for Count Thresholding",
+          "authors": [
+            "Kim",
+            "Jeong",
+            "Lee",
+            "Lee"
+          ],
+          "year": 2019,
+          "doi": "10.3390/electronics8070779",
+          "url": "https://doi.org/10.3390/electronics8070779",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "A bloom filter is an extremely useful tool applicable to various fields of electronics and computers; it enables highly efficient search of extremely large data sets with no false negatives but a possibly small number of false positives. A counting bloom filter is a variant of a bloom filter that is typically used to permit deletions as well as additions of elements to a target data set. However, it is also sometimes useful to use a counting bloom filter as an approximate counting mechanism that can be used, for example, to determine when a specific web page has been referenced more than a specific number of times or when a memory address is a \u201chot\u201d address. This paper derives, for the first time, highly accurate approximate false positive probabilities and optimal numbers of hash functions for counting bloom filters used in count thresholding applications. The analysis is confirmed by comparisons to existing theoretical results, which show an error, with respect to exact analysis, of less than 0.48% for typical parameter values.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "e8c7372815a38ab6fd798ac5e00e48885209912de3ce0d979feadb10097fbef7",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "bloom-classic.docx",
+    "sha256": "2ccb1ca0983119d15bb036584eb5c6a54757b1de4d96f5c8ed92bafe414a586e",
+    "bookmarks": 6,
+    "links": 3
+  },
+  "bloom-original": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 92.9,
+      "3": 93.9,
+      "4": 94.2,
+      "5": 95.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 24.77,
+        "largest_internal_gap_pt": 239.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.86,
+        "band_coverage_pct": 67.4,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 93.93,
+        "band_coverage_pct": 70.77,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 94.22,
+        "band_coverage_pct": 62.19,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 95.28,
+        "band_coverage_pct": 71.82,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 211.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.0,
+        "research_and_references": 8.0
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "2 calculations or worked formulas were recomputed; 0 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: complexity."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "12 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.14,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 92.86,
+        "ordinary_body_avg_span_pct": 93.67,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s1.0",
+              "page": 2,
+              "section": "1. Introduction",
+              "block": "1.2",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 1 abstract mentions comparing false positives for jenkins and murmur hashes, but does not provide mathematical trade-offs between space allocation and error rates.",
+              "evidence": "[1]"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 1 mentions memory efficiency in an Apache Nutch context, but does not state that filters avoid loading complete URI catalogs into volatile RAM.",
+              "evidence": "[1]"
+            },
+            {
+              "sectionId": "s2.3",
+              "page": 3,
+              "section": "3. Case study overview",
+              "block": "2.4",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 3 does not discuss hashing URLs k times, implementation details, or O(k) complexity.",
+              "evidence": "[3]"
+            },
+            {
+              "sectionId": "s3.0",
+              "page": 4,
+              "section": "4. Objective",
+              "block": "3.0",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source 3 discusses counting bloom filters for count thresholding, not web crawler URL deduplication or bit array operational boundaries.",
+              "evidence": "[3]"
+            },
+            {
+              "sectionId": "s4.2",
+              "page": 5,
+              "section": "7.2 Benefits",
+              "block": "4.3",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source [1] only states the Bloom filter is memory-efficient; it does not mention volatile memory or explicit comparisons with conventional hash sets in this manner.",
+              "evidence": "allowing larger working sets to reside fully in fast volatile memory [1]."
+            },
+            {
+              "sectionId": "s4.5",
+              "page": 5,
+              "section": "8. Challenges & Solutions",
+              "block": "4.6",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source [3] mentions false positives generally but does not discuss missed fetch opportunities in web crawlers.",
+              "evidence": "cause missed fetch opportunities [3]."
+            },
+            {
+              "sectionId": "s4.8",
+              "page": 5,
+              "section": "9. Conclusion",
+              "block": "4.9",
+              "category": "Unsupported Citation",
+              "severity": "major",
+              "message": "Source [3] does not explicitly support the claim regarding bit allocation and hash function counts being balanced against expected insertion volumes.",
+              "evidence": "balanced against expected insertion volumes [3]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section introduces Bloom filters appropriately with sound foundational knowledge and cites the reference correctly for general crawler background.",
+          "claims": [
+            {
+              "block": "1.2",
+              "claim": "This document examines the utility of these structures for optimizing crawler storage architectures within modern data retrieval systems [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In this paper, a detailed study of an open-source map-reduce based web crawler, Apache Nutch has been done. In addition, the bloom filter methodology for de-duplicated URL list generation and updating in each iteration of the crawl, has been implemented."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background and Python implementation are clear and functionally consistent with standard Bloom filter behavior.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Bloom filters provide a memory-efficient layer by storing a representation of visited nodes, allowing the system to quickly distinguish novel paths from duplicates [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It has also been shown that the usage of this additional data structure, bloom filter in the proposed approach is memory-efficient."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "The section clearly describes the filter logic, invariants, and edge cases of the implementation.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "The filter logic involves mapping URLs into an m-bit vector.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "The Python implementation provided below illustrates the core logic: it uses the sum of character codes as a primitive hash and verifies membership by checking if corresponding bits are set.",
+              "basis": "computed",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "The primary invariant is that bits only transition from zero to one; deletion is impossible without further extensions.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "2.4",
+              "claim": "Edge cases include empty string inputs and small bit arrays, where collisions increase significantly.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objective clearly targets parameter optimization and memory minimization.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary objective of this investigation is to evaluate how Bloom filter parameter configurations minimize memory footprints while maintaining acceptable false positive rates during large-scale web crawler URL deduplication tasks.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In addition, the bloom filter methodology for de-duplicated URL list generation and updating in each iteration of the crawl, has been implemented."
+            }
+          ],
+          "findings": []
+        },
+        "s3.2": {
+          "verdict": "pass",
+          "assessment": "The scope section appropriately defines analytical boundaries and limitations.",
+          "claims": [
+            {
+              "block": "3.3",
+              "claim": "The analytical scope is strictly confined to binary existence testing, false positive probability derivations, and comparative memory utilization metrics derived from illustrative web crawling workloads.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "Methodology correctly presents calculations and verification of false positive probabilities.",
+          "claims": [
+            {
+              "block": "3.9",
+              "claim": "Prob1: P1 = (1 - exp(-k \u00d7 n / m\u2081))^k = (1 - exp(-7 \u00d7 1000 / 10000))^7 = 0.0081937.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Results section correctly highlights memory compression benefits.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Probabilistic storage structures yield substantial memory compression when managing millions of uniform resource identifiers in distributed crawler pipelines [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It has also been shown that the usage of this additional data structure, bloom filter in the proposed approach is memory-efficient."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Benefits section correctly references source material regarding multi-layer filters and memory reduction.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "By avoiding explicit string storage, memory usage drops significantly compared to conventional hash sets [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "It has also been shown that the usage of this additional data structure, bloom filter in the proposed approach is memory-efficient."
+            },
+            {
+              "block": "4.3",
+              "claim": "Multi-layer filter adaptations further refine these architectural gains by reducing error rates without degrading operational speed [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The experimental result shows that the false positive of multi-layer bloom filter algorithm is significantly lower than that of classical bloom filter algorithm, while the efficiency of the former is almost the same as the later."
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "Challenges and solutions are well aligned with cited literature on counting and multi-layer filters.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "A primary limitation of standard probabilistic filters is their susceptibility to false positive matches [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A bloom filter is an extremely useful tool applicable to various fields of electronics and computers; it enables highly efficient search of extremely large data sets with no false negatives but a possibly small number of false positives."
+            },
+            {
+              "block": "4.6",
+              "claim": "To mitigate this issue, system architects deploy multi-layer filtering structures that cross-reference secondary bit arrays before final rejection occurs [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A duplicated URL detection approach based on multi-layer bloom filter algorithm is proposed in this paper, which divides an entire URL into some layers and stores them in multi-layer bloom filter."
+            },
+            {
+              "block": "4.7",
+              "claim": "Furthermore, standard filters lack native deletion support, a challenge addressed in advanced designs by transitioning to counting variants when dynamic URL expiration is required [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A counting bloom filter is a variant of a bloom filter that is typically used to permit deletions as well as additions of elements to a target data set."
+            }
+          ],
+          "findings": []
+        },
+        "s4.8": {
+          "verdict": "pass",
+          "assessment": "Conclusion accurately summarizes the findings and aligns with the referenced sources.",
+          "claims": [
+            {
+              "block": "4.9",
+              "claim": "This case study examined the application of Bloom filters for duplicate URL detection in web crawling architectures [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In this paper, a detailed study of an open-source map-reduce based web crawler, Apache Nutch has been done. In addition, the bloom filter methodology for de-duplicated URL list generation and updating in each iteration of the crawl, has been implemented."
+            },
+            {
+              "block": "4.9",
+              "claim": "The analysis demonstrated that probabilistic bit arrays achieve significant memory compression relative to deterministic hash sets [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "A bloom filter is an extremely useful tool applicable to various fields of electronics and computers; it enables highly efficient search of extremely large data sets with no false negatives but a possibly small number of false positives."
+            },
+            {
+              "block": "4.10",
+              "claim": "Practical limitations include the inability to delete elements in standard filter variants and the necessity of tuning parameters prior to deployment, suggesting that multi-layer or counting extensions should be considered for dynamic workloads.",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "A duplicated URL detection approach based on multi-layer bloom filter algorithm is proposed in this paper, which divides an entire URL into some layers and stores them in multi-layer bloom filter."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Application of Bloom Filter for Duplicate URL Detection in a Web Crawler",
+          "authors": [
+            "Kapoor",
+            "Arora"
+          ],
+          "year": 2016,
+          "doi": "10.1109/cic.2016.042",
+          "url": "https://doi.org/10.1109/cic.2016.042",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": A web crawler is an important component for web based information retrieval system. In this paper, a detailed study of an open-source map-reduce based web crawler, Apache Nutch has been done. In addition, the bloom filter methodology for de-duplicated URL list generation and updating in each iteration of the crawl, has been implemented. The bloom based approach is compared with the existing URL fetch-time approach (inherent to Nutch) in terms of time. Further, two types of hashes-jenkins hash and murmur hash have been used in the bloom filter; their performance in terms of time, false positive has been compared with each other. It has also been shown that the usage of this additional data structure, bloom filter in the proposed approach is memory-efficient.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "A multi-layer bloom filter for duplicated URL detection",
+          "authors": [
+            "Cen Zhiwang",
+            "Xu Jungang",
+            "Sun Jian"
+          ],
+          "year": 2010,
+          "doi": "10.1109/icacte.2010.5578947",
+          "url": "https://doi.org/10.1109/icacte.2010.5578947",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": It is of great significance to improve the speed of data collecting and updating in a web crawler because there are a large number of web pages in Internet. A duplicated URL detection approach based on multi-layer bloom filter algorithm is proposed in this paper, which divides an entire URL into some layers and stores them in multi-layer bloom filter. The experimental result shows that the false positive of multi-layer bloom filter algorithm is significantly lower than that of classical bloom filter algorithm, while the efficiency of the former is almost the same as the later.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Analysis of Counting Bloom Filters Used for Count Thresholding",
+          "authors": [
+            "Kim",
+            "Jeong",
+            "Lee",
+            "Lee"
+          ],
+          "year": 2019,
+          "doi": "10.3390/electronics8070779",
+          "url": "https://doi.org/10.3390/electronics8070779",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "A bloom filter is an extremely useful tool applicable to various fields of electronics and computers; it enables highly efficient search of extremely large data sets with no false negatives but a possibly small number of false positives. A counting bloom filter is a variant of a bloom filter that is typically used to permit deletions as well as additions of elements to a target data set. However, it is also sometimes useful to use a counting bloom filter as an approximate counting mechanism that can be used, for example, to determine when a specific web page has been referenced more than a specific number of times or when a memory address is a \u201chot\u201d address. This paper derives, for the first time, highly accurate approximate false positive probabilities and optimal numbers of hash functions for counting bloom filters used in count thresholding applications. The analysis is confirmed by comparisons to existing theoretical results, which show an error, with respect to exact analysis, of less than 0.48% for typical parameter values.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "e8c7372815a38ab6fd798ac5e00e48885209912de3ce0d979feadb10097fbef7",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "bloom-original.docx",
+    "sha256": "d72260e82714f16918800299b3e22264602f6ef85183e10804d040acff3d3fed",
+    "bookmarks": 6,
+    "links": 3
+  }
+}

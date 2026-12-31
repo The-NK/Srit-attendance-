@@ -1,0 +1,1223 @@
+{
+  "b13-tunnelling-modern": {
+    "ok": true,
+    "pages": 9,
+    "warnings": [],
+    "fill": {
+      "2": 93.0,
+      "3": 90.8,
+      "4": 93.1,
+      "5": 92.7,
+      "6": 93.7,
+      "7": 91.0,
+      "8": 91.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 27.95,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.04,
+        "band_coverage_pct": 71.73,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 90.83,
+        "band_coverage_pct": 74.76,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 93.06,
+        "band_coverage_pct": 69.36,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.68,
+        "band_coverage_pct": 61.28,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 93.74,
+        "band_coverage_pct": 77.17,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.97,
+        "band_coverage_pct": 70.17,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 90.97,
+        "band_coverage_pct": 59.05,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 33.9,
+        "largest_internal_gap_pt": 245.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 9 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.5,
+          "status": "assessed",
+          "findings": [
+            "6 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.29,
+      "metrics": {
+        "pages": 9,
+        "ordinary_body_min_span_pct": 90.83,
+        "ordinary_body_avg_span_pct": 92.39,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.2",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Quantum tunnelling is not the operational basis for conduction in metals (which is drift-diffusion or band transport) or most standard semiconductor devices.",
+              "evidence": "The resulting transmission coefficient T provides a quantitative measure of the tunnelling current, which is the operational basis for conduction in metals and semiconductor devices [1]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "6. Methodology",
+              "block": "5.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "In a rectangular barrier model of height V0, the potential is typically V0 within the barrier (0 < x < L) and zero outside. The text incorrectly identifies the outside regions as having zero potential.",
+              "evidence": "In regions I (x < 0) and III (x > L), the potential is zero"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a clear introduction and context, properly citing the source for quantum tunneling and its relation to atomic scale transport.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "However, the wave-particle duality described by quantum mechanics allows for a non-zero probability that the particle will exist on the opposite side of the barrier [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a foundational overview of the time-independent Schr\u00f6dinger equation as applied to quantum tunneling, consistent with the cited source.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The theoretical foundation of this analysis is the time-independent Schr\u00f6dinger equation, which governs the physical properties of particles confined into small bounded areas [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This chapter explains how to solve the time-independent Schrodinger equation. It considers four cases of a one-dimensional motion of particles confined in potentials rapidly changing with x : infinite potential quantum well; a potential step; square-well potential; and tunneling through a potential barrier."
+            },
+            {
+              "block": "2.2",
+              "claim": "The resulting transmission coefficient T provides a quantitative measure of the tunnelling current, which is a significant factor in the operation of Scanning Tunnelling Microscopes and certain specialized semiconductor devices [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Overview connects the theoretical quantum tunneling to the practical application of STM. Numerical values in the table are consistent with standard physics definitions.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This case study focuses on the Scanning Tunneling Microscope (STM), a device that leverages the tunneling of electrons between a metallic probe and a surface to map topography at the atomic level.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Objective is well-defined and aligns with the subsequent calculations provided in the report.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The primary objective of this analysis is to quantify the transmission probability T of an electron through a 1D rectangular barrier.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.1": {
+          "verdict": "pass",
+          "assessment": "Scope appropriately limits the study to a 1D model and correctly identifies its utility in understanding conduction.",
+          "claims": [
+            {
+              "block": "4.2",
+              "claim": "While actual STM tip geometries are complex, this 1D model effectively captures the exponential behavior critical for understanding conduction in metals and semiconductors [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Illustrative calculations are mathematically sound and result in physically consistent transmission probabilities based on the stated inputs.",
+          "claims": [
+            {
+              "block": "4.5",
+              "claim": "Transmission Probability: T = exp(-2 \u00d7 kappa \u00d7 L) = exp(-2 \u00d7 5.12584e+09 \u00d7 5e-10) = 0.0059412.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The results section correctly reports the calculated transmission probability and links it to STM operation.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "This non-zero probability is the operational foundation for STM, where the tunneling current reflects the local density of states on the sample surface",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s7.2": {
+          "verdict": "pass",
+          "assessment": "The conclusion synthesizes the findings accurately without overstepping the scope or citation evidence.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "The results indicate that even a minor decrease in the gap distance significantly increases the transmission probability, supporting the use of this phenomenon in advanced microscopy and semiconductor device design",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The methodology section correctly defines the 1D barrier model and performs consistent illustrative calculations.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This constant determines the rate at which the wave function amplitude decreases within the classically forbidden region",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The chapter helps to learn the characteristic properties of solutions to this equation. It shows the differences between the predictions of quantum mechanics and classical physics."
+            }
+          ],
+          "findings": []
+        },
+        "s6.2": {
+          "verdict": "pass",
+          "assessment": "The benefits section provides a clear explanation of STM sensitivity and correctly identifies model limitations.",
+          "claims": [
+            {
+              "block": "6.3",
+              "claim": "Sensitivity analysis reveals that the exponential nature of the transmission coefficient T = exp(-2\u03baL) causes the tunneling current to fluctuate by orders of magnitude with sub-angstrom changes in distance.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Challenges are addressed and mitigated with appropriate technical strategies.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "This case study identifies significant challenges in the 1D model, such as the Hartman Effect, which suggests that tunneling time becomes independent of barrier thickness for thick barriers, potentially violating relativistic causality.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.0",
+              "claim": "To mitigate these theoretical gaps, engineers utilize the Wentzel-Kramers-Brillouin (WKB) approximation to account for non-rectangular barrier shapes.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "Thermal Noise | Liquid helium cryogenic cooling",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Applications of Schr\u00f6dinger Equation: Potential (Quantum) Wells",
+          "authors": [],
+          "year": 2017,
+          "doi": "10.1201/9781315364384-8",
+          "url": "https://doi.org/10.1201/9781315364384-8",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": The wave nature of particles plays an important role in their physical properties that, for example, particles confined into a small bounded area can have only particular discrete energies. This chapter explains how to solve the time-independent Schrodinger equation. It considers four cases of a one-dimensional motion of particles confined in potentials rapidly changing with x : infinite potential quantum well; a potential step; square-well potential; and tunneling through a potential barrier. The chapter helps to learn the characteristic properties of solutions to this equation. It shows the differences between the predictions of quantum mechanics and classical physics. Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "df4962b93c9114a9460eaf54296631a21116faa6ffda59306b37c012a3696930",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b13-tunnelling-modern.docx",
+    "sha256": "1d439305f32fda1f04356ebf5adc695cbfb8b9063cf6e0b8cffb11acebfb9a2b",
+    "bookmarks": 9,
+    "links": 1
+  },
+  "b13-tunnelling-classic": {
+    "ok": true,
+    "pages": 9,
+    "warnings": [],
+    "fill": {
+      "2": 93.9,
+      "3": 92.6,
+      "4": 92.4,
+      "5": 92.0,
+      "6": 93.1,
+      "7": 92.8,
+      "8": 90.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 40.18,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.94,
+        "band_coverage_pct": 69.86,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.57,
+        "band_coverage_pct": 72.85,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.38,
+        "band_coverage_pct": 67.53,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.01,
+        "band_coverage_pct": 59.59,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 93.05,
+        "band_coverage_pct": 71.52,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 92.82,
+        "band_coverage_pct": 68.33,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 90.33,
+        "band_coverage_pct": 57.4,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 32.82,
+        "largest_internal_gap_pt": 261.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 9 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.5,
+          "status": "assessed",
+          "findings": [
+            "6 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.29,
+      "metrics": {
+        "pages": 9,
+        "ordinary_body_min_span_pct": 92.01,
+        "ordinary_body_avg_span_pct": 92.8,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.2",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Quantum tunnelling is not the operational basis for conduction in metals (which is drift-diffusion or band transport) or most standard semiconductor devices.",
+              "evidence": "The resulting transmission coefficient T provides a quantitative measure of the tunnelling current, which is the operational basis for conduction in metals and semiconductor devices [1]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "6. Methodology",
+              "block": "5.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "In a rectangular barrier model of height V0, the potential is typically V0 within the barrier (0 < x < L) and zero outside. The text incorrectly identifies the outside regions as having zero potential.",
+              "evidence": "In regions I (x < 0) and III (x > L), the potential is zero"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a clear introduction and context, properly citing the source for quantum tunneling and its relation to atomic scale transport.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "However, the wave-particle duality described by quantum mechanics allows for a non-zero probability that the particle will exist on the opposite side of the barrier [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a foundational overview of the time-independent Schr\u00f6dinger equation as applied to quantum tunneling, consistent with the cited source.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The theoretical foundation of this analysis is the time-independent Schr\u00f6dinger equation, which governs the physical properties of particles confined into small bounded areas [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This chapter explains how to solve the time-independent Schrodinger equation. It considers four cases of a one-dimensional motion of particles confined in potentials rapidly changing with x : infinite potential quantum well; a potential step; square-well potential; and tunneling through a potential barrier."
+            },
+            {
+              "block": "2.2",
+              "claim": "The resulting transmission coefficient T provides a quantitative measure of the tunnelling current, which is a significant factor in the operation of Scanning Tunnelling Microscopes and certain specialized semiconductor devices [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Overview connects the theoretical quantum tunneling to the practical application of STM. Numerical values in the table are consistent with standard physics definitions.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This case study focuses on the Scanning Tunneling Microscope (STM), a device that leverages the tunneling of electrons between a metallic probe and a surface to map topography at the atomic level.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Objective is well-defined and aligns with the subsequent calculations provided in the report.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The primary objective of this analysis is to quantify the transmission probability T of an electron through a 1D rectangular barrier.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.1": {
+          "verdict": "pass",
+          "assessment": "Scope appropriately limits the study to a 1D model and correctly identifies its utility in understanding conduction.",
+          "claims": [
+            {
+              "block": "4.2",
+              "claim": "While actual STM tip geometries are complex, this 1D model effectively captures the exponential behavior critical for understanding conduction in metals and semiconductors [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Illustrative calculations are mathematically sound and result in physically consistent transmission probabilities based on the stated inputs.",
+          "claims": [
+            {
+              "block": "4.5",
+              "claim": "Transmission Probability: T = exp(-2 \u00d7 kappa \u00d7 L) = exp(-2 \u00d7 5.12584e+09 \u00d7 5e-10) = 0.0059412.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The results section correctly reports the calculated transmission probability and links it to STM operation.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "This non-zero probability is the operational foundation for STM, where the tunneling current reflects the local density of states on the sample surface",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s7.2": {
+          "verdict": "pass",
+          "assessment": "The conclusion synthesizes the findings accurately without overstepping the scope or citation evidence.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "The results indicate that even a minor decrease in the gap distance significantly increases the transmission probability, supporting the use of this phenomenon in advanced microscopy and semiconductor device design",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The methodology section correctly defines the 1D barrier model and performs consistent illustrative calculations.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This constant determines the rate at which the wave function amplitude decreases within the classically forbidden region",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The chapter helps to learn the characteristic properties of solutions to this equation. It shows the differences between the predictions of quantum mechanics and classical physics."
+            }
+          ],
+          "findings": []
+        },
+        "s6.2": {
+          "verdict": "pass",
+          "assessment": "The benefits section provides a clear explanation of STM sensitivity and correctly identifies model limitations.",
+          "claims": [
+            {
+              "block": "6.3",
+              "claim": "Sensitivity analysis reveals that the exponential nature of the transmission coefficient T = exp(-2\u03baL) causes the tunneling current to fluctuate by orders of magnitude with sub-angstrom changes in distance.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Challenges are addressed and mitigated with appropriate technical strategies.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "This case study identifies significant challenges in the 1D model, such as the Hartman Effect, which suggests that tunneling time becomes independent of barrier thickness for thick barriers, potentially violating relativistic causality.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.0",
+              "claim": "To mitigate these theoretical gaps, engineers utilize the Wentzel-Kramers-Brillouin (WKB) approximation to account for non-rectangular barrier shapes.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "Thermal Noise | Liquid helium cryogenic cooling",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Applications of Schr\u00f6dinger Equation: Potential (Quantum) Wells",
+          "authors": [],
+          "year": 2017,
+          "doi": "10.1201/9781315364384-8",
+          "url": "https://doi.org/10.1201/9781315364384-8",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": The wave nature of particles plays an important role in their physical properties that, for example, particles confined into a small bounded area can have only particular discrete energies. This chapter explains how to solve the time-independent Schrodinger equation. It considers four cases of a one-dimensional motion of particles confined in potentials rapidly changing with x : infinite potential quantum well; a potential step; square-well potential; and tunneling through a potential barrier. The chapter helps to learn the characteristic properties of solutions to this equation. It shows the differences between the predictions of quantum mechanics and classical physics. Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "df4962b93c9114a9460eaf54296631a21116faa6ffda59306b37c012a3696930",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b13-tunnelling-classic.docx",
+    "sha256": "b3abebf10a373362e1d144cfcb93e9757bbcd4c11cfa6d22f6412792859008a3",
+    "bookmarks": 9,
+    "links": 1
+  },
+  "b13-tunnelling-original": {
+    "ok": true,
+    "pages": 9,
+    "warnings": [],
+    "fill": {
+      "2": 92.2,
+      "3": 91.2,
+      "4": 91.0,
+      "5": 93.3,
+      "6": 91.7,
+      "7": 91.5,
+      "8": 91.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.17,
+        "band_coverage_pct": 67.53,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.24,
+        "band_coverage_pct": 72.71,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.05,
+        "band_coverage_pct": 67.4,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.32,
+        "band_coverage_pct": 59.45,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.72,
+        "band_coverage_pct": 71.38,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 91.49,
+        "band_coverage_pct": 68.19,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.02,
+        "band_coverage_pct": 57.26,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 32.71,
+        "largest_internal_gap_pt": 277.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.5
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 9 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.5,
+          "status": "assessed",
+          "findings": [
+            "6 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.29,
+      "metrics": {
+        "pages": 9,
+        "ordinary_body_min_span_pct": 91.05,
+        "ordinary_body_avg_span_pct": 91.83,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 11,
+      "totalSections": 11,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "2. Background",
+              "block": "2.2",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Quantum tunnelling is not the operational basis for conduction in metals (which is drift-diffusion or band transport) or most standard semiconductor devices.",
+              "evidence": "The resulting transmission coefficient T provides a quantitative measure of the tunnelling current, which is the operational basis for conduction in metals and semiconductor devices [1]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "6. Methodology",
+              "block": "5.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "In a rectangular barrier model of height V0, the potential is typically V0 within the barrier (0 < x < L) and zero outside. The text incorrectly identifies the outside regions as having zero potential.",
+              "evidence": "In regions I (x < 0) and III (x > L), the potential is zero"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a clear introduction and context, properly citing the source for quantum tunneling and its relation to atomic scale transport.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "However, the wave-particle duality described by quantum mechanics allows for a non-zero probability that the particle will exist on the opposite side of the barrier [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a foundational overview of the time-independent Schr\u00f6dinger equation as applied to quantum tunneling, consistent with the cited source.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "The theoretical foundation of this analysis is the time-independent Schr\u00f6dinger equation, which governs the physical properties of particles confined into small bounded areas [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This chapter explains how to solve the time-independent Schrodinger equation. It considers four cases of a one-dimensional motion of particles confined in potentials rapidly changing with x : infinite potential quantum well; a potential step; square-well potential; and tunneling through a potential barrier."
+            },
+            {
+              "block": "2.2",
+              "claim": "The resulting transmission coefficient T provides a quantitative measure of the tunnelling current, which is a significant factor in the operation of Scanning Tunnelling Microscopes and certain specialized semiconductor devices [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Overview connects the theoretical quantum tunneling to the practical application of STM. Numerical values in the table are consistent with standard physics definitions.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This case study focuses on the Scanning Tunneling Microscope (STM), a device that leverages the tunneling of electrons between a metallic probe and a surface to map topography at the atomic level.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Objective is well-defined and aligns with the subsequent calculations provided in the report.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "The primary objective of this analysis is to quantify the transmission probability T of an electron through a 1D rectangular barrier.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.1": {
+          "verdict": "pass",
+          "assessment": "Scope appropriately limits the study to a 1D model and correctly identifies its utility in understanding conduction.",
+          "claims": [
+            {
+              "block": "4.2",
+              "claim": "While actual STM tip geometries are complex, this 1D model effectively captures the exponential behavior critical for understanding conduction in metals and semiconductors [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s4.3": {
+          "verdict": "pass",
+          "assessment": "Illustrative calculations are mathematically sound and result in physically consistent transmission probabilities based on the stated inputs.",
+          "claims": [
+            {
+              "block": "4.5",
+              "claim": "Transmission Probability: T = exp(-2 \u00d7 kappa \u00d7 L) = exp(-2 \u00d7 5.12584e+09 \u00d7 5e-10) = 0.0059412.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The results section correctly reports the calculated transmission probability and links it to STM operation.",
+          "claims": [
+            {
+              "block": "6.1",
+              "claim": "This non-zero probability is the operational foundation for STM, where the tunneling current reflects the local density of states on the sample surface",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s7.2": {
+          "verdict": "pass",
+          "assessment": "The conclusion synthesizes the findings accurately without overstepping the scope or citation evidence.",
+          "claims": [
+            {
+              "block": "7.3",
+              "claim": "The results indicate that even a minor decrease in the gap distance significantly increases the transmission probability, supporting the use of this phenomenon in advanced microscopy and semiconductor device design",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The methodology section correctly defines the 1D barrier model and performs consistent illustrative calculations.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "This constant determines the rate at which the wave function amplitude decreases within the classically forbidden region",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The chapter helps to learn the characteristic properties of solutions to this equation. It shows the differences between the predictions of quantum mechanics and classical physics."
+            }
+          ],
+          "findings": []
+        },
+        "s6.2": {
+          "verdict": "pass",
+          "assessment": "The benefits section provides a clear explanation of STM sensitivity and correctly identifies model limitations.",
+          "claims": [
+            {
+              "block": "6.3",
+              "claim": "Sensitivity analysis reveals that the exponential nature of the transmission coefficient T = exp(-2\u03baL) causes the tunneling current to fluctuate by orders of magnitude with sub-angstrom changes in distance.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Challenges are addressed and mitigated with appropriate technical strategies.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "This case study identifies significant challenges in the 1D model, such as the Hartman Effect, which suggests that tunneling time becomes independent of barrier thickness for thick barriers, potentially violating relativistic causality.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.0",
+              "claim": "To mitigate these theoretical gaps, engineers utilize the Wentzel-Kramers-Brillouin (WKB) approximation to account for non-rectangular barrier shapes.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.1",
+              "claim": "Thermal Noise | Liquid helium cryogenic cooling",
+              "basis": "proposed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Applications of Schr\u00f6dinger Equation: Potential (Quantum) Wells",
+          "authors": [],
+          "year": 2017,
+          "doi": "10.1201/9781315364384-8",
+          "url": "https://doi.org/10.1201/9781315364384-8",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": The wave nature of particles plays an important role in their physical properties that, for example, particles confined into a small bounded area can have only particular discrete energies. This chapter explains how to solve the time-independent Schrodinger equation. It considers four cases of a one-dimensional motion of particles confined in potentials rapidly changing with x : infinite potential quantum well; a potential step; square-well potential; and tunneling through a potential barrier. The chapter helps to learn the characteristic properties of solutions to this equation. It shows the differences between the predictions of quantum mechanics and classical physics. Quantum tunneling is important in the understanding of a number of physical phenomena such as thermonuclear reactions and conduction in metals and semiconductors.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "df4962b93c9114a9460eaf54296631a21116faa6ffda59306b37c012a3696930",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b13-tunnelling-original.docx",
+    "sha256": "04f45e9f09af09f4fbb1a96dd58fc59590dfca6f64138eab1661ce623c4e0a5f",
+    "bookmarks": 9,
+    "links": 1
+  }
+}

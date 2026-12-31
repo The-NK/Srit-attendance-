@@ -1,0 +1,9 @@
+MISSING [(Decimal('36.25'), 'm'), (Decimal('55'), 'm')]
+[Principles and Mathematical Analysis (part 1 of 1)] [(Decimal('36.25'), 'm'), (Decimal('55'), 'm')] :: ["p", "Inputs include catchment roof area A equal to 36.25 m squared, annual rainfall depth P equal to 1.918 m, and runoff coefficient C equal to 0.85 [1]. Annual water demand D is established at 55 m cubed."]
+
+MISSING [(Decimal('2.9549'), 'm'), (Decimal('4.0984'), 'm'), (Decimal('36.25'), 'm'), (Decimal('55'), 'm'), (Decimal('59.098'), 'm')]
+[Operation and Analysis (part 1 of 1)] [(Decimal('2.9549'), 'm'), (Decimal('4.0984'), 'm'), (Decimal('36.25'), 'm'), (Decimal('55'), 'm'), (Decimal('59.098'), 'm')] :: ["p", "Illustrative calculations utilize a roof catchment area of 36.25 m squared, an annual rainfall depth of 1.918 m, and a runoff coefficient of 0.85 [1]. The computed annual harvestable volume is 59.098 m cubed, yielding a net annual surplus of 4.0984 m cubed against a 55 m cubed demand. Estimated storage requirement is 2.9549 m cubed."]
+
+MISSING [(Decimal('55'), 'm^2')]
+[abstract] [(Decimal('55'), 'm^2')] :: ["p", "To demonstrate the analytical procedure, a worked evaluation is executed using representative baseline parameters, including an illustrative roof catchment area of 36.25 m², an illustrative annual rainfall depth of 1.918 m, an illustrative constant runoff coefficient of 0.85, and an illustrative annual water demand of 55 m². The illustrative calculations yield an annual harvestable volume of 59.098 m³, a net annual surplus of 4.0984 m³, and an estimated baseline storage requirement of 2.9549 m³."]
+

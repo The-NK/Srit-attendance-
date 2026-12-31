@@ -1,0 +1,1316 @@
+{
+  "b16-overfitting-modern": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 93.9,
+      "3": 95.6,
+      "4": 95.2,
+      "5": 92.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 30.46,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.92,
+        "band_coverage_pct": 73.54,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 95.59,
+        "band_coverage_pct": 85.68,
+        "largest_internal_gap_pt": 23.4
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 95.21,
+        "band_coverage_pct": 72.7,
+        "largest_internal_gap_pt": 23.4
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.63,
+        "band_coverage_pct": 67.38,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 41.35,
+        "largest_internal_gap_pt": 165.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.1
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 3 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: laws."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.1,
+          "status": "assessed",
+          "findings": [
+            "7 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.37,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 93.92,
+        "ordinary_body_avg_span_pct": 94.91,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.5",
+              "page": 5,
+              "section": "8. Challenges & Solutions",
+              "block": "4.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "For example, LOOCV can reach a sensitivity of 0.893 for SVM models on balanced data, though it often results in higher variance [3]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Section appropriately summarizes model performance findings.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The evaluation of model performance across datasets in agricultural yield prediction indicates that complex machine learning algorithms do not consistently outperform simpler baseline models [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study evaluates the generalisation performance of seven machine-learning algorithms\u2014Linear Regression, Ridge Regression, Lasso Regression, K-Nearest Neighbours (KNN), Decision Tree, Random Forest and Gradient Boosting\u2014against a mean-prediction baseline... Corrected t-tests found no statistically significant differences between Random Forest and the baseline, KNN or Gradient Boosting."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Section correctly reports validation results and benchmark comparisons.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "The practical benefit of rigorous validation is the identification of models that fail to generalize.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "In agricultural yield prediction, negative R-squared values (R\u00b2 = -0.3011) in holdout tests revealed that complex models may perform worse than a horizontal mean line baseline [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "An 80:20 holdout evaluation of Random Forest produced an MAE of 0.9057, an RMSE of 1.3106 and an R\u00b2 of -0.3011."
+            },
+            {
+              "block": "4.3",
+              "claim": "In a separate analysis of football player market value prediction, Gradient Boosting was identified as an effective model based on its RMSE and R-squared metrics [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2 indicating high accuracy."
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "Section discusses challenges and solutions using cited research correctly.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "Research indicates that LOOCV can achieve a sensitivity of 0.893 for SVM models on balanced data, though it often results in higher variance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Sensitivity for SVM reached 0.893 with LOOCV and balanced accuracy for Bagging increased to 0.895."
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "Conclusion reflects the document's findings and cited data accurately.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "The risk of overfitting in limited datasets, such as one with 99 observations, necessitates the use of robust validation frameworks like repeated k-folds and leakage-safe pipelines [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study evaluates the generalisation performance of seven machine-learning algorithms... using an audited dataset of 99 complete observations"
+            },
+            {
+              "block": "4.8",
+              "claim": "The choice of technique should be adapted to the specific constraints of the dataset and computational budget, acknowledging that methods like repeated k-folds and LOOCV provide different trade-offs regarding precision and processing requirements [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This analysis underscores that while k-folds and repeated k-folds are generally efficient, LOOCV and balanced approaches offer enhanced accuracy for specific models but require greater computational resources."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background correctly describes validation partitioning and includes a functional Python implementation of a K-fold splitter.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "In k-fold cross-validation, each fold acts as a test set while k-1 folds serve as training [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study compares Repeated k-folds Cross Validation, k-folds Cross Validation, and Leave-One-Out Cross Validation (LOOCV)"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "This section correctly identifies the algorithm choices relevant to the domains described in the cited abstracts.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "In agricultural yield prediction using nitrogen and rainfall predictors, Random Forest is favored for ensemble robustness [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Among the machine-learning models, Random Forest achieved the lowest errors"
+            },
+            {
+              "block": "2.4",
+              "claim": "In football player market analysis, Gradient Boosting models are superior, minimizing RMSE and maximizing R-squared [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "This section accurately identifies the statistical method used to evaluate model significance relative to a baseline in the cited study.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This case study utilizes the Nadeau-Bengio corrected resampled t-test to assess whether the differences in Mean Absolute Error (MAE) between high-capacity models like Random Forest and simple mean-prediction baselines are statistically significant [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds, complemented by Nadeau-Bengio corrected resampled t-tests"
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "The section correctly highlights the computational trade-offs involved in various validation methods.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "For instance, Support Vector Machine (SVM) processing might conclude in 21.480 seconds, whereas the repeated k-fold evaluation for Random Forest can exceed 1986.570 seconds [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "k-folds being the most efficient with SVM taking 21.480 seconds and Repeated k-folds showing higher computational demands where RF took approximately 1986.570 seconds"
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "This section provides an accurate and justified illustrative calculation for standard error metrics.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Inputs include the raw predictor variables, such as temperature and rainfall, while the outputs consist of the cross-validated error metrics [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "seven soil and environmental predictors: nitrogen, phosphorus, potassium, temperature, humidity, pH and rainfall."
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear introduction, defines core concepts like leakage-safe pipelines and model benchmarking, and appropriately cites relevant studies.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "By applying preprocessing steps independently within each cross-validation fold, analysts ensure that the validation set remains a true proxy for out-of-sample data [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds, complemented by Nadeau-Bengio corrected resampled t-tests and permutation feature importance."
+            },
+            {
+              "block": "1.1",
+              "claim": "This approach is essential in fields such as football player market value prediction, where complex interactions between player health and historical performance require models that generalize effectively to future seasons [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The research aims to provide team managers with a relatively accurate model to predict player\u2019s market value."
+            },
+            {
+              "block": "1.2",
+              "claim": "As observed in agricultural yield forecasting, even advanced algorithms like Random Forest may fail to demonstrate statistically significant improvements over a baseline mean when the dataset size is limited [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Corrected t-tests found no statistically significant differences between Random Forest and the baseline, KNN or Gradient Boosting."
+            },
+            {
+              "block": "1.2",
+              "claim": "This ensures that the selection of a model is based on its ability to handle underlying data distributions rather than its capacity for memorization [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The choice of cross-validation technique should thus be tailored to the dataset characteristics and computational constraints to ensure optimal model evaluation."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cross Validation of Machine Learning Models for Paddy Yield Prediction",
+          "authors": [
+            "Rao",
+            "Bhat",
+            "Yamagar"
+          ],
+          "year": 2026,
+          "doi": "10.9734/acri/2026/v26i102200",
+          "url": "https://doi.org/10.9734/acri/2026/v26i102200",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Crop-yield regression models support precision agricultural decision-making and regional food-security assessment. This study evaluates the generalisation performance of seven machine-learning algorithms\u2014Linear Regression, Ridge Regression, Lasso Regression, K-Nearest Neighbours (KNN), Decision Tree, Random Forest and Gradient Boosting\u2014against a mean-prediction baseline using an audited dataset of 99 complete observations with seven soil and environmental predictors: nitrogen, phosphorus, potassium, temperature, humidity, pH and rainfall. A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds, complemented by Nadeau-Bengio corrected resampled t-tests and permutation feature importance. The mean-prediction baseline attained the lowest overall prediction errors (MAE 0.8121 \u00b1 0.1439, RMSE 1.0317 \u00b1 0.2082, R\u00b2 -0.0800 \u00b1 0.0941). Among the machine-learning models, Random Forest achieved the lowest errors, with an MAE of 0.8172 \u00b1 0.1241 and an RMSE of 1.0556 \u00b1 0.1785, followed by KNN and Gradient Boosting. Linear, Ridge and Lasso regression showed slightly higher errors, whereas Decision Tree yielded the highest error. Corrected t-tests found no statistically significant differences between Random Forest and the baseline, KNN or Gradient Boosting. An 80:20 holdout evaluation of Random Forest produced an MAE of 0.9057, an RMSE of 1.3106 and an R\u00b2 of -0.3011. Cross-validated permutation importance identified temperature as the most influential predictor, followed by rainfall. Overall, the findings highlight the essential role of mean baselines and leakage-safe validation in evaluating agricultural predictive models.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Football Player Value Prediction: Comparing Machine Learning Models with Cross-Validation",
+          "authors": [
+            "Kong"
+          ],
+          "year": 2025,
+          "doi": "10.54097/5bsf6020",
+          "url": "https://doi.org/10.54097/5bsf6020",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The project mainly focuses on the evaluation of different models used in order to predict the current value of football players based on a dataset from Kaggle. Three models-random forest, gradient boosting, and ridge regression-are being examined using key indicators such as R-squared (R2), root mean square error (RMSE), and mean absolute percentage error (MAPE). A cross-validation process is applied to ensure the robustness of the model evaluations. Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2 indicating high accuracy. A young, robust, and healthy player who has had a high market value in the past or present is more likely to have a high current value. The research aims to provide team managers with a relatively accurate model to predict player\u2019s market value. At the same time, this study can help players understand which factors impact the most in terms of current value, encouraging them to improve themselves in certain areas.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Comparative Analysis of Cross-Validation Techniques: LOOCV, K-folds Cross-Validation, and Repeated K-folds Cross-Validation in Machine Learning Models",
+          "authors": [
+            "Lumumba",
+            "Kiprotich",
+            "Mpaine",
+            "Makena",
+            "Kavita"
+          ],
+          "year": 2024,
+          "doi": "10.11648/j.ajtas.20241305.13",
+          "url": "https://doi.org/10.11648/j.ajtas.20241305.13",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Effective model evaluation is crucial for robust machine learning, and cross-validation techniques play a significant role. This study compares Repeated k-folds Cross Validation, k-folds Cross Validation, and Leave-One-Out Cross Validation (LOOCV) on imbalanced and balanced datasets across four models: Support Vector Machine (SVM), K-Nearest Neighbors (K-NN), Random Forest (RF), and Bagging, both with and without parameter tuning. On imbalanced data without parameter tuning, Repeated k-folds cross-validation demonstrated strong performance for SVM with a sensitivity of 0.541 and balanced accuracy of 0.764. K-folds Cross Validation showed a higher sensitivity of 0.784 for RF and a balanced accuracy of 0.884. In contrast, LOOCV achieved notable sensitivity for RF and Bagging at 0.787 and 0.784, respectively, but at the cost of lower precision and higher variance, as detailed in Table 1. When parameter tuning was applied to balanced data, the performance metrics improved. Sensitivity for SVM reached 0.893 with LOOCV and balanced accuracy for Bagging increased to 0.895. Stratified k-folds provided enhanced precision and F1-Score for SVM and RF. Notably, processing times varied significantly, with k-folds being the most efficient with SVM taking 21.480 seconds and Repeated k-folds showing higher computational demands where RF took approximately 1986.570 seconds in model processing, as shown in Table 4. This analysis underscores that while k-folds and repeated k-folds are generally efficient, LOOCV and balanced approaches offer enhanced accuracy for specific models but require greater computational resources. The choice of cross-validation technique should thus be tailored to the dataset characteristics and computational constraints to ensure optimal model evaluation.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "970d43e2f4683249eabb4ff1cab1291387ea503a77b02ba90a110e3f32d5d62e",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b16-overfitting-modern.docx",
+    "sha256": "90f59f81a4cd6fe4958d751f1d3fe389e15a4a7bd24b0176fd5e7e285fe22f65",
+    "bookmarks": 6,
+    "links": 3
+  },
+  "b16-overfitting-classic": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 93.2,
+      "3": 96.8,
+      "4": 94.5,
+      "5": 92.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.22,
+        "band_coverage_pct": 71.64,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 96.78,
+        "band_coverage_pct": 83.59,
+        "largest_internal_gap_pt": 34.6
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 94.49,
+        "band_coverage_pct": 70.82,
+        "largest_internal_gap_pt": 34.6
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.96,
+        "band_coverage_pct": 65.59,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 40.15,
+        "largest_internal_gap_pt": 181.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.1
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 3 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: laws."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.1,
+          "status": "assessed",
+          "findings": [
+            "7 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.37,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 93.22,
+        "ordinary_body_avg_span_pct": 94.83,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.5",
+              "page": 5,
+              "section": "8. Challenges & Solutions",
+              "block": "4.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "For example, LOOCV can reach a sensitivity of 0.893 for SVM models on balanced data, though it often results in higher variance [3]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Section appropriately summarizes model performance findings.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The evaluation of model performance across datasets in agricultural yield prediction indicates that complex machine learning algorithms do not consistently outperform simpler baseline models [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study evaluates the generalisation performance of seven machine-learning algorithms\u2014Linear Regression, Ridge Regression, Lasso Regression, K-Nearest Neighbours (KNN), Decision Tree, Random Forest and Gradient Boosting\u2014against a mean-prediction baseline... Corrected t-tests found no statistically significant differences between Random Forest and the baseline, KNN or Gradient Boosting."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Section correctly reports validation results and benchmark comparisons.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "The practical benefit of rigorous validation is the identification of models that fail to generalize.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "In agricultural yield prediction, negative R-squared values (R\u00b2 = -0.3011) in holdout tests revealed that complex models may perform worse than a horizontal mean line baseline [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "An 80:20 holdout evaluation of Random Forest produced an MAE of 0.9057, an RMSE of 1.3106 and an R\u00b2 of -0.3011."
+            },
+            {
+              "block": "4.3",
+              "claim": "In a separate analysis of football player market value prediction, Gradient Boosting was identified as an effective model based on its RMSE and R-squared metrics [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2 indicating high accuracy."
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "Section discusses challenges and solutions using cited research correctly.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "Research indicates that LOOCV can achieve a sensitivity of 0.893 for SVM models on balanced data, though it often results in higher variance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Sensitivity for SVM reached 0.893 with LOOCV and balanced accuracy for Bagging increased to 0.895."
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "Conclusion reflects the document's findings and cited data accurately.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "The risk of overfitting in limited datasets, such as one with 99 observations, necessitates the use of robust validation frameworks like repeated k-folds and leakage-safe pipelines [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study evaluates the generalisation performance of seven machine-learning algorithms... using an audited dataset of 99 complete observations"
+            },
+            {
+              "block": "4.8",
+              "claim": "The choice of technique should be adapted to the specific constraints of the dataset and computational budget, acknowledging that methods like repeated k-folds and LOOCV provide different trade-offs regarding precision and processing requirements [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This analysis underscores that while k-folds and repeated k-folds are generally efficient, LOOCV and balanced approaches offer enhanced accuracy for specific models but require greater computational resources."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background correctly describes validation partitioning and includes a functional Python implementation of a K-fold splitter.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "In k-fold cross-validation, each fold acts as a test set while k-1 folds serve as training [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study compares Repeated k-folds Cross Validation, k-folds Cross Validation, and Leave-One-Out Cross Validation (LOOCV)"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "This section correctly identifies the algorithm choices relevant to the domains described in the cited abstracts.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "In agricultural yield prediction using nitrogen and rainfall predictors, Random Forest is favored for ensemble robustness [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Among the machine-learning models, Random Forest achieved the lowest errors"
+            },
+            {
+              "block": "2.4",
+              "claim": "In football player market analysis, Gradient Boosting models are superior, minimizing RMSE and maximizing R-squared [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "This section accurately identifies the statistical method used to evaluate model significance relative to a baseline in the cited study.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This case study utilizes the Nadeau-Bengio corrected resampled t-test to assess whether the differences in Mean Absolute Error (MAE) between high-capacity models like Random Forest and simple mean-prediction baselines are statistically significant [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds, complemented by Nadeau-Bengio corrected resampled t-tests"
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "The section correctly highlights the computational trade-offs involved in various validation methods.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "For instance, Support Vector Machine (SVM) processing might conclude in 21.480 seconds, whereas the repeated k-fold evaluation for Random Forest can exceed 1986.570 seconds [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "k-folds being the most efficient with SVM taking 21.480 seconds and Repeated k-folds showing higher computational demands where RF took approximately 1986.570 seconds"
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "This section provides an accurate and justified illustrative calculation for standard error metrics.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Inputs include the raw predictor variables, such as temperature and rainfall, while the outputs consist of the cross-validated error metrics [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "seven soil and environmental predictors: nitrogen, phosphorus, potassium, temperature, humidity, pH and rainfall."
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear introduction, defines core concepts like leakage-safe pipelines and model benchmarking, and appropriately cites relevant studies.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "By applying preprocessing steps independently within each cross-validation fold, analysts ensure that the validation set remains a true proxy for out-of-sample data [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds, complemented by Nadeau-Bengio corrected resampled t-tests and permutation feature importance."
+            },
+            {
+              "block": "1.1",
+              "claim": "This approach is essential in fields such as football player market value prediction, where complex interactions between player health and historical performance require models that generalize effectively to future seasons [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The research aims to provide team managers with a relatively accurate model to predict player\u2019s market value."
+            },
+            {
+              "block": "1.2",
+              "claim": "As observed in agricultural yield forecasting, even advanced algorithms like Random Forest may fail to demonstrate statistically significant improvements over a baseline mean when the dataset size is limited [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Corrected t-tests found no statistically significant differences between Random Forest and the baseline, KNN or Gradient Boosting."
+            },
+            {
+              "block": "1.2",
+              "claim": "This ensures that the selection of a model is based on its ability to handle underlying data distributions rather than its capacity for memorization [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The choice of cross-validation technique should thus be tailored to the dataset characteristics and computational constraints to ensure optimal model evaluation."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cross Validation of Machine Learning Models for Paddy Yield Prediction",
+          "authors": [
+            "Rao",
+            "Bhat",
+            "Yamagar"
+          ],
+          "year": 2026,
+          "doi": "10.9734/acri/2026/v26i102200",
+          "url": "https://doi.org/10.9734/acri/2026/v26i102200",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Crop-yield regression models support precision agricultural decision-making and regional food-security assessment. This study evaluates the generalisation performance of seven machine-learning algorithms\u2014Linear Regression, Ridge Regression, Lasso Regression, K-Nearest Neighbours (KNN), Decision Tree, Random Forest and Gradient Boosting\u2014against a mean-prediction baseline using an audited dataset of 99 complete observations with seven soil and environmental predictors: nitrogen, phosphorus, potassium, temperature, humidity, pH and rainfall. A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds, complemented by Nadeau-Bengio corrected resampled t-tests and permutation feature importance. The mean-prediction baseline attained the lowest overall prediction errors (MAE 0.8121 \u00b1 0.1439, RMSE 1.0317 \u00b1 0.2082, R\u00b2 -0.0800 \u00b1 0.0941). Among the machine-learning models, Random Forest achieved the lowest errors, with an MAE of 0.8172 \u00b1 0.1241 and an RMSE of 1.0556 \u00b1 0.1785, followed by KNN and Gradient Boosting. Linear, Ridge and Lasso regression showed slightly higher errors, whereas Decision Tree yielded the highest error. Corrected t-tests found no statistically significant differences between Random Forest and the baseline, KNN or Gradient Boosting. An 80:20 holdout evaluation of Random Forest produced an MAE of 0.9057, an RMSE of 1.3106 and an R\u00b2 of -0.3011. Cross-validated permutation importance identified temperature as the most influential predictor, followed by rainfall. Overall, the findings highlight the essential role of mean baselines and leakage-safe validation in evaluating agricultural predictive models.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Football Player Value Prediction: Comparing Machine Learning Models with Cross-Validation",
+          "authors": [
+            "Kong"
+          ],
+          "year": 2025,
+          "doi": "10.54097/5bsf6020",
+          "url": "https://doi.org/10.54097/5bsf6020",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The project mainly focuses on the evaluation of different models used in order to predict the current value of football players based on a dataset from Kaggle. Three models-random forest, gradient boosting, and ridge regression-are being examined using key indicators such as R-squared (R2), root mean square error (RMSE), and mean absolute percentage error (MAPE). A cross-validation process is applied to ensure the robustness of the model evaluations. Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2 indicating high accuracy. A young, robust, and healthy player who has had a high market value in the past or present is more likely to have a high current value. The research aims to provide team managers with a relatively accurate model to predict player\u2019s market value. At the same time, this study can help players understand which factors impact the most in terms of current value, encouraging them to improve themselves in certain areas.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Comparative Analysis of Cross-Validation Techniques: LOOCV, K-folds Cross-Validation, and Repeated K-folds Cross-Validation in Machine Learning Models",
+          "authors": [
+            "Lumumba",
+            "Kiprotich",
+            "Mpaine",
+            "Makena",
+            "Kavita"
+          ],
+          "year": 2024,
+          "doi": "10.11648/j.ajtas.20241305.13",
+          "url": "https://doi.org/10.11648/j.ajtas.20241305.13",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Effective model evaluation is crucial for robust machine learning, and cross-validation techniques play a significant role. This study compares Repeated k-folds Cross Validation, k-folds Cross Validation, and Leave-One-Out Cross Validation (LOOCV) on imbalanced and balanced datasets across four models: Support Vector Machine (SVM), K-Nearest Neighbors (K-NN), Random Forest (RF), and Bagging, both with and without parameter tuning. On imbalanced data without parameter tuning, Repeated k-folds cross-validation demonstrated strong performance for SVM with a sensitivity of 0.541 and balanced accuracy of 0.764. K-folds Cross Validation showed a higher sensitivity of 0.784 for RF and a balanced accuracy of 0.884. In contrast, LOOCV achieved notable sensitivity for RF and Bagging at 0.787 and 0.784, respectively, but at the cost of lower precision and higher variance, as detailed in Table 1. When parameter tuning was applied to balanced data, the performance metrics improved. Sensitivity for SVM reached 0.893 with LOOCV and balanced accuracy for Bagging increased to 0.895. Stratified k-folds provided enhanced precision and F1-Score for SVM and RF. Notably, processing times varied significantly, with k-folds being the most efficient with SVM taking 21.480 seconds and Repeated k-folds showing higher computational demands where RF took approximately 1986.570 seconds in model processing, as shown in Table 4. This analysis underscores that while k-folds and repeated k-folds are generally efficient, LOOCV and balanced approaches offer enhanced accuracy for specific models but require greater computational resources. The choice of cross-validation technique should thus be tailored to the dataset characteristics and computational constraints to ensure optimal model evaluation.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "970d43e2f4683249eabb4ff1cab1291387ea503a77b02ba90a110e3f32d5d62e",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b16-overfitting-classic.docx",
+    "sha256": "576972ad5a3f9462c55dba7ba6cf48cb6a38535b28eed1780438c43e193914a1",
+    "bookmarks": 6,
+    "links": 3
+  },
+  "b16-overfitting-original": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 94.2,
+      "3": 98.3,
+      "4": 97.2,
+      "5": 90.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.23,
+        "band_coverage_pct": 72.47,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 98.3,
+        "band_coverage_pct": 85.78,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 97.23,
+        "band_coverage_pct": 74.25,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.62,
+        "band_coverage_pct": 65.45,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 40.04,
+        "largest_internal_gap_pt": 197.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 9.1
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "5 calculations or worked formulas were recomputed; 3 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: laws."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.1,
+          "status": "assessed",
+          "findings": [
+            "7 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.37,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 94.23,
+        "ordinary_body_avg_span_pct": 96.59,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.5",
+              "page": 5,
+              "section": "8. Challenges & Solutions",
+              "block": "4.6",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "For example, LOOCV can reach a sensitivity of 0.893 for SVM models on balanced data, though it often results in higher variance [3]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Section appropriately summarizes model performance findings.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "The evaluation of model performance across datasets in agricultural yield prediction indicates that complex machine learning algorithms do not consistently outperform simpler baseline models [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study evaluates the generalisation performance of seven machine-learning algorithms\u2014Linear Regression, Ridge Regression, Lasso Regression, K-Nearest Neighbours (KNN), Decision Tree, Random Forest and Gradient Boosting\u2014against a mean-prediction baseline... Corrected t-tests found no statistically significant differences between Random Forest and the baseline, KNN or Gradient Boosting."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "Section correctly reports validation results and benchmark comparisons.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "The practical benefit of rigorous validation is the identification of models that fail to generalize.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "4.3",
+              "claim": "In agricultural yield prediction, negative R-squared values (R\u00b2 = -0.3011) in holdout tests revealed that complex models may perform worse than a horizontal mean line baseline [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "An 80:20 holdout evaluation of Random Forest produced an MAE of 0.9057, an RMSE of 1.3106 and an R\u00b2 of -0.3011."
+            },
+            {
+              "block": "4.3",
+              "claim": "In a separate analysis of football player market value prediction, Gradient Boosting was identified as an effective model based on its RMSE and R-squared metrics [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2 indicating high accuracy."
+            }
+          ],
+          "findings": []
+        },
+        "s4.5": {
+          "verdict": "pass",
+          "assessment": "Section discusses challenges and solutions using cited research correctly.",
+          "claims": [
+            {
+              "block": "4.6",
+              "claim": "Research indicates that LOOCV can achieve a sensitivity of 0.893 for SVM models on balanced data, though it often results in higher variance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Sensitivity for SVM reached 0.893 with LOOCV and balanced accuracy for Bagging increased to 0.895."
+            }
+          ],
+          "findings": []
+        },
+        "s4.7": {
+          "verdict": "pass",
+          "assessment": "Conclusion reflects the document's findings and cited data accurately.",
+          "claims": [
+            {
+              "block": "4.8",
+              "claim": "The risk of overfitting in limited datasets, such as one with 99 observations, necessitates the use of robust validation frameworks like repeated k-folds and leakage-safe pipelines [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "This study evaluates the generalisation performance of seven machine-learning algorithms... using an audited dataset of 99 complete observations"
+            },
+            {
+              "block": "4.8",
+              "claim": "The choice of technique should be adapted to the specific constraints of the dataset and computational budget, acknowledging that methods like repeated k-folds and LOOCV provide different trade-offs regarding precision and processing requirements [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This analysis underscores that while k-folds and repeated k-folds are generally efficient, LOOCV and balanced approaches offer enhanced accuracy for specific models but require greater computational resources."
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The background correctly describes validation partitioning and includes a functional Python implementation of a K-fold splitter.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "In k-fold cross-validation, each fold acts as a test set while k-1 folds serve as training [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study compares Repeated k-folds Cross Validation, k-folds Cross Validation, and Leave-One-Out Cross Validation (LOOCV)"
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "This section correctly identifies the algorithm choices relevant to the domains described in the cited abstracts.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "In agricultural yield prediction using nitrogen and rainfall predictors, Random Forest is favored for ensemble robustness [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Among the machine-learning models, Random Forest achieved the lowest errors"
+            },
+            {
+              "block": "2.4",
+              "claim": "In football player market analysis, Gradient Boosting models are superior, minimizing RMSE and maximizing R-squared [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2"
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "This section accurately identifies the statistical method used to evaluate model significance relative to a baseline in the cited study.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "This case study utilizes the Nadeau-Bengio corrected resampled t-test to assess whether the differences in Mean Absolute Error (MAE) between high-capacity models like Random Forest and simple mean-prediction baselines are statistically significant [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds, complemented by Nadeau-Bengio corrected resampled t-tests"
+            }
+          ],
+          "findings": []
+        },
+        "s3.1": {
+          "verdict": "pass",
+          "assessment": "The section correctly highlights the computational trade-offs involved in various validation methods.",
+          "claims": [
+            {
+              "block": "3.2",
+              "claim": "For instance, Support Vector Machine (SVM) processing might conclude in 21.480 seconds, whereas the repeated k-fold evaluation for Random Forest can exceed 1986.570 seconds [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "k-folds being the most efficient with SVM taking 21.480 seconds and Repeated k-folds showing higher computational demands where RF took approximately 1986.570 seconds"
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "This section provides an accurate and justified illustrative calculation for standard error metrics.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Inputs include the raw predictor variables, such as temperature and rainfall, while the outputs consist of the cross-validated error metrics [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "seven soil and environmental predictors: nitrogen, phosphorus, potassium, temperature, humidity, pH and rainfall."
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "This section provides a clear introduction, defines core concepts like leakage-safe pipelines and model benchmarking, and appropriately cites relevant studies.",
+          "claims": [
+            {
+              "block": "1.1",
+              "claim": "By applying preprocessing steps independently within each cross-validation fold, analysts ensure that the validation set remains a true proxy for out-of-sample data [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds, complemented by Nadeau-Bengio corrected resampled t-tests and permutation feature importance."
+            },
+            {
+              "block": "1.1",
+              "claim": "This approach is essential in fields such as football player market value prediction, where complex interactions between player health and historical performance require models that generalize effectively to future seasons [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The research aims to provide team managers with a relatively accurate model to predict player\u2019s market value."
+            },
+            {
+              "block": "1.2",
+              "claim": "As observed in agricultural yield forecasting, even advanced algorithms like Random Forest may fail to demonstrate statistically significant improvements over a baseline mean when the dataset size is limited [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Corrected t-tests found no statistically significant differences between Random Forest and the baseline, KNN or Gradient Boosting."
+            },
+            {
+              "block": "1.2",
+              "claim": "This ensures that the selection of a model is based on its ability to handle underlying data distributions rather than its capacity for memorization [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The choice of cross-validation technique should thus be tailored to the dataset characteristics and computational constraints to ensure optimal model evaluation."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cross Validation of Machine Learning Models for Paddy Yield Prediction",
+          "authors": [
+            "Rao",
+            "Bhat",
+            "Yamagar"
+          ],
+          "year": 2026,
+          "doi": "10.9734/acri/2026/v26i102200",
+          "url": "https://doi.org/10.9734/acri/2026/v26i102200",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Crop-yield regression models support precision agricultural decision-making and regional food-security assessment. This study evaluates the generalisation performance of seven machine-learning algorithms\u2014Linear Regression, Ridge Regression, Lasso Regression, K-Nearest Neighbours (KNN), Decision Tree, Random Forest and Gradient Boosting\u2014against a mean-prediction baseline using an audited dataset of 99 complete observations with seven soil and environmental predictors: nitrogen, phosphorus, potassium, temperature, humidity, pH and rainfall. A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds, complemented by Nadeau-Bengio corrected resampled t-tests and permutation feature importance. The mean-prediction baseline attained the lowest overall prediction errors (MAE 0.8121 \u00b1 0.1439, RMSE 1.0317 \u00b1 0.2082, R\u00b2 -0.0800 \u00b1 0.0941). Among the machine-learning models, Random Forest achieved the lowest errors, with an MAE of 0.8172 \u00b1 0.1241 and an RMSE of 1.0556 \u00b1 0.1785, followed by KNN and Gradient Boosting. Linear, Ridge and Lasso regression showed slightly higher errors, whereas Decision Tree yielded the highest error. Corrected t-tests found no statistically significant differences between Random Forest and the baseline, KNN or Gradient Boosting. An 80:20 holdout evaluation of Random Forest produced an MAE of 0.9057, an RMSE of 1.3106 and an R\u00b2 of -0.3011. Cross-validated permutation importance identified temperature as the most influential predictor, followed by rainfall. Overall, the findings highlight the essential role of mean baselines and leakage-safe validation in evaluating agricultural predictive models.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Football Player Value Prediction: Comparing Machine Learning Models with Cross-Validation",
+          "authors": [
+            "Kong"
+          ],
+          "year": 2025,
+          "doi": "10.54097/5bsf6020",
+          "url": "https://doi.org/10.54097/5bsf6020",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The project mainly focuses on the evaluation of different models used in order to predict the current value of football players based on a dataset from Kaggle. Three models-random forest, gradient boosting, and ridge regression-are being examined using key indicators such as R-squared (R2), root mean square error (RMSE), and mean absolute percentage error (MAPE). A cross-validation process is applied to ensure the robustness of the model evaluations. Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2 indicating high accuracy. A young, robust, and healthy player who has had a high market value in the past or present is more likely to have a high current value. The research aims to provide team managers with a relatively accurate model to predict player\u2019s market value. At the same time, this study can help players understand which factors impact the most in terms of current value, encouraging them to improve themselves in certain areas.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Comparative Analysis of Cross-Validation Techniques: LOOCV, K-folds Cross-Validation, and Repeated K-folds Cross-Validation in Machine Learning Models",
+          "authors": [
+            "Lumumba",
+            "Kiprotich",
+            "Mpaine",
+            "Makena",
+            "Kavita"
+          ],
+          "year": 2024,
+          "doi": "10.11648/j.ajtas.20241305.13",
+          "url": "https://doi.org/10.11648/j.ajtas.20241305.13",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Effective model evaluation is crucial for robust machine learning, and cross-validation techniques play a significant role. This study compares Repeated k-folds Cross Validation, k-folds Cross Validation, and Leave-One-Out Cross Validation (LOOCV) on imbalanced and balanced datasets across four models: Support Vector Machine (SVM), K-Nearest Neighbors (K-NN), Random Forest (RF), and Bagging, both with and without parameter tuning. On imbalanced data without parameter tuning, Repeated k-folds cross-validation demonstrated strong performance for SVM with a sensitivity of 0.541 and balanced accuracy of 0.764. K-folds Cross Validation showed a higher sensitivity of 0.784 for RF and a balanced accuracy of 0.884. In contrast, LOOCV achieved notable sensitivity for RF and Bagging at 0.787 and 0.784, respectively, but at the cost of lower precision and higher variance, as detailed in Table 1. When parameter tuning was applied to balanced data, the performance metrics improved. Sensitivity for SVM reached 0.893 with LOOCV and balanced accuracy for Bagging increased to 0.895. Stratified k-folds provided enhanced precision and F1-Score for SVM and RF. Notably, processing times varied significantly, with k-folds being the most efficient with SVM taking 21.480 seconds and Repeated k-folds showing higher computational demands where RF took approximately 1986.570 seconds in model processing, as shown in Table 4. This analysis underscores that while k-folds and repeated k-folds are generally efficient, LOOCV and balanced approaches offer enhanced accuracy for specific models but require greater computational resources. The choice of cross-validation technique should thus be tailored to the dataset characteristics and computational constraints to ensure optimal model evaluation.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "970d43e2f4683249eabb4ff1cab1291387ea503a77b02ba90a110e3f32d5d62e",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b16-overfitting-original.docx",
+    "sha256": "dcd05e61c46f7428d7c3ef38406492cdf2f78ed8c62233f492f6068d91d760bc",
+    "bookmarks": 6,
+    "links": 3
+  }
+}

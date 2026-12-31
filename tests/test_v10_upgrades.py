@@ -417,7 +417,10 @@ class TestV10Upgrades(unittest.TestCase):
                 f"Expected presentationDate warning, got: {sem_json['qa']['warnings']}",
             )
             self.assertIn("scorecard", sem_json["qa"])
-            self.assertEqual(sem_json["qa"]["scorecard"]["average"], 10.0)
+            card = sem_json["qa"]["scorecard"]
+            self.assertEqual(len(card["scores"]), 7)
+            self.assertLess(card["average"], 10.0)
+            self.assertIsNone(card["academicPass"])
 
             topic = "Fault-Tolerant Finite State Protocol for Microgrid Inverter Control"
             did_ai = _create_and_fill(

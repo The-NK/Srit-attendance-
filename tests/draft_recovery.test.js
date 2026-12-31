@@ -2,12 +2,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const source = require('fs').readFileSync('static/tools/assignments.js', 'utf8');
-const saveCode = source.slice(source.indexOf('  let saves ='), source.indexOf('  async function createFreshDraft'));
+const saveCode = source.slice(source.indexOf('  const savedDrafts ='), source.indexOf('  async function createFreshDraft'));
 function setup(status = 404, consent = true, files = []) {
   const calls = [];
   const draft = {topicInput:'Induction motors', pdfStyle:'original', academicYear:'2026-2027'};
   const ctx = {
-    URL, window:{location:{href:'https://example.org/?draft=old'}},
+    renderOp:null, URL, window:{location:{href:'https://example.org/?draft=old'}},
     currentBundle:{id:'old', reportType:'seminar', draft:{...draft}, files},
     clearTimeout(){}, saveTimer:null, setSavePill(){}, invalidatePreview(){}, renderPhotosList(){},
     confirm:()=>consent, ACTIVE_DRAFT_KEY:'id',

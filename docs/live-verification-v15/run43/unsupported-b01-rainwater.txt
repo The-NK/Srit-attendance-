@@ -1,0 +1,14 @@
+MISSING [(Decimal('5'), '%')]
+[Principles and Mathematical Analysis (part 1 of 1)] [(Decimal('5'), '%')] :: ["p", "Valid models must satisfy the positive yield constraint (V > 0). Additionally, the system must account for capture efficiency losses [2]. Consistency checks ensure that the calculated storage requirement S reflects at least 5% of the total annual harvest to manage short-term supply fluctuations safely."]
+
+MISSING [(Decimal('5'), '%'), (Decimal('10'), '%')]
+[Operation and Analysis (part 1 of 1)] [(Decimal('5'), '%')] :: ["p", "Given an annual demand D of 55 m³, the net annual surplus N is 59.098 - 55 = 4.098 m³. The estimated storage requirement S, calculated as 5% of the total harvest (59.098 × 0.05), is determined to be 2.955 m³. These calculations confirm the feasibility of the system for this specific application [1]."]
+[Operation and Analysis (part 1 of 1)] [(Decimal('10'), '%')] :: ["p", "The system is highly sensitive to the runoff coefficient and catchment area; a 10% decrease in roof efficiency would reduce the yield below the 55 m³ demand threshold, turning the surplus into a deficit. This sensitivity necessitates accurate roof material assessment to ensure long-term reliability [1, 3]."]
+
+MISSING [(Decimal('5'), '%')]
+[Operation and Analysis (part 1 of 1)] [(Decimal('5'), '%')] :: ["p", "The net annual surplus N is derived as 4.0984 m³ (N = 59.0984 - 55). Furthermore, an illustrative storage requirement S is estimated at 2.9549 m³, based on 5% of the total harvestable volume. These results suggest that the system is theoretically capable of meeting the school's annual requirements with a small buffer, provided that the timing of rainfall and consumption aligns with the storage capacity."]
+
+MISSING [(Decimal('5'), '%'), (Decimal('10'), '%')]
+[Operation and Analysis] [(Decimal('5'), '%')] :: ["p", "Given an annual demand D of 55 m³, the net annual surplus N is 59.098 - 55 = 4.098 m³. The estimated storage requirement S, calculated as 5% of the total harvest (59.098 × 0.05), is determined to be 2.955 m³. These calculations confirm the feasibility of the system for this specific application [1]."]
+[Operation and Analysis] [(Decimal('10'), '%')] :: ["p", "The system is highly sensitive to the runoff coefficient and catchment area; a 10% decrease in roof efficiency would reduce the yield below the 55 m³ demand threshold, turning the surplus into a deficit. This sensitivity necessitates accurate roof material assessment to ensure long-term reliability [1, 3]."]
+

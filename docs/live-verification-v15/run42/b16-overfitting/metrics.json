@@ -1,0 +1,1196 @@
+{
+  "b16-overfitting-modern": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 92.2,
+      "3": 94.6,
+      "4": 96.1,
+      "5": 93.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 30.46,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.21,
+        "band_coverage_pct": 71.73,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 94.62,
+        "band_coverage_pct": 83.01,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 96.09,
+        "band_coverage_pct": 74.93,
+        "largest_internal_gap_pt": 23.3
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 93.25,
+        "band_coverage_pct": 69.26,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 41.35,
+        "largest_internal_gap_pt": 165.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.0,
+        "research_and_references": 8.8
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 4 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "The discussion contains few explanations of causes, contrasts or consequences."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.8,
+          "status": "assessed",
+          "findings": [
+            "3 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.11,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 92.21,
+        "ordinary_body_avg_span_pct": 94.31,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.5",
+              "page": 4,
+              "section": "6. Methodology",
+              "block": "3.7",
+              "category": "repeated calculation",
+              "severity": "major",
+              "message": "This paragraph repeats calculations already presented in the verified analysis (biasapprox, cvvar). Replace them with interpretation that answers this section's heading.",
+              "evidence": "Mathematical derivations quantify the approximate generalization bias term as biasapprox = sigma2 / m = 0.01875 based on an error variance sigma2 = 1.5. Furthermore, the estimated variance of cross-validation error is modeled as cvvar = sigma2 / v + biasapprox = 0.09375, capturing sampling variability and finite-sample bias."
+            },
+            {
+              "sectionId": "s3.5",
+              "page": 4,
+              "section": "6. Methodology",
+              "block": "3.6",
+              "category": "technical error",
+              "severity": "major",
+              "message": "It is the training parameters that must not influence the validation set, not the other way around; data leakage occurs when validation data influences training.",
+              "evidence": "This guarantees validation distribution parameters never influence training."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction provides a clear overview of overfitting and cross-validation.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Overfitting remains a central obstacle in machine learning, occurring when a model captures random noise and specific fluctuations within a training dataset rather than the underlying statistical distribution.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background properly cites source [3] and provides valid implementation code.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Research underscores that the choice of cross-validation technique, such as k-fold or Leave-One-Out Cross-Validation (LOOCV), significantly impacts both predictive accuracy and computational efficiency [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Effective model evaluation is crucial for robust machine learning, and cross-validation techniques play a significant role. This study compares Repeated k-folds Cross Validation, k-folds Cross Validation, and Leave-One-Out Cross Validation (LOOCV) on imbalanced and balanced datasets across four models..."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Case study overview correctly references agricultural valuation and leakage-safe pipelines.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "For instance, leakage-safe pipelines with fold-specific scaling have been used to evaluate Random Forest and Gradient Boosting models, ensuring that data preprocessing steps do not inadvertently share information across validation folds [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds"
+            },
+            {
+              "block": "2.4",
+              "claim": "For instance, leakage-safe pipelines with fold-specific scaling have been used to evaluate Random Forest and Gradient Boosting models, ensuring that data preprocessing steps do not inadvertently share information across validation folds [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Three models-random forest, gradient boosting, and ridge regression-are being examined using key indicators such as R-squared (R2), root mean square error (RMSE), and mean absolute percentage error (MAPE). A cross-validation process is applied to ensure the robustness of the model evaluations."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives are clearly stated, focusing on preventing overfitting.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary goal is preventing overfitting by ensuring hyperparameter selection and performance estimation operate on mutually exclusive data subsets.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.2": {
+          "verdict": "pass",
+          "assessment": "Scope properly defines sample size boundaries and edge cases.",
+          "claims": [
+            {
+              "block": "3.3",
+              "claim": "For an illustrative sample size n = 100 divided into k = 5 folds, the training set per fold is m = 80 and the validation fold is v = 20.",
+              "basis": "illustrative",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "The methodology is clearly outlined with valid calculations and appropriate foundational assumptions.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "The methodological framework integrates k-fold cross-validation with leakage-safe preprocessing pipelines, ensuring fold-specific standard scaling parameters are computed strictly from training subsets and applied independently to validation folds [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds"
+            },
+            {
+              "block": "3.8",
+              "claim": "Illustrative assumptions only. Independent and identically distributed samples; quadratic loss function; k folds of equal size.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Results accurately summarize findings from the cited literature on model validation.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Comparative evaluations indicate that gradient boosting models achieve superior predictive accuracy, yielding lower root mean square error and higher R-squared values on complex datasets [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2 indicating high accuracy."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The benefits of out-of-sample testing and cross-validation are clearly articulated.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Performance benefits stem directly from rigorous out-of-sample testing, which unmasks models that overfit training distributions.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "Challenges of computational overhead and variance trade-offs are correctly identified and supported.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "Executing exhaustive resampling techniques introduces substantial computational overhead, as evidenced by processing times scaling dramatically with repeated fold configurations [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Notably, processing times varied significantly, with k-folds being the most efficient with SVM taking 21.480 seconds and Repeated k-folds showing higher computational demands where RF took approximately 1986.570 seconds in model processing"
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "The conclusion appropriately summarizes the case study objectives and practical limitations.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "This case study confirms that k-fold cross-validation and leakage-safe preprocessing pipelines successfully mitigate overfitting by delivering unbiased out-of-sample error estimates.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cross Validation of Machine Learning Models for Paddy Yield Prediction",
+          "authors": [
+            "Rao",
+            "Bhat",
+            "Yamagar"
+          ],
+          "year": 2026,
+          "doi": "10.9734/acri/2026/v26i102200",
+          "url": "https://doi.org/10.9734/acri/2026/v26i102200",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Crop-yield regression models support precision agricultural decision-making and regional food-security assessment. This study evaluates the generalisation performance of seven machine-learning algorithms\u2014Linear Regression, Ridge Regression, Lasso Regression, K-Nearest Neighbours (KNN), Decision Tree, Random Forest and Gradient Boosting\u2014against a mean-prediction baseline using an audited dataset of 99 complete observations with seven soil and environmental predictors: nitrogen, phosphorus, potassium, temperature, humidity, pH and rainfall. A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds, complemented by Nadeau-Bengio corrected resampled t-tests and permutation feature importance. The mean-prediction baseline attained the lowest overall prediction errors (MAE 0.8121 \u00b1 0.1439, RMSE 1.0317 \u00b1 0.2082, R\u00b2 -0.0800 \u00b1 0.0941). Among the machine-learning models, Random Forest achieved the lowest errors, with an MAE of 0.8172 \u00b1 0.1241 and an RMSE of 1.0556 \u00b1 0.1785, followed by KNN and Gradient Boosting. Linear, Ridge and Lasso regression showed slightly higher errors, whereas Decision Tree yielded the highest error. Corrected t-tests found no statistically significant differences between Random Forest and the baseline, KNN or Gradient Boosting. An 80:20 holdout evaluation of Random Forest produced an MAE of 0.9057, an RMSE of 1.3106 and an R\u00b2 of -0.3011. Cross-validated permutation importance identified temperature as the most influential predictor, followed by rainfall. Overall, the findings highlight the essential role of mean baselines and leakage-safe validation in evaluating agricultural predictive models.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Football Player Value Prediction: Comparing Machine Learning Models with Cross-Validation",
+          "authors": [
+            "Kong"
+          ],
+          "year": 2025,
+          "doi": "10.54097/5bsf6020",
+          "url": "https://doi.org/10.54097/5bsf6020",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The project mainly focuses on the evaluation of different models used in order to predict the current value of football players based on a dataset from Kaggle. Three models-random forest, gradient boosting, and ridge regression-are being examined using key indicators such as R-squared (R2), root mean square error (RMSE), and mean absolute percentage error (MAPE). A cross-validation process is applied to ensure the robustness of the model evaluations. Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2 indicating high accuracy. A young, robust, and healthy player who has had a high market value in the past or present is more likely to have a high current value. The research aims to provide team managers with a relatively accurate model to predict player\u2019s market value. At the same time, this study can help players understand which factors impact the most in terms of current value, encouraging them to improve themselves in certain areas.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Comparative Analysis of Cross-Validation Techniques: LOOCV, K-folds Cross-Validation, and Repeated K-folds Cross-Validation in Machine Learning Models",
+          "authors": [
+            "Lumumba",
+            "Kiprotich",
+            "Mpaine",
+            "Makena",
+            "Kavita"
+          ],
+          "year": 2024,
+          "doi": "10.11648/j.ajtas.20241305.13",
+          "url": "https://doi.org/10.11648/j.ajtas.20241305.13",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Effective model evaluation is crucial for robust machine learning, and cross-validation techniques play a significant role. This study compares Repeated k-folds Cross Validation, k-folds Cross Validation, and Leave-One-Out Cross Validation (LOOCV) on imbalanced and balanced datasets across four models: Support Vector Machine (SVM), K-Nearest Neighbors (K-NN), Random Forest (RF), and Bagging, both with and without parameter tuning. On imbalanced data without parameter tuning, Repeated k-folds cross-validation demonstrated strong performance for SVM with a sensitivity of 0.541 and balanced accuracy of 0.764. K-folds Cross Validation showed a higher sensitivity of 0.784 for RF and a balanced accuracy of 0.884. In contrast, LOOCV achieved notable sensitivity for RF and Bagging at 0.787 and 0.784, respectively, but at the cost of lower precision and higher variance, as detailed in Table 1. When parameter tuning was applied to balanced data, the performance metrics improved. Sensitivity for SVM reached 0.893 with LOOCV and balanced accuracy for Bagging increased to 0.895. Stratified k-folds provided enhanced precision and F1-Score for SVM and RF. Notably, processing times varied significantly, with k-folds being the most efficient with SVM taking 21.480 seconds and Repeated k-folds showing higher computational demands where RF took approximately 1986.570 seconds in model processing, as shown in Table 4. This analysis underscores that while k-folds and repeated k-folds are generally efficient, LOOCV and balanced approaches offer enhanced accuracy for specific models but require greater computational resources. The choice of cross-validation technique should thus be tailored to the dataset characteristics and computational constraints to ensure optimal model evaluation.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "431cf9339a8a3d676aee23e399873ebb8548a4605e02368f7f8b244f2a90fb02",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b16-overfitting-modern.docx",
+    "sha256": "7dd5443958151ab0299c97a26bbbbe604158fd8e31f669842e0879abe7c7ef3d",
+    "bookmarks": 6,
+    "links": 3
+  },
+  "b16-overfitting-classic": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 94.4,
+      "3": 93.9,
+      "4": 95.4,
+      "5": 92.6
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 94.42,
+        "band_coverage_pct": 69.86,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 93.92,
+        "band_coverage_pct": 80.96,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 95.36,
+        "band_coverage_pct": 73.01,
+        "largest_internal_gap_pt": 34.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.57,
+        "band_coverage_pct": 67.44,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 40.15,
+        "largest_internal_gap_pt": 181.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.0,
+        "research_and_references": 8.8
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 4 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "The discussion contains few explanations of causes, contrasts or consequences."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.8,
+          "status": "assessed",
+          "findings": [
+            "3 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.11,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 93.92,
+        "ordinary_body_avg_span_pct": 94.57,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.5",
+              "page": 4,
+              "section": "6. Methodology",
+              "block": "3.7",
+              "category": "repeated calculation",
+              "severity": "major",
+              "message": "This paragraph repeats calculations already presented in the verified analysis (biasapprox, cvvar). Replace them with interpretation that answers this section's heading.",
+              "evidence": "Mathematical derivations quantify the approximate generalization bias term as biasapprox = sigma2 / m = 0.01875 based on an error variance sigma2 = 1.5. Furthermore, the estimated variance of cross-validation error is modeled as cvvar = sigma2 / v + biasapprox = 0.09375, capturing sampling variability and finite-sample bias."
+            },
+            {
+              "sectionId": "s3.5",
+              "page": 4,
+              "section": "6. Methodology",
+              "block": "3.6",
+              "category": "technical error",
+              "severity": "major",
+              "message": "It is the training parameters that must not influence the validation set, not the other way around; data leakage occurs when validation data influences training.",
+              "evidence": "This guarantees validation distribution parameters never influence training."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction provides a clear overview of overfitting and cross-validation.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Overfitting remains a central obstacle in machine learning, occurring when a model captures random noise and specific fluctuations within a training dataset rather than the underlying statistical distribution.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background properly cites source [3] and provides valid implementation code.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Research underscores that the choice of cross-validation technique, such as k-fold or Leave-One-Out Cross-Validation (LOOCV), significantly impacts both predictive accuracy and computational efficiency [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Effective model evaluation is crucial for robust machine learning, and cross-validation techniques play a significant role. This study compares Repeated k-folds Cross Validation, k-folds Cross Validation, and Leave-One-Out Cross Validation (LOOCV) on imbalanced and balanced datasets across four models..."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Case study overview correctly references agricultural valuation and leakage-safe pipelines.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "For instance, leakage-safe pipelines with fold-specific scaling have been used to evaluate Random Forest and Gradient Boosting models, ensuring that data preprocessing steps do not inadvertently share information across validation folds [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds"
+            },
+            {
+              "block": "2.4",
+              "claim": "For instance, leakage-safe pipelines with fold-specific scaling have been used to evaluate Random Forest and Gradient Boosting models, ensuring that data preprocessing steps do not inadvertently share information across validation folds [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Three models-random forest, gradient boosting, and ridge regression-are being examined using key indicators such as R-squared (R2), root mean square error (RMSE), and mean absolute percentage error (MAPE). A cross-validation process is applied to ensure the robustness of the model evaluations."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives are clearly stated, focusing on preventing overfitting.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary goal is preventing overfitting by ensuring hyperparameter selection and performance estimation operate on mutually exclusive data subsets.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.2": {
+          "verdict": "pass",
+          "assessment": "Scope properly defines sample size boundaries and edge cases.",
+          "claims": [
+            {
+              "block": "3.3",
+              "claim": "For an illustrative sample size n = 100 divided into k = 5 folds, the training set per fold is m = 80 and the validation fold is v = 20.",
+              "basis": "illustrative",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "The methodology is clearly outlined with valid calculations and appropriate foundational assumptions.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "The methodological framework integrates k-fold cross-validation with leakage-safe preprocessing pipelines, ensuring fold-specific standard scaling parameters are computed strictly from training subsets and applied independently to validation folds [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds"
+            },
+            {
+              "block": "3.8",
+              "claim": "Illustrative assumptions only. Independent and identically distributed samples; quadratic loss function; k folds of equal size.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Results accurately summarize findings from the cited literature on model validation.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Comparative evaluations indicate that gradient boosting models achieve superior predictive accuracy, yielding lower root mean square error and higher R-squared values on complex datasets [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2 indicating high accuracy."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The benefits of out-of-sample testing and cross-validation are clearly articulated.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Performance benefits stem directly from rigorous out-of-sample testing, which unmasks models that overfit training distributions.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "Challenges of computational overhead and variance trade-offs are correctly identified and supported.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "Executing exhaustive resampling techniques introduces substantial computational overhead, as evidenced by processing times scaling dramatically with repeated fold configurations [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Notably, processing times varied significantly, with k-folds being the most efficient with SVM taking 21.480 seconds and Repeated k-folds showing higher computational demands where RF took approximately 1986.570 seconds in model processing"
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "The conclusion appropriately summarizes the case study objectives and practical limitations.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "This case study confirms that k-fold cross-validation and leakage-safe preprocessing pipelines successfully mitigate overfitting by delivering unbiased out-of-sample error estimates.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cross Validation of Machine Learning Models for Paddy Yield Prediction",
+          "authors": [
+            "Rao",
+            "Bhat",
+            "Yamagar"
+          ],
+          "year": 2026,
+          "doi": "10.9734/acri/2026/v26i102200",
+          "url": "https://doi.org/10.9734/acri/2026/v26i102200",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Crop-yield regression models support precision agricultural decision-making and regional food-security assessment. This study evaluates the generalisation performance of seven machine-learning algorithms\u2014Linear Regression, Ridge Regression, Lasso Regression, K-Nearest Neighbours (KNN), Decision Tree, Random Forest and Gradient Boosting\u2014against a mean-prediction baseline using an audited dataset of 99 complete observations with seven soil and environmental predictors: nitrogen, phosphorus, potassium, temperature, humidity, pH and rainfall. A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds, complemented by Nadeau-Bengio corrected resampled t-tests and permutation feature importance. The mean-prediction baseline attained the lowest overall prediction errors (MAE 0.8121 \u00b1 0.1439, RMSE 1.0317 \u00b1 0.2082, R\u00b2 -0.0800 \u00b1 0.0941). Among the machine-learning models, Random Forest achieved the lowest errors, with an MAE of 0.8172 \u00b1 0.1241 and an RMSE of 1.0556 \u00b1 0.1785, followed by KNN and Gradient Boosting. Linear, Ridge and Lasso regression showed slightly higher errors, whereas Decision Tree yielded the highest error. Corrected t-tests found no statistically significant differences between Random Forest and the baseline, KNN or Gradient Boosting. An 80:20 holdout evaluation of Random Forest produced an MAE of 0.9057, an RMSE of 1.3106 and an R\u00b2 of -0.3011. Cross-validated permutation importance identified temperature as the most influential predictor, followed by rainfall. Overall, the findings highlight the essential role of mean baselines and leakage-safe validation in evaluating agricultural predictive models.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Football Player Value Prediction: Comparing Machine Learning Models with Cross-Validation",
+          "authors": [
+            "Kong"
+          ],
+          "year": 2025,
+          "doi": "10.54097/5bsf6020",
+          "url": "https://doi.org/10.54097/5bsf6020",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The project mainly focuses on the evaluation of different models used in order to predict the current value of football players based on a dataset from Kaggle. Three models-random forest, gradient boosting, and ridge regression-are being examined using key indicators such as R-squared (R2), root mean square error (RMSE), and mean absolute percentage error (MAPE). A cross-validation process is applied to ensure the robustness of the model evaluations. Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2 indicating high accuracy. A young, robust, and healthy player who has had a high market value in the past or present is more likely to have a high current value. The research aims to provide team managers with a relatively accurate model to predict player\u2019s market value. At the same time, this study can help players understand which factors impact the most in terms of current value, encouraging them to improve themselves in certain areas.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Comparative Analysis of Cross-Validation Techniques: LOOCV, K-folds Cross-Validation, and Repeated K-folds Cross-Validation in Machine Learning Models",
+          "authors": [
+            "Lumumba",
+            "Kiprotich",
+            "Mpaine",
+            "Makena",
+            "Kavita"
+          ],
+          "year": 2024,
+          "doi": "10.11648/j.ajtas.20241305.13",
+          "url": "https://doi.org/10.11648/j.ajtas.20241305.13",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Effective model evaluation is crucial for robust machine learning, and cross-validation techniques play a significant role. This study compares Repeated k-folds Cross Validation, k-folds Cross Validation, and Leave-One-Out Cross Validation (LOOCV) on imbalanced and balanced datasets across four models: Support Vector Machine (SVM), K-Nearest Neighbors (K-NN), Random Forest (RF), and Bagging, both with and without parameter tuning. On imbalanced data without parameter tuning, Repeated k-folds cross-validation demonstrated strong performance for SVM with a sensitivity of 0.541 and balanced accuracy of 0.764. K-folds Cross Validation showed a higher sensitivity of 0.784 for RF and a balanced accuracy of 0.884. In contrast, LOOCV achieved notable sensitivity for RF and Bagging at 0.787 and 0.784, respectively, but at the cost of lower precision and higher variance, as detailed in Table 1. When parameter tuning was applied to balanced data, the performance metrics improved. Sensitivity for SVM reached 0.893 with LOOCV and balanced accuracy for Bagging increased to 0.895. Stratified k-folds provided enhanced precision and F1-Score for SVM and RF. Notably, processing times varied significantly, with k-folds being the most efficient with SVM taking 21.480 seconds and Repeated k-folds showing higher computational demands where RF took approximately 1986.570 seconds in model processing, as shown in Table 4. This analysis underscores that while k-folds and repeated k-folds are generally efficient, LOOCV and balanced approaches offer enhanced accuracy for specific models but require greater computational resources. The choice of cross-validation technique should thus be tailored to the dataset characteristics and computational constraints to ensure optimal model evaluation.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "431cf9339a8a3d676aee23e399873ebb8548a4605e02368f7f8b244f2a90fb02",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b16-overfitting-classic.docx",
+    "sha256": "31ad2f88fa6b2165bc48bc64da051dc8e3c197f58938f1fa59b22d5a4bff3c2e",
+    "bookmarks": 6,
+    "links": 3
+  },
+  "b16-overfitting-original": {
+    "ok": true,
+    "pages": 6,
+    "warnings": [],
+    "fill": {
+      "2": 90.7,
+      "3": 92.6,
+      "4": 94.0,
+      "5": 91.2
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 90.66,
+        "band_coverage_pct": 67.53,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.58,
+        "band_coverage_pct": 80.82,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 94.02,
+        "band_coverage_pct": 72.88,
+        "largest_internal_gap_pt": 25.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.23,
+        "band_coverage_pct": 67.3,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 6,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 40.04,
+        "largest_internal_gap_pt": 197.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 8.0,
+        "research_and_references": 8.8
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 3 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "8 calculations or worked formulas were recomputed; 4 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.0,
+          "status": "assessed",
+          "findings": [
+            "The discussion contains few explanations of causes, contrasts or consequences."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.8,
+          "status": "assessed",
+          "findings": [
+            "3 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.11,
+      "metrics": {
+        "pages": 6,
+        "ordinary_body_min_span_pct": 90.66,
+        "ordinary_body_avg_span_pct": 92.42,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s3.5",
+              "page": 4,
+              "section": "6. Methodology",
+              "block": "3.7",
+              "category": "repeated calculation",
+              "severity": "major",
+              "message": "This paragraph repeats calculations already presented in the verified analysis (biasapprox, cvvar). Replace them with interpretation that answers this section's heading.",
+              "evidence": "Mathematical derivations quantify the approximate generalization bias term as biasapprox = sigma2 / m = 0.01875 based on an error variance sigma2 = 1.5. Furthermore, the estimated variance of cross-validation error is modeled as cvvar = sigma2 / v + biasapprox = 0.09375, capturing sampling variability and finite-sample bias."
+            },
+            {
+              "sectionId": "s3.5",
+              "page": 4,
+              "section": "6. Methodology",
+              "block": "3.6",
+              "category": "technical error",
+              "severity": "major",
+              "message": "It is the training parameters that must not influence the validation set, not the other way around; data leakage occurs when validation data influences training.",
+              "evidence": "This guarantees validation distribution parameters never influence training."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction provides a clear overview of overfitting and cross-validation.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Overfitting remains a central obstacle in machine learning, occurring when a model captures random noise and specific fluctuations within a training dataset rather than the underlying statistical distribution.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background properly cites source [3] and provides valid implementation code.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "Research underscores that the choice of cross-validation technique, such as k-fold or Leave-One-Out Cross-Validation (LOOCV), significantly impacts both predictive accuracy and computational efficiency [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Effective model evaluation is crucial for robust machine learning, and cross-validation techniques play a significant role. This study compares Repeated k-folds Cross Validation, k-folds Cross Validation, and Leave-One-Out Cross Validation (LOOCV) on imbalanced and balanced datasets across four models..."
+            }
+          ],
+          "findings": []
+        },
+        "s2.3": {
+          "verdict": "pass",
+          "assessment": "Case study overview correctly references agricultural valuation and leakage-safe pipelines.",
+          "claims": [
+            {
+              "block": "2.4",
+              "claim": "For instance, leakage-safe pipelines with fold-specific scaling have been used to evaluate Random Forest and Gradient Boosting models, ensuring that data preprocessing steps do not inadvertently share information across validation folds [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds"
+            },
+            {
+              "block": "2.4",
+              "claim": "For instance, leakage-safe pipelines with fold-specific scaling have been used to evaluate Random Forest and Gradient Boosting models, ensuring that data preprocessing steps do not inadvertently share information across validation folds [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Three models-random forest, gradient boosting, and ridge regression-are being examined using key indicators such as R-squared (R2), root mean square error (RMSE), and mean absolute percentage error (MAPE). A cross-validation process is applied to ensure the robustness of the model evaluations."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Objectives are clearly stated, focusing on preventing overfitting.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "The primary goal is preventing overfitting by ensuring hyperparameter selection and performance estimation operate on mutually exclusive data subsets.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.2": {
+          "verdict": "pass",
+          "assessment": "Scope properly defines sample size boundaries and edge cases.",
+          "claims": [
+            {
+              "block": "3.3",
+              "claim": "For an illustrative sample size n = 100 divided into k = 5 folds, the training set per fold is m = 80 and the validation fold is v = 20.",
+              "basis": "illustrative",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.5": {
+          "verdict": "pass",
+          "assessment": "The methodology is clearly outlined with valid calculations and appropriate foundational assumptions.",
+          "claims": [
+            {
+              "block": "3.6",
+              "claim": "The methodological framework integrates k-fold cross-validation with leakage-safe preprocessing pipelines, ensuring fold-specific standard scaling parameters are computed strictly from training subsets and applied independently to validation folds [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds"
+            },
+            {
+              "block": "3.8",
+              "claim": "Illustrative assumptions only. Independent and identically distributed samples; quadratic loss function; k folds of equal size.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Results accurately summarize findings from the cited literature on model validation.",
+          "claims": [
+            {
+              "block": "4.1",
+              "claim": "Comparative evaluations indicate that gradient boosting models achieve superior predictive accuracy, yielding lower root mean square error and higher R-squared values on complex datasets [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2 indicating high accuracy."
+            }
+          ],
+          "findings": []
+        },
+        "s4.2": {
+          "verdict": "pass",
+          "assessment": "The benefits of out-of-sample testing and cross-validation are clearly articulated.",
+          "claims": [
+            {
+              "block": "4.3",
+              "claim": "Performance benefits stem directly from rigorous out-of-sample testing, which unmasks models that overfit training distributions.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s4.6": {
+          "verdict": "pass",
+          "assessment": "Challenges of computational overhead and variance trade-offs are correctly identified and supported.",
+          "claims": [
+            {
+              "block": "4.7",
+              "claim": "Executing exhaustive resampling techniques introduces substantial computational overhead, as evidenced by processing times scaling dramatically with repeated fold configurations [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Notably, processing times varied significantly, with k-folds being the most efficient with SVM taking 21.480 seconds and Repeated k-folds showing higher computational demands where RF took approximately 1986.570 seconds in model processing"
+            }
+          ],
+          "findings": []
+        },
+        "s4.10": {
+          "verdict": "pass",
+          "assessment": "The conclusion appropriately summarizes the case study objectives and practical limitations.",
+          "claims": [
+            {
+              "block": "4.11",
+              "claim": "This case study confirms that k-fold cross-validation and leakage-safe preprocessing pipelines successfully mitigate overfitting by delivering unbiased out-of-sample error estimates.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Cross Validation of Machine Learning Models for Paddy Yield Prediction",
+          "authors": [
+            "Rao",
+            "Bhat",
+            "Yamagar"
+          ],
+          "year": 2026,
+          "doi": "10.9734/acri/2026/v26i102200",
+          "url": "https://doi.org/10.9734/acri/2026/v26i102200",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Crop-yield regression models support precision agricultural decision-making and regional food-security assessment. This study evaluates the generalisation performance of seven machine-learning algorithms\u2014Linear Regression, Ridge Regression, Lasso Regression, K-Nearest Neighbours (KNN), Decision Tree, Random Forest and Gradient Boosting\u2014against a mean-prediction baseline using an audited dataset of 99 complete observations with seven soil and environmental predictors: nitrogen, phosphorus, potassium, temperature, humidity, pH and rainfall. A leakage-safe pipeline incorporating fold-specific standard scaling was rigorously evaluated using repeated 5-fold cross-validation across 25 validation folds, complemented by Nadeau-Bengio corrected resampled t-tests and permutation feature importance. The mean-prediction baseline attained the lowest overall prediction errors (MAE 0.8121 \u00b1 0.1439, RMSE 1.0317 \u00b1 0.2082, R\u00b2 -0.0800 \u00b1 0.0941). Among the machine-learning models, Random Forest achieved the lowest errors, with an MAE of 0.8172 \u00b1 0.1241 and an RMSE of 1.0556 \u00b1 0.1785, followed by KNN and Gradient Boosting. Linear, Ridge and Lasso regression showed slightly higher errors, whereas Decision Tree yielded the highest error. Corrected t-tests found no statistically significant differences between Random Forest and the baseline, KNN or Gradient Boosting. An 80:20 holdout evaluation of Random Forest produced an MAE of 0.9057, an RMSE of 1.3106 and an R\u00b2 of -0.3011. Cross-validated permutation importance identified temperature as the most influential predictor, followed by rainfall. Overall, the findings highlight the essential role of mean baselines and leakage-safe validation in evaluating agricultural predictive models.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Football Player Value Prediction: Comparing Machine Learning Models with Cross-Validation",
+          "authors": [
+            "Kong"
+          ],
+          "year": 2025,
+          "doi": "10.54097/5bsf6020",
+          "url": "https://doi.org/10.54097/5bsf6020",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "The project mainly focuses on the evaluation of different models used in order to predict the current value of football players based on a dataset from Kaggle. Three models-random forest, gradient boosting, and ridge regression-are being examined using key indicators such as R-squared (R2), root mean square error (RMSE), and mean absolute percentage error (MAPE). A cross-validation process is applied to ensure the robustness of the model evaluations. Among these models, the gradient boosting model is the most suitable since it provides the lowest RMSE and the highest R2 indicating high accuracy. A young, robust, and healthy player who has had a high market value in the past or present is more likely to have a high current value. The research aims to provide team managers with a relatively accurate model to predict player\u2019s market value. At the same time, this study can help players understand which factors impact the most in terms of current value, encouraging them to improve themselves in certain areas.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Comparative Analysis of Cross-Validation Techniques: LOOCV, K-folds Cross-Validation, and Repeated K-folds Cross-Validation in Machine Learning Models",
+          "authors": [
+            "Lumumba",
+            "Kiprotich",
+            "Mpaine",
+            "Makena",
+            "Kavita"
+          ],
+          "year": 2024,
+          "doi": "10.11648/j.ajtas.20241305.13",
+          "url": "https://doi.org/10.11648/j.ajtas.20241305.13",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Effective model evaluation is crucial for robust machine learning, and cross-validation techniques play a significant role. This study compares Repeated k-folds Cross Validation, k-folds Cross Validation, and Leave-One-Out Cross Validation (LOOCV) on imbalanced and balanced datasets across four models: Support Vector Machine (SVM), K-Nearest Neighbors (K-NN), Random Forest (RF), and Bagging, both with and without parameter tuning. On imbalanced data without parameter tuning, Repeated k-folds cross-validation demonstrated strong performance for SVM with a sensitivity of 0.541 and balanced accuracy of 0.764. K-folds Cross Validation showed a higher sensitivity of 0.784 for RF and a balanced accuracy of 0.884. In contrast, LOOCV achieved notable sensitivity for RF and Bagging at 0.787 and 0.784, respectively, but at the cost of lower precision and higher variance, as detailed in Table 1. When parameter tuning was applied to balanced data, the performance metrics improved. Sensitivity for SVM reached 0.893 with LOOCV and balanced accuracy for Bagging increased to 0.895. Stratified k-folds provided enhanced precision and F1-Score for SVM and RF. Notably, processing times varied significantly, with k-folds being the most efficient with SVM taking 21.480 seconds and Repeated k-folds showing higher computational demands where RF took approximately 1986.570 seconds in model processing, as shown in Table 4. This analysis underscores that while k-folds and repeated k-folds are generally efficient, LOOCV and balanced approaches offer enhanced accuracy for specific models but require greater computational resources. The choice of cross-validation technique should thus be tailored to the dataset characteristics and computational constraints to ensure optimal model evaluation.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "431cf9339a8a3d676aee23e399873ebb8548a4605e02368f7f8b244f2a90fb02",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b16-overfitting-original.docx",
+    "sha256": "106301d66836408a31ed2955a0028380c64e7aa13b4a63dd356cfb869a6a0964",
+    "bookmarks": 6,
+    "links": 3
+  }
+}

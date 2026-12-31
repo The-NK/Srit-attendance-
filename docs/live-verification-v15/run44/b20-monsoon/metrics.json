@@ -1,0 +1,2129 @@
+{
+  "b20-monsoon-modern": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 92.7,
+      "3": 91.4,
+      "4": 88.0,
+      "5": 88.0,
+      "6": 91.9,
+      "7": 91.8,
+      "8": 90.7
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 32.13,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.69,
+        "band_coverage_pct": 75.49,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.42,
+        "band_coverage_pct": 65.91,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 87.96,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 87.96,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.93,
+        "band_coverage_pct": 56.55,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 91.77,
+        "band_coverage_pct": 56.55,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 90.7,
+        "band_coverage_pct": 60.17,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 3.06,
+        "band_coverage_pct": 3.06,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 38.19,
+        "largest_internal_gap_pt": 252.5
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.8,
+        "research_and_references": 9.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.8,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: cases."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.2,
+          "status": "assessed",
+          "findings": [
+            "10 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.25,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 87.96,
+        "ordinary_body_avg_span_pct": 90.62,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.0",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This passage reuses the named example from Objectives (bay of bengal, indian ocean). Use a different documented example or develop a distinct analysis that answers this section's heading.",
+              "evidence": "This seasonal transition period is marked by complex interactions between regional land surfaces and the surrounding maritime influences of the Indian Ocean and the Bay of Bengal."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This passage reuses the named example from Objectives (bay of bengal, indian ocean). Use a different documented example or develop a distinct analysis that answers this section's heading.",
+              "evidence": "During these active phases, anomalous low-level wind convergence patterns channel moisture directly from the equatorial western Indian Ocean and the Bay of Bengal toward the continental landmass, establishing a robust supply of precipitable water [1]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.2",
+              "category": "technical error",
+              "severity": "major",
+              "message": "El Nino is traditionally negatively correlated with Indian monsoon rainfall, typically causing deficits rather than enhancement.",
+              "evidence": "positive coupling between El Nino episodes and regional precipitation"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "intra-seasonal variability exhibits significant northward propagation of cloud zones on a 20 to 40 day time scale"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "Incorrect claim",
+              "severity": "major",
+              "message": "Source [1] identifies the moisture source as the southeast Indian Ocean and the Bay of Bengal, not the western Indian Ocean.",
+              "evidence": "channel moisture directly from the equatorial western Indian Ocean and the Bay of Bengal"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "Repeated idea",
+              "severity": "minor",
+              "message": "Repeated emphasis on moisture convergence as a primary mechanism which was already stated in the previous paragraph.",
+              "evidence": "The convergence of moisture is the primary mechanism that supports increased soil moisture"
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This passage reuses the named example from Objectives (bay of bengal, indian ocean). Use a different documented example or develop a distinct analysis that answers this section's heading.",
+              "evidence": "During these active phases, anomalous low-level wind convergence patterns channel moisture directly from the southeast Indian Ocean and the Bay of Bengal toward the continental landmass, establishing a robust supply of precipitable water [1]."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source 2 explicitly states that negative NEMR is only 'weakly associated' with La Nina. The report overstates this relationship as a significant coincidence.",
+              "evidence": "negative configurations and certain La Nina events coincide with deficient rainfall"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "incorrect fact",
+              "severity": "major",
+              "message": "Source 2 states that evaporation (E) dominates during the OND months, contradicting the claim that there are local evaporative deficits to compensate for.",
+              "evidence": "This dynamic moisture transport compensates for local evaporative deficits"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "misleading comparison",
+              "severity": "major",
+              "message": "Source 1 indicates that IOD activity was suppressed between 1920-1960; the report fails to clarify that decadal rainfall persistence is not solely driven by persistent IOD phases.",
+              "evidence": "underpins the above-normal rainfall epochs that persist over decadal timescales"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Correctly details the historical temporal scope and diurnal variations. Spatial boundaries and northward propagation are accurately supported by the citations.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "South peninsular India experiences a large portion of its annual rainfall during the October to December northeast monsoon season, which has historically received less academic focus than the summer monsoon [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the October through to December northeast monsoon season over south peninsular India has received less attention."
+            },
+            {
+              "block": "2.0",
+              "claim": "South peninsular India experiences a large portion of its annual rainfall during the October to December northeast monsoon season, which has historically received less academic focus than the summer monsoon [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "South peninsular India experiences a large portion of the annual rainfall during the northeast monsoon season (October to December)."
+            },
+            {
+              "block": "2.0",
+              "claim": "Spatial boundaries encompass south peninsular India and Sri Lanka, where atmospheric water balance is modulated by both local evaporation and regional moisture convergence from adjacent ocean sectors [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In this study we have investigated atmospheric water balance over South Peninsular India and Sri Lanka"
+            },
+            {
+              "block": "2.0",
+              "claim": "Furthermore, intra-seasonal variability exhibits significant northward propagation of the maximum cloud zone from south of the equator to the peninsula [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Analysis also shows significant northward propagation of the maximum cloud zone from south of equator to the south peninsula during the season."
+            },
+            {
+              "block": "2.0",
+              "claim": "Investigating this regime involves analyzing a coherent historical rainfall series spanning a 131-year period from 1871 to 2001 to capture long-term baseline patterns.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "focuses on the northeast monsoon rainfall (NEMR) variability using historical data for a 131 year period (1871\u20132001)"
+            },
+            {
+              "block": "2.0",
+              "claim": "This temporal scope enables researchers to identify alternate epochs of above-normal and below-normal precipitation that typically persist for a decade or two.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Interannual and decadal variabilities in NEMR reveal alternate epochs of above- and below-normal rainfall. The epochs tend to last for about a decade or two."
+            },
+            {
+              "block": "2.1",
+              "claim": "Flow of historical data and reanalysis in monsoon rainfall evaluation.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "This section accurately summarizes the seminar's scope, identifying the specific temporal range and datasets described in the provided sources.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report investigates the complex dynamics of monsoon variability and agricultural drought across south peninsular India, focusing specifically on the October through December northeast monsoon season.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "While meteorological research traditionally emphasizes the June through September southwest summer monsoon, the northeast monsoon provides a vital share of annual precipitation for the southern peninsula [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "South peninsular India experiences a large portion of the annual rainfall during the northeast monsoon season (October to December)."
+            },
+            {
+              "block": "1.0",
+              "claim": "While meteorological research traditionally emphasizes the June through September southwest summer monsoon, the northeast monsoon provides a vital share of annual precipitation for the southern peninsula [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Whereas the June through to September southwest summer monsoon season over the Indian subcontinent has been the main focus of research, the October through to December northeast monsoon season over south peninsular India has received less attention."
+            },
+            {
+              "block": "1.0",
+              "claim": "By synthesizing historical meteorological archives spanning a 131-year period from 1871 to 2001 alongside National Centers for Environmental Prediction and National Center for Atmospheric Research reanalysis products, the investigation evaluates multi-decadal rainfall epochs and associated oceanic drivers [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data"
+            },
+            {
+              "block": "1.0",
+              "claim": "The analytical framework examines computed moisture convergence, residual evaporation, and sea-surface temperature indices across the Indian Ocean basin to characterize atmospheric water balance during anomalous seasons.",
+              "basis": "scope",
+              "supported": true,
+              "reviewerBasis": "computed"
+            },
+            {
+              "block": "1.0",
+              "claim": "Furthermore, the report evaluates the performance and limitations of coupled climate models in simulating regional teleconnections and interannual variability.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "These findings provide academic researchers and regional policymakers with an interpretive foundation for addressing persistent water resource vulnerabilities and improving seasonal drought early warning systems.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objectives align with the research question and correctly reference the foundational metrics and datasets identified in the abstracts.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "Specifically, the analysis focuses on the development and examination of a long-term time series for NEMR, which serves as the foundational metric for identifying coherent rainfall epochs and diagnosing the hydrological stability of the region [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Based on the observed available rainfall data, a time series of NEMR over the coherent south peninsular India has been developed."
+            },
+            {
+              "block": "3.1",
+              "claim": "A critical component of this investigation is the rigorous quantification of the Indian Ocean dipole mode (IODM), characterized by anomalous sea-surface temperature patterns in the equatorial Indian Ocean [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Similarly, an index to quantify the Indian Ocean dipole mode (IODM), exhibiting warm (cool) waters over the equatorial western (southeastern) Indian Ocean, has been developed"
+            },
+            {
+              "block": "3.2",
+              "claim": "The integration of National Centers for Environmental Prediction (NCEP) reanalysis data with climate datasets allows for a structured evaluation of the hydrological cycle [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "investigated atmospheric water balance over South Peninsular India and Sri Lanka during the months October to December (OND) using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data"
+            },
+            {
+              "block": "3.2",
+              "claim": "By defining these parameters, the report provides a basis for evaluating the predictive limitations of current climate models, which often fail to capture the nuances of regional teleconnections [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the analysis of seasonal rainfall hindcasts for the period 1960\u20132005 produced by the state-of-the-art coupled climate models, ENSEMBLES, reveals that the coupled models have very poor skill in predicting the inter-annual variability of the NEMR."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The introduction correctly identifies the seasonal peak differences between land and ocean and the limitations of reanalysis data.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "While the June-through-September southwest monsoon typically dominates the hydrological cycle of the broader Indian subcontinent, the October-through-December (OND) northeast monsoon constitutes a vital source of annual precipitation for the southern tip of the peninsula [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the October through to December northeast monsoon season over south peninsular India has received less attention."
+            },
+            {
+              "block": "4.0",
+              "claim": "While the June-through-September southwest monsoon typically dominates the hydrological cycle of the broader Indian subcontinent, the October-through-December (OND) northeast monsoon constitutes a vital source of annual precipitation for the southern tip of the peninsula [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "South peninsular India experiences a large portion of the annual rainfall during the northeast monsoon season (October to December)."
+            },
+            {
+              "block": "4.1",
+              "claim": "Over the peninsula, rainfall activity typically intensifies during the late afternoon or evening, whereas oceanic regions exhibit a distinct early morning peak [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Over the land, rainfall peaks during the late afternoon/evening, while over the oceans an early morning peak is observed."
+            },
+            {
+              "block": "4.2",
+              "claim": "While current datasets provide a wide spatial and temporal scope, they often struggle with stationarity issues and the difficulty of accurately resolving sub-daily meteorological phenomena across complex coastal topography [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data"
+            },
+            {
+              "block": "4.2",
+              "claim": "While current datasets provide a wide spatial and temporal scope, they often struggle with stationarity issues and the difficulty of accurately resolving sub-daily meteorological phenomena across complex coastal topography [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "reveals that the coupled models have very poor skill in predicting the inter-annual variability of the NEMR."
+            },
+            {
+              "block": "4.0",
+              "claim": "This seasonal transition is defined by the reversal of low-level winds and a reconfiguration of regional thermal gradients, which together modulate the local hydrological cycle.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.1",
+              "claim": "Harmonic analysis of this hourly data indicates that the variance in rainfall amplitude is most pronounced over south peninsular India, underscoring the necessity of high-resolution temporal data when evaluating monsoon behavior, particularly for irrigation management.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The harmonic analysis of hourly data reveals that the amplitude and variance are the largest over south peninsular India."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the adverse impacts of negative dipole phases and highlights the documented shortcomings of climate models such as the ENSEMBLES framework.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "During negative dipole configurations, anomalous wind patterns diverge away from the south Indian domain, actively transporting moisture away from the peninsula and suppressing regional convective activity [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In contrast, the negative phase reveals winds diverging and transporting moisture away from the south Indian region."
+            },
+            {
+              "block": "6.0",
+              "claim": "This suppression is further compounded by the weak association between La Nina events and deficient northeast monsoon rainfall, which highlights an asymmetric response in the regional hydrological cycle where negative anomalies are less predictably linked to single oceanic drivers [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "negative NEMR is weakly associated only with La Nina over South Peninsular India and Sri Lanka."
+            },
+            {
+              "block": "6.0",
+              "claim": "Furthermore, contemporary coupled climate models\u2014such as those evaluated within the ENSEMBLES framework\u2014exhibit profound predictive failures when attempting to simulate interannual northeast monsoon variability, largely due to their inability to correctly capture the positive relationship between ENSO and regional rainfall [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis of seasonal rainfall hindcasts for the period 1960\u20132005 produced by the state\u2010of\u2010the\u2010art coupled climate models, ENSEMBLES, reveals that the coupled models have very poor skill in predicting the inter\u2010annual variability of the NEMR."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies the application of NCEP/NCAR and GPCP data for water balance calculations.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "By combining these datasets with Global Precipitation and Climatology Project (GPCP) observations, researchers can compute critical variables like moisture convergence and residual evaporation, enabling a deeper understanding of the regional atmospheric water balance during the October to December northeast monsoon season [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data and Global Precipitation and Climatology Project (GPCP) precipitation data."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately reflects source findings regarding model failures and the asymmetric relationship between rainfall and La Nina.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "However, their application remains constrained by a persistent inability to accurately reflect the nuanced teleconnections between regional northeast monsoon rainfall and oceanic drivers like ENSO and the Indian Ocean Dipole [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This is mainly due to the inability of the ENSEMBLES models to simulate the positive relationship between ENSO and the NEMR correctly."
+            },
+            {
+              "block": "7.3",
+              "claim": "Positive dipole phases significantly enhance moisture convergence, whereas negative configurations are associated with suppressed rainfall [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the NEMR and the IODM are directly related, suggesting that the positive (negative) phase enhances (suppresses) the northeast monsoon activity."
+            },
+            {
+              "block": "7.3",
+              "claim": "While El Nino coupled with a positive dipole often aligns with above-normal precipitation, negative rainfall anomalies show a weaker association with La Nina events [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It has been noted that the positive northeast monsoon rainfall (NEMR) is associated with El Nino coupled with IO dipole, but negative NEMR is weakly associated only with La Nina"
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section effectively synthesizes the positive influence of the IOD and moisture transport as supported by the primary source abstracts.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "These phases facilitate moisture transport from the equatorial western Indian Ocean toward the southern peninsula [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "During the positive phase, the anomalous flow pattern shows winds converging and suggesting moisture transport from the southeast Indian Ocean and the Bay of Bengal towards south peninsular India."
+            },
+            {
+              "block": "5.0",
+              "claim": "Diagnostic reanalysis indicates that although local evaporation remains the dominant factor during the October-December months, the interannual variations in rainfall are heavily influenced by the influx of moisture from the Indian Ocean sector [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Over the South Peninsular India and Sri Lanka, evaporation ( E ) dominates during the entire monsoon months (OND). However, the interannual variability of precipitation over the domain is not necessarily influenced by the same criteria"
+            },
+            {
+              "block": "5.0",
+              "claim": "Positive dipole phases are linked to increased moisture convergence and active rainfall decades, though this influence exhibits historical variability, including a period of suppressed dipole activity between 1920 and 1960 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the decadal variability in the IODM reveals a dominance of the negative phase during the earlier decades (1880\u20131920) and a positive phase during recent decades (1960\u20132000), with suppressed activity in between."
+            },
+            {
+              "block": "5.1",
+              "claim": "Evidence distinguishing these views often manifests in the residuals of the water balance, where convergence-dominated years align with positive dipole signals, whereas neutral years reveal localized variations driven by land-surface feedback mechanisms [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "There also exists a significant land\u2010atmospheric interaction over the region in modulating the hydrological cycle on a year\u2010to\u2010year basis."
+            },
+            {
+              "block": "5.2",
+              "claim": "Furthermore, the direct relationship between El Nino episodes and regional precipitation during specific epochs demonstrates that remote oceanic forcing can synergistically enhance monsoon accumulation when aligned with local dipole configurations [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The NEMR and the IODM are directly related, suggesting that the positive (negative) phase enhances (suppresses) the northeast monsoon activity."
+            },
+            {
+              "block": "5.2",
+              "claim": "Furthermore, the direct relationship between El Nino episodes and regional precipitation during specific epochs demonstrates that remote oceanic forcing can synergistically enhance monsoon accumulation when aligned with local dipole configurations [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The positive phases of ENSO and the Indian Ocean Dipole (IOD) are conducive for normal to above normal rainfall activity during the northeast monsoon."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Northeast monsoon rainfall variability over south peninsular India vis\u2010\u00e0\u2010vis the Indian Ocean dipole mode",
+          "authors": [
+            "Kripalani",
+            "Kumar"
+          ],
+          "year": 2004,
+          "doi": "10.1002/joc.1071",
+          "url": "https://doi.org/10.1002/joc.1071",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Whereas the June through to September southwest summer monsoon season over the Indian subcontinent has been the main focus of research, the October through to December northeast monsoon season over south peninsular India has received less attention. Hence, this study focuses on the northeast monsoon rainfall (NEMR) variability using historical data for a 131 year period (1871\u20132001) and its relationship with the neighbouring Indian Ocean sea\u2010surface temperature (SST). Based on the observed available rainfall data, a time series of NEMR over the coherent south peninsular India has been developed. Similarly, an index to quantify the Indian Ocean dipole mode (IODM), exhibiting warm (cool) waters over the equatorial western (southeastern) Indian Ocean, has been developed using GISST data for the same period. The dynamics of the NEMR\u2013IODM relationship are examined with the National Centers for Environmental Prediction\u2013National Center for Atmospheric Research reanalysis data. Interannual and decadal variabilities in NEMR reveal alternate epochs of above\u2010 and below\u2010normal rainfall. The epochs tend to last for about a decade or two. Rainfall epochs near the equatorial Indian Ocean tend to last for about a decade. No long\u2010term trends in NEMR are noted. On the other hand, the decadal variability in the IODM reveals a dominance of the negative phase during the earlier decades (1880\u20131920) and a positive phase during recent decades (1960\u20132000), with suppressed activity in between. Long\u2010term variability in the IODM clearly reveals an increasing trend, which could be related to greenhouse warming. Further, the NEMR variability is enhanced during the decades when the IODM exhibits its active phase, and is suppressed during the decades when the IODM is inactive. The NEMR and the IODM are directly related, suggesting that the positive (negative) phase enhances (suppresses) the northeast monsoon activity. During the positive phase, the anomalous flow pattern shows winds converging and suggesting moisture transport from the southeast Indian Ocean and the Bay of Bengal towards south peninsular India. In contrast, the negative phase reveals winds diverging and transporting moisture away from the south Indian region. The anomalous SST and circulation features associated with the positive IOD/excess rainfall and negative IOD/deficient rainfall are consistent and clearly bri",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Interannual variability of atmospheric water balance over South Peninsular India and Sri Lanka during northeast monsoon season",
+          "authors": [
+            "Prasanna",
+            "Yasunari"
+          ],
+          "year": 2008,
+          "doi": "10.1002/joc.1683",
+          "url": "https://doi.org/10.1002/joc.1683",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract In this study we have investigated atmospheric water balance over South Peninsular India and Sri Lanka during the months October to December (OND) using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data and Global Precipitation and Climatology Project (GPCP) precipitation data. The interannual signatures of OND precipitation, moisture convergence and evaporation over the South Peninsular India and Sri Lanka have been captured. The spatial and temporal characteristics of the hydrological cycle and the contribution of evaporation ( E ) and convergence ( C ) to precipitation ( P ) are discussed in detail. Over the South Peninsular India and Sri Lanka, evaporation ( E ) dominates during the entire monsoon months (OND). However, the interannual variability of precipitation over the domain is not necessarily influenced by the same criteria which influences the mean seasonal precipitation. The moisture from the Indian Ocean (IO) sector also modulates the precipitation over this region on a year\u2010to\u2010year basis. It has been noted that the positive northeast monsoon rainfall (NEMR) is associated with El Nino coupled with IO dipole, but negative NEMR is weakly associated only with La Nina over South Peninsular India and Sri Lanka. There also exists a significant land\u2010atmospheric interaction over the region in modulating the hydrological cycle on a year\u2010to\u2010year basis. Copyright \u00a9 2008 Royal Meteorological Society",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Northeast monsoon over India: variability and prediction",
+          "authors": [
+            "Rajeevan",
+            "Unnikrishnan",
+            "Bhate",
+            "Niranjan Kumar",
+            "Sreekala"
+          ],
+          "year": 2012,
+          "doi": "10.1002/met.1322",
+          "url": "https://doi.org/10.1002/met.1322",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract South peninsular India experiences a large portion of the annual rainfall during the northeast monsoon season (October to December). In this study, the facets of diurnal, intra\u2010seasonal and inter\u2010annual variability of the northeast monsoon rainfall (the NEMR) over India have been examined. The analysis of satellite derived hourly rainfall reveals that there are distinct features of diurnal variation over the land and oceans during the season. Over the land, rainfall peaks during the late afternoon/evening, while over the oceans an early morning peak is observed. The harmonic analysis of hourly data reveals that the amplitude and variance are the largest over south peninsular India. The NEMR also exhibits significant intra\u2010seasonal variability on a 20\u201340 day time scale. Analysis also shows significant northward propagation of the maximum cloud zone from south of equator to the south peninsula during the season. The NEMR exhibits large inter\u2010annual variability with the co\u2010efficient of variation (CV) of 25%. The positive phases of ENSO and the Indian Ocean Dipole (IOD) are conducive for normal to above normal rainfall activity during the northeast monsoon. There are multi\u2010decadal variations in the statistical relationship between ENSO and the NEMR. During the period 2001\u20132010 the statistical relationship between ENSO and the NEMR has significantly weakened. The analysis of seasonal rainfall hindcasts for the period 1960\u20132005 produced by the state\u2010of\u2010the\u2010art coupled climate models, ENSEMBLES, reveals that the coupled models have very poor skill in predicting the inter\u2010annual variability of the NEMR. This is mainly due to the inability of the ENSEMBLES models to simulate the positive relationship between ENSO and the NEMR correctly. Copyright \u00a9 2012 Royal Meteorological Society",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "c41469841b88ade173e71117ced61eeb46487ee592b51c73fc6a9c14514887b3",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b20-monsoon-modern.docx",
+    "sha256": "96882fb409be1cf1075afe741ed74fa37931c4dc86beabb7f1d0bc37e7a30d93",
+    "bookmarks": 10,
+    "links": 3
+  },
+  "b20-monsoon-classic": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 93.8,
+      "3": 90.8,
+      "4": 87.4,
+      "5": 87.4,
+      "6": 91.3,
+      "7": 91.1,
+      "8": 92.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 43.19,
+        "largest_internal_gap_pt": 172.2
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.8,
+        "band_coverage_pct": 75.34,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 90.76,
+        "band_coverage_pct": 64.14,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 87.36,
+        "band_coverage_pct": 48.36,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 87.36,
+        "band_coverage_pct": 48.36,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.27,
+        "band_coverage_pct": 54.93,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 91.12,
+        "band_coverage_pct": 54.93,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 92.82,
+        "band_coverage_pct": 58.49,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.33,
+        "band_coverage_pct": 2.33,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 37.04,
+        "largest_internal_gap_pt": 267.8
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.8,
+        "research_and_references": 9.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.8,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: cases."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.2,
+          "status": "assessed",
+          "findings": [
+            "10 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.25,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 87.36,
+        "ordinary_body_avg_span_pct": 90.28,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.0",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This passage reuses the named example from Objectives (bay of bengal, indian ocean). Use a different documented example or develop a distinct analysis that answers this section's heading.",
+              "evidence": "This seasonal transition period is marked by complex interactions between regional land surfaces and the surrounding maritime influences of the Indian Ocean and the Bay of Bengal."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This passage reuses the named example from Objectives (bay of bengal, indian ocean). Use a different documented example or develop a distinct analysis that answers this section's heading.",
+              "evidence": "During these active phases, anomalous low-level wind convergence patterns channel moisture directly from the equatorial western Indian Ocean and the Bay of Bengal toward the continental landmass, establishing a robust supply of precipitable water [1]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.2",
+              "category": "technical error",
+              "severity": "major",
+              "message": "El Nino is traditionally negatively correlated with Indian monsoon rainfall, typically causing deficits rather than enhancement.",
+              "evidence": "positive coupling between El Nino episodes and regional precipitation"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "intra-seasonal variability exhibits significant northward propagation of cloud zones on a 20 to 40 day time scale"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "Incorrect claim",
+              "severity": "major",
+              "message": "Source [1] identifies the moisture source as the southeast Indian Ocean and the Bay of Bengal, not the western Indian Ocean.",
+              "evidence": "channel moisture directly from the equatorial western Indian Ocean and the Bay of Bengal"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "Repeated idea",
+              "severity": "minor",
+              "message": "Repeated emphasis on moisture convergence as a primary mechanism which was already stated in the previous paragraph.",
+              "evidence": "The convergence of moisture is the primary mechanism that supports increased soil moisture"
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This passage reuses the named example from Objectives (bay of bengal, indian ocean). Use a different documented example or develop a distinct analysis that answers this section's heading.",
+              "evidence": "During these active phases, anomalous low-level wind convergence patterns channel moisture directly from the southeast Indian Ocean and the Bay of Bengal toward the continental landmass, establishing a robust supply of precipitable water [1]."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source 2 explicitly states that negative NEMR is only 'weakly associated' with La Nina. The report overstates this relationship as a significant coincidence.",
+              "evidence": "negative configurations and certain La Nina events coincide with deficient rainfall"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "incorrect fact",
+              "severity": "major",
+              "message": "Source 2 states that evaporation (E) dominates during the OND months, contradicting the claim that there are local evaporative deficits to compensate for.",
+              "evidence": "This dynamic moisture transport compensates for local evaporative deficits"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "misleading comparison",
+              "severity": "major",
+              "message": "Source 1 indicates that IOD activity was suppressed between 1920-1960; the report fails to clarify that decadal rainfall persistence is not solely driven by persistent IOD phases.",
+              "evidence": "underpins the above-normal rainfall epochs that persist over decadal timescales"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Correctly details the historical temporal scope and diurnal variations. Spatial boundaries and northward propagation are accurately supported by the citations.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "South peninsular India experiences a large portion of its annual rainfall during the October to December northeast monsoon season, which has historically received less academic focus than the summer monsoon [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the October through to December northeast monsoon season over south peninsular India has received less attention."
+            },
+            {
+              "block": "2.0",
+              "claim": "South peninsular India experiences a large portion of its annual rainfall during the October to December northeast monsoon season, which has historically received less academic focus than the summer monsoon [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "South peninsular India experiences a large portion of the annual rainfall during the northeast monsoon season (October to December)."
+            },
+            {
+              "block": "2.0",
+              "claim": "Spatial boundaries encompass south peninsular India and Sri Lanka, where atmospheric water balance is modulated by both local evaporation and regional moisture convergence from adjacent ocean sectors [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In this study we have investigated atmospheric water balance over South Peninsular India and Sri Lanka"
+            },
+            {
+              "block": "2.0",
+              "claim": "Furthermore, intra-seasonal variability exhibits significant northward propagation of the maximum cloud zone from south of the equator to the peninsula [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Analysis also shows significant northward propagation of the maximum cloud zone from south of equator to the south peninsula during the season."
+            },
+            {
+              "block": "2.0",
+              "claim": "Investigating this regime involves analyzing a coherent historical rainfall series spanning a 131-year period from 1871 to 2001 to capture long-term baseline patterns.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "focuses on the northeast monsoon rainfall (NEMR) variability using historical data for a 131 year period (1871\u20132001)"
+            },
+            {
+              "block": "2.0",
+              "claim": "This temporal scope enables researchers to identify alternate epochs of above-normal and below-normal precipitation that typically persist for a decade or two.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Interannual and decadal variabilities in NEMR reveal alternate epochs of above- and below-normal rainfall. The epochs tend to last for about a decade or two."
+            },
+            {
+              "block": "2.1",
+              "claim": "Flow of historical data and reanalysis in monsoon rainfall evaluation.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "This section accurately summarizes the seminar's scope, identifying the specific temporal range and datasets described in the provided sources.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report investigates the complex dynamics of monsoon variability and agricultural drought across south peninsular India, focusing specifically on the October through December northeast monsoon season.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "While meteorological research traditionally emphasizes the June through September southwest summer monsoon, the northeast monsoon provides a vital share of annual precipitation for the southern peninsula [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "South peninsular India experiences a large portion of the annual rainfall during the northeast monsoon season (October to December)."
+            },
+            {
+              "block": "1.0",
+              "claim": "While meteorological research traditionally emphasizes the June through September southwest summer monsoon, the northeast monsoon provides a vital share of annual precipitation for the southern peninsula [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Whereas the June through to September southwest summer monsoon season over the Indian subcontinent has been the main focus of research, the October through to December northeast monsoon season over south peninsular India has received less attention."
+            },
+            {
+              "block": "1.0",
+              "claim": "By synthesizing historical meteorological archives spanning a 131-year period from 1871 to 2001 alongside National Centers for Environmental Prediction and National Center for Atmospheric Research reanalysis products, the investigation evaluates multi-decadal rainfall epochs and associated oceanic drivers [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data"
+            },
+            {
+              "block": "1.0",
+              "claim": "The analytical framework examines computed moisture convergence, residual evaporation, and sea-surface temperature indices across the Indian Ocean basin to characterize atmospheric water balance during anomalous seasons.",
+              "basis": "scope",
+              "supported": true,
+              "reviewerBasis": "computed"
+            },
+            {
+              "block": "1.0",
+              "claim": "Furthermore, the report evaluates the performance and limitations of coupled climate models in simulating regional teleconnections and interannual variability.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "These findings provide academic researchers and regional policymakers with an interpretive foundation for addressing persistent water resource vulnerabilities and improving seasonal drought early warning systems.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objectives align with the research question and correctly reference the foundational metrics and datasets identified in the abstracts.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "Specifically, the analysis focuses on the development and examination of a long-term time series for NEMR, which serves as the foundational metric for identifying coherent rainfall epochs and diagnosing the hydrological stability of the region [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Based on the observed available rainfall data, a time series of NEMR over the coherent south peninsular India has been developed."
+            },
+            {
+              "block": "3.1",
+              "claim": "A critical component of this investigation is the rigorous quantification of the Indian Ocean dipole mode (IODM), characterized by anomalous sea-surface temperature patterns in the equatorial Indian Ocean [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Similarly, an index to quantify the Indian Ocean dipole mode (IODM), exhibiting warm (cool) waters over the equatorial western (southeastern) Indian Ocean, has been developed"
+            },
+            {
+              "block": "3.2",
+              "claim": "The integration of National Centers for Environmental Prediction (NCEP) reanalysis data with climate datasets allows for a structured evaluation of the hydrological cycle [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "investigated atmospheric water balance over South Peninsular India and Sri Lanka during the months October to December (OND) using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data"
+            },
+            {
+              "block": "3.2",
+              "claim": "By defining these parameters, the report provides a basis for evaluating the predictive limitations of current climate models, which often fail to capture the nuances of regional teleconnections [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the analysis of seasonal rainfall hindcasts for the period 1960\u20132005 produced by the state-of-the-art coupled climate models, ENSEMBLES, reveals that the coupled models have very poor skill in predicting the inter-annual variability of the NEMR."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The introduction correctly identifies the seasonal peak differences between land and ocean and the limitations of reanalysis data.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "While the June-through-September southwest monsoon typically dominates the hydrological cycle of the broader Indian subcontinent, the October-through-December (OND) northeast monsoon constitutes a vital source of annual precipitation for the southern tip of the peninsula [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the October through to December northeast monsoon season over south peninsular India has received less attention."
+            },
+            {
+              "block": "4.0",
+              "claim": "While the June-through-September southwest monsoon typically dominates the hydrological cycle of the broader Indian subcontinent, the October-through-December (OND) northeast monsoon constitutes a vital source of annual precipitation for the southern tip of the peninsula [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "South peninsular India experiences a large portion of the annual rainfall during the northeast monsoon season (October to December)."
+            },
+            {
+              "block": "4.1",
+              "claim": "Over the peninsula, rainfall activity typically intensifies during the late afternoon or evening, whereas oceanic regions exhibit a distinct early morning peak [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Over the land, rainfall peaks during the late afternoon/evening, while over the oceans an early morning peak is observed."
+            },
+            {
+              "block": "4.2",
+              "claim": "While current datasets provide a wide spatial and temporal scope, they often struggle with stationarity issues and the difficulty of accurately resolving sub-daily meteorological phenomena across complex coastal topography [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data"
+            },
+            {
+              "block": "4.2",
+              "claim": "While current datasets provide a wide spatial and temporal scope, they often struggle with stationarity issues and the difficulty of accurately resolving sub-daily meteorological phenomena across complex coastal topography [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "reveals that the coupled models have very poor skill in predicting the inter-annual variability of the NEMR."
+            },
+            {
+              "block": "4.0",
+              "claim": "This seasonal transition is defined by the reversal of low-level winds and a reconfiguration of regional thermal gradients, which together modulate the local hydrological cycle.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.1",
+              "claim": "Harmonic analysis of this hourly data indicates that the variance in rainfall amplitude is most pronounced over south peninsular India, underscoring the necessity of high-resolution temporal data when evaluating monsoon behavior, particularly for irrigation management.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The harmonic analysis of hourly data reveals that the amplitude and variance are the largest over south peninsular India."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the adverse impacts of negative dipole phases and highlights the documented shortcomings of climate models such as the ENSEMBLES framework.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "During negative dipole configurations, anomalous wind patterns diverge away from the south Indian domain, actively transporting moisture away from the peninsula and suppressing regional convective activity [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In contrast, the negative phase reveals winds diverging and transporting moisture away from the south Indian region."
+            },
+            {
+              "block": "6.0",
+              "claim": "This suppression is further compounded by the weak association between La Nina events and deficient northeast monsoon rainfall, which highlights an asymmetric response in the regional hydrological cycle where negative anomalies are less predictably linked to single oceanic drivers [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "negative NEMR is weakly associated only with La Nina over South Peninsular India and Sri Lanka."
+            },
+            {
+              "block": "6.0",
+              "claim": "Furthermore, contemporary coupled climate models\u2014such as those evaluated within the ENSEMBLES framework\u2014exhibit profound predictive failures when attempting to simulate interannual northeast monsoon variability, largely due to their inability to correctly capture the positive relationship between ENSO and regional rainfall [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis of seasonal rainfall hindcasts for the period 1960\u20132005 produced by the state\u2010of\u2010the\u2010art coupled climate models, ENSEMBLES, reveals that the coupled models have very poor skill in predicting the inter\u2010annual variability of the NEMR."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies the application of NCEP/NCAR and GPCP data for water balance calculations.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "By combining these datasets with Global Precipitation and Climatology Project (GPCP) observations, researchers can compute critical variables like moisture convergence and residual evaporation, enabling a deeper understanding of the regional atmospheric water balance during the October to December northeast monsoon season [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data and Global Precipitation and Climatology Project (GPCP) precipitation data."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately reflects source findings regarding model failures and the asymmetric relationship between rainfall and La Nina.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "However, their application remains constrained by a persistent inability to accurately reflect the nuanced teleconnections between regional northeast monsoon rainfall and oceanic drivers like ENSO and the Indian Ocean Dipole [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This is mainly due to the inability of the ENSEMBLES models to simulate the positive relationship between ENSO and the NEMR correctly."
+            },
+            {
+              "block": "7.3",
+              "claim": "Positive dipole phases significantly enhance moisture convergence, whereas negative configurations are associated with suppressed rainfall [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the NEMR and the IODM are directly related, suggesting that the positive (negative) phase enhances (suppresses) the northeast monsoon activity."
+            },
+            {
+              "block": "7.3",
+              "claim": "While El Nino coupled with a positive dipole often aligns with above-normal precipitation, negative rainfall anomalies show a weaker association with La Nina events [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It has been noted that the positive northeast monsoon rainfall (NEMR) is associated with El Nino coupled with IO dipole, but negative NEMR is weakly associated only with La Nina"
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section effectively synthesizes the positive influence of the IOD and moisture transport as supported by the primary source abstracts.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "These phases facilitate moisture transport from the equatorial western Indian Ocean toward the southern peninsula [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "During the positive phase, the anomalous flow pattern shows winds converging and suggesting moisture transport from the southeast Indian Ocean and the Bay of Bengal towards south peninsular India."
+            },
+            {
+              "block": "5.0",
+              "claim": "Diagnostic reanalysis indicates that although local evaporation remains the dominant factor during the October-December months, the interannual variations in rainfall are heavily influenced by the influx of moisture from the Indian Ocean sector [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Over the South Peninsular India and Sri Lanka, evaporation ( E ) dominates during the entire monsoon months (OND). However, the interannual variability of precipitation over the domain is not necessarily influenced by the same criteria"
+            },
+            {
+              "block": "5.0",
+              "claim": "Positive dipole phases are linked to increased moisture convergence and active rainfall decades, though this influence exhibits historical variability, including a period of suppressed dipole activity between 1920 and 1960 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the decadal variability in the IODM reveals a dominance of the negative phase during the earlier decades (1880\u20131920) and a positive phase during recent decades (1960\u20132000), with suppressed activity in between."
+            },
+            {
+              "block": "5.1",
+              "claim": "Evidence distinguishing these views often manifests in the residuals of the water balance, where convergence-dominated years align with positive dipole signals, whereas neutral years reveal localized variations driven by land-surface feedback mechanisms [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "There also exists a significant land\u2010atmospheric interaction over the region in modulating the hydrological cycle on a year\u2010to\u2010year basis."
+            },
+            {
+              "block": "5.2",
+              "claim": "Furthermore, the direct relationship between El Nino episodes and regional precipitation during specific epochs demonstrates that remote oceanic forcing can synergistically enhance monsoon accumulation when aligned with local dipole configurations [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The NEMR and the IODM are directly related, suggesting that the positive (negative) phase enhances (suppresses) the northeast monsoon activity."
+            },
+            {
+              "block": "5.2",
+              "claim": "Furthermore, the direct relationship between El Nino episodes and regional precipitation during specific epochs demonstrates that remote oceanic forcing can synergistically enhance monsoon accumulation when aligned with local dipole configurations [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The positive phases of ENSO and the Indian Ocean Dipole (IOD) are conducive for normal to above normal rainfall activity during the northeast monsoon."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Northeast monsoon rainfall variability over south peninsular India vis\u2010\u00e0\u2010vis the Indian Ocean dipole mode",
+          "authors": [
+            "Kripalani",
+            "Kumar"
+          ],
+          "year": 2004,
+          "doi": "10.1002/joc.1071",
+          "url": "https://doi.org/10.1002/joc.1071",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Whereas the June through to September southwest summer monsoon season over the Indian subcontinent has been the main focus of research, the October through to December northeast monsoon season over south peninsular India has received less attention. Hence, this study focuses on the northeast monsoon rainfall (NEMR) variability using historical data for a 131 year period (1871\u20132001) and its relationship with the neighbouring Indian Ocean sea\u2010surface temperature (SST). Based on the observed available rainfall data, a time series of NEMR over the coherent south peninsular India has been developed. Similarly, an index to quantify the Indian Ocean dipole mode (IODM), exhibiting warm (cool) waters over the equatorial western (southeastern) Indian Ocean, has been developed using GISST data for the same period. The dynamics of the NEMR\u2013IODM relationship are examined with the National Centers for Environmental Prediction\u2013National Center for Atmospheric Research reanalysis data. Interannual and decadal variabilities in NEMR reveal alternate epochs of above\u2010 and below\u2010normal rainfall. The epochs tend to last for about a decade or two. Rainfall epochs near the equatorial Indian Ocean tend to last for about a decade. No long\u2010term trends in NEMR are noted. On the other hand, the decadal variability in the IODM reveals a dominance of the negative phase during the earlier decades (1880\u20131920) and a positive phase during recent decades (1960\u20132000), with suppressed activity in between. Long\u2010term variability in the IODM clearly reveals an increasing trend, which could be related to greenhouse warming. Further, the NEMR variability is enhanced during the decades when the IODM exhibits its active phase, and is suppressed during the decades when the IODM is inactive. The NEMR and the IODM are directly related, suggesting that the positive (negative) phase enhances (suppresses) the northeast monsoon activity. During the positive phase, the anomalous flow pattern shows winds converging and suggesting moisture transport from the southeast Indian Ocean and the Bay of Bengal towards south peninsular India. In contrast, the negative phase reveals winds diverging and transporting moisture away from the south Indian region. The anomalous SST and circulation features associated with the positive IOD/excess rainfall and negative IOD/deficient rainfall are consistent and clearly bri",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Interannual variability of atmospheric water balance over South Peninsular India and Sri Lanka during northeast monsoon season",
+          "authors": [
+            "Prasanna",
+            "Yasunari"
+          ],
+          "year": 2008,
+          "doi": "10.1002/joc.1683",
+          "url": "https://doi.org/10.1002/joc.1683",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract In this study we have investigated atmospheric water balance over South Peninsular India and Sri Lanka during the months October to December (OND) using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data and Global Precipitation and Climatology Project (GPCP) precipitation data. The interannual signatures of OND precipitation, moisture convergence and evaporation over the South Peninsular India and Sri Lanka have been captured. The spatial and temporal characteristics of the hydrological cycle and the contribution of evaporation ( E ) and convergence ( C ) to precipitation ( P ) are discussed in detail. Over the South Peninsular India and Sri Lanka, evaporation ( E ) dominates during the entire monsoon months (OND). However, the interannual variability of precipitation over the domain is not necessarily influenced by the same criteria which influences the mean seasonal precipitation. The moisture from the Indian Ocean (IO) sector also modulates the precipitation over this region on a year\u2010to\u2010year basis. It has been noted that the positive northeast monsoon rainfall (NEMR) is associated with El Nino coupled with IO dipole, but negative NEMR is weakly associated only with La Nina over South Peninsular India and Sri Lanka. There also exists a significant land\u2010atmospheric interaction over the region in modulating the hydrological cycle on a year\u2010to\u2010year basis. Copyright \u00a9 2008 Royal Meteorological Society",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Northeast monsoon over India: variability and prediction",
+          "authors": [
+            "Rajeevan",
+            "Unnikrishnan",
+            "Bhate",
+            "Niranjan Kumar",
+            "Sreekala"
+          ],
+          "year": 2012,
+          "doi": "10.1002/met.1322",
+          "url": "https://doi.org/10.1002/met.1322",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract South peninsular India experiences a large portion of the annual rainfall during the northeast monsoon season (October to December). In this study, the facets of diurnal, intra\u2010seasonal and inter\u2010annual variability of the northeast monsoon rainfall (the NEMR) over India have been examined. The analysis of satellite derived hourly rainfall reveals that there are distinct features of diurnal variation over the land and oceans during the season. Over the land, rainfall peaks during the late afternoon/evening, while over the oceans an early morning peak is observed. The harmonic analysis of hourly data reveals that the amplitude and variance are the largest over south peninsular India. The NEMR also exhibits significant intra\u2010seasonal variability on a 20\u201340 day time scale. Analysis also shows significant northward propagation of the maximum cloud zone from south of equator to the south peninsula during the season. The NEMR exhibits large inter\u2010annual variability with the co\u2010efficient of variation (CV) of 25%. The positive phases of ENSO and the Indian Ocean Dipole (IOD) are conducive for normal to above normal rainfall activity during the northeast monsoon. There are multi\u2010decadal variations in the statistical relationship between ENSO and the NEMR. During the period 2001\u20132010 the statistical relationship between ENSO and the NEMR has significantly weakened. The analysis of seasonal rainfall hindcasts for the period 1960\u20132005 produced by the state\u2010of\u2010the\u2010art coupled climate models, ENSEMBLES, reveals that the coupled models have very poor skill in predicting the inter\u2010annual variability of the NEMR. This is mainly due to the inability of the ENSEMBLES models to simulate the positive relationship between ENSO and the NEMR correctly. Copyright \u00a9 2012 Royal Meteorological Society",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "c41469841b88ade173e71117ced61eeb46487ee592b51c73fc6a9c14514887b3",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b20-monsoon-classic.docx",
+    "sha256": "959b443da929d77135ffc1480231a1aad5b33a2c5c9fc29d973cfa8fa9c199e1",
+    "bookmarks": 10,
+    "links": 3
+  },
+  "b20-monsoon-original": {
+    "ok": true,
+    "pages": 10,
+    "warnings": [],
+    "fill": {
+      "2": 90.5,
+      "3": 89.4,
+      "4": 86.0,
+      "5": 86.0,
+      "6": 92.2,
+      "7": 92.3,
+      "8": 91.5
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 87.79,
+        "band_coverage_pct": 37.4,
+        "largest_internal_gap_pt": 140.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 90.53,
+        "band_coverage_pct": 73.01,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 89.43,
+        "band_coverage_pct": 64.0,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 86.02,
+        "band_coverage_pct": 48.22,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 86.02,
+        "band_coverage_pct": 48.22,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 92.19,
+        "band_coverage_pct": 54.79,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 92.33,
+        "band_coverage_pct": 54.79,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 91.49,
+        "band_coverage_pct": 58.36,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 9,
+        "body": false,
+        "vertical_fill_pct": 2.19,
+        "band_coverage_pct": 2.19,
+        "largest_internal_gap_pt": 0.0
+      },
+      {
+        "page": 10,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 36.93,
+        "largest_internal_gap_pt": 283.6
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 8.8,
+        "research_and_references": 9.2
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 6 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 8.8,
+          "status": "assessed",
+          "findings": [
+            "Subject requirements needing more development: cases."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 9.2,
+          "status": "assessed",
+          "findings": [
+            "10 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.25,
+      "metrics": {
+        "pages": 10,
+        "ordinary_body_min_span_pct": 86.02,
+        "ordinary_body_avg_span_pct": 89.42,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 8,
+      "totalSections": 8,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s4.0",
+              "page": 5,
+              "section": "Introduction",
+              "block": "4.0",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This passage reuses the named example from Objectives (bay of bengal, indian ocean). Use a different documented example or develop a distinct analysis that answers this section's heading.",
+              "evidence": "This seasonal transition period is marked by complex interactions between regional land surfaces and the surrounding maritime influences of the Indian Ocean and the Bay of Bengal."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This passage reuses the named example from Objectives (bay of bengal, indian ocean). Use a different documented example or develop a distinct analysis that answers this section's heading.",
+              "evidence": "During these active phases, anomalous low-level wind convergence patterns channel moisture directly from the equatorial western Indian Ocean and the Bay of Bengal toward the continental landmass, establishing a robust supply of precipitable water [1]."
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.2",
+              "category": "technical error",
+              "severity": "major",
+              "message": "El Nino is traditionally negatively correlated with Indian monsoon rainfall, typically causing deficits rather than enhancement.",
+              "evidence": "positive coupling between El Nino episodes and regional precipitation"
+            },
+            {
+              "sectionId": "s2.0",
+              "page": 3,
+              "section": "Overview",
+              "block": "2.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "intra-seasonal variability exhibits significant northward propagation of cloud zones on a 20 to 40 day time scale"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "Incorrect claim",
+              "severity": "major",
+              "message": "Source [1] identifies the moisture source as the southeast Indian Ocean and the Bay of Bengal, not the western Indian Ocean.",
+              "evidence": "channel moisture directly from the equatorial western Indian Ocean and the Bay of Bengal"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "Repeated idea",
+              "severity": "minor",
+              "message": "Repeated emphasis on moisture convergence as a primary mechanism which was already stated in the previous paragraph.",
+              "evidence": "The convergence of moisture is the primary mechanism that supports increased soil moisture"
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "repetition",
+              "severity": "major",
+              "message": "This passage reuses the named example from Objectives (bay of bengal, indian ocean). Use a different documented example or develop a distinct analysis that answers this section's heading.",
+              "evidence": "During these active phases, anomalous low-level wind convergence patterns channel moisture directly from the southeast Indian Ocean and the Bay of Bengal toward the continental landmass, establishing a robust supply of precipitable water [1]."
+            },
+            {
+              "sectionId": "s7.1",
+              "page": 8,
+              "section": "Synthesis and Conclusion",
+              "block": "7.3",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "Source 2 explicitly states that negative NEMR is only 'weakly associated' with La Nina. The report overstates this relationship as a significant coincidence.",
+              "evidence": "negative configurations and certain La Nina events coincide with deficient rainfall"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "incorrect fact",
+              "severity": "major",
+              "message": "Source 2 states that evaporation (E) dominates during the OND months, contradicting the claim that there are local evaporative deficits to compensate for.",
+              "evidence": "This dynamic moisture transport compensates for local evaporative deficits"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "Advantages",
+              "block": "5.0",
+              "category": "misleading comparison",
+              "severity": "major",
+              "message": "Source 1 indicates that IOD activity was suppressed between 1920-1960; the report fails to clarify that decadal rainfall persistence is not solely driven by persistent IOD phases.",
+              "evidence": "underpins the above-normal rainfall epochs that persist over decadal timescales"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Correctly details the historical temporal scope and diurnal variations. Spatial boundaries and northward propagation are accurately supported by the citations.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "South peninsular India experiences a large portion of its annual rainfall during the October to December northeast monsoon season, which has historically received less academic focus than the summer monsoon [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the October through to December northeast monsoon season over south peninsular India has received less attention."
+            },
+            {
+              "block": "2.0",
+              "claim": "South peninsular India experiences a large portion of its annual rainfall during the October to December northeast monsoon season, which has historically received less academic focus than the summer monsoon [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "South peninsular India experiences a large portion of the annual rainfall during the northeast monsoon season (October to December)."
+            },
+            {
+              "block": "2.0",
+              "claim": "Spatial boundaries encompass south peninsular India and Sri Lanka, where atmospheric water balance is modulated by both local evaporation and regional moisture convergence from adjacent ocean sectors [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In this study we have investigated atmospheric water balance over South Peninsular India and Sri Lanka"
+            },
+            {
+              "block": "2.0",
+              "claim": "Furthermore, intra-seasonal variability exhibits significant northward propagation of the maximum cloud zone from south of the equator to the peninsula [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Analysis also shows significant northward propagation of the maximum cloud zone from south of equator to the south peninsula during the season."
+            },
+            {
+              "block": "2.0",
+              "claim": "Investigating this regime involves analyzing a coherent historical rainfall series spanning a 131-year period from 1871 to 2001 to capture long-term baseline patterns.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "focuses on the northeast monsoon rainfall (NEMR) variability using historical data for a 131 year period (1871\u20132001)"
+            },
+            {
+              "block": "2.0",
+              "claim": "This temporal scope enables researchers to identify alternate epochs of above-normal and below-normal precipitation that typically persist for a decade or two.",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Interannual and decadal variabilities in NEMR reveal alternate epochs of above- and below-normal rainfall. The epochs tend to last for about a decade or two."
+            },
+            {
+              "block": "2.1",
+              "claim": "Flow of historical data and reanalysis in monsoon rainfall evaluation.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "This section accurately summarizes the seminar's scope, identifying the specific temporal range and datasets described in the provided sources.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "This seminar report investigates the complex dynamics of monsoon variability and agricultural drought across south peninsular India, focusing specifically on the October through December northeast monsoon season.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "While meteorological research traditionally emphasizes the June through September southwest summer monsoon, the northeast monsoon provides a vital share of annual precipitation for the southern peninsula [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "South peninsular India experiences a large portion of the annual rainfall during the northeast monsoon season (October to December)."
+            },
+            {
+              "block": "1.0",
+              "claim": "While meteorological research traditionally emphasizes the June through September southwest summer monsoon, the northeast monsoon provides a vital share of annual precipitation for the southern peninsula [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Whereas the June through to September southwest summer monsoon season over the Indian subcontinent has been the main focus of research, the October through to December northeast monsoon season over south peninsular India has received less attention."
+            },
+            {
+              "block": "1.0",
+              "claim": "By synthesizing historical meteorological archives spanning a 131-year period from 1871 to 2001 alongside National Centers for Environmental Prediction and National Center for Atmospheric Research reanalysis products, the investigation evaluates multi-decadal rainfall epochs and associated oceanic drivers [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data"
+            },
+            {
+              "block": "1.0",
+              "claim": "The analytical framework examines computed moisture convergence, residual evaporation, and sea-surface temperature indices across the Indian Ocean basin to characterize atmospheric water balance during anomalous seasons.",
+              "basis": "scope",
+              "supported": true,
+              "reviewerBasis": "computed"
+            },
+            {
+              "block": "1.0",
+              "claim": "Furthermore, the report evaluates the performance and limitations of coupled climate models in simulating regional teleconnections and interannual variability.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "These findings provide academic researchers and regional policymakers with an interpretive foundation for addressing persistent water resource vulnerabilities and improving seasonal drought early warning systems.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The objectives align with the research question and correctly reference the foundational metrics and datasets identified in the abstracts.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "Specifically, the analysis focuses on the development and examination of a long-term time series for NEMR, which serves as the foundational metric for identifying coherent rainfall epochs and diagnosing the hydrological stability of the region [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Based on the observed available rainfall data, a time series of NEMR over the coherent south peninsular India has been developed."
+            },
+            {
+              "block": "3.1",
+              "claim": "A critical component of this investigation is the rigorous quantification of the Indian Ocean dipole mode (IODM), characterized by anomalous sea-surface temperature patterns in the equatorial Indian Ocean [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Similarly, an index to quantify the Indian Ocean dipole mode (IODM), exhibiting warm (cool) waters over the equatorial western (southeastern) Indian Ocean, has been developed"
+            },
+            {
+              "block": "3.2",
+              "claim": "The integration of National Centers for Environmental Prediction (NCEP) reanalysis data with climate datasets allows for a structured evaluation of the hydrological cycle [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "investigated atmospheric water balance over South Peninsular India and Sri Lanka during the months October to December (OND) using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data"
+            },
+            {
+              "block": "3.2",
+              "claim": "By defining these parameters, the report provides a basis for evaluating the predictive limitations of current climate models, which often fail to capture the nuances of regional teleconnections [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "the analysis of seasonal rainfall hindcasts for the period 1960\u20132005 produced by the state-of-the-art coupled climate models, ENSEMBLES, reveals that the coupled models have very poor skill in predicting the inter-annual variability of the NEMR."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The introduction correctly identifies the seasonal peak differences between land and ocean and the limitations of reanalysis data.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "While the June-through-September southwest monsoon typically dominates the hydrological cycle of the broader Indian subcontinent, the October-through-December (OND) northeast monsoon constitutes a vital source of annual precipitation for the southern tip of the peninsula [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the October through to December northeast monsoon season over south peninsular India has received less attention."
+            },
+            {
+              "block": "4.0",
+              "claim": "While the June-through-September southwest monsoon typically dominates the hydrological cycle of the broader Indian subcontinent, the October-through-December (OND) northeast monsoon constitutes a vital source of annual precipitation for the southern tip of the peninsula [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "South peninsular India experiences a large portion of the annual rainfall during the northeast monsoon season (October to December)."
+            },
+            {
+              "block": "4.1",
+              "claim": "Over the peninsula, rainfall activity typically intensifies during the late afternoon or evening, whereas oceanic regions exhibit a distinct early morning peak [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Over the land, rainfall peaks during the late afternoon/evening, while over the oceans an early morning peak is observed."
+            },
+            {
+              "block": "4.2",
+              "claim": "While current datasets provide a wide spatial and temporal scope, they often struggle with stationarity issues and the difficulty of accurately resolving sub-daily meteorological phenomena across complex coastal topography [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data"
+            },
+            {
+              "block": "4.2",
+              "claim": "While current datasets provide a wide spatial and temporal scope, they often struggle with stationarity issues and the difficulty of accurately resolving sub-daily meteorological phenomena across complex coastal topography [2, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "reveals that the coupled models have very poor skill in predicting the inter-annual variability of the NEMR."
+            },
+            {
+              "block": "4.0",
+              "claim": "This seasonal transition is defined by the reversal of low-level winds and a reconfiguration of regional thermal gradients, which together modulate the local hydrological cycle.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "4.1",
+              "claim": "Harmonic analysis of this hourly data indicates that the variance in rainfall amplitude is most pronounced over south peninsular India, underscoring the necessity of high-resolution temporal data when evaluating monsoon behavior, particularly for irrigation management.",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The harmonic analysis of hourly data reveals that the amplitude and variance are the largest over south peninsular India."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly identifies the adverse impacts of negative dipole phases and highlights the documented shortcomings of climate models such as the ENSEMBLES framework.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "During negative dipole configurations, anomalous wind patterns diverge away from the south Indian domain, actively transporting moisture away from the peninsula and suppressing regional convective activity [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "In contrast, the negative phase reveals winds diverging and transporting moisture away from the south Indian region."
+            },
+            {
+              "block": "6.0",
+              "claim": "This suppression is further compounded by the weak association between La Nina events and deficient northeast monsoon rainfall, which highlights an asymmetric response in the regional hydrological cycle where negative anomalies are less predictably linked to single oceanic drivers [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "negative NEMR is weakly associated only with La Nina over South Peninsular India and Sri Lanka."
+            },
+            {
+              "block": "6.0",
+              "claim": "Furthermore, contemporary coupled climate models\u2014such as those evaluated within the ENSEMBLES framework\u2014exhibit profound predictive failures when attempting to simulate interannual northeast monsoon variability, largely due to their inability to correctly capture the positive relationship between ENSO and regional rainfall [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis of seasonal rainfall hindcasts for the period 1960\u20132005 produced by the state\u2010of\u2010the\u2010art coupled climate models, ENSEMBLES, reveals that the coupled models have very poor skill in predicting the inter\u2010annual variability of the NEMR."
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Correctly identifies the application of NCEP/NCAR and GPCP data for water balance calculations.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "By combining these datasets with Global Precipitation and Climatology Project (GPCP) observations, researchers can compute critical variables like moisture convergence and residual evaporation, enabling a deeper understanding of the regional atmospheric water balance during the October to December northeast monsoon season [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data and Global Precipitation and Climatology Project (GPCP) precipitation data."
+            }
+          ],
+          "findings": []
+        },
+        "s7.1": {
+          "verdict": "pass",
+          "assessment": "The conclusion accurately reflects source findings regarding model failures and the asymmetric relationship between rainfall and La Nina.",
+          "claims": [
+            {
+              "block": "7.2",
+              "claim": "However, their application remains constrained by a persistent inability to accurately reflect the nuanced teleconnections between regional northeast monsoon rainfall and oceanic drivers like ENSO and the Indian Ocean Dipole [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This is mainly due to the inability of the ENSEMBLES models to simulate the positive relationship between ENSO and the NEMR correctly."
+            },
+            {
+              "block": "7.3",
+              "claim": "Positive dipole phases significantly enhance moisture convergence, whereas negative configurations are associated with suppressed rainfall [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the NEMR and the IODM are directly related, suggesting that the positive (negative) phase enhances (suppresses) the northeast monsoon activity."
+            },
+            {
+              "block": "7.3",
+              "claim": "While El Nino coupled with a positive dipole often aligns with above-normal precipitation, negative rainfall anomalies show a weaker association with La Nina events [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "It has been noted that the positive northeast monsoon rainfall (NEMR) is associated with El Nino coupled with IO dipole, but negative NEMR is weakly associated only with La Nina"
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "The section effectively synthesizes the positive influence of the IOD and moisture transport as supported by the primary source abstracts.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "These phases facilitate moisture transport from the equatorial western Indian Ocean toward the southern peninsula [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "During the positive phase, the anomalous flow pattern shows winds converging and suggesting moisture transport from the southeast Indian Ocean and the Bay of Bengal towards south peninsular India."
+            },
+            {
+              "block": "5.0",
+              "claim": "Diagnostic reanalysis indicates that although local evaporation remains the dominant factor during the October-December months, the interannual variations in rainfall are heavily influenced by the influx of moisture from the Indian Ocean sector [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Over the South Peninsular India and Sri Lanka, evaporation ( E ) dominates during the entire monsoon months (OND). However, the interannual variability of precipitation over the domain is not necessarily influenced by the same criteria"
+            },
+            {
+              "block": "5.0",
+              "claim": "Positive dipole phases are linked to increased moisture convergence and active rainfall decades, though this influence exhibits historical variability, including a period of suppressed dipole activity between 1920 and 1960 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the decadal variability in the IODM reveals a dominance of the negative phase during the earlier decades (1880\u20131920) and a positive phase during recent decades (1960\u20132000), with suppressed activity in between."
+            },
+            {
+              "block": "5.1",
+              "claim": "Evidence distinguishing these views often manifests in the residuals of the water balance, where convergence-dominated years align with positive dipole signals, whereas neutral years reveal localized variations driven by land-surface feedback mechanisms [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "There also exists a significant land\u2010atmospheric interaction over the region in modulating the hydrological cycle on a year\u2010to\u2010year basis."
+            },
+            {
+              "block": "5.2",
+              "claim": "Furthermore, the direct relationship between El Nino episodes and regional precipitation during specific epochs demonstrates that remote oceanic forcing can synergistically enhance monsoon accumulation when aligned with local dipole configurations [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "The NEMR and the IODM are directly related, suggesting that the positive (negative) phase enhances (suppresses) the northeast monsoon activity."
+            },
+            {
+              "block": "5.2",
+              "claim": "Furthermore, the direct relationship between El Nino episodes and regional precipitation during specific epochs demonstrates that remote oceanic forcing can synergistically enhance monsoon accumulation when aligned with local dipole configurations [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The positive phases of ENSO and the Indian Ocean Dipole (IOD) are conducive for normal to above normal rainfall activity during the northeast monsoon."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Northeast monsoon rainfall variability over south peninsular India vis\u2010\u00e0\u2010vis the Indian Ocean dipole mode",
+          "authors": [
+            "Kripalani",
+            "Kumar"
+          ],
+          "year": 2004,
+          "doi": "10.1002/joc.1071",
+          "url": "https://doi.org/10.1002/joc.1071",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract Whereas the June through to September southwest summer monsoon season over the Indian subcontinent has been the main focus of research, the October through to December northeast monsoon season over south peninsular India has received less attention. Hence, this study focuses on the northeast monsoon rainfall (NEMR) variability using historical data for a 131 year period (1871\u20132001) and its relationship with the neighbouring Indian Ocean sea\u2010surface temperature (SST). Based on the observed available rainfall data, a time series of NEMR over the coherent south peninsular India has been developed. Similarly, an index to quantify the Indian Ocean dipole mode (IODM), exhibiting warm (cool) waters over the equatorial western (southeastern) Indian Ocean, has been developed using GISST data for the same period. The dynamics of the NEMR\u2013IODM relationship are examined with the National Centers for Environmental Prediction\u2013National Center for Atmospheric Research reanalysis data. Interannual and decadal variabilities in NEMR reveal alternate epochs of above\u2010 and below\u2010normal rainfall. The epochs tend to last for about a decade or two. Rainfall epochs near the equatorial Indian Ocean tend to last for about a decade. No long\u2010term trends in NEMR are noted. On the other hand, the decadal variability in the IODM reveals a dominance of the negative phase during the earlier decades (1880\u20131920) and a positive phase during recent decades (1960\u20132000), with suppressed activity in between. Long\u2010term variability in the IODM clearly reveals an increasing trend, which could be related to greenhouse warming. Further, the NEMR variability is enhanced during the decades when the IODM exhibits its active phase, and is suppressed during the decades when the IODM is inactive. The NEMR and the IODM are directly related, suggesting that the positive (negative) phase enhances (suppresses) the northeast monsoon activity. During the positive phase, the anomalous flow pattern shows winds converging and suggesting moisture transport from the southeast Indian Ocean and the Bay of Bengal towards south peninsular India. In contrast, the negative phase reveals winds diverging and transporting moisture away from the south Indian region. The anomalous SST and circulation features associated with the positive IOD/excess rainfall and negative IOD/deficient rainfall are consistent and clearly bri",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Interannual variability of atmospheric water balance over South Peninsular India and Sri Lanka during northeast monsoon season",
+          "authors": [
+            "Prasanna",
+            "Yasunari"
+          ],
+          "year": 2008,
+          "doi": "10.1002/joc.1683",
+          "url": "https://doi.org/10.1002/joc.1683",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract In this study we have investigated atmospheric water balance over South Peninsular India and Sri Lanka during the months October to December (OND) using computed moisture convergence ( C ) and residual evaporation ( E ) from National Centers for Environmental Prediction/National Center for Atmospheric Research (NCEP/NCAR) reanalysis data and Global Precipitation and Climatology Project (GPCP) precipitation data. The interannual signatures of OND precipitation, moisture convergence and evaporation over the South Peninsular India and Sri Lanka have been captured. The spatial and temporal characteristics of the hydrological cycle and the contribution of evaporation ( E ) and convergence ( C ) to precipitation ( P ) are discussed in detail. Over the South Peninsular India and Sri Lanka, evaporation ( E ) dominates during the entire monsoon months (OND). However, the interannual variability of precipitation over the domain is not necessarily influenced by the same criteria which influences the mean seasonal precipitation. The moisture from the Indian Ocean (IO) sector also modulates the precipitation over this region on a year\u2010to\u2010year basis. It has been noted that the positive northeast monsoon rainfall (NEMR) is associated with El Nino coupled with IO dipole, but negative NEMR is weakly associated only with La Nina over South Peninsular India and Sri Lanka. There also exists a significant land\u2010atmospheric interaction over the region in modulating the hydrological cycle on a year\u2010to\u2010year basis. Copyright \u00a9 2008 Royal Meteorological Society",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Northeast monsoon over India: variability and prediction",
+          "authors": [
+            "Rajeevan",
+            "Unnikrishnan",
+            "Bhate",
+            "Niranjan Kumar",
+            "Sreekala"
+          ],
+          "year": 2012,
+          "doi": "10.1002/met.1322",
+          "url": "https://doi.org/10.1002/met.1322",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Abstract South peninsular India experiences a large portion of the annual rainfall during the northeast monsoon season (October to December). In this study, the facets of diurnal, intra\u2010seasonal and inter\u2010annual variability of the northeast monsoon rainfall (the NEMR) over India have been examined. The analysis of satellite derived hourly rainfall reveals that there are distinct features of diurnal variation over the land and oceans during the season. Over the land, rainfall peaks during the late afternoon/evening, while over the oceans an early morning peak is observed. The harmonic analysis of hourly data reveals that the amplitude and variance are the largest over south peninsular India. The NEMR also exhibits significant intra\u2010seasonal variability on a 20\u201340 day time scale. Analysis also shows significant northward propagation of the maximum cloud zone from south of equator to the south peninsula during the season. The NEMR exhibits large inter\u2010annual variability with the co\u2010efficient of variation (CV) of 25%. The positive phases of ENSO and the Indian Ocean Dipole (IOD) are conducive for normal to above normal rainfall activity during the northeast monsoon. There are multi\u2010decadal variations in the statistical relationship between ENSO and the NEMR. During the period 2001\u20132010 the statistical relationship between ENSO and the NEMR has significantly weakened. The analysis of seasonal rainfall hindcasts for the period 1960\u20132005 produced by the state\u2010of\u2010the\u2010art coupled climate models, ENSEMBLES, reveals that the coupled models have very poor skill in predicting the inter\u2010annual variability of the NEMR. This is mainly due to the inability of the ENSEMBLES models to simulate the positive relationship between ENSO and the NEMR correctly. Copyright \u00a9 2012 Royal Meteorological Society",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "c41469841b88ade173e71117ced61eeb46487ee592b51c73fc6a9c14514887b3",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b20-monsoon-original.docx",
+    "sha256": "26ac41be8904bd58320e5c4d097a562437da212f0526f8348b523a335aee3b68",
+    "bookmarks": 10,
+    "links": 3
+  }
+}

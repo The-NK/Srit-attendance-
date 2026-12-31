@@ -1,0 +1,32 @@
+{
+ "coherence-check": {
+  "tier": "capable",
+  "requests": 4,
+  "succeeded": 1,
+  "failed": 3,
+  "seconds": 61.3,
+  "models": {
+   "gemini-helium": 1
+  }
+ },
+ "entailment-check": {
+  "tier": "capable",
+  "requests": 10,
+  "succeeded": 2,
+  "failed": 8,
+  "seconds": 67.8,
+  "models": {
+   "gemini-helium": 2
+  }
+ },
+ "repair": {
+  "tier": "capable",
+  "requests": 15,
+  "succeeded": 4,
+  "failed": 11,
+  "seconds": 123.0,
+  "models": {
+   "gemini-helium": 4
+  }
+ }
+}

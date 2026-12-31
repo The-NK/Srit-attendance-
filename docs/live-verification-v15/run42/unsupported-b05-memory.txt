@@ -1,0 +1,3 @@
+MISSING [(Decimal('1.0'), 's'), (Decimal('30.0'), 's')]
+[Case study overview] [(Decimal('1.0'), 's'), (Decimal('30.0'), 's')] :: ["table", [["Parameter", "Constraint Type", "Operational Value"], ["List Length", "Capacity Limit", "15 Unrelated Nouns"], ["Presentation Rate", "Encoding Speed", "1.0 Second/Item"], ["Maintenance Delay", "Retention Interval", "30.0 Seconds"], ["Set Size Effect", "Performance Decay", "Expected after 7 items"], ["Error Analysis", "Mechanism Detail", "Misbinding vs. Decay"]], [0.24, 0.38, 0.38], "Experimental Parameters and Constraint Thresholds"]
+

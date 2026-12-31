@@ -1,0 +1,3005 @@
+{
+  "b21-newton-modern": {
+    "ok": true,
+    "pages": 18,
+    "warnings": [],
+    "fill": {
+      "2": 93.0,
+      "3": 91.1,
+      "4": 90.7,
+      "5": 91.9,
+      "6": 91.4,
+      "7": 91.9,
+      "8": 88.0,
+      "9": 91.6,
+      "10": 90.5,
+      "11": 95.4,
+      "12": 91.0,
+      "13": 93.1,
+      "14": 92.3,
+      "15": 88.1,
+      "16": 91.9,
+      "17": 88.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 30.46,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.04,
+        "band_coverage_pct": 71.73,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.11,
+        "band_coverage_pct": 73.09,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 59.89,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.95,
+        "band_coverage_pct": 65.88,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.37,
+        "band_coverage_pct": 54.87,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 91.88,
+        "band_coverage_pct": 55.43,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 87.96,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 91.58,
+        "band_coverage_pct": 56.55,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 90.53,
+        "band_coverage_pct": 63.79,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 95.44,
+        "band_coverage_pct": 78.87,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 91.02,
+        "band_coverage_pct": 53.2,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 93.12,
+        "band_coverage_pct": 71.84,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 92.35,
+        "band_coverage_pct": 71.45,
+        "largest_internal_gap_pt": 25.1
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 88.12,
+        "band_coverage_pct": 53.62,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 91.93,
+        "band_coverage_pct": 56.55,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 17,
+        "body": true,
+        "vertical_fill_pct": 87.96,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 18,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 179.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.9
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 15 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 6 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.9,
+          "status": "assessed",
+          "findings": [
+            "28 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.34,
+      "metrics": {
+        "pages": 18,
+        "ordinary_body_min_span_pct": 87.96,
+        "ordinary_body_avg_span_pct": 91.48,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 19,
+      "totalSections": 19,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s12.2",
+              "page": 13,
+              "section": "7.2 Benefits",
+              "block": "12.3",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "However, this efficiency is conditional; sensitivity analysis shows that starting the process near inflection points or flat regions can lead to increased iteration counts or iterative failure."
+            },
+            {
+              "sectionId": "s16.0",
+              "page": 17,
+              "section": "9. Conclusion",
+              "block": "16.1",
+              "category": "unsupported safety claim",
+              "severity": "critical",
+              "message": "Safety or compliance requires applicable criteria and supporting analysis.",
+              "evidence": "Without these conditions, the method's reliability decreases, necessitating the use of more robust but slower numerical techniques to ensure safety and accuracy in complex engineering modeling environments."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "4. Objective",
+              "block": "6.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "The standard Newton-Raphson method only requires the first derivative to exist and be continuous near the root; the second derivative is not required.",
+              "evidence": "This requires the second derivative to exist, ensuring the curvature of the function supports the linear approximation."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s16.0",
+              "page": 17,
+              "section": "9. Conclusion",
+              "block": "16.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Starting points near inflection points or flat regions typically cause slow convergence, division by zero, or stepping far away, rather than causing catastrophic numerical overflow during execution.",
+              "evidence": "prevent catastrophic numerical overflow during execution"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background section correctly outlines local linearization and references sources appropriately.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "This process transforms a complex nonlinear problem into a series of manageable linear steps, where each update reduces the residual error based on the ratio of the function value to its rate of change",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence."
+            },
+            {
+              "block": "2.1",
+              "claim": "In such scenarios, the number of correct significant digits approximately doubles with each iteration, a performance trait that distinguishes the Newton\u2013Raphson approach from first-order methods like the secant or bisection techniques",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "2.2",
+              "claim": "By maintaining a balance between iterative efficiency and the computational cost of calculating derivatives, the Newton\u2013Raphson method remains a standard tool for high-precision numerical computation in diverse scientific fields",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Theoretical background extends appropriately to Banach spaces and Lipschitz conditions as supported by source [3].",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "For nonlinear Fredholm and Volterra integral equations, both local and global convergence theorems depend directly on the operator's Fr\u00e9chet derivative satisfying a Lipschitz condition within a defined neighborhood surrounding the exact solution",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We establish local and global convergence theorems under appropriate conditions on the Fr\u00e9chet derivative of the integral operator. The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "3.1",
+              "claim": "Furthermore, the convergence framework yields explicit error bounds and convergence rate estimates that provide practical stopping criteria for determining when the iterative process has achieved an acceptable numerical tolerance",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation."
+            },
+            {
+              "block": "3.3",
+              "claim": "By balancing the theoretical requirements of invertibility and Lipschitz continuity against the computational demands of discretizing continuous operators, practitioners can establish reliable frameworks for solving operator equations while recognizing the strict local boundaries under which quadratic convergence is guaranteed",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results extend classical finite-dimensional convergence theory to infinite-dimensional function spaces and provide a rigorous framework for analyzing iterative solutions of operator equations."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Overview presents clear objectives and baseline inputs consistent with source [1].",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "In such simulations, the method is designed to provide machine-precision solutions typically within four to five iterations, demonstrating its high efficiency compared to interval-halving or derivative-free alternatives",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Numerical simulations confirm machine-precision solutions within four to five iterations, empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05"
+            },
+            {
+              "block": "4.1",
+              "claim": "Numerical benchmarks indicate that the empirical convergence order remains stable at approximately 2.00, confirming the theoretical quadratic behavior",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Numerical simulations confirm machine-precision solutions within four to five iterations, empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately sets up the Newton-Raphson method and properly cites the reference source for iterative numerical root-finding.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Because exact symbolic solutions are generally unattainable for these problems, practitioners rely on iterative numerical root-finding algorithms to generate a sequence of successively refined approximations that approach the true root within a prescribed tolerance [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Nonlinear equations frequently arise in engineering and applied sciences and require reliable iterative numerical techniques for accurate root approximation."
+            },
+            {
+              "block": "1.1",
+              "claim": "Unlike bracketing methods that merely bisect an interval containing a sign change, the Newton\u2013Raphson approach replaces the nonlinear function at each step with its tangent line and adopts the line's horizontal intercept as the next estimate [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence."
+            },
+            {
+              "block": "1.0",
+              "claim": "In engineering, physics, and applied mathematics, governing relationships frequently take the form of transcendental or high-degree nonlinear algebraic equations that cannot be rearranged to isolate the unknown variable in closed form.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "Among the classical techniques developed for this purpose, the Newton\u2013Raphson method stands out for its reliance on local derivative information to accelerate convergence.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "When the starting value lies close to a simple root where the derivative is non-zero and well-behaved, this linear projection yields theoretically quadratic convergence, reducing the approximation error sharply with each successive iteration.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "However, because the update divides by the first derivative, the procedure is sensitive to starting approximations located near flat regions or inflection points, making disciplined analysis of its domain of validity essential.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Section provides clear comparative overview of root-finding algorithms, properly citing sources [1] and [2] for baseline performance and modified Newton-Raphson methods.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Numerical investigations confirm that the method reaches machine-precision solutions substantially faster than both the bisection method and the secant method across representative polynomial, transcendental, and exponential test cases [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases\u2022 Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives"
+            },
+            {
+              "block": "5.2",
+              "claim": "Notably, Fang and Pang (2017) proposed two modified Newton\u2013Raphson methods that are completely free from second-derivative evaluations while still improving overall computational efficiency [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Two modified Newton-Raphson methods for solving nonlinear equations are suggested. Both of the methods are free from second derivatives. Numerical examples are made to show the performance of the presented methods, and to compare with other ones. The numerical results illustrate that the proposed methods are more efficient and performs better than Newton-Raphson method."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly outlines the primary objective and convergence targets of the Newton-Raphson method, supported by appropriate citations.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "A key target for this method is reaching machine-precision solutions within four to five iterations, a standard that underscores its efficiency compared to more laborious numerical schemes [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases"
+            },
+            {
+              "block": "6.2",
+              "claim": "Literature indicates that the Newton\u2013Raphson method typically maintains a convergence order p \u2248 2.00 \u00b1 0.05 across various test cases, including polynomial and transcendental equations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05"
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Section 7.0 clearly states the objectives regarding quadratic convergence and cites source 1 properly.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "This rate of convergence is the method's defining advantage, allowing for machine-precision solutions\u2014often reaching 10^(-15) accuracy\u2014within approximately four to five iterations across diverse test equations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases"
+            },
+            {
+              "block": "7.1",
+              "claim": "When the derivative satisfies a Lipschitz condition, the error at each step becomes proportional to the square of the error at the previous step [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "7.1",
+              "claim": "Therefore, the objective is to establish a valid radius of convergence that ensures the rapid asymptotic behavior reported in literature, where empirical testing has confirmed p values in the range of 2.00 \u00b1 0.05 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05"
+            },
+            {
+              "block": "7.2",
+              "claim": "The objective is to identify the precise threshold where the iteration count begins to significantly outperform interval-halving or secant methods [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "substantially fewer iterations compared with bisection and secant methods"
+            },
+            {
+              "block": "7.0",
+              "claim": "The primary objective of this case study is to verify the conditions under which the Newton\u2013Raphson method sustains a quadratic convergence order, designated as p approximately equal to 2.0.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.0",
+              "claim": "However, this efficiency is contingent upon the local topography of the function and the proximity of the initial starting value to the actual root.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.0",
+              "claim": "For the convergence to be truly quadratic, the function must be twice differentiable in the neighborhood of the root, and the first derivative must not vanish.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "The section discusses the extension of the method to Banach spaces and integral equations, correctly citing the provided source.",
+          "claims": [
+            {
+              "block": "8.0",
+              "claim": "This functional scope encompasses various classes of nonlinear Fredholm and Volterra integral equations, where the method is utilized to solve for unknown functions rather than discrete scalar values [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Numerical examples illustrate the theoretical results and demonstrate the effectiveness of the method for various classes of nonlinear Fredholm and Volterra integral equations."
+            },
+            {
+              "block": "8.1",
+              "claim": "Volterra equations represent its application in time-dependent evolutionary processes where history affects current states [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Numerical examples illustrate the theoretical results and demonstrate the effectiveness of the method for various classes of nonlinear Fredholm and Volterra integral equations."
+            },
+            {
+              "block": "8.2",
+              "claim": "By restricting the focus to these well-defined classes of integral and algebraic equations, the study provides a rigorous framework for assessing the effectiveness of iterative root-finding techniques.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "8.2",
+              "claim": "This procedural approach ensures that the convergence criteria, error bounds, and residual decay patterns derived are applicable to both simple root-finding and the solution of complex nonlinear operator equations encountered in theoretical physics and applied engineering [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation."
+            },
+            {
+              "block": "8.2",
+              "claim": "While some variations aim to eliminate the need for second derivatives or simplify the calculation of the Jacobian in highly complex systems, this analysis prioritizes the fundamental derivative-based update [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Two modified Newton-Raphson methods for solving nonlinear equations are suggested. Both of the methods are free from second derivatives."
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines finite and infinite-dimensional contexts, referencing the required sources for convergence and empirical performance.",
+          "claims": [
+            {
+              "block": "9.0",
+              "claim": "As established in contemporary research, the method exhibits high efficiency for various classes of equations, including polynomial, transcendental, and exponential forms, often reaching machine-precision solutions within four to five iterations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases"
+            },
+            {
+              "block": "9.0",
+              "claim": "The scope extends beyond simple scalars to encompass nonlinear integral equations in Banach spaces, provided the Fr\u00e9chet derivative of the operator is well-defined and satisfies necessary continuity conditions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents a comprehensive convergence analysis of the Newton-Raphson method applied to nonlinear integral equations in Banach spaces. We establish local and global convergence theorems under appropriate conditions on the Fr\u00e9chet derivative of the integral operator."
+            },
+            {
+              "block": "9.1",
+              "claim": "Results from such sequences typically reflect the quadratic convergence order of p \u2248 2.00 observed in empirical simulations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05"
+            },
+            {
+              "block": "9.2",
+              "claim": "By applying a rigorous framework to Fredholm and Volterra integral equations, researchers have established that the quadratic convergence property is preserved in infinite-dimensional settings [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            }
+          ],
+          "findings": []
+        },
+        "s9.3": {
+          "verdict": "pass",
+          "assessment": "The illustrative analysis correctly performs the single-step update calculation.",
+          "claims": [
+            {
+              "block": "9.4",
+              "claim": "Inputs: Initial guess x0 = 1; Function value f = 1; First derivative at x0 df = 2.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "9.5",
+              "claim": "Newton update step: \u03b4 = f / df = 1 / 2 = 0.5. First iteration value: x1 = x0 - \u03b4 = 1 - 0.5 = 0.5.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s10.0": {
+          "verdict": "pass",
+          "assessment": "Methodology section accurately details the algorithm derivation and cites source 1 and 3 appropriately.",
+          "claims": [
+            {
+              "block": "10.0",
+              "claim": "Neglecting higher-order terms of (x* - x(n))\u00b2, the linear approximation allows for the isolation of the next iterative term, creating a sequence that converges rapidly under appropriate local conditions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence."
+            },
+            {
+              "block": "10.1",
+              "claim": "When the second derivative is bounded and the first derivative remains non-zero, the error at each step is roughly proportional to the square of the error at the previous step, characterizing the quadratic convergence nature of the algorithm [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "10.2",
+              "claim": "This structured approach ensures that the iteration achieves the high-precision results documented in numerical simulations, typically requiring significantly fewer steps than interval-halving techniques to reach machine epsilon [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives"
+            }
+          ],
+          "findings": []
+        },
+        "s12.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes simulation results regarding quadratic convergence and iteration counts using source 1.",
+          "claims": [
+            {
+              "block": "12.1",
+              "claim": "Analysis of iteration data reveals that machine-precision solutions are consistently obtained within four to five iterations, provided the initial approximation is sufficiently close to the root",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases"
+            }
+          ],
+          "findings": []
+        },
+        "s12.2": {
+          "verdict": "pass",
+          "assessment": "Benefits and trade-offs are correctly articulated with appropriate citations supporting empirical convergence order and modified methods.",
+          "claims": [
+            {
+              "block": "12.3",
+              "claim": "Numerical benchmarking across polynomial, transcendental, and exponential test cases confirms an empirical convergence order of approximately 2.00, with a variation margin of \u00b10.05",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05"
+            },
+            {
+              "block": "12.4",
+              "claim": "In scenarios where the derivative is complex to evaluate, modified versions that bypass higher-order derivatives may offer improved overall performance",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Both of the methods are free from second derivatives. Numerical examples are made to show the performance of the presented methods, and to compare with other ones. The numerical results illustrate that the proposed methods are more efficient and performs better than Newton-Raphson method."
+            }
+          ],
+          "findings": []
+        },
+        "s11.0": {
+          "verdict": "pass",
+          "assessment": "The methodology section adequately details the numerical verification framework, logging, and test procedures.",
+          "claims": [
+            {
+              "block": "11.0",
+              "claim": "This logging allows for the empirical determination of the convergence order by analyzing the ratio of the errors between consecutive steps, ensuring the behavior aligns with theoretical expectations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "General Background: Nonlinear equations frequently arise in engineering and applied sciences and require reliable iterative numerical techniques for accurate root approximation. Specific Background: Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence. Knowledge Gap: Despite its theoretical advantages, detailed numerical simulation integrating convergence verification, residual decay analysis, sensitivity to initial guesses, and comparison with alternative classical methods across representative nonlinear equations remains limited in a unified framework."
+            },
+            {
+              "block": "11.1",
+              "claim": "This systematic approach ensures that the sensitivity of the method to different functional topographies, such as steep gradients or near-zero derivatives, is captured through iterative data points rather than purely theoretical assumptions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Highlights: \u2022 Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases\u2022 Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives\u2022 Convergence Behavior Varies With Starting Approximation Near Inflection or Flat Function Regions"
+            },
+            {
+              "block": "11.2",
+              "claim": "The resulting dataset provides the necessary evidence to support the final evaluation of the method's performance and reliability in practical computational scenarios [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "These findings provide validated guidance for selecting initial approximations, interpreting convergence behavior, and applying the Newton\u2013Raphson method efficiently in numerical analysis and engineering computation contexts."
+            },
+            {
+              "block": "11.2",
+              "claim": "The resulting dataset provides the necessary evidence to support the final evaluation of the method's performance and reliability in practical computational scenarios [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation."
+            },
+            {
+              "block": "11.3",
+              "claim": "By ensuring that these numerical conditions are documented alongside the iteration counts, the study establishes a comprehensive profile of the method's behavior, facilitating a deeper understanding of how the mathematical properties of a function dictate the success of the numerical implementation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition. We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation."
+            }
+          ],
+          "findings": []
+        },
+        "s13.0": {
+          "verdict": "pass",
+          "assessment": "Section 13.0 correctly states convergence characteristics and residual decay citing source 1.",
+          "claims": [
+            {
+              "block": "13.1",
+              "claim": "This case study confirms that the Newton\u2013Raphson method operates with a characteristic quadratic convergence order, designated as p \u2248 2.00",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05"
+            }
+          ],
+          "findings": []
+        },
+        "s13.2": {
+          "verdict": "pass",
+          "assessment": "Illustrative calculations and local convergence conditions are correctly stated and supported by cited literature.",
+          "claims": [
+            {
+              "block": "13.3",
+              "claim": "As the iterations progress, the residual decay is observed to accelerate, consistently outperforming alternative classical methods like the bisection or secant approaches in total computational steps",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives"
+            },
+            {
+              "block": "13.4",
+              "claim": "However, the benefits are strictly local; the rapid convergence is only guaranteed once the approximation enters the neighborhood of the root where the Lipschitz condition on the derivative holds",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            }
+          ],
+          "findings": []
+        },
+        "s14.0": {
+          "verdict": "pass",
+          "assessment": "Section 8 adequately covers challenges and mitigation strategies with appropriate source citations.",
+          "claims": [
+            {
+              "block": "14.0",
+              "claim": "This instability occurs because the update step \u0394 = f(x)/f'(x) becomes excessively large when the denominator is small, pushing the subsequent approximation far outside the valid neighborhood of the root [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Convergence Behavior Varies With Starting Approximation Near Inflection or Flat Function Regions"
+            },
+            {
+              "block": "14.1",
+              "claim": "For instance, a safe-guarded approach may utilize bisection steps until the approximation is within a verified convergence interval, at which point the system switches to the Newton\u2013Raphson update to finalize the precision [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Numerical examples are made to show the performance of the presented methods, and to compare with other ones."
+            },
+            {
+              "block": "14.2",
+              "claim": "Further validation of these findings would require testing the method against operator equations in infinite-dimensional spaces, such as nonlinear integral equations [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results extend classical finite-dimensional convergence theory to infinite-dimensional function spaces and provide a rigorous framework for analyzing iterative solutions of operator equations."
+            }
+          ],
+          "findings": []
+        },
+        "s16.0": {
+          "verdict": "pass",
+          "assessment": "Section 9 provides a concise conclusion summarizing the findings, operational constraints, and theoretical foundations of the Newton-Raphson method with proper citations.",
+          "claims": [
+            {
+              "block": "16.0",
+              "claim": "This case study confirms that the Newton-Raphson method remains a benchmark for solving nonlinear equations due to its characteristic quadratic convergence order.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.0",
+              "claim": "By utilizing derivative information, the method achieves machine-precision solutions within a minimal number of iterations\u2014typically four to five in well-behaved systems\u2014which is a significant improvement over derivative-free alternatives like the bisection or secant methods [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Numerical simulations confirm machine-precision solutions within four to five iterations, empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05, rapid residual decay, and substantially fewer iterations compared with bisection and secant methods"
+            },
+            {
+              "block": "16.0",
+              "claim": "The analysis demonstrated that the iterative update formula, derived from Taylor series expansions, provides a highly efficient path to root approximation provided that the initial guess is located within the convergence neighborhood where the function is sufficiently smooth and its derivative is non-zero, ensuring rapid error reduction across successive steps.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.0",
+              "claim": "This underlying mathematical mechanism relies on linearizing the nonlinear function at each current estimate, projecting the tangent line to intersect the horizontal axis to generate the subsequent approximation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.1",
+              "claim": "Despite its speed, the method's sensitivity to the initial starting point remains its most significant operational constraint.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.1",
+              "claim": "The findings indicate that starting points near inflection points or flat regions of the function can lead to divergence or oscillation, highlighting the necessity of careful selection or the use of hybrid search algorithms to locate a viable starting region [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Convergence Behavior Varies With Starting Approximation Near Inflection or Flat Function Regions"
+            },
+            {
+              "block": "16.1",
+              "claim": "The findings indicate that starting points near inflection points or flat regions of the function can lead to divergence or oscillation, highlighting the necessity of careful selection or the use of hybrid search algorithms to locate a viable starting region [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In this paper, we mainly study the numerical algorithms for simple root of nonlinear equations based on Newton-Raphson method. Two modified Newton-Raphson methods for solving nonlinear equations are suggested."
+            },
+            {
+              "block": "16.1",
+              "claim": "The local convergence theorem, particularly when extended to Banach spaces and integral equations, emphasizes that Lipschitz continuity of the derivative is a prerequisite for predictable performance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "16.1",
+              "claim": "Without these conditions, the method's reliability decreases, necessitating the use of alternative numerical techniques or global optimization safeguards to ensure stability during execution.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.2",
+              "claim": "In summary, the Newton-Raphson method represents a trade-off between computational complexity and speed of convergence.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.2",
+              "claim": "While the requirement for explicit derivative calculations and proximity to the root may limit its standalone application in some complex scenarios, its performance near the solution is unsurpassed for precision.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.2",
+              "claim": "Future developments in numerical analysis continue to focus on modified Newton-type methods that eliminate the need for high-order derivatives while preserving the rapid asymptotic decay of error.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s15.0": {
+          "verdict": "pass",
+          "assessment": "Section appropriately analyzes challenges and solutions with valid citations.",
+          "claims": [
+            {
+              "block": "15.0",
+              "claim": "To address these limitations, researchers have developed modified algorithms that maintain iterative efficiency without requiring high-order derivative information or specific second-derivative calculations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Two modified Newton-Raphson methods for solving nonlinear equations are suggested. Both of the methods are free from second derivatives."
+            },
+            {
+              "block": "15.1",
+              "claim": "By initiating the search with a robust, albeit slower, interval halving technique, the solver can reach a sufficiently close neighborhood of the root where the Newton-Raphson method's quadratic convergence is guaranteed to take effect [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "15.2",
+              "claim": "For operator equations in infinite-dimensional spaces, such as those found in nonlinear integral equations, the application of Lipschitz conditions on the Fr\u00e9chet derivative provides a rigorous mechanism for ensuring convergence [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We establish local and global convergence theorems under appropriate conditions on the Fr\u00e9chet derivative of the integral operator. The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Numerical Simulation and Error Analysis of the Newton\u2013Raphson Method for Solving Nonlinear Equations",
+          "authors": [
+            "Kazar"
+          ],
+          "year": 2026,
+          "doi": "10.21070/acopen.11.2026.13957",
+          "url": "https://doi.org/10.21070/acopen.11.2026.13957",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "General Background: Nonlinear equations frequently arise in engineering and applied sciences and require reliable iterative numerical techniques for accurate root approximation. Specific Background: Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence. Knowledge Gap: Despite its theoretical advantages, detailed numerical simulation integrating convergence verification, residual decay analysis, sensitivity to initial guesses, and comparison with alternative classical methods across representative nonlinear equations remains limited in a unified framework. Aims: This study analytically derives the Newton\u2013Raphson iteration from Taylor expansion, verifies its quadratic convergence, implements a complete Python-based simulator with iteration logging, and evaluates performance using four representative nonlinear equations, including polynomial, transcendental, and exponential cases. Results: Numerical simulations confirm machine-precision solutions within four to five iterations, empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05, rapid residual decay, and substantially fewer iterations compared with bisection and secant methods, while also demonstrating sensitivity patterns related to initial guesses near inflection or flat regions. Novelty: The study integrates rigorous derivation, numerical simulation, graphical convergence interpretation, residual evaluation, and comparative benchmarking within a single structured analysis of four canonical test equations. Implications: These findings provide validated guidance for selecting initial approximations, interpreting convergence behavior, and applying the Newton\u2013Raphson method efficiently in numerical analysis and engineering computation contexts. Highlights: \u2022 Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases\u2022 Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives\u2022 Convergence Behavior Varies With Starting Approximation Near Inflection or Flat Function Regions Keywords: Newton Raphson Method, Nonlinear Equations, Quadratic Convergence, Numerical Simulation, Error Analysis.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Improved Newton-Raphson Methods for Solving Nonlinear Equations",
+          "authors": [
+            "Fang",
+            "Pang"
+          ],
+          "year": 2017,
+          "doi": "10.24297/jam.v13i5.6533",
+          "url": "https://doi.org/10.24297/jam.v13i5.6533",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "In this paper, we mainly study the numerical algorithms for simple root of nonlinear equations based on Newton-Raphson method. Two modified Newton-Raphson methods for solving nonlinear equations are suggested. Both of the methods are free from second derivatives. Numerical examples are made to show the performance of the presented methods, and to compare with other ones. The numerical results illustrate that the proposed methods are more efficient and performs better than Newton-Raphson method.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Convergence Analysis of Newton-Raphson Method for Nonlinear Integral Equations",
+          "authors": [
+            "Augustine"
+          ],
+          "year": 2025,
+          "doi": "10.63090/ijpsrs/3139.8995.0005",
+          "url": "https://doi.org/10.63090/ijpsrs/3139.8995.0005",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper presents a comprehensive convergence analysis of the Newton-Raphson method applied to nonlinear integral equations in Banach spaces. We establish local and global convergence theorems under appropriate conditions on the Fr\u00e9chet derivative of the integral operator. The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition. We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation. Numerical examples illustrate the theoretical results and demonstrate the effectiveness of the method for various classes of nonlinear Fredholm and Volterra integral equations. The results extend classical finite-dimensional convergence theory to infinite-dimensional function spaces and provide a rigorous framework for analyzing iterative solutions of operator equations.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "2cd5f9e3aeceedc93bc78242181549b1b7fa71057686e0604866404eeffda9bb",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b21-newton-modern.docx",
+    "sha256": "bcabefa595ad0ee3bfa0103b7aeb36ff94c758c129c4d5c6af2806ff56df31a8",
+    "bookmarks": 18,
+    "links": 3
+  },
+  "b21-newton-classic": {
+    "ok": true,
+    "pages": 18,
+    "warnings": [],
+    "fill": {
+      "2": 93.9,
+      "3": 92.8,
+      "4": 93.0,
+      "5": 91.3,
+      "6": 90.7,
+      "7": 89.5,
+      "8": 87.4,
+      "9": 90.9,
+      "10": 93.0,
+      "11": 94.7,
+      "12": 92.4,
+      "13": 92.4,
+      "14": 91.7,
+      "15": 87.5,
+      "16": 91.3,
+      "17": 87.4
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.94,
+        "band_coverage_pct": 69.86,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 92.76,
+        "band_coverage_pct": 71.21,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 92.98,
+        "band_coverage_pct": 58.22,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 91.29,
+        "band_coverage_pct": 64.11,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 90.72,
+        "band_coverage_pct": 53.29,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 89.49,
+        "band_coverage_pct": 50.14,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 87.36,
+        "band_coverage_pct": 48.36,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 90.92,
+        "band_coverage_pct": 54.93,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 93.0,
+        "band_coverage_pct": 62.05,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 94.72,
+        "band_coverage_pct": 73.19,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 92.38,
+        "band_coverage_pct": 51.64,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 92.44,
+        "band_coverage_pct": 69.97,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 91.68,
+        "band_coverage_pct": 69.59,
+        "largest_internal_gap_pt": 36.3
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 87.52,
+        "band_coverage_pct": 52.05,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 91.27,
+        "band_coverage_pct": 54.93,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 17,
+        "body": true,
+        "vertical_fill_pct": 87.36,
+        "band_coverage_pct": 48.36,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 18,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 38.68,
+        "largest_internal_gap_pt": 195.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.9
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 15 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 6 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.9,
+          "status": "assessed",
+          "findings": [
+            "28 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.34,
+      "metrics": {
+        "pages": 18,
+        "ordinary_body_min_span_pct": 87.36,
+        "ordinary_body_avg_span_pct": 91.5,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 19,
+      "totalSections": 19,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s12.2",
+              "page": 13,
+              "section": "7.2 Benefits",
+              "block": "12.3",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "However, this efficiency is conditional; sensitivity analysis shows that starting the process near inflection points or flat regions can lead to increased iteration counts or iterative failure."
+            },
+            {
+              "sectionId": "s16.0",
+              "page": 17,
+              "section": "9. Conclusion",
+              "block": "16.1",
+              "category": "unsupported safety claim",
+              "severity": "critical",
+              "message": "Safety or compliance requires applicable criteria and supporting analysis.",
+              "evidence": "Without these conditions, the method's reliability decreases, necessitating the use of more robust but slower numerical techniques to ensure safety and accuracy in complex engineering modeling environments."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "4. Objective",
+              "block": "6.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "The standard Newton-Raphson method only requires the first derivative to exist and be continuous near the root; the second derivative is not required.",
+              "evidence": "This requires the second derivative to exist, ensuring the curvature of the function supports the linear approximation."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s16.0",
+              "page": 17,
+              "section": "9. Conclusion",
+              "block": "16.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Starting points near inflection points or flat regions typically cause slow convergence, division by zero, or stepping far away, rather than causing catastrophic numerical overflow during execution.",
+              "evidence": "prevent catastrophic numerical overflow during execution"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background section correctly outlines local linearization and references sources appropriately.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "This process transforms a complex nonlinear problem into a series of manageable linear steps, where each update reduces the residual error based on the ratio of the function value to its rate of change",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence."
+            },
+            {
+              "block": "2.1",
+              "claim": "In such scenarios, the number of correct significant digits approximately doubles with each iteration, a performance trait that distinguishes the Newton\u2013Raphson approach from first-order methods like the secant or bisection techniques",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "2.2",
+              "claim": "By maintaining a balance between iterative efficiency and the computational cost of calculating derivatives, the Newton\u2013Raphson method remains a standard tool for high-precision numerical computation in diverse scientific fields",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Theoretical background extends appropriately to Banach spaces and Lipschitz conditions as supported by source [3].",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "For nonlinear Fredholm and Volterra integral equations, both local and global convergence theorems depend directly on the operator's Fr\u00e9chet derivative satisfying a Lipschitz condition within a defined neighborhood surrounding the exact solution",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We establish local and global convergence theorems under appropriate conditions on the Fr\u00e9chet derivative of the integral operator. The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "3.1",
+              "claim": "Furthermore, the convergence framework yields explicit error bounds and convergence rate estimates that provide practical stopping criteria for determining when the iterative process has achieved an acceptable numerical tolerance",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation."
+            },
+            {
+              "block": "3.3",
+              "claim": "By balancing the theoretical requirements of invertibility and Lipschitz continuity against the computational demands of discretizing continuous operators, practitioners can establish reliable frameworks for solving operator equations while recognizing the strict local boundaries under which quadratic convergence is guaranteed",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results extend classical finite-dimensional convergence theory to infinite-dimensional function spaces and provide a rigorous framework for analyzing iterative solutions of operator equations."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Overview presents clear objectives and baseline inputs consistent with source [1].",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "In such simulations, the method is designed to provide machine-precision solutions typically within four to five iterations, demonstrating its high efficiency compared to interval-halving or derivative-free alternatives",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Numerical simulations confirm machine-precision solutions within four to five iterations, empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05"
+            },
+            {
+              "block": "4.1",
+              "claim": "Numerical benchmarks indicate that the empirical convergence order remains stable at approximately 2.00, confirming the theoretical quadratic behavior",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Numerical simulations confirm machine-precision solutions within four to five iterations, empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately sets up the Newton-Raphson method and properly cites the reference source for iterative numerical root-finding.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Because exact symbolic solutions are generally unattainable for these problems, practitioners rely on iterative numerical root-finding algorithms to generate a sequence of successively refined approximations that approach the true root within a prescribed tolerance [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Nonlinear equations frequently arise in engineering and applied sciences and require reliable iterative numerical techniques for accurate root approximation."
+            },
+            {
+              "block": "1.1",
+              "claim": "Unlike bracketing methods that merely bisect an interval containing a sign change, the Newton\u2013Raphson approach replaces the nonlinear function at each step with its tangent line and adopts the line's horizontal intercept as the next estimate [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence."
+            },
+            {
+              "block": "1.0",
+              "claim": "In engineering, physics, and applied mathematics, governing relationships frequently take the form of transcendental or high-degree nonlinear algebraic equations that cannot be rearranged to isolate the unknown variable in closed form.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "Among the classical techniques developed for this purpose, the Newton\u2013Raphson method stands out for its reliance on local derivative information to accelerate convergence.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "When the starting value lies close to a simple root where the derivative is non-zero and well-behaved, this linear projection yields theoretically quadratic convergence, reducing the approximation error sharply with each successive iteration.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "However, because the update divides by the first derivative, the procedure is sensitive to starting approximations located near flat regions or inflection points, making disciplined analysis of its domain of validity essential.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Section provides clear comparative overview of root-finding algorithms, properly citing sources [1] and [2] for baseline performance and modified Newton-Raphson methods.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Numerical investigations confirm that the method reaches machine-precision solutions substantially faster than both the bisection method and the secant method across representative polynomial, transcendental, and exponential test cases [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases\u2022 Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives"
+            },
+            {
+              "block": "5.2",
+              "claim": "Notably, Fang and Pang (2017) proposed two modified Newton\u2013Raphson methods that are completely free from second-derivative evaluations while still improving overall computational efficiency [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Two modified Newton-Raphson methods for solving nonlinear equations are suggested. Both of the methods are free from second derivatives. Numerical examples are made to show the performance of the presented methods, and to compare with other ones. The numerical results illustrate that the proposed methods are more efficient and performs better than Newton-Raphson method."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly outlines the primary objective and convergence targets of the Newton-Raphson method, supported by appropriate citations.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "A key target for this method is reaching machine-precision solutions within four to five iterations, a standard that underscores its efficiency compared to more laborious numerical schemes [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases"
+            },
+            {
+              "block": "6.2",
+              "claim": "Literature indicates that the Newton\u2013Raphson method typically maintains a convergence order p \u2248 2.00 \u00b1 0.05 across various test cases, including polynomial and transcendental equations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05"
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Section 7.0 clearly states the objectives regarding quadratic convergence and cites source 1 properly.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "This rate of convergence is the method's defining advantage, allowing for machine-precision solutions\u2014often reaching 10^(-15) accuracy\u2014within approximately four to five iterations across diverse test equations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases"
+            },
+            {
+              "block": "7.1",
+              "claim": "When the derivative satisfies a Lipschitz condition, the error at each step becomes proportional to the square of the error at the previous step [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "7.1",
+              "claim": "Therefore, the objective is to establish a valid radius of convergence that ensures the rapid asymptotic behavior reported in literature, where empirical testing has confirmed p values in the range of 2.00 \u00b1 0.05 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05"
+            },
+            {
+              "block": "7.2",
+              "claim": "The objective is to identify the precise threshold where the iteration count begins to significantly outperform interval-halving or secant methods [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "substantially fewer iterations compared with bisection and secant methods"
+            },
+            {
+              "block": "7.0",
+              "claim": "The primary objective of this case study is to verify the conditions under which the Newton\u2013Raphson method sustains a quadratic convergence order, designated as p approximately equal to 2.0.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.0",
+              "claim": "However, this efficiency is contingent upon the local topography of the function and the proximity of the initial starting value to the actual root.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.0",
+              "claim": "For the convergence to be truly quadratic, the function must be twice differentiable in the neighborhood of the root, and the first derivative must not vanish.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "The section discusses the extension of the method to Banach spaces and integral equations, correctly citing the provided source.",
+          "claims": [
+            {
+              "block": "8.0",
+              "claim": "This functional scope encompasses various classes of nonlinear Fredholm and Volterra integral equations, where the method is utilized to solve for unknown functions rather than discrete scalar values [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Numerical examples illustrate the theoretical results and demonstrate the effectiveness of the method for various classes of nonlinear Fredholm and Volterra integral equations."
+            },
+            {
+              "block": "8.1",
+              "claim": "Volterra equations represent its application in time-dependent evolutionary processes where history affects current states [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Numerical examples illustrate the theoretical results and demonstrate the effectiveness of the method for various classes of nonlinear Fredholm and Volterra integral equations."
+            },
+            {
+              "block": "8.2",
+              "claim": "By restricting the focus to these well-defined classes of integral and algebraic equations, the study provides a rigorous framework for assessing the effectiveness of iterative root-finding techniques.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "8.2",
+              "claim": "This procedural approach ensures that the convergence criteria, error bounds, and residual decay patterns derived are applicable to both simple root-finding and the solution of complex nonlinear operator equations encountered in theoretical physics and applied engineering [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation."
+            },
+            {
+              "block": "8.2",
+              "claim": "While some variations aim to eliminate the need for second derivatives or simplify the calculation of the Jacobian in highly complex systems, this analysis prioritizes the fundamental derivative-based update [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Two modified Newton-Raphson methods for solving nonlinear equations are suggested. Both of the methods are free from second derivatives."
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines finite and infinite-dimensional contexts, referencing the required sources for convergence and empirical performance.",
+          "claims": [
+            {
+              "block": "9.0",
+              "claim": "As established in contemporary research, the method exhibits high efficiency for various classes of equations, including polynomial, transcendental, and exponential forms, often reaching machine-precision solutions within four to five iterations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases"
+            },
+            {
+              "block": "9.0",
+              "claim": "The scope extends beyond simple scalars to encompass nonlinear integral equations in Banach spaces, provided the Fr\u00e9chet derivative of the operator is well-defined and satisfies necessary continuity conditions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents a comprehensive convergence analysis of the Newton-Raphson method applied to nonlinear integral equations in Banach spaces. We establish local and global convergence theorems under appropriate conditions on the Fr\u00e9chet derivative of the integral operator."
+            },
+            {
+              "block": "9.1",
+              "claim": "Results from such sequences typically reflect the quadratic convergence order of p \u2248 2.00 observed in empirical simulations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05"
+            },
+            {
+              "block": "9.2",
+              "claim": "By applying a rigorous framework to Fredholm and Volterra integral equations, researchers have established that the quadratic convergence property is preserved in infinite-dimensional settings [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            }
+          ],
+          "findings": []
+        },
+        "s9.3": {
+          "verdict": "pass",
+          "assessment": "The illustrative analysis correctly performs the single-step update calculation.",
+          "claims": [
+            {
+              "block": "9.4",
+              "claim": "Inputs: Initial guess x0 = 1; Function value f = 1; First derivative at x0 df = 2.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "9.5",
+              "claim": "Newton update step: \u03b4 = f / df = 1 / 2 = 0.5. First iteration value: x1 = x0 - \u03b4 = 1 - 0.5 = 0.5.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s10.0": {
+          "verdict": "pass",
+          "assessment": "Methodology section accurately details the algorithm derivation and cites source 1 and 3 appropriately.",
+          "claims": [
+            {
+              "block": "10.0",
+              "claim": "Neglecting higher-order terms of (x* - x(n))\u00b2, the linear approximation allows for the isolation of the next iterative term, creating a sequence that converges rapidly under appropriate local conditions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence."
+            },
+            {
+              "block": "10.1",
+              "claim": "When the second derivative is bounded and the first derivative remains non-zero, the error at each step is roughly proportional to the square of the error at the previous step, characterizing the quadratic convergence nature of the algorithm [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "10.2",
+              "claim": "This structured approach ensures that the iteration achieves the high-precision results documented in numerical simulations, typically requiring significantly fewer steps than interval-halving techniques to reach machine epsilon [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives"
+            }
+          ],
+          "findings": []
+        },
+        "s12.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes simulation results regarding quadratic convergence and iteration counts using source 1.",
+          "claims": [
+            {
+              "block": "12.1",
+              "claim": "Analysis of iteration data reveals that machine-precision solutions are consistently obtained within four to five iterations, provided the initial approximation is sufficiently close to the root",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases"
+            }
+          ],
+          "findings": []
+        },
+        "s12.2": {
+          "verdict": "pass",
+          "assessment": "Benefits and trade-offs are correctly articulated with appropriate citations supporting empirical convergence order and modified methods.",
+          "claims": [
+            {
+              "block": "12.3",
+              "claim": "Numerical benchmarking across polynomial, transcendental, and exponential test cases confirms an empirical convergence order of approximately 2.00, with a variation margin of \u00b10.05",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05"
+            },
+            {
+              "block": "12.4",
+              "claim": "In scenarios where the derivative is complex to evaluate, modified versions that bypass higher-order derivatives may offer improved overall performance",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Both of the methods are free from second derivatives. Numerical examples are made to show the performance of the presented methods, and to compare with other ones. The numerical results illustrate that the proposed methods are more efficient and performs better than Newton-Raphson method."
+            }
+          ],
+          "findings": []
+        },
+        "s11.0": {
+          "verdict": "pass",
+          "assessment": "The methodology section adequately details the numerical verification framework, logging, and test procedures.",
+          "claims": [
+            {
+              "block": "11.0",
+              "claim": "This logging allows for the empirical determination of the convergence order by analyzing the ratio of the errors between consecutive steps, ensuring the behavior aligns with theoretical expectations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "General Background: Nonlinear equations frequently arise in engineering and applied sciences and require reliable iterative numerical techniques for accurate root approximation. Specific Background: Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence. Knowledge Gap: Despite its theoretical advantages, detailed numerical simulation integrating convergence verification, residual decay analysis, sensitivity to initial guesses, and comparison with alternative classical methods across representative nonlinear equations remains limited in a unified framework."
+            },
+            {
+              "block": "11.1",
+              "claim": "This systematic approach ensures that the sensitivity of the method to different functional topographies, such as steep gradients or near-zero derivatives, is captured through iterative data points rather than purely theoretical assumptions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Highlights: \u2022 Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases\u2022 Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives\u2022 Convergence Behavior Varies With Starting Approximation Near Inflection or Flat Function Regions"
+            },
+            {
+              "block": "11.2",
+              "claim": "The resulting dataset provides the necessary evidence to support the final evaluation of the method's performance and reliability in practical computational scenarios [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "These findings provide validated guidance for selecting initial approximations, interpreting convergence behavior, and applying the Newton\u2013Raphson method efficiently in numerical analysis and engineering computation contexts."
+            },
+            {
+              "block": "11.2",
+              "claim": "The resulting dataset provides the necessary evidence to support the final evaluation of the method's performance and reliability in practical computational scenarios [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation."
+            },
+            {
+              "block": "11.3",
+              "claim": "By ensuring that these numerical conditions are documented alongside the iteration counts, the study establishes a comprehensive profile of the method's behavior, facilitating a deeper understanding of how the mathematical properties of a function dictate the success of the numerical implementation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition. We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation."
+            }
+          ],
+          "findings": []
+        },
+        "s13.0": {
+          "verdict": "pass",
+          "assessment": "Section 13.0 correctly states convergence characteristics and residual decay citing source 1.",
+          "claims": [
+            {
+              "block": "13.1",
+              "claim": "This case study confirms that the Newton\u2013Raphson method operates with a characteristic quadratic convergence order, designated as p \u2248 2.00",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05"
+            }
+          ],
+          "findings": []
+        },
+        "s13.2": {
+          "verdict": "pass",
+          "assessment": "Illustrative calculations and local convergence conditions are correctly stated and supported by cited literature.",
+          "claims": [
+            {
+              "block": "13.3",
+              "claim": "As the iterations progress, the residual decay is observed to accelerate, consistently outperforming alternative classical methods like the bisection or secant approaches in total computational steps",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives"
+            },
+            {
+              "block": "13.4",
+              "claim": "However, the benefits are strictly local; the rapid convergence is only guaranteed once the approximation enters the neighborhood of the root where the Lipschitz condition on the derivative holds",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            }
+          ],
+          "findings": []
+        },
+        "s14.0": {
+          "verdict": "pass",
+          "assessment": "Section 8 adequately covers challenges and mitigation strategies with appropriate source citations.",
+          "claims": [
+            {
+              "block": "14.0",
+              "claim": "This instability occurs because the update step \u0394 = f(x)/f'(x) becomes excessively large when the denominator is small, pushing the subsequent approximation far outside the valid neighborhood of the root [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Convergence Behavior Varies With Starting Approximation Near Inflection or Flat Function Regions"
+            },
+            {
+              "block": "14.1",
+              "claim": "For instance, a safe-guarded approach may utilize bisection steps until the approximation is within a verified convergence interval, at which point the system switches to the Newton\u2013Raphson update to finalize the precision [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Numerical examples are made to show the performance of the presented methods, and to compare with other ones."
+            },
+            {
+              "block": "14.2",
+              "claim": "Further validation of these findings would require testing the method against operator equations in infinite-dimensional spaces, such as nonlinear integral equations [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results extend classical finite-dimensional convergence theory to infinite-dimensional function spaces and provide a rigorous framework for analyzing iterative solutions of operator equations."
+            }
+          ],
+          "findings": []
+        },
+        "s16.0": {
+          "verdict": "pass",
+          "assessment": "Section 9 provides a concise conclusion summarizing the findings, operational constraints, and theoretical foundations of the Newton-Raphson method with proper citations.",
+          "claims": [
+            {
+              "block": "16.0",
+              "claim": "This case study confirms that the Newton-Raphson method remains a benchmark for solving nonlinear equations due to its characteristic quadratic convergence order.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.0",
+              "claim": "By utilizing derivative information, the method achieves machine-precision solutions within a minimal number of iterations\u2014typically four to five in well-behaved systems\u2014which is a significant improvement over derivative-free alternatives like the bisection or secant methods [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Numerical simulations confirm machine-precision solutions within four to five iterations, empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05, rapid residual decay, and substantially fewer iterations compared with bisection and secant methods"
+            },
+            {
+              "block": "16.0",
+              "claim": "The analysis demonstrated that the iterative update formula, derived from Taylor series expansions, provides a highly efficient path to root approximation provided that the initial guess is located within the convergence neighborhood where the function is sufficiently smooth and its derivative is non-zero, ensuring rapid error reduction across successive steps.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.0",
+              "claim": "This underlying mathematical mechanism relies on linearizing the nonlinear function at each current estimate, projecting the tangent line to intersect the horizontal axis to generate the subsequent approximation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.1",
+              "claim": "Despite its speed, the method's sensitivity to the initial starting point remains its most significant operational constraint.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.1",
+              "claim": "The findings indicate that starting points near inflection points or flat regions of the function can lead to divergence or oscillation, highlighting the necessity of careful selection or the use of hybrid search algorithms to locate a viable starting region [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Convergence Behavior Varies With Starting Approximation Near Inflection or Flat Function Regions"
+            },
+            {
+              "block": "16.1",
+              "claim": "The findings indicate that starting points near inflection points or flat regions of the function can lead to divergence or oscillation, highlighting the necessity of careful selection or the use of hybrid search algorithms to locate a viable starting region [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In this paper, we mainly study the numerical algorithms for simple root of nonlinear equations based on Newton-Raphson method. Two modified Newton-Raphson methods for solving nonlinear equations are suggested."
+            },
+            {
+              "block": "16.1",
+              "claim": "The local convergence theorem, particularly when extended to Banach spaces and integral equations, emphasizes that Lipschitz continuity of the derivative is a prerequisite for predictable performance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "16.1",
+              "claim": "Without these conditions, the method's reliability decreases, necessitating the use of alternative numerical techniques or global optimization safeguards to ensure stability during execution.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.2",
+              "claim": "In summary, the Newton-Raphson method represents a trade-off between computational complexity and speed of convergence.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.2",
+              "claim": "While the requirement for explicit derivative calculations and proximity to the root may limit its standalone application in some complex scenarios, its performance near the solution is unsurpassed for precision.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.2",
+              "claim": "Future developments in numerical analysis continue to focus on modified Newton-type methods that eliminate the need for high-order derivatives while preserving the rapid asymptotic decay of error.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s15.0": {
+          "verdict": "pass",
+          "assessment": "Section appropriately analyzes challenges and solutions with valid citations.",
+          "claims": [
+            {
+              "block": "15.0",
+              "claim": "To address these limitations, researchers have developed modified algorithms that maintain iterative efficiency without requiring high-order derivative information or specific second-derivative calculations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Two modified Newton-Raphson methods for solving nonlinear equations are suggested. Both of the methods are free from second derivatives."
+            },
+            {
+              "block": "15.1",
+              "claim": "By initiating the search with a robust, albeit slower, interval halving technique, the solver can reach a sufficiently close neighborhood of the root where the Newton-Raphson method's quadratic convergence is guaranteed to take effect [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "15.2",
+              "claim": "For operator equations in infinite-dimensional spaces, such as those found in nonlinear integral equations, the application of Lipschitz conditions on the Fr\u00e9chet derivative provides a rigorous mechanism for ensuring convergence [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We establish local and global convergence theorems under appropriate conditions on the Fr\u00e9chet derivative of the integral operator. The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Numerical Simulation and Error Analysis of the Newton\u2013Raphson Method for Solving Nonlinear Equations",
+          "authors": [
+            "Kazar"
+          ],
+          "year": 2026,
+          "doi": "10.21070/acopen.11.2026.13957",
+          "url": "https://doi.org/10.21070/acopen.11.2026.13957",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "General Background: Nonlinear equations frequently arise in engineering and applied sciences and require reliable iterative numerical techniques for accurate root approximation. Specific Background: Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence. Knowledge Gap: Despite its theoretical advantages, detailed numerical simulation integrating convergence verification, residual decay analysis, sensitivity to initial guesses, and comparison with alternative classical methods across representative nonlinear equations remains limited in a unified framework. Aims: This study analytically derives the Newton\u2013Raphson iteration from Taylor expansion, verifies its quadratic convergence, implements a complete Python-based simulator with iteration logging, and evaluates performance using four representative nonlinear equations, including polynomial, transcendental, and exponential cases. Results: Numerical simulations confirm machine-precision solutions within four to five iterations, empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05, rapid residual decay, and substantially fewer iterations compared with bisection and secant methods, while also demonstrating sensitivity patterns related to initial guesses near inflection or flat regions. Novelty: The study integrates rigorous derivation, numerical simulation, graphical convergence interpretation, residual evaluation, and comparative benchmarking within a single structured analysis of four canonical test equations. Implications: These findings provide validated guidance for selecting initial approximations, interpreting convergence behavior, and applying the Newton\u2013Raphson method efficiently in numerical analysis and engineering computation contexts. Highlights: \u2022 Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases\u2022 Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives\u2022 Convergence Behavior Varies With Starting Approximation Near Inflection or Flat Function Regions Keywords: Newton Raphson Method, Nonlinear Equations, Quadratic Convergence, Numerical Simulation, Error Analysis.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Improved Newton-Raphson Methods for Solving Nonlinear Equations",
+          "authors": [
+            "Fang",
+            "Pang"
+          ],
+          "year": 2017,
+          "doi": "10.24297/jam.v13i5.6533",
+          "url": "https://doi.org/10.24297/jam.v13i5.6533",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "In this paper, we mainly study the numerical algorithms for simple root of nonlinear equations based on Newton-Raphson method. Two modified Newton-Raphson methods for solving nonlinear equations are suggested. Both of the methods are free from second derivatives. Numerical examples are made to show the performance of the presented methods, and to compare with other ones. The numerical results illustrate that the proposed methods are more efficient and performs better than Newton-Raphson method.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Convergence Analysis of Newton-Raphson Method for Nonlinear Integral Equations",
+          "authors": [
+            "Augustine"
+          ],
+          "year": 2025,
+          "doi": "10.63090/ijpsrs/3139.8995.0005",
+          "url": "https://doi.org/10.63090/ijpsrs/3139.8995.0005",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper presents a comprehensive convergence analysis of the Newton-Raphson method applied to nonlinear integral equations in Banach spaces. We establish local and global convergence theorems under appropriate conditions on the Fr\u00e9chet derivative of the integral operator. The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition. We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation. Numerical examples illustrate the theoretical results and demonstrate the effectiveness of the method for various classes of nonlinear Fredholm and Volterra integral equations. The results extend classical finite-dimensional convergence theory to infinite-dimensional function spaces and provide a rigorous framework for analyzing iterative solutions of operator equations.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "2cd5f9e3aeceedc93bc78242181549b1b7fa71057686e0604866404eeffda9bb",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b21-newton-classic.docx",
+    "sha256": "83d5496509de066e98e7629940a2010562dc96b4bf28ce18c818251fc2f81af6",
+    "bookmarks": 18,
+    "links": 3
+  },
+  "b21-newton-original": {
+    "ok": true,
+    "pages": 18,
+    "warnings": [],
+    "fill": {
+      "2": 92.2,
+      "3": 91.4,
+      "4": 91.6,
+      "5": 92.1,
+      "6": 91.6,
+      "7": 90.1,
+      "8": 86.0,
+      "9": 91.9,
+      "10": 91.7,
+      "11": 93.4,
+      "12": 91.0,
+      "13": 91.1,
+      "14": 93.6,
+      "15": 86.2,
+      "16": 92.2,
+      "17": 86.0
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 92.17,
+        "band_coverage_pct": 67.53,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.43,
+        "band_coverage_pct": 71.07,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 91.64,
+        "band_coverage_pct": 58.08,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 92.07,
+        "band_coverage_pct": 63.97,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.64,
+        "band_coverage_pct": 53.15,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 90.1,
+        "band_coverage_pct": 50.0,
+        "largest_internal_gap_pt": 34.9
+      },
+      {
+        "page": 8,
+        "body": true,
+        "vertical_fill_pct": 86.02,
+        "band_coverage_pct": 48.22,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 9,
+        "body": true,
+        "vertical_fill_pct": 91.92,
+        "band_coverage_pct": 54.79,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 10,
+        "body": true,
+        "vertical_fill_pct": 91.66,
+        "band_coverage_pct": 61.92,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 11,
+        "body": true,
+        "vertical_fill_pct": 93.39,
+        "band_coverage_pct": 73.05,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 12,
+        "body": true,
+        "vertical_fill_pct": 91.04,
+        "band_coverage_pct": 51.51,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 13,
+        "body": true,
+        "vertical_fill_pct": 91.1,
+        "band_coverage_pct": 69.84,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 14,
+        "body": true,
+        "vertical_fill_pct": 93.64,
+        "band_coverage_pct": 69.45,
+        "largest_internal_gap_pt": 27.5
+      },
+      {
+        "page": 15,
+        "body": true,
+        "vertical_fill_pct": 86.18,
+        "band_coverage_pct": 51.92,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 16,
+        "body": true,
+        "vertical_fill_pct": 92.19,
+        "band_coverage_pct": 54.79,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 17,
+        "body": true,
+        "vertical_fill_pct": 86.02,
+        "band_coverage_pct": 48.22,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 18,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 211.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": 9.5,
+        "technical_depth": 9.5,
+        "research_and_references": 8.9
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 15 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "6 calculations or worked formulas were recomputed; 6 numerical or equation entries were traced."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.9,
+          "status": "assessed",
+          "findings": [
+            "28 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.34,
+      "metrics": {
+        "pages": 18,
+        "ordinary_body_min_span_pct": 86.02,
+        "ordinary_body_avg_span_pct": 91.08,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 34.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 19,
+      "totalSections": 19,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s12.2",
+              "page": 13,
+              "section": "7.2 Benefits",
+              "block": "12.3",
+              "category": "unsupported calculation",
+              "severity": "major",
+              "message": "The report claims a sensitivity or comparative result that its verified analysis does not calculate. Add the comparison to the analysis or remove the claim.",
+              "evidence": "However, this efficiency is conditional; sensitivity analysis shows that starting the process near inflection points or flat regions can lead to increased iteration counts or iterative failure."
+            },
+            {
+              "sectionId": "s16.0",
+              "page": 17,
+              "section": "9. Conclusion",
+              "block": "16.1",
+              "category": "unsupported safety claim",
+              "severity": "critical",
+              "message": "Safety or compliance requires applicable criteria and supporting analysis.",
+              "evidence": "Without these conditions, the method's reliability decreases, necessitating the use of more robust but slower numerical techniques to ensure safety and accuracy in complex engineering modeling environments."
+            },
+            {
+              "sectionId": "s6.0",
+              "page": 7,
+              "section": "4. Objective",
+              "block": "6.0",
+              "category": "technical error",
+              "severity": "major",
+              "message": "The standard Newton-Raphson method only requires the first derivative to exist and be continuous near the root; the second derivative is not required.",
+              "evidence": "This requires the second derivative to exist, ensuring the curvature of the function supports the linear approximation."
+            }
+          ]
+        },
+        {
+          "attempt": 1,
+          "findings": [
+            {
+              "sectionId": "s16.0",
+              "page": 17,
+              "section": "9. Conclusion",
+              "block": "16.1",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Starting points near inflection points or flat regions typically cause slow convergence, division by zero, or stepping far away, rather than causing catastrophic numerical overflow during execution.",
+              "evidence": "prevent catastrophic numerical overflow during execution"
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "Background section correctly outlines local linearization and references sources appropriately.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "This process transforms a complex nonlinear problem into a series of manageable linear steps, where each update reduces the residual error based on the ratio of the function value to its rate of change",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence."
+            },
+            {
+              "block": "2.1",
+              "claim": "In such scenarios, the number of correct significant digits approximately doubles with each iteration, a performance trait that distinguishes the Newton\u2013Raphson approach from first-order methods like the secant or bisection techniques",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "2.2",
+              "claim": "By maintaining a balance between iterative efficiency and the computational cost of calculating derivatives, the Newton\u2013Raphson method remains a standard tool for high-precision numerical computation in diverse scientific fields",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "Theoretical background extends appropriately to Banach spaces and Lipschitz conditions as supported by source [3].",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "For nonlinear Fredholm and Volterra integral equations, both local and global convergence theorems depend directly on the operator's Fr\u00e9chet derivative satisfying a Lipschitz condition within a defined neighborhood surrounding the exact solution",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We establish local and global convergence theorems under appropriate conditions on the Fr\u00e9chet derivative of the integral operator. The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "3.1",
+              "claim": "Furthermore, the convergence framework yields explicit error bounds and convergence rate estimates that provide practical stopping criteria for determining when the iterative process has achieved an acceptable numerical tolerance",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation."
+            },
+            {
+              "block": "3.3",
+              "claim": "By balancing the theoretical requirements of invertibility and Lipschitz continuity against the computational demands of discretizing continuous operators, practitioners can establish reliable frameworks for solving operator equations while recognizing the strict local boundaries under which quadratic convergence is guaranteed",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results extend classical finite-dimensional convergence theory to infinite-dimensional function spaces and provide a rigorous framework for analyzing iterative solutions of operator equations."
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "Overview presents clear objectives and baseline inputs consistent with source [1].",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "In such simulations, the method is designed to provide machine-precision solutions typically within four to five iterations, demonstrating its high efficiency compared to interval-halving or derivative-free alternatives",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Numerical simulations confirm machine-precision solutions within four to five iterations, empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05"
+            },
+            {
+              "block": "4.1",
+              "claim": "Numerical benchmarks indicate that the empirical convergence order remains stable at approximately 2.00, confirming the theoretical quadratic behavior",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Numerical simulations confirm machine-precision solutions within four to five iterations, empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05"
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Introduction accurately sets up the Newton-Raphson method and properly cites the reference source for iterative numerical root-finding.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "Because exact symbolic solutions are generally unattainable for these problems, practitioners rely on iterative numerical root-finding algorithms to generate a sequence of successively refined approximations that approach the true root within a prescribed tolerance [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Nonlinear equations frequently arise in engineering and applied sciences and require reliable iterative numerical techniques for accurate root approximation."
+            },
+            {
+              "block": "1.1",
+              "claim": "Unlike bracketing methods that merely bisect an interval containing a sign change, the Newton\u2013Raphson approach replaces the nonlinear function at each step with its tangent line and adopts the line's horizontal intercept as the next estimate [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence."
+            },
+            {
+              "block": "1.0",
+              "claim": "In engineering, physics, and applied mathematics, governing relationships frequently take the form of transcendental or high-degree nonlinear algebraic equations that cannot be rearranged to isolate the unknown variable in closed form.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.0",
+              "claim": "Among the classical techniques developed for this purpose, the Newton\u2013Raphson method stands out for its reliance on local derivative information to accelerate convergence.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "When the starting value lies close to a simple root where the derivative is non-zero and well-behaved, this linear projection yields theoretically quadratic convergence, reducing the approximation error sharply with each successive iteration.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "1.1",
+              "claim": "However, because the update divides by the first derivative, the procedure is sensitive to starting approximations located near flat regions or inflection points, making disciplined analysis of its domain of validity essential.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Section provides clear comparative overview of root-finding algorithms, properly citing sources [1] and [2] for baseline performance and modified Newton-Raphson methods.",
+          "claims": [
+            {
+              "block": "5.1",
+              "claim": "Numerical investigations confirm that the method reaches machine-precision solutions substantially faster than both the bisection method and the secant method across representative polynomial, transcendental, and exponential test cases [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases\u2022 Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives"
+            },
+            {
+              "block": "5.2",
+              "claim": "Notably, Fang and Pang (2017) proposed two modified Newton\u2013Raphson methods that are completely free from second-derivative evaluations while still improving overall computational efficiency [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Two modified Newton-Raphson methods for solving nonlinear equations are suggested. Both of the methods are free from second derivatives. Numerical examples are made to show the performance of the presented methods, and to compare with other ones. The numerical results illustrate that the proposed methods are more efficient and performs better than Newton-Raphson method."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section clearly outlines the primary objective and convergence targets of the Newton-Raphson method, supported by appropriate citations.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "A key target for this method is reaching machine-precision solutions within four to five iterations, a standard that underscores its efficiency compared to more laborious numerical schemes [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases"
+            },
+            {
+              "block": "6.2",
+              "claim": "Literature indicates that the Newton\u2013Raphson method typically maintains a convergence order p \u2248 2.00 \u00b1 0.05 across various test cases, including polynomial and transcendental equations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05"
+            }
+          ],
+          "findings": []
+        },
+        "s7.0": {
+          "verdict": "pass",
+          "assessment": "Section 7.0 clearly states the objectives regarding quadratic convergence and cites source 1 properly.",
+          "claims": [
+            {
+              "block": "7.0",
+              "claim": "This rate of convergence is the method's defining advantage, allowing for machine-precision solutions\u2014often reaching 10^(-15) accuracy\u2014within approximately four to five iterations across diverse test equations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases"
+            },
+            {
+              "block": "7.1",
+              "claim": "When the derivative satisfies a Lipschitz condition, the error at each step becomes proportional to the square of the error at the previous step [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "7.1",
+              "claim": "Therefore, the objective is to establish a valid radius of convergence that ensures the rapid asymptotic behavior reported in literature, where empirical testing has confirmed p values in the range of 2.00 \u00b1 0.05 [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05"
+            },
+            {
+              "block": "7.2",
+              "claim": "The objective is to identify the precise threshold where the iteration count begins to significantly outperform interval-halving or secant methods [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "substantially fewer iterations compared with bisection and secant methods"
+            },
+            {
+              "block": "7.0",
+              "claim": "The primary objective of this case study is to verify the conditions under which the Newton\u2013Raphson method sustains a quadratic convergence order, designated as p approximately equal to 2.0.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "7.0",
+              "claim": "However, this efficiency is contingent upon the local topography of the function and the proximity of the initial starting value to the actual root.",
+              "basis": "foundational",
+              "supported": true
+            },
+            {
+              "block": "7.0",
+              "claim": "For the convergence to be truly quadratic, the function must be twice differentiable in the neighborhood of the root, and the first derivative must not vanish.",
+              "basis": "foundational",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s8.0": {
+          "verdict": "pass",
+          "assessment": "The section discusses the extension of the method to Banach spaces and integral equations, correctly citing the provided source.",
+          "claims": [
+            {
+              "block": "8.0",
+              "claim": "This functional scope encompasses various classes of nonlinear Fredholm and Volterra integral equations, where the method is utilized to solve for unknown functions rather than discrete scalar values [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Numerical examples illustrate the theoretical results and demonstrate the effectiveness of the method for various classes of nonlinear Fredholm and Volterra integral equations."
+            },
+            {
+              "block": "8.1",
+              "claim": "Volterra equations represent its application in time-dependent evolutionary processes where history affects current states [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Numerical examples illustrate the theoretical results and demonstrate the effectiveness of the method for various classes of nonlinear Fredholm and Volterra integral equations."
+            },
+            {
+              "block": "8.2",
+              "claim": "By restricting the focus to these well-defined classes of integral and algebraic equations, the study provides a rigorous framework for assessing the effectiveness of iterative root-finding techniques.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "8.2",
+              "claim": "This procedural approach ensures that the convergence criteria, error bounds, and residual decay patterns derived are applicable to both simple root-finding and the solution of complex nonlinear operator equations encountered in theoretical physics and applied engineering [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation."
+            },
+            {
+              "block": "8.2",
+              "claim": "While some variations aim to eliminate the need for second derivatives or simplify the calculation of the Jacobian in highly complex systems, this analysis prioritizes the fundamental derivative-based update [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Two modified Newton-Raphson methods for solving nonlinear equations are suggested. Both of the methods are free from second derivatives."
+            }
+          ],
+          "findings": []
+        },
+        "s9.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly outlines finite and infinite-dimensional contexts, referencing the required sources for convergence and empirical performance.",
+          "claims": [
+            {
+              "block": "9.0",
+              "claim": "As established in contemporary research, the method exhibits high efficiency for various classes of equations, including polynomial, transcendental, and exponential forms, often reaching machine-precision solutions within four to five iterations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases"
+            },
+            {
+              "block": "9.0",
+              "claim": "The scope extends beyond simple scalars to encompass nonlinear integral equations in Banach spaces, provided the Fr\u00e9chet derivative of the operator is well-defined and satisfies necessary continuity conditions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This paper presents a comprehensive convergence analysis of the Newton-Raphson method applied to nonlinear integral equations in Banach spaces. We establish local and global convergence theorems under appropriate conditions on the Fr\u00e9chet derivative of the integral operator."
+            },
+            {
+              "block": "9.1",
+              "claim": "Results from such sequences typically reflect the quadratic convergence order of p \u2248 2.00 observed in empirical simulations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05"
+            },
+            {
+              "block": "9.2",
+              "claim": "By applying a rigorous framework to Fredholm and Volterra integral equations, researchers have established that the quadratic convergence property is preserved in infinite-dimensional settings [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            }
+          ],
+          "findings": []
+        },
+        "s9.3": {
+          "verdict": "pass",
+          "assessment": "The illustrative analysis correctly performs the single-step update calculation.",
+          "claims": [
+            {
+              "block": "9.4",
+              "claim": "Inputs: Initial guess x0 = 1; Function value f = 1; First derivative at x0 df = 2.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "9.5",
+              "claim": "Newton update step: \u03b4 = f / df = 1 / 2 = 0.5. First iteration value: x1 = x0 - \u03b4 = 1 - 0.5 = 0.5.",
+              "basis": "computed",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s10.0": {
+          "verdict": "pass",
+          "assessment": "Methodology section accurately details the algorithm derivation and cites source 1 and 3 appropriately.",
+          "claims": [
+            {
+              "block": "10.0",
+              "claim": "Neglecting higher-order terms of (x* - x(n))\u00b2, the linear approximation allows for the isolation of the next iterative term, creating a sequence that converges rapidly under appropriate local conditions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence."
+            },
+            {
+              "block": "10.1",
+              "claim": "When the second derivative is bounded and the first derivative remains non-zero, the error at each step is roughly proportional to the square of the error at the previous step, characterizing the quadratic convergence nature of the algorithm [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "10.2",
+              "claim": "This structured approach ensures that the iteration achieves the high-precision results documented in numerical simulations, typically requiring significantly fewer steps than interval-halving techniques to reach machine epsilon [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives"
+            }
+          ],
+          "findings": []
+        },
+        "s12.0": {
+          "verdict": "pass",
+          "assessment": "The section accurately summarizes simulation results regarding quadratic convergence and iteration counts using source 1.",
+          "claims": [
+            {
+              "block": "12.1",
+              "claim": "Analysis of iteration data reveals that machine-precision solutions are consistently obtained within four to five iterations, provided the initial approximation is sufficiently close to the root",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases"
+            }
+          ],
+          "findings": []
+        },
+        "s12.2": {
+          "verdict": "pass",
+          "assessment": "Benefits and trade-offs are correctly articulated with appropriate citations supporting empirical convergence order and modified methods.",
+          "claims": [
+            {
+              "block": "12.3",
+              "claim": "Numerical benchmarking across polynomial, transcendental, and exponential test cases confirms an empirical convergence order of approximately 2.00, with a variation margin of \u00b10.05",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05"
+            },
+            {
+              "block": "12.4",
+              "claim": "In scenarios where the derivative is complex to evaluate, modified versions that bypass higher-order derivatives may offer improved overall performance",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Both of the methods are free from second derivatives. Numerical examples are made to show the performance of the presented methods, and to compare with other ones. The numerical results illustrate that the proposed methods are more efficient and performs better than Newton-Raphson method."
+            }
+          ],
+          "findings": []
+        },
+        "s11.0": {
+          "verdict": "pass",
+          "assessment": "The methodology section adequately details the numerical verification framework, logging, and test procedures.",
+          "claims": [
+            {
+              "block": "11.0",
+              "claim": "This logging allows for the empirical determination of the convergence order by analyzing the ratio of the errors between consecutive steps, ensuring the behavior aligns with theoretical expectations [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "General Background: Nonlinear equations frequently arise in engineering and applied sciences and require reliable iterative numerical techniques for accurate root approximation. Specific Background: Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence. Knowledge Gap: Despite its theoretical advantages, detailed numerical simulation integrating convergence verification, residual decay analysis, sensitivity to initial guesses, and comparison with alternative classical methods across representative nonlinear equations remains limited in a unified framework."
+            },
+            {
+              "block": "11.1",
+              "claim": "This systematic approach ensures that the sensitivity of the method to different functional topographies, such as steep gradients or near-zero derivatives, is captured through iterative data points rather than purely theoretical assumptions [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Highlights: \u2022 Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases\u2022 Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives\u2022 Convergence Behavior Varies With Starting Approximation Near Inflection or Flat Function Regions"
+            },
+            {
+              "block": "11.2",
+              "claim": "The resulting dataset provides the necessary evidence to support the final evaluation of the method's performance and reliability in practical computational scenarios [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "These findings provide validated guidance for selecting initial approximations, interpreting convergence behavior, and applying the Newton\u2013Raphson method efficiently in numerical analysis and engineering computation contexts."
+            },
+            {
+              "block": "11.2",
+              "claim": "The resulting dataset provides the necessary evidence to support the final evaluation of the method's performance and reliability in practical computational scenarios [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation."
+            },
+            {
+              "block": "11.3",
+              "claim": "By ensuring that these numerical conditions are documented alongside the iteration counts, the study establishes a comprehensive profile of the method's behavior, facilitating a deeper understanding of how the mathematical properties of a function dictate the success of the numerical implementation [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition. We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation."
+            }
+          ],
+          "findings": []
+        },
+        "s13.0": {
+          "verdict": "pass",
+          "assessment": "Section 13.0 correctly states convergence characteristics and residual decay citing source 1.",
+          "claims": [
+            {
+              "block": "13.1",
+              "claim": "This case study confirms that the Newton\u2013Raphson method operates with a characteristic quadratic convergence order, designated as p \u2248 2.00",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "empirical convergence order p\u22482.00\u00b10.05"
+            }
+          ],
+          "findings": []
+        },
+        "s13.2": {
+          "verdict": "pass",
+          "assessment": "Illustrative calculations and local convergence conditions are correctly stated and supported by cited literature.",
+          "claims": [
+            {
+              "block": "13.3",
+              "claim": "As the iterations progress, the residual decay is observed to accelerate, consistently outperforming alternative classical methods like the bisection or secant approaches in total computational steps",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives"
+            },
+            {
+              "block": "13.4",
+              "claim": "However, the benefits are strictly local; the rapid convergence is only guaranteed once the approximation enters the neighborhood of the root where the Lipschitz condition on the derivative holds",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            }
+          ],
+          "findings": []
+        },
+        "s14.0": {
+          "verdict": "pass",
+          "assessment": "Section 8 adequately covers challenges and mitigation strategies with appropriate source citations.",
+          "claims": [
+            {
+              "block": "14.0",
+              "claim": "This instability occurs because the update step \u0394 = f(x)/f'(x) becomes excessively large when the denominator is small, pushing the subsequent approximation far outside the valid neighborhood of the root [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Convergence Behavior Varies With Starting Approximation Near Inflection or Flat Function Regions"
+            },
+            {
+              "block": "14.1",
+              "claim": "For instance, a safe-guarded approach may utilize bisection steps until the approximation is within a verified convergence interval, at which point the system switches to the Newton\u2013Raphson update to finalize the precision [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Numerical examples are made to show the performance of the presented methods, and to compare with other ones."
+            },
+            {
+              "block": "14.2",
+              "claim": "Further validation of these findings would require testing the method against operator equations in infinite-dimensional spaces, such as nonlinear integral equations [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The results extend classical finite-dimensional convergence theory to infinite-dimensional function spaces and provide a rigorous framework for analyzing iterative solutions of operator equations."
+            }
+          ],
+          "findings": []
+        },
+        "s16.0": {
+          "verdict": "pass",
+          "assessment": "Section 9 provides a concise conclusion summarizing the findings, operational constraints, and theoretical foundations of the Newton-Raphson method with proper citations.",
+          "claims": [
+            {
+              "block": "16.0",
+              "claim": "This case study confirms that the Newton-Raphson method remains a benchmark for solving nonlinear equations due to its characteristic quadratic convergence order.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.0",
+              "claim": "By utilizing derivative information, the method achieves machine-precision solutions within a minimal number of iterations\u2014typically four to five in well-behaved systems\u2014which is a significant improvement over derivative-free alternatives like the bisection or secant methods [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Numerical simulations confirm machine-precision solutions within four to five iterations, empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05, rapid residual decay, and substantially fewer iterations compared with bisection and secant methods"
+            },
+            {
+              "block": "16.0",
+              "claim": "The analysis demonstrated that the iterative update formula, derived from Taylor series expansions, provides a highly efficient path to root approximation provided that the initial guess is located within the convergence neighborhood where the function is sufficiently smooth and its derivative is non-zero, ensuring rapid error reduction across successive steps.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.0",
+              "claim": "This underlying mathematical mechanism relies on linearizing the nonlinear function at each current estimate, projecting the tangent line to intersect the horizontal axis to generate the subsequent approximation.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.1",
+              "claim": "Despite its speed, the method's sensitivity to the initial starting point remains its most significant operational constraint.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.1",
+              "claim": "The findings indicate that starting points near inflection points or flat regions of the function can lead to divergence or oscillation, highlighting the necessity of careful selection or the use of hybrid search algorithms to locate a viable starting region [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "Convergence Behavior Varies With Starting Approximation Near Inflection or Flat Function Regions"
+            },
+            {
+              "block": "16.1",
+              "claim": "The findings indicate that starting points near inflection points or flat regions of the function can lead to divergence or oscillation, highlighting the necessity of careful selection or the use of hybrid search algorithms to locate a viable starting region [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "In this paper, we mainly study the numerical algorithms for simple root of nonlinear equations based on Newton-Raphson method. Two modified Newton-Raphson methods for solving nonlinear equations are suggested."
+            },
+            {
+              "block": "16.1",
+              "claim": "The local convergence theorem, particularly when extended to Banach spaces and integral equations, emphasizes that Lipschitz continuity of the derivative is a prerequisite for predictable performance [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "16.1",
+              "claim": "Without these conditions, the method's reliability decreases, necessitating the use of alternative numerical techniques or global optimization safeguards to ensure stability during execution.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.2",
+              "claim": "In summary, the Newton-Raphson method represents a trade-off between computational complexity and speed of convergence.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.2",
+              "claim": "While the requirement for explicit derivative calculations and proximity to the root may limit its standalone application in some complex scenarios, its performance near the solution is unsurpassed for precision.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "16.2",
+              "claim": "Future developments in numerical analysis continue to focus on modified Newton-type methods that eliminate the need for high-order derivatives while preserving the rapid asymptotic decay of error.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s15.0": {
+          "verdict": "pass",
+          "assessment": "Section appropriately analyzes challenges and solutions with valid citations.",
+          "claims": [
+            {
+              "block": "15.0",
+              "claim": "To address these limitations, researchers have developed modified algorithms that maintain iterative efficiency without requiring high-order derivative information or specific second-derivative calculations [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Two modified Newton-Raphson methods for solving nonlinear equations are suggested. Both of the methods are free from second derivatives."
+            },
+            {
+              "block": "15.1",
+              "claim": "By initiating the search with a robust, albeit slower, interval halving technique, the solver can reach a sufficiently close neighborhood of the root where the Newton-Raphson method's quadratic convergence is guaranteed to take effect [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            },
+            {
+              "block": "15.2",
+              "claim": "For operator equations in infinite-dimensional spaces, such as those found in nonlinear integral equations, the application of Lipschitz conditions on the Fr\u00e9chet derivative provides a rigorous mechanism for ensuring convergence [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "We establish local and global convergence theorems under appropriate conditions on the Fr\u00e9chet derivative of the integral operator. The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition."
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Numerical Simulation and Error Analysis of the Newton\u2013Raphson Method for Solving Nonlinear Equations",
+          "authors": [
+            "Kazar"
+          ],
+          "year": 2026,
+          "doi": "10.21070/acopen.11.2026.13957",
+          "url": "https://doi.org/10.21070/acopen.11.2026.13957",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "General Background: Nonlinear equations frequently arise in engineering and applied sciences and require reliable iterative numerical techniques for accurate root approximation. Specific Background: Among classical root-finding approaches, the Newton\u2013Raphson method utilizes first-order Taylor series expansion and derivative information to generate successive approximations with theoretically quadratic convergence. Knowledge Gap: Despite its theoretical advantages, detailed numerical simulation integrating convergence verification, residual decay analysis, sensitivity to initial guesses, and comparison with alternative classical methods across representative nonlinear equations remains limited in a unified framework. Aims: This study analytically derives the Newton\u2013Raphson iteration from Taylor expansion, verifies its quadratic convergence, implements a complete Python-based simulator with iteration logging, and evaluates performance using four representative nonlinear equations, including polynomial, transcendental, and exponential cases. Results: Numerical simulations confirm machine-precision solutions within four to five iterations, empirical convergence order p\u22482.00\u00b10.05p \\approx 2.00 \\pm 0.05p\u22482.00\u00b10.05, rapid residual decay, and substantially fewer iterations compared with bisection and secant methods, while also demonstrating sensitivity patterns related to initial guesses near inflection or flat regions. Novelty: The study integrates rigorous derivation, numerical simulation, graphical convergence interpretation, residual evaluation, and comparative benchmarking within a single structured analysis of four canonical test equations. Implications: These findings provide validated guidance for selecting initial approximations, interpreting convergence behavior, and applying the Newton\u2013Raphson method efficiently in numerical analysis and engineering computation contexts. Highlights: \u2022 Machine-Precision Solutions Obtained Within Five Iterations Across Representative Nonlinear Test Cases\u2022 Iteration Counts Substantially Lower Than Classical Interval-Halving and Derivative-Free Alternatives\u2022 Convergence Behavior Varies With Starting Approximation Near Inflection or Flat Function Regions Keywords: Newton Raphson Method, Nonlinear Equations, Quadratic Convergence, Numerical Simulation, Error Analysis.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "Improved Newton-Raphson Methods for Solving Nonlinear Equations",
+          "authors": [
+            "Fang",
+            "Pang"
+          ],
+          "year": 2017,
+          "doi": "10.24297/jam.v13i5.6533",
+          "url": "https://doi.org/10.24297/jam.v13i5.6533",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "In this paper, we mainly study the numerical algorithms for simple root of nonlinear equations based on Newton-Raphson method. Two modified Newton-Raphson methods for solving nonlinear equations are suggested. Both of the methods are free from second derivatives. Numerical examples are made to show the performance of the presented methods, and to compare with other ones. The numerical results illustrate that the proposed methods are more efficient and performs better than Newton-Raphson method.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Convergence Analysis of Newton-Raphson Method for Nonlinear Integral Equations",
+          "authors": [
+            "Augustine"
+          ],
+          "year": 2025,
+          "doi": "10.63090/ijpsrs/3139.8995.0005",
+          "url": "https://doi.org/10.63090/ijpsrs/3139.8995.0005",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "This paper presents a comprehensive convergence analysis of the Newton-Raphson method applied to nonlinear integral equations in Banach spaces. We establish local and global convergence theorems under appropriate conditions on the Fr\u00e9chet derivative of the integral operator. The analysis demonstrates that the method exhibits quadratic convergence in a neighborhood of the solution when the derivative satisfies a Lipschitz condition. We derive explicit error bounds and convergence rates, providing both theoretical foundations and practical criteria for implementation. Numerical examples illustrate the theoretical results and demonstrate the effectiveness of the method for various classes of nonlinear Fredholm and Volterra integral equations. The results extend classical finite-dimensional convergence theory to infinite-dimensional function spaces and provide a rigorous framework for analyzing iterative solutions of operator equations.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "2cd5f9e3aeceedc93bc78242181549b1b7fa71057686e0604866404eeffda9bb",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b21-newton-original.docx",
+    "sha256": "465a6d51a154c3cdffdc0c50359aadb5ca0150f127c997ffa5cc3c25208d7fb9",
+    "bookmarks": 18,
+    "links": 3
+  }
+}

@@ -1,0 +1,673 @@
+{
+  "truss": {
+    "status": 200,
+    "seconds": 126.77,
+    "revision": {
+      "commit": "ab4ee788ced98e69c614d7ebe58b69d190a2f8d5",
+      "workingTreeDirty": false,
+      "workingTreeChangesSha256": null,
+      "started": "2026-12-27T20:06:17-0800"
+    },
+    "title": "Design and Analysis of a Steel Truss Bridge",
+    "pagination": {
+      "requestedPages": 17,
+      "exhibitPages": 0,
+      "totalPages": 17,
+      "policy": "The requested page count is the total length of the PDF."
+    },
+    "reviewStatus": "passed",
+    "reviewedSections": 20,
+    "totalSections": 20,
+    "findings": [],
+    "styles": {
+      "classic": {
+        "pdf": "truss-classic.pdf",
+        "sha256": "ea29d92dfc359cb889c5353a5c5f4563cea5dc948811ee68dfeadbabaef5ff7c",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.5,
+          "numerical_accuracy": 9.0,
+          "technical_depth": 8.0,
+          "research_and_references": 8.4
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 82,
+            "body": false,
+            "verticalFill": 96.11,
+            "bandCoverage": 40.71,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 237,
+            "body": false,
+            "verticalFill": 77.36,
+            "bandCoverage": 46.09,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 97,
+            "body": false,
+            "verticalFill": 92.84,
+            "bandCoverage": 23.15,
+            "vectorDrawings": 9,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 48,
+            "body": false,
+            "verticalFill": 92.29,
+            "bandCoverage": 18.15,
+            "vectorDrawings": 8,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 261,
+            "body": false,
+            "verticalFill": 93.4,
+            "bandCoverage": 36.86,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 263,
+            "body": false,
+            "verticalFill": 95.33,
+            "bandCoverage": 55.34,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 145,
+            "body": false,
+            "verticalFill": 97.52,
+            "bandCoverage": 66.39,
+            "vectorDrawings": 47,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 116,
+            "body": false,
+            "verticalFill": 72.12,
+            "bandCoverage": 41.59,
+            "vectorDrawings": 33,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 227,
+            "body": true,
+            "verticalFill": 84.42,
+            "bandCoverage": 47.88,
+            "vectorDrawings": 17,
+            "issues": []
+          },
+          {
+            "page": 10,
+            "words": 178,
+            "body": true,
+            "verticalFill": 90.34,
+            "bandCoverage": 47.95,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 11,
+            "words": 316,
+            "body": true,
+            "verticalFill": 93.73,
+            "bandCoverage": 70.92,
+            "vectorDrawings": 20,
+            "issues": []
+          },
+          {
+            "page": 12,
+            "words": 342,
+            "body": true,
+            "verticalFill": 93.7,
+            "bandCoverage": 53.84,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 13,
+            "words": 300,
+            "body": true,
+            "verticalFill": 94.33,
+            "bandCoverage": 69.62,
+            "vectorDrawings": 37,
+            "issues": []
+          },
+          {
+            "page": 14,
+            "words": 456,
+            "body": true,
+            "verticalFill": 95.43,
+            "bandCoverage": 70.0,
+            "vectorDrawings": 19,
+            "issues": []
+          },
+          {
+            "page": 15,
+            "words": 386,
+            "body": true,
+            "verticalFill": 94.29,
+            "bandCoverage": 70.05,
+            "vectorDrawings": 27,
+            "issues": []
+          },
+          {
+            "page": 16,
+            "words": 182,
+            "body": true,
+            "verticalFill": 88.09,
+            "bandCoverage": 53.6,
+            "vectorDrawings": 17,
+            "issues": []
+          },
+          {
+            "page": 17,
+            "words": 319,
+            "body": true,
+            "verticalFill": 96.4,
+            "bandCoverage": 54.17,
+            "vectorDrawings": 5,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "truss-classic.docx",
+          "sha256": "b929e6daa9a6cb761e6b32898d5d586794a8866d342c2e63b018b7519cac7857",
+          "editableParagraphs": 153,
+          "editableTables": 12,
+          "reportParagraphs": 46,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "modern": {
+        "pdf": "truss-modern.pdf",
+        "sha256": "58af4e8ca77c720aa1cdcd0e042f42f1958913d33b2d878ef1a0a65b729a6a8b",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.5,
+          "numerical_accuracy": 9.0,
+          "technical_depth": 8.0,
+          "research_and_references": 8.4
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 82,
+            "body": false,
+            "verticalFill": 94.77,
+            "bandCoverage": 36.03,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 251,
+            "body": false,
+            "verticalFill": 68.29,
+            "bandCoverage": 42.06,
+            "vectorDrawings": 5,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 111,
+            "body": false,
+            "verticalFill": 91.3,
+            "bandCoverage": 23.9,
+            "vectorDrawings": 7,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 62,
+            "body": false,
+            "verticalFill": 90.74,
+            "bandCoverage": 18.82,
+            "vectorDrawings": 6,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 275,
+            "body": false,
+            "verticalFill": 91.86,
+            "bandCoverage": 38.0,
+            "vectorDrawings": 4,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 277,
+            "body": false,
+            "verticalFill": 93.58,
+            "bandCoverage": 56.96,
+            "vectorDrawings": 11,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 159,
+            "body": false,
+            "verticalFill": 95.64,
+            "bandCoverage": 67.31,
+            "vectorDrawings": 42,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 130,
+            "body": false,
+            "verticalFill": 72.46,
+            "bandCoverage": 42.98,
+            "vectorDrawings": 23,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 240,
+            "body": true,
+            "verticalFill": 87.65,
+            "bandCoverage": 50.63,
+            "vectorDrawings": 14,
+            "issues": []
+          },
+          {
+            "page": 10,
+            "words": 192,
+            "body": true,
+            "verticalFill": 93.67,
+            "bandCoverage": 50.7,
+            "vectorDrawings": 11,
+            "issues": []
+          },
+          {
+            "page": 11,
+            "words": 329,
+            "body": true,
+            "verticalFill": 94.61,
+            "bandCoverage": 74.05,
+            "vectorDrawings": 17,
+            "issues": []
+          },
+          {
+            "page": 12,
+            "words": 356,
+            "body": true,
+            "verticalFill": 94.83,
+            "bandCoverage": 56.69,
+            "vectorDrawings": 3,
+            "issues": []
+          },
+          {
+            "page": 13,
+            "words": 313,
+            "body": true,
+            "verticalFill": 94.12,
+            "bandCoverage": 78.3,
+            "vectorDrawings": 34,
+            "issues": []
+          },
+          {
+            "page": 14,
+            "words": 470,
+            "body": true,
+            "verticalFill": 96.66,
+            "bandCoverage": 71.17,
+            "vectorDrawings": 11,
+            "issues": []
+          },
+          {
+            "page": 15,
+            "words": 399,
+            "body": true,
+            "verticalFill": 94.84,
+            "bandCoverage": 73.18,
+            "vectorDrawings": 14,
+            "issues": []
+          },
+          {
+            "page": 16,
+            "words": 196,
+            "body": true,
+            "verticalFill": 91.38,
+            "bandCoverage": 56.45,
+            "vectorDrawings": 14,
+            "issues": []
+          },
+          {
+            "page": 17,
+            "words": 333,
+            "body": true,
+            "verticalFill": 93.85,
+            "bandCoverage": 55.44,
+            "vectorDrawings": 3,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "truss-modern.docx",
+          "sha256": "42649fa6fae6ef4ff6a4440826f0c169a7c77add96fca1810e7d195f3b31e42c",
+          "editableParagraphs": 155,
+          "editableTables": 12,
+          "reportParagraphs": 46,
+          "paragraphsNotMatchedExactly": []
+        }
+      },
+      "original": {
+        "pdf": "truss-original.pdf",
+        "sha256": "69aeea96027634dfa80bc44fc899b58b0d96b14f96a38c8a8bd55b2bc3c0a68d",
+        "scores": {
+          "academic_presentation": 9.5,
+          "typography_and_alignment": 9.5,
+          "page_utilization": 9.5,
+          "diagrams_and_charts": 9.5,
+          "numerical_accuracy": 9.0,
+          "technical_depth": 8.0,
+          "research_and_references": 8.4
+        },
+        "categories": {
+          "academic_presentation": "assessed",
+          "typography_and_alignment": "assessed",
+          "page_utilization": "assessed",
+          "diagrams_and_charts": "assessed",
+          "numerical_accuracy": "assessed",
+          "technical_depth": "assessed",
+          "research_and_references": "assessed"
+        },
+        "auditErrors": [],
+        "fonts": {
+          "AAAAAA+LiberationSerif-Italic": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSerif": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationSans": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono-Bold": {
+            "type": "TrueType",
+            "embedded": true
+          },
+          "AAAAAA+LiberationMono": {
+            "type": "TrueType",
+            "embedded": true
+          }
+        },
+        "pages": [
+          {
+            "page": 1,
+            "words": 80,
+            "body": false,
+            "verticalFill": 97.75,
+            "bandCoverage": 35.18,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 2,
+            "words": 237,
+            "body": false,
+            "verticalFill": 76.02,
+            "bandCoverage": 45.95,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 3,
+            "words": 93,
+            "body": false,
+            "verticalFill": 95.15,
+            "bandCoverage": 25.35,
+            "vectorDrawings": 2,
+            "issues": []
+          },
+          {
+            "page": 4,
+            "words": 38,
+            "body": false,
+            "verticalFill": 51.52,
+            "bandCoverage": 14.3,
+            "vectorDrawings": 1,
+            "issues": []
+          },
+          {
+            "page": 5,
+            "words": 261,
+            "body": false,
+            "verticalFill": 93.99,
+            "bandCoverage": 36.93,
+            "vectorDrawings": 0,
+            "issues": []
+          },
+          {
+            "page": 6,
+            "words": 263,
+            "body": false,
+            "verticalFill": 93.99,
+            "bandCoverage": 55.21,
+            "vectorDrawings": 13,
+            "issues": []
+          },
+          {
+            "page": 7,
+            "words": 145,
+            "body": false,
+            "verticalFill": 95.54,
+            "bandCoverage": 49.73,
+            "vectorDrawings": 31,
+            "issues": []
+          },
+          {
+            "page": 8,
+            "words": 116,
+            "body": false,
+            "verticalFill": 70.78,
+            "bandCoverage": 41.45,
+            "vectorDrawings": 27,
+            "issues": []
+          },
+          {
+            "page": 9,
+            "words": 226,
+            "body": true,
+            "verticalFill": 95.01,
+            "bandCoverage": 61.64,
+            "vectorDrawings": 17,
+            "issues": []
+          },
+          {
+            "page": 10,
+            "words": 177,
+            "body": true,
+            "verticalFill": 89.0,
+            "bandCoverage": 47.81,
+            "vectorDrawings": 14,
+            "issues": []
+          },
+          {
+            "page": 11,
+            "words": 315,
+            "body": true,
+            "verticalFill": 94.87,
+            "bandCoverage": 70.78,
+            "vectorDrawings": 16,
+            "issues": []
+          },
+          {
+            "page": 12,
+            "words": 341,
+            "body": true,
+            "verticalFill": 94.58,
+            "bandCoverage": 53.7,
+            "vectorDrawings": 1,
+            "issues": []
+          },
+          {
+            "page": 13,
+            "words": 299,
+            "body": true,
+            "verticalFill": 94.4,
+            "bandCoverage": 70.16,
+            "vectorDrawings": 34,
+            "issues": []
+          },
+          {
+            "page": 14,
+            "words": 455,
+            "body": true,
+            "verticalFill": 94.52,
+            "bandCoverage": 69.84,
+            "vectorDrawings": 15,
+            "issues": []
+          },
+          {
+            "page": 15,
+            "words": 385,
+            "body": true,
+            "verticalFill": 95.75,
+            "bandCoverage": 69.92,
+            "vectorDrawings": 21,
+            "issues": []
+          },
+          {
+            "page": 16,
+            "words": 181,
+            "body": true,
+            "verticalFill": 86.75,
+            "bandCoverage": 53.47,
+            "vectorDrawings": 13,
+            "issues": []
+          },
+          {
+            "page": 17,
+            "words": 319,
+            "body": true,
+            "verticalFill": 95.07,
+            "bandCoverage": 54.07,
+            "vectorDrawings": 0,
+            "issues": []
+          }
+        ],
+        "docx": {
+          "file": "truss-original.docx",
+          "sha256": "790321782062725fb7ae78cd328757ba9fe17f6be6037643ee9d3c4d8ccb4725",
+          "editableParagraphs": 153,
+          "editableTables": 12,
+          "reportParagraphs": 46,
+          "paragraphsNotMatchedExactly": []
+        }
+      }
+    },
+    "currentChecks": {
+      "status": "incomplete",
+      "reason": "The signed source evidence could not be read in this process."
+    }
+  }
+}

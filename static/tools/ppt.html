@@ -94,6 +94,31 @@
       padding: 4px 6px;
       text-align: left;
     }
+    .ppt-scene { display: block; width: 100%; height: 100%; }
+    .ppt-preview-message {
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+    }
+    .ppt-empty {
+      padding: 36px 18px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      text-align: center;
+      font-size: .84rem;
+      color: var(--ink-secondary);
+    }
+    #visualEditor { display: flex; flex-direction: column; gap: 12px; }
+    .page-wrap, .split-workspace > *, #slideStageHost, .field { min-width: 0; max-width: 100%; }
+    .split-workspace { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 1024px) {
+      .split-workspace { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+    }
+    #speakerNotesPreviewText { overflow-wrap: anywhere; }
+    .input, .select, .textarea { box-sizing: border-box; max-width: 100%; }
     .theme-chip {
       min-height: 36px;
       padding: 6px 12px;
@@ -145,6 +170,10 @@
         <button type="button" id="topExportPptBtn" class="hidden btn btn-primary btn-sm" onclick="PptApp.exportPptx()">Download PowerPoint (.pptx)</button>
       </div>
     </section>
+
+    <div class="alert alert-info" role="note">
+      Online storage on Render Free is temporary and may reset when the server restarts or redeploys. Please download your finished PowerPoint (.pptx) file after generating.
+    </div>
 
     <div id="pptAlertBox" class="hidden alert alert-error" role="alert"></div>
     <div id="pptNoticeBox" class="hidden alert alert-info" role="status"></div>
@@ -224,14 +253,25 @@
             <textarea id="fPptNotes" class="textarea" rows="2" placeholder="Specific subtopics, comparison points, or architecture stages to emphasize..."></textarea>
           </div>
 
+          <div class="field">
+            <label for="fPptReferences">References (Optional, one per line)</label>
+            <textarea id="fPptReferences" class="textarea" rows="2" placeholder="Author, title, publisher, or https://..."></textarea>
+            <span class="field-hint">Only supplied references or sources retrieved by the portal are cited. To include chart data, write a line such as "Chart: Monthly rainfall (mm)" in your notes, followed by lines such as "January: 12" and "February: 18".</span>
+          </div>
+
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span style="font-size:0.76rem;font-weight:700;color:var(--ink-secondary);">Theme:</span>
               <button type="button" class="theme-chip selected" data-theme="cobalt" onclick="PptApp.setTheme('cobalt')"><span class="swatch" style="background:#1857c0;"></span>Cobalt</button>
               <button type="button" class="theme-chip" data-theme="slate" onclick="PptApp.setTheme('slate')"><span class="swatch" style="background:#234e70;"></span>Slate</button>
+              <button type="button" class="theme-chip" data-theme="plum" onclick="PptApp.setTheme('plum')"><span class="swatch" style="background:#713a91;"></span>Plum</button>
+              <button type="button" class="theme-chip" data-theme="midnight" onclick="PptApp.setTheme('midnight')"><span class="swatch" style="background:#101827;"></span>Midnight</button>
               <button type="button" class="theme-chip" data-theme="emerald" onclick="PptApp.setTheme('emerald')"><span class="swatch" style="background:#0f6b54;"></span>Emerald</button>
             </div>
-            <button type="button" id="generateDeckBtn" class="btn btn-primary" onclick="PptApp.generateDeck()">Generate Presentation</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="cancelPptBtn" class="hidden btn btn-secondary" onclick="PptApp.cancelOperation()">Cancel</button>
+              <button type="button" id="generateDeckBtn" class="btn btn-primary" onclick="PptApp.generateDeck()">Generate Presentation</button>
+            </div>
           </div>
         </section>
 
@@ -245,6 +285,11 @@
             </div>
           </div>
 
+          <div class="field">
+            <label for="deckTitleInput">Presentation Title</label>
+            <input id="deckTitleInput" type="text" class="input" maxlength="240" oninput="PptApp.updateDeckTitle(this.value)" />
+          </div>
+
           <div id="slideThumbStrip" class="slide-strip"></div>
 
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
@@ -253,6 +298,7 @@
               <button type="button" class="btn btn-secondary btn-sm" onclick="PptApp.moveSlide(-1)">↑ Move Up</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="PptApp.moveSlide(1)">↓ Move Down</button>
               <button type="button" class="btn btn-amber btn-sm" onclick="PptApp.regenerateCurrentSlide()">Regenerate Slide</button>
+              <button type="button" id="cancelRegenerateBtn" class="hidden btn btn-secondary btn-sm" onclick="PptApp.cancelOperation()">Cancel regeneration</button>
               <button type="button" class="btn btn-danger-soft btn-sm" onclick="PptApp.removeCurrentSlide()">Remove</button>
             </div>
           </div>
@@ -271,6 +317,8 @@
                 <option value="two_column">Two Column Comparison</option>
                 <option value="diagram">Diagram + Highlights</option>
                 <option value="table">Structured Table</option>
+                <option value="chart">Chart</option>
+                <option value="image">Image</option>
                 <option value="closing">Closing / Takeaways</option>
               </select>
             </div>
@@ -303,6 +351,18 @@
               <label for="edRightBullets">Right Column Bullets (one per line)</label>
               <textarea id="edRightBullets" class="textarea" rows="3" oninput="PptApp.updateColBullets('rightBullets', this.value)"></textarea>
             </div>
+          </div>
+
+          <div id="visualEditor" class="hidden"></div>
+
+          <div class="field">
+            <label for="edSlideExample">Example (Optional)</label>
+            <textarea id="edSlideExample" class="textarea" rows="2" oninput="PptApp.updateSlideField('example', this.value)"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="edSlideCitations">Citations (Optional, one per line: title | URL)</label>
+            <textarea id="edSlideCitations" class="textarea" rows="2" oninput="PptApp.updateCitations(this.value)"></textarea>
           </div>
 
           <div class="field">

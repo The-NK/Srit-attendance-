@@ -1,0 +1,13 @@
+MISSING [(Decimal('-16.072'), 'db')]
+[abstract] [(Decimal('-16.072'), 'db')] :: ["table", [["Parameter/Method", "Scope/Basis", "Result/Characteristic"], ["Time constant", "Tau = R x C", "0.001 s"], ["Cut-off frequency", "Fc = 1 / (2 x pi x Tau)", "159.15 Hz"], ["Attenuation at 1 kHz", "A = 20 x log10(H)", "-16.072 dB"]], [0.24, 0.38, 0.38], "RC Filter Performance Summary"]
+
+MISSING [(Decimal('-16.072'), 'db')]
+[Operation and Analysis (part 1 of 1)] [(Decimal('-16.072'), 'db')] :: ["p", "Using illustrative design choices with resistance R = 10000 kg·m²/(s³·A²) and capacitance C = 1e-07 s⁴·A²/(kg·m²), the time constant evaluates to 0.001 s. At a signal frequency f = 1000 1/s, the cut-off frequency is 159.15 1/s, yielding an amplitude ratio of 0.15718 and an attenuation of -16.072 dB."]
+
+MISSING [(Decimal('-16.072'), 'db')]
+[abstract] [(Decimal('-16.072'), 'db')] :: ["p", "A concrete numerical evaluation is conducted using illustrative design parameters comprising a ten kiloohm resistance and a one hundred nanofarad capacitance. Computations determine an illustrative time constant of 0.001 s, an illustrative cut-off frequency of 159.15 1/s, and an illustrative attenuation of -16.072 dB at a representative operating frequency of one kilohertz. Sensitivity evaluations further assess how component tolerance variations influence overall frequency selectivity and phase margins."]
+[abstract] [(Decimal('-16.072'), 'db')] :: ["table", [["Quantity", "Calculation", "Result"], ["time constant", "tau = R times C", "0.001 s"], ["cut-off frequency", "fc = 1 / (2 pi tau)", "159.15 1/s"], ["attenuation", "20 log10(H)", "-16.072 dB"]], [0.24, 0.38, 0.38], "Evaluation Criteria"]
+
+MISSING [(Decimal('-16.072'), 'db')]
+[Operation and Analysis] [(Decimal('-16.072'), 'db')] :: ["p", "Using illustrative design choices with resistance R = 10000 kg·m²/(s³·A²) and capacitance C = 1e-07 s⁴·A²/(kg·m²), the time constant evaluates to 0.001 s. At a signal frequency f = 1000 1/s, the cut-off frequency is 159.15 1/s, yielding an amplitude ratio of 0.15718 and an attenuation of -16.072 dB."]
+

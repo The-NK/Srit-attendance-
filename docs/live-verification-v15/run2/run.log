@@ -1,0 +1,31 @@
+START truss 06:01:38
+API 06:01:40 gemini-helium search 429 0.2s
+2026-12-27 06:01:40,290 WARNING srit-portal.ai Gemini HTTP 429 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+API 06:01:40 gemini-3.8-flash search 429 0.1s
+2026-12-27 06:01:40,369 WARNING srit-portal.ai Gemini HTTP 429 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+API 06:01:40 gemini-3.5-flash-lite search 429 0.1s
+2026-12-27 06:01:40,432 WARNING srit-portal.ai Gemini HTTP 429 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+API 06:02:10 gemini-helium text ReadTimeout 25.0s
+2026-12-27 06:02:10,745 WARNING srit-portal.ai Network failure for gemini-helium
+API 06:02:12 gemini-3.8-flash text 503 2.1s
+2026-12-27 06:02:12,831 WARNING srit-portal.ai Gemini HTTP 503 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 06:02:21 gemini-3.5-flash-lite text 200 9.0s
+API 06:02:22 gemini-3.5-flash-lite text 503 0.7s
+2026-12-27 06:02:22,669 WARNING srit-portal.ai Gemini HTTP 503 status=UNAVAILABLE message=This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+API 06:02:22 gemini-3-flash-preview text 429 0.1s
+2026-12-27 06:02:22,794 WARNING srit-portal.ai Gemini HTTP 429 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+API 06:02:42 gemini-3.5-flash text 200 19.7s
+API 06:02:42 gemini-3.5-flash text 429 0.1s
+2026-12-27 06:02:42,820 WARNING srit-portal.ai Gemini HTTP 429 status=RESOURCE_EXHAUSTED message=You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+API 06:02:47 gemini-3.1-flash-lite text 200 4.5s
+API 06:02:51 gemini-3.1-flash-lite text 200 3.4s
+API 06:02:51 gemini-3.1-flash-lite text 200 4.1s
+API 06:02:53 gemini-3.1-flash-lite text 200 5.9s
+API 06:02:54 gemini-3.1-flash-lite text 200 6.4s
+API 06:02:58 gemini-3.1-flash-lite text 200 4.3s
+API 06:02:59 gemini-3.1-flash-lite text 200 4.8s
+API 06:03:00 gemini-3.1-flash-lite text 200 0.8s
+API 06:03:03 gemini-3.1-flash-lite text 200 2.5s
+RENDER truss 422 83.39
+END truss 06:03:03
+FAILED CASES: ['truss']

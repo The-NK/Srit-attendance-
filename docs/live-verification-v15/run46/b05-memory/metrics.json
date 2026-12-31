@@ -1,0 +1,1940 @@
+{
+  "b05-memory-modern": {
+    "ok": true,
+    "pages": 8,
+    "warnings": [],
+    "fill": {
+      "2": 91.9,
+      "3": 91.3,
+      "4": 89.9,
+      "5": 90.7,
+      "6": 91.8,
+      "7": 92.3
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 94.77,
+        "band_coverage_pct": 29.62,
+        "largest_internal_gap_pt": 106.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 91.86,
+        "band_coverage_pct": 68.38,
+        "largest_internal_gap_pt": 30.7
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 91.29,
+        "band_coverage_pct": 74.69,
+        "largest_internal_gap_pt": 23.4
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 89.95,
+        "band_coverage_pct": 69.92,
+        "largest_internal_gap_pt": 23.3
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.74,
+        "band_coverage_pct": 51.53,
+        "largest_internal_gap_pt": 25.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.76,
+        "band_coverage_pct": 69.71,
+        "largest_internal_gap_pt": 23.5
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 92.35,
+        "band_coverage_pct": 70.4,
+        "largest_internal_gap_pt": 23.4
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 96.23,
+        "band_coverage_pct": 39.86,
+        "largest_internal_gap_pt": 179.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.6
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.6,
+          "status": "assessed",
+          "findings": [
+            "18 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.27,
+      "metrics": {
+        "pages": 8,
+        "ordinary_body_min_span_pct": 89.95,
+        "ordinary_body_avg_span_pct": 91.12,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 30.7,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s6.3",
+              "page": 7,
+              "section": "9. Conclusion",
+              "block": "6.4",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Extending the maintenance period (delay) typically impairs the recency effect while leaving the primacy effect relatively intact, rather than transitioning from primacy to recency.",
+              "evidence": "transition from primacy to recency retrieval patterns as the maintenance period extends"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "6. Methodology",
+              "block": "5.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Modeling research utilizing synaptic short-term plasticity suggests that as the maintenance period extends, retrieval focus can transition from the initial items to the most recent items [2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly synthesizes theoretical debates and neural models regarding working memory, maintaining the proposed nature of the study.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "One prominent interpretation posits that recall errors are the result of variable representational precision [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision"
+            },
+            {
+              "block": "2.1",
+              "claim": "An alternative interpretation focuses on the misbinding of item features and their ordinal positions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect... misbinding of item features (e.g., location) and their ordinal position."
+            },
+            {
+              "block": "2.1",
+              "claim": "This hypothesis examines whether serial-order effects on working memory retrieval reflect such misbinding of item features and their ordinal position [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study sought to examine potential sources contributing to serial-position effects in visuospatial working memory"
+            },
+            {
+              "block": "2.2",
+              "claim": "Furthermore, current neural models suggest that these effects are modulated by synaptic short-term plasticity (STP), where information is stored as hidden states within facilitated neuronal connections [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The synaptic mechanism of working memory proposes that information is stored as hidden states in the form of facilitated neuronal synapse connections."
+            },
+            {
+              "block": "2.2",
+              "claim": "Specifically, a continuous attractor neural network model demonstrates that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "our model reproduces the the experimental finding that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            },
+            {
+              "block": "2.3",
+              "claim": "Proposed architecture for managing item features and ordinal positions in SWM.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Objectives are clearly stated and aligned with the cited theoretical frameworks.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Neural modeling research suggests that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            },
+            {
+              "block": "3.5",
+              "claim": "Furthermore, the study intends to evaluate whether recall errors are primarily a result of a decline in the representational precision of items or the misbinding of items to their ordinal positions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features"
+            },
+            {
+              "block": "3.5",
+              "claim": "The ultimate goal is to provide a classroom framework that illustrates how serial order information is processed and how synaptic short-term plasticity (STP) may underpin the temporal dynamics of memory as proposed in recent attractor models [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Our results highlight the pivotal role of STP in processing the order information in SWM."
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a clear introduction linking SWM, serial position effects, and cognitive constraints, properly citing the relevant literature.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "The robustness of this pattern across different modalities suggests it is an inherent constraint of the human memory architecture, reflecting the transition of information between short-term buffers and more stable storage states",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The synaptic mechanism of working memory proposes that information is stored as hidden states in the form of facilitated neuronal synapse connections."
+            },
+            {
+              "block": "1.1",
+              "claim": "Research suggests that these serial-order effects are not merely artifacts of verbal rehearsal but are deeply rooted in visual and spatial cognition as well",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Prior studies have demonstrated primacy and recency effects in tasks requiring the serial recall of visual stimuli such as letters, digits, words, or locations."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section outlines the case study framework and parameters effectively while citing source 1 appropriately for the basis of the chosen set size.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "By surpassing these limits, the experiment aims to force the cognitive system into a state where serial position effects become prominent, similar to the degradation of performance observed in depth working memory as set size increases",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "3.1",
+              "claim": "The design draws on the observation that storage for specific information types, such as depth or spatial orientation, is inherently more limited and imprecise than general visual working memory, suggesting that verbal recall will likewise show distinct patterns of precision based on positional context",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "These findings suggest that storage for depth information is more limited and imprecise than that for visual information"
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The scope accurately defines experimental boundaries and correctly attributes limitations and theoretical transitions.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "Working memory is defined by its finite nature; as the set size of to-be-remembered items increases, accuracy typically declines while estimation errors rise proportionally [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "4.1",
+              "claim": "Critically evaluating the evidence requires acknowledging the debate between representational precision and feature misbinding [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features"
+            },
+            {
+              "block": "4.1",
+              "claim": "Neural models indicate that the interval between stimuli and the maintenance period are major determinants of this ordering accuracy [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "the transition moment is determined by the parameters of STP and the interval between presented stimulus items."
+            },
+            {
+              "block": "4.1",
+              "claim": "Specifically, certain model configurations suggest a transition from primacy to recency patterns as the maintenance period extends [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Well-structured proposed methodology with appropriate controls, clear procedural flow, and accurate citations to neural and cognitive sources.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Modeling research utilizing synaptic short-term plasticity suggests that synaptic facilitation modulates the retention of sequence order [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Our results highlight the pivotal role of STP in processing the order information in SWM."
+            },
+            {
+              "block": "5.1",
+              "claim": "Competing interpretations of the serial position effect suggest that these patterns could either arise from variable representational precision for individual items or from the misbinding of items to their ordinal positions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features (e.g., location) and their ordinal position."
+            },
+            {
+              "block": "5.1",
+              "claim": "This distinction is critical for understanding whether working memory failures occur during initial feature binding or are influenced by the maintenance phase [3], such as the dynamics observed in attractor neural networks using short-term plasticity [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "we build a continuous attractor neural network with synaptic short-term plasticity (STP) to explore the neural mechanism of the serial position effect."
+            }
+          ],
+          "findings": []
+        },
+        "s5.4": {
+          "verdict": "pass",
+          "assessment": "Clearly presents expected primacy and recency patterns as proposed outcomes and accurately cites depth working memory findings.",
+          "claims": [
+            {
+              "block": "5.5",
+              "claim": "This pattern would mirror findings in non-verbal modalities, such as depth perception, where memory performance is significantly higher for items presented at the nearest and farthest depth planes compared to intermediate distances [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the accuracy was higher for items presented at the nearest and farthest depth planes in relation to participants"
+            }
+          ],
+          "findings": []
+        },
+        "s6.3": {
+          "verdict": "pass",
+          "assessment": "Conclusion section effectively summarizes the proposed study and limitations without introducing unsupported claims.",
+          "claims": [
+            {
+              "block": "6.4",
+              "claim": "The synthesis of this case study indicates that working memory is a finite and highly structured resource.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.4",
+              "claim": "The proposed experiment leverages the serial position effect to demonstrate how information order influences recall accuracy.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.4",
+              "claim": "By controlling variables such as the presentation interval and maintenance period, the study aims to illustrate how extending the maintenance period typically impairs the recency effect while leaving the primacy effect relatively intact [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Using a delay recall task, our model reproduces the the experimental finding that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            },
+            {
+              "block": "6.4",
+              "claim": "These effects suggest that human memory may utilize synaptic short-term plasticity to manage sequential data, though this process is prone to imprecision when the set size exceeds typical capacity limits [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "6.4",
+              "claim": "These effects suggest that human memory may utilize synaptic short-term plasticity to manage sequential data, though this process is prone to imprecision when the set size exceeds typical capacity limits [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Our results highlight the pivotal role of STP in processing the order information in SWM."
+            },
+            {
+              "block": "6.5",
+              "claim": "In conclusion, the proposed classroom study provides a robust framework for investigating the boundaries of human cognition.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.5",
+              "claim": "Although no empirical data have been collected, existing literature on visuospatial and verbal memory supports the expectation of higher recall for items at the sequence boundaries [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the accuracy was higher for items presented at the nearest and farthest depth planes in relation to participants"
+            },
+            {
+              "block": "6.5",
+              "claim": "Although no empirical data have been collected, existing literature on visuospatial and verbal memory supports the expectation of higher recall for items at the sequence boundaries [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Prior studies have demonstrated primacy and recency effects in tasks requiring the serial recall of visual stimuli such as letters, digits, words, or locations."
+            },
+            {
+              "block": "6.5",
+              "claim": "Future refinements should explore whether these effects persist across different sensory modalities, such as audition or vision, to further clarify the universal nature of the phonological loop and sequential working memory.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.5",
+              "claim": "Ultimately, understanding these constraints is essential for designing effective educational environments that respect the inherent limits of human information processing.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.4",
+              "claim": "By controlling variables such as the presentation interval and maintenance period, the study aims to illustrate how extending the maintenance period typically impairs the recency effect while leaving the primacy effect relatively intact [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            },
+            {
+              "block": "6.4",
+              "claim": "These effects suggest that human memory may utilize synaptic short-term plasticity to manage sequential data, though this process is prone to imprecision when the set size exceeds typical capacity limits [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "6.5",
+              "claim": "Although no empirical data have been collected, existing literature on visuospatial and verbal memory supports the expectation of higher recall for items at the sequence boundaries [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Prior studies have demonstrated primacy and recency effects in tasks requiring the serial recall of visual stimuli such as letters, digits, words, or locations."
+            }
+          ],
+          "findings": []
+        },
+        "s5.6": {
+          "verdict": "pass",
+          "assessment": "This section provides a reasonable pedagogical justification for the proposed experiment, although it relies on the provided sources for cognitive claims.",
+          "claims": [
+            {
+              "block": "5.7",
+              "claim": "as the number of items increases, the interference between items grows, leading to lower overall accuracy [1]",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "5.7",
+              "claim": "storage for sequential information is inherently limited and dependent on the egocentric or temporal distance of the stimulus",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "memory performance improves if references are provided. In addition, the advantage for memorizing the nearest and farthest depth suggests a serial-position effect, and indicates that DWM depends on the egocentric distance between an observer and the to-be-remembered object."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section identifies relevant challenges and proposes logical mitigation strategies for a classroom context.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "One primary concern is the potential for feature misbinding, where participants correctly recall a word but incorrectly associate it with its ordinal position in the list [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features (e.g., location) and their ordinal position."
+            },
+            {
+              "block": "6.2",
+              "claim": "Identified Challenge",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "Proposed Mitigation Strategy",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "Feature Misbinding",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "Mnemonic Variability",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "Proactive Interference",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Working memory for depth indicates a serial-position effect",
+          "authors": [
+            "Zhang",
+            "Qian"
+          ],
+          "year": 2018,
+          "doi": "10.7490/f1000research.1115720.1",
+          "url": "https://doi.org/10.7490/f1000research.1115720.1",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "One of the subsystems of Baddeley\u2019s model on working memory is visuo-spatial sketchpad. It involves temporarily holding and processing visual information and spatial information. Although research on visual working memory is extensive, most studies employed visual stimuli presented at the fronto-parallel plane and few involve depth perception. To our knowledge, working memory for depth has not been investigated yet. Here, we explored depth working memory (DWM) by using a change detection task and an estimation task. The memory items were presented at various depth planes perpendicular to the line of sight, with one item per depth plane. The depth planes were separated by relative disparities ranging from -0.51\u25e6 to 0.51\u25e6 with a step of 0.17\u25e6 using a Wheatstone stereoscope. Participants were required to make judgment on depth where the target (one of the memory items) located. We found that: 1) the change detection accuracy was much lower than that reported for visual working memory; 2) the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size); 3) the accuracy was higher for items presented at the nearest and farthest depth planes in relation to participants; 4) distance are overestimated for near depth planes and underestimated for far depth planes; 5) the performance was better when the probe was presented along with the other items originally in the memory array. These findings suggest that storage for depth information is more limited and imprecise than that for visual information, and the memory performance improves if references are provided. In addition, the advantage for memorizing the nearest and farthest depth suggests a serial-position effect, and indicates that DWM depends on the egocentric distance between an observer and the to-be-remembered object.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "The synaptic correlates of serial position effects in sequential working memory",
+          "authors": [
+            "Zhou",
+            "Gong",
+            "Huang",
+            "Mu",
+            "Mi"
+          ],
+          "year": 2024,
+          "doi": "10.3389/fncom.2024.1430244",
+          "url": "https://doi.org/10.3389/fncom.2024.1430244",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Sequential working memory (SWM), referring to the temporary storage and manipulation of information in order, plays a fundamental role in brain cognitive functions. The serial position effect refers to the phenomena that recall accuracy of an item is associated to the order of the item being presented. The neural mechanism underpinning the serial position effect remains unclear. The synaptic mechanism of working memory proposes that information is stored as hidden states in the form of facilitated neuronal synapse connections. Here, we build a continuous attractor neural network with synaptic short-term plasticity (STP) to explore the neural mechanism of the serial position effect. Using a delay recall task, our model reproduces the the experimental finding that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect. Using both numerical simulation and theoretical analysis, we show that the transition moment is determined by the parameters of STP and the interval between presented stimulus items. Our results highlight the pivotal role of STP in processing the order information in SWM.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Feature misbinding underlying serial-order effects of visuospatial working memory",
+          "authors": [
+            "Jiang",
+            "Tepan",
+            "Khibovska",
+            "Leung"
+          ],
+          "year": 2026,
+          "doi": "10.1167/jov.26.7.6",
+          "url": "https://doi.org/10.1167/jov.26.7.6",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": The accurate processing of incoming visual information in serial order is fundamental to visual cognition. Prior studies have demonstrated primacy and recency effects in tasks requiring the serial recall of visual stimuli such as letters, digits, words, or locations. However, there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features (e.g., location) and their ordinal position. This study sought to examine potential sources contributing to serial-position effects in visuospatial working memory using eye tracking and statistical modeling approaches.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "a606f2ce3f89f4eff9c09486653681c69b2f5eaa901dcbbc4068ae91cef3ba95",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b05-memory-modern.docx",
+    "sha256": "d57ecfb89ddf5941870eb93727260cd982f2de32836d4ac1fff679d8f83cd956",
+    "bookmarks": 8,
+    "links": 3
+  },
+  "b05-memory-classic": {
+    "ok": true,
+    "pages": 8,
+    "warnings": [],
+    "fill": {
+      "2": 93.8,
+      "3": 96.3,
+      "4": 95.7,
+      "5": 90.1,
+      "6": 91.1,
+      "7": 95.8
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 99.09,
+        "band_coverage_pct": 41.55,
+        "largest_internal_gap_pt": 182.4
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 93.8,
+        "band_coverage_pct": 66.58,
+        "largest_internal_gap_pt": 41.9
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 96.27,
+        "band_coverage_pct": 77.78,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 95.74,
+        "band_coverage_pct": 73.29,
+        "largest_internal_gap_pt": 34.6
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 90.1,
+        "band_coverage_pct": 50.0,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 91.1,
+        "band_coverage_pct": 67.88,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 95.82,
+        "band_coverage_pct": 73.84,
+        "largest_internal_gap_pt": 34.7
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 97.75,
+        "band_coverage_pct": 38.68,
+        "largest_internal_gap_pt": 195.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.6
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.6,
+          "status": "assessed",
+          "findings": [
+            "18 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.27,
+      "metrics": {
+        "pages": 8,
+        "ordinary_body_min_span_pct": 90.1,
+        "ordinary_body_avg_span_pct": 93.4,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 41.9,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s6.3",
+              "page": 7,
+              "section": "9. Conclusion",
+              "block": "6.4",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Extending the maintenance period (delay) typically impairs the recency effect while leaving the primacy effect relatively intact, rather than transitioning from primacy to recency.",
+              "evidence": "transition from primacy to recency retrieval patterns as the maintenance period extends"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "6. Methodology",
+              "block": "5.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Modeling research utilizing synaptic short-term plasticity suggests that as the maintenance period extends, retrieval focus can transition from the initial items to the most recent items [2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly synthesizes theoretical debates and neural models regarding working memory, maintaining the proposed nature of the study.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "One prominent interpretation posits that recall errors are the result of variable representational precision [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision"
+            },
+            {
+              "block": "2.1",
+              "claim": "An alternative interpretation focuses on the misbinding of item features and their ordinal positions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect... misbinding of item features (e.g., location) and their ordinal position."
+            },
+            {
+              "block": "2.1",
+              "claim": "This hypothesis examines whether serial-order effects on working memory retrieval reflect such misbinding of item features and their ordinal position [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study sought to examine potential sources contributing to serial-position effects in visuospatial working memory"
+            },
+            {
+              "block": "2.2",
+              "claim": "Furthermore, current neural models suggest that these effects are modulated by synaptic short-term plasticity (STP), where information is stored as hidden states within facilitated neuronal connections [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The synaptic mechanism of working memory proposes that information is stored as hidden states in the form of facilitated neuronal synapse connections."
+            },
+            {
+              "block": "2.2",
+              "claim": "Specifically, a continuous attractor neural network model demonstrates that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "our model reproduces the the experimental finding that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            },
+            {
+              "block": "2.3",
+              "claim": "Proposed architecture for managing item features and ordinal positions in SWM.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Objectives are clearly stated and aligned with the cited theoretical frameworks.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Neural modeling research suggests that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            },
+            {
+              "block": "3.5",
+              "claim": "Furthermore, the study intends to evaluate whether recall errors are primarily a result of a decline in the representational precision of items or the misbinding of items to their ordinal positions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features"
+            },
+            {
+              "block": "3.5",
+              "claim": "The ultimate goal is to provide a classroom framework that illustrates how serial order information is processed and how synaptic short-term plasticity (STP) may underpin the temporal dynamics of memory as proposed in recent attractor models [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Our results highlight the pivotal role of STP in processing the order information in SWM."
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a clear introduction linking SWM, serial position effects, and cognitive constraints, properly citing the relevant literature.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "The robustness of this pattern across different modalities suggests it is an inherent constraint of the human memory architecture, reflecting the transition of information between short-term buffers and more stable storage states",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The synaptic mechanism of working memory proposes that information is stored as hidden states in the form of facilitated neuronal synapse connections."
+            },
+            {
+              "block": "1.1",
+              "claim": "Research suggests that these serial-order effects are not merely artifacts of verbal rehearsal but are deeply rooted in visual and spatial cognition as well",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Prior studies have demonstrated primacy and recency effects in tasks requiring the serial recall of visual stimuli such as letters, digits, words, or locations."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section outlines the case study framework and parameters effectively while citing source 1 appropriately for the basis of the chosen set size.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "By surpassing these limits, the experiment aims to force the cognitive system into a state where serial position effects become prominent, similar to the degradation of performance observed in depth working memory as set size increases",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "3.1",
+              "claim": "The design draws on the observation that storage for specific information types, such as depth or spatial orientation, is inherently more limited and imprecise than general visual working memory, suggesting that verbal recall will likewise show distinct patterns of precision based on positional context",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "These findings suggest that storage for depth information is more limited and imprecise than that for visual information"
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The scope accurately defines experimental boundaries and correctly attributes limitations and theoretical transitions.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "Working memory is defined by its finite nature; as the set size of to-be-remembered items increases, accuracy typically declines while estimation errors rise proportionally [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "4.1",
+              "claim": "Critically evaluating the evidence requires acknowledging the debate between representational precision and feature misbinding [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features"
+            },
+            {
+              "block": "4.1",
+              "claim": "Neural models indicate that the interval between stimuli and the maintenance period are major determinants of this ordering accuracy [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "the transition moment is determined by the parameters of STP and the interval between presented stimulus items."
+            },
+            {
+              "block": "4.1",
+              "claim": "Specifically, certain model configurations suggest a transition from primacy to recency patterns as the maintenance period extends [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Well-structured proposed methodology with appropriate controls, clear procedural flow, and accurate citations to neural and cognitive sources.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Modeling research utilizing synaptic short-term plasticity suggests that synaptic facilitation modulates the retention of sequence order [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Our results highlight the pivotal role of STP in processing the order information in SWM."
+            },
+            {
+              "block": "5.1",
+              "claim": "Competing interpretations of the serial position effect suggest that these patterns could either arise from variable representational precision for individual items or from the misbinding of items to their ordinal positions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features (e.g., location) and their ordinal position."
+            },
+            {
+              "block": "5.1",
+              "claim": "This distinction is critical for understanding whether working memory failures occur during initial feature binding or are influenced by the maintenance phase [3], such as the dynamics observed in attractor neural networks using short-term plasticity [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "we build a continuous attractor neural network with synaptic short-term plasticity (STP) to explore the neural mechanism of the serial position effect."
+            }
+          ],
+          "findings": []
+        },
+        "s5.4": {
+          "verdict": "pass",
+          "assessment": "Clearly presents expected primacy and recency patterns as proposed outcomes and accurately cites depth working memory findings.",
+          "claims": [
+            {
+              "block": "5.5",
+              "claim": "This pattern would mirror findings in non-verbal modalities, such as depth perception, where memory performance is significantly higher for items presented at the nearest and farthest depth planes compared to intermediate distances [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the accuracy was higher for items presented at the nearest and farthest depth planes in relation to participants"
+            }
+          ],
+          "findings": []
+        },
+        "s6.3": {
+          "verdict": "pass",
+          "assessment": "Conclusion section effectively summarizes the proposed study and limitations without introducing unsupported claims.",
+          "claims": [
+            {
+              "block": "6.4",
+              "claim": "The synthesis of this case study indicates that working memory is a finite and highly structured resource.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.4",
+              "claim": "The proposed experiment leverages the serial position effect to demonstrate how information order influences recall accuracy.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.4",
+              "claim": "By controlling variables such as the presentation interval and maintenance period, the study aims to illustrate how extending the maintenance period typically impairs the recency effect while leaving the primacy effect relatively intact [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Using a delay recall task, our model reproduces the the experimental finding that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            },
+            {
+              "block": "6.4",
+              "claim": "These effects suggest that human memory may utilize synaptic short-term plasticity to manage sequential data, though this process is prone to imprecision when the set size exceeds typical capacity limits [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "6.4",
+              "claim": "These effects suggest that human memory may utilize synaptic short-term plasticity to manage sequential data, though this process is prone to imprecision when the set size exceeds typical capacity limits [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Our results highlight the pivotal role of STP in processing the order information in SWM."
+            },
+            {
+              "block": "6.5",
+              "claim": "In conclusion, the proposed classroom study provides a robust framework for investigating the boundaries of human cognition.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.5",
+              "claim": "Although no empirical data have been collected, existing literature on visuospatial and verbal memory supports the expectation of higher recall for items at the sequence boundaries [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the accuracy was higher for items presented at the nearest and farthest depth planes in relation to participants"
+            },
+            {
+              "block": "6.5",
+              "claim": "Although no empirical data have been collected, existing literature on visuospatial and verbal memory supports the expectation of higher recall for items at the sequence boundaries [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Prior studies have demonstrated primacy and recency effects in tasks requiring the serial recall of visual stimuli such as letters, digits, words, or locations."
+            },
+            {
+              "block": "6.5",
+              "claim": "Future refinements should explore whether these effects persist across different sensory modalities, such as audition or vision, to further clarify the universal nature of the phonological loop and sequential working memory.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.5",
+              "claim": "Ultimately, understanding these constraints is essential for designing effective educational environments that respect the inherent limits of human information processing.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.4",
+              "claim": "By controlling variables such as the presentation interval and maintenance period, the study aims to illustrate how extending the maintenance period typically impairs the recency effect while leaving the primacy effect relatively intact [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            },
+            {
+              "block": "6.4",
+              "claim": "These effects suggest that human memory may utilize synaptic short-term plasticity to manage sequential data, though this process is prone to imprecision when the set size exceeds typical capacity limits [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "6.5",
+              "claim": "Although no empirical data have been collected, existing literature on visuospatial and verbal memory supports the expectation of higher recall for items at the sequence boundaries [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Prior studies have demonstrated primacy and recency effects in tasks requiring the serial recall of visual stimuli such as letters, digits, words, or locations."
+            }
+          ],
+          "findings": []
+        },
+        "s5.6": {
+          "verdict": "pass",
+          "assessment": "This section provides a reasonable pedagogical justification for the proposed experiment, although it relies on the provided sources for cognitive claims.",
+          "claims": [
+            {
+              "block": "5.7",
+              "claim": "as the number of items increases, the interference between items grows, leading to lower overall accuracy [1]",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "5.7",
+              "claim": "storage for sequential information is inherently limited and dependent on the egocentric or temporal distance of the stimulus",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "memory performance improves if references are provided. In addition, the advantage for memorizing the nearest and farthest depth suggests a serial-position effect, and indicates that DWM depends on the egocentric distance between an observer and the to-be-remembered object."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section identifies relevant challenges and proposes logical mitigation strategies for a classroom context.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "One primary concern is the potential for feature misbinding, where participants correctly recall a word but incorrectly associate it with its ordinal position in the list [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features (e.g., location) and their ordinal position."
+            },
+            {
+              "block": "6.2",
+              "claim": "Identified Challenge",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "Proposed Mitigation Strategy",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "Feature Misbinding",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "Mnemonic Variability",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "Proactive Interference",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Working memory for depth indicates a serial-position effect",
+          "authors": [
+            "Zhang",
+            "Qian"
+          ],
+          "year": 2018,
+          "doi": "10.7490/f1000research.1115720.1",
+          "url": "https://doi.org/10.7490/f1000research.1115720.1",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "One of the subsystems of Baddeley\u2019s model on working memory is visuo-spatial sketchpad. It involves temporarily holding and processing visual information and spatial information. Although research on visual working memory is extensive, most studies employed visual stimuli presented at the fronto-parallel plane and few involve depth perception. To our knowledge, working memory for depth has not been investigated yet. Here, we explored depth working memory (DWM) by using a change detection task and an estimation task. The memory items were presented at various depth planes perpendicular to the line of sight, with one item per depth plane. The depth planes were separated by relative disparities ranging from -0.51\u25e6 to 0.51\u25e6 with a step of 0.17\u25e6 using a Wheatstone stereoscope. Participants were required to make judgment on depth where the target (one of the memory items) located. We found that: 1) the change detection accuracy was much lower than that reported for visual working memory; 2) the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size); 3) the accuracy was higher for items presented at the nearest and farthest depth planes in relation to participants; 4) distance are overestimated for near depth planes and underestimated for far depth planes; 5) the performance was better when the probe was presented along with the other items originally in the memory array. These findings suggest that storage for depth information is more limited and imprecise than that for visual information, and the memory performance improves if references are provided. In addition, the advantage for memorizing the nearest and farthest depth suggests a serial-position effect, and indicates that DWM depends on the egocentric distance between an observer and the to-be-remembered object.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "The synaptic correlates of serial position effects in sequential working memory",
+          "authors": [
+            "Zhou",
+            "Gong",
+            "Huang",
+            "Mu",
+            "Mi"
+          ],
+          "year": 2024,
+          "doi": "10.3389/fncom.2024.1430244",
+          "url": "https://doi.org/10.3389/fncom.2024.1430244",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Sequential working memory (SWM), referring to the temporary storage and manipulation of information in order, plays a fundamental role in brain cognitive functions. The serial position effect refers to the phenomena that recall accuracy of an item is associated to the order of the item being presented. The neural mechanism underpinning the serial position effect remains unclear. The synaptic mechanism of working memory proposes that information is stored as hidden states in the form of facilitated neuronal synapse connections. Here, we build a continuous attractor neural network with synaptic short-term plasticity (STP) to explore the neural mechanism of the serial position effect. Using a delay recall task, our model reproduces the the experimental finding that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect. Using both numerical simulation and theoretical analysis, we show that the transition moment is determined by the parameters of STP and the interval between presented stimulus items. Our results highlight the pivotal role of STP in processing the order information in SWM.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Feature misbinding underlying serial-order effects of visuospatial working memory",
+          "authors": [
+            "Jiang",
+            "Tepan",
+            "Khibovska",
+            "Leung"
+          ],
+          "year": 2026,
+          "doi": "10.1167/jov.26.7.6",
+          "url": "https://doi.org/10.1167/jov.26.7.6",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": The accurate processing of incoming visual information in serial order is fundamental to visual cognition. Prior studies have demonstrated primacy and recency effects in tasks requiring the serial recall of visual stimuli such as letters, digits, words, or locations. However, there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features (e.g., location) and their ordinal position. This study sought to examine potential sources contributing to serial-position effects in visuospatial working memory using eye tracking and statistical modeling approaches.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "a606f2ce3f89f4eff9c09486653681c69b2f5eaa901dcbbc4068ae91cef3ba95",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b05-memory-classic.docx",
+    "sha256": "bb063ded4c62cfea7444eb8da9d23cb8bca4fd41f3b7af8c342977ad63bca7d5",
+    "bookmarks": 8,
+    "links": 3
+  },
+  "b05-memory-original": {
+    "ok": true,
+    "pages": 8,
+    "warnings": [],
+    "fill": {
+      "2": 85.7,
+      "3": 94.9,
+      "4": 94.4,
+      "5": 88.8,
+      "6": 92.8,
+      "7": 94.5
+    },
+    "underutilizedPages": [],
+    "page_metrics": [
+      {
+        "page": 1,
+        "body": false,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 26.6,
+        "largest_internal_gap_pt": 230.0
+      },
+      {
+        "page": 2,
+        "body": true,
+        "vertical_fill_pct": 85.73,
+        "band_coverage_pct": 64.25,
+        "largest_internal_gap_pt": 28.6
+      },
+      {
+        "page": 3,
+        "body": true,
+        "vertical_fill_pct": 94.93,
+        "band_coverage_pct": 77.64,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 4,
+        "body": true,
+        "vertical_fill_pct": 94.4,
+        "band_coverage_pct": 73.15,
+        "largest_internal_gap_pt": 25.9
+      },
+      {
+        "page": 5,
+        "body": true,
+        "vertical_fill_pct": 88.76,
+        "band_coverage_pct": 49.86,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 6,
+        "body": true,
+        "vertical_fill_pct": 92.76,
+        "band_coverage_pct": 67.74,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 7,
+        "body": true,
+        "vertical_fill_pct": 94.48,
+        "band_coverage_pct": 73.7,
+        "largest_internal_gap_pt": 26.0
+      },
+      {
+        "page": 8,
+        "body": false,
+        "vertical_fill_pct": 98.61,
+        "band_coverage_pct": 38.58,
+        "largest_internal_gap_pt": 211.1
+      }
+    ],
+    "scorecard": {
+      "version": 2,
+      "ok": true,
+      "academicPass": null,
+      "status": "requires-review",
+      "scope": "Independent automated assessment of content, evidence and layout. Human academic review is required.",
+      "scores": {
+        "academic_presentation": 9.5,
+        "typography_and_alignment": 9.5,
+        "page_utilization": 9.5,
+        "diagrams_and_charts": 9.0,
+        "numerical_accuracy": null,
+        "technical_depth": 9.5,
+        "research_and_references": 8.6
+      },
+      "categories": {
+        "academic_presentation": {
+          "label": "Academic presentation",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The report has an organized structure, complete paragraphs and a conclusion."
+          ]
+        },
+        "typography_and_alignment": {
+          "label": "Typography and alignment",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Printed text is readable and remains within the page margins."
+          ]
+        },
+        "page_utilization": {
+          "label": "Page utilization",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "Assessed 5 body pages for content span, coverage and internal gaps."
+          ]
+        },
+        "diagrams_and_charts": {
+          "label": "Diagrams and charts",
+          "score": 9.0,
+          "status": "assessed",
+          "findings": [
+            "The prose does not explicitly refer to the figures or diagrams."
+          ]
+        },
+        "numerical_accuracy": {
+          "label": "Numerical accuracy",
+          "score": null,
+          "status": "not-applicable",
+          "findings": [
+            "This qualitative report does not require numerical calculations."
+          ]
+        },
+        "technical_depth": {
+          "label": "Technical depth",
+          "score": 9.5,
+          "status": "assessed",
+          "findings": [
+            "The discussion covers the subject requirements and explains relationships and limitations."
+          ]
+        },
+        "research_and_references": {
+          "label": "Research and references",
+          "score": 8.6,
+          "status": "assessed",
+          "findings": [
+            "18 cited claims could not be matched to a recorded source passage."
+          ]
+        }
+      },
+      "average": 9.27,
+      "metrics": {
+        "pages": 8,
+        "ordinary_body_min_span_pct": 85.73,
+        "ordinary_body_avg_span_pct": 91.32,
+        "ordinary_body_below_85": [],
+        "ordinary_body_max_gap_pt": 28.6,
+        "errors": 0,
+        "warnings": 0
+      },
+      "layoutScores": {
+        "academic_presentation": 10.0,
+        "typography_and_alignment": 10.0,
+        "page_utilization": 10.0,
+        "diagrams_and_charts": 10.0,
+        "numerical_accuracy": 10.0,
+        "technical_depth": 10.0,
+        "research_and_references": 10.0
+      }
+    },
+    "academicReview": {
+      "status": "passed",
+      "version": 15,
+      "reviewedSections": 10,
+      "totalSections": 10,
+      "findings": [],
+      "unresolved": [],
+      "history": [
+        {
+          "attempt": 0,
+          "findings": [
+            {
+              "sectionId": "s6.3",
+              "page": 7,
+              "section": "9. Conclusion",
+              "block": "6.4",
+              "category": "technical error",
+              "severity": "major",
+              "message": "Extending the maintenance period (delay) typically impairs the recency effect while leaving the primacy effect relatively intact, rather than transitioning from primacy to recency.",
+              "evidence": "transition from primacy to recency retrieval patterns as the maintenance period extends"
+            },
+            {
+              "sectionId": "s5.0",
+              "page": 6,
+              "section": "6. Methodology",
+              "block": "5.0",
+              "category": "unsupported claim",
+              "severity": "major",
+              "message": "The cited source passage does not establish this published claim.",
+              "evidence": "Modeling research utilizing synaptic short-term plasticity suggests that as the maintenance period extends, retrieval focus can transition from the initial items to the most recent items [2]."
+            }
+          ]
+        }
+      ],
+      "sections": {
+        "s2.0": {
+          "verdict": "pass",
+          "assessment": "The section correctly synthesizes theoretical debates and neural models regarding working memory, maintaining the proposed nature of the study.",
+          "claims": [
+            {
+              "block": "2.0",
+              "claim": "One prominent interpretation posits that recall errors are the result of variable representational precision [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision"
+            },
+            {
+              "block": "2.1",
+              "claim": "An alternative interpretation focuses on the misbinding of item features and their ordinal positions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect... misbinding of item features (e.g., location) and their ordinal position."
+            },
+            {
+              "block": "2.1",
+              "claim": "This hypothesis examines whether serial-order effects on working memory retrieval reflect such misbinding of item features and their ordinal position [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "This study sought to examine potential sources contributing to serial-position effects in visuospatial working memory"
+            },
+            {
+              "block": "2.2",
+              "claim": "Furthermore, current neural models suggest that these effects are modulated by synaptic short-term plasticity (STP), where information is stored as hidden states within facilitated neuronal connections [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The synaptic mechanism of working memory proposes that information is stored as hidden states in the form of facilitated neuronal synapse connections."
+            },
+            {
+              "block": "2.2",
+              "claim": "Specifically, a continuous attractor neural network model demonstrates that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "our model reproduces the the experimental finding that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            },
+            {
+              "block": "2.3",
+              "claim": "Proposed architecture for managing item features and ordinal positions in SWM.",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        },
+        "s3.3": {
+          "verdict": "pass",
+          "assessment": "Objectives are clearly stated and aligned with the cited theoretical frameworks.",
+          "claims": [
+            {
+              "block": "3.4",
+              "claim": "Neural modeling research suggests that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            },
+            {
+              "block": "3.5",
+              "claim": "Furthermore, the study intends to evaluate whether recall errors are primarily a result of a decline in the representational precision of items or the misbinding of items to their ordinal positions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features"
+            },
+            {
+              "block": "3.5",
+              "claim": "The ultimate goal is to provide a classroom framework that illustrates how serial order information is processed and how synaptic short-term plasticity (STP) may underpin the temporal dynamics of memory as proposed in recent attractor models [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Our results highlight the pivotal role of STP in processing the order information in SWM."
+            }
+          ],
+          "findings": []
+        },
+        "s1.0": {
+          "verdict": "pass",
+          "assessment": "Section provides a clear introduction linking SWM, serial position effects, and cognitive constraints, properly citing the relevant literature.",
+          "claims": [
+            {
+              "block": "1.0",
+              "claim": "The robustness of this pattern across different modalities suggests it is an inherent constraint of the human memory architecture, reflecting the transition of information between short-term buffers and more stable storage states",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "The synaptic mechanism of working memory proposes that information is stored as hidden states in the form of facilitated neuronal synapse connections."
+            },
+            {
+              "block": "1.1",
+              "claim": "Research suggests that these serial-order effects are not merely artifacts of verbal rehearsal but are deeply rooted in visual and spatial cognition as well",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Prior studies have demonstrated primacy and recency effects in tasks requiring the serial recall of visual stimuli such as letters, digits, words, or locations."
+            }
+          ],
+          "findings": []
+        },
+        "s3.0": {
+          "verdict": "pass",
+          "assessment": "The section outlines the case study framework and parameters effectively while citing source 1 appropriately for the basis of the chosen set size.",
+          "claims": [
+            {
+              "block": "3.0",
+              "claim": "By surpassing these limits, the experiment aims to force the cognitive system into a state where serial position effects become prominent, similar to the degradation of performance observed in depth working memory as set size increases",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "3.1",
+              "claim": "The design draws on the observation that storage for specific information types, such as depth or spatial orientation, is inherently more limited and imprecise than general visual working memory, suggesting that verbal recall will likewise show distinct patterns of precision based on positional context",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "These findings suggest that storage for depth information is more limited and imprecise than that for visual information"
+            }
+          ],
+          "findings": []
+        },
+        "s4.0": {
+          "verdict": "pass",
+          "assessment": "The scope accurately defines experimental boundaries and correctly attributes limitations and theoretical transitions.",
+          "claims": [
+            {
+              "block": "4.0",
+              "claim": "Working memory is defined by its finite nature; as the set size of to-be-remembered items increases, accuracy typically declines while estimation errors rise proportionally [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "4.1",
+              "claim": "Critically evaluating the evidence requires acknowledging the debate between representational precision and feature misbinding [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features"
+            },
+            {
+              "block": "4.1",
+              "claim": "Neural models indicate that the interval between stimuli and the maintenance period are major determinants of this ordering accuracy [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "the transition moment is determined by the parameters of STP and the interval between presented stimulus items."
+            },
+            {
+              "block": "4.1",
+              "claim": "Specifically, certain model configurations suggest a transition from primacy to recency patterns as the maintenance period extends [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            }
+          ],
+          "findings": []
+        },
+        "s5.0": {
+          "verdict": "pass",
+          "assessment": "Well-structured proposed methodology with appropriate controls, clear procedural flow, and accurate citations to neural and cognitive sources.",
+          "claims": [
+            {
+              "block": "5.0",
+              "claim": "Modeling research utilizing synaptic short-term plasticity suggests that synaptic facilitation modulates the retention of sequence order [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Our results highlight the pivotal role of STP in processing the order information in SWM."
+            },
+            {
+              "block": "5.1",
+              "claim": "Competing interpretations of the serial position effect suggest that these patterns could either arise from variable representational precision for individual items or from the misbinding of items to their ordinal positions [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features (e.g., location) and their ordinal position."
+            },
+            {
+              "block": "5.1",
+              "claim": "This distinction is critical for understanding whether working memory failures occur during initial feature binding or are influenced by the maintenance phase [3], such as the dynamics observed in attractor neural networks using short-term plasticity [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "we build a continuous attractor neural network with synaptic short-term plasticity (STP) to explore the neural mechanism of the serial position effect."
+            }
+          ],
+          "findings": []
+        },
+        "s5.4": {
+          "verdict": "pass",
+          "assessment": "Clearly presents expected primacy and recency patterns as proposed outcomes and accurately cites depth working memory findings.",
+          "claims": [
+            {
+              "block": "5.5",
+              "claim": "This pattern would mirror findings in non-verbal modalities, such as depth perception, where memory performance is significantly higher for items presented at the nearest and farthest depth planes compared to intermediate distances [1].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the accuracy was higher for items presented at the nearest and farthest depth planes in relation to participants"
+            }
+          ],
+          "findings": []
+        },
+        "s6.3": {
+          "verdict": "pass",
+          "assessment": "Conclusion section effectively summarizes the proposed study and limitations without introducing unsupported claims.",
+          "claims": [
+            {
+              "block": "6.4",
+              "claim": "The synthesis of this case study indicates that working memory is a finite and highly structured resource.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.4",
+              "claim": "The proposed experiment leverages the serial position effect to demonstrate how information order influences recall accuracy.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.4",
+              "claim": "By controlling variables such as the presentation interval and maintenance period, the study aims to illustrate how extending the maintenance period typically impairs the recency effect while leaving the primacy effect relatively intact [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Using a delay recall task, our model reproduces the the experimental finding that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            },
+            {
+              "block": "6.4",
+              "claim": "These effects suggest that human memory may utilize synaptic short-term plasticity to manage sequential data, though this process is prone to imprecision when the set size exceeds typical capacity limits [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "6.4",
+              "claim": "These effects suggest that human memory may utilize synaptic short-term plasticity to manage sequential data, though this process is prone to imprecision when the set size exceeds typical capacity limits [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "Our results highlight the pivotal role of STP in processing the order information in SWM."
+            },
+            {
+              "block": "6.5",
+              "claim": "In conclusion, the proposed classroom study provides a robust framework for investigating the boundaries of human cognition.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.5",
+              "claim": "Although no empirical data have been collected, existing literature on visuospatial and verbal memory supports the expectation of higher recall for items at the sequence boundaries [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the accuracy was higher for items presented at the nearest and farthest depth planes in relation to participants"
+            },
+            {
+              "block": "6.5",
+              "claim": "Although no empirical data have been collected, existing literature on visuospatial and verbal memory supports the expectation of higher recall for items at the sequence boundaries [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Prior studies have demonstrated primacy and recency effects in tasks requiring the serial recall of visual stimuli such as letters, digits, words, or locations."
+            },
+            {
+              "block": "6.5",
+              "claim": "Future refinements should explore whether these effects persist across different sensory modalities, such as audition or vision, to further clarify the universal nature of the phonological loop and sequential working memory.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.5",
+              "claim": "Ultimately, understanding these constraints is essential for designing effective educational environments that respect the inherent limits of human information processing.",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.4",
+              "claim": "By controlling variables such as the presentation interval and maintenance period, the study aims to illustrate how extending the maintenance period typically impairs the recency effect while leaving the primacy effect relatively intact [2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "2",
+              "quote": "as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect."
+            },
+            {
+              "block": "6.4",
+              "claim": "These effects suggest that human memory may utilize synaptic short-term plasticity to manage sequential data, though this process is prone to imprecision when the set size exceeds typical capacity limits [1, 2].",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "6.5",
+              "claim": "Although no empirical data have been collected, existing literature on visuospatial and verbal memory supports the expectation of higher recall for items at the sequence boundaries [1, 3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "Prior studies have demonstrated primacy and recency effects in tasks requiring the serial recall of visual stimuli such as letters, digits, words, or locations."
+            }
+          ],
+          "findings": []
+        },
+        "s5.6": {
+          "verdict": "pass",
+          "assessment": "This section provides a reasonable pedagogical justification for the proposed experiment, although it relies on the provided sources for cognitive claims.",
+          "claims": [
+            {
+              "block": "5.7",
+              "claim": "as the number of items increases, the interference between items grows, leading to lower overall accuracy [1]",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size)"
+            },
+            {
+              "block": "5.7",
+              "claim": "storage for sequential information is inherently limited and dependent on the egocentric or temporal distance of the stimulus",
+              "basis": "published",
+              "supported": true,
+              "citation": "1",
+              "quote": "memory performance improves if references are provided. In addition, the advantage for memorizing the nearest and farthest depth suggests a serial-position effect, and indicates that DWM depends on the egocentric distance between an observer and the to-be-remembered object."
+            }
+          ],
+          "findings": []
+        },
+        "s6.0": {
+          "verdict": "pass",
+          "assessment": "The section identifies relevant challenges and proposes logical mitigation strategies for a classroom context.",
+          "claims": [
+            {
+              "block": "6.0",
+              "claim": "One primary concern is the potential for feature misbinding, where participants correctly recall a word but incorrectly associate it with its ordinal position in the list [3].",
+              "basis": "published",
+              "supported": true,
+              "citation": "3",
+              "quote": "ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features (e.g., location) and their ordinal position."
+            },
+            {
+              "block": "6.2",
+              "claim": "Identified Challenge",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "Proposed Mitigation Strategy",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "Feature Misbinding",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "Mnemonic Variability",
+              "basis": "scope",
+              "supported": true
+            },
+            {
+              "block": "6.2",
+              "claim": "Proactive Interference",
+              "basis": "scope",
+              "supported": true
+            }
+          ],
+          "findings": []
+        }
+      },
+      "sources": {
+        "1": {
+          "title": "Working memory for depth indicates a serial-position effect",
+          "authors": [
+            "Zhang",
+            "Qian"
+          ],
+          "year": 2018,
+          "doi": "10.7490/f1000research.1115720.1",
+          "url": "https://doi.org/10.7490/f1000research.1115720.1",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "One of the subsystems of Baddeley\u2019s model on working memory is visuo-spatial sketchpad. It involves temporarily holding and processing visual information and spatial information. Although research on visual working memory is extensive, most studies employed visual stimuli presented at the fronto-parallel plane and few involve depth perception. To our knowledge, working memory for depth has not been investigated yet. Here, we explored depth working memory (DWM) by using a change detection task and an estimation task. The memory items were presented at various depth planes perpendicular to the line of sight, with one item per depth plane. The depth planes were separated by relative disparities ranging from -0.51\u25e6 to 0.51\u25e6 with a step of 0.17\u25e6 using a Wheatstone stereoscope. Participants were required to make judgment on depth where the target (one of the memory items) located. We found that: 1) the change detection accuracy was much lower than that reported for visual working memory; 2) the memory performance (accuracy and estimation error) degraded with the number of memory items presented (set size); 3) the accuracy was higher for items presented at the nearest and farthest depth planes in relation to participants; 4) distance are overestimated for near depth planes and underestimated for far depth planes; 5) the performance was better when the probe was presented along with the other items originally in the memory array. These findings suggest that storage for depth information is more limited and imprecise than that for visual information, and the memory performance improves if references are provided. In addition, the advantage for memorizing the nearest and farthest depth suggests a serial-position effect, and indicates that DWM depends on the egocentric distance between an observer and the to-be-remembered object.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "2": {
+          "title": "The synaptic correlates of serial position effects in sequential working memory",
+          "authors": [
+            "Zhou",
+            "Gong",
+            "Huang",
+            "Mu",
+            "Mi"
+          ],
+          "year": 2024,
+          "doi": "10.3389/fncom.2024.1430244",
+          "url": "https://doi.org/10.3389/fncom.2024.1430244",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": "Sequential working memory (SWM), referring to the temporary storage and manipulation of information in order, plays a fundamental role in brain cognitive functions. The serial position effect refers to the phenomena that recall accuracy of an item is associated to the order of the item being presented. The neural mechanism underpinning the serial position effect remains unclear. The synaptic mechanism of working memory proposes that information is stored as hidden states in the form of facilitated neuronal synapse connections. Here, we build a continuous attractor neural network with synaptic short-term plasticity (STP) to explore the neural mechanism of the serial position effect. Using a delay recall task, our model reproduces the the experimental finding that as the maintenance period extends, the serial position effect transitions from the primacy to the recency effect. Using both numerical simulation and theoretical analysis, we show that the transition moment is determined by the parameters of STP and the interval between presented stimulus items. Our results highlight the pivotal role of STP in processing the order information in SWM.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        },
+        "3": {
+          "title": "Feature misbinding underlying serial-order effects of visuospatial working memory",
+          "authors": [
+            "Jiang",
+            "Tepan",
+            "Khibovska",
+            "Leung"
+          ],
+          "year": 2026,
+          "doi": "10.1167/jov.26.7.6",
+          "url": "https://doi.org/10.1167/jov.26.7.6",
+          "metadataStatus": "verified",
+          "evidenceScope": "abstract only",
+          "passage": ": The accurate processing of incoming visual information in serial order is fundamental to visual cognition. Prior studies have demonstrated primacy and recency effects in tasks requiring the serial recall of visual stimuli such as letters, digits, words, or locations. However, there is ongoing debate about whether these primacy/recency effects on working memory retrieval reflect variable representational precision for multiple items in memory or misbinding of item features (e.g., location) and their ordinal position. This study sought to examine potential sources contributing to serial-position effects in visuospatial working memory using eye tracking and statistical modeling approaches.",
+          "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+          "issues": []
+        }
+      },
+      "contentHash": "a606f2ce3f89f4eff9c09486653681c69b2f5eaa901dcbbc4068ae91cef3ba95",
+      "flagged": 0,
+      "scope": "Independent automated review of content and retrieved evidence; human academic review remains advisable."
+    },
+    "source": "live",
+    "docx": "b05-memory-original.docx",
+    "sha256": "35c998bf2036b95deafbe3e449f9c01ef99f4ed743e9d2c83bcd067c09d34c39",
+    "bookmarks": 8,
+    "links": 3
+  }
+}
