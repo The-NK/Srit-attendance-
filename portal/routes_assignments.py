@@ -1350,6 +1350,13 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
     mode = str(draft.get("mode") or "Offline").strip()
     sdgs_str = ""
     photos: list[bytes] = []
+    raw_sdgs = draft.get("sdgs")
+    if isinstance(raw_sdgs, list):
+        sdg_tokens = [str(s).strip() for s in raw_sdgs if str(s).strip()]
+    else:
+        sdg_tokens = [s.strip() for s in str(raw_sdgs or "").split(",") if s.strip()]
+    if sdg_tokens and all(re.fullmatch(r"(?:SDG\s*)?(?:[1-9]|1[0-7])", tok, re.I) for tok in sdg_tokens):
+        sdgs_str = ", ".join(sdg_tokens)
 
     if kind == "seminar":
         if not guide:
@@ -1371,14 +1378,8 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
         if mode not in ("Online", "Offline"):
             raise ValueError("Presentation mode must be Offline or Online.")
 
-        raw_sdgs = draft.get("sdgs")
-        if isinstance(raw_sdgs, list):
-            sdg_tokens = [str(s).strip() for s in raw_sdgs if str(s).strip()]
-        else:
-            sdg_tokens = [s.strip() for s in str(raw_sdgs or "").split(",") if s.strip()]
         if not sdg_tokens or not all(re.fullmatch(r"(?:SDG\s*)?(?:[1-9]|1[0-7])", tok, re.I) for tok in sdg_tokens):
             raise ValueError("Enter SDGs 1 to 17 separated by commas.")
-        sdgs_str = ", ".join(sdg_tokens)
         photos = _load_prepared_seminar_photos(existing.get("files", []))
 
     raw_date = str(draft.get("date") or "").strip()
@@ -1763,6 +1764,9 @@ async def _render_with_stage_recovery(owner_id, draft_id, req, progress_cb, exis
             if code not in _GENERATOR_RECOVERY_CODES or recoveries >= _MAX_GENERATOR_RECOVERIES:
                 raise
             recoveries += 1
+            logging.getLogger(__name__).info(
+                "Recovering generator stage code=%s attempt=%s", code, recoveries,
+            )
             if callable(progress_cb):
                 progress_cb(
                     f"Recovering the interrupted generation stage ({recoveries}/{_MAX_GENERATOR_RECOVERIES})…",

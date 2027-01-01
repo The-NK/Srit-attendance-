@@ -1883,8 +1883,12 @@ def deterministic(plan, d, sources, analysis):
             None,
         )
         if section:
+            paragraph = next(
+                (key for key, value in section["blocks"].items() if isinstance(value, str)),
+                next(iter(section["blocks"])),
+            )
             findings.append(_finding(
-                section, next(iter(section["blocks"])), "heading mismatch", "major",
+                section, paragraph, "SDG alignment", "major",
                 sdg_issue, section["section"],
             ))
     if kind in ("seminar", "caseStudy", "mini") and not re.search(r"conclusion", headings, re.I):

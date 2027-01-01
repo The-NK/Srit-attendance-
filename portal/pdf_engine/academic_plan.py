@@ -10,6 +10,7 @@ import re
 
 from . import analysis_chain
 from .code_evidence import SANDBOX_RULES, check_code
+from .content_recovery import selected_sdgs
 
 CODE_LINES = 18
 CODE_CHARS = 1100
@@ -771,6 +772,7 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
         topic=d["input"],
         reportType=d["kind"],
         notes=d.get("notes", ""),
+        selectedSdgs=selected_sdgs(d),
         disciplines=disciplines,
         guidance=guidance,
         sections=sections,
@@ -920,6 +922,7 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
                     holder["analysis"] = analysis_chain.with_sensitivity(holder["analysis"], varied)
             try:
                 checked = validate(answer, sections, research["entries"], d["input"], disciplines, notes)
+                checked["selectedSdgs"] = selected_sdgs(d)
                 if job is not None and job.get(key) is not None:
                     job.put(key, None)
                 return checked

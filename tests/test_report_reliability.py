@@ -149,6 +149,29 @@ def test_generator_stage_failure_recovers_inside_the_same_job(client, monkeypatc
     assert len(calls) == 2
 
 
+def test_exhausted_generator_recovery_stops_without_a_third_retry(client, monkeypatch):
+    from portal.reliability import FailureKind, ReliabilityError
+
+    did = _create_and_fill(client, "caseStudy")
+    base = f"/api/tools/assignments/drafts/{did}"
+    calls = []
+
+    async def always_fail(*args, **kwargs):
+        calls.append(1)
+        raise ReliabilityError(
+            FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
+            "The generated report did not pass verification.",
+            "Retry to continue from your saved work.", 503,
+        )
+
+    monkeypatch.setattr(routes, "_render_impl", always_fail)
+    job = client.post(base + "/render-pdf/start", json={"action": "generate"}).json()
+    result = wait_job(client, base, job["jobId"], timeout=30)
+    assert result["status"] == "error"
+    assert result["error"]["code"] == "ACADEMIC_VERIFICATION_INCOMPLETE"
+    assert len(calls) == 1 + routes._MAX_GENERATOR_RECOVERIES
+
+
 def test_review_timeout_recovers_inside_the_same_job(client, monkeypatch):
     from portal.reliability import FailureKind, ReliabilityError
 
