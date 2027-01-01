@@ -53,7 +53,31 @@ That sentence was replaced with:
 
 `The paper embeds constitutional constraints in autonomous agent architectures, and its interpretability features are crucial in high-stakes settings because they explain the decisions [4].`
 
-The replacement was compared with the Birari abstract. The abstract embeds constitutional constraints in autonomous systems and says the interpretability features provide clear explanations and are crucial for high-stakes deployment. The unjudged mini-project sentence cites the Gong passage that develops an integrative framework for agentic finance in which autonomous systems participate in monitoring and execution. A complete second model review of the final plan was not available after the quota failure. The old 20/20 review was not reused.
+The replacement was compared with the Birari abstract. The abstract embeds constitutional constraints in autonomous systems and says the interpretability features provide clear explanations and are crucial for high-stakes deployment.
+
+A later free-tier review of the final plan `8178927029f94aec32e56851937ff97620564f2af713197b70e1966d0ac71897` completed after flash-lite quota was available. `gemini-helium` and `gemini-3.8-flash` still returned free-tier daily quota errors. Paid providers stayed disabled. The old 20/20 review was not reused. The report was not regenerated.
+
+The entailment review judged 48 cited sentences supported. It did not judge this sentence, because the sentence begins as a statement about the report itself:
+
+`This mini project explores the integrative framework for analysing agentic finance, where autonomous systems actively participate in monitoring and execution [1].`
+
+The Gong passage does develop an integrative framework for agentic finance in which autonomous or semi-autonomous systems participate in monitoring and execution. The opening clause is still the report's own aim.
+
+The first complete section review passed 18 sections and failed section 4.1 and the conclusion for unsupported calculated results. A later review of those two sections passed. The section verdict is not stable. The saved contract has no analysis specification, so a reviewer that labels a numeric claim as computed cannot accept it from a checked analysis. Independent arithmetic still gives `100 * 0.9 - (5 * 2) = 80`.
+
+Independent comparison of the final text found claims that the model review accepted and the saved passages do not establish:
+
+| Location | Printed claim | Passage comparison |
+| --- | --- | --- |
+| 1.3 | That design choice determines whether the agent mainly assists research, supports a portfolio, or acts more autonomously [1]. | The preceding sentence is about healthcare coordination. Gong says the design of a financial agent layer determines whether the agent functions as a research assistant, a portfolio co-pilot, or a more autonomous decision system. |
+| 2.4 | Current literature provides illustrative examples of these systems, though many remain in the proof-of-concept phase rather than serving as comprehensive comparative surveys [3]. | Dinc and Ardic say the Mini Review itself provides five illustrative examples rather than a comprehensive survey. The passage does not say current literature consists of such examples. |
+| 3.2 | These components reflect an exponential growth in the number of agents developed to assist clinical researchers and practitioners [2]. | Xu reports exponential growth in the healthcare-agent field. The passage does not say memory and tool-use units reflect that growth. |
+| Abstract | A worked analysis demonstrates the application of constitutional constraints on agent logic, illustrating how rule-based modules filter autonomous actions. | The worked analysis computes `P = 80` from illustrative inputs. It does not execute a constitutional reasoning module. |
+| 4.1 | Historical continuity preserves intermediate results across execution stages, preventing the disruption of ongoing operations. This persistent state architecture ensures that sequential execution steps retain necessary background information without requiring repeated stimulus prompts. | Lapina says mechanisms of long-term memory are considered. The passage does not state these continuity or stimulus claims. |
+| 4.2 | Human supervisors audit internal decision-making processes, and auditors can verify whether outcomes stem from valid operational rules. | Birari says the interpretability features provide clear explanations for ethical decisions. The passage does not describe this audit procedure. |
+| Conclusion | High-autonomy configurations offer superior task performance. The constitutional architecture restricts harmful outcomes without sacrificing core operational utility. | No saved passage says high autonomy offers superior task performance. Birari reports a 73% reduction in ethical violations while maintaining 94% of task performance. |
+
+The corrected report does not pass this academic review. The earlier repair of the five added-fact citations still stands. The files were not rewritten in this review.
 
 Independent comparison of the four overlap-unmatched sentences:
 
@@ -70,7 +94,7 @@ The printed bibliography remains four journal articles and one book chapter. No 
 
 Active discovery on 2027-01-01:
 
-- Recognized textbook sample: Russell and Norvig, *Artificial Intelligence: A Modern Approach*, chapter 2, hosted at `https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf`. The retrieved chapter defines an agent as perceiving an environment through sensors and acting through actuators. That chapter was not added to the saved report, because the qualified claims are supported by the passages already cited, and a new bibliography entry was not required.
+- Recognized textbook sample: Russell and Norvig, *Artificial Intelligence: A Modern Approach*, chapter 2, hosted at `https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf`. The retrieved chapter defines an agent as perceiving an environment through sensors and acting through actuators. That chapter was not added to the saved report. The unsupported claims above need qualification against the passages already retrieved. A new bibliography entry was not required for that comparison.
 - Open textbook: OpenStax *Introduction to Computer Science*, section 13.4, `https://openstax.org/books/introduction-computer-science/pages/13-4-towards-intelligent-autonomous-networked-super-systems`. The retrieved passage discusses intelligent autonomous networked supersystems. It was not cited, because it does not state the architecture claims in this report.
 - University publication: Andronache and Scheutz, University of Notre Dame, `https://hrilab.tufts.edu/publications/andronache2004a.pdf`. The abstract presents the APOC framework for analysing, comparing, and designing agent architectures. It was not added, because the saved claims do not depend on APOC.
 - Textbook section matching previously accepted a section when the title shared one generic word. A request for `artificial intelligence` retrieved a business-intelligence section, and `autonomous systems` retrieved a file-systems section. Matching now requires the distinctive requested words. `Introduction to Computer Science` still returns section 13.4 for `autonomous systems`, and that passage remains unused.
@@ -87,7 +111,8 @@ The preserved academic-review field on the re-export is still the earlier review
 
 ## Remaining caveats
 
-- The free-model citation review of the final plan is incomplete because the free-tier daily quota was exhausted. One rejected sentence was rewritten and checked against the abstract. Human academic review remains advisable.
+- The completed academic review of the final plan does not pass. The model review accepted cited sentences that the saved passages do not establish, and the abstract describes the worked calculation as a constitutional-constraint demonstration.
+- The section-review verdict for section 4.1 and the conclusion was not stable across two free-tier reviews.
 - The evidence ledger still marks 1.2, 1.5, 6.2, and 6.7 `cited` because recorded overlap was insufficient.
 - The saved report cites no textbook and no university publication.
 - Checkpoint JSON from the original job remains unavailable.
