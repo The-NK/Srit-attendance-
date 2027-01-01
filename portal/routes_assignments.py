@@ -1743,6 +1743,7 @@ async def _execute_render_pipeline(owner_id, draft_id, req, progress_cb=None, jo
 _GENERATOR_RECOVERY_CODES = {
     "GENERATED_CODE_REPAIR_INCOMPLETE",
     "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "ACADEMIC_REVIEW_TIMEOUT",
     "PDF_EXPORT_INCOMPLETE",
 }
 _MAX_GENERATOR_RECOVERIES = 2
@@ -2390,7 +2391,7 @@ async def _render_impl(
                 independent_review.enforce(
                     review_input, d, provider_call, rerender=rerender_reviewed, grounded=True,
                 ),
-                timeout=600,
+                timeout=900,
             )
             final_hash = independent_review.content_digest(plan)
             if final_hash in rendered:
@@ -2414,10 +2415,13 @@ async def _render_impl(
         except asyncio.CancelledError:
             raise
         except asyncio.TimeoutError:
-            raise HTTPException(
-                status_code=503,
-                detail="Independent academic review timed out. Your work is saved; retry to continue.",
-            )
+            from .reliability import FailureKind, ReliabilityError
+
+            raise ReliabilityError(
+                FailureKind.RECOVERABLE, "ACADEMIC_REVIEW_TIMEOUT",
+                "Independent academic review did not finish in this stage. Completed review sections are saved.",
+                "The same generation job continues from those saved sections.", 503,
+            ) from None
         except HTTPException:
             raise
         except ValueError as exc:

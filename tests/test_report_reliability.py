@@ -149,6 +149,31 @@ def test_generator_stage_failure_recovers_inside_the_same_job(client, monkeypatc
     assert len(calls) == 2
 
 
+def test_review_timeout_recovers_inside_the_same_job(client, monkeypatch):
+    from portal.reliability import FailureKind, ReliabilityError
+
+    did = _create_and_fill(client, "caseStudy")
+    base = f"/api/tools/assignments/drafts/{did}"
+    original = routes._render_impl
+    calls = []
+
+    async def flaky(*args, **kwargs):
+        calls.append(1)
+        if len(calls) == 1:
+            raise ReliabilityError(
+                FailureKind.RECOVERABLE, "ACADEMIC_REVIEW_TIMEOUT",
+                "Independent academic review did not finish in this stage.",
+                "The same generation job continues from those saved sections.", 503,
+            )
+        return await original(*args, **kwargs)
+
+    monkeypatch.setattr(routes, "_render_impl", flaky)
+    job = client.post(base + "/render-pdf/start", json={"action": "generate"}).json()
+    result = wait_job(client, base, job["jobId"], timeout=90)
+    assert result["status"] == "done", result
+    assert len(calls) == 2
+
+
 def test_background_errors_are_sanitized(client, monkeypatch):
     did = _create_and_fill(client, "caseStudy")
     base = f"/api/tools/assignments/drafts/{did}"
