@@ -309,6 +309,71 @@ def test_malformed_checkpoint_does_not_replace_saved_research(tmp_path, monkeypa
         assert restored.get("research") == "rebuilt"
 
 
+def test_band_coverage_deficit_asks_for_more_than_vertical_span():
+    from portal.pdf_engine import independent_review as review
+    from tests.test_v15_grounded_repair import rail_plan
+
+    plan = rail_plan()
+    words = review._page_words(plan)[1]
+    span_only = review.sparse_word_needs(plan, "caseStudy", {2: (0.849, 0.849)})
+    covered = review.sparse_word_needs(plan, "caseStudy", {2: (0.849, 0.849)}, {2: 0.393})
+    assert span_only[1] == max(15, int(words * (0.90 / 0.849 - 1)))
+    assert covered[1] > span_only[1]
+    assert covered[1] >= 24
+
+
+def test_review_keeps_balancing_until_band_coverage_passes():
+    from portal.pdf_engine import independent_review as review
+    from tests.test_v15_grounded_repair import D, GOOD, answer, job, rail_plan
+
+    sentences = [
+        "The stations also organised schooling beside the completed track.",
+        "Those schools kept labouring families near the same construction camps.",
+        "The camps therefore linked transport work with ordinary settlement.",
+        "That settlement stayed tied to the stations that organised the work.",
+    ]
+    requested = []
+
+    async def call(prompt, payload):
+        if prompt == review.REPAIR_PROMPT:
+            return {"changes": {"1.1": GOOD}}
+        if prompt == review.BALANCE_PROMPT or "SOURCE-GROUNDED PAGE BALANCE" in prompt:
+            requested.append(payload["blocks"]["1.1"]["addWords"])
+            return {"additions": {"1.1": sentences[min(len(requested) - 1, len(sentences) - 1)]}}
+        return answer(payload)
+
+    async def rerender(candidate):
+        text = candidate["body"][0][2][1][1]
+        added = sum(sentence in text for sentence in sentences)
+        if added < 4:
+            raise review.SparseLayout(
+                "Quality check failed (modern): Page 2: sparse or imbalanced body "
+                "(span 84.9%, bands 44.3%, internal gap 29 pt).",
+                {2: (0.849, 0.849)},
+                {2: 0.393 + added * 0.02},
+            )
+        return candidate
+
+    with job():
+        fitted, result = asyncio.run(review.enforce(
+            rail_plan(), D, call, rerender=rerender, grounded=True,
+        ))
+    text = fitted["body"][0][2][1][1]
+    assert result["status"] == "passed"
+    assert all(sentence in text for sentence in sentences)
+    assert max(requested) >= 24
+
+
+def test_quality_audit_error_keeps_the_lowest_band_coverage():
+    err = routes._QualityAuditError(
+        [("modern", "Page 17: sparse or imbalanced body (span 84.9%, bands 44.3%, internal gap 29 pt).")],
+        {17: [0.849]},
+        {17: 0.431},
+    )
+    assert err.coverage[17] == 0.431
+    assert "bands 44.3%" in str(err)
+
+
 def test_direct_preview_and_export_remain_owner_isolated(client, second_client):
     did = _create_and_fill(client, "caseStudy", totalPages=9)
     rendered = client.post(

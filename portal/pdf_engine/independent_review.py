@@ -3681,11 +3681,13 @@ class SparseLayout(ValueError):
     """A repaired draft is valid content but leaves pages underfilled.
 
     ``fills`` maps each page to its lowest and highest fill (0..1) across the rendered styles.
+    ``coverage`` maps each page to its lowest occupied-band coverage across those styles.
     """
 
-    def __init__(self, message, fills):
+    def __init__(self, message, fills, coverage=None):
         super().__init__(message)
         self.fills = dict(fills)
+        self.coverage = dict(coverage or {})
 
 
 _REMOVABLE = {
@@ -4163,6 +4165,33 @@ def _page_words(plan):
     }
 
 
+def sparse_word_needs(plan, kind, fills, coverage=None):
+    """Words to restore on each sparse page.
+
+    Vertical span alone understates a page whose lines are spread out. When occupied-band
+    coverage is below the publication gate, ask for enough new prose to add the missing lines.
+    """
+    from .quality_gate import MIN_BAND_COVERAGE
+
+    start = page_number(plan, kind, 1) - 1
+    now = _page_words(plan)
+    coverage = coverage or {}
+    needs = {}
+    for page, (low, high) in fills.items():
+        group = int(page) - start
+        words = now.get(group, 0)
+        if not words:
+            continue
+        factor = min(0.90 / max(low, 0.3), 0.96 / max(high, 0.3))
+        need = max(15, int(words * (factor - 1)))
+        band = coverage.get(int(page))
+        if band is not None and band < MIN_BAND_COVERAGE:
+            deficit = MIN_BAND_COVERAGE / max(float(band), 0.15) - 1
+            need = max(need, 24, int(words * deficit) + 18)
+        needs[group] = need
+    return needs
+
+
 def _addition_issue(addition, sources, topic, removed):
     for sentence in sentences(addition):
         cited = list(dict.fromkeys(citation_numbers(sentence, sources)))
@@ -4522,24 +4551,15 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     candidate = unfitted  # The optional addition did not fit; the corrected text stands.
         if rerender is None:
             return candidate
-        for round_ in range(3):
+        for round_ in range(5):
             try:
                 return await rerender(candidate)
             except RecoverableAcademicError:
                 raise
             except SparseLayout as exc:
-                if round_ == 2:
+                if round_ == 4:
                     raise
-                start = page_number(candidate, d["kind"], 1) - 1
-                now = _page_words(candidate)
-                needs = {}
-                for page, (low, high) in exc.fills.items():
-                    group = int(page) - start
-                    words = now.get(group, 0)
-                    if not words:
-                        continue
-                    factor = min(0.90 / max(low, 0.3), 0.96 / max(high, 0.3))
-                    needs[group] = max(15, int(words * (factor - 1)))
+                needs = sparse_word_needs(candidate, d["kind"], exc.fills, exc.coverage)
                 balanced = await balance_pages(candidate, d, call, needs, sources, analysis, protected, removed, prefer)
                 if content_digest(balanced) == content_digest(candidate):
                     # The corrected paragraphs took no addition; try the other paragraphs of those pages.
@@ -4554,7 +4574,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     raise
                 candidate = balanced
             except ValueError as exc:
-                if round_ == 2 or not entailment.active() or "is too long" not in str(exc):
+                if round_ == 4 or not entailment.active() or "is too long" not in str(exc):
                     raise
                 # Corrections survive an overflow: give up optional additions first, then trim whole sentences.
                 if round_ == 0 and content_digest(unfitted) != content_digest(candidate):

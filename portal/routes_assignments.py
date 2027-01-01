@@ -1494,9 +1494,15 @@ def _prune_render_jobs() -> None:
 class _QualityAuditError(ValueError):
     """Internal error carrying per-style audit failures so the bounded repair loop can inspect every sparse page."""
 
-    def __init__(self, failures: list[tuple[str, str]], fills: Optional[dict[int, list[float]]] = None) -> None:
+    def __init__(
+        self,
+        failures: list[tuple[str, str]],
+        fills: Optional[dict[int, list[float]]] = None,
+        coverage: Optional[dict[int, float]] = None,
+    ) -> None:
         self.failures = failures
         self.fills = fills or {}
+        self.coverage = coverage or {}
         st, err = failures[0]
         super().__init__(f"Quality check failed ({st}): {err}")
 
@@ -1593,10 +1599,15 @@ def _render_binaries_sync(
                 failures.append((st, err))
     if failures:
         fills: dict[int, list[float]] = {}
+        coverage: dict[int, float] = {}
         for qa in qa_by_style.values():
             for page, pct in (qa.get("fill") or {}).items():
                 fills.setdefault(int(page), []).append(float(pct) / 100)
-        raise _QualityAuditError(failures, fills)
+            for row in qa.get("page_metrics") or []:
+                page = int(row["page"])
+                band = float(row["band_coverage_pct"]) / 100
+                coverage[page] = min(coverage.get(page, band), band)
+        raise _QualityAuditError(failures, fills, coverage)
     primary_qa = qa_by_style.get(d["style"]) or next(iter(qa_by_style.values()))
     return binaries, primary_qa, qa_by_style, strict
 
@@ -2371,6 +2382,8 @@ async def _render_impl(
                     raise independent_review.SparseLayout(str(exc), {
                         pg: (min(exc.fills[pg]), max(exc.fills[pg])) if exc.fills.get(pg) else (0.75, 0.75)
                         for pg in set(pages)
+                    }, {
+                        pg: exc.coverage[pg] for pg in set(pages) if pg in exc.coverage
                     }) from exc
                 except FieldOverflow:
                     raise
