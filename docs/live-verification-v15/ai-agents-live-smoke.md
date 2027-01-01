@@ -50,3 +50,28 @@ The ORIGINAL PDF includes the verified `heapq` dispatcher, four figures, four ta
 ## Release note
 
 The saved live request recovered to complete 17-page exports in all three styles. The first submission did not finish without recovery. Human academic review remains advisable. This branch is not merged or deployed.
+
+## Reliability gate — 2027-01-01
+
+A later isolated submission on commit `943d3d2` used a new data directory and port. Topic `AI Agents`, Mini Project, 17 pages, ORIGINAL style, notes and references empty, SDG 9 selected. Paid providers stayed disabled. The archived records above are unchanged.
+
+This session still saw two nonempty Gemini key names, `GEMINI_API_KEY` and `GEMINI_API_KEY_1`. Capable flash models returned daily-quota 429 responses. The run continued on flash-lite models, with intermittent 503 high-demand responses.
+
+Draft `e4cc3fd9bcb046f1`, job `c052201a16e4fb3c6dd4b637f58ecfde`, finished in 328 seconds with no manual Resume. The server recovered once inside the same job after `ACADEMIC_VERIFICATION_INCOMPLETE`. Independent review then passed 20/20 sections with no remaining findings.
+
+The generated example keeps one assertion. Independently, `check_policy` keeps an action only when it is absent from the constraint list. With actions `trade`, `query_db`, and `shutdown`, and policy `shutdown`, the result is `['trade', 'query_db']`. The restricted interpreter executed the program, and the assertion expects that same list. The worked calculation `P = T * A - (V * C)` with `T = 100`, `A = 0.9`, `V = 5`, and `C = 2` equals 80, matching the printed steps.
+
+| Style | PDF SHA-256 | PDF pages | Citations | Code | Figure refs | SDG 9 | DOCX tables |
+| --- | --- | ---: | ---: | --- | --- | --- | ---: |
+| modern | `cd74f7ccdf07932a3d8f8370a04c5ae45a7e82591a8676ba4924c01ba7464eaa` | 17 | 52 | present | 1–4 | present | 12 |
+| classic | `bcc86055097f0c11cf0d46f12ea52fee0bf24f9f102792284ec4373a10ef4b67` | 17 | 52 | present | 1–4 | present | 12 |
+| original | `6dd71641615ab7701904a6b5d54504c0834bee9c64cca899554ad76c6fcd9133` | 17 | 52 | present | 1–4 | present | 12 |
+
+Each PDF has no empty pages. Body pages meet the 76% fill gate, the 45% band gate, and the 100 pt gap gate. Page 15 is listed as underutilized at 82.0% fill on the original style, which remains above 76%.
+
+Local checks on the code commit before this note:
+
+- Full offline regression: unittest 179 OK, pytest 1609 passed and 69 subtests passed, frontend syntax, frontend 16 passed, offline PDF/DOCX 14/14, offline student tools.
+- Hosted CI on `943d3d2` passed: Ubuntu tests, Windows tests, and report verification.
+
+Human academic review remains advisable. This branch is not merged or deployed.
