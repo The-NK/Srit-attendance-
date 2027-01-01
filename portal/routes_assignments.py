@@ -58,6 +58,7 @@ from portal.pdf_engine.cache import (
     store_rendered_variants,
 )
 from portal.pdf_engine import worked_examples
+from portal.pdf_engine.layout_recovery import classify_layout, only_sparse, repair_layout
 from portal.pdf_engine.planner import build_plan_async, repair_density_async, repair_length_async, sanitize_edited_plan
 from portal.pdf_engine.quality_gate import audit_pdf_bytes, ensure_sentence
 from portal.pdf_engine.report import (
@@ -1624,6 +1625,25 @@ def _length_repairable(message: str) -> bool:
     return any(token in message.lower() for token in ("too long", "overflow", "shorten the opening summary"))
 
 
+async def _recover_generated_layout(d, plan, failures, overflow_attempts, allow_fit=True):
+    """Repair duplicated pages and refit clipped or overflowing generated layout."""
+    outcome = repair_layout(plan, d["kind"], failures, d["pages"])
+    if outcome["changed"]:
+        return True
+    if not allow_fit:
+        return False
+    for page in outcome["overflow_pages"][:2]:
+        message = f"Content on page {page} is too long. Shorten it and regenerate."
+        use_ai = overflow_attempts.get(message, 0) < 2 and sum(overflow_attempts.values()) < 6
+        if await repair_length_async(
+            d["kind"], plan, message, allow_sentence_fallback=True, allow_ai=use_ai,
+        ):
+            if use_ai:
+                overflow_attempts[message] = overflow_attempts.get(message, 0) + 1
+            return True
+    return False
+
+
 _STUDENT_SAFE_REWRITES = (
     (re.compile(r"Please regenerate\.?", re.I), "Resume to continue from the saved work."),
     (re.compile(r"Regenerate this section\.?", re.I), "Resume to continue from the saved work."),
@@ -1633,6 +1653,14 @@ _STUDENT_SAFE_REWRITES = (
     (re.compile(r"revise the figure caption[^.]*\.?", re.I), "A generated figure caption could not be verified against its source."),
     (re.compile(r"Provide a complete(?:, shorter)? (?:phrase|equation)[^.]*\.?", re.I),
      "A generated phrase or equation could not be verified."),
+    (re.compile(r"Duplicated sentence on pages[^.]*\.?", re.I),
+     "A generated page repeated earlier wording."),
+    (re.compile(r"Contents entry[^.]*\.?", re.I),
+     "A generated contents entry could not be matched to its page."),
+    (re.compile(r"text outside the printable area[^.]*\.?", re.I),
+     "Generated text did not stay inside the printable page."),
+    (re.compile(r"overlapping text[^.]*\.?", re.I),
+     "Generated text overlapped on the page."),
 )
 
 
@@ -2016,6 +2044,7 @@ async def _render_impl(
         strict_audit = False
         overflow_attempts: dict[str, int] = {}
         density_repairs = 0
+        layout_repairs = 0
         sparse_attempts: dict[int, int] = {}
         _sparse_pat = re.compile(r"Page (\d+): sparse(?: or imbalanced)? body")
 
@@ -2030,6 +2059,13 @@ async def _render_impl(
             except _QualityAuditError as qerr:
                 if not used_ai or attempt == 11:
                     raise
+                if layout_repairs < 4 and not only_sparse(qerr.failures):
+                    _emit(f"Step 4/4: Repairing generated page layout (pass {layout_repairs + 1})…", min(94, 88 + attempt))
+                    if await _recover_generated_layout(d, plan, qerr.failures, overflow_attempts):
+                        layout_repairs += 1
+                        if job is not None:
+                            job.commit_repair(plan)
+                        continue
                 sparse_pages: set[int] = set()
                 all_sparse = True
                 for _st, msg in qerr.failures:
@@ -2078,6 +2114,13 @@ async def _render_impl(
                 if not used_ai or attempt == 11:
                     raise
                 err_msg = str(err)
+                if "page count mismatch" in err_msg.lower():
+                    if layout_repairs < 4 and await _recover_generated_layout(d, plan, [err_msg], overflow_attempts):
+                        layout_repairs += 1
+                        if job is not None:
+                            job.commit_repair(plan)
+                        continue
+                    raise
                 if not _length_repairable(err_msg):
                     raise
                 _emit(f"Step 4/4: Tightening page fit (pass {attempt + 1})…", min(94, 88 + attempt))
@@ -2263,6 +2306,16 @@ async def _render_impl(
                         review_job.commit_repair(candidate)
                     continue
                 except _QualityAuditError as exc:
+                    if not only_sparse(exc.failures):
+                        if layout_attempt < 2 and await _recover_generated_layout(
+                            d, candidate, exc.failures, {}, allow_fit=False,
+                        ):
+                            review_job = checkpoints.current.get()
+                            if review_job is not None:
+                                review_job.commit_repair(candidate)
+                            continue
+                        if any(classify_layout(message) != "sparse" for _, message in exc.failures):
+                            raise ValueError(str(exc)) from exc
                     pages = []
                     for _, message in exc.failures:
                         match = _sparse_pat.search(message)

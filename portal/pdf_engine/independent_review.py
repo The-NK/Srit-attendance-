@@ -3846,6 +3846,79 @@ def _flagged_sentence(text, finding):
     return hits[0] if len(hits) == 1 else ""
 
 
+def classify_finding(finding):
+    """Map a review finding to the smallest repair class."""
+    category = str(finding.get("category") or "").casefold()
+    message = str(finding.get("message") or "").casefold()
+    text = category + " " + message
+    if re.search(r"citation|reference", text):
+        return "citation"
+    if re.search(r"calculat|arithmet|equation|math|unit", text):
+        return "mathematical"
+    if re.search(r"diagram|figure|chart|caption", text):
+        return "diagram"
+    if re.search(r"technical|code|algorithm|implementation", text):
+        return "technical"
+    if re.search(r"heading|presentation|format|grammar|punctuation|layout", text):
+        return "presentation"
+    if re.search(r"repeat|repetit|redundan", text):
+        return "presentation"
+    return "factual"
+
+
+def _sentence_seen_earlier(plan, block, sentence):
+    needle = _norm(sentence)
+    if len(needle) < 12:
+        return False
+    for key, value in (
+        (f"{group}.{index}", block_value)
+        for group, _, blocks in evidence.blocks(plan)
+        for index, block_value in enumerate(blocks)
+    ):
+        if key == block:
+            return False
+        if isinstance(value, (list, tuple)) and value and value[0] == "p" and needle in _norm(value[1]):
+            return True
+    return False
+
+
+def repair_local_defects(plan, findings, protected, kind):
+    """Apply smallest local repairs that do not invent academic content."""
+    changed = False
+    for finding in findings:
+        block = str(finding.get("block") or "")
+        if not block or block in protected:
+            continue
+        defect = classify_finding(finding)
+        try:
+            group, index = _locate(plan, block)
+        except ValueError:
+            continue
+        current = group[index]
+        if defect == "presentation" and current and current[0] == "fig" and len(current) > 2:
+            from .quality_gate import ensure_sentence
+
+            caption = ensure_sentence(str(current[2]))
+            if caption != current[2]:
+                group[index] = ("fig", current[1], caption, *current[3:])
+                changed = True
+            continue
+        if defect != "presentation" or not current or current[0] != "p":
+            continue
+        if "repeat" not in str(finding.get("category") or "").casefold() and "repeat" not in str(finding.get("message") or "").casefold():
+            continue
+        sentence = _flagged_sentence(str(current[1]), finding)
+        if not sentence or not _sentence_seen_earlier(plan, block, sentence):
+            continue
+        kept = [part for part in paragraph_repair.sentences(str(current[1])) if part != sentence]
+        remaining = " ".join(kept).strip()
+        if len(remaining.split()) < 8:
+            continue
+        group[index] = ("p", remaining, *current[2:])
+        changed = True
+    return changed
+
+
 def _removable(finding):
     """Whether deleting the flagged sentence resolves the finding."""
     category = str(finding.get("category") or "").casefold()
@@ -4457,9 +4530,23 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             )
             working["independentReview"] = copy.deepcopy(result)
             return working, result
-        history.append(dict(attempt=attempt, findings=copy.deepcopy(findings)))
+        history.append(dict(
+            attempt=attempt,
+            findings=copy.deepcopy(findings),
+            defectClasses=sorted({classify_finding(f) for f in blocking}),
+        ))
         if attempt == max_repairs:
             break
+
+        local_candidate = copy.deepcopy(working)
+        if repair_local_defects(local_candidate, blocking, protected, d["kind"]):
+            history[-1]["localRepair"] = True
+            try:
+                working = validate_content(local_candidate, d)
+                protected = protected_blocks(working, analysis)
+                continue
+            except ValueError as exc:
+                history[-1]["repairError"] = str(exc)[:700]
 
         targets = {}
         for f in blocking:
