@@ -1,6 +1,41 @@
 # AI Agents evidence closure — 2027-01-01
 
-This note records recovery of the successful one-submission AI Agents Mini Project generated on commit `943d3d2`. The six exports were not regenerated. The 48-case live benchmark was not restarted. No merge, deploy, paid inference, or Render change was made.
+This note records recovery of the successful one-submission AI Agents Mini Project generated on commit `943d3d2`, and the later repair of that saved report. The report was not regenerated. The 48-case live benchmark was not restarted. No merge, deploy, paid inference, or Render change was made.
+
+## Saved-report repair
+
+The recovered bundle is the baseline. Claims 3.1, 5.2, 6.5, 6.6, and 6.10 were requalified in the saved plan, and Modern, Classic, and Original were re-exported from that saved response with zero language-model calls. The public abstracts were rechecked on 2027-01-01. No textbook, standard, or other hierarchy source was added, because none was required to support the qualified sentences. An irrelevant reference was not added to fill a source category.
+
+| Location | Repaired printed claim | Supporting abstract sentence | Independent result |
+| --- | --- | --- | --- |
+| 3.1 | This healthcare survey maps the field and addresses the need to adapt general-purpose agentic frameworks characterized by autonomy, planning, and tool use to the high-stakes, safety-critical constraints of medical decision-making and patient care [2]. | PMC13435129: the survey aims to systematically map the landscape of AI agents in healthcare and addresses the need to adapt general-purpose agentic frameworks characterized by autonomy, planning, and tool use to the high-stakes, safety-critical constraints of medical decision-making and patient care. | Supported. `Maps the field` restates `systematically map`. |
+| 5.2 | The cited chapter examines planning problems in which the language model must perform a sequence of actions to be checked, and describes a move from the basic goal-plan-action-observation contour to a managed agent architecture [5]. | IGI chapter abstract: the language model must perform a sequence of actions to be checked, and the main idea is a move from the basic goal-plan-action-observation contour to a managed agent architecture. | Supported. |
+| 6.5 | The chapter considers linear and branched planning modes and mechanisms of long-term memory [5]. | IGI chapter abstract: linear and branched planning modes and mechanisms of long-term memory are considered. | Supported. |
+| 6.6 | The chapter considers instrumental interaction and procedures for safe escalation to a person [5]. | IGI chapter abstract: instrumental interaction and procedures for safe escalation to a person are considered. | Supported. |
+| 6.10 | This approach supplies a foundation for developing trustworthy autonomous systems that can operate safely in complex moral landscapes [4]. | IJSREAT abstract: this work establishes a foundation for developing trustworthy autonomous systems that can operate safely in complex moral landscapes. | Supported. `Supplies` restates `establishes`. |
+
+After the trusted re-export, the evidence ledger marks those five cited sentences `partially-supported` with match `related`. That status records passage overlap. Academic closure here is the independent comparison with the rechecked abstracts.
+
+The original page 10 listing is followed by an explanation of the constraint check, the kept actions, and the empty printed output. The restricted interpreter executed the listing. The assertion `['trade', 'query_db']` held. Independent arithmetic gives `T * A = 90`, `V * C = 10`, and `P = 80`. Section 4.2 prints those inputs and that result. Page 11 and the chapter 3 formula both point to section 4.2. Table 4 keeps only Baseline 100 and 80. The High Risk value 60 and the High Autonomy value 90 were omitted because the report states no inputs from which they can be recomputed.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `ai-agents-modern.pdf` | 253500 | `5c892170641b3ee3531a9eb235b243dab5ec9af992c50c1bb0124dc8b7162057` |
+| `ai-agents-modern.docx` | 278921 | `581ab3014f600bf37071222b0421a31cc443ef7c7a2cf031541aac9b03017564` |
+| `ai-agents-classic.pdf` | 271351 | `ab4d563fd4787fe5da6b212ffa37078a57d943b73a9ebeadb5e2efd6ce1ccba9` |
+| `ai-agents-classic.docx` | 536737 | `828c07584d581521d8ba53138d33de717f45ef3c5d37ac83b229697c34873fe6` |
+| `ai-agents-original.pdf` | 268377 | `d901fb84acab7f6a0f4bc880835adc617bed3ae6c7190b14d1ee2eaf8dbd0e8a` |
+| `ai-agents-original.docx` | 536711 | `c8e5c56390f76a13d2a92f1028d65c41d14479d646b6fa279a49edb6bbf4b9bd` |
+
+Each repaired PDF is 17 pages with no empty page. Plan-aware audit returned `ok`. Minimum fill is modern 90.7, classic 90.1, and original 90.9. Page 15 fill is modern 91.34, classic 91.53, and original 92.12. No body page failed the 76% fill, 45% band, or 100 pt gap gates. The academic export audit passed, with `research_and_references` 9.5 and zero DOCX paragraph misses.
+
+Repaired bundle, not committed: `/cursor/stores/self/ai-agents-reliability11-repair/srit-ai-agents-reliability11-repair.zip` and `/opt/cursor/artifacts/srit-ai-agents-reliability11-repair.zip`. Zip SHA-256 `76e379e1ff0ee73ccebff03934b0c92fbfec63888517f8f106333b9529a063d9`. Size 3027432 bytes. Signature values were redacted. The shared text files contain no API key or session secret.
+
+The preserved `academicReview` content hash `31267786a3f035da3ad4dc62e2cc8e4d2971984516e97dd668645a279b6e648b` matches the unrepaired plan. The repaired plan hash is `f92fd16819c9e23afd08f72c84f740126786c1213e4272896503bf5b355f8ab0`. The earlier 20/20 review is not a review of the repaired text. The affected pages were reopened after the re-export.
+
+Targeted local tests: `125 passed, 9 subtests passed` in `tests/test_report_evidence.py`, `tests/test_v15_evidence_regressions.py`, `tests/test_v15_code_demonstration.py`, `tests/test_v15_calculation_claims.py`, `tests/test_v15_saved_plan_recheck.py`, `tests/test_quality_gate.py`, `tests/test_report_scorecard.py`, `tests/test_v15_claim_hotfix.py`, and `tests/test_report_docx.py`. Hosted CI on `360f8c0` passed before this documentation commit.
+
+## Original recovery
 
 Generation commit: `943d3d2`. Prior smoke-note commit: `c776f5f`. Previous review head: `7acdc83`. Rollback commit on `origin/main`: `943dc2c2ad01f967b88dd0eadca97c2ad318a6bd`.
 
@@ -70,17 +105,17 @@ Ledger status `cited` means the recorded passage overlap was insufficient. The i
 | Location | Printed claim | Citation | Recheck |
 | --- | --- | --- | --- |
 | 1.2 | Financial market environments as ecosystems of autonomous participants, with a basis for evaluating systemic impacts. | [1] | Closed as supported in substance. The retrieved passage describes financial market environments in which autonomous or semi-autonomous systems participate, and it states the systemic implications of those architectures. The word `ecosystems` is a paraphrase. The public MDPI article uses `ecosystems` for interacting human and machine decision-makers. The retrieved passage does not contain that word. |
-| 3.1 | Healthcare research focuses heavily on adapting agentic frameworks to safety-critical environments where autonomy and tool-use must be strictly bounded. | [2] | Not fully supported. The retrieved abstract says the survey addresses the need to adapt general-purpose agentic frameworks to high-stakes, safety-critical constraints. It does not say healthcare research focuses heavily on that adaptation, and it does not say autonomy and tool-use must be strictly bounded. The public PMC text says safety-critical constraints influence autonomy. `Strictly bounded` remains stronger than the retrieved passage. |
+| 3.1 | Original wording said healthcare research focuses heavily on adapting agentic frameworks and that autonomy and tool-use must be strictly bounded. | [2] | The original sentence was not fully supported. The repaired sentence is recorded in the repair section above. |
 | 4.4 | Surveyed methods rely on technical validation and proof-of-concept frameworks over prospective clinical evaluations. | [3] | Remains closed. The public abstract states that existing evidence remains largely based on technical validation studies, proof-of-concept systems, and conceptual frameworks, with relatively limited prospective evaluation in routine clinical practice. |
 | 5.1 | Reasoning, memory, tool access, and risk control are integrated into one framework. | [5] | Closed. The retrieved abstract says reasoning, memory, tool calls, and risk control are combined by a common state protocol in a managed agent architecture. |
-| 5.2 | The agent adapts actions from observation cycles rather than static responses, supporting more reliable performance. | [5] | Not fully supported. The abstract describes a move from the `goal - plan - action - observation` contour to a managed architecture, and a sequence of actions to be checked. It does not say the agent adapts actions from observation cycles, and it does not claim more reliable performance. |
+| 5.2 | Original wording said the agent adapts actions from observation cycles and supports more reliable performance. | [5] | The original sentence was not fully supported. The repaired sentence is recorded in the repair section above. |
 | 6.2 | Human accountability remains a central design imperative for high-stakes clinical deployment. | [2] | Closed. The retrieved passage states: `Under prevailing regulatory and professional norms, identifiable human accountability is required in clinical decision-making and system deployment.` The same sentence is in PMC section 8.3. `Central design imperative` is a mild strengthening of `required`. |
-| 6.5 | Linear modes for simple tasks or branched planning for complex objectives, supported by memory. | [5] | Not fully supported. The abstract says linear and branched planning modes and long-term memory are considered. It does not assign linear planning to simple tasks or branched planning to complex, multi-stage objectives. |
-| 6.6 | Tool-use modules and procedures for safe human escalation during uncertain tasks. | [5] | Not fully supported. The abstract considers instrumental interaction and procedures for safe escalation to a person. It does not say that escalation is used during uncertain tasks. |
+| 6.5 | Original wording assigned linear planning to simple tasks and branched planning to complex objectives. | [5] | The original sentence was not fully supported. The repaired sentence is recorded in the repair section above. |
+| 6.6 | Original wording placed safe human escalation during uncertain tasks. | [5] | The original sentence was not fully supported. The repaired sentence is recorded in the repair section above. |
 | 6.7 | Heightened autonomy can lead to memory contamination and environmental risks. | [5] | Closed in context. The abstract states that an increase in autonomy without additional verification mechanisms leads to error accumulation, memory contamination, and increased risk with the external environment. The preceding printed sentence states the missing verification condition. `Such heightened autonomy` refers to that condition. |
-| 6.10 | Trustworthy systems keep complex planning inside established safety boundaries. | [4] | Not fully supported. The abstract describes constitutional constraints and a foundation for trustworthy autonomous systems that can operate safely. It does not state that complex planning processes adhere to established safety boundaries during execution. The abstract-only scope does not supply a further passage. The engine citation verdict marked this claim `ok` and quoted the trustworthy-systems sentence. That engine mark is not academic closure. |
+| 6.10 | Original wording said complex planning processes adhere to established safety boundaries during execution. | [4] | The original sentence was not fully supported. The repaired sentence is recorded in the repair section above. |
 
-Supported or previously closed: 1.2, 4.4, 5.1, 6.2, and 6.7. Not fully supported by the retrieved passages: 3.1, 5.2, 6.5, 6.6, and 6.10. The engine pass on those five claims is not treated as academic closure.
+On the unrepaired exports, 1.2, 4.4, 5.1, 6.2, and 6.7 were supported by the retrieved passages, and 3.1, 5.2, 6.5, 6.6, and 6.10 were not fully supported. The repair section records the replacement wording.
 
 ## Textbook and university coverage
 
@@ -107,7 +142,9 @@ Printed coverage of this report:
 
 The acceptance preference for textbooks and university publications is not met by this report. No textbook or other missing category was invented to close that gap. Journal and book-chapter sources were kept.
 
-## Page 15, contrast, and code placement
+## Original page 15, contrast, and code placement
+
+These measurements describe the unrepaired exports. The repaired page checks are in the repair section.
 
 Original pages were reopened. The plan-aware PDF audit was rerun on the three recovered PDFs. Each style returned `ok` with no errors. Layout gates remain 76% fill, 45% band coverage, and 100 pt internal gap. No gate was lowered.
 
@@ -137,4 +174,4 @@ Rollback target is current `main` at `943dc2c`. Live Render rollback was not exe
 
 ## Release recommendation
 
-Do not merge or deploy. The original exports were recovered and rehashed, and the printed bibliography was verified. Five of the ten cited claims remain not fully supported by the retrieved passages. The report cites no textbook and no university publication. Page 15 meets the engine gates and still repeats the formula without the worked inputs. The code listing still has no following explanation. Owner approval is still required, and `SRIT_ALLOW_PAID_PROVIDERS=0` must be set before any deployment.
+Do not merge or deploy. The five repaired claims match the rechecked abstracts. The report still cites no textbook and no university publication. The preserved 20/20 review matches the unrepaired content hash. Checkpoint JSON remains unavailable. Owner approval is still required, and `SRIT_ALLOW_PAID_PROVIDERS=0` must be set before any deployment.
