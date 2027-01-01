@@ -184,51 +184,93 @@ async def judge(texts, sources, call, topic=""):
     numbered = {n: [str(s["passage"]).strip()] if _relations(s) else sentences(str(s.get("passage") or ""))
                 for n, s in sources.items() if _eligible(s)}
 
+    def claim_id(row, todo):
+        if not isinstance(row, dict):
+            return ""
+        cid = str(row.get("id"))
+        if cid in todo:
+            return cid
+        if cid.isdigit() and f"c{cid}" in todo:
+            return f"c{cid}"
+        return ""
+
+    def evidence_indexes(picked, parts):
+        if isinstance(picked, (int, str)) and not isinstance(picked, bool):
+            picked = [picked]
+        if not isinstance(picked, list):
+            return []
+        found = []
+        for item in picked:
+            if isinstance(item, str) and item.strip().isdigit():
+                found.append(int(item.strip()))
+            elif isinstance(item, int) and not isinstance(item, bool):
+                found.append(item)
+            elif isinstance(item, str):
+                match = next((i for i, part in enumerate(parts, 1) if item.strip() == part), 0)
+                if match:
+                    found.append(match)
+        return found
+
+    def accept(todo, answer):
+        rows = answer.get("results") if isinstance(answer, dict) else None
+        for row in rows if isinstance(rows, list) else []:
+            cid = claim_id(row, todo)
+            if not cid or not isinstance(row.get("supported"), bool):
+                continue
+            (sid, key), (claim, n) = todo[cid]
+            reason = " ".join(str(row.get("reason") or "").split())[:300]
+            if row["supported"]:
+                quote = _window(numbered[n], evidence_indexes(row.get("evidence"), numbered[n]), claim)
+                if quote and not _quote_matches(quote, sources[n]["passage"]):
+                    spans = [p for p in sentences(quote) if _quote_matches(p, sources[n]["passage"])]
+                    quote = max(spans, key=len, default="")
+                if not quote:
+                    continue
+                record = dict(ok=True, quote=quote)
+                if not _relations(sources[n]) and not _numbers_present(claim, quote):
+                    record = dict(ok=False, reason="A number in the claim is absent from the supporting sentences.")
+            else:
+                record = dict(ok=False, reason=reason)
+                if row.get("standard") is True and _detachable(claim, sources[n]) and not re.search(
+                        r"revers|opposite|contradict|incorrect|wrong", reason, re.I):
+                    record["standard"] = True
+            state.setdefault(sid, {})[key] = record
+            todo.pop(cid)
+
+    async def ask(todo):
+        used = sorted({n for _, (_, n) in todo.values()})
+        payload = dict(
+            topic=topic,
+            sources={n: dict(title=sources[n].get("title"), authors=list(sources[n].get("authors") or [])[:4],
+                             year=sources[n].get("year"), scope=sources[n].get("evidenceScope"),
+                             sentences={str(i): s for i, s in enumerate(numbered[n], 1)}) for n in used},
+            claims=[dict(id=cid, source=n, claim=_CITE.sub("", claim)) for cid, (_, (claim, n)) in todo.items()],
+        )
+        try:
+            return await call(PROMPT, payload)
+        except (ValueError, asyncio.TimeoutError) as exc:
+            if getattr(exc, "provider_failure", False):
+                raise
+            return None
+
     async def run(chunk):
         todo = {f"c{i}": row for i, row in enumerate(chunk)}
         for _ in range(2):
-            used = sorted({n for _, (_, n) in todo.values()})
-            payload = dict(
-                topic=topic,
-                sources={n: dict(title=sources[n].get("title"), authors=list(sources[n].get("authors") or [])[:4],
-                                 year=sources[n].get("year"), scope=sources[n].get("evidenceScope"),
-                                 sentences={str(i): s for i, s in enumerate(numbered[n], 1)}) for n in used},
-                claims=[dict(id=cid, source=n, claim=_CITE.sub("", claim)) for cid, (_, (claim, n)) in todo.items()],
-            )
-            try:
-                answer = await call(PROMPT, payload)
-            except (ValueError, asyncio.TimeoutError) as exc:
-                if getattr(exc, "provider_failure", False):
-                    raise
-                continue
-            rows = answer.get("results") if isinstance(answer, dict) else None
-            for row in rows if isinstance(rows, list) else []:
-                cid = str(row.get("id")) if isinstance(row, dict) else ""
-                if cid not in todo or not isinstance(row.get("supported"), bool):
-                    continue
-                (sid, key), (claim, n) = todo[cid]
-                reason = " ".join(str(row.get("reason") or "").split())[:300]
-                if row["supported"]:
-                    picked = row.get("evidence") if isinstance(row.get("evidence"), list) else []
-                    quote = _window(numbered[n], picked, claim)
-                    if quote and not _quote_matches(quote, sources[n]["passage"]):
-                        spans = [p for p in sentences(quote) if _quote_matches(p, sources[n]["passage"])]
-                        quote = max(spans, key=len, default="")
-                    if not quote:
-                        continue
-                    record = dict(ok=True, quote=quote)
-                    if not _relations(sources[n]) and not _numbers_present(claim, quote):
-                        record = dict(ok=False, reason="A number in the claim is absent from the supporting sentences.")
-                else:
-                    record = dict(ok=False, reason=reason)
-                    if row.get("standard") is True and _detachable(claim, sources[n]) and not re.search(
-                            r"revers|opposite|contradict|incorrect|wrong", reason, re.I):
-                        record["standard"] = True
-                state.setdefault(sid, {})[key] = record
-                todo.pop(cid)
+            answer = await ask(todo)
+            if answer is not None:
+                accept(todo, answer)
             if not todo:
                 return
-        raise RecoverableAcademicError("The citation support check is incomplete. Your work is saved; retry to continue.")
+        # A batch can omit one claim. Judge each leftover claim on its own before failing closed.
+        for cid in list(todo):
+            for _ in range(2):
+                answer = await ask({cid: todo[cid]})
+                if answer is not None:
+                    accept(todo, answer)
+                if cid not in todo:
+                    break
+        if todo:
+            raise RecoverableAcademicError("The citation support check is incomplete. Your work is saved; retry to continue.")
 
     try:
         results = await asyncio.gather(*(run(pending[i:i + BATCH]) for i in range(0, len(pending), BATCH)),

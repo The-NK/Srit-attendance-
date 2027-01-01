@@ -80,6 +80,34 @@ def test_verdicts_are_saved_and_reused():
     assert len(calls) == 1
 
 
+def test_omitted_claim_is_judged_again_on_its_own():
+    calls = []
+
+    async def call(prompt, payload):
+        calls.append([claim["id"] for claim in payload["claims"]])
+        rows = []
+        for claim in payload["claims"]:
+            if len(calls) <= 2 and "Cooling" in claim["claim"]:
+                continue
+            sentence = 2 if "Cooling" in claim["claim"] or "catalyst" in claim["claim"] else 1
+            evidence = ["2"] if sentence == 2 else [1]
+            rows.append(dict(id=claim["id"], supported=True, evidence=evidence, reason=""))
+        return {"results": rows}
+
+    faithful = "Families in the studied regions took on fewer loans after credit became dearer [1]."
+    other = "Cooling the reactor slowed the decomposition of the catalyst in every trial [1]."
+    s = src(
+        "Raising interest rates reduced household borrowing across the surveyed provinces. "
+        "Cooling the reactor slowed the decomposition of the catalyst in every trial."
+    )
+    with entailment.scope(ON):
+        asyncio.run(entailment.judge([faithful, other], s, call))
+        assert entailment.verdict(faithful, s["1"])["ok"]
+        assert entailment.verdict(other, s["1"])["ok"]
+    assert len(calls) >= 3
+    assert any(len(ids) == 1 for ids in calls)
+
+
 @pytest.mark.parametrize("reply", [None, {"results": "x"}, {"results": [{"id": "c0", "supported": "yes"}]},
                                    {"results": [{"id": "c0", "supported": True, "evidence": [99]}]}])
 def test_incomplete_judgement_fails_closed(reply):

@@ -369,9 +369,80 @@ def drop_unverified_sensitivity(plan):
     return changed
 
 
+def _listing_key(text):
+    return " ".join(re.findall(r"[a-z0-9]+", str(text or "").casefold().replace("_", " ")))
+
+
+def _code_listings(plan):
+    found = []
+    for page in plan.get("body") or []:
+        blocks = page[2] if isinstance(page, (list, tuple)) and len(page) > 2 else []
+        for block in blocks:
+            if block and block[0] == "code" and len(_listing_key(block[1]).split()) >= 8:
+                found.append(str(block[1]))
+    return found
+
+
+def _echoes_listing(paragraph, listings):
+    key = _listing_key(paragraph)
+    return any(_listing_key(code) in key for code in listings)
+
+
+def _execution_note(code):
+    """Describe the executed listing without copying the program into prose."""
+    from .code_evidence import check_code
+
+    checked = check_code(code)
+    output = " ".join(str(item) for item in (checked.get("output") or []) if str(item).strip())
+    if checked.get("status") != "executed" or not output:
+        return ""
+    return (
+        "The program listing is shown in the code block rather than repeated as prose. "
+        f"Executing that listing produced this checked output: {output}."
+    )
+
+
+def drop_code_echoes(plan):
+    """Remove prose that repeats a code listing, including a listing cleaned into spaced identifiers."""
+    listings = _code_listings(plan)
+    if not listings:
+        return False
+    changed = False
+    for page in plan.get("body") or []:
+        blocks = page[2] if isinstance(page, (list, tuple)) and len(page) > 2 else None
+        if not isinstance(blocks, list):
+            continue
+        index = 0
+        while index < len(blocks):
+            block = blocks[index]
+            if not block or block[0] != "p" or not _echoes_listing(block[1], listings):
+                index += 1
+                continue
+            matched = next(code for code in listings if _listing_key(code) in _listing_key(block[1]))
+            heading_start = index
+            while heading_start > 0 and not (blocks[heading_start] and blocks[heading_start][0] == "h"):
+                heading_start -= 1
+            heading_end = index + 1
+            while heading_end < len(blocks) and not (blocks[heading_end] and blocks[heading_end][0] == "h"):
+                heading_end += 1
+            other_prose = any(
+                blocks[j] and blocks[j][0] == "p" and j != index and len(str(blocks[j][1]).split()) >= 12
+                for j in range(heading_start, heading_end)
+            )
+            note = "" if other_prose else _execution_note(matched)
+            if note:
+                blocks[index] = ("p", note, *block[2:])
+                index += 1
+            else:
+                del blocks[index]
+            changed = True
+    return changed
+
+
 def prepare_generated_plan(plan, data=None):
     """Apply the mechanical content repairs that keep a generated report internally consistent."""
-    changed = drop_repeated_definitions(plan)
+    changed = drop_code_echoes(plan)
+    changed = drop_repeated_definitions(plan) or changed
     changed = drop_exact_repeats(plan) or changed
     changed = ensure_figure_references(plan) or changed
     changed = ensure_sdg_alignment(plan, data) or changed

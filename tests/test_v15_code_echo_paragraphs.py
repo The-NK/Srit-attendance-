@@ -33,6 +33,13 @@ def test_prose_quoting_a_single_statement_is_kept():
     assert page["sections"][0]["paragraphs"] == [prose]
 
 
+def test_listing_with_underscores_cleaned_to_spaces_is_removed():
+    spaced = " ".join(QUEUE.split()).replace("_", " ")
+    page = planner._drop_code_echo(_page(["Jobs are processed in arrival order [1].", spaced]))
+    assert page["sections"][0]["paragraphs"] == ["Jobs are processed in arrival order [1]."]
+    assert "popleft" in page["sections"][0]["code"]
+
+
 def test_single_line_code_does_not_remove_prose():
     prose = "Setting total = 0 before the loop keeps the accumulator defined [1]."
     page = planner._drop_code_echo(_page([prose], code="total = 0"))

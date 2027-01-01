@@ -1061,6 +1061,18 @@ def _page_prose(page: dict[str, Any]) -> str:
     return " ".join(parts)
 
 
+def _code_listing_key(text: Any) -> str:
+    """Compare listings after prose cleaning has turned identifier underscores into spaces."""
+    return " ".join(re.findall(r"[a-z0-9]+", str(text or "").casefold().replace("_", " ")))
+
+
+def _paragraph_echoes_code(paragraph: Any, code: Any) -> bool:
+    listing = _code_listing_key(code)
+    if len(listing.split()) < 8:
+        return False
+    return listing in _code_listing_key(paragraph)
+
+
 def _drop_code_echo(page: Any) -> Any:
     """Remove paragraphs that repeat a section's multi-line code listing as prose."""
     if not isinstance(page, dict) or not isinstance(page.get("sections"), list):
@@ -1068,10 +1080,9 @@ def _drop_code_echo(page: Any) -> Any:
     sections = []
     for sec in page["sections"]:
         code = str(sec.get("code") or "") if isinstance(sec, dict) else ""
-        listing = " ".join(code.split())
         if "\n" in code.strip() and isinstance(sec.get("paragraphs"), list):
             sec = dict(sec, paragraphs=[
-                para for para in sec["paragraphs"] if listing not in " ".join(str(para).split())
+                para for para in sec["paragraphs"] if not _paragraph_echoes_code(para, code)
             ])
         equation = re.sub(r"\s+", "", str(sec.get("equation") or "")) if isinstance(sec, dict) else ""
         if equation and isinstance(sec.get("paragraphs"), list):

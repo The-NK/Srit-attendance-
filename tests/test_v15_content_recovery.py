@@ -300,6 +300,70 @@ def test_academic_review_flags_missing_figure_and_sdg_names():
     assert any(item["category"] == "SDG alignment" and "SDG 9" in item["message"] for item in found)
 
 
+def test_code_listing_copied_into_another_section_is_removed():
+    source = (
+        "def agent_step(state, action_space):\n"
+        "    if not action_space:\n"
+        "        return None\n"
+        "    best = max(action_space, key=lambda a: a['reward'])\n"
+        "    return best['action']\n"
+        "actions = [{'action': 'idle', 'reward': 1}, {'action': 'explore', 'reward': 10}]\n"
+        "assert agent_step(0, actions) == 'explore'\n"
+        "assert agent_step(0, []) is None\n"
+        "print('All assertions passed')\n"
+    )
+    echo = " ".join(source.split()).replace("_", " ")
+    plan = {
+        "title": "Agent study",
+        "academicPlan": {"version": 15},
+        "evidenceContract": {"academicVersion": 15},
+        "body": [
+            ("Introduction", "", [("h", "1.3 Components"), ("p", FIRST), ("code", source)]),
+            ("Analysis", "", [
+                ("h", "4.2 Worked example"),
+                ("p", "The listing selects the action with the highest reward and returns no action when the list is empty."),
+                ("p", echo),
+            ]),
+        ],
+    }
+    assert content_recovery.drop_code_echoes(plan)
+    kept = [block[1] for block in plan["body"][1][2] if block[0] == "p"]
+    assert echo not in kept
+    assert any("highest reward" in text for text in kept)
+    assert plan["body"][0][2][2][0] == "code"
+    from portal.pdf_engine.code_evidence import check_code
+    checked = check_code(source)
+    assert checked["status"] == "executed"
+    assert checked["output"] == ["All assertions passed"]
+
+
+def test_sole_code_echo_is_replaced_with_the_executed_result():
+    source = (
+        "def agent_step(state, action_space):\n"
+        "    if not action_space:\n"
+        "        return None\n"
+        "    best = max(action_space, key=lambda a: a['reward'])\n"
+        "    return best['action']\n"
+        "assert agent_step(0, [{'action': 'explore', 'reward': 10}]) == 'explore'\n"
+        "print('All assertions passed')\n"
+    )
+    echo = " ".join(source.split()).replace("_", " ")
+    plan = {
+        "title": "Agent study",
+        "academicPlan": {"version": 15},
+        "evidenceContract": {"academicVersion": 15},
+        "body": [
+            ("Introduction", "", [("h", "1.3 Components"), ("p", FIRST), ("code", source)]),
+            ("Analysis", "", [("h", "4.2 Worked example"), ("p", echo)]),
+        ],
+    }
+    assert content_recovery.drop_code_echoes(plan)
+    replacement = plan["body"][1][2][1][1]
+    assert echo not in replacement
+    assert "All assertions passed" in replacement
+    assert "def agent" not in replacement
+
+
 def test_stored_builtin_can_be_called_after_lookup():
     source = (
         "ops = {'n': len}\n"
