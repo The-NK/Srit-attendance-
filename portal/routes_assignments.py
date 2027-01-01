@@ -1624,6 +1624,26 @@ def _length_repairable(message: str) -> bool:
     return any(token in message.lower() for token in ("too long", "overflow", "shorten the opening summary"))
 
 
+_STUDENT_SAFE_REWRITES = (
+    (re.compile(r"Please regenerate\.?", re.I), "Resume to continue from the saved work."),
+    (re.compile(r"Regenerate this section\.?", re.I), "Resume to continue from the saved work."),
+    (re.compile(r"Check every value and unit\.?", re.I), "A generated chart value could not be verified."),
+    (re.compile(r"supply independently verified evidence\.?", re.I), "A generated performance claim could not be verified."),
+    (re.compile(r"Shorten the code example[^.]*\.?", re.I), "The generated code example needs another check."),
+    (re.compile(r"revise the figure caption[^.]*\.?", re.I), "A generated figure caption could not be verified against its source."),
+    (re.compile(r"Provide a complete(?:, shorter)? (?:phrase|equation)[^.]*\.?", re.I),
+     "A generated phrase or equation could not be verified."),
+)
+
+
+def _student_safe_academic_detail(text: str) -> str:
+    """Keep the failure visible without asking the student to edit generator-written content."""
+    cleaned = str(text or "")
+    for pattern, replacement in _STUDENT_SAFE_REWRITES:
+        cleaned = pattern.sub(replacement, cleaned)
+    return cleaned[:1500]
+
+
 def _internal_render_error(exc: Exception) -> HTTPException:
     import logging
     from .reliability import classify, new_reference
@@ -1661,7 +1681,7 @@ def _safe_job_error(exc: HTTPException) -> tuple[str, dict]:
     elif not isinstance(detail, str) or unsafe_detail(detail):
         message = f"The submitted request could not be processed. Reference: {reference}."
     else:
-        message = detail[:1500]
+        message = _student_safe_academic_detail(detail)[:1500]
     logging.getLogger(__name__).warning(
         "Assignment job failed reference=%s status=%s code=%s", reference, exc.status_code, failure.code,
     )
@@ -1787,9 +1807,9 @@ async def _repair_generated_claims(d, plan):
         teaching = academic.example(d["input"]) or subject_review.validate_example(candidate)
         notes = d.get("notes", "")
         await verify_generated(candidate, notes, teaching, evidence.references(candidate), "", planner._cached_call)
-        from .pdf_engine.performance_recovery import repair_performance
+        from .pdf_engine.performance_recovery import recover_generated_performance
 
-        if repair_performance(candidate, notes):
+        if recover_generated_performance(candidate, notes):
             verify_claims(candidate, notes, teaching)
         candidate = planner.validate_and_polish_plan(d["kind"], candidate)
         planner.check_topic_relevance(candidate["title"], candidate)
@@ -2172,7 +2192,7 @@ async def _render_impl(
 
             raise ReliabilityError(
                 FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
-                str(e), "Retry to continue from your saved work.", 503,
+                _student_safe_academic_detail(str(e)), "Retry to continue from your saved work.", 503,
             ) from e
         from .pdf_engine import academic_plan
 
@@ -2195,7 +2215,8 @@ async def _render_impl(
                     failed_job.save()
             raise ReliabilityError(
                 FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
-                "The generated report did not pass verification. Your completed research is saved. " + str(e),
+                "The generated report did not pass verification. Your completed research is saved. "
+                + _student_safe_academic_detail(str(e)),
                 "Retry to continue from your saved work.", 503,
             ) from e
         raise HTTPException(status_code=422, detail=str(e))
@@ -2220,6 +2241,7 @@ async def _render_impl(
 
         async def rerender_reviewed(candidate):
             # Keep the last successfully rendered candidate separate until review completes.
+            review_claim_repair = False
             for layout_attempt in range(3):
                 try:
                     output = await run_render(
@@ -2227,6 +2249,19 @@ async def _render_impl(
                     )
                     rendered[independent_review.content_digest(candidate)] = output
                     return candidate
+                except (UnsupportedMeasurement, UnsupportedQuantity, ModelMeasurement, PerformanceEvidenceError):
+                    if review_claim_repair:
+                        raise
+                    review_claim_repair = True
+                    repaired = await _repair_generated_claims(d, candidate)
+                    if repaired is None or repaired == candidate:
+                        raise
+                    candidate.clear()
+                    candidate.update(repaired)
+                    review_job = checkpoints.current.get()
+                    if review_job is not None:
+                        review_job.commit_repair(candidate)
+                    continue
                 except _QualityAuditError as exc:
                     pages = []
                     for _, message in exc.failures:
@@ -2268,9 +2303,20 @@ async def _render_impl(
             if final_hash in rendered:
                 binaries, primary_qa, qa_by_style, strict_audit = rendered[final_hash]
             elif final_hash != original_review_hash:
-                binaries, primary_qa, qa_by_style, strict_audit = await run_render(
-                    _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
-                )
+                try:
+                    binaries, primary_qa, qa_by_style, strict_audit = await run_render(
+                        _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
+                    )
+                except (UnsupportedMeasurement, UnsupportedQuantity, ModelMeasurement, PerformanceEvidenceError):
+                    repaired = await _repair_generated_claims(d, plan)
+                    if repaired is None or repaired == plan:
+                        raise
+                    plan = repaired
+                    if job is not None:
+                        job.commit_repair(plan)
+                    binaries, primary_qa, qa_by_style, strict_audit = await run_render(
+                        _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
+                    )
             independent_review.record_passed(job, final_hash, plan, original_review_hash)
         except asyncio.CancelledError:
             raise
@@ -2294,9 +2340,16 @@ async def _render_impl(
                     "The generated claim was withheld. Your form needs no changes.",
                     422,
                 ) from exc
+            if isinstance(exc, (UnsupportedMeasurement, ModelMeasurement)):
+                raise ReliabilityError(
+                    FailureKind.INVALID_INPUT, "MEASUREMENT_EVIDENCE_REQUIRED",
+                    "The report still contains an unverified measurement. Your draft is saved.",
+                    "The generated claim was withheld. Your form needs no changes.",
+                    422,
+                ) from exc
             raise ReliabilityError(
                 FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
-                str(exc), "Retry to continue from your saved work.", 503,
+                _student_safe_academic_detail(str(exc)), "Retry to continue from your saved work.", 503,
             ) from exc
         except Exception as exc:
             service_error = _service_error(exc)
@@ -2975,7 +3028,13 @@ async def _export_docx(draft_id: str, request: Request, render_id: Optional[str]
 
         reference = new_reference()
         logging.getLogger(__name__).error("Word export failed reference=%s", reference)
-        raise HTTPException(status_code=500, detail=f"Could not create the Word document. Reference: {reference}.")
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "The Word document could not be completed. Your verified PDF is saved. "
+                f"Retry the download. Reference: {reference}."
+            ),
+        )
 
     # The draft may have changed or been deleted while the document was being built.
     current = _load_owned_draft(draft_id, actor.owner_id)

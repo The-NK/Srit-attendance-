@@ -188,7 +188,7 @@ async def _repair_measurements(candidate, problems, call):
 
 async def verify_generated(plan, notes, teaching, sources, reading, call):
     """No model may certify a measurement. Repair only generated content, atomically."""
-    from .performance_recovery import repair_performance
+    from .performance_recovery import recover_generated_performance, repair_performance
 
     candidate = copy.deepcopy(plan)
     records = candidate.get("numericEvidence")
@@ -199,6 +199,9 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
     # Leave measured sentences for the existing claim repair. Performance repair
     # runs first only on unambiguous non-measurement results.
     repair_performance(candidate, notes, preflight=True)
+    # Mixed generated performance sentences are rewritten before quantity repair
+    # so an extra count such as "100 records" is not treated as a new statistic.
+    recover_generated_performance(candidate, notes, strict=False)
     try:
         await _verify_quantities(candidate, notes, teaching, sources, reading, call)
     except UnsupportedMeasurement as exc:
@@ -212,7 +215,7 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
         await _repair_measurements(candidate, exc, call)
         await _verify_quantities(candidate, notes, teaching, sources, reading, call)
         metrics.recovered("assignment.measurement")
-    if repair_performance(candidate, notes):
+    if recover_generated_performance(candidate, notes):
         verify_claims(candidate, notes, teaching)
         metrics.recovered("assignment.performance")
     plan.update(candidate)

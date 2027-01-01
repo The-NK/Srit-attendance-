@@ -1236,7 +1236,7 @@
         op.jobId = startData.jobId;
       }
 
-      const maxPollMs = 240000;
+      const maxPollMs = 900000;
       const pollStart = Date.now();
       let transientPollErrors = 0;
       let lastKnownStage = startData.stage || 'Starting PDF generation…';
@@ -1355,15 +1355,16 @@
       renderOp = null;
       op.stopped = true;
       invalidatePreview(err.message || 'Could not render the PDF.');
+      const generatedClaim = action !== 'rerender' && bundle.draft.contentSource === 'ai';
       const guidance = {
-        MEASUREMENT_EVIDENCE_REQUIRED: 'Check the measurement',
-        PERFORMANCE_EVIDENCE_REQUIRED: 'Check the performance claim',
+        MEASUREMENT_EVIDENCE_REQUIRED: generatedClaim ? 'Generated measurement needs another check' : 'Check the edited measurement',
+        PERFORMANCE_EVIDENCE_REQUIRED: generatedClaim ? 'Generated performance claim needs another check' : 'Check the edited performance claim',
         GENERATED_CODE_REPAIR_INCOMPLETE: 'Code example needs another check',
       };
       if (Object.hasOwn(guidance, err.code)) {
         $('pdfEmptyTitle').textContent = guidance[err.code];
         setFormStatus(err.message);
-        const canResume = err.code === 'GENERATED_CODE_REPAIR_INCOMPLETE';
+        const canResume = generatedClaim || err.code === 'GENERATED_CODE_REPAIR_INCOMPLETE';
         showResume(canResume ? { draftId: bundle.id, action } : null);
         return;
       }

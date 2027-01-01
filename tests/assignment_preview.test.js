@@ -76,10 +76,11 @@ async function completedFailure(code, status) {
   return { title, resume: ctx.resume };
 }
 
-test('missing experiment evidence gives guidance and no blind resume', async () => {
+test('missing experiment evidence gives guidance and can resume saved generation', async () => {
   const { title, resume } = await completedFailure('MEASUREMENT_EVIDENCE_REQUIRED', 422);
-  assert.equal(title.textContent, 'Check the measurement');
-  assert.equal(resume, null);
+  assert.equal(title.textContent, 'Generated measurement needs another check');
+  assert.equal(resume.draftId, 'draft1');
+  assert.equal(resume.action, 'generate');
 });
 
 test('interrupted provider jobs remain resumable', async () => {
@@ -88,10 +89,36 @@ test('interrupted provider jobs remain resumable', async () => {
   assert.equal(resume.action, 'generate');
 });
 
-test('unresolved performance evidence has specific inline guidance, no retry loop', async () => {
+test('unresolved generated performance evidence can resume without editing the form', async () => {
   const { title, resume } = await completedFailure('PERFORMANCE_EVIDENCE_REQUIRED', 422);
-  assert.equal(title.textContent, 'Check the performance claim');
-  assert.equal(resume, null);
+  assert.equal(title.textContent, 'Generated performance claim needs another check');
+  assert.equal(resume.draftId, 'draft1');
+  assert.equal(resume.action, 'generate');
+});
+
+test('edited performance claims still ask the student to check their own edit', async () => {
+  const title = {};
+  const ctx = {
+    renderOp: null, currentBundle: { id: 'draft1', draft: { contentSource: 'ai' } },
+    AbortController, pendingStops: Promise.resolve(), saves: Promise.resolve(),
+    setGlobalAlert() {}, showResume: request => { ctx.resume = request; },
+    setRenderBusy() {}, progressUpdate() {}, invalidatePreview() {},
+    setFormStatus(message) { ctx.form = message; }, cloneDraft: value => ({ ...value }),
+    $: id => id === 'pdfEmptyTitle' ? title : {},
+    fetch: async () => ({ ok: true }),
+    parseJsonSafe: async () => ({
+      status: 'error', statusCode: 422, detail: 'Check the edited claim.',
+      error: { code: 'PERFORMANCE_EVIDENCE_REQUIRED' },
+    }),
+  };
+  vm.runInNewContext(
+    source.slice(source.indexOf('  function errorMessage'), source.indexOf('  function progressUpdate'))
+      + source.slice(source.indexOf('  async function executeRender'), source.indexOf('  window.AssignmentsApp =')),
+    ctx,
+  );
+  await ctx.executeRender('rerender', { jobId: 'job1' });
+  assert.equal(title.textContent, 'Check the edited performance claim');
+  assert.equal(ctx.resume, null);
 });
 
 test('generated code can be resumed without asking the student to edit it', async () => {

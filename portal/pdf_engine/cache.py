@@ -216,7 +216,9 @@ def get_or_rasterize_page_png(
         raise IndexError("Page out of range.")
     png_path = pdf_file.parent / f"{style}_p{page_num_1based:03d}.png"
     if png_path.exists():
-        return png_path.read_bytes()
+        cached = png_path.read_bytes()
+        if cached.startswith(b"\x89PNG\r\n\x1a\n") and cached.rstrip().endswith(b"IEND\xaeB`\x82"):
+            return cached
     png_bytes = rasterize_pdf_page(pdf_file.read_bytes(), page_num_1based - 1, scale=scale)
     png_path.write_bytes(png_bytes)
     return png_bytes

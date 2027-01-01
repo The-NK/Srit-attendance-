@@ -1802,7 +1802,17 @@ def _clean_code_snippet(raw: Any, raw_label: Any = "") -> Optional[tuple[Any, ..
     while lines and not lines[-1].strip():
         lines.pop()
     if not lines or len(lines) > 18 or len("\n".join(lines)) > 1200:
-        raise ValueError("Code snippet must be concise (1 to 18 lines, under 1200 characters).")
+        from .academic_plan import fit_generated_code
+
+        fitted = fit_generated_code("\n".join(lines))
+        lines = [ln.rstrip() for ln in fitted.splitlines()]
+        while lines and not lines[0].strip():
+            lines.pop(0)
+        while lines and not lines[-1].strip():
+            lines.pop()
+        if not lines or len(lines) > 18 or len("\n".join(lines)) > 1200:
+            raise ValueError("Code snippet must be concise (1 to 18 lines, under 1200 characters).")
+        src = "\n".join(lines)
     cleaned_src = "\n".join(lines).translate(_GLYPH_MAP)
     import sys
 
@@ -3177,6 +3187,25 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                             mapped[sp["pageId"]] = cand
             except Exception:
                 pass
+            still_defective = [
+                sp for sp in defective
+                if _page_defect_reason(mapped.get(sp["pageId"]), sp)
+            ]
+            if still_defective:
+                try:
+                    retry_ans = await _cached_call(
+                        instruction,
+                        dict(page_payload, pages=still_defective, allPagesOverview=all_pages_overview),
+                    )
+                    retry_map = _map_batch_response(retry_ans, still_defective)
+                    for sp in still_defective:
+                        cand = retry_map.get(sp["pageId"])
+                        if isinstance(cand, dict) and isinstance(cand.get("sections"), list) and cand["sections"]:
+                            issue = _page_defect_reason(cand, sp)
+                            if not issue or issue.startswith("returned "):
+                                mapped[sp["pageId"]] = cand
+                except Exception:
+                    pass
 
         ordered: list[dict[str, Any]] = []
         for sp in batch:
@@ -3621,9 +3650,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
     from .display_consistency import normalize_generated_display
 
     normalize_generated_display(plan, " ".join([supplied_notes, teaching]))
-    from .performance_recovery import repair_performance
+    from .performance_recovery import recover_generated_performance
 
-    if repair_performance(plan, supplied_notes):
+    if recover_generated_performance(plan, supplied_notes):
         verify_claims(plan, supplied_notes, teaching)
     rebalance_adjacent_pages(plan, k)
     try:
@@ -3632,10 +3661,19 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         if "Worked calculation error detected:" in str(v_err):
             _emit("Step 3/4: Verifying & correcting worked arithmetic…", 82)
             logger.info("Running bounded arithmetic verification pass: %s", v_err)
-            if await repair_arithmetic_async(k, plan):
+            repaired = False
+            for _ in range(2):
+                if not await repair_arithmetic_async(k, plan):
+                    break
                 verify_claims(plan, supplied_notes, teaching)
-                plan = validate_and_polish_plan(k, plan)
-            else:
+                try:
+                    plan = validate_and_polish_plan(k, plan)
+                    repaired = True
+                    break
+                except ValueError as again:
+                    if "Worked calculation error detected:" not in str(again):
+                        raise
+            if not repaired:
                 raise
         else:
             raise

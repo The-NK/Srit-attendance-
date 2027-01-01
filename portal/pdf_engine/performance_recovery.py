@@ -99,3 +99,86 @@ def repair_performance(plan, notes, *, preflight=False):
     if changed:
         plan.update(candidate)
     return changed
+
+
+_DEPENDENT = re.compile(
+    r"^(?:therefore|thus|consequently|hence|as a result|accordingly|"
+    r"(?:this|these|those|such|the above|our) (?:measurement|observation|result|"
+    r"finding|value|evidence|outcome|gain|improvement|data|experiment|test|trial)s?\b|"
+    r"(?:this|it) (?:proves|shows|demonstrates|supports|indicates|confirms))",
+    re.I,
+)
+_REQUIREMENT = re.compile(
+    r"\b(?:must|shall|required|requirement|target|deadline|timeout|budget)\b", re.I,
+)
+
+
+def recover_generated_performance(plan, notes, *, strict=True):
+    """Finish generated performance recovery after the conservative first pass.
+
+    Mixed generator sentences and dependent conclusions can be rewritten as
+    proposed tests. Cited rows, checked tables and student-supplied values stay.
+    """
+    changed = bool(repair_performance(plan, notes, preflight=True))
+    try:
+        check_performance(plan)
+        return changed
+    except PerformanceEvidenceError as failure:
+        unresolved = failure
+
+    candidate = copy.deepcopy(plan)
+    groups = [candidate.get("abstract", [])] + [b for _, _, b in candidate["body"]]
+    supplied = quantities(notes)
+    protected = _protected_tables(candidate) if any(key[3] is not None for key in unresolved.locations) else ()
+    edits = {}
+    recovered = False
+    for (group, block, item, col), rejected in unresolved.locations.items():
+        if rejected & supplied:
+            continue
+        original = groups[group][block]
+        if col is not None:
+            rows = original[1]
+            if (
+                (len(original) > 3 and original[3] in protected)
+                or _CIT.search(" ".join(map(str, rows[item])))
+            ):
+                continue
+            updated = list(rows)
+            row = list(updated[item])
+            row[col] = "Test required"
+            updated[item] = type(updated[item])(row)
+            groups[group][block] = type(original)((original[0], type(rows)(updated), *original[2:]))
+            recovered = True
+            continue
+
+        parts = edits.setdefault((group, block), performance_parts(original[1]))
+        sentence = parts[item * 2]
+        if _CIT.search(sentence) or "=" in sentence:
+            continue
+        metrics = [m[0].lower() for m in _PERF.finditer(sentence)]
+        if not metrics:
+            continue
+        if _REQUIREMENT.search(sentence) and rejected & supplied:
+            continue
+        parts[item * 2] = _proposed_method(metrics[0])
+        following = item * 2 + 2
+        while following < len(parts) and _DEPENDENT.match(parts[following].strip()):
+            parts[following] = ""
+            if following + 1 < len(parts):
+                parts[following + 1] = ""
+            following += 2
+        recovered = True
+
+    for (group, block), parts in edits.items():
+        old = groups[group][block]
+        text = "".join(parts).strip()
+        if text:
+            groups[group][block] = type(old)(("p", text, *old[2:]))
+    if recovered:
+        if strict:
+            check_performance(candidate)
+        plan.update(candidate)
+        return True
+    if strict:
+        check_performance(plan)
+    return changed
