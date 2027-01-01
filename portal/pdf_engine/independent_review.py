@@ -4193,6 +4193,52 @@ def _section_keeps_prose(plan, block):
     return kept > 0
 
 
+def _heading_terms(heading):
+    terms = set(concept_tokens(heading))
+    if terms & {"constraint", "constraints", "limitation", "limitations", "limit", "limits"}:
+        terms |= {
+            "constraint", "constraints", "limitation", "limitations", "limit", "limits",
+            "challenge", "challenges",
+        }
+    if terms & {"performance", "evaluation", "metric", "metrics"}:
+        terms |= {"performance", "evaluation", "metric", "metrics"}
+    return terms
+
+
+def _replacement_for_heading(plan, heading, sources):
+    """A cited source statement that can replace a rejected sole paragraph."""
+    terms = _heading_terms(heading)
+    if not terms or not sources:
+        return ""
+    present = " ".join(_prose(plan).values()).casefold()
+    chosen = []
+    for row in source_material(plan, sources, limit=80, unused_only=False):
+        statement = str(row.get("statement") or "").strip()
+        if len(statement.split()) < 8 or statement.casefold() in present:
+            continue
+        if _AUTHOR_VOICE.search(statement) or re.match(
+            r"^(?:this|the)\s+(?:study|research|review|paper|article)\b", statement, re.I
+        ):
+            continue
+        overlap = terms & set(concept_tokens(statement))
+        if overlap:
+            chosen.append((len(overlap), len(statement.split()), statement, str(row.get("citation") or "")))
+    if not chosen:
+        return ""
+    chosen.sort(reverse=True)
+    parts = []
+    words = 0
+    for _overlap, _length, statement, citation in chosen[:2]:
+        sentence = statement.rstrip(" .")
+        cite = citation if citation.startswith("[") else f"[{citation}]" if citation else ""
+        parts.append(f"{sentence} {cite}.".replace("  ", " ").strip())
+        words += len(sentence.split())
+        if words >= 12:
+            break
+    text = " ".join(parts)
+    return text if len(text.split()) >= 12 else ""
+
+
 def clear_removable_defects(plan, findings, sources, protected):
     """Withdraw sentences the reviewer already rejected, and drop a paragraph that is only that defect."""
     by_block = {}
@@ -4234,6 +4280,20 @@ def clear_removable_defects(plan, findings, sources, protected):
             del group[index]
             withdrawn.append(text)
             changed = True
+            continue
+        if still and not _section_keeps_prose(plan, block):
+            flagged_sentences = []
+            for finding in by_block[block]:
+                flagged_sentences.extend(_flagged_sentences(text, finding))
+            kept = [sentence for sentence in paragraph_repair.sentences(text) if sentence not in flagged_sentences]
+            replacement = _replacement_for_heading(plan, _section_heading(plan, block), sources)
+            updated = " ".join([*kept, replacement]).strip()
+            if replacement and updated != text and not any(
+                _flagged_sentences(updated, finding) for finding in by_block[block]
+            ):
+                group[index] = ("p", updated, *current[2:])
+                withdrawn.extend(flagged_sentences or [text])
+                changed = True
     if changed:
         from .content_recovery import ensure_figure_references
         from .subject_review import restore_example
@@ -4912,8 +4972,10 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             defectClasses=sorted({classify_finding(f) for f in blocking}),
         ))
         if attempt == max_repairs:
-            cleared, gone = clear_removable_defects(working, blocking, sources, protected)
-            if cleared:
+            for _cleanup in range(2):
+                cleared, gone = clear_removable_defects(working, blocking, sources, protected)
+                if not cleared:
+                    break
                 history[-1]["withdrawnStatements"] = list(history[-1].get("withdrawnStatements") or []) + gone
                 removed.extend(gone)
                 working = validate_content(working, d)

@@ -232,6 +232,33 @@ def test_withdrawing_a_repeated_worked_example_restores_the_verified_units():
     assert validate_example(stripped)
 
 
+def test_a_rejected_sole_paragraph_is_replaced_from_a_source_statement():
+    rejected = (
+        "These frameworks facilitate distributed problem solving through defined role execution [2]. "
+        "Such protocols regulate agent autonomy during autonomous operation."
+    )
+    statement = (
+        "An SAS faces constraints in its planning module, tool calling, and memory management."
+    )
+    plan = _plan(("h", "3.5 Operational Constraints"), ("p", rejected))
+    finding = dict(
+        block="1.1", category="repetition", severity="major",
+        message="This paragraph repeats the argument already articulated in an earlier section.",
+        evidence=rejected,
+    )
+    sources = {"2": dict(
+        title="Agent limitations", metadataStatus="verified", evidenceScope="passage",
+        passage=statement + " Collaboration instability remains a separate limitation.",
+    )}
+    changed, gone = independent_review.clear_removable_defects(plan, [finding], sources, set())
+    repaired = plan["body"][0][2][1][1]
+    assert changed and rejected.split(". ")[0] in " ".join(gone)
+    assert "constraints" in repaired.casefold()
+    assert "[2]" in repaired
+    assert "distributed problem solving" not in repaired
+    assert len(repaired.split()) >= 12
+
+
 def test_local_figure_repair_leaves_an_unrelated_empty_paragraph_open():
     empty = "Artificial intelligence agents represent one of the many advancements that have occurred in this domain."
     kept = (
