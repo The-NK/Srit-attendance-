@@ -423,7 +423,11 @@ def quote_supports_claim(claim, quote, source=None, topic=""):
 
     A recorded meaning-based verdict for the claim decides instead of shared terms.
     """
-    if source and entailment.unsupported_addition(claim, source.get("passage") or quote):
+    passage = (source or {}).get("passage") or quote
+    if source and (
+        entailment.unsupported_addition(claim, passage)
+        or entailment.unsupported_attachment(claim, passage)
+    ):
         return False
     judged = entailment.verdict(claim, source) if source else None
     if judged is not None:
@@ -475,7 +479,7 @@ def supporting_passage_quote(claim, source, topic=""):
         exact = paragraph_repair.official_quote(claim, source)
         if exact:
             return exact
-    if entailment.unsupported_addition(claim, passage):
+    if entailment.unsupported_addition(claim, passage) or entailment.unsupported_attachment(claim, passage):
         return ""
     judged = entailment.verdict(claim, source)
     if judged is not None:

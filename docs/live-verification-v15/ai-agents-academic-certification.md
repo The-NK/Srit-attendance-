@@ -1,10 +1,51 @@
 # AI Agents academic reliability certification — 2027-01-01
 
-This note records the final automatic academic reliability certification of the saved AI Agents Mini Project on PR #6. The report was not regenerated. The 48-case live benchmark was not restarted. No merge, deploy, paid inference, or Render change was made. Paid providers stayed disabled with `SRIT_ALLOW_PAID_PROVIDERS=0`.
+This note records the academic reliability work on the saved AI Agents Mini Project on PR #6. The report was not regenerated. The 48-case live benchmark was not restarted. No merge, deploy, paid inference, or Render change was made. Paid providers stayed disabled with `SRIT_ALLOW_PAID_PROVIDERS=0`.
 
 Recommendation: do not merge or deploy. Owner approval is still required. Merging may trigger Render auto-deploy because `render.yaml` sets `autoDeploy: true`. Before any deployment, set `SRIT_ALLOW_PAID_PROVIDERS=0`. If that variable is unset, the provider gate keeps the legacy OpenAI auto-fallback.
 
-Certification baseline before this pass: `192f83d64cc30d80fa99306a0e8b597b86426d23`. Generation commit: `943d3d2`. Rollback target: `origin/main` `943dc2c2ad01f967b88dd0eadca97c2ad318a6bd`.
+Certification baseline before the previous pass: `192f83d64cc30d80fa99306a0e8b597b86426d23`. Generation commit: `943d3d2`. Rollback target: `origin/main` `943dc2c2ad01f967b88dd0eadca97c2ad318a6bd`.
+
+## Repair of the three citation failures and the cited-sentence audit
+
+The free-tier review recorded on `f322f92` marked 48 cited sentences supported. Independent comparison then found three failures that the model had accepted:
+
+- Section 1.3 said “That design choice determines whether the agent mainly assists research, supports a portfolio, or acts more autonomously [1].” The preceding sentence is about healthcare coordination. Gong attaches that design choice to a financial-agent layer.
+- Section 3.2 said “These components reflect an exponential growth in the number of agents developed to assist clinical researchers and practitioners [2].” Xu reports exponential growth in the healthcare-agent field. The passage does not say memory and tool-use units reflect that growth.
+- The abstract said a worked analysis demonstrates constitutional constraints. The worked analysis computes `P = 80`. It does not execute a constitutional reasoning module.
+
+The claim-to-source check now rejects a cited sentence when a demonstrative subject is absent from the cited passage and a nearby passage window shares the claim's topic words. It also rejects a field-wide literature claim that reuses a limitation the passage assigns to the source document itself, and a field-wide actor that inherits a proposal the passage assigns to that document. These checks run even when the entailment model returns supported. `quote_supports_claim` and `supporting_passage_quote` use the same rejection. Copied source wording remains a separate major finding, so a copied sentence still fails review when the passage states the same fact.
+
+Regression tests replay the three exact failures against a judge that always answers supported. Each failure is rejected. The qualified replacements remain acceptable. A same-submission fixture detects the financial-agent mismatch and replaces it with the supported layer-design sentence. A copied moral-landscape sentence is still reported as copied wording. A field-wide proposal sentence is rejected even when the judge says supported.
+
+Every cited sentence in the saved report was then compared with its cited passage. Unsupported wording and mismatched citations were rewritten in that saved response. Valid cited statements were kept. The abstract now states the illustrative inputs and the result 80, and it says the calculation does not execute a constitutional reasoning module. No new reference was added. The bibliography remains four journal articles and one book chapter.
+
+The corrected saved response was re-exported in Modern, Classic, and Original with zero language-model calls. The evidence contract verified with the live server signing secret. The secret was not printed or committed.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `ai-agents-modern.pdf` | 252638 | `197a35cdcc21484acca95ddd99665a47d6c4da088979acc4ae57976e94ec662a` |
+| `ai-agents-modern.docx` | 278174 | `85766bab252fe766c1868dfd86df12aa1bfd8974ea7e834fbeeb5189a6ab5ea0` |
+| `ai-agents-classic.pdf` | 270335 | `35b2a3e751f85a268aeafdd44d93ffa0eb3dc54414e36618d28c9f8c4b20ac8c` |
+| `ai-agents-classic.docx` | 535995 | `b1a46faf1b331217e5e375833f469356227db122bdf7f41696f8847858a6976e` |
+| `ai-agents-original.pdf` | 267649 | `c19710bb6308b5f1e3bd82e9d438d0ba1019760b9fe27d0bbe9791cb8c5a78db` |
+| `ai-agents-original.docx` | 535967 | `1553a533f643db92944da715c66d8ce364d335ce5e3fd75740ae4e4940d8675b` |
+
+Each PDF is 17 pages with no empty page. The strict layout gate returned `ok`. Minimum body fill is modern 88.07, classic 84.83, and original 86.44. Minimum body band coverage is modern 51.67, classic 47.53, and original 47.40. The restricted interpreter executed the `check_policy` listing. The assertion `['trade', 'query_db']` held. Independent arithmetic gives `100 * 0.9 - (5 * 2) = 80`. The reopened PDFs contain the repaired layer-design, field-growth, and illustrative-example sentences. They do not contain `That design choice`, `These components reflect`, or `worked analysis demonstrates`.
+
+Final plan content hash: `cd935baaf8d44779acb5f75843643aaf3fb0f5b1506fe22bf31aa0a7d24efbd9`. The earlier plan hash `8178927029f94aec32e56851937ff97620564f2af713197b70e1966d0ac71897` is not this text. The preserved academic-review field on the re-export is still the earlier review. It was not used as proof.
+
+A fresh free-tier review of plan `cd935baa…` judged 70 cited sentences. None failed the entailment, added-fact, attachment, or copy checks. All 20 sections passed, and the deterministic review recorded no major finding. `gemini-helium` and `gemini-3.8-flash` returned free-tier daily quota errors. The review used the remaining free-tier model. Paid providers stayed disabled. Each judged quote was then compared with the claim. The quotes state the repaired claims, including the financial layer-design sentence, the healthcare field-growth sentence, the Mini Review's five illustrative examples, and Birari's 73% and 94% results.
+
+Two accessible Gemini keys were present. `GEMINI_API_KEY_2` through `GEMINI_API_KEY_5` were not present in the shell, the user or machine environment, the live server, or any running process. Key values were not printed.
+
+The binaries are not committed. The review bundle is `/cursor/stores/self/ai-agents-reliability11-review/srit-ai-agents-reliability11-review.zip` and `/opt/cursor/artifacts/srit-ai-agents-reliability11-review.zip`. Zip SHA-256 `867e37783cc055c510588081ab16c33c01a1120e91768aeafae9b8c0787e72d1`. Size 2204268 bytes. Signature values in the shared response copy were redacted.
+
+Local checks for this repair: claim-entailment, paragraph-repair, grounded-repair, and named-citation tests, 95 passed. Full offline pytest with `SRIT_ALLOW_PAID_PROVIDERS=0`: 1619 passed and 69 subtests passed. Unittest discovery: 179 tests, OK. Frontend syntax check passed. Frontend regression tests: 16 passed. Offline assignment PDF/DOCX verification: 14/14. Offline student-tools verification passed.
+
+## Earlier certification record
+
+The sections below record the previous certification pass. That pass left the three citation failures above unresolved.
 
 ## Why the earlier review accepted five insufficient citations
 
@@ -111,12 +152,11 @@ The preserved academic-review field on the re-export is still the earlier review
 
 ## Remaining caveats
 
-- The completed academic review of the final plan does not pass. The model review accepted cited sentences that the saved passages do not establish, and the abstract describes the worked calculation as a constitutional-constraint demonstration.
-- The section-review verdict for section 4.1 and the conclusion was not stable across two free-tier reviews.
-- The evidence ledger still marks 1.2, 1.5, 6.2, and 6.7 `cited` because recorded overlap was insufficient.
+- The fresh review of plan `cd935baa…` passed. The earlier review of plan `81789270…` is not evidence for the corrected text.
+- The evidence ledger can still mark a cited sentence `cited` when recorded overlap is insufficient. Overlap status is not the academic decision.
 - The saved report cites no textbook and no university publication.
 - Checkpoint JSON from the original job remains unavailable.
-- The added-fact check catches the observed class of unsupported additions. Other unsupported paraphrases still depend on entailment review.
+- `GEMINI_API_KEY_2` through `GEMINI_API_KEY_5` were not accessible on this VM.
 - `render.yaml` sets `autoDeploy: true` and does not pin `SRIT_ALLOW_PAID_PROVIDERS`.
 - Do not merge or deploy without separate owner approval.
 
