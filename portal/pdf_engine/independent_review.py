@@ -746,10 +746,45 @@ def _reconcile_student_basis(record, analysis, section=None, interpretive=False)
     return "" if analysis else _UNSUPPORTED_RESULT_MESSAGE
 
 
+_METHOD_HEADING = re.compile(
+    r"\b(?:method|methods|operation|procedure|implementation|architecture|model|algorithm|"
+    r"design|workflow|approach)\b",
+    re.I,
+)
+_RESULT_LANGUAGE = re.compile(
+    r"\b(?:calculat(?:e|ed|es|ion|ions)|comput(?:e|ed|es|ation|ations)|measur(?:e|ed|es|ement|ements)|"
+    r"percent|yield(?:s|ed)?|obtained|results?)\b",
+    re.I,
+)
+
+
+def _calculated_result(text):
+    """Whether a claim states a numerical or calculated result rather than a method."""
+    cleaned = _YEAR.sub("", str(text or ""))
+    return bool(re.search(r"\d", cleaned) or _RESULT_LANGUAGE.search(str(text or "")))
+
+
+def _method_scope_claim(text, section):
+    """Whether a non-result claim describes this report's own method or operation."""
+    if not isinstance(text, str) or _calculated_result(text) or re.search(r"\[\d+", text):
+        return False
+    if _SELF_DESCRIPTION.search(text):
+        return True
+    if not isinstance(section, dict):
+        return False
+    heading = f"{section.get('section', '')} {section.get('chapter', '')}"
+    return bool(_METHOD_HEADING.search(heading))
+
+
 def _reconcile_computed_basis(record, section, interpretive):
     """Classify a computed claim made without analysis or notes; return a blocking message if unsupported."""
     if _restates_interpretation(record, section, interpretive):
         record.update(reviewerBasis=record["basis"], basis="scope", supported=True)
+        return ""
+    if _method_scope_claim(record.get("claim"), section):
+        # The review prompt reserves computed for verified analysis results. A method sentence
+        # with no calculated result is the report's own procedure, which basis scope already covers.
+        record.update(reviewerBasis=record.get("reviewerBasis", record["basis"]), basis="scope", supported=True)
         return ""
     record["supported"] = False
     return _CALCULATED_RESULT_MESSAGE
@@ -875,7 +910,10 @@ def refresh_saved_review(review, d, analysis, section=None, interpretive=False, 
             continue
         if claim.get("basis") == "user-supplied" and "reviewerBasis" not in claim:
             message = _reconcile_student_basis(claim, analysis, section, interpretive)
-        elif claim.get("basis") == "computed" and _restates_interpretation(claim, section, interpretive):
+        elif claim.get("basis") == "computed" and (
+            _restates_interpretation(claim, section, interpretive)
+            or _method_scope_claim(claim.get("claim"), section)
+        ):
             claim.update(reviewerBasis=claim.get("reviewerBasis", "computed"), basis="scope", supported=True)
             message = ""
         else:

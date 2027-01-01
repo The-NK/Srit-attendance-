@@ -1335,9 +1335,12 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
 
     size = 6 if meaning else 4
     await asyncio.gather(*(run(keys[i:i + size]) for i in range(0, len(keys), size)))
-    out = {k: text for k, (_, text) in best.items()}
-    # Keeping the original leaves the finding open for the next round instead of a weaker repair path.
-    out.update({k: prose[k] for k in distorted if k not in out})
+    out = {
+        k: text for k, (_, text) in best.items()
+        if " ".join(str(text).split()) != " ".join(str(prose[k]).split())
+    }
+    # An unchanged paragraph is not a repair. Leaving it out lets the targeted repair
+    # path try a different correction instead of rejecting the round for no change.
     return out
 
 

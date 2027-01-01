@@ -641,9 +641,14 @@ class Interpreter:
             kwargs = {k.arg: self.expr(k.value, env) for k in node.keywords}
             if isinstance(node.func, ast.Attribute):
                 return self.method(self.expr(node.func.value, env), node.func.attr, args, kwargs)
-            if not isinstance(node.func, ast.Name):
+            if isinstance(node.func, ast.Name):
+                fn = self.lookup(node.func.id, env)
+            else:
+                # Allow only user-defined functions retrieved from a dict, list or local name.
+                fn = self.expr(node.func, env)
+                if isinstance(fn, _Function):
+                    return self.call(fn, args, kwargs)
                 raise UnsupportedCode("Unsupported call.")
-            fn = self.lookup(node.func.id, env)
             if isinstance(fn, _Function):
                 return self.call(fn, args, kwargs)
             if id(fn) in self.module_functions and self.module_functions[id(fn)][0].members.get(
@@ -814,6 +819,7 @@ def diagnostic(code):
 
 SANDBOX_RULES = (
     "Use plain functions, lists, tuples, dictionaries, sets, comprehensions, lambda sort keys, f-strings and assertions. "
+    "A function or lambda stored in a dictionary or list may be called after lookup. "
     "You may import only heapq, math and collections (deque, defaultdict, Counter). "
     "Do not use classes, other imports, exceptions, with blocks, hash(), file access or random functions. "
     "Names may not start with an underscore, so name every loop variable, including unused ones. "

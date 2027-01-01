@@ -54,6 +54,36 @@ def test_saved_code_repair_preserves_analysis():
     assert saved["code"]["source"] != corrected
 
 
+TOOL_DISPATCH = '''def run_agent(goal, tools, limit):
+    if not goal or not tools:
+        return [], "empty_input"
+    plan = [task for task in goal if task in tools]
+    if not plan:
+        return [], "no_tool"
+    log = []
+    for i, task in enumerate(plan[:limit]):
+        res = tools[task](task)
+        log.append((i + 1, task, res))
+    status = "done" if len(log) == len(plan) else "budget_hit"
+    return log, status
+lib = {"s": lambda q: f"f:{q}", "c": lambda q: f"ok:{q}"}
+assert run_agent([], lib, 3) == ([], "empty_input")
+assert run_agent(["x"], lib, 3) == ([], "no_tool")
+log, st = run_agent(["s", "c"], lib, 2)
+assert st == "done" and log[1][2] == "ok:c"
+'''
+
+
+def test_dictionary_tool_dispatch_is_verified():
+    assert demonstration_issue(TOOL_DISPATCH) == ""
+    assert check_code(TOOL_DISPATCH)["status"] == "executed"
+
+
+def test_calling_a_non_function_from_a_dictionary_is_rejected():
+    source = 'ops = {"n": 3}\nassert ops["n"]() == 3'
+    assert "Unsupported call" in demonstration_issue(source)
+
+
 def test_duplicate_calculation_table_is_flagged():
     plan, analysis = analysis_plan()
     rows = analysis["table"]["rows"]

@@ -130,6 +130,12 @@ def engine(rewrite, defects=(), bad=(), unfaithful=()):
             return {"defects": list(defects(payload) if callable(defects) else defects)}
         if prompt == pr.MEANING_REWRITE_PROMPT:
             return {"changes": {k: rewrite(row) for k, row in payload["paragraphs"].items()}}
+        if prompt == review.REPAIR_PROMPT:
+            blocks = payload.get("blocks") or {}
+            return {"changes": {
+                k: rewrite({"paragraph": value if isinstance(value, str) else str(value)})
+                for k, value in blocks.items()
+            }}
         if prompt == pr.FIDELITY_PROMPT:
             return {"results": [dict(id=s["id"], correct=not any(w in s["text"] for w in unfaithful),
                                      reason="It distorts the source.") for s in payload["statements"]]}
@@ -160,7 +166,7 @@ def test_repeated_failure_changes_strategy_and_never_installs_distortion():
         out = asyncio.run(pr.rewrite(plan, D, engine(lambda row: seen.append(dict(row)) or bad,
                                                      unfaithful=["guarantees"]),
                                      {"1.1": f}, sources(), None, set(), [], inv))
-    assert out == {"1.1": COPIED}
+    assert out == {}
     assert seen[2]["strategy"] == "rebuild" and "previousAttempt" not in seen[2]
 
 
