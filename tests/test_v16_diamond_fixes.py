@@ -2266,7 +2266,7 @@ def test_m56_research_skips_duplicate_bare_openstax_textbook(monkeypatch):
             }],
         }]
 
-    async def fake_scholarly(topic, retry=False):
+    async def fake_scholarly(topic, retry=False, recover=False):
         return [
             ("Resistor Networks Analysis", "https://doi.org/10.1000/rn1", "Series and parallel resistor analysis with equivalent resistance bounds."),
             ("Thermal Noise in Resistors", "https://doi.org/10.1000/rn2", "Johnson-Nyquist noise across passive resistive elements at room temperature."),

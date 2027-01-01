@@ -25,7 +25,7 @@ from .research import _centuries, _stem, canonical_topic, clean_text, fallback_p
 
 logger = logging.getLogger(__name__)
 
-VERSION = 4
+VERSION = 5
 MAX_SOURCES = 5
 OFFICIAL_TYPE = "official statistics"
 _ERRORS = (httpx.HTTPError, httpx.InvalidURL, ValueError, KeyError, TypeError, IndexError, AttributeError,
@@ -39,8 +39,11 @@ queries: three short search queries (2 to 5 words each) for scholarly databases.
 in the standard terms of its discipline; the others cover distinct aspects the report needs, such as principles,
 methods, consequences, limitations or interpretations. Every query must contain the core subject's name and any
 place the topic names. For literary or interpretive humanities topics, include at least one query targeting
-specific primary works, characters, narrative technique, or scholarly criticism of those works. Do not narrow
-the search to a region the topic does not name.
+specific primary works, characters, narrative technique, or scholarly criticism of those works. For a
+statistical, economic or public-policy claim, include a query for official statistics or a government
+publication. For engineering, software or mathematics, include the standard method, specification or
+technical documentation of the core subject when that is what the report needs. Prefer primary texts for
+literary analysis. Do not narrow the search to a region the topic does not name.
 country: the English name of the country whose national conditions the topic concerns, or "".
 indicators: only for a social, economic, historical, environmental or public-health subject about a country or
 the world, up to four names of standard national statistical indicators that bear directly on it, worded like
@@ -63,6 +66,9 @@ fit "supporting": the text concerns a narrower or neighbouring case but supplies
 fit "peripheral": the text only shares keywords, studies a specialised or extreme application the topic does not
 ask about, concerns another field, country or period, proposes a future successor to the subject, or is too thin.
 A text that only announces what a paper examines and reports no finding or principle is peripheral.
+Judge only the supplied passage. A title that merely matches topic keywords is peripheral when the passage
+does not address the requested subject. For a statistical claim, prefer an official data source over a
+secondary commentary. For literary analysis, prefer the primary work and criticism of that work.
 A laboratory, animal or clinical study is peripheral to a social, economic or historical topic.
 For a general design or principles topic, a study of one unusual material, retrofit or loading is at most
 supporting. Judge the whole supplied text. For a general topic, give priority to the primary principle or
@@ -342,6 +348,37 @@ def xml_text(xml):
     return re.sub(r"\s+([.,;])", r"\1", text)
 
 
+async def _hydrate_thin(client, pool, topic):
+    """Replace a thin search abstract with a verified registry passage or open-access excerpt."""
+    kept = []
+    for candidate in pool:
+        # Only recovered candidates are marked thin. Existing screened abstracts stay as retrieved.
+        if not candidate.get("thin"):
+            kept.append(candidate)
+            continue
+        passage = _tidy(candidate.get("abstract"))
+        if len(passage) < 350:
+            try:
+                entry = await ledger.verify_source(
+                    client, 0, candidate["title"], candidate["url"], dict(passage=passage), topic, [])
+            except _ERRORS:
+                entry = {}
+            registered = _tidy(entry.get("passage"))
+            if len(registered) > len(passage):
+                passage = registered
+        if len(passage) < 350:
+            try:
+                full = await asyncio.wait_for(_full_text(client, candidate), 14)
+            except _ERRORS:
+                full = ""
+            excerpt = select_excerpts(full, topic, passage, 1800) if full else ""
+            passage = (passage + " " + excerpt).strip()
+        if len(passage) < 100:
+            continue
+        kept.append(dict(candidate, abstract=passage, thin=len(passage) < 350))
+    return kept
+
+
 def belongs_to(text, title):
     """A downloaded document must be the article that was screened."""
     wanted = _stems(title)
@@ -393,16 +430,17 @@ async def _full_text(client, candidate):
     return ""
 
 
-def _make(doi, title, abstract, **extra):
+def _make(doi, title, abstract, allow_thin=False, **extra):
     doi = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", str(doi or "")).lower()
     title = clean_text(title).strip(" *∗").rstrip(".")
     abstract = _tidy(abstract)
-    if (not _DOI.fullmatch(doi) or len(abstract) < 350 or not title
+    thin = len(abstract) < 350 or len(re.findall(r"\b(?:the|and|of|in|to)\b", abstract)) < 5
+    if (not _DOI.fullmatch(doi) or not title
             or re.search(r"\b(?:retracted|retraction|erratum|corrigendum|book review)\b", title, re.I)
-            or len(re.findall(r"\b(?:the|and|of|in|to)\b", abstract)) < 5):
+            or (thin and not allow_thin)):
         return None
     row = dict(doi=doi, url="https://doi.org/" + quote(doi, safe="/:().-"), title=title, abstract=abstract,
-               year=None, cited=0, type="article", venue="", pdf="", pmcid="", open=False)
+               year=None, cited=0, type="article", venue="", pdf="", pmcid="", open=False, thin=thin)
     row.update(extra)
     return row
 
@@ -530,6 +568,44 @@ def search_terms(query):
     if not m:
         return query
     return m[2] + (" design" if m[1].lower() == "design" else "")
+
+
+async def _thin_openalex(client, query):
+    r = await client.get("https://api.openalex.org/works", params={
+        "search": query, "per-page": 20, "filter": "language:en,is_paratext:false",
+        "select": _OPENALEX_FIELDS,
+    })
+    r.raise_for_status()
+    return [c for c in (_candidate_thin(row) for row in r.json().get("results") or []) if c]
+
+
+async def _thin_crossref(client, query):
+    r = await client.get("https://api.crossref.org/works", params={
+        "query.bibliographic": query, "rows": 15, "filter": "type:journal-article",
+        "select": "title,DOI,abstract,is-referenced-by-count,container-title,issued,link",
+    })
+    r.raise_for_status()
+    rows = [_make(x.get("DOI"), (x.get("title") or [""])[0], x.get("abstract"), allow_thin=True,
+                  year=ledger._year(x), cited=int(x.get("is-referenced-by-count") or 0),
+                  venue=clean_text((x.get("container-title") or [""])[0]))
+            for x in r.json()["message"]["items"]]
+    return [c for c in rows if c]
+
+
+def _candidate_thin(row):
+    if row.get("is_retracted") or row.get("type") in (
+        "dataset", "paratext", "peer-review", "editorial", "erratum", "other", "letter",
+    ):
+        return None
+    oa = row.get("best_oa_location") or {}
+    venue = ((row.get("primary_location") or {}).get("source") or {}).get("display_name") or ""
+    pmcid = re.search(r"(\d+)$", str((row.get("ids") or {}).get("pmcid") or ""))
+    links = [oa] + list(row.get("locations") or [])
+    pdf = next((str(x.get("pdf_url")) for x in links if x.get("is_oa") and allowed_host(x.get("pdf_url"))), "")
+    return _make(row.get("doi"), row.get("title"), ledger._abstract(row.get("abstract_inverted_index")),
+                 allow_thin=True, year=row.get("publication_year"), cited=int(row.get("cited_by_count") or 0),
+                 type=str(row.get("type") or ""), venue=clean_text(venue), pdf=pdf,
+                 pmcid=f"PMC{pmcid[1]}" if pmcid and oa else "", open=bool(pdf or (pmcid and oa)))
 
 
 async def gather_candidates(client, queries, topic, cited=()):
@@ -859,6 +935,17 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
         pool = await (gather_candidates(client, queries, topic, cited) if cited
                       else gather_candidates(client, queries, topic))
         if not pool:
+            # Search abstracts were missing or too short. Recover a verified passage before giving up.
+            recovered = []
+            for query in queries[:2]:
+                for lookup in (_thin_openalex, _thin_crossref):
+                    try:
+                        recovered.extend(await asyncio.wait_for(lookup(client, query), 14))
+                    except _ERRORS:
+                        continue
+            pool = recovered
+        pool = await _hydrate_thin(client, pool, topic)
+        if not pool:
             return _fallback(original, need, "unavailable")
         # Sources already judged peripheral for this topic stay out.
         pool = [c for c in pool if c["url"] not in rejected]
@@ -950,6 +1037,29 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                     c["aspect"] = clean_text(row.get("aspect"))[:60]
                     if c["fit"] == "core" and row.get("credible") is not False:  # A wider net admits only core work.
                         accepted.append(c)
+
+        if thin([c for c in accepted if c["fit"] == "core"], need):
+            recovered = []
+            for query in (wider or queries)[:2]:
+                for lookup in (_thin_openalex, _thin_crossref):
+                    try:
+                        recovered.extend(await asyncio.wait_for(lookup(client, query), 14))
+                    except _ERRORS:
+                        continue
+            known_dois = {c.get("doi") for c in pool}
+            fresh = await _hydrate_thin(
+                client, [c for c in recovered if c["doi"] not in known_dois and c["url"] not in rejected], topic)
+            fresh = [dict(c, id=f"r{i}") for i, c in enumerate(fresh)][:10]
+            more = await screen(fresh) if fresh else None
+            if more:
+                rows = {str(r.get("id")): r for r in more["results"] if isinstance(r, dict)}
+                for c in fresh:
+                    row = rows.get(c["id"]) or {}
+                    c["fit"] = graded_fit(row, c, central, need)
+                    c["aspect"] = clean_text(row.get("aspect"))[:60]
+                    if c["fit"] == "core" and row.get("credible") is not False:
+                        accepted.append(c)
+                        pool.append(c)
 
         grounding = [c for c in accepted if c["type"] in background.TYPES and c["fit"] == "core"]
         accepted = [c for c in accepted if c["type"] not in background.TYPES]

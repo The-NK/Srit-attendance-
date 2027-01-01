@@ -426,9 +426,14 @@ def prompt_contract(contract):
         "reportGuidance": contract["reportGuidance"],
         "standardEquations": contract["standardEquations"],
         "rules": (
-            "Address every requirement across the report. Empty student notes do not prevent the use of "
-            "standardEquations, equations supported by retrieved sources, or a dimensionally checked illustrative "
-            "workedFormula. Never invent experiments, measurements, papers, quotations, faculty names, signatures "
+            "Address every requirement across the report. A valid topic is enough to begin; supporting notes, "
+            "equations and references stay optional unless the requested task depends on specific student data. "
+            "Empty student notes do not prevent the use of standardEquations, equations supported by retrieved "
+            "sources, or a dimensionally checked illustrative workedFormula. Separate published evidence, "
+            "student-supplied observations and illustrative examples. When an empirical finding cannot be verified, "
+            "keep the supported explanation and use theory, a derivation, a clearly hypothetical calculation or a "
+            "proposed evaluation method. Label a proposed experiment as proposed and never imply that it was "
+            "conducted. Never invent experiments, measurements, papers, quotations, faculty names, signatures "
             "or approvals. Institutional details are supplied separately by the student."
         ),
     }

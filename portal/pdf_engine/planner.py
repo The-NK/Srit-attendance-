@@ -1411,6 +1411,9 @@ async def discover_sources(
         from .research import broader_scholarly_sources
 
         add_papers(await broader_scholarly_sources(topic))
+    if len(found) < min_required:
+        # Short or missing search abstracts are verified from the registry or open full text.
+        add_papers(await scholarly_sources(topic, recover=True))
     if len(found) < min_required and re.search(
         r"\b(?:nuclear|radioactive)\s+wastes?\b", topic, re.I
     ) and re.search(r"\benvironment(?:al)?\b", topic, re.I):

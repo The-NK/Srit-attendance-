@@ -186,6 +186,13 @@ the report. A national or official figure taken from a preprint, abstract or oth
 be removed unless a supplied official source passage states that same figure.
 When a finding says a claim is attributed to a study or authority that was not retrieved, remove that
 study or authority and any figure that only the unrecovered source reports. Keep only what a supplied passage states.
+When a cited source fails verification or its passage does not support the claim, repair the claim and that
+citation together. Remove the citation if the corrected statement is no longer established by the source.
+Do not move the citation onto a different statement. When an empirical result cannot be verified, keep the
+supported material and use a theoretical explanation, a derivation, a clearly hypothetical calculation or a
+proposed evaluation method. Separate published findings, student observations and illustrative examples.
+Never imply that a proposed experiment was performed. Do not ask the student to supply data for a result
+this report introduced. If sources conflict, state the disagreement and do not merge incompatible figures.
 A "technical error" finding is resolved only by changing what the statement asserts; rewording its attribution
 or adding a hedge leaves it wrong. Source passages may lose fraction bars, roots and exponents in extraction, so
 if the supplied material does not establish the correct formula or value, remove that formula or value and
@@ -3245,6 +3252,19 @@ def repair_uncites_source_quantity(original, replacement, sources):
     return ""
 
 
+def repair_keeps_failed_source(replacement, sources):
+    """A repair may not keep citing a source whose metadata failed or whose passage is missing."""
+    blob = replacement if isinstance(replacement, str) else json.dumps(replacement, ensure_ascii=False)
+    for number in citation_numbers(blob, sources):
+        source = sources.get(str(number)) or {}
+        if source.get("metadataStatus") == "mismatch" or not str(source.get("passage") or "").strip():
+            return (
+                f"The repair still cites [{number}], whose source failed verification or has no usable passage. "
+                "Repair the claim and remove that citation together."
+            )
+    return ""
+
+
 def repair_keeps_rejected_figure(text, tokens):
     blob = text if isinstance(text, str) else json.dumps(text, ensure_ascii=False)
     # A citation marker is not the rejected measurement. "[3]" must not keep the figure 3.
@@ -4735,6 +4755,10 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 dropped = repair_uncites_source_quantity(original, value if isinstance(value, str) else replacement, sources)
                 if dropped:
                     rejected_blocks.append(f"{key}: {dropped}")
+                    continue
+                failed = repair_keeps_failed_source(value if isinstance(value, str) else replacement, sources)
+                if failed:
+                    rejected_blocks.append(f"{key}: {failed}")
                     continue
                 if list(replacement) != list(group[index]):
                     group[index] = replacement

@@ -909,6 +909,15 @@ async def build(d, sources, reading, disciplines):
                     candidates = await asyncio.wait_for(scholarly_sources(topic, retry=True), 12)
                 except (httpx.HTTPError, ValueError, asyncio.TimeoutError):
                     candidates = []
+            if len(candidates) < 2:
+                try:
+                    recovered = await asyncio.wait_for(scholarly_sources(topic, recover=True), 18)
+                except (httpx.HTTPError, ValueError, asyncio.TimeoutError):
+                    recovered = []
+                known_urls = {url.casefold() for _, url, _ in candidates}
+                candidates = list(candidates) + [
+                    row for row in recovered if row[1].casefold() not in known_urls
+                ]
             known = {e["url"].casefold() for e in retained}
             selected = []
             for title, url, abstract in candidates:
