@@ -612,17 +612,29 @@ def test_gemini_three_keys_429_falls_back_to_next_model(monkeypatch):
     assert not ai_mod.router.health["gemini-helium"].healthy
 
 
+def _isolate_synthetic_provider_env(monkeypatch):
+    """Keep provider tests on synthetic credentials, independent of the host environment."""
+    import os
+    from portal.ai_provider import is_provider_key_variable
+
+    for name in list(os.environ):
+        if is_provider_key_variable(name) or name.startswith(("GEMINI_API_KEY", "OPENAI_API_KEY")):
+            monkeypatch.delenv(name, raising=False)
+    for name in ("GEMINI_API_KEYS", "OPENAI_API_KEYS", "GOOGLE_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+
+
 def test_cross_provider_failover_gemini_503_to_openai(monkeypatch):
-    """When Gemini exhausts all models/retries with HTTP 503 and OPENAI_API_KEY is set, fail over to OpenAI."""
+    """Mocked Gemini 503 fails over to OpenAI only when paid providers are explicitly allowed."""
     import asyncio
     import httpx
     import portal.ai_provider as ai_mod
 
+    _isolate_synthetic_provider_env(monkeypatch)
     monkeypatch.setenv("AI_PROVIDER", "auto")
     monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyntheticGeminiDown11111")
-    monkeypatch.delenv("GEMINI_API_KEYS", raising=False)
-    monkeypatch.delenv("GEMINI_API_KEY_2", raising=False)
     monkeypatch.setenv("OPENAI_API_KEY", "sk-SyntheticBackupOpenAIKey1234567890")
+    monkeypatch.setenv("SRIT_ALLOW_PAID_PROVIDERS", "1")
     monkeypatch.setattr(ai_mod, "router", ai_mod.Router())
     ai_mod._key_cooldown_until.clear()
 
@@ -645,6 +657,48 @@ def test_cross_provider_failover_gemini_503_to_openai(monkeypatch):
 
     out = asyncio.run(ai_mod._call_llm_json("sys", "usr"))
     assert out == {"provider": "openai-backup"}
+
+
+def test_paid_provider_gate_blocks_mocked_openai_failover(monkeypatch):
+    """Production paid-provider restriction keeps a mocked OpenAI backup unused."""
+    import asyncio
+    import httpx
+    import portal.ai_provider as ai_mod
+
+    _isolate_synthetic_provider_env(monkeypatch)
+    monkeypatch.setenv("AI_PROVIDER", "auto")
+    monkeypatch.setenv("GEMINI_API_KEY", "AIzaSyntheticGeminiDown11111")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-SyntheticBackupOpenAIKey1234567890")
+    monkeypatch.setenv("SRIT_ALLOW_PAID_PROVIDERS", "0")
+    monkeypatch.setattr(ai_mod, "router", ai_mod.Router())
+    ai_mod._key_cooldown_until.clear()
+    openai_calls = []
+
+    async def no_sleep(_attempt):
+        return None
+
+    monkeypatch.setattr(ai_mod, "_backoff_sleep", no_sleep)
+
+    async def fake_gemini(client, base_url, model, api_key, body):
+        return httpx.Response(503, json={"error": {"message": "High demand"}})
+
+    async def fake_openai(client, url, model, api_key, system_prompt, user_prompt):
+        openai_calls.append(model)
+        return httpx.Response(
+            200,
+            json={"choices": [{"message": {"content": '{"provider": "openai-backup"}'}}]},
+        )
+
+    monkeypatch.setattr(ai_mod, "_post_gemini_generate", fake_gemini)
+    monkeypatch.setattr(ai_mod, "_post_openai_chat", fake_openai)
+
+    try:
+        asyncio.run(ai_mod._call_llm_json("sys", "usr"))
+    except ai_mod.AIProviderError:
+        pass
+    else:
+        raise AssertionError("Paid failover ran while SRIT_ALLOW_PAID_PROVIDERS=0")
+    assert openai_calls == []
 
 
 def test_ai_concurrency_queue_and_grounded_source_cache(monkeypatch):

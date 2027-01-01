@@ -1726,7 +1726,9 @@ async def _execute_render_pipeline(owner_id, draft_id, req, progress_cb=None, jo
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc))
     with checkpoints.scope(identity, key, req.force):
-        result = await _render_impl(owner_id, draft_id, req, progress_cb, existing)
+        result = await _render_with_stage_recovery(
+            owner_id, draft_id, req, progress_cb, existing,
+        )
         # A completed default generation starts fresh next time. Interrupted work
         # retains its checkpoints for either direct or background resumption.
         if selected_id == default_id:
@@ -1736,6 +1738,35 @@ async def _execute_render_pipeline(owner_id, draft_id, req, progress_cb=None, jo
             except OSError:
                 pass
         return result
+
+
+_GENERATOR_RECOVERY_CODES = {
+    "GENERATED_CODE_REPAIR_INCOMPLETE",
+    "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "PDF_EXPORT_INCOMPLETE",
+}
+_MAX_GENERATOR_RECOVERIES = 2
+
+
+async def _render_with_stage_recovery(owner_id, draft_id, req, progress_cb, existing):
+    """Retry a generator-stage failure from saved checkpoints, without repeating finished work."""
+    from .reliability import ReliabilityError
+
+    recoveries = 0
+    while True:
+        try:
+            current = _load_owned_draft(draft_id, owner_id) if recoveries else existing
+            return await _render_impl(owner_id, draft_id, req, progress_cb, current)
+        except ReliabilityError as exc:
+            code = getattr(getattr(exc, "failure", None), "code", "")
+            if code not in _GENERATOR_RECOVERY_CODES or recoveries >= _MAX_GENERATOR_RECOVERIES:
+                raise
+            recoveries += 1
+            if callable(progress_cb):
+                progress_cb(
+                    f"Recovering the interrupted generation stage ({recoveries}/{_MAX_GENERATOR_RECOVERIES})…",
+                    20,
+                )
 
 
 async def _execute_direct_render(owner_id, draft_id, req):
@@ -2037,6 +2068,10 @@ async def _render_impl(
                     job.put("independent-review-unresolved-v15", pending)
 
         plan["generatedFor"] = context
+        if used_ai:
+            from .pdf_engine.content_recovery import ensure_figure_references
+
+            ensure_figure_references(plan)
         _emit("Step 4/4: Typesetting & auditing Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)
         binaries: dict[str, bytes] = {}
         primary_qa: dict[str, Any] = {"pages": 0, "warnings": [], "fill": {}, "page_metrics": []}
@@ -2278,7 +2313,12 @@ async def _render_impl(
     review_contract = review_evidence.trusted(plan.get("evidenceContract")) or {}
     if used_ai and review_contract.get("academicVersion") == 15:
         from .pdf_engine.planner import provider_call
+        from .pdf_engine.content_recovery import prepare_generated_plan
 
+        if prepare_generated_plan(plan, d):
+            binaries, primary_qa, qa_by_style, strict_audit = await run_render(
+                _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
+            )
         _emit("Independently reviewing academic content and source evidence…", 94)
         rendered = {}
 

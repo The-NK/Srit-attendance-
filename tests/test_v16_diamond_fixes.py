@@ -1891,7 +1891,7 @@ def test_flagged_figure_caption_requires_caption_revision():
             "",
             [
                 ("h", "1.1 Conclusion"),
-                ("p", "This section concludes the proposed osmosis comparison without reporting measured student data."),
+                ("p", "This section concludes the proposed osmosis comparison without reporting measured student data. Figure 1 shows the comparison."),
                 ("fig", "compare", old_cap, fig_data),
             ],
         ]],

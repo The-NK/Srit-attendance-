@@ -753,7 +753,14 @@ _METHOD_HEADING = re.compile(
 )
 _RESULT_LANGUAGE = re.compile(
     r"\b(?:calculat(?:e|ed|es|ion|ions)|comput(?:e|ed|es|ation|ations)|measur(?:e|ed|es|ement|ements)|"
-    r"percent|yield(?:s|ed)?|obtained|results?)\b",
+    r"percent|yield(?:s|ed)?|obtained)\b",
+    re.I,
+)
+_PROCEDURE_LANGUAGE = re.compile(
+    r"\b(?:begin|begins|start|starts|select|selects|dispatch|dispatches|route|routes|"
+    r"schedule|schedules|execute|executes|apply|applies|store|stores|retrieve|retrieves|"
+    r"update|updates|check|checks|return|returns|compare|compares|order|orders|assign|assigns|"
+    r"ingest|ingests|process|processes)\b",
     re.I,
 )
 
@@ -773,7 +780,7 @@ def _method_scope_claim(text, section):
     if not isinstance(section, dict):
         return False
     heading = f"{section.get('section', '')} {section.get('chapter', '')}"
-    return bool(_METHOD_HEADING.search(heading))
+    return bool(_METHOD_HEADING.search(heading) or _PROCEDURE_LANGUAGE.search(text))
 
 
 def _reconcile_computed_basis(record, section, interpretive):
@@ -1851,6 +1858,35 @@ def deterministic(plan, d, sources, analysis):
         str(page[0]) + " " + " ".join(str(b[1]) for b in page[2] if b[0] == "h")
         for page in plan.get("body", [])
     )
+    from .content_recovery import missing_figure_references, sdg_alignment_issue
+
+    contract = plan.get("evidenceContract") if isinstance(plan.get("evidenceContract"), dict) else {}
+    academic = contract.get("academicVersion") == 15 or isinstance(plan.get("academicPlan"), dict)
+    figure_gap = missing_figure_references(plan) if academic else []
+    if figure_gap and inventory:
+        section = next(
+            (
+                item for item in inventory.values()
+                if any(isinstance(value, dict) and "caption" in value for value in item["blocks"].values())
+            ),
+            list(inventory.values())[0],
+        )
+        findings.append(_finding(
+            section, next(iter(section["blocks"])), "figure reference", "major",
+            "The prose must refer to each figure by number, for example Figure 1.",
+            "Figure " + ", ".join(str(n) for n in figure_gap),
+        ))
+    sdg_issue = sdg_alignment_issue(plan, d) if academic else ""
+    if sdg_issue and inventory:
+        section = next(
+            (item for item in inventory.values() if re.search(r"sustainable development", item["section"], re.I)),
+            None,
+        )
+        if section:
+            findings.append(_finding(
+                section, next(iter(section["blocks"])), "heading mismatch", "major",
+                sdg_issue, section["section"],
+            ))
     if kind in ("seminar", "caseStudy", "mini") and not re.search(r"conclusion", headings, re.I):
         if inventory:
             section = list(inventory.values())[-1]
@@ -3945,6 +3981,12 @@ def repair_local_defects(plan, findings, protected, kind):
     changed = False
     for finding in findings:
         block = str(finding.get("block") or "")
+        if str(finding.get("category") or "").casefold() == "figure reference":
+            from .content_recovery import ensure_figure_references
+
+            if ensure_figure_references(plan):
+                changed = True
+            continue
         if not block or block in protected:
             continue
         defect = classify_finding(finding)

@@ -2382,7 +2382,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             k, raw, list(chapters), subject_contract.get("disciplines", []),
         )
         plan_key = "academic-plan-v15:" + digest(
-            (raw, supplied_notes, k, total, research_record, academic_plan.PROMPT)
+            (raw, supplied_notes, k, total, research_record, academic_plan.PROMPT, d.get("sdgs"))
         )
         prewriting = await stage(
             plan_key, academic_plan.create, d, layout, subject_contract, research_record, provider_call,
@@ -2465,6 +2465,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 job = checkpoints.current.get()
                 if job is not None:
                     job.put(plan_key, prewriting)
+        from .content_recovery import selected_sdgs
+
+        prewriting = dict(prewriting, selectedSdgs=selected_sdgs(d))
         if k == "mini" and len(chapters) > 2 and planning_chapters[2] != chapters[2]:
             # Correct plans saved before the example report's chapter title was removed.
             prewriting = copy.deepcopy(prewriting)
@@ -3706,6 +3709,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
     plan["textVersion"] = TEXT_VERSION
     plan["evidenceContract"] = evidence_contract.seal(subject_contract)
     plan["evidenceLedger"] = evidence_contract.build_ledger(plan, d, subject_contract)
+    if d.get("source") == "ai":
+        from .content_recovery import prepare_generated_plan
+
+        prepare_generated_plan(plan, d)
     missing_evidence = [name for name, present in plan["evidenceLedger"]["coverage"].items() if not present]
     if missing_evidence:
         plan.setdefault("qaWarnings", []).append(

@@ -551,6 +551,7 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
         analysisSpec=copy.deepcopy(spec) if result else None,
         analysis=result,
         code=checked_code,
+        selectedSdgs=[],
     )
 
 
@@ -1117,8 +1118,12 @@ def writer_context(plan, research):
             "and state that no data have been collected. Controls reduce confounding; they do not guarantee "
             "that all confounding is eliminated. Justify sampling and preparation, and describe a pilot comparison "
             "when the retrieved evidence does not establish a preparation method. "
-            "For historical topics, analyze the supplied evidence and distinguish contemporary documents from later scholarship."
+            "For historical topics, analyze the supplied evidence and distinguish contemporary documents from later scholarship. "
+            "Refer to each figure in the prose by its number, such as Figure 1. "
+            "Do not define the same subject again after an earlier section has already defined it. "
+            "The sustainable-development section must name each selected SDG and justify the connection to the topic."
         ),
+        selectedSdgs=list(plan.get("selectedSdgs") or []),
         researchQuestion=plan["researchQuestion"],
         objectives=plan["objectives"],
         method=plan["method"],
