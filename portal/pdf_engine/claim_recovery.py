@@ -215,7 +215,8 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
         await _repair_measurements(candidate, exc, call)
         await _verify_quantities(candidate, notes, teaching, sources, reading, call)
         metrics.recovered("assignment.measurement")
-    if recover_generated_performance(candidate, notes):
+    recovered = recover_generated_performance(candidate, notes)
+    if recovered:
         verify_claims(candidate, notes, teaching)
         metrics.recovered("assignment.performance")
     plan.update(candidate)

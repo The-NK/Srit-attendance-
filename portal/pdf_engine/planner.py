@@ -3698,6 +3698,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
     validate_plan_v4_guards(plan, k)
     from portal.pdf_engine.semantic_v9 import validate_semantics
 
+    from .performance_recovery import recover_generated_performance
+
+    if recover_generated_performance(plan, supplied_notes):
+        verify_claims(plan, supplied_notes, teaching)
     verify_claims(plan, supplied_notes, teaching)
     validate_semantics(plan)
     audit(raw, plan)

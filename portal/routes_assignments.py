@@ -1909,7 +1909,11 @@ async def _render_impl(
     progress_cb: Any,
     existing: dict,
 ) -> dict[str, Any]:
+    stage_started = time.monotonic()
+    stage_marks = []
+
     def _emit(stage: str, pct: int) -> None:
+        stage_marks.append((stage, round(time.monotonic() - stage_started, 3)))
         if callable(progress_cb):
             try:
                 progress_cb(stage, pct)
@@ -2086,8 +2090,17 @@ async def _render_impl(
         plan["generatedFor"] = context
         if used_ai:
             from .pdf_engine.content_recovery import ensure_figure_references
+            from .pdf_engine.performance_recovery import recover_generated_performance
 
             ensure_figure_references(plan)
+            # A resumed checkpoint can still hold a plan rejected for a generated claim.
+            # Heal that saved plan before rendering so Resume does not replay it unchanged.
+            try:
+                check_performance(plan)
+            except PerformanceEvidenceError:
+                if recover_generated_performance(plan, d.get("notes", "")):
+                    if job is not None:
+                        job.commit_repair(plan)
         _emit("Step 4/4: Typesetting & auditing Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)
         binaries: dict[str, bytes] = {}
         primary_qa: dict[str, Any] = {"pages": 0, "warnings": [], "fill": {}, "page_metrics": []}
@@ -2099,7 +2112,8 @@ async def _render_impl(
         sparse_attempts: dict[int, int] = {}
         _sparse_pat = re.compile(r"Page (\d+): sparse(?: or imbalanced)? body")
 
-        claim_repair = False
+        claim_repair = 0
+        rejected_claim = ""
         for attempt in range(12):
             try:
                 binaries, primary_qa, qa_by_style, strict_audit = await run_render(
@@ -2146,13 +2160,15 @@ async def _render_impl(
                         if repaired:
                             continue
                 raise
-            except (UnsupportedMeasurement, UnsupportedQuantity, ModelMeasurement, PerformanceEvidenceError):
-                if not used_ai or claim_repair or attempt == 11:
+            except (UnsupportedMeasurement, UnsupportedQuantity, ModelMeasurement, PerformanceEvidenceError) as claim_error:
+                fingerprint = checkpoints.digest((type(claim_error).__name__, plan))
+                if not used_ai or claim_repair >= 2 or attempt == 11 or fingerprint == rejected_claim:
                     raise
-                claim_repair = True
+                claim_repair += 1
+                rejected_claim = fingerprint
                 _emit("Checking measurement sources and revising unsupported claims…", 87)
                 repaired = await _repair_generated_claims(d, plan)
-                if repaired is None or repaired == plan:
+                if repaired is None or checkpoints.digest(repaired) == checkpoints.digest(plan):
                     raise
                 plan = repaired
                 if job is not None:
@@ -2692,6 +2708,10 @@ async def _render_impl(
     primary_scorecard = scorecard_by_style.get(primary_style) or (next(iter(scorecard_by_style.values())) if scorecard_by_style else None)
 
     _emit("Ready", 100)
+    logging.getLogger(__name__).info(
+        "Assignment stage timings seconds=%s",
+        stage_marks,
+    )
     return {
         "ok": True,
         "renderId": render_id,

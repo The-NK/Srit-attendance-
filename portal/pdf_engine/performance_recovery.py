@@ -111,13 +111,74 @@ _DEPENDENT = re.compile(
 _REQUIREMENT = re.compile(
     r"\b(?:must|shall|required|requirement|target|deadline|timeout|budget)\b", re.I,
 )
+_FLOW = (
+    "Define the workload",
+    "Repeat identical inputs",
+    "Record the proposed result",
+)
+_FLOW_CAPTION = "Proposed measurement flow for a quantity that was not independently verified."
+_LIMIT = "A repeated test under the same inputs would be required before that conclusion."
+
+
+def _groups(plan):
+    return [plan.get("abstract", [])] + [blocks for _, _, blocks in plan.get("body", [])]
+
+
+def _chart_quantities(block):
+    if not block or block[0] != "fig" or len(block) < 4 or not isinstance(block[3], dict):
+        return set()
+    data = block[3]
+    unit = str(data.get("unit") or "").strip()
+    found = set()
+    rows = data.get("bars") if block[1] == "bar" else data.get("points") if block[1] == "line" else ()
+    for row in rows or ():
+        if not isinstance(row, (list, tuple)) or len(row) < 2:
+            continue
+        try:
+            found.add((float(row[1]), unit))
+        except (TypeError, ValueError):
+            continue
+        found |= quantities(f"{row[1]} {unit}")
+    return found
+
+
+def _withdraw_dependents(plan, rejected):
+    """Remove charts, captions and conclusions that still assert a withdrawn quantity."""
+    if not rejected:
+        return False
+    changed = False
+    numbers = {value for value, _unit in rejected}
+    for blocks in _groups(plan):
+        for index, block in enumerate(list(blocks)):
+            if not block:
+                continue
+            if block[0] == "fig" and isinstance(block[2], str):
+                caption_hit = bool(quantities(block[2]) & rejected) or any(
+                    str(number).rstrip("0").rstrip(".") in block[2] and _PERF.search(block[2])
+                    for number in numbers
+                )
+                chart_hit = bool(_chart_quantities(block) & rejected) or any(
+                    value in numbers for value, _unit in _chart_quantities(block)
+                )
+                if caption_hit or chart_hit:
+                    blocks[index] = type(block)(("fig", "flow", _FLOW_CAPTION, list(_FLOW)))
+                    changed = True
+            elif block[0] == "table" and len(block) > 3 and isinstance(block[3], str):
+                if quantities(block[3]) & rejected:
+                    blocks[index] = type(block)((*block[:3], "Comparison requiring a proposed test", *block[4:]))
+                    changed = True
+            elif block[0] == "p" and _DEPENDENT.match(str(block[1]).strip()) and (quantities(block[1]) & rejected):
+                blocks[index] = type(block)(("p", _LIMIT, *block[2:]))
+                changed = True
+    return changed
 
 
 def recover_generated_performance(plan, notes, *, strict=True):
     """Finish generated performance recovery after the conservative first pass.
 
-    Mixed generator sentences and dependent conclusions can be rewritten as
-    proposed tests. Cited rows, checked tables and student-supplied values stay.
+    Unsupported generated claims are withdrawn even when a citation, equation or
+    extra figure repeats the same quantity. Student-supplied values stay, and the
+    strict gate still decides whether the repaired plan may be published.
     """
     changed = bool(repair_performance(plan, notes, preflight=True))
     try:
@@ -127,34 +188,31 @@ def recover_generated_performance(plan, notes, *, strict=True):
         unresolved = failure
 
     candidate = copy.deepcopy(plan)
-    groups = [candidate.get("abstract", [])] + [b for _, _, b in candidate["body"]]
+    groups = _groups(candidate)
     supplied = quantities(notes)
     protected = _protected_tables(candidate) if any(key[3] is not None for key in unresolved.locations) else ()
     edits = {}
     recovered = False
+    withdrawn = set()
     for (group, block, item, col), rejected in unresolved.locations.items():
         if rejected & supplied:
             continue
         original = groups[group][block]
         if col is not None:
             rows = original[1]
-            if (
-                (len(original) > 3 and original[3] in protected)
-                or _CIT.search(" ".join(map(str, rows[item])))
-            ):
+            if len(original) > 3 and original[3] in protected:
                 continue
             updated = list(rows)
             row = list(updated[item])
             row[col] = "Test required"
             updated[item] = type(updated[item])(row)
             groups[group][block] = type(original)((original[0], type(rows)(updated), *original[2:]))
+            withdrawn |= set(rejected)
             recovered = True
             continue
 
         parts = edits.setdefault((group, block), performance_parts(original[1]))
         sentence = parts[item * 2]
-        if _CIT.search(sentence) or "=" in sentence:
-            continue
         metrics = [m[0].lower() for m in _PERF.finditer(sentence)]
         if not metrics:
             continue
@@ -163,21 +221,22 @@ def recover_generated_performance(plan, notes, *, strict=True):
         parts[item * 2] = _proposed_method(metrics[0])
         following = item * 2 + 2
         while following < len(parts) and _DEPENDENT.match(parts[following].strip()):
-            parts[following] = ""
-            if following + 1 < len(parts):
-                parts[following + 1] = ""
+            parts[following] = _LIMIT if parts[following].strip() else ""
             following += 2
+        withdrawn |= set(rejected)
         recovered = True
 
     for (group, block), parts in edits.items():
         old = groups[group][block]
-        text = "".join(parts).strip()
+        text = "".join(part for part in parts if part is not None).strip()
         if text:
             groups[group][block] = type(old)(("p", text, *old[2:]))
+    if withdrawn:
+        recovered = _withdraw_dependents(candidate, withdrawn) or recovered
     if recovered:
-        if strict:
-            check_performance(candidate)
         plan.update(candidate)
+        if strict:
+            check_performance(plan)
         return True
     if strict:
         check_performance(plan)
