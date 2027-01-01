@@ -172,6 +172,9 @@ When a finding says a table repeats the verified analysis, replace that table wi
 information. A table replacement may be that paragraph string.
 For a figure, replacement is {"caption":"...","data":...} (or {"caption":"..."} when only the caption is flagged); retain the existing figure type and data schema, and when a finding quotes or flags the caption, revise the caption itself so every factual term matches the cited source passage.
 For code, replacement is a string containing corrected executable code.
+Independently verify the algorithm and the expected result. Correct the actual fault and keep every assertion.
+Do not replace an expected value with the program output unless that output matches the verified calculation.
+Do not loosen a comparison or add a tolerance. Update dependent tables, equations and explanations that repeat a corrected result.
 If a dependent summary is affected, update it so it agrees with the corrected analysis.
 If previousRepairRejected is present, automatic validation rejected the previous repair for that reason; make a
 different correction that satisfies it (for example, state an undocumented formula in a paragraph instead of a
@@ -1334,6 +1337,16 @@ def deterministic(plan, d, sources, analysis):
                         section, key, "code", "major",
                         "The code example failed its assertion.", text[:300],
                     ))
+                else:
+                    from .assertion_repair import agreement_issue
+
+                    issue = agreement_issue(str(block[1]), analysis)
+                    if issue:
+                        findings.append(_finding(
+                            section, key, "code", "major",
+                            "The code example does not match the independently verified calculation.",
+                            issue[:300],
+                        ))
                 continue
             for issue in claim_issues(text, all_evidence, numeric_ranges=True):
                 findings.append(_finding(
@@ -3980,11 +3993,44 @@ def _sentence_seen_earlier(plan, block, sentence):
     return False
 
 
+def _replace_report_dependents(plan, replacements, protected):
+    """Update unprotected explanations that repeat a corrected code result."""
+    from .assertion_repair import replace_dependents
+
+    for group_index, group in enumerate([plan.get("abstract", [])] + [page[2] for page in plan.get("body", [])]):
+        for index, block in enumerate(group):
+            key = f"{group_index}.{index}"
+            if key in protected or not block or block[0] not in ("p", "eq", "table"):
+                continue
+            updated = replace_dependents(block[1], replacements)
+            if updated != block[1]:
+                group[index] = (block[0], updated, *block[2:])
+
+
 def repair_local_defects(plan, findings, protected, kind):
     """Apply smallest local repairs that do not invent academic content."""
     changed = False
     for finding in findings:
         block = str(finding.get("block") or "")
+        if str(finding.get("category") or "").casefold() == "code" and block:
+            from .assertion_repair import dependent_replacements, repair_source
+            from .code_evidence import check_code
+
+            try:
+                group, index = _locate(plan, block)
+            except ValueError:
+                continue
+            current = group[index]
+            if current and current[0] == "code":
+                analysis = (plan.get("academicPlan") or {}).get("analysis")
+                repaired = repair_source(str(current[1]), analysis)
+                if repaired and check_code(repaired).get("status") == "executed":
+                    replacements = dependent_replacements(str(current[1]), repaired)
+                    group[index] = (current[0], repaired, *current[2:])
+                    if replacements:
+                        _replace_report_dependents(plan, replacements, protected)
+                    changed = True
+            continue
         if str(finding.get("category") or "").casefold() == "figure reference":
             from .content_recovery import ensure_figure_references
 
@@ -4808,6 +4854,16 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             for key, value in changes.items():
                 group, index = _locate(candidate, key)
                 try:
+                    if group[index][0] == "code":
+                        from .assertion_repair import repair_guard
+
+                        guard = repair_guard(
+                            str(group[index][1]),
+                            value if isinstance(value, str) else "",
+                            analysis,
+                        )
+                        if guard:
+                            raise ValueError(guard)
                     replacement = _replace(group[index], value, d["kind"], abstract=key.startswith("0."))
                 except ValueError as exc:
                     # Keep every valid block repair; the invalid block is reviewed again.

@@ -155,8 +155,13 @@ def code_parameter_issue(source, analysis):
 
 def code_issue(source, analysis):
     from .code_evidence import demonstration_issue
+    from . import assertion_repair
 
-    return code_size_issue(source) or demonstration_issue(source) or code_parameter_issue(source, analysis)
+    issue = code_size_issue(source) or demonstration_issue(source) or code_parameter_issue(source, analysis)
+    if issue:
+        extra = assertion_repair.diagnosis(source, analysis)
+        return issue + (" " + extra if extra else "")
+    return assertion_repair.agreement_issue(source, analysis)
 
 
 class RecoverableAcademicError(ValueError):
@@ -186,6 +191,9 @@ def code_repair_prompt(issue):
         "Aim for 8 to 12 lines under 60 columns. Omit comments, blank lines and markdown. "
         "Keep the algorithm, the verified inputs and an assertion. " + SANDBOX_RULES + " "
         "Call every function on a small input and assert the expected result. "
+        "Independently verify the algorithm and the expected result against the supplied analysis. "
+        "Correct the actual fault, keep every assertion, and do not loosen a comparison. "
+        "Do not replace an expected value with the program output unless that output matches the verified calculation. "
         "The implementation must agree with the supplied analysis. Correct this problem: " + issue
     )
 
@@ -510,12 +518,45 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
 
     code = None if outline_only else answer.get("code")
     checked_code = None
+    code_replacements = []
     if code and "software" in disciplines and primary != "interpretive":
         if not isinstance(code, dict) or not isinstance(code.get("source"), str):
             raise CodeIssue("Provide executable code as an object with a source field.")
         source = fit_generated_code(code["source"])
         if code_size_issue(source):
             raise CodeIssue(code_size_issue(source))
+        from . import assertion_repair
+
+        execution = check_code(source)
+        pending_issue = ""
+        if execution["status"] != "executed":
+            pending_issue = execution.get("detail") or ""
+        elif assertion_repair.agreement_issue(source, result):
+            pending_issue = assertion_repair.agreement_issue(source, result)
+        if pending_issue:
+            repaired = assertion_repair.repair_source(source, result)
+            candidate = fit_generated_code(repaired) if repaired else ""
+            if (
+                candidate and not code_size_issue(candidate)
+                and check_code(candidate)["status"] == "executed"
+                and not code_issue(candidate, result)
+            ):
+                code_replacements = assertion_repair.dependent_replacements(source, candidate)
+                source = candidate
+                execution = check_code(source)
+            else:
+                from .code_evidence import diagnostic
+
+                detail = pending_issue or diagnostic(source)
+                extra = assertion_repair.diagnosis(source, result)
+                prefix = (
+                    "The code example does not match the independently verified calculation: "
+                    if check_code(source)["status"] == "executed"
+                    else "The code example could not be executed by the restricted interpreter: "
+                )
+                raise CodeIssue(
+                    prefix + detail + (" " + extra if extra and extra not in detail else "") + " " + SANDBOX_RULES
+                )
         execution = check_code(source)
         if execution["status"] != "executed":
             from .code_evidence import diagnostic
@@ -539,6 +580,14 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
         _short(x, 400) for x in (answer.get("limitations") or [])
         if isinstance(x, str) and x.strip()
     ][:6]
+    if code_replacements:
+        from . import assertion_repair
+
+        planned = assertion_repair.replace_dependents(planned, code_replacements)
+        question = assertion_repair.replace_dependents(question, code_replacements)
+        objectives = assertion_repair.replace_dependents(objectives, code_replacements)
+        method = assertion_repair.replace_dependents(method, code_replacements)
+        limitations = assertion_repair.replace_dependents(limitations, code_replacements)
     return dict(
         version=15,
         researchQuestion=question,
@@ -850,6 +899,17 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
                 # The analysis already passed validation; a combined repair would rewrite it as well.
                 previous = retained.get("code")
                 source = str(previous.get("source") or "") if isinstance(previous, dict) else ""
+                from . import assertion_repair
+
+                repaired = assertion_repair.reconcile_answer(retained)
+                if repaired is not retained and repaired.get("code") != retained.get("code"):
+                    retained = repaired
+                    answer = retained
+                    checked = validate(answer, sections, research["entries"], d["input"], disciplines, notes)
+                    checked["selectedSdgs"] = selected_sdgs(d)
+                    if job is not None and job.get(key) is not None:
+                        job.put(key, None)
+                    return checked
                 repair = await call(code_repair_prompt(error), dict(
                     topic=d["input"], notes=notes, previousCode=previous,
                     verifiedAnalysis=retained.get("analysis"), limits=_code_limits(source),
@@ -857,7 +917,12 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
                 code = repair.get("code") if isinstance(repair, dict) else None
                 if not isinstance(code, dict):
                     raise CodeIssue("Return a code object with a source field.")
+                candidate = str(code.get("source") or "")
+                guard = assertion_repair.repair_guard(source, candidate, retained.get("analysis"))
+                if guard:
+                    raise CodeIssue(guard)
                 retained["code"] = code
+                retained = assertion_repair.reconcile_answer(retained)
                 answer = retained
             elif retained is not None:
                 # Preserve validated objectives and request only the missing technical demonstration.
@@ -951,6 +1016,22 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
             if code_only and retained is not None and job is not None:
                 job.put(key, {"answer": retained})
     if code_only and not timed_out:
+        primary = disciplines[0] if disciplines else "interpretive"
+        if primary != "software" and retained is not None:
+            from . import assertion_repair
+
+            simpler = assertion_repair.simpler_example(retained.get("analysis"))
+            fallback = copy.deepcopy(retained)
+            fallback["code"] = {"language": "Python", "source": simpler} if simpler else None
+            try:
+                checked = validate(fallback, sections, research["entries"], d["input"], disciplines, notes)
+            except (ValueError, TypeError, KeyError, ArithmeticError):
+                checked = None
+            if checked is not None:
+                checked["selectedSdgs"] = selected_sdgs(d)
+                if job is not None and job.get(key) is not None:
+                    job.put(key, None)
+                return checked
         raise _code_failure()
     if timed_out:
         raise RecoverableAcademicError("The planning service timed out.")
@@ -1082,7 +1163,11 @@ def stale_analysis_issue(plan, contract):
 
 async def repair_saved_code(plan, d, call, issue):
     """Replace only a saved code example that does not demonstrate its behavior."""
+    from . import assertion_repair
+
     previous = plan.get("code")
+    analysis = plan.get("analysis") or plan.get("analysisSpec")
+    original = str(previous.get("source") or "") if isinstance(previous, dict) else ""
     for attempt in range(3):
         if attempt:
             source = str(previous.get("source") or "") if isinstance(previous, dict) else ""
@@ -1095,19 +1180,52 @@ async def repair_saved_code(plan, d, call, issue):
                 ),
             )
             previous = answer.get("code") if isinstance(answer, dict) else None
+            candidate = str(previous.get("source") or "") if isinstance(previous, dict) else ""
+            guard = assertion_repair.repair_guard(original or source, candidate, analysis)
+            if guard:
+                issue = guard
+                continue
         if not isinstance(previous, dict) or not isinstance(previous.get("source"), str):
             issue = "Return a code object with a source field."
             continue
         source = fit_generated_code(previous["source"])
+        repaired = assertion_repair.repair_source(source, analysis)
+        if repaired:
+            source = fit_generated_code(repaired)
         issue = code_issue(source, plan.get("analysis"))
         if not issue:
             execution = check_code(source)
+            if execution["status"] != "executed":
+                issue = execution.get("detail") or "The repaired example did not execute."
+                continue
             result = copy.deepcopy(plan)
+            replacements = assertion_repair.dependent_replacements(original or previous["source"], source)
+            if replacements:
+                kept_analysis = result.get("analysis")
+                kept_spec = result.get("analysisSpec")
+                result = assertion_repair.replace_dependents(result, replacements)
+                result["analysis"] = kept_analysis
+                if "analysisSpec" in plan:
+                    result["analysisSpec"] = kept_spec
             result["code"] = dict(
                 source=source, language=execution["language"],
                 output=execution.get("output", []), status="executed",
             )
             return result
+    disciplines = list(plan.get("disciplines") or [])
+    if disciplines and disciplines[0] != "software":
+        simpler = assertion_repair.simpler_example(analysis)
+        if simpler and not code_issue(simpler, plan.get("analysis")):
+            execution = check_code(simpler)
+            result = copy.deepcopy(plan)
+            result["code"] = dict(
+                source=simpler, language=execution["language"],
+                output=execution.get("output", []), status="executed",
+            )
+            return result
+        result = copy.deepcopy(plan)
+        result["code"] = None
+        return result
     raise _code_failure()
 
 

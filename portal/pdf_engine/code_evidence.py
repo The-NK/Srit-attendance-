@@ -156,13 +156,15 @@ def _math_members():
 
 
 class Interpreter:
-    def __init__(self):
+    def __init__(self, record_assertions=False):
         self.steps = 0
         self.allocated = 0
         self.depth = 0
         self.output = []
         self.called_functions = set()
         self.assertions = 0
+        self.record_assertions = record_assertions
+        self.assertion_records = []
         self.deadline = time.monotonic() + 0.5
         self.builtins = {
             "len": len, "sum": sum, "min": min, "max": max, "abs": abs,
@@ -429,12 +431,29 @@ class Interpreter:
             elif isinstance(node, (ast.Import, ast.ImportFrom)):
                 self.bind_import(node, env)
             elif isinstance(node, ast.Assert):
+                if self.record_assertions:
+                    self.assertion_records.append(self._record_assertion(node.test, env))
+                    if self.assertion_records[-1]["passed"] and not isinstance(node.test, ast.Constant):
+                        self.assertions += 1
+                    continue
                 if not self.expr(node.test, env):
                     raise AssertionError(self.assertion_detail(node.test, env))
                 if not isinstance(node.test, ast.Constant):
                     self.assertions += 1
             else:
                 raise UnsupportedCode("Unsupported code statement.")
+
+    def _record_assertion(self, test, env):
+        record = {"passed": False, "left": None, "right": None, "op": ""}
+        try:
+            record["passed"] = bool(self.expr(test, env))
+            if isinstance(test, ast.Compare) and len(test.ops) == 1 and len(test.comparators) == 1:
+                record["left"] = self.expr(test.left, env)
+                record["right"] = self.expr(test.comparators[0], env)
+                record["op"] = type(test.ops[0]).__name__
+        except Exception:
+            record["passed"] = False
+        return record
 
     def assertion_detail(self, test, env):
         """Describe a failed check with the values the program actually produced."""
@@ -797,6 +816,16 @@ def _check(code):
 
 def check_code(code):
     return json.loads(_check(str(code)))
+
+
+def assertion_records(code):
+    """Re-run the sample and record each comparison assertion, including failed checks."""
+    interpreter = Interpreter(record_assertions=True)
+    try:
+        interpreter.run(str(code))
+    except Exception:
+        return interpreter.assertion_records
+    return interpreter.assertion_records
 
 
 def demonstration_issue(code):
