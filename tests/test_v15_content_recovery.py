@@ -126,6 +126,77 @@ def test_unverified_sensitivity_claim_and_heading_are_removed():
     assert "execution latency" in text
 
 
+def test_empty_paragraph_is_withdrawn_when_the_section_keeps_other_prose():
+    empty = "Artificial intelligence agents represent one of the many advancements that have occurred in this domain."
+    kept = (
+        "Chain-of-thought reasoning asks the agent to write intermediate steps before it chooses an action. "
+        "The written steps make a failed plan easier to inspect and revise."
+    )
+    plan = _plan(("h", "2.4 Reasoning methods"), ("p", kept), ("p", empty))
+    finding = dict(
+        block="1.2", category="incoherent paragraph", severity="major",
+        message="This sentence is completely empty and adds no substantive information. Remove it.",
+        evidence=empty,
+    )
+    assert independent_review._removable(finding)
+    assert independent_review._removable(dict(
+        finding,
+        message="This paragraph consists of generic philosophical commentary about technology without providing substantive technical information.",
+    ))
+    assert not independent_review._removable(dict(finding, message="No aim is stated."))
+    changed, gone = independent_review.clear_removable_defects(plan, [finding], {}, set())
+    assert changed and empty in gone
+    texts = [block[1] for block in plan["body"][0][2] if block[0] == "p"]
+    assert texts == [kept]
+
+    repeated = (
+        "Large language models function as reasoners of agent-based systems. "
+        "The architecture and uses of the agent are analyzed in the same passage."
+    )
+    rest = (
+        "This functional role decides how the agent turns an observation into the next action. "
+        "The same loop then records the result before the following planning step."
+    )
+    plan = _plan(("h", "3.4 Feedback loops"), ("p", repeated + " " + rest))
+    finding = dict(
+        block="1.1", category="repetition", severity="major",
+        message="This largely restates an earlier section. Remove or rewrite.",
+        evidence=repeated,
+    )
+    changed, gone = independent_review.clear_removable_defects(plan, [finding], {}, set())
+    assert changed and repeated.split(". ")[0] in " ".join(gone)
+    assert plan["body"][0][2][1][1] == rest
+
+
+def test_local_figure_repair_leaves_an_unrelated_empty_paragraph_open():
+    empty = "Artificial intelligence agents represent one of the many advancements that have occurred in this domain."
+    kept = (
+        "Chain-of-thought reasoning asks the agent to write intermediate steps before it chooses an action. "
+        "The written steps make a failed plan easier to inspect and revise."
+    )
+    plan = _plan(
+        ("h", "2.4 Reasoning methods"),
+        ("p", kept),
+        ("p", empty),
+        ("fig", "flow", "Reasoning steps used before an action.", ["Observe", "Reason", "Act"]),
+    )
+    data = {"kind": "mini", "input": "AI Agents", "notes": ""}
+    found = independent_review.deterministic(plan, data, {}, None)
+    assert any(item["category"] == "figure reference" for item in found)
+    assert independent_review.repair_local_defects(plan, found, set(), "mini")
+    assert "Figure 1" in content_recovery.paragraph_text(plan)
+    leftover = independent_review._remaining_after_local_repair(
+        plan,
+        found + [dict(
+            block="1.2", category="incoherent paragraph", severity="major",
+            message="This sentence is completely empty. Remove it.", evidence=empty,
+        )],
+        data, {}, None,
+    )
+    assert any(item["category"] == "incoherent paragraph" for item in leftover)
+    assert not any(item["category"] == "figure reference" for item in leftover)
+
+
 def test_academic_review_flags_missing_figure_and_sdg_names():
     plan = _plan(
         ("h", "1.5 Sustainable development goals addressed"),

@@ -4100,17 +4100,140 @@ def repair_local_defects(plan, findings, protected, kind):
 def _removable(finding):
     """Whether deleting the flagged sentence resolves the finding."""
     category = str(finding.get("category") or "").casefold()
-    if "experimental protocol" in str(finding.get("message")):
+    message = str(finding.get("message") or "")
+    if "experimental protocol" in message:
         return False
     if category in _REMOVABLE:
         return True
+    if category == "incoherent paragraph":
+        return bool(re.search(
+            r"\b(?:remove|empty|vague|filler|generic|philosophical|no substantive|"
+            r"carrying no specific|without providing substantive)\b",
+            message,
+            re.I,
+        ))
     if category in ("academic content", "content", "coherence", "consistency"):
-        message = str(finding.get("message") or "")
         return bool(_UNSUPPORTED_REVIEW.search(message) or re.search(
             r"\brepeat|\brepetit|\bredundan|\brestat|\birrelevant|\bunrelated|\bnot support", message, re.I))
     return bool(re.search(r"citation|unsupported|incorrect|inaccura|overstat|overgenerali|repeat|repetit|redundan|"
                           r"factual|misattribut|misrepresent|filler|irrelevant|unrelated", category)) and not re.search(
         r"missing", category)
+
+
+def _section_keeps_prose(plan, block):
+    """True when the heading that owns this block still has another substantial paragraph."""
+    try:
+        group_index, block_index = map(int, str(block).split("."))
+    except (TypeError, ValueError):
+        return False
+    groups = [plan.get("abstract", [])] + [page[2] for page in plan.get("body", [])]
+    if not 0 <= group_index < len(groups):
+        return False
+    group = groups[group_index]
+    start = 0
+    for index in range(block_index, -1, -1):
+        if group[index] and group[index][0] == "h":
+            start = index
+            break
+    end = len(group)
+    for index in range(block_index + 1, len(group)):
+        if group[index] and group[index][0] == "h":
+            end = index
+            break
+    kept = 0
+    for index in range(start, end):
+        if index == block_index:
+            continue
+        item = group[index]
+        if item and item[0] == "p" and len(str(item[1]).split()) >= 12:
+            kept += 1
+    return kept > 0
+
+
+def clear_removable_defects(plan, findings, sources, protected):
+    """Withdraw sentences the reviewer already rejected, and drop a paragraph that is only that defect."""
+    by_block = {}
+    for finding in findings:
+        block = str(finding.get("block") or "")
+        if block and block not in protected and _removable(finding):
+            by_block.setdefault(block, []).append(finding)
+    changed = False
+    withdrawn = []
+    for block in sorted(by_block, key=lambda key: tuple(map(int, key.split("."))), reverse=True):
+        try:
+            group, index = _locate(plan, block)
+        except ValueError:
+            continue
+        current = group[index]
+        if not current or current[0] != "p":
+            continue
+        text = str(current[1])
+        left, gone = withdraw_unrepaired(text, by_block[block], sources)
+        if gone and len(left.split()) >= 12:
+            group[index] = ("p", left, *current[2:])
+            withdrawn.extend(gone)
+            changed = True
+            continue
+        flagged = _norm(text)
+        covered = any(_norm(finding.get("evidence")) == flagged for finding in by_block[block])
+        if not covered and gone and len(left.split()) < 12:
+            covered = True
+        if covered and _section_keeps_prose(plan, block):
+            del group[index]
+            withdrawn.append(text)
+            changed = True
+    if changed:
+        from .content_recovery import ensure_figure_references
+
+        ensure_figure_references(plan)
+    return changed, withdrawn
+
+
+def _remaining_after_local_repair(plan, findings, d, sources, analysis):
+    """Findings that a local repair left in the plan."""
+    fresh = deterministic(plan, d, sources, analysis)
+    local_kinds = {
+        "code", "figure reference", "SDG alignment", "heading mismatch", "unsupported calculation",
+    }
+    remaining = []
+    for finding in findings:
+        category = str(finding.get("category") or "")
+        message = str(finding.get("message") or "")
+        if category in local_kinds or "promises a sensitivity study" in message:
+            if any(
+                item.get("category") == finding.get("category")
+                and (
+                    category != "heading mismatch"
+                    or item.get("block") == finding.get("block")
+                    or item.get("evidence") == finding.get("evidence")
+                )
+                for item in fresh
+            ):
+                remaining.append(finding)
+            continue
+        evidence = str(finding.get("evidence") or "").strip()
+        try:
+            group, index = _locate(plan, finding.get("block"))
+            text = _text(group[index])
+        except ValueError:
+            continue
+        if not evidence or _norm(evidence) in _norm(text):
+            remaining.append(finding)
+    return remaining
+
+
+def _flagged_sentences(text, finding):
+    """Sentences of a paragraph that a finding's evidence covers."""
+    sentence = _flagged_sentence(text, finding)
+    if sentence:
+        return [sentence]
+    proof = _norm(finding.get("evidence"))
+    if len(proof) < 12:
+        return []
+    return [
+        item for item in paragraph_repair.sentences(text)
+        if len(_norm(item)) >= 12 and _norm(item) in proof
+    ]
 
 
 def withdraw_unrepaired(text, findings, sources):
@@ -4120,14 +4243,14 @@ def withdraw_unrepaired(text, findings, sources):
     for finding in findings:
         if not _removable(finding):
             continue
-        sentence = _flagged_sentence(text, finding)
-        if not sentence:
+        flagged = _flagged_sentences(text, finding)
+        if not flagged:
             continue
-        kept = [s for s in sentences(text) if s != sentence]
+        kept = [s for s in sentences(text) if s not in flagged]
         if len(" ".join(kept).split()) < 12:
             continue
         text = " ".join(kept)
-        removed.append(sentence)
+        removed.extend(flagged)
     for sentence in sentences(text):
         if len(sentence.split()) >= 9 and (
             _source_issue(sentence, sources) or uncorroborated_preprint_figure(sentence, sources)
@@ -4640,6 +4763,16 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
     examined = dict(saved_examined) if isinstance(saved_examined, dict) and saved_examined else None
 
     for attempt in range(max_repairs + 1):
+        if attempt == max_repairs and history:
+            prior = _blocking(history[-1].get("findings") or [])
+            cleared, gone = clear_removable_defects(working, prior, sources, protected)
+            if cleared:
+                history[-1]["withdrawnStatements"] = list(history[-1].get("withdrawnStatements") or []) + gone
+                removed.extend(gone)
+                working = validate_content(working, d)
+                protected = protected_blocks(working, analysis)
+                if grounded:
+                    working = await fit(working, last=True)
         local = deterministic(working, d, sources, analysis)
         # Apply the same severity and retraction rules to reviews saved before these checks were added.
         for reviewed in reviews.values():
@@ -4740,7 +4873,9 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             try:
                 working = validate_content(local_candidate, d)
                 protected = protected_blocks(working, analysis)
-                continue
+                blocking = _remaining_after_local_repair(working, blocking, d, sources, analysis)
+                if not blocking:
+                    continue
             except ValueError as exc:
                 history[-1]["repairError"] = str(exc)[:700]
 
