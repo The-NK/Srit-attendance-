@@ -95,6 +95,37 @@ def test_sdg_section_must_name_the_selected_goal():
     assert content_recovery.sdg_alignment_issue(plan, {"sdgs": "9"}) == ""
 
 
+def test_generated_sdg_section_names_the_selected_goal():
+    plan = _plan(
+        ("h", "1.5 Sustainable development goals addressed"),
+        ("p", "Fault-tolerant multi-agent software needs isolated execution and automated recovery."),
+    )
+    assert content_recovery.ensure_sdg_alignment(plan, {"sdgs": ["9"], "input": "AI Agents"})
+    text = plan["body"][0][2][1][1]
+    assert "SDG 9, Industry, Innovation and Infrastructure," in text
+    assert "AI Agents" in text
+    assert content_recovery.sdg_alignment_issue(plan, {"sdgs": ["9"]}) == ""
+
+
+def test_unverified_sensitivity_claim_and_heading_are_removed():
+    plan = _plan(
+        ("h", "4.3 Performance Metrics and Sensitivity"),
+        ("p", (
+            "Quantitative evaluations measure execution latency and task completion. "
+            "Qualitative assessments evaluate tool use and reasoning coherence. "
+            "Sensitivity analysis demonstrates that minor prompt changes shift task success. "
+            "These measures help developers judge whether an agent stays within its stated limits."
+        )),
+    )
+    plan["body"][0] = ("Operation and Analysis", "Chapter 4", plan["body"][0][2])
+    assert content_recovery.drop_unverified_sensitivity(plan)
+    heading = plan["body"][0][2][0][1]
+    text = plan["body"][0][2][1][1]
+    assert "Sensitivity" not in heading and "Performance Metrics" in heading
+    assert "Sensitivity analysis demonstrates" not in text
+    assert "execution latency" in text
+
+
 def test_academic_review_flags_missing_figure_and_sdg_names():
     plan = _plan(
         ("h", "1.5 Sustainable development goals addressed"),

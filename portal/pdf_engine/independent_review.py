@@ -1844,8 +1844,13 @@ def deterministic(plan, d, sources, analysis):
             value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
             for value in section["blocks"].values()
         )
+        academic_heading = isinstance(plan.get("academicPlan"), dict) or (
+            isinstance(plan.get("evidenceContract"), dict)
+            and plan["evidenceContract"].get("academicVersion") == 15
+        )
+        chain_analysis = isinstance(analysis, dict) and analysis.get("type") == "chain"
         if (
-            isinstance(analysis, dict) and analysis.get("type") == "chain"
+            (chain_analysis or academic_heading)
             and re.search(r"\b(?:sensitivity|parametric)\b", heading_text, re.I)
             and not re.search(r"limit|scope", heading_text, re.I)
             and not analysis_chain.has_sensitivity(analysis)
@@ -4039,6 +4044,27 @@ def repair_local_defects(plan, findings, protected, kind):
             if ensure_figure_references(plan):
                 changed = True
             continue
+        if str(finding.get("category") or "").casefold() == "sdg alignment":
+            from .content_recovery import ensure_sdg_alignment
+
+            numbers = re.findall(r"\bSDG\s+([1-9]|1[0-7])\b", str(finding.get("message") or ""))
+            if ensure_sdg_alignment(plan, {"sdgs": numbers, "input": plan.get("title") or ""}):
+                changed = True
+            continue
+        if str(finding.get("category") or "").casefold() == "unsupported calculation" and "sensitivity" in str(
+            finding.get("message") or ""
+        ).casefold():
+            from .content_recovery import drop_unverified_sensitivity
+
+            if drop_unverified_sensitivity(plan):
+                changed = True
+            continue
+        if "promises a sensitivity study" in str(finding.get("message") or ""):
+            from .content_recovery import drop_unverified_sensitivity
+
+            if drop_unverified_sensitivity(plan):
+                changed = True
+            continue
         if not block or block in protected:
             continue
         defect = classify_finding(finding)
@@ -4817,7 +4843,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     if len(gone) >= len({_flagged_sentence(text, f) for f in rows}):
                         if coherent and _leaves_gap(text, left):
                             continue  # Deleting alone would break this paragraph; rewrite it whole.
-                        settled[key] = text
+                        settled[key] = left
         rewritten = {}
         if coherent:
             prev_err = str(repair_payload.get("previousRepairRejected") or "")

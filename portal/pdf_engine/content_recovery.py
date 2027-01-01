@@ -20,6 +20,31 @@ _SDG_TITLES = (
     "reduced inequalities", "sustainable cities", "responsible consumption", "climate action",
     "life below water", "life on land", "peace justice", "partnerships for the goals",
 )
+_SDG_NAMES = (
+    "No Poverty",
+    "Zero Hunger",
+    "Good Health and Well-being",
+    "Quality Education",
+    "Gender Equality",
+    "Clean Water and Sanitation",
+    "Affordable and Clean Energy",
+    "Decent Work and Economic Growth",
+    "Industry, Innovation and Infrastructure",
+    "Reduced Inequalities",
+    "Sustainable Cities and Communities",
+    "Responsible Consumption and Production",
+    "Climate Action",
+    "Life Below Water",
+    "Life on Land",
+    "Peace, Justice and Strong Institutions",
+    "Partnerships for the Goals",
+)
+_SENSITIVITY_HEADING = re.compile(r"\b(?:sensitivity|parametric)\b", re.I)
+_SENSITIVITY_CLAIM = re.compile(
+    r"\b(?:sensitivity|parametric)\s+(?:analys[ie]s|study|studies|calculations?|results?|evaluations?|assessments?)\s+"
+    r"(?:indicate[sd]?|show(?:s|ed|n)?|demonstrate[sd]?|reveal(?:s|ed)?|confirm(?:s|ed)?|establish(?:es|ed)?|suggest(?:s|ed)?)\b",
+    re.I,
+)
 
 
 def selected_sdgs(data):
@@ -229,9 +254,126 @@ def _sdg_text_issue(text, selected, heading):
     )
 
 
+def _topic(plan, data):
+    if isinstance(data, dict):
+        topic = str(data.get("input") or data.get("topicInput") or "").strip()
+        if topic:
+            return topic
+    return str(plan.get("title") or "this topic").strip() or "this topic"
+
+
+def ensure_sdg_alignment(plan, data=None):
+    """Name each selected SDG in the SDG section and state why it belongs to this topic."""
+    selected = selected_sdgs(data if data is not None else {})
+    if not selected or not sdg_alignment_issue(plan, {"sdgs": selected}):
+        return False
+    topic = _topic(plan, data)
+    changed = False
+    for page in plan.get("body") or []:
+        blocks = page[2] if isinstance(page, (list, tuple)) and len(page) > 2 else []
+        heading = ""
+        paragraph = None
+        for index, block in enumerate(blocks):
+            if block and block[0] == "h":
+                if heading and _SDG_HEADING.search(heading) and paragraph is not None:
+                    changed = _name_missing_sdgs(blocks, paragraph, selected, topic) or changed
+                heading = str(block[1])
+                paragraph = None
+                continue
+            if block and block[0] == "p" and heading and _SDG_HEADING.search(heading):
+                paragraph = index
+        if heading and _SDG_HEADING.search(heading) and paragraph is not None:
+            changed = _name_missing_sdgs(blocks, paragraph, selected, topic) or changed
+    return changed
+
+
+def _name_missing_sdgs(blocks, index, selected, topic):
+    text = str(blocks[index][1])
+    missing = [
+        number for number in selected
+        if not re.search(rf"\b(?:sdg|goal|sustainable development goal)\s*{number}\b", text, re.I)
+    ]
+    if not missing:
+        return False
+    named = []
+    for number in missing:
+        title = _SDG_NAMES[int(number) - 1]
+        named.append(f"SDG {number}, {title}")
+    goals = named[0] if len(named) == 1 else ", ".join(named[:-1]) + " and " + named[-1]
+    if missing == ["9"]:
+        sentence = (
+            f"This report addresses {goals}, because {topic} depends on the technical infrastructure "
+            "and innovation capacity that this goal covers."
+        )
+    elif len(missing) == 1:
+        sentence = (
+            f"This report addresses {goals} because that goal covers conditions that shape {topic}."
+        )
+    else:
+        sentence = (
+            f"This report addresses {goals} because those goals cover conditions that shape {topic}."
+        )
+    blocks[index] = ("p", text.rstrip() + " " + sentence, *blocks[index][2:])
+    return True
+
+
+def _sensitivity_heading(text):
+    cleaned = re.sub(
+        r"\s*(?:,|and|&)\s*(?:sensitivity|parametric)(?:\s+(?:analysis|study|studies|metrics))?",
+        "",
+        str(text or ""),
+        flags=re.I,
+    )
+    cleaned = re.sub(r"\b(?:sensitivity|parametric)\s+(?:analysis|study|studies)\b", "", cleaned, flags=re.I)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip(" -:,")
+    return cleaned if re.search(r"[A-Za-z]{4,}", cleaned) else "Scope of the Analysis"
+
+
+def drop_unverified_sensitivity(plan):
+    """Remove a sensitivity claim or heading when the verified analysis did not calculate one."""
+    from . import analysis_chain
+
+    academic = plan.get("academicPlan") if isinstance(plan.get("academicPlan"), dict) else {}
+    analysis = academic.get("analysis")
+    if analysis_chain.has_sensitivity(analysis):
+        return False
+    changed = False
+    for page in plan.get("body") or []:
+        blocks = page[2] if isinstance(page, (list, tuple)) and len(page) > 2 else []
+        if isinstance(page, list) and page and _SENSITIVITY_HEADING.search(str(page[0])) and not re.search(
+            r"limit|scope", str(page[0]), re.I
+        ):
+            page[0] = _sensitivity_heading(page[0])
+            changed = True
+        for index, block in enumerate(blocks):
+            if block and block[0] == "h" and _SENSITIVITY_HEADING.search(str(block[1])) and not re.search(
+                r"limit|scope", str(block[1]), re.I
+            ):
+                prefix = re.match(r"^(?:\d+(?:\.\d+)*\.?\s+)?", str(block[1])).group(0)
+                blocks[index] = ("h", prefix + _sensitivity_heading(str(block[1])[len(prefix):]), *block[2:])
+                changed = True
+                continue
+            if not block or block[0] != "p":
+                continue
+            kept = [
+                sentence for sentence in paragraph_repair.sentences(str(block[1]))
+                if not _SENSITIVITY_CLAIM.search(sentence)
+            ]
+            if len(kept) == len(paragraph_repair.sentences(str(block[1]))):
+                continue
+            remaining = " ".join(kept).strip()
+            if len(remaining.split()) < 12:
+                continue
+            blocks[index] = ("p", remaining, *block[2:])
+            changed = True
+    return changed
+
+
 def prepare_generated_plan(plan, data=None):
     """Apply the mechanical content repairs that keep a generated report internally consistent."""
     changed = drop_repeated_definitions(plan)
     changed = drop_exact_repeats(plan) or changed
     changed = ensure_figure_references(plan) or changed
+    changed = ensure_sdg_alignment(plan, data) or changed
+    changed = drop_unverified_sensitivity(plan) or changed
     return changed
