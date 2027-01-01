@@ -76,4 +76,4 @@ Local checks on the code commit before this note:
 
 Human academic review remains advisable. This branch is not merged or deployed.
 
-A later evidence-closure review is recorded in `docs/live-verification-v15/ai-agents-evidence-closure.md`. The six export files were not present in that review workspace, so the hashes above were not rechecked.
+A later recovery is recorded in `docs/live-verification-v15/ai-agents-evidence-closure.md`. The original exports were reopened on the generating VM and rehashed. The checkpoint JSON files were unavailable after successful job completion. The report was not regenerated.

@@ -1,16 +1,20 @@
-# SRIT V15.1 — Evidence closure and safe deployment gate (2027-01-01)
+# SRIT V15.1 — Original artifact recovery and evidence closure (2027-01-01)
 
-**Recommendation: do not merge or deploy.** Owner approval is still required. Merging may trigger Render auto-deploy. This review did not merge, deploy, change Render settings, regenerate the six exports, or restart the 48-case live benchmark.
+**Recommendation: do not merge or deploy.** Owner approval is still required. Merging may trigger Render auto-deploy. This recovery did not merge, deploy, change Render settings, regenerate the six exports, use paid inference, or restart the 48-case live benchmark.
 
-Reviewed code commit: `c776f5f5e07740c446061f511380f981ca47e2b6` on `cursor/srit-v15-1-provenance-recovery-cce8` (PR #6). Rollback target: `origin/main` `943dc2c2ad01f967b88dd0eadca97c2ad318a6bd`. Hosted CI on `c776f5f` passed: reports, Ubuntu tests, and Windows tests. Full record: `docs/live-verification-v15/ai-agents-evidence-closure.md`.
+Generation commit: `943d3d2`. Previous review head: `7acdc83`. Rollback target: `origin/main` `943dc2c2ad01f967b88dd0eadca97c2ad318a6bd`. Full record: `docs/live-verification-v15/ai-agents-evidence-closure.md`.
 
-The six original PDF/DOCX exports and the saved response, summary, job, draft, and checkpoint files are absent from this workspace. They were recorded on the generating VM under `C:\tmp\srit-ai-agents-reliability11\`, and that directory is not present here. Recorded PDF hashes were not rechecked. DOCX hashes were never recorded. Visual inspection of the original pages was not repeated.
+The generating workspace `C:\tmp\srit-ai-agents-reliability11\` was reopened. All six original PDF/DOCX exports, `ai-agents-response.json`, `summary.json`, `job-final.json`, `draft-meta.json`, the source and claim ledgers, the retrieved passages, and the printed bibliography were recovered. PDF hashes match the earlier record. DOCX SHA-256 values are recorded in the evidence-closure note. Checkpoint JSON files are unavailable: the job directory exists and is empty because successful completion unlinks the checkpoint. Those contents were not reconstructed.
 
-The printed bibliography was not recovered. References [1], [2], [4], and [5] are unverified. Of the ten cited claims, only 4.4 is closed, against recovered citation 3: Rasit Dinc and Nurittin Ardic, *Clinical AI agents: a short narrative review*, DOI `10.3389/fdgth.2026.1955838`. The other nine claims stay open. Textbook and university-publication coverage of this report was not confirmed.
+Sanitized bundle, not committed: `/cursor/stores/self/ai-agents-reliability11-evidence/srit-ai-agents-reliability11-evidence.zip` and `/opt/cursor/artifacts/srit-ai-agents-reliability11-evidence.zip`. Zip SHA-256 `e79ab876b1bf66b2d38311dbd62c3c0998279e925945616258f99b08a0695310`.
 
-Recovered page-15 fill is modern 88.34%, classic 83.37%, and original 82.03%. Classic and original are below the 85% investigation line and above the engine gates. The contrast sentence and the code-explanation placement could not be rechecked on the original pages. No engine defect was repaired, and no quality gate was lowered.
+Printed references [1] through [5] match the recovered ledger and the public records. Of the ten cited claims, 1.2, 4.4, 5.1, 6.2, and 6.7 are supported by the retrieved passages. Claims 3.1, 5.2, 6.5, 6.6, and 6.10 are not fully supported. The report cites four journal articles and one book chapter. It cites no textbook and no university publication.
 
-Public production checks: health, home, assignments, and PPT returned 200; notes and assistant routes returned 404; unauthenticated diagnose returned 401. `render.yaml` sets `autoDeploy: true` and does not pin `SRIT_ALLOW_PAID_PROVIDERS`. Set that variable to `0` before any deployment. Live Render branch and environment values were not confirmed.
+Original pages were reopened, and the plan-aware PDF audit was rerun on the three recovered PDFs. Each style returned `ok`. Page-15 fill remains modern 88.34%, classic 83.37%, and original 82.03%, above the engine gates. The contrast sentence on page 12 follows a financial-market sentence and is a coherent transition. The `check_policy` listing on page 10 is followed by Table 2, with no explanatory paragraph. The completed calculation is on page 11. Page 15 repeats the formula without the inputs. No engine defect was repaired, and no quality gate was lowered.
+
+The earlier review recorded public production checks: health, home, assignments, and PPT returned 200; notes and assistant routes returned 404; unauthenticated diagnose returned 401. This recovery did not repeat that production probe. `render.yaml` sets `autoDeploy: true` and does not pin `SRIT_ALLOW_PAID_PROVIDERS`. Set that variable to `0` before any deployment. Live Render branch and environment values were not confirmed.
+
+The printed bibliography covers four journal articles and one book chapter. It does not cover textbooks, university publications, IEEE/ACM papers, official publications, standards, documentation, statistical databases, or primary sources. Those missing categories were recorded and were not filled with invented sources. The original research hierarchy was not reduced.
 
 ---
 
