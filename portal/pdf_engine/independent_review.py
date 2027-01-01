@@ -4107,7 +4107,7 @@ def _removable(finding):
         return True
     if category == "incoherent paragraph":
         return bool(re.search(
-            r"\b(?:remove|empty|vague|filler|generic|philosophical|no substantive|"
+            r"\b(?:remove|empty|vague|filler|generic|philosophical|dangling|no substantive|"
             r"carrying no specific|without providing substantive)\b",
             message,
             re.I,
@@ -4118,6 +4118,49 @@ def _removable(finding):
     return bool(re.search(r"citation|unsupported|incorrect|inaccura|overstat|overgenerali|repeat|repetit|redundan|"
                           r"factual|misattribut|misrepresent|filler|irrelevant|unrelated", category)) and not re.search(
         r"missing", category)
+
+
+_DANGLING = re.compile(r"dangling:\s*'([^']+)'\s+refers", re.I)
+
+
+def _section_heading(plan, block):
+    try:
+        group, index = _locate(plan, block)
+    except ValueError:
+        return ""
+    for cursor in range(index, -1, -1):
+        item = group[cursor]
+        if item and item[0] == "h":
+            return re.sub(r"^\d+(?:\.\d+)*\.?\s*", "", str(item[1])).strip()
+    return ""
+
+
+def _repair_dangling(text, finding, heading=""):
+    """Drop a referring phrase that the review found was never introduced."""
+    match = _DANGLING.search(str(finding.get("message") or ""))
+    if not match:
+        return text
+    phrase = match.group(1).strip()
+    if len(phrase) < 4 or phrase not in text:
+        return text
+    updated = re.sub(
+        r"(?:\s+(?:across|in|for|of|about|within|among|through))?\s+" + re.escape(phrase),
+        "",
+        text,
+        count=1,
+    )
+    updated = re.sub(r"\s+([,.;:])", r"\1", updated)
+    updated = re.sub(r"\s{2,}", " ", updated).strip()
+    if len(updated.split()) >= 12 and updated != text:
+        return updated
+    subject = re.sub(r"[^A-Za-z0-9 ,]+", "", heading).strip(" ,")
+    if not subject:
+        return text
+    replaced = text.replace(phrase, "the " + subject[0].lower() + subject[1:], 1)
+    replaced = re.sub(r"\s{2,}", " ", replaced).strip()
+    if len(replaced.split()) >= 12 and phrase not in replaced:
+        return replaced
+    return text
 
 
 def _section_keeps_prose(plan, block):
@@ -4168,14 +4211,23 @@ def clear_removable_defects(plan, findings, sources, protected):
         if not current or current[0] != "p":
             continue
         text = str(current[1])
+        for finding in by_block[block]:
+            repaired = _repair_dangling(text, finding, _section_heading(plan, block))
+            if repaired != text:
+                text = repaired
+                group[index] = ("p", text, *current[2:])
+                withdrawn.append(str(finding.get("evidence") or repaired))
+                changed = True
+                current = group[index]
         left, gone = withdraw_unrepaired(text, by_block[block], sources)
         if gone and len(left.split()) >= 12:
             group[index] = ("p", left, *current[2:])
             withdrawn.extend(gone)
             changed = True
-            continue
+            text = left
+        still = any(_flagged_sentences(text, finding) for finding in by_block[block])
         flagged = _norm(text)
-        covered = any(_norm(finding.get("evidence")) == flagged for finding in by_block[block])
+        covered = still or any(_norm(finding.get("evidence")) == flagged for finding in by_block[block])
         if not covered and gone and len(left.split()) < 12:
             covered = True
         if covered and _section_keeps_prose(plan, block):
@@ -4763,16 +4815,6 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
     examined = dict(saved_examined) if isinstance(saved_examined, dict) and saved_examined else None
 
     for attempt in range(max_repairs + 1):
-        if attempt == max_repairs and history:
-            prior = _blocking(history[-1].get("findings") or [])
-            cleared, gone = clear_removable_defects(working, prior, sources, protected)
-            if cleared:
-                history[-1]["withdrawnStatements"] = list(history[-1].get("withdrawnStatements") or []) + gone
-                removed.extend(gone)
-                working = validate_content(working, d)
-                protected = protected_blocks(working, analysis)
-                if grounded:
-                    working = await fit(working, last=True)
         local = deterministic(working, d, sources, analysis)
         # Apply the same severity and retraction rules to reviews saved before these checks were added.
         for reviewed in reviews.values():
@@ -4865,6 +4907,43 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             defectClasses=sorted({classify_finding(f) for f in blocking}),
         ))
         if attempt == max_repairs:
+            cleared, gone = clear_removable_defects(working, blocking, sources, protected)
+            if cleared:
+                history[-1]["withdrawnStatements"] = list(history[-1].get("withdrawnStatements") or []) + gone
+                removed.extend(gone)
+                working = validate_content(working, d)
+                protected = protected_blocks(working, analysis)
+                if grounded:
+                    working = await fit(working, last=True)
+                reviews = await review_sections(working, d, call)
+                local = deterministic(working, d, sources, analysis)
+                technical = await technical_findings(working, d, call, protected, analysis)
+                if entailment.active():
+                    substance = await paragraph_repair.substance_findings(
+                        working, d, call, protected, analysis,
+                    )
+                    technical = technical + substance
+                findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
+                blocking = _blocking(findings)
+                inventory = sections(working, d["kind"])
+                if not blocking and set(reviews) == set(inventory):
+                    result = dict(
+                        status="passed",
+                        version=15,
+                        reviewedSections=len(reviews),
+                        totalSections=len(inventory),
+                        findings=findings,
+                        unresolved=[],
+                        history=history,
+                        sections=reviews,
+                        sources=sources,
+                        contentHash=content_digest(working),
+                        flagged=len(findings),
+                        scope="Independent automated review of content and retrieved evidence; human academic review remains advisable.",
+                    )
+                    working["independentReview"] = copy.deepcopy(result)
+                    return working, result
+                history[-1]["findings"] = copy.deepcopy(findings)
             break
 
         local_candidate = copy.deepcopy(working)

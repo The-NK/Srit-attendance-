@@ -167,6 +167,23 @@ def test_empty_paragraph_is_withdrawn_when_the_section_keeps_other_prose():
     assert changed and repeated.split(". ")[0] in " ".join(gone)
     assert plan["body"][0][2][1][1] == rest
 
+    dangling = (
+        "Rigid verification checks establish necessary constraints that prevent unauthorized "
+        "parameter execution across these sensitive application domains."
+    )
+    plan = _plan(("h", "3.5 Constraints"), ("p", dangling))
+    finding = dict(
+        block="1.1", category="incoherent paragraph", severity="major",
+        message="dangling: 'these sensitive application domains' refers to something not introduced in the preceding text.",
+        evidence=dangling,
+    )
+    changed, _gone = independent_review.clear_removable_defects(plan, [finding], {}, set())
+    repaired = plan["body"][0][2][1][1]
+    assert changed and "these sensitive application domains" not in repaired
+    assert "unauthorized parameter execution" in repaired
+    assert "constraints" in repaired.casefold()
+    assert len(repaired.split()) >= 12
+
 
 def test_local_figure_repair_leaves_an_unrelated_empty_paragraph_open():
     empty = "Artificial intelligence agents represent one of the many advancements that have occurred in this domain."
