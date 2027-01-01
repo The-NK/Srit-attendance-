@@ -79,6 +79,15 @@ def test_dictionary_tool_dispatch_is_verified():
     assert check_code(TOOL_DISPATCH)["status"] == "executed"
 
 
+def test_failed_assertion_reports_the_compared_values():
+    source = "def half(n):\n return n / 2\nassert half(5) == 3"
+    issue = demonstration_issue(source)
+    assert "An assertion in the code sample failed." in issue
+    assert "2.5" in issue
+    assert "3" in issue
+    assert check_code(source)["status"] == "failed"
+
+
 def test_calling_a_non_function_from_a_dictionary_is_rejected():
     source = 'ops = {"n": 3}\nassert ops["n"]() == 3'
     assert "Unsupported call" in demonstration_issue(source)
