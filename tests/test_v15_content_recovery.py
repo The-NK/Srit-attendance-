@@ -4,6 +4,7 @@ import copy
 
 from portal.pdf_engine import content_recovery, independent_review
 from portal.pdf_engine.code_evidence import demonstration_issue
+from portal.pdf_engine.subject_review import restore_example, validate_example
 
 
 FIRST = (
@@ -183,6 +184,52 @@ def test_empty_paragraph_is_withdrawn_when_the_section_keeps_other_prose():
     assert "unauthorized parameter execution" in repaired
     assert "constraints" in repaired.casefold()
     assert len(repaired.split()) >= 12
+
+
+def test_withdrawing_a_repeated_worked_example_restores_the_verified_units():
+    formula = {
+        "expression": "A * T / R",
+        "variables": {
+            "A": {"value": 10, "unit": "1"},
+            "T": {"value": 8, "unit": "1"},
+            "R": {"value": 2, "unit": "1"},
+        },
+        "output": "P",
+        "unit": "1",
+        "assumption": "Calculates an illustrative performance score from capacity, difficulty and coordination.",
+    }
+    kept = (
+        "This mini project employs an illustrative resource allocation model. "
+        "Utilizing the provided illustrative inputs A = 10, T = 8, and R = 2, "
+        "the calculated performance score is P = 10 * 8 / 2 = 40."
+    )
+    repeated = (
+        "Illustrative assumptions only. Inputs A = 10 (dimensionless), T = 8 (dimensionless), "
+        "R = 2 (dimensionless). P = A * T / R = 40."
+    )
+    plan = {
+        "title": "Agent study",
+        "workedFormula": formula,
+        "body": [("Analysis", "", [("h", "4.2 Worked analysis"), ("p", kept), ("p", repeated)])],
+    }
+    finding = dict(
+        block="1.2", category="repetition", severity="major",
+        message="This paragraph repeats the performance formula and calculation without adding new information.",
+        evidence=repeated,
+    )
+    changed, gone = independent_review.clear_removable_defects(plan, [finding], {}, set())
+    assert changed and repeated in " ".join(gone)
+    restored = plan["body"][0][2][1][1]
+    assert "10 (dimensionless)" in restored
+    assert "8 (dimensionless)" in restored
+    assert "2 (dimensionless)" in restored
+    assert "40" in restored
+    assert validate_example(plan)
+    stripped = copy.deepcopy(plan)
+    stripped["body"][0][2][1] = ("p", kept)
+    assert restore_example(stripped)
+    assert "10 (dimensionless)" in stripped["body"][0][2][1][1]
+    assert validate_example(stripped)
 
 
 def test_local_figure_repair_leaves_an_unrelated_empty_paragraph_open():

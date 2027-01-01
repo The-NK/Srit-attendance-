@@ -4236,8 +4236,10 @@ def clear_removable_defects(plan, findings, sources, protected):
             changed = True
     if changed:
         from .content_recovery import ensure_figure_references
+        from .subject_review import restore_example
 
         ensure_figure_references(plan)
+        restore_example(plan)
     return changed, withdrawn
 
 
@@ -4718,6 +4720,9 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             ))
 
     async def fit(candidate, prefer=(), last=False):
+        from .subject_review import restore_example
+
+        restore_example(candidate)
         now = _page_words(candidate)
         needs = {g: baseline[g] - now[g] for g in now if g in baseline and baseline[g] - now[g] > max(12, baseline[g] * 0.06)}
         prefer = set(prefer)
