@@ -1,3 +1,13 @@
+# SRIT V15.1 — Academic reliability certification (2027-01-01)
+
+**Recommendation: do not merge or deploy.** Owner approval is still required. Merging may trigger Render auto-deploy. This certification did not merge, deploy, change Render settings, regenerate the report, use paid inference, or restart the 48-case live benchmark.
+
+The earlier automated review passed five insufficient citations because a model verdict of supported was trusted even when the quoted abstract sentence did not state the added fact. The generator now rejects a cited claim that adds a strength, condition, result, or mechanism absent from the cited passage, for every report type and topic. Offline replay blocked the five original failures. A same-submission fixture detected one failure and replaced it with a supported paraphrase.
+
+The saved report was corrected again and re-exported in all three styles with zero language-model calls. Each PDF is 17 pages. Final hashes and the source-category record are in `docs/live-verification-v15/ai-agents-academic-certification.md`. Certification bundle, not committed: `/cursor/stores/self/ai-agents-reliability11-certification/srit-ai-agents-reliability11-certification.zip`. Zip SHA-256 `08f831d1d4cd4c8e317c6bdb6aa842dfbd4346845805ee919f3c61a195be5d83`. The old 20/20 review is not a review of this text. The free-model review of the final plan is incomplete because the free-tier daily quota was exhausted. `SRIT_ALLOW_PAID_PROVIDERS=0` must be set before any deployment. Rollback target: `origin/main` `943dc2c2ad01f967b88dd0eadca97c2ad318a6bd`.
+
+---
+
 # SRIT V15.1 — Saved-report claim repair and re-export (2027-01-01)
 
 **Recommendation: do not merge or deploy.** Owner approval is still required. Merging may trigger Render auto-deploy. This repair did not merge, deploy, change Render settings, regenerate the report, use paid inference, or restart the 48-case live benchmark.

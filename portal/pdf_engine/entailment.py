@@ -47,6 +47,27 @@ Return {"results":[{"id":"ID","supported":true or false,"evidence":[1],"reason":
 
 _active = contextvars.ContextVar("entailment", default=None)
 _CITE = re.compile(r"\s*\[\d+(?:\s*,\s*\d+)*\]")
+# A cited sentence may not add a strength, condition, result or mechanism that the passage never states.
+# The entailment model has accepted such additions when the quote shared the topic nouns.
+_ADDED_FACT = re.compile(
+    r"\b(?:heavily|strictly|always|never|entirely|fully|solely|must|"
+    r"simple|complex|uncertain|multi-stage|bounded|boundaries|boundary|"
+    r"reliable|reliability|performance|execution|executing|adhere|adheres)\b",
+    re.I,
+)
+
+
+def unsupported_addition(claim, passage):
+    """Return the added fact absent from the passage, or an empty string."""
+    text = str(passage or "").casefold()
+    if not text.strip():
+        return ""
+    claim_text = _CITE.sub(" ", str(claim or ""))
+    for match in _ADDED_FACT.finditer(claim_text):
+        token = match.group(0).casefold()
+        if token not in text and not (token.endswith("s") and token[:-1] in text):
+            return token
+    return ""
 
 
 def enabled_for(contract):
@@ -227,7 +248,10 @@ async def judge(texts, sources, call, topic=""):
                 if not quote:
                     continue
                 record = dict(ok=True, quote=quote)
-                if not _relations(sources[n]) and not _numbers_present(claim, quote):
+                added = unsupported_addition(claim, sources[n].get("passage"))
+                if added:
+                    record = dict(ok=False, reason=f"The claim adds '{added}', which the cited passage does not state.")
+                elif not _relations(sources[n]) and not _numbers_present(claim, quote):
                     record = dict(ok=False, reason="A number in the claim is absent from the supporting sentences.")
             else:
                 record = dict(ok=False, reason=reason)

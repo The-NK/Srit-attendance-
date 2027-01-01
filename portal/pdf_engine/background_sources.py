@@ -38,6 +38,23 @@ CATALOGUE = (
 )
 
 _cache = {}
+# A shared generic word is not enough to treat a textbook section as the requested topic.
+_GENERIC_SECTION = {
+    "system", "systems", "intelligence", "data", "computer", "science", "information",
+    "technology", "introduction", "application", "applications",
+}
+
+
+def section_matches(choice, title, chapter=""):
+    """True when a textbook section title supports the requested section, not a shared generic word."""
+    wanted = {_stem(w) for w in terms(str(choice or ""))}
+    if not wanted:
+        return False
+    title_stems, chapter_stems = _stems(title), _stems(chapter)
+    distinctive = {w for w in wanted if w not in _GENERIC_SECTION and len(w) > 3}
+    if distinctive:
+        return distinctive <= (title_stems | chapter_stems)
+    return bool(wanted & title_stems)
 _SKIP = re.compile(r"\b(?:fig|figs|figure|table|eq|equation \d|section|chapter|example \d|below|above|following|"
                    r"shown|illustrated|depicted|we|our|us|you|your|let's|recall|consider|suppose|imagine|"
                    r"click|see also|citation needed)\b|[=<>{}|\\@^~_\[\]*$]|\(\s*\)", re.I)
@@ -181,9 +198,10 @@ async def textbook(client, choice, focus):
     wanted = {_stem(w) for w in terms(str(choice.get("section") or ""))}
     scored = []
     for s in _sections(toc.get("tree") or {}):
+        if not section_matches(choice.get("section"), s["title"], s["chapter"]):
+            continue
         own = len(wanted & _stems(s["title"]))
-        if own:
-            scored.append((-(2 * own + len(wanted & _stems(s["chapter"]))), len(s["title"]), s))
+        scored.append((-(2 * own + len(wanted & _stems(s["chapter"]))), len(s["title"]), s))
     scored.sort(key=lambda r: r[:2])
 
     async def load(s):

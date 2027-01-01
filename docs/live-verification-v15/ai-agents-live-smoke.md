@@ -78,4 +78,6 @@ Human academic review remains advisable. This branch is not merged or deployed.
 
 A later recovery is recorded in `docs/live-verification-v15/ai-agents-evidence-closure.md`. The original exports were reopened on the generating VM and rehashed. The checkpoint JSON files were unavailable after successful job completion. The report was not regenerated.
 
+The later academic reliability certification is recorded in `docs/live-verification-v15/ai-agents-academic-certification.md`. That pass did not reuse the earlier 20/20 review.
+
 A later saved-report repair requalified claims 3.1, 5.2, 6.5, 6.6, and 6.10 and re-exported all three styles from that saved response with zero language-model calls. The repaired hashes and the independent abstract comparison are in the evidence-closure note. This branch is not merged or deployed.

@@ -343,6 +343,10 @@ def test_textbook_sections_become_evidence():
     assert fetch(bg.textbook, {"book": "Unlisted", "section": "x"}, "") == []
     assert fetch(bg.textbook, dict(CHOICE, section="quantum"), "") == []
     assert fetch(bg.textbook, "nonsense", "") == []
+    assert not bg.section_matches("artificial intelligence", "8.5 Data Warehousing, Data Lakes, and Business Intelligence")
+    assert not bg.section_matches("autonomous systems", "6.5 File Systems")
+    assert not bg.section_matches("intelligent agents", "13.4 Towards Intelligent Autonomous Networked Super Systems")
+    assert bg.section_matches("urbanization", "20.2 Urbanization", "20 Population")
 
 
 def test_background_passages_keep_context_and_drop_unusable_text():
