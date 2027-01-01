@@ -4,6 +4,7 @@ import hashlib
 import json
 import shutil
 import threading
+import tempfile
 import time
 import uuid
 from pathlib import Path
@@ -79,9 +80,56 @@ def store_rendered_variants(
         PDF_CACHE_DIR.mkdir(parents=True, exist_ok=True)
         _cleanup_expired()
 
+        # Prepare all variants in a private sibling on the same filesystem.
+        # A failed write cannot revoke the last complete render.
+        with tempfile.TemporaryDirectory(dir=PDF_CACHE_DIR, prefix=".pending-") as temp:
+            render_id = uuid.uuid4().hex[:18]
+            target_dir = Path(temp) / render_id
+            target_dir.mkdir(parents=True, exist_ok=True)
+
+            page_counts: dict[str, int] = {}
+            for style_id, pdf_bytes in binaries.items():
+                if style_id not in STYLES:
+                    raise ValueError(f"Unsupported PDF style: {style_id}")
+                if not pdf_bytes.startswith(b"%PDF"):
+                    raise ValueError("Renderer did not produce a valid PDF.")
+                (target_dir / f"{style_id}.pdf").write_bytes(pdf_bytes)
+                page_counts[style_id] = get_pdf_page_count(pdf_bytes)
+
+            counts_set = set(page_counts.values())
+            if len(counts_set) != 1:
+                raise ValueError(f"Page count mismatch across styles: {page_counts}")
+
+            total_pages = next(iter(counts_set))
+            now = int(time.time())
+            snapshot_hash = None
+            if snapshot is not None:
+                from portal.pdf_engine.checkpoints import pack
+
+                encoded = json.dumps(pack(snapshot), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+                (target_dir / "content.json").write_bytes(encoded)
+                snapshot_hash = hashlib.sha256(encoded).hexdigest()
+            meta = {
+                "renderId": render_id,
+                "ownerId": owner_id,
+                "draftId": draft_id,
+                "revisionHash": revision_hash,
+                "templateRevision": template_revision,
+                "title": report_title,
+                "totalPages": total_pages,
+                "styles": sorted(binaries.keys()),
+                "createdAt": now,
+                "expiresAt": now + DEFAULT_TTL_SECONDS,
+            }
+            if snapshot_hash:
+                meta["contentSha256"] = snapshot_hash
+                meta["pdfSha256"] = {style: hashlib.sha256(data).hexdigest() for style, data in binaries.items()}
+            (target_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+            target_dir.rename(PDF_CACHE_DIR / render_id)
+
         # Invalidate any older renders for this exact owner + draft so stale downloads cannot linger
         for entry in PDF_CACHE_DIR.iterdir():
-            if not entry.is_dir():
+            if not entry.is_dir() or entry.name == render_id:
                 continue
             meta_file = entry / "meta.json"
             try:
@@ -92,49 +140,6 @@ def store_rendered_variants(
             except Exception:
                 pass
 
-        render_id = uuid.uuid4().hex[:18]
-        target_dir = PDF_CACHE_DIR / render_id
-        target_dir.mkdir(parents=True, exist_ok=True)
-
-        page_counts: dict[str, int] = {}
-        for style_id, pdf_bytes in binaries.items():
-            if style_id not in STYLES:
-                raise ValueError(f"Unsupported PDF style: {style_id}")
-            if not pdf_bytes.startswith(b"%PDF"):
-                raise ValueError("Renderer did not produce a valid PDF.")
-            (target_dir / f"{style_id}.pdf").write_bytes(pdf_bytes)
-            page_counts[style_id] = get_pdf_page_count(pdf_bytes)
-
-        counts_set = set(page_counts.values())
-        if len(counts_set) != 1:
-            shutil.rmtree(target_dir, ignore_errors=True)
-            raise ValueError(f"Page count mismatch across styles: {page_counts}")
-
-        total_pages = next(iter(counts_set))
-        now = int(time.time())
-        snapshot_hash = None
-        if snapshot is not None:
-            from portal.pdf_engine.checkpoints import pack
-
-            encoded = json.dumps(pack(snapshot), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-            (target_dir / "content.json").write_bytes(encoded)
-            snapshot_hash = hashlib.sha256(encoded).hexdigest()
-        meta = {
-            "renderId": render_id,
-            "ownerId": owner_id,
-            "draftId": draft_id,
-            "revisionHash": revision_hash,
-            "templateRevision": template_revision,
-            "title": report_title,
-            "totalPages": total_pages,
-            "styles": sorted(binaries.keys()),
-            "createdAt": now,
-            "expiresAt": now + DEFAULT_TTL_SECONDS,
-        }
-        if snapshot_hash:
-            meta["contentSha256"] = snapshot_hash
-            meta["pdfSha256"] = {style: hashlib.sha256(data).hexdigest() for style, data in binaries.items()}
-        (target_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
         return meta
 
 
@@ -181,6 +186,10 @@ def load_verified_render(
         raise FileNotFoundError("Rendered PDF expired. Please re-render.")
     if expected_revision_hash and meta.get("revisionHash") != expected_revision_hash:
         raise ValueError("Draft changed after this PDF was rendered. Please generate or update the PDF again.")
+    if "pdfSha256" in meta:
+        expected = meta["pdfSha256"].get(style)
+        if not expected or hashlib.sha256(pdf_file.read_bytes()).hexdigest() != expected:
+            raise ValueError("The stored PDF could not be verified. Update the PDF to restore it.")
     return pdf_file, meta
 
 

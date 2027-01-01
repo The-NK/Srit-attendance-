@@ -11,7 +11,8 @@ from tests.test_pdf_contracts import _create_and_fill, _mock_ai_provider
 
 @pytest.mark.parametrize("kind,total,variant", [
     ("caseStudy", 6, ""), ("caseStudy", 7, ""), ("seminar", 9, ""), ("seminar", 9, "formula"),
-    ("seminar", 9, "expanded"),
+    ("seminar", 9, "expanded"), ("seminar", 9, "measurement"), ("seminar", 9, "late"),
+    ("seminar", 9, "background"),
 ])
 def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, total, variant):
     rebuild = variant == "formula"
@@ -21,6 +22,7 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
 
     calls = []
     prompts = []
+    injected = []
 
     async def research(d, sources, reading, disciplines):
         entries = []
@@ -150,7 +152,14 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
                     if remaining:
                         changes[key] = remaining
             return {"changes": changes}
-        return await _mock_ai_provider(instruction, payload, search=search)
+        answer = await _mock_ai_provider(instruction, payload, search=search)
+        if variant in {"measurement", "background"} and isinstance(answer, dict) and answer.get("pages"):
+            # Repeat the same error on page redraft. Only provider output is synthetic.
+            page = answer["pages"][0]
+            if page.get("sections") and (not injected or injected[0] == page["pageId"]):
+                injected.append(page["pageId"])
+                page["sections"][0]["paragraphs"][0] += " We measured a rise of 28.87 m."
+        return answer
 
     monkeypatch.setattr(research_ledger, "build", research)
     if expanded:
@@ -166,8 +175,9 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
         monkeypatch.setattr(research_expansion, "gather_candidates", unrelated)
         monkeypatch.setattr(research_expansion, "_full_text", no_text)
     monkeypatch.setattr(planner, "provider_call", provider)
+    topic = "Trigonometry for optical levelling" if variant == "late" else "Trigonometry"
     did = _create_and_fill(
-        client, kind, contentSource="ai", inputMode="topic", topicInput="Trigonometry",
+        client, kind, contentSource="ai", inputMode="topic", topicInput=topic,
         notes="Assume 50 m horizontal distance, 28.87 m rise and 1.50 m instrument height.",
         totalPages=total,
     )
@@ -177,6 +187,22 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
         routes_assignments, "get_ai_provider_status",
         lambda: {"configured": True, "provider": "gemini"},
     )
+    if variant == "late":
+        # Simulate stale generated text reappearing after assembly. Keep real
+        # verification, independent review and all export code in the loop.
+        original_builder = routes_assignments.build_plan_async
+
+        async def stale_candidate(*args, **kwargs):
+            candidate = await original_builder(*args, **kwargs)
+            for _, _, blocks in candidate["body"]:
+                for i, block in enumerate(blocks):
+                    if block[0] == "p" and len(block[1].split()) >= 12:
+                        blocks[i] = ("p", block[1] + " We measured a rise of 28.87 m.")
+                        injected.append(i)
+                        return candidate
+            raise AssertionError("No suitable baseline paragraph")
+
+        monkeypatch.setattr(routes_assignments, "build_plan_async", stale_candidate)
     if kind == "caseStudy":
         from portal.pdf_engine import evidence
 
@@ -209,20 +235,30 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
             return original_trusted(data)
 
         monkeypatch.setattr(evidence, "trusted", trusted)
-    response = client.post(
-        f"/api/tools/assignments/drafts/{did}/render-pdf",
-        json={"action": "generate", "style": "modern", "includeAll": True},
-    )
+    base = f"/api/tools/assignments/drafts/{did}"
+    request = {"action": "generate", "style": "modern", "includeAll": True}
+    if variant == "background":
+        from tests.test_report_reliability import wait_job
+
+        response = client.post(base + "/render-pdf/start", json=request)
+        assert response.status_code == 202, response.text
+        job = wait_job(client, base, response.json()["jobId"], timeout=120)
+        assert job["status"] == "done", (job.get("statusCode"), job.get("detail"))
+        assert job["progress"] == 100
+        data = job["result"]
+    else:
+        response = client.post(base + "/render-pdf", json=request)
+        assert response.status_code == 200, response.text
+        data = response.json()
     assert any(c.startswith("ACADEMIC PREWRITING PLAN") for c in calls), response.text
     assert any(c.startswith("ANALYSIS FORMULA CHECK") for c in calls), response.text
     assert any(c.startswith("INDEPENDENT ACADEMIC REVIEW") for c in calls), response.text
     plans = [p for p in prompts if p.startswith("ACADEMIC PREWRITING PLAN")]
     if rebuild:
         assert len(plans) == 2 and "Label the sum as the height above ground." in plans[1]
-        assert response.json()["reportPlan"]["academicPlan"]["analysis"]["steps"][1]["label"] == "Height above ground"
-    assert response.status_code == 200, response.text
+        assert data["reportPlan"]["academicPlan"]["analysis"]["steps"][1]["label"] == "Height above ground"
     if expanded:
-        contract = response.json()["reportPlan"]["evidenceContract"]
+        contract = data["reportPlan"]["evidenceContract"]
         assert contract["researchExpansion"] == research_expansion.VERSION and contract["coherence"] == 1 and offered
         for name in ("RESEARCH SEARCH PLAN", "SOURCE RELEVANCE SCREEN", "ANALYSIS VALIDITY CHECK", "PARAGRAPH COHERENCE CHECK",
                      "CITATION ENTAILMENT CHECK", "REPORT SUBSTANCE REVIEW"):
@@ -230,7 +266,10 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
         assert contract["entailment"] == 1
         assert any("Paraphrase it faithfully" in text for text in prompts)
         assert all(e.get("fit") == "core" for e in contract["researchLedger"])
-    data = response.json()
+    if variant in {"measurement", "late", "background"}:
+        assert injected
+        assert "We measured a rise" not in json.dumps(data["reportPlan"])
+        assert "28.87" in json.dumps(data["reportPlan"]["body"])
     assert data["qa"]["academicReview"]["status"] == "passed"
     assert data["reportPlan"]["academicPlan"]["version"] == 15
     from portal.pdf_engine.academic_plan import SCREENING
@@ -244,9 +283,18 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
     assert any(block[3] == "Illustrative Calculated Results" for block in tables)
     for variant in data["variants"].values():
         binary = client.get(variant["downloadUrl"]).content
+        if injected:
+            from docx import Document
+            exported = client.get(variant["docxUrl"])
+            assert exported.status_code == 200
+            paragraphs = " ".join(p.text for p in Document(io.BytesIO(exported.content)).paragraphs)
+            assert "We measured a rise" not in paragraphs and "28.87" in paragraphs
         assert binary == client.get(variant["openUrl"]).content
         with pymupdf.open(stream=binary, filetype="pdf") as doc:
             assert len(doc) == total
+            if injected:
+                printed = " ".join(" ".join(page.get_text() for page in doc).split())
+                assert "We measured a rise" not in printed and "28.87" in printed
             for page in doc:
                 for font in page.get_fonts(full=True):
                     assert doc.extract_font(font[0])[3], font

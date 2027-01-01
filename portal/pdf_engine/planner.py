@@ -1286,6 +1286,7 @@ async def _provider_call(instruction: str, payload: Any, search: bool = False, t
     except AIProviderError as exc:
         error = ValueError(exc.message)
         error.provider_failure = True
+        error.provider_code = exc.code
         raise error from None
 
 
@@ -3615,6 +3616,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         from . import paragraph_repair
 
         paragraph_repair.cite_restated_figures(plan, subject_contract, " ".join([supplied_notes, teaching or ""]))
+    _emit("Step 3/4: Verifying sources, calculations and measurement claims…", 80)
     await verify_generated(plan, supplied_notes, teaching, src, facts, _cached_call)
     from .display_consistency import normalize_generated_display
 

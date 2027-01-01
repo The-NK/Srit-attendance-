@@ -28,6 +28,7 @@ from portal.auth import (
     set_user_cookie,
 )
 from portal.pdf_engine import checkpoints
+from portal.pdf_engine.provenance import ModelMeasurement, UnsupportedMeasurement, UnsupportedQuantity
 from portal.db import ASSETS_DIR, PRIVATE_UPLOADS_DIR, db_session
 from portal.diagram_renderer import sanitize_and_save_photo
 from portal.models import (
@@ -1547,11 +1548,24 @@ def _render_binaries_sync(
     plan["evidenceLedger"] = evidence_contract.build_ledger(
         plan, d, subject_contract or evidence_contract.build_contract(d)
     )
+
+    def checked_pdf(style):
+        data = {**d, "style": style}
+        try:
+            binary = checkpoints.render(render_pdf_bytes, data, plan, template=pinned_tpl)
+            if isinstance(binary, bytes) and binary.startswith(b"%PDF-") and binary.rstrip().endswith(b"%%EOF"):
+                return binary
+        except (checkpoints.InvalidRender, TimeoutError):
+            pass
+        # An interrupted or truncated local export gets one uncached rebuild.
+        # Do not retry the provider or redo the other styles.
+        binary = render_pdf_bytes(data, plan, template=pinned_tpl)
+        if not (isinstance(binary, bytes) and binary.startswith(b"%PDF-") and binary.rstrip().endswith(b"%%EOF")):
+            raise checkpoints.InvalidRender("Could not build a complete PDF for this style.")
+        return binary
+
     with pdf_lock:
-        binaries = {
-            st: checkpoints.render(render_pdf_bytes, {**d, "style": st}, plan, template=pinned_tpl)
-            for st in styles_to_render
-        }
+        binaries = {st: checked_pdf(st) for st in styles_to_render}
     photo_pages = math.ceil(len(d.get("photos", [])) / 2) if d["kind"] == "seminar" else 0
     exp_pages = d["pages"] if d["kind"] != "seminar" else 9 + photo_pages
     strict = True
@@ -1646,6 +1660,9 @@ def _safe_job_error(exc: HTTPException) -> tuple[str, dict]:
         message = f"The submitted request could not be processed. Reference: {reference}."
     else:
         message = detail[:1500]
+    logging.getLogger(__name__).warning(
+        "Assignment job failed reference=%s status=%s code=%s", reference, exc.status_code, failure.code,
+    )
     return message, {**failure.as_dict(), "message": message, "reference": reference}
 
 
@@ -1665,8 +1682,7 @@ async def _execute_render_pipeline(owner_id, draft_id, req, progress_cb=None, jo
         if selected_id == default_id:
             job = checkpoints.current.get()
             try:
-                job.path.unlink(missing_ok=True)
-                job.closed = True
+                job.complete()
             except OSError:
                 pass
         return result
@@ -1725,6 +1741,64 @@ async def _wait_direct(entry):
         raise
     finally:
         entry["waiters"] -= 1
+
+
+def _service_error(exc):
+    """Preserve validated work even when a verifier wraps an upstream failure."""
+    from .ai_provider import AIProviderError
+    from .reliability import FailureKind, ReliabilityError
+
+    seen = set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        if isinstance(exc, AIProviderError) or getattr(exc, "provider_failure", False):
+            code = getattr(exc, "provider_code", None) or getattr(exc, "code", "")
+            category, detail, status = {
+                "AI_RATE_LIMIT": ("PROVIDER_LIMIT", "The generation service is rate limited.", 429),
+                "AI_TIMEOUT": ("PROVIDER_TIMEOUT", "The generation service timed out.", 504),
+                "AI_INVALID_SCHEMA": ("PROVIDER_RESPONSE_INVALID", "The service returned incomplete content.", 502),
+            }.get(code, ("PROVIDER_UNAVAILABLE", "The generation service is unavailable.", 503))
+            return ReliabilityError(
+                FailureKind.RETRYABLE, category, detail,
+                "Your progress is saved. Resume when the service is available.", status,
+            )
+        exc = exc.__cause__ or exc.__context__
+    return None
+
+
+async def _repair_generated_claims(d, plan):
+    """A resumed or reflowed AI plan must pass the same checks as a fresh one."""
+    from .pdf_engine import academic, evidence, planner, subject_review
+    from .pdf_engine.analysis_chain import validate_plan_tables
+    from .pdf_engine.claim_recovery import verify_generated
+    from .pdf_engine.provenance import extended_checks, verify_claims
+    from .pdf_engine.semantic_v9 import validate_semantics
+
+    contract = evidence.trusted(plan.get("evidenceContract"))
+    if not contract or contract.get("topic") != d["input"] or contract.get("kind") != d["kind"]:
+        return None
+    candidate = copy.deepcopy(plan)
+    candidate.pop("independentReview", None)
+    token = evidence.active.set(contract)
+    policy = extended_checks.set(candidate.get("quantityPolicy") == 2)
+    try:
+        teaching = academic.example(d["input"]) or subject_review.validate_example(candidate)
+        notes = d.get("notes", "")
+        await verify_generated(candidate, notes, teaching, evidence.references(candidate), "", planner._cached_call)
+        candidate = planner.validate_and_polish_plan(d["kind"], candidate)
+        planner.check_topic_relevance(candidate["title"], candidate)
+        planner.validate_plan_v4_guards(candidate, d["kind"])
+        validate_plan_tables(candidate, (candidate.get("academicPlan") or {}).get("analysis"))
+        verify_claims(candidate, notes, teaching)
+        validate_semantics(candidate)
+        academic.audit(d["input"], candidate)
+        issues = evidence.integrity_issues(candidate, d)
+        if issues:
+            raise ValueError(issues[0])
+        return candidate
+    finally:
+        extended_checks.reset(policy)
+        evidence.active.reset(token)
 
 
 async def _render_impl(
@@ -1919,6 +1993,7 @@ async def _render_impl(
         sparse_attempts: dict[int, int] = {}
         _sparse_pat = re.compile(r"Page (\d+): sparse(?: or imbalanced)? body")
 
+        claim_repair = False
         for attempt in range(12):
             try:
                 binaries, primary_qa, qa_by_style, strict_audit = await run_render(
@@ -1958,6 +2033,18 @@ async def _render_impl(
                         if repaired:
                             continue
                 raise
+            except (UnsupportedMeasurement, UnsupportedQuantity, ModelMeasurement):
+                if not used_ai or claim_repair or attempt == 11:
+                    raise
+                claim_repair = True
+                _emit("Checking measurement sources and revising unsupported claims…", 87)
+                repaired = await _repair_generated_claims(d, plan)
+                if repaired is None or repaired == plan:
+                    raise
+                plan = repaired
+                if job is not None:
+                    job.commit_repair(plan)
+                continue
             except FieldOverflow:
                 # Field layout already retried locally. Prose edits cannot fix it.
                 raise
@@ -2026,6 +2113,33 @@ async def _render_impl(
     except ValueError as e:
         from .pdf_engine.academic_plan import RecoverableAcademicError
 
+        service_error = _service_error(e)
+        if service_error:
+            raise service_error from e
+        if isinstance(e, checkpoints.InvalidRender):
+            from .reliability import FailureKind, ReliabilityError
+
+            raise ReliabilityError(
+                FailureKind.RETRYABLE, "PDF_EXPORT_INCOMPLETE",
+                "The PDF renderer did not produce a complete file.",
+                "Your work is saved. Resume to rebuild the affected file.", 503,
+            ) from e
+        if isinstance(e, (UnsupportedMeasurement, ModelMeasurement)) and d["source"] == "ai" and req.action != "rerender":
+            from .reliability import FailureKind, ReliabilityError
+
+            raise ReliabilityError(
+                FailureKind.INVALID_INPUT, "MEASUREMENT_EVIDENCE_REQUIRED",
+                "The report still contains an unverified measurement. Your draft is saved.",
+                "Supply the method, dataset and results for an actual measurement, or request a proposed method.",
+                422,
+            ) from e
+        if isinstance(e, FieldOverflow):
+            from .reliability import FailureKind, ReliabilityError
+
+            raise ReliabilityError(
+                FailureKind.INVALID_INPUT, "TEMPLATE_FIELD_OVERFLOW",
+                str(e), "Shorten that field to fit the institutional template.", 422,
+            ) from e
         if isinstance(e, RecoverableAcademicError):
             from .reliability import FailureKind, ReliabilityError
 
@@ -2039,15 +2153,7 @@ async def _render_impl(
             from .reliability import FailureKind, ReliabilityError
 
             failed_job = checkpoints.current.get()
-            provider_failure = False
-            seen = set()
-            current_error = e
-            while current_error is not None and id(current_error) not in seen:
-                seen.add(id(current_error))
-                if getattr(current_error, "provider_failure", False):
-                    provider_failure = True
-                current_error = current_error.__cause__ or current_error.__context__
-            if failed_job is not None and not provider_failure:
+            if failed_job is not None:
                 with failed_job.lock:
                     # Preserve research and objectives, but regenerate assembled content that failed validation.
                     for key in list(failed_job.data):
@@ -2069,6 +2175,9 @@ async def _render_impl(
     except asyncio.CancelledError:
         raise
     except Exception as e:
+        service_error = _service_error(e)
+        if service_error:
+            raise service_error from e
         raise _internal_render_error(e)
 
     academic_review = {"status": "unreviewed"}
@@ -2148,21 +2257,18 @@ async def _render_impl(
         except ValueError as exc:
             from .reliability import FailureKind, ReliabilityError
 
+            service_error = _service_error(exc)
+            if service_error:
+                raise service_error from exc
             raise ReliabilityError(
                 FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
                 str(exc), "Retry to continue from your saved work.", 503,
             ) from exc
         except Exception as exc:
-            from .ai_provider import AIProviderError
-            from .reliability import FailureKind, ReliabilityError
-
-            if not isinstance(exc, AIProviderError):
-                raise
-            raise ReliabilityError(
-                FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
-                "Independent academic review could not reach the AI service.",
-                "Retry to continue from your saved work.", 503,
-            ) from exc
+            service_error = _service_error(exc)
+            if service_error:
+                raise service_error from exc
+            raise
     elif not used_ai and review_contract.get("academicVersion") == 15:
         previous_review = plan.get("independentReview") or {}
         if (
@@ -2310,6 +2416,12 @@ async def _render_impl(
 
     reloaded = _load_owned_draft(draft_id, owner_id)
     rev_hash = reloaded["revisionHash"]
+    expected_revision = compute_draft_revision_hash(
+        report_type=existing["reportType"], draft_data=updated_draft,
+        template_revision=existing["templateRevision"], files=existing.get("files", []),
+    )
+    if rev_hash != expected_revision:
+        raise HTTPException(status_code=409, detail="The draft changed before export. Your newer edits are saved.")
 
     try:
         cache_meta = await asyncio.to_thread(
@@ -2541,7 +2653,7 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
     def _on_progress(stage: str, pct: int) -> None:
         if job["status"] == "running":
             job["stage"] = stage
-            job["progress"] = max(0, min(100, int(pct)))
+            job["progress"] = max(job["progress"], min(99, int(pct)))
             job["updatedAt"] = time.time()
 
     async def _runner() -> None:
@@ -2800,10 +2912,27 @@ async def _export_docx(draft_id: str, request: Request, render_id: Optional[str]
             raise HTTPException(status_code=409, detail=str(exc))
 
     snapshot, meta = load()
+
+    def checked_word():
+        import zipfile
+        from docx import Document
+
+        for attempt in range(2):
+            try:
+                data = report_docx.build(snapshot["input"], snapshot["plan"], snapshot["template"], chosen)
+                if not isinstance(data, bytes):
+                    raise zipfile.BadZipFile("Incomplete Word package")
+                with zipfile.ZipFile(io.BytesIO(data)) as package:
+                    if "word/document.xml" not in package.namelist() or package.testzip() is not None:
+                        raise zipfile.BadZipFile("Incomplete Word package")
+                Document(io.BytesIO(data))
+                return data
+            except (zipfile.BadZipFile, TimeoutError):
+                if attempt:
+                    raise
+
     try:
-        binary = await run_render(
-            report_docx.build, snapshot["input"], snapshot["plan"], snapshot["template"], chosen
-        )
+        binary = await run_render(checked_word)
     except HTTPException:
         raise
     except Exception:
