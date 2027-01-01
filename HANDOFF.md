@@ -1,3 +1,19 @@
+# SRIT V15.1 — Evidence closure and safe deployment gate (2027-01-01)
+
+**Recommendation: do not merge or deploy.** Owner approval is still required. Merging may trigger Render auto-deploy. This review did not merge, deploy, change Render settings, regenerate the six exports, or restart the 48-case live benchmark.
+
+Reviewed code commit: `c776f5f5e07740c446061f511380f981ca47e2b6` on `cursor/srit-v15-1-provenance-recovery-cce8` (PR #6). Rollback target: `origin/main` `943dc2c2ad01f967b88dd0eadca97c2ad318a6bd`. Hosted CI on `c776f5f` passed: reports, Ubuntu tests, and Windows tests. Full record: `docs/live-verification-v15/ai-agents-evidence-closure.md`.
+
+The six original PDF/DOCX exports and the saved response, summary, job, draft, and checkpoint files are absent from this workspace. They were recorded on the generating VM under `C:\tmp\srit-ai-agents-reliability11\`, and that directory is not present here. Recorded PDF hashes were not rechecked. DOCX hashes were never recorded. Visual inspection of the original pages was not repeated.
+
+The printed bibliography was not recovered. References [1], [2], [4], and [5] are unverified. Of the ten cited claims, only 4.4 is closed, against recovered citation 3: Rasit Dinc and Nurittin Ardic, *Clinical AI agents: a short narrative review*, DOI `10.3389/fdgth.2026.1955838`. The other nine claims stay open. Textbook and university-publication coverage of this report was not confirmed.
+
+Recovered page-15 fill is modern 88.34%, classic 83.37%, and original 82.03%. Classic and original are below the 85% investigation line and above the engine gates. The contrast sentence and the code-explanation placement could not be rechecked on the original pages. No engine defect was repaired, and no quality gate was lowered.
+
+Public production checks: health, home, assignments, and PPT returned 200; notes and assistant routes returned 404; unauthenticated diagnose returned 401. `render.yaml` sets `autoDeploy: true` and does not pin `SRIT_ALLOW_PAID_PROVIDERS`. Set that variable to `0` before any deployment. Live Render branch and environment values were not confirmed.
+
+---
+
 # SRIT V15 Elite — academic quality and release gate (consolidated release candidate ready for owner approval)
 
 Integration branches (preserved untouched, **do not merge PR #2 directly into `main`**): PR #2 (`cursor/student-tools-reliability-895f`, `c21240b` — failing CI), PR #3 (`cursor/quote-support-fixtures-1b4e`, `3ab448b` — 3/3 CI green). **Consolidated Release Branch:** `release/v15.1-production` → `main` (PR #4 `cursor/universal-ai-providers-249c` remains separate and excluded). Do not merge or deploy without explicit owner approval.

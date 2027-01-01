@@ -75,3 +75,5 @@ Local checks on the code commit before this note:
 - Hosted CI on `943d3d2` passed: Ubuntu tests, Windows tests, and report verification.
 
 Human academic review remains advisable. This branch is not merged or deployed.
+
+A later evidence-closure review is recorded in `docs/live-verification-v15/ai-agents-evidence-closure.md`. The six export files were not present in that review workspace, so the hashes above were not rechecked.
