@@ -29,6 +29,7 @@ from portal.auth import (
 )
 from portal.pdf_engine import checkpoints
 from portal.pdf_engine.provenance import ModelMeasurement, UnsupportedMeasurement, UnsupportedQuantity
+from portal.pdf_engine.semantic_v9 import PerformanceEvidenceError, check_performance
 from portal.db import ASSETS_DIR, PRIVATE_UPLOADS_DIR, db_session
 from portal.diagram_renderer import sanitize_and_save_photo
 from portal.models import (
@@ -1535,6 +1536,7 @@ def _render_binaries_sync(
         # Saved reports retain the quantity checks under which they were generated.
         quantity_token = extended_checks.set(plan.get("quantityPolicy") == 2)
         try:
+            check_performance(plan)
             verify_claims(plan, d.get("notes", ""), example(topic) or validate_example(plan))
             audit(topic, plan)
             issues = evidence_contract.integrity_issues(plan, d)
@@ -1785,6 +1787,10 @@ async def _repair_generated_claims(d, plan):
         teaching = academic.example(d["input"]) or subject_review.validate_example(candidate)
         notes = d.get("notes", "")
         await verify_generated(candidate, notes, teaching, evidence.references(candidate), "", planner._cached_call)
+        from .pdf_engine.performance_recovery import repair_performance
+
+        if repair_performance(candidate, notes):
+            verify_claims(candidate, notes, teaching)
         candidate = planner.validate_and_polish_plan(d["kind"], candidate)
         planner.check_topic_relevance(candidate["title"], candidate)
         planner.validate_plan_v4_guards(candidate, d["kind"])
@@ -2033,7 +2039,7 @@ async def _render_impl(
                         if repaired:
                             continue
                 raise
-            except (UnsupportedMeasurement, UnsupportedQuantity, ModelMeasurement):
+            except (UnsupportedMeasurement, UnsupportedQuantity, ModelMeasurement, PerformanceEvidenceError):
                 if not used_ai or claim_repair or attempt == 11:
                     raise
                 claim_repair = True
@@ -2111,7 +2117,7 @@ async def _render_impl(
     except HTTPException:
         raise
     except ValueError as e:
-        from .pdf_engine.academic_plan import RecoverableAcademicError
+        from .pdf_engine.academic_plan import CodeRepairIncomplete, RecoverableAcademicError
 
         service_error = _service_error(e)
         if service_error:
@@ -2124,13 +2130,34 @@ async def _render_impl(
                 "The PDF renderer did not produce a complete file.",
                 "Your work is saved. Resume to rebuild the affected file.", 503,
             ) from e
+        if isinstance(e, CodeRepairIncomplete):
+            from .reliability import FailureKind, ReliabilityError
+
+            raise ReliabilityError(
+                FailureKind.RECOVERABLE, "GENERATED_CODE_REPAIR_INCOMPLETE",
+                str(e), "Resume to request a shorter example.", 503,
+            ) from e
+        edited = req.action == "rerender" or d.get("source") != "ai"
+        if isinstance(e, PerformanceEvidenceError):
+            from .reliability import FailureKind, ReliabilityError
+
+            raise ReliabilityError(
+                FailureKind.INVALID_INPUT, "PERFORMANCE_EVIDENCE_REQUIRED",
+                "The report still contains an unverified performance claim. Your draft is saved.",
+                (
+                    "Check the edited claim and cite its source, or describe how you would test it."
+                    if edited else
+                    "The generated claim was withheld. Your form needs no changes."
+                ),
+                422,
+            ) from e
         if isinstance(e, (UnsupportedMeasurement, ModelMeasurement)) and d["source"] == "ai" and req.action != "rerender":
             from .reliability import FailureKind, ReliabilityError
 
             raise ReliabilityError(
                 FailureKind.INVALID_INPUT, "MEASUREMENT_EVIDENCE_REQUIRED",
                 "The report still contains an unverified measurement. Your draft is saved.",
-                "Supply the method, dataset and results for an actual measurement, or request a proposed method.",
+                "The generated claim was withheld. Your form needs no changes.",
                 422,
             ) from e
         if isinstance(e, FieldOverflow):
@@ -2260,6 +2287,13 @@ async def _render_impl(
             service_error = _service_error(exc)
             if service_error:
                 raise service_error from exc
+            if isinstance(exc, PerformanceEvidenceError):
+                raise ReliabilityError(
+                    FailureKind.INVALID_INPUT, "PERFORMANCE_EVIDENCE_REQUIRED",
+                    "The report still contains an unverified performance claim. Your draft is saved.",
+                    "The generated claim was withheld. Your form needs no changes.",
+                    422,
+                ) from exc
             raise ReliabilityError(
                 FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
                 str(exc), "Retry to continue from your saved work.", 503,

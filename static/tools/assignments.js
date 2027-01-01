@@ -1224,6 +1224,7 @@
           if (!res.ok) {
             startError = new Error(errorMessage(data, 'Could not start PDF generation.'));
             startError.status = res.status;
+            startError.code = data.error?.code;
             return null;
           }
           return data;
@@ -1299,6 +1300,7 @@
         }
         const err = new Error(errorMessage(job, 'Could not render the PDF.'));
         err.status = job.statusCode;
+        err.code = job.error?.code;
         throw err;
       }
 
@@ -1353,6 +1355,18 @@
       renderOp = null;
       op.stopped = true;
       invalidatePreview(err.message || 'Could not render the PDF.');
+      const guidance = {
+        MEASUREMENT_EVIDENCE_REQUIRED: 'Check the measurement',
+        PERFORMANCE_EVIDENCE_REQUIRED: 'Check the performance claim',
+        GENERATED_CODE_REPAIR_INCOMPLETE: 'Code example needs another check',
+      };
+      if (Object.hasOwn(guidance, err.code)) {
+        $('pdfEmptyTitle').textContent = guidance[err.code];
+        setFormStatus(err.message);
+        const canResume = err.code === 'GENERATED_CODE_REPAIR_INCOMPLETE';
+        showResume(canResume ? { draftId: bundle.id, action } : null);
+        return;
+      }
       $('pdfEmptyTitle').textContent = err.canceled ? 'Generation canceled' : 'PDF unavailable';
       setFormStatus(err.message || 'Could not render the PDF.', !err.canceled);
       if (!err.canceled) setGlobalAlert(err.message || 'Could not render the PDF.');

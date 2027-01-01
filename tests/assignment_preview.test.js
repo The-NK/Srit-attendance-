@@ -48,3 +48,55 @@ test('editing cancels generation while switching drafts detaches from it', () =>
   assert.equal(switched.ctx.renderOp, null);
   assert.equal(switched.requests.length, 0);
 });
+
+async function completedFailure(code, status) {
+  const title = {};
+  const ctx = {
+    renderOp: null, currentBundle: { id: 'draft1', draft: { contentSource: 'ai' } },
+    AbortController, pendingStops: Promise.resolve(), saves: Promise.resolve(),
+    setGlobalAlert: message => { ctx.alert = message; },
+    showResume: request => { ctx.resume = request; },
+    setRenderBusy: busy => { ctx.busy = busy; },
+    progressUpdate() {}, invalidatePreview() {}, setFormStatus(message) { ctx.form = message; }, cloneDraft: value => ({ ...value }),
+    $: id => id === 'pdfEmptyTitle' ? title : {},
+    fetch: async () => ({ ok: true }),
+    parseJsonSafe: async () => ({
+      status: 'error', statusCode: status, detail: 'Specific guidance.', error: { code },
+    }),
+  };
+  vm.runInNewContext(
+    source.slice(source.indexOf('  function errorMessage'), source.indexOf('  function progressUpdate'))
+      + source.slice(source.indexOf('  async function executeRender'), source.indexOf('  window.AssignmentsApp =')),
+    ctx,
+  );
+  await ctx.executeRender('generate', { jobId: 'job1' });
+  assert.equal(ctx.form, 'Specific guidance.');
+  assert.equal(ctx.alert, code === 'ACADEMIC_VERIFICATION_INCOMPLETE' ? 'Specific guidance.' : '');
+  assert.equal(ctx.busy, false);
+  return { title, resume: ctx.resume };
+}
+
+test('missing experiment evidence gives guidance and no blind resume', async () => {
+  const { title, resume } = await completedFailure('MEASUREMENT_EVIDENCE_REQUIRED', 422);
+  assert.equal(title.textContent, 'Check the measurement');
+  assert.equal(resume, null);
+});
+
+test('interrupted provider jobs remain resumable', async () => {
+  const { resume } = await completedFailure('ACADEMIC_VERIFICATION_INCOMPLETE', 503);
+  assert.equal(resume.draftId, 'draft1');
+  assert.equal(resume.action, 'generate');
+});
+
+test('unresolved performance evidence has specific inline guidance, no retry loop', async () => {
+  const { title, resume } = await completedFailure('PERFORMANCE_EVIDENCE_REQUIRED', 422);
+  assert.equal(title.textContent, 'Check the performance claim');
+  assert.equal(resume, null);
+});
+
+test('generated code can be resumed without asking the student to edit it', async () => {
+  const { title, resume } = await completedFailure('GENERATED_CODE_REPAIR_INCOMPLETE', 503);
+  assert.equal(title.textContent, 'Code example needs another check');
+  assert.equal(resume.action, 'generate');
+  assert.equal(resume.draftId, 'draft1');
+});
