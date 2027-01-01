@@ -172,6 +172,9 @@ When a finding says a table repeats the verified analysis, replace that table wi
 information. A table replacement may be that paragraph string.
 For a figure, replacement is {"caption":"...","data":...} (or {"caption":"..."} when only the caption is flagged); retain the existing figure type and data schema, and when a finding quotes or flags the caption, revise the caption itself so every factual term matches the cited source passage.
 For code, replacement is a string containing corrected executable code.
+Independently verify the algorithm and the expected result. Correct the actual fault and keep every assertion.
+Do not replace an expected value with the program output unless that output matches the verified calculation.
+Do not loosen a comparison or add a tolerance. Update dependent tables, equations and explanations that repeat a corrected result.
 If a dependent summary is affected, update it so it agrees with the corrected analysis.
 If previousRepairRejected is present, automatic validation rejected the previous repair for that reason; make a
 different correction that satisfies it (for example, state an undocumented formula in a paragraph instead of a
@@ -186,6 +189,13 @@ the report. A national or official figure taken from a preprint, abstract or oth
 be removed unless a supplied official source passage states that same figure.
 When a finding says a claim is attributed to a study or authority that was not retrieved, remove that
 study or authority and any figure that only the unrecovered source reports. Keep only what a supplied passage states.
+When a cited source fails verification or its passage does not support the claim, repair the claim and that
+citation together. Remove the citation if the corrected statement is no longer established by the source.
+Do not move the citation onto a different statement. When an empirical result cannot be verified, keep the
+supported material and use a theoretical explanation, a derivation, a clearly hypothetical calculation or a
+proposed evaluation method. Separate published findings, student observations and illustrative examples.
+Never imply that a proposed experiment was performed. Do not ask the student to supply data for a result
+this report introduced. If sources conflict, state the disagreement and do not merge incompatible figures.
 A "technical error" finding is resolved only by changing what the statement asserts; rewording its attribution
 or adding a hedge leaves it wrong. Source passages may lose fraction bars, roots and exponents in extraction, so
 if the supplied material does not establish the correct formula or value, remove that formula or value and
@@ -413,6 +423,12 @@ def quote_supports_claim(claim, quote, source=None, topic=""):
 
     A recorded meaning-based verdict for the claim decides instead of shared terms.
     """
+    passage = (source or {}).get("passage") or quote
+    if source and (
+        entailment.unsupported_addition(claim, passage)
+        or entailment.unsupported_attachment(claim, passage)
+    ):
+        return False
     judged = entailment.verdict(claim, source) if source else None
     if judged is not None:
         if not judged.get("ok"):
@@ -463,6 +479,8 @@ def supporting_passage_quote(claim, source, topic=""):
         exact = paragraph_repair.official_quote(claim, source)
         if exact:
             return exact
+    if entailment.unsupported_addition(claim, passage) or entailment.unsupported_attachment(claim, passage):
+        return ""
     judged = entailment.verdict(claim, source)
     if judged is not None:
         if not judged.get("ok"):
@@ -739,10 +757,52 @@ def _reconcile_student_basis(record, analysis, section=None, interpretive=False)
     return "" if analysis else _UNSUPPORTED_RESULT_MESSAGE
 
 
+_METHOD_HEADING = re.compile(
+    r"\b(?:method|methods|operation|procedure|implementation|architecture|model|algorithm|"
+    r"design|workflow|approach)\b",
+    re.I,
+)
+_RESULT_LANGUAGE = re.compile(
+    r"\b(?:calculat(?:e|ed|es|ion|ions)|comput(?:e|ed|es|ation|ations)|measur(?:e|ed|es|ement|ements)|"
+    r"percent|yield(?:s|ed)?|obtained)\b",
+    re.I,
+)
+_PROCEDURE_LANGUAGE = re.compile(
+    r"\b(?:begin|begins|start|starts|select|selects|dispatch|dispatches|route|routes|"
+    r"schedule|schedules|execute|executes|apply|applies|store|stores|retrieve|retrieves|"
+    r"update|updates|check|checks|return|returns|compare|compares|order|orders|assign|assigns|"
+    r"ingest|ingests|process|processes)\b",
+    re.I,
+)
+
+
+def _calculated_result(text):
+    """Whether a claim states a numerical or calculated result rather than a method."""
+    cleaned = _YEAR.sub("", str(text or ""))
+    return bool(re.search(r"\d", cleaned) or _RESULT_LANGUAGE.search(str(text or "")))
+
+
+def _method_scope_claim(text, section):
+    """Whether a non-result claim describes this report's own method or operation."""
+    if not isinstance(text, str) or _calculated_result(text) or re.search(r"\[\d+", text):
+        return False
+    if _SELF_DESCRIPTION.search(text):
+        return True
+    if not isinstance(section, dict):
+        return False
+    heading = f"{section.get('section', '')} {section.get('chapter', '')}"
+    return bool(_METHOD_HEADING.search(heading) or _PROCEDURE_LANGUAGE.search(text))
+
+
 def _reconcile_computed_basis(record, section, interpretive):
     """Classify a computed claim made without analysis or notes; return a blocking message if unsupported."""
     if _restates_interpretation(record, section, interpretive):
         record.update(reviewerBasis=record["basis"], basis="scope", supported=True)
+        return ""
+    if _method_scope_claim(record.get("claim"), section):
+        # The review prompt reserves computed for verified analysis results. A method sentence
+        # with no calculated result is the report's own procedure, which basis scope already covers.
+        record.update(reviewerBasis=record.get("reviewerBasis", record["basis"]), basis="scope", supported=True)
         return ""
     record["supported"] = False
     return _CALCULATED_RESULT_MESSAGE
@@ -868,7 +928,10 @@ def refresh_saved_review(review, d, analysis, section=None, interpretive=False, 
             continue
         if claim.get("basis") == "user-supplied" and "reviewerBasis" not in claim:
             message = _reconcile_student_basis(claim, analysis, section, interpretive)
-        elif claim.get("basis") == "computed" and _restates_interpretation(claim, section, interpretive):
+        elif claim.get("basis") == "computed" and (
+            _restates_interpretation(claim, section, interpretive)
+            or _method_scope_claim(claim.get("claim"), section)
+        ):
             claim.update(reviewerBasis=claim.get("reviewerBasis", "computed"), basis="scope", supported=True)
             message = ""
         else:
@@ -1282,6 +1345,16 @@ def deterministic(plan, d, sources, analysis):
                         section, key, "code", "major",
                         "The code example failed its assertion.", text[:300],
                     ))
+                else:
+                    from .assertion_repair import agreement_issue
+
+                    issue = agreement_issue(str(block[1]), analysis)
+                    if issue:
+                        findings.append(_finding(
+                            section, key, "code", "major",
+                            "The code example does not match the independently verified calculation.",
+                            issue[:300],
+                        ))
                 continue
             for issue in claim_issues(text, all_evidence, numeric_ranges=True):
                 findings.append(_finding(
@@ -1779,8 +1852,13 @@ def deterministic(plan, d, sources, analysis):
             value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
             for value in section["blocks"].values()
         )
+        academic_heading = isinstance(plan.get("academicPlan"), dict) or (
+            isinstance(plan.get("evidenceContract"), dict)
+            and plan["evidenceContract"].get("academicVersion") == 15
+        )
+        chain_analysis = isinstance(analysis, dict) and analysis.get("type") == "chain"
         if (
-            isinstance(analysis, dict) and analysis.get("type") == "chain"
+            (chain_analysis or academic_heading)
             and re.search(r"\b(?:sensitivity|parametric)\b", heading_text, re.I)
             and not re.search(r"limit|scope", heading_text, re.I)
             and not analysis_chain.has_sensitivity(analysis)
@@ -1806,6 +1884,39 @@ def deterministic(plan, d, sources, analysis):
         str(page[0]) + " " + " ".join(str(b[1]) for b in page[2] if b[0] == "h")
         for page in plan.get("body", [])
     )
+    from .content_recovery import missing_figure_references, sdg_alignment_issue
+
+    contract = plan.get("evidenceContract") if isinstance(plan.get("evidenceContract"), dict) else {}
+    academic = contract.get("academicVersion") == 15 or isinstance(plan.get("academicPlan"), dict)
+    figure_gap = missing_figure_references(plan) if academic else []
+    if figure_gap and inventory:
+        section = next(
+            (
+                item for item in inventory.values()
+                if any(isinstance(value, dict) and "caption" in value for value in item["blocks"].values())
+            ),
+            list(inventory.values())[0],
+        )
+        findings.append(_finding(
+            section, next(iter(section["blocks"])), "figure reference", "major",
+            "The prose must refer to each figure by number, for example Figure 1.",
+            "Figure " + ", ".join(str(n) for n in figure_gap),
+        ))
+    sdg_issue = sdg_alignment_issue(plan, d) if academic else ""
+    if sdg_issue and inventory:
+        section = next(
+            (item for item in inventory.values() if re.search(r"sustainable development", item["section"], re.I)),
+            None,
+        )
+        if section:
+            paragraph = next(
+                (key for key, value in section["blocks"].items() if isinstance(value, str)),
+                next(iter(section["blocks"])),
+            )
+            findings.append(_finding(
+                section, paragraph, "SDG alignment", "major",
+                sdg_issue, section["section"],
+            ))
     if kind in ("seminar", "caseStudy", "mini") and not re.search(r"conclusion", headings, re.I):
         if inventory:
             section = list(inventory.values())[-1]
@@ -3245,6 +3356,19 @@ def repair_uncites_source_quantity(original, replacement, sources):
     return ""
 
 
+def repair_keeps_failed_source(replacement, sources):
+    """A repair may not keep citing a source whose metadata failed or whose passage is missing."""
+    blob = replacement if isinstance(replacement, str) else json.dumps(replacement, ensure_ascii=False)
+    for number in citation_numbers(blob, sources):
+        source = sources.get(str(number)) or {}
+        if source.get("metadataStatus") == "mismatch" or not str(source.get("passage") or "").strip():
+            return (
+                f"The repair still cites [{number}], whose source failed verification or has no usable passage. "
+                "Repair the claim and remove that citation together."
+            )
+    return ""
+
+
 def repair_keeps_rejected_figure(text, tokens):
     blob = text if isinstance(text, str) else json.dumps(text, ensure_ascii=False)
     # A citation marker is not the rejected measurement. "[3]" must not keep the figure 3.
@@ -3570,11 +3694,13 @@ class SparseLayout(ValueError):
     """A repaired draft is valid content but leaves pages underfilled.
 
     ``fills`` maps each page to its lowest and highest fill (0..1) across the rendered styles.
+    ``coverage`` maps each page to its lowest occupied-band coverage across those styles.
     """
 
-    def __init__(self, message, fills):
+    def __init__(self, message, fills, coverage=None):
         super().__init__(message)
         self.fills = dict(fills)
+        self.coverage = dict(coverage or {})
 
 
 _REMOVABLE = {
@@ -3846,20 +3972,390 @@ def _flagged_sentence(text, finding):
     return hits[0] if len(hits) == 1 else ""
 
 
+def classify_finding(finding):
+    """Map a review finding to the smallest repair class."""
+    category = str(finding.get("category") or "").casefold()
+    message = str(finding.get("message") or "").casefold()
+    text = category + " " + message
+    if re.search(r"citation|reference", text):
+        return "citation"
+    if re.search(r"calculat|arithmet|equation|math|unit", text):
+        return "mathematical"
+    if re.search(r"diagram|figure|chart|caption", text):
+        return "diagram"
+    if re.search(r"technical|code|algorithm|implementation", text):
+        return "technical"
+    if re.search(r"heading|presentation|format|grammar|punctuation|layout", text):
+        return "presentation"
+    if re.search(r"repeat|repetit|redundan", text):
+        return "presentation"
+    return "factual"
+
+
+def _sentence_seen_earlier(plan, block, sentence):
+    needle = _norm(sentence)
+    if len(needle) < 12:
+        return False
+    for key, value in (
+        (f"{group}.{index}", block_value)
+        for group, _, blocks in evidence.blocks(plan)
+        for index, block_value in enumerate(blocks)
+    ):
+        if key == block:
+            return False
+        if isinstance(value, (list, tuple)) and value and value[0] == "p" and needle in _norm(value[1]):
+            return True
+    return False
+
+
+def _replace_report_dependents(plan, replacements, protected):
+    """Update unprotected explanations that repeat a corrected code result."""
+    from .assertion_repair import replace_dependents
+
+    for group_index, group in enumerate([plan.get("abstract", [])] + [page[2] for page in plan.get("body", [])]):
+        for index, block in enumerate(group):
+            key = f"{group_index}.{index}"
+            if key in protected or not block or block[0] not in ("p", "eq", "table"):
+                continue
+            updated = replace_dependents(block[1], replacements)
+            if updated != block[1]:
+                group[index] = (block[0], updated, *block[2:])
+
+
+def repair_local_defects(plan, findings, protected, kind):
+    """Apply smallest local repairs that do not invent academic content."""
+    changed = False
+    for finding in findings:
+        block = str(finding.get("block") or "")
+        if str(finding.get("category") or "").casefold() == "code" and block:
+            from .assertion_repair import dependent_replacements, repair_source
+            from .code_evidence import check_code
+
+            try:
+                group, index = _locate(plan, block)
+            except ValueError:
+                continue
+            current = group[index]
+            if current and current[0] == "code":
+                analysis = (plan.get("academicPlan") or {}).get("analysis")
+                repaired = repair_source(str(current[1]), analysis)
+                if repaired and check_code(repaired).get("status") == "executed":
+                    replacements = dependent_replacements(str(current[1]), repaired)
+                    group[index] = (current[0], repaired, *current[2:])
+                    if replacements:
+                        _replace_report_dependents(plan, replacements, protected)
+                    changed = True
+            continue
+        if str(finding.get("category") or "").casefold() == "figure reference":
+            from .content_recovery import ensure_figure_references
+
+            if ensure_figure_references(plan):
+                changed = True
+            continue
+        if str(finding.get("category") or "").casefold() == "sdg alignment":
+            from .content_recovery import ensure_sdg_alignment
+
+            numbers = re.findall(r"\bSDG\s+([1-9]|1[0-7])\b", str(finding.get("message") or ""))
+            if ensure_sdg_alignment(plan, {"sdgs": numbers, "input": plan.get("title") or ""}):
+                changed = True
+            continue
+        if str(finding.get("category") or "").casefold() == "unsupported calculation" and "sensitivity" in str(
+            finding.get("message") or ""
+        ).casefold():
+            from .content_recovery import drop_unverified_sensitivity
+
+            if drop_unverified_sensitivity(plan):
+                changed = True
+            continue
+        if "promises a sensitivity study" in str(finding.get("message") or ""):
+            from .content_recovery import drop_unverified_sensitivity
+
+            if drop_unverified_sensitivity(plan):
+                changed = True
+            continue
+        if not block or block in protected:
+            continue
+        defect = classify_finding(finding)
+        try:
+            group, index = _locate(plan, block)
+        except ValueError:
+            continue
+        current = group[index]
+        if defect == "presentation" and current and current[0] == "fig" and len(current) > 2:
+            from .quality_gate import ensure_sentence
+
+            caption = ensure_sentence(str(current[2]))
+            if caption != current[2]:
+                group[index] = ("fig", current[1], caption, *current[3:])
+                changed = True
+            continue
+        if defect != "presentation" or not current or current[0] != "p":
+            continue
+        if "repeat" not in str(finding.get("category") or "").casefold() and "repeat" not in str(finding.get("message") or "").casefold():
+            continue
+        sentence = _flagged_sentence(str(current[1]), finding)
+        if not sentence or not _sentence_seen_earlier(plan, block, sentence):
+            continue
+        kept = [part for part in paragraph_repair.sentences(str(current[1])) if part != sentence]
+        remaining = " ".join(kept).strip()
+        if len(remaining.split()) < 8:
+            continue
+        group[index] = ("p", remaining, *current[2:])
+        changed = True
+    return changed
+
+
 def _removable(finding):
     """Whether deleting the flagged sentence resolves the finding."""
     category = str(finding.get("category") or "").casefold()
-    if "experimental protocol" in str(finding.get("message")):
+    message = str(finding.get("message") or "")
+    if "experimental protocol" in message:
         return False
     if category in _REMOVABLE:
         return True
+    if category == "incoherent paragraph":
+        return bool(re.search(
+            r"\b(?:remove|empty|vague|filler|generic|philosophical|dangling|no substantive|"
+            r"carrying no specific|without providing substantive)\b",
+            message,
+            re.I,
+        ))
     if category in ("academic content", "content", "coherence", "consistency"):
-        message = str(finding.get("message") or "")
         return bool(_UNSUPPORTED_REVIEW.search(message) or re.search(
             r"\brepeat|\brepetit|\bredundan|\brestat|\birrelevant|\bunrelated|\bnot support", message, re.I))
     return bool(re.search(r"citation|unsupported|incorrect|inaccura|overstat|overgenerali|repeat|repetit|redundan|"
                           r"factual|misattribut|misrepresent|filler|irrelevant|unrelated", category)) and not re.search(
         r"missing", category)
+
+
+_DANGLING = re.compile(r"dangling:\s*'([^']+)'\s+refers", re.I)
+
+
+def _section_heading(plan, block):
+    try:
+        group, index = _locate(plan, block)
+    except ValueError:
+        return ""
+    for cursor in range(index, -1, -1):
+        item = group[cursor]
+        if item and item[0] == "h":
+            return re.sub(r"^\d+(?:\.\d+)*\.?\s*", "", str(item[1])).strip()
+    return ""
+
+
+def _repair_dangling(text, finding, heading=""):
+    """Drop a referring phrase that the review found was never introduced."""
+    match = _DANGLING.search(str(finding.get("message") or ""))
+    if not match:
+        return text
+    phrase = match.group(1).strip()
+    if len(phrase) < 4 or phrase not in text:
+        return text
+    updated = re.sub(
+        r"(?:\s+(?:across|in|for|of|about|within|among|through))?\s+" + re.escape(phrase),
+        "",
+        text,
+        count=1,
+    )
+    updated = re.sub(r"\s+([,.;:])", r"\1", updated)
+    updated = re.sub(r"\s{2,}", " ", updated).strip()
+    if len(updated.split()) >= 12 and updated != text:
+        return updated
+    subject = re.sub(r"[^A-Za-z0-9 ,]+", "", heading).strip(" ,")
+    if not subject:
+        return text
+    replaced = text.replace(phrase, "the " + subject[0].lower() + subject[1:], 1)
+    replaced = re.sub(r"\s{2,}", " ", replaced).strip()
+    if len(replaced.split()) >= 12 and phrase not in replaced:
+        return replaced
+    return text
+
+
+def _section_keeps_prose(plan, block):
+    """True when the heading that owns this block still has another substantial paragraph."""
+    try:
+        group_index, block_index = map(int, str(block).split("."))
+    except (TypeError, ValueError):
+        return False
+    groups = [plan.get("abstract", [])] + [page[2] for page in plan.get("body", [])]
+    if not 0 <= group_index < len(groups):
+        return False
+    group = groups[group_index]
+    start = 0
+    for index in range(block_index, -1, -1):
+        if group[index] and group[index][0] == "h":
+            start = index
+            break
+    end = len(group)
+    for index in range(block_index + 1, len(group)):
+        if group[index] and group[index][0] == "h":
+            end = index
+            break
+    kept = 0
+    for index in range(start, end):
+        if index == block_index:
+            continue
+        item = group[index]
+        if item and item[0] == "p" and len(str(item[1]).split()) >= 12:
+            kept += 1
+    return kept > 0
+
+
+def _heading_terms(heading):
+    terms = set(concept_tokens(heading))
+    if terms & {"constraint", "constraints", "limitation", "limitations", "limit", "limits"}:
+        terms |= {
+            "constraint", "constraints", "limitation", "limitations", "limit", "limits",
+            "challenge", "challenges",
+        }
+    if terms & {"performance", "evaluation", "metric", "metrics"}:
+        terms |= {"performance", "evaluation", "metric", "metrics"}
+    return terms
+
+
+def _replacement_for_heading(plan, heading, sources):
+    """A cited source statement that can replace a rejected sole paragraph."""
+    terms = _heading_terms(heading)
+    if not terms or not sources:
+        return ""
+    present = " ".join(_prose(plan).values()).casefold()
+    chosen = []
+    for row in source_material(plan, sources, limit=80, unused_only=False):
+        statement = str(row.get("statement") or "").strip()
+        if len(statement.split()) < 8 or statement.casefold() in present:
+            continue
+        if _AUTHOR_VOICE.search(statement) or re.match(
+            r"^(?:this|the)\s+(?:study|research|review|paper|article)\b", statement, re.I
+        ):
+            continue
+        overlap = terms & set(concept_tokens(statement))
+        if overlap:
+            chosen.append((len(overlap), len(statement.split()), statement, str(row.get("citation") or "")))
+    if not chosen:
+        return ""
+    chosen.sort(reverse=True)
+    parts = []
+    words = 0
+    for _overlap, _length, statement, citation in chosen[:2]:
+        sentence = statement.rstrip(" .")
+        cite = citation if citation.startswith("[") else f"[{citation}]" if citation else ""
+        parts.append(f"{sentence} {cite}.".replace("  ", " ").strip())
+        words += len(sentence.split())
+        if words >= 12:
+            break
+    text = " ".join(parts)
+    return text if len(text.split()) >= 12 else ""
+
+
+def clear_removable_defects(plan, findings, sources, protected):
+    """Withdraw sentences the reviewer already rejected, and drop a paragraph that is only that defect."""
+    by_block = {}
+    for finding in findings:
+        block = str(finding.get("block") or "")
+        if block and block not in protected and _removable(finding):
+            by_block.setdefault(block, []).append(finding)
+    changed = False
+    withdrawn = []
+    for block in sorted(by_block, key=lambda key: tuple(map(int, key.split("."))), reverse=True):
+        try:
+            group, index = _locate(plan, block)
+        except ValueError:
+            continue
+        current = group[index]
+        if not current or current[0] != "p":
+            continue
+        text = str(current[1])
+        for finding in by_block[block]:
+            repaired = _repair_dangling(text, finding, _section_heading(plan, block))
+            if repaired != text:
+                text = repaired
+                group[index] = ("p", text, *current[2:])
+                withdrawn.append(str(finding.get("evidence") or repaired))
+                changed = True
+                current = group[index]
+        left, gone = withdraw_unrepaired(text, by_block[block], sources)
+        if gone and len(left.split()) >= 12:
+            group[index] = ("p", left, *current[2:])
+            withdrawn.extend(gone)
+            changed = True
+            text = left
+        still = any(_flagged_sentences(text, finding) for finding in by_block[block])
+        flagged = _norm(text)
+        covered = still or any(_norm(finding.get("evidence")) == flagged for finding in by_block[block])
+        if not covered and gone and len(left.split()) < 12:
+            covered = True
+        if covered and _section_keeps_prose(plan, block):
+            del group[index]
+            withdrawn.append(text)
+            changed = True
+            continue
+        if still and not _section_keeps_prose(plan, block):
+            flagged_sentences = []
+            for finding in by_block[block]:
+                flagged_sentences.extend(_flagged_sentences(text, finding))
+            kept = [sentence for sentence in paragraph_repair.sentences(text) if sentence not in flagged_sentences]
+            replacement = _replacement_for_heading(plan, _section_heading(plan, block), sources)
+            updated = " ".join([*kept, replacement]).strip()
+            if replacement and updated != text and not any(
+                _flagged_sentences(updated, finding) for finding in by_block[block]
+            ):
+                group[index] = ("p", updated, *current[2:])
+                withdrawn.extend(flagged_sentences or [text])
+                changed = True
+    if changed:
+        from .content_recovery import ensure_figure_references
+        from .subject_review import restore_example
+
+        ensure_figure_references(plan)
+        restore_example(plan)
+    return changed, withdrawn
+
+
+def _remaining_after_local_repair(plan, findings, d, sources, analysis):
+    """Findings that a local repair left in the plan."""
+    fresh = deterministic(plan, d, sources, analysis)
+    local_kinds = {
+        "code", "figure reference", "SDG alignment", "heading mismatch", "unsupported calculation",
+    }
+    remaining = []
+    for finding in findings:
+        category = str(finding.get("category") or "")
+        message = str(finding.get("message") or "")
+        if category in local_kinds or "promises a sensitivity study" in message:
+            if any(
+                item.get("category") == finding.get("category")
+                and (
+                    category != "heading mismatch"
+                    or item.get("block") == finding.get("block")
+                    or item.get("evidence") == finding.get("evidence")
+                )
+                for item in fresh
+            ):
+                remaining.append(finding)
+            continue
+        evidence = str(finding.get("evidence") or "").strip()
+        try:
+            group, index = _locate(plan, finding.get("block"))
+            text = _text(group[index])
+        except ValueError:
+            continue
+        if not evidence or _norm(evidence) in _norm(text):
+            remaining.append(finding)
+    return remaining
+
+
+def _flagged_sentences(text, finding):
+    """Sentences of a paragraph that a finding's evidence covers."""
+    sentence = _flagged_sentence(text, finding)
+    if sentence:
+        return [sentence]
+    proof = _norm(finding.get("evidence"))
+    if len(proof) < 12:
+        return []
+    return [
+        item for item in paragraph_repair.sentences(text)
+        if len(_norm(item)) >= 12 and _norm(item) in proof
+    ]
 
 
 def withdraw_unrepaired(text, findings, sources):
@@ -3869,14 +4365,14 @@ def withdraw_unrepaired(text, findings, sources):
     for finding in findings:
         if not _removable(finding):
             continue
-        sentence = _flagged_sentence(text, finding)
-        if not sentence:
+        flagged = _flagged_sentences(text, finding)
+        if not flagged:
             continue
-        kept = [s for s in sentences(text) if s != sentence]
+        kept = [s for s in sentences(text) if s not in flagged]
         if len(" ".join(kept).split()) < 12:
             continue
         text = " ".join(kept)
-        removed.append(sentence)
+        removed.extend(flagged)
     for sentence in sentences(text):
         if len(sentence.split()) >= 9 and (
             _source_issue(sentence, sources) or uncorroborated_preprint_figure(sentence, sources)
@@ -3938,6 +4434,33 @@ def _page_words(plan):
         group: sum(len(str(b[1]).split()) for b in blocks if b and b[0] == "p")
         for group, _, blocks in evidence.blocks(plan) if group
     }
+
+
+def sparse_word_needs(plan, kind, fills, coverage=None):
+    """Words to restore on each sparse page.
+
+    Vertical span alone understates a page whose lines are spread out. When occupied-band
+    coverage is below the publication gate, ask for enough new prose to add the missing lines.
+    """
+    from .quality_gate import MIN_BAND_COVERAGE
+
+    start = page_number(plan, kind, 1) - 1
+    now = _page_words(plan)
+    coverage = coverage or {}
+    needs = {}
+    for page, (low, high) in fills.items():
+        group = int(page) - start
+        words = now.get(group, 0)
+        if not words:
+            continue
+        factor = min(0.90 / max(low, 0.3), 0.96 / max(high, 0.3))
+        need = max(15, int(words * (factor - 1)))
+        band = coverage.get(int(page))
+        if band is not None and band < MIN_BAND_COVERAGE:
+            deficit = MIN_BAND_COVERAGE / max(float(band), 0.15) - 1
+            need = max(need, 24, int(words * deficit) + 18)
+        needs[group] = need
+    return needs
 
 
 def _addition_issue(addition, sources, topic, removed):
@@ -4265,6 +4788,9 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             ))
 
     async def fit(candidate, prefer=(), last=False):
+        from .subject_review import restore_example
+
+        restore_example(candidate)
         now = _page_words(candidate)
         needs = {g: baseline[g] - now[g] for g in now if g in baseline and baseline[g] - now[g] > max(12, baseline[g] * 0.06)}
         prefer = set(prefer)
@@ -4299,24 +4825,15 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     candidate = unfitted  # The optional addition did not fit; the corrected text stands.
         if rerender is None:
             return candidate
-        for round_ in range(3):
+        for round_ in range(5):
             try:
                 return await rerender(candidate)
             except RecoverableAcademicError:
                 raise
             except SparseLayout as exc:
-                if round_ == 2:
+                if round_ == 4:
                     raise
-                start = page_number(candidate, d["kind"], 1) - 1
-                now = _page_words(candidate)
-                needs = {}
-                for page, (low, high) in exc.fills.items():
-                    group = int(page) - start
-                    words = now.get(group, 0)
-                    if not words:
-                        continue
-                    factor = min(0.90 / max(low, 0.3), 0.96 / max(high, 0.3))
-                    needs[group] = max(15, int(words * (factor - 1)))
+                needs = sparse_word_needs(candidate, d["kind"], exc.fills, exc.coverage)
                 balanced = await balance_pages(candidate, d, call, needs, sources, analysis, protected, removed, prefer)
                 if content_digest(balanced) == content_digest(candidate):
                     # The corrected paragraphs took no addition; try the other paragraphs of those pages.
@@ -4331,7 +4848,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     raise
                 candidate = balanced
             except ValueError as exc:
-                if round_ == 2 or not entailment.active() or "is too long" not in str(exc):
+                if round_ == 4 or not entailment.active() or "is too long" not in str(exc):
                     raise
                 # Corrections survive an overflow: give up optional additions first, then trim whole sentences.
                 if round_ == 0 and content_digest(unfitted) != content_digest(candidate):
@@ -4457,9 +4974,64 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             )
             working["independentReview"] = copy.deepcopy(result)
             return working, result
-        history.append(dict(attempt=attempt, findings=copy.deepcopy(findings)))
+        history.append(dict(
+            attempt=attempt,
+            findings=copy.deepcopy(findings),
+            defectClasses=sorted({classify_finding(f) for f in blocking}),
+        ))
         if attempt == max_repairs:
+            for _cleanup in range(2):
+                cleared, gone = clear_removable_defects(working, blocking, sources, protected)
+                if not cleared:
+                    break
+                history[-1]["withdrawnStatements"] = list(history[-1].get("withdrawnStatements") or []) + gone
+                removed.extend(gone)
+                working = validate_content(working, d)
+                protected = protected_blocks(working, analysis)
+                if grounded:
+                    working = await fit(working, last=True)
+                reviews = await review_sections(working, d, call)
+                local = deterministic(working, d, sources, analysis)
+                technical = await technical_findings(working, d, call, protected, analysis)
+                if entailment.active():
+                    substance = await paragraph_repair.substance_findings(
+                        working, d, call, protected, analysis,
+                    )
+                    technical = technical + substance
+                findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
+                blocking = _blocking(findings)
+                inventory = sections(working, d["kind"])
+                if not blocking and set(reviews) == set(inventory):
+                    result = dict(
+                        status="passed",
+                        version=15,
+                        reviewedSections=len(reviews),
+                        totalSections=len(inventory),
+                        findings=findings,
+                        unresolved=[],
+                        history=history,
+                        sections=reviews,
+                        sources=sources,
+                        contentHash=content_digest(working),
+                        flagged=len(findings),
+                        scope="Independent automated review of content and retrieved evidence; human academic review remains advisable.",
+                    )
+                    working["independentReview"] = copy.deepcopy(result)
+                    return working, result
+                history[-1]["findings"] = copy.deepcopy(findings)
             break
+
+        local_candidate = copy.deepcopy(working)
+        if repair_local_defects(local_candidate, blocking, protected, d["kind"]):
+            history[-1]["localRepair"] = True
+            try:
+                working = validate_content(local_candidate, d)
+                protected = protected_blocks(working, analysis)
+                blocking = _remaining_after_local_repair(working, blocking, d, sources, analysis)
+                if not blocking:
+                    continue
+            except ValueError as exc:
+                history[-1]["repairError"] = str(exc)[:700]
 
         targets = {}
         for f in blocking:
@@ -4560,7 +5132,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     if len(gone) >= len({_flagged_sentence(text, f) for f in rows}):
                         if coherent and _leaves_gap(text, left):
                             continue  # Deleting alone would break this paragraph; rewrite it whole.
-                        settled[key] = text
+                        settled[key] = left
         rewritten = {}
         if coherent:
             prev_err = str(repair_payload.get("previousRepairRejected") or "")
@@ -4617,6 +5189,16 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             for key, value in changes.items():
                 group, index = _locate(candidate, key)
                 try:
+                    if group[index][0] == "code":
+                        from .assertion_repair import repair_guard
+
+                        guard = repair_guard(
+                            str(group[index][1]),
+                            value if isinstance(value, str) else "",
+                            analysis,
+                        )
+                        if guard:
+                            raise ValueError(guard)
                     replacement = _replace(group[index], value, d["kind"], abstract=key.startswith("0."))
                 except ValueError as exc:
                     # Keep every valid block repair; the invalid block is reviewed again.
@@ -4648,6 +5230,10 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 dropped = repair_uncites_source_quantity(original, value if isinstance(value, str) else replacement, sources)
                 if dropped:
                     rejected_blocks.append(f"{key}: {dropped}")
+                    continue
+                failed = repair_keeps_failed_source(value if isinstance(value, str) else replacement, sources)
+                if failed:
+                    rejected_blocks.append(f"{key}: {failed}")
                     continue
                 if list(replacement) != list(group[index]):
                     group[index] = replacement

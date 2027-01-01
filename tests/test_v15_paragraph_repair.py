@@ -181,6 +181,20 @@ def test_affected_paragraph_is_rewritten_whole():
     assert seen[1]["previousAttempt"] == COPIED
 
 
+def test_unchanged_rewrite_falls_through_to_targeted_repair():
+    fixed = REWORDED
+
+    async def call(prompt, payload):
+        if prompt == pr.REWRITE_PROMPT:
+            return {"changes": {"1.1": COPIED}}
+        if prompt == review.REPAIR_PROMPT:
+            return {"changes": {"1.1": fixed}}
+        return answer(payload)
+    with job():
+        plan, result = asyncio.run(review.enforce(plan_for(COPIED), D, call, grounded=True))
+    assert result["status"] == "passed" and plan["body"][0][2][1][1] == fixed
+
+
 def test_an_unrepaired_copy_is_never_accepted():
     async def call(prompt, payload):
         if prompt in (pr.REWRITE_PROMPT, review.REPAIR_PROMPT):

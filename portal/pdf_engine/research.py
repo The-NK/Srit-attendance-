@@ -22,6 +22,8 @@ def clean_text(value):
 
 
 async def _query(client, service, query):
+    if service == "openalex":
+        return await _openalex(client, query)
     if service.startswith("crossref"):
         response = await client.get("https://api.crossref.org/works", params={
             ("query.title" if service == "crossref" else "query.bibliographic"): query, "rows": 20, "select": "title,DOI,abstract",
@@ -42,14 +44,132 @@ def canonical_topic(text):
     return re.sub(r"\bhealth care\b", "healthcare", text, flags=re.I)
 
 
-async def scholarly_sources(topic, *, retry=False):
+def _doi(value):
+    return re.sub(r"^https?://(?:dx\.)?doi\.org/", "", str(value or ""), flags=re.I).strip()
+
+
+def _excerpt(abstract):
+    excerpt = abstract[:850]
+    if len(abstract) > 850:
+        endings = list(re.finditer(r"[.!?](?=\s|$)", excerpt))
+        if endings and endings[-1].end() >= 100:
+            excerpt = excerpt[:endings[-1].end()]
+        else:
+            excerpt = excerpt.rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+    return excerpt
+
+
+def _scholarly_score(topic, keywords, title, abstract, doi):
+    """Score a retrieved paper, or return None when the title or passage is off topic."""
+    heading = set(terms(canonical_topic(title)))
+    body = set(re.findall(r"\w+", canonical_topic(abstract).casefold()))
+    matches = len(heading.intersection(keywords))
+    coverage = len((heading | body).intersection(keywords))
+    if matches < min(2, len(keywords)) or coverage * 3 < len(keywords) * 2:
+        return None
+    score = matches + coverage
+    phrases = fallback_phrases(topic)
+    if phrases:
+        primary = [_stem(w) for w in phrases[0]]
+        title_words = [_stem(w) for w in re.findall(r"[^\W_]+", canonical_topic(title).casefold())]
+        if any(title_words[i:i + len(primary)] == primary for i in range(len(title_words) - len(primary) + 1)):
+            score += 4
+    if heading:
+        score += 2 * matches / len(heading)
+    if re.search(r"10\.(?:21203|48550|1101|2139|31219|5281)/", str(doi), re.I):
+        score -= 3
+    if re.search(r"\b(?:review|introduction|fundamentals|overview|principles)\b", title, re.I):
+        score += 1
+    return score
+
+
+def subject_queries(topic, disciplines=()):
+    """Discipline-appropriate recovery queries that keep the requested subject."""
+    base = " ".join(terms(canonical_topic(topic)))
+    queries = [base] if base else []
+    primary = (list(disciplines or []) or [""])[0]
+    literary = bool(re.search(
+        r"\b(?:novel|poem|poetry|play|literary|literature|fiction|narrative|irony)\b", topic, re.I,
+    ) or re.search(r"[A-Za-z]['’]s\s+[A-Z]", topic))
+    interpretive = ("primary source", "literary criticism") if literary else (
+        "official statistics", "government publication",
+    )
+    extra = {
+        "interpretive": interpretive,
+        "software": ("specification", "technical documentation"),
+        "quantitative": ("standard method", "engineering principles"),
+        "experimental": ("experimental method", "review"),
+    }.get(primary, ())
+    for suffix in extra:
+        if base:
+            queries.append(f"{base} {suffix}")
+    queries.extend(" ".join(phrase) for phrase in fallback_phrases(topic)[:2])
+    return [query for query in dict.fromkeys(queries) if len(query) > 3][:5]
+
+
+async def hydrate_passage(doi, topic=""):
+    """Retrieve a usable passage when a search abstract is missing or too short to support a claim."""
+    doi = _doi(doi)
+    if not re.fullmatch(r"10\.\d{4,9}/[^\s?#]+", doi):
+        return ""
+    from . import research_ledger as ledger
+
+    passage = ""
+    try:
+        async with httpx.AsyncClient(
+            timeout=8, follow_redirects=True,
+            headers={"User-Agent": "SRIT-academic-report/1.0 (educational report research)"},
+        ) as client:
+            for lookup in (ledger._crossref, ledger._openalex):
+                try:
+                    metadata = await asyncio.wait_for(lookup(client, doi), 8)
+                except (httpx.HTTPError, ValueError, KeyError, TypeError, asyncio.TimeoutError):
+                    continue
+                if metadata.get("retracted"):
+                    return ""
+                passage = clean_text(metadata.get("abstract"))
+                if len(passage) >= 100:
+                    break
+            if len(passage) < 100:
+                try:
+                    full = await asyncio.wait_for(ledger._full_text(client, doi, topic), 8)
+                except (httpx.HTTPError, ValueError, KeyError, TypeError, asyncio.TimeoutError):
+                    full = ""
+                passage = (passage + " " + clean_text(full)).strip()
+    except (httpx.HTTPError, ValueError, KeyError, TypeError, asyncio.TimeoutError, OSError):
+        return ""
+    return passage if len(passage) >= 100 else ""
+
+
+async def _recover_short_abstracts(topic, keywords, pending, accepted):
+    """Verify title-relevant papers whose search abstract was too short to use as evidence."""
+    known = {url for _, _, url, _ in accepted}
+    hydrated = []
+    for title, doi, url in pending[:6]:
+        if url in known:
+            continue
+        passage = await hydrate_passage(doi, topic)
+        score = _scholarly_score(topic, keywords, title, passage, doi) if passage else None
+        if score is None:
+            continue
+        hydrated.append((score, title, url, _excerpt(passage)))
+        known.add(url)
+    return hydrated
+
+
+async def scholarly_sources(topic, *, retry=False, recover=False):
     keywords = terms(canonical_topic(topic))
     if not keywords:
         return []
     query = " ".join(keywords)
-    services = ("crossref-broad",) if retry else ("crossref", "europepmc")
-    queries = [(service, query) for service in services]
-    if "ai" in keywords:
+    if recover:
+        services = ("crossref-broad", "openalex", "europepmc")
+        phrases = subject_queries(topic)[:3] or [query]
+    else:
+        services = ("crossref-broad",) if retry else ("crossref", "europepmc", "openalex")
+        phrases = [query]
+    queries = [(service, phrase) for service in services for phrase in phrases]
+    if "ai" in keywords and not recover:
         expanded = re.sub(r"\bai\b", "artificial intelligence", query)
         queries.append((services[0], expanded))
     async with httpx.AsyncClient(timeout=9) as client:
@@ -58,48 +178,39 @@ async def scholarly_sources(topic, *, retry=False):
             for service, phrase in queries
         ), return_exceptions=True)
     candidates = []
+    pending = []
+    seen = set()
     for rows in results:
         if isinstance(rows, BaseException):
             continue
         for title, doi, abstract in rows:
             title = clean_text(title)
             abstract = clean_text(abstract)
-            if not re.fullmatch(r"10\.\d{4,9}/[^\s?#]+", str(doi or "")) or len(abstract) < 100:
+            doi = _doi(doi)
+            if not re.fullmatch(r"10\.\d{4,9}/[^\s?#]+", doi):
                 continue
             if re.search(r"\b(retracted|retraction|erratum|corrigendum)\b", title, re.I):
                 continue
-            heading = set(terms(canonical_topic(title)))
-            body = set(re.findall(r"\w+", canonical_topic(abstract).casefold()))
-            matches = len(heading.intersection(keywords))
-            coverage = len((heading | body).intersection(keywords))
-            if matches < min(2, len(keywords)) or coverage * 3 < len(keywords) * 2:
-                continue
             url = "https://doi.org/" + quote(doi.lower(), safe="/:().-")
-            excerpt = abstract[:850]
-            if len(abstract) > 850:
-                endings = list(re.finditer(r"[.!?](?=\s|$)", excerpt))
-                if endings and endings[-1].end() >= 100:
-                    excerpt = excerpt[:endings[-1].end()]
-                else:
-                    excerpt = excerpt.rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
-            score = matches + coverage
-            # Prefer titles that name the requested subject as a whole.
-            phrases = fallback_phrases(topic)
-            if phrases:
-                primary = [_stem(w) for w in phrases[0]]
-                title_words = [_stem(w) for w in re.findall(r"[^\W_]+", canonical_topic(title).casefold())]
-                if any(title_words[i:i + len(primary)] == primary for i in range(len(title_words) - len(primary) + 1)):
-                    score += 4
-            # Among equally relevant titles, prefer those focused on the requested subject.
-            if heading:
-                score += 2 * matches / len(heading)
-            # Prefer published work and introductory reviews when relevance is comparable.
-            if re.search(r"10\.(?:21203|48550|1101|2139|31219|5281)/", str(doi), re.I):
-                score -= 3
-            if re.search(r"\b(?:review|introduction|fundamentals|overview|principles)\b", title, re.I):
-                score += 1
-            candidates.append((score, title, url, excerpt))
-    return [(title, url, note) for _, title, url, note in sorted(candidates, reverse=True)]
+            if url in seen:
+                continue
+            if len(abstract) < 100:
+                heading = set(terms(canonical_topic(title)))
+                if len(heading.intersection(keywords)) >= min(2, len(keywords)):
+                    pending.append((title, doi, url))
+                    seen.add(url)
+                continue
+            score = _scholarly_score(topic, keywords, title, abstract, doi)
+            if score is None:
+                continue
+            seen.add(url)
+            candidates.append((score, title, url, _excerpt(abstract)))
+    if recover or len(candidates) < 3:
+        candidates.extend(await _recover_short_abstracts(topic, keywords, pending, candidates))
+    unique = {}
+    for row in candidates:
+        unique.setdefault(row[2], row)
+    return [(title, url, note) for _, title, url, note in sorted(unique.values(), reverse=True)]
 
 
 _FRAMING = set(
@@ -266,69 +377,78 @@ async def broader_scholarly_sources(topic):
         )
 
     candidates = []
+    pending = []
     seen_titles, seen_dois = set(), set()
+
+    def consider(title, doi, abstract):
+        title, abstract = clean_text(title), clean_text(abstract)
+        doi = _doi(doi)
+        if not re.fullmatch(r"10\.\d{4,9}/[^\s?#]+", doi) or len(abstract) < 100:
+            return
+        if re.search(r"\b(retracted|retraction|erratum|corrigendum)\b", title, re.I):
+            return
+        heading = {_stem(w) for w in re.findall(r"[^\W_]+", canonical_topic(title).casefold())}
+        body = {_stem(w) for w in re.findall(r"[^\W_]+", canonical_topic(abstract).casefold())}
+        matched = [
+            p for p in phrases
+            if {_stem(w) for w in p} <= heading
+        ]
+        # A shared period or application does not make a paper about the main subject.
+        matched = [
+            p for p in matched
+            if any({_stem(w) for w in p} & g for g in primary_groups)
+        ]
+        anchor_hit = bool(anchor_stems) and len(heading & anchor_stems) >= min(2, len(anchor_stems))
+        if anchor_hit and anchor not in matched:
+            matched.append(anchor)
+        if not matched and len(head) >= 5 and head in heading and (
+            (heading | body) & {_stem(w) for w in context_words}
+        ):
+            matched = [(phrases[0][-1],)]
+        if not matched:
+            return
+        title_key = re.sub(r"\W+", "", title.casefold())
+        if title_key in seen_titles or doi.lower() in seen_dois:
+            return
+        seen_titles.add(title_key)
+        seen_dois.add(doi.lower())
+        excerpt = _excerpt(abstract)
+        score = 2 * len(heading & keywords) + 2 * len((body - heading) & keywords)
+        score += 2 * max(len(p) for p in matched)
+        if anchor_hit:
+            score += 12
+        # Prefer papers that also address the context or period named in the request.
+        context = keywords - {_stem(w) for w in phrases[0]} - {_stem(w) for w in _FRAMING}
+        score += 2 * len((heading | body) & context)
+        score += 3 * len(heading & context)
+        # A paper about the same subject in a different period or setting is weaker evidence.
+        if len(primary_groups) == 1 and context and not anchor_hit and not ((heading | body) & context):
+            score -= 100
+        requested_centuries = _centuries(topic)
+        if requested_centuries:
+            source_centuries = _centuries(title + " " + excerpt)
+            if source_centuries and not (requested_centuries & source_centuries):
+                score -= 100
+        if phrases[0] in matched:
+            score += 4
+        if re.search(r"10\.(?:21203|48550|1101|2139|31219|59350)/", doi, re.I):
+            score -= 4
+        url = "https://doi.org/" + quote(doi.lower(), safe="/:().-")
+        candidates.append((score, title, url, excerpt))
+
     for rows in results:
         if isinstance(rows, BaseException):
             continue
         for title, doi, abstract in rows:
             title, abstract = clean_text(title), clean_text(abstract)
-            if not re.fullmatch(r"10\.\d{4,9}/[^\s?#]+", str(doi or "")) or len(abstract) < 100:
+            doi = _doi(doi)
+            if len(abstract) < 100 and re.fullmatch(r"10\.\d{4,9}/[^\s?#]+", doi or ""):
+                heading = {_stem(w) for w in re.findall(r"[^\W_]+", canonical_topic(title).casefold())}
+                if any({_stem(w) for w in phrase} <= heading for phrase in phrases):
+                    pending.append((title, doi))
                 continue
-            if re.search(r"\b(retracted|retraction|erratum|corrigendum)\b", title, re.I):
-                continue
-            heading = {_stem(w) for w in re.findall(r"[^\W_]+", canonical_topic(title).casefold())}
-            body = {_stem(w) for w in re.findall(r"[^\W_]+", canonical_topic(abstract).casefold())}
-            matched = [
-                p for p in phrases
-                if {_stem(w) for w in p} <= heading
-            ]
-            # A shared period or application does not make a paper about the main subject.
-            matched = [
-                p for p in matched
-                if any({_stem(w) for w in p} & g for g in primary_groups)
-            ]
-            anchor_hit = bool(anchor_stems) and len(heading & anchor_stems) >= min(2, len(anchor_stems))
-            if anchor_hit and anchor not in matched:
-                matched.append(anchor)
-            if not matched and len(head) >= 5 and head in heading and (
-                (heading | body) & {_stem(w) for w in context_words}
-            ):
-                matched = [(phrases[0][-1],)]
-            if not matched:
-                continue
-            title_key = re.sub(r"\W+", "", title.casefold())
-            if title_key in seen_titles or doi.lower() in seen_dois:
-                continue
-            seen_titles.add(title_key)
-            seen_dois.add(doi.lower())
-            excerpt = abstract[:850]
-            if len(abstract) > 850:
-                endings = list(re.finditer(r"[.!?](?=\s|$)", excerpt))
-                excerpt = (
-                    excerpt[:endings[-1].end()]
-                    if endings and endings[-1].end() >= 100
-                    else excerpt.rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
-                )
-            score = 2 * len(heading & keywords) + 2 * len((body - heading) & keywords)
-            score += 2 * max(len(p) for p in matched)
-            if anchor_hit:
-                score += 12
-            # Prefer papers that also address the context or period named in the request.
-            context = keywords - {_stem(w) for w in phrases[0]} - {_stem(w) for w in _FRAMING}
-            score += 2 * len((heading | body) & context)
-            score += 3 * len(heading & context)
-            # A paper about the same subject in a different period or setting is weaker evidence.
-            if len(primary_groups) == 1 and context and not anchor_hit and not ((heading | body) & context):
-                score -= 100
-            requested_centuries = _centuries(topic)
-            if requested_centuries:
-                source_centuries = _centuries(title + " " + excerpt)
-                if source_centuries and not (requested_centuries & source_centuries):
-                    score -= 100
-            if phrases[0] in matched:
-                score += 4
-            if re.search(r"10\.(?:21203|48550|1101|2139|31219|59350)/", doi, re.I):
-                score -= 4
-            url = "https://doi.org/" + quote(doi.lower(), safe="/:().-")
-            candidates.append((score, title, url, excerpt))
+            consider(title, doi, abstract)
+    if sum(score > -50 for score, *_rest in candidates) < 2:
+        for title, doi in pending[:6]:
+            consider(title, doi, await hydrate_passage(doi, topic))
     return [(title, url, note) for _, title, url, note in sorted(candidates, reverse=True)]

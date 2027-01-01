@@ -1,6 +1,6 @@
 # SRIT V15.1 — Final Free-Hosting Deployment, Data Protection, and Rollback Plan
 
-> **Release status:** Consolidated release candidate **`release/v15.1-production` → `main` (PR #5)** prepared for owner review **only**. **`origin/main` (`e6d789c`) and live Render production are untouched.** Do **not** merge or deploy until the owner explicitly approves the updated candidate.
+> **Release status:** PR #6 evidence-closure review. **`origin/main` is `943dc2c`.** Live Render branch, auto-deploy switch, and environment variables were not readable from this review. Do **not** merge or deploy until the owner explicitly approves. Merging may trigger Render auto-deploy because `render.yaml` sets `autoDeploy: true`. Before any deployment, set **`SRIT_ALLOW_PAID_PROVIDERS=0`**.
 
 ---
 
@@ -104,7 +104,7 @@ Run immediately after owner-approved merge & deploy against `BASE_URL` (e.g., `h
 
 ## 6. Rollback Plan
 
-1. **Instant Render rollback (< 2 min):** Render Dashboard → `srit-ecap-attendance` → **Events / Deploys** → roll back to `origin/main` (`e6d789c`). Verify `/api/health` (`200`), `/`, and `/api/diagnose` (`401`).
+1. **Instant Render rollback (< 2 min):** Render Dashboard → `srit-ecap-attendance` → **Events / Deploys** → roll back to `origin/main` (`943dc2c`). Verify `/api/health` (`200`), `/`, and `/api/diagnose` (`401`). This review did not exercise a live rollback.
 2. **Permanent Git revert (never force-push):** `git revert -m 1 <PR5_MERGE_SHA>` on a revert branch, PR into `main`, verify CI green, merge.
 3. **Emergency student-tools disable:** Set `ENABLE_STUDENT_TOOLS=false` in Render Dashboard to keep `/` Attendance Tracker live while disabling all `/tools/*`.
 4. **Backup restore (off-host / persistent storage):** `python scripts/portal_backup.py restore <archive.zip> <target-dir>` and verify `PRAGMA integrity_check == 'ok'`.

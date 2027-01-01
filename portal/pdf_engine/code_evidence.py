@@ -106,6 +106,13 @@ _ALLOWED_NODES = (
 )
 
 
+def _clip_repr(value):
+    text = repr(value)
+    if len(text) > 120:
+        return text[:117] + "..."
+    return text
+
+
 def _bounded_int(limit):
     def check(*args):
         if any(type(a) is not int or abs(a) > limit for a in args):
@@ -149,13 +156,15 @@ def _math_members():
 
 
 class Interpreter:
-    def __init__(self):
+    def __init__(self, record_assertions=False):
         self.steps = 0
         self.allocated = 0
         self.depth = 0
         self.output = []
         self.called_functions = set()
         self.assertions = 0
+        self.record_assertions = record_assertions
+        self.assertion_records = []
         self.deadline = time.monotonic() + 0.5
         self.builtins = {
             "len": len, "sum": sum, "min": min, "max": max, "abs": abs,
@@ -422,12 +431,48 @@ class Interpreter:
             elif isinstance(node, (ast.Import, ast.ImportFrom)):
                 self.bind_import(node, env)
             elif isinstance(node, ast.Assert):
+                if self.record_assertions:
+                    self.assertion_records.append(self._record_assertion(node.test, env))
+                    if self.assertion_records[-1]["passed"] and not isinstance(node.test, ast.Constant):
+                        self.assertions += 1
+                    continue
                 if not self.expr(node.test, env):
-                    raise AssertionError("An assertion in the code sample failed.")
+                    raise AssertionError(self.assertion_detail(node.test, env))
                 if not isinstance(node.test, ast.Constant):
                     self.assertions += 1
             else:
                 raise UnsupportedCode("Unsupported code statement.")
+
+    def _record_assertion(self, test, env):
+        record = {"passed": False, "left": None, "right": None, "op": ""}
+        try:
+            record["passed"] = bool(self.expr(test, env))
+            if isinstance(test, ast.Compare) and len(test.ops) == 1 and len(test.comparators) == 1:
+                record["left"] = self.expr(test.left, env)
+                record["right"] = self.expr(test.comparators[0], env)
+                record["op"] = type(test.ops[0]).__name__
+        except Exception:
+            record["passed"] = False
+        return record
+
+    def assertion_detail(self, test, env):
+        """Describe a failed check with the values the program actually produced."""
+        detail = "An assertion in the code sample failed."
+        if not isinstance(test, ast.Compare) or len(test.ops) != 1 or len(test.comparators) != 1:
+            return detail
+        try:
+            left = self.expr(test.left, env)
+            right = self.expr(test.comparators[0], env)
+        except Exception:
+            return detail
+        return (
+            detail
+            + " The check compared "
+            + _clip_repr(left)
+            + " with "
+            + _clip_repr(right)
+            + "."
+        )
 
     def lookup(self, name, env):
         if name in env:
@@ -641,9 +686,11 @@ class Interpreter:
             kwargs = {k.arg: self.expr(k.value, env) for k in node.keywords}
             if isinstance(node.func, ast.Attribute):
                 return self.method(self.expr(node.func.value, env), node.func.attr, args, kwargs)
-            if not isinstance(node.func, ast.Name):
-                raise UnsupportedCode("Unsupported call.")
-            fn = self.lookup(node.func.id, env)
+            if isinstance(node.func, ast.Name):
+                fn = self.lookup(node.func.id, env)
+            else:
+                # A function, builtin or imported helper may be called after lookup.
+                fn = self.expr(node.func, env)
             if isinstance(fn, _Function):
                 return self.call(fn, args, kwargs)
             if id(fn) in self.module_functions and self.module_functions[id(fn)][0].members.get(
@@ -757,8 +804,11 @@ def _check(code):
             raise UnsupportedCode("Code is too large to verify.")
         output = _sql(code) if sql else Interpreter().run(code)
         return json.dumps({**result, "status": "executed", "language": "SQL" if sql else "Python", "output": output})
-    except AssertionError:
-        return json.dumps({**result, "status": "failed", "detail": "An assertion in the code sample failed."})
+    except AssertionError as exc:
+        detail = str(exc).strip() or "An assertion in the code sample failed."
+        if not detail.startswith("An assertion in the code sample failed."):
+            detail = "An assertion in the code sample failed."
+        return json.dumps({**result, "status": "failed", "detail": detail[:400]})
     except Exception:
         # Fragments, pseudocode and unsupported languages remain proposals.
         return json.dumps({**result, "status": "not-executed"})
@@ -766,6 +816,16 @@ def _check(code):
 
 def check_code(code):
     return json.loads(_check(str(code)))
+
+
+def assertion_records(code):
+    """Re-run the sample and record each comparison assertion, including failed checks."""
+    interpreter = Interpreter(record_assertions=True)
+    try:
+        interpreter.run(str(code))
+    except Exception:
+        return interpreter.assertion_records
+    return interpreter.assertion_records
 
 
 def demonstration_issue(code):
@@ -814,6 +874,7 @@ def diagnostic(code):
 
 SANDBOX_RULES = (
     "Use plain functions, lists, tuples, dictionaries, sets, comprehensions, lambda sort keys, f-strings and assertions. "
+    "A function, lambda, builtin or imported helper stored in a dictionary or list may be called after lookup. "
     "You may import only heapq, math and collections (deque, defaultdict, Counter). "
     "Do not use classes, other imports, exceptions, with blocks, hash(), file access or random functions. "
     "Names may not start with an underscore, so name every loop variable, including unused ones. "

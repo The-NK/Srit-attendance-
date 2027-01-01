@@ -1061,6 +1061,18 @@ def _page_prose(page: dict[str, Any]) -> str:
     return " ".join(parts)
 
 
+def _code_listing_key(text: Any) -> str:
+    """Compare listings after prose cleaning has turned identifier underscores into spaces."""
+    return " ".join(re.findall(r"[a-z0-9]+", str(text or "").casefold().replace("_", " ")))
+
+
+def _paragraph_echoes_code(paragraph: Any, code: Any) -> bool:
+    listing = _code_listing_key(code)
+    if len(listing.split()) < 8:
+        return False
+    return listing in _code_listing_key(paragraph)
+
+
 def _drop_code_echo(page: Any) -> Any:
     """Remove paragraphs that repeat a section's multi-line code listing as prose."""
     if not isinstance(page, dict) or not isinstance(page.get("sections"), list):
@@ -1068,10 +1080,9 @@ def _drop_code_echo(page: Any) -> Any:
     sections = []
     for sec in page["sections"]:
         code = str(sec.get("code") or "") if isinstance(sec, dict) else ""
-        listing = " ".join(code.split())
         if "\n" in code.strip() and isinstance(sec.get("paragraphs"), list):
             sec = dict(sec, paragraphs=[
-                para for para in sec["paragraphs"] if listing not in " ".join(str(para).split())
+                para for para in sec["paragraphs"] if not _paragraph_echoes_code(para, code)
             ])
         equation = re.sub(r"\s+", "", str(sec.get("equation") or "")) if isinstance(sec, dict) else ""
         if equation and isinstance(sec.get("paragraphs"), list):
@@ -1286,6 +1297,7 @@ async def _provider_call(instruction: str, payload: Any, search: bool = False, t
     except AIProviderError as exc:
         error = ValueError(exc.message)
         error.provider_failure = True
+        error.provider_code = exc.code
         raise error from None
 
 
@@ -1410,6 +1422,9 @@ async def discover_sources(
         from .research import broader_scholarly_sources
 
         add_papers(await broader_scholarly_sources(topic))
+    if len(found) < min_required:
+        # Short or missing search abstracts are verified from the registry or open full text.
+        add_papers(await scholarly_sources(topic, recover=True))
     if len(found) < min_required and re.search(
         r"\b(?:nuclear|radioactive)\s+wastes?\b", topic, re.I
     ) and re.search(r"\benvironment(?:al)?\b", topic, re.I):
@@ -1801,7 +1816,17 @@ def _clean_code_snippet(raw: Any, raw_label: Any = "") -> Optional[tuple[Any, ..
     while lines and not lines[-1].strip():
         lines.pop()
     if not lines or len(lines) > 18 or len("\n".join(lines)) > 1200:
-        raise ValueError("Code snippet must be concise (1 to 18 lines, under 1200 characters).")
+        from .academic_plan import fit_generated_code
+
+        fitted = fit_generated_code("\n".join(lines))
+        lines = [ln.rstrip() for ln in fitted.splitlines()]
+        while lines and not lines[0].strip():
+            lines.pop(0)
+        while lines and not lines[-1].strip():
+            lines.pop()
+        if not lines or len(lines) > 18 or len("\n".join(lines)) > 1200:
+            raise ValueError("Code snippet must be concise (1 to 18 lines, under 1200 characters).")
+        src = "\n".join(lines)
     cleaned_src = "\n".join(lines).translate(_GLYPH_MAP)
     import sys
 
@@ -2368,7 +2393,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             k, raw, list(chapters), subject_contract.get("disciplines", []),
         )
         plan_key = "academic-plan-v15:" + digest(
-            (raw, supplied_notes, k, total, research_record, academic_plan.PROMPT)
+            (raw, supplied_notes, k, total, research_record, academic_plan.PROMPT, d.get("sdgs"))
         )
         prewriting = await stage(
             plan_key, academic_plan.create, d, layout, subject_contract, research_record, provider_call,
@@ -2451,6 +2476,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 job = checkpoints.current.get()
                 if job is not None:
                     job.put(plan_key, prewriting)
+        from .content_recovery import selected_sdgs
+
+        prewriting = dict(prewriting, selectedSdgs=selected_sdgs(d))
         if k == "mini" and len(chapters) > 2 and planning_chapters[2] != chapters[2]:
             # Correct plans saved before the example report's chapter title was removed.
             prewriting = copy.deepcopy(prewriting)
@@ -3176,6 +3204,25 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                             mapped[sp["pageId"]] = cand
             except Exception:
                 pass
+            still_defective = [
+                sp for sp in defective
+                if _page_defect_reason(mapped.get(sp["pageId"]), sp)
+            ]
+            if still_defective:
+                try:
+                    retry_ans = await _cached_call(
+                        instruction,
+                        dict(page_payload, pages=still_defective, allPagesOverview=all_pages_overview),
+                    )
+                    retry_map = _map_batch_response(retry_ans, still_defective)
+                    for sp in still_defective:
+                        cand = retry_map.get(sp["pageId"])
+                        if isinstance(cand, dict) and isinstance(cand.get("sections"), list) and cand["sections"]:
+                            issue = _page_defect_reason(cand, sp)
+                            if not issue or issue.startswith("returned "):
+                                mapped[sp["pageId"]] = cand
+                except Exception:
+                    pass
 
         ordered: list[dict[str, Any]] = []
         for sp in batch:
@@ -3615,10 +3662,15 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         from . import paragraph_repair
 
         paragraph_repair.cite_restated_figures(plan, subject_contract, " ".join([supplied_notes, teaching or ""]))
+    _emit("Step 3/4: Verifying sources, calculations and measurement claims…", 80)
     await verify_generated(plan, supplied_notes, teaching, src, facts, _cached_call)
     from .display_consistency import normalize_generated_display
 
     normalize_generated_display(plan, " ".join([supplied_notes, teaching]))
+    from .performance_recovery import recover_generated_performance
+
+    if recover_generated_performance(plan, supplied_notes):
+        verify_claims(plan, supplied_notes, teaching)
     rebalance_adjacent_pages(plan, k)
     try:
         plan = validate_and_polish_plan(k, plan)
@@ -3626,10 +3678,19 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         if "Worked calculation error detected:" in str(v_err):
             _emit("Step 3/4: Verifying & correcting worked arithmetic…", 82)
             logger.info("Running bounded arithmetic verification pass: %s", v_err)
-            if await repair_arithmetic_async(k, plan):
+            repaired = False
+            for _ in range(2):
+                if not await repair_arithmetic_async(k, plan):
+                    break
                 verify_claims(plan, supplied_notes, teaching)
-                plan = validate_and_polish_plan(k, plan)
-            else:
+                try:
+                    plan = validate_and_polish_plan(k, plan)
+                    repaired = True
+                    break
+                except ValueError as again:
+                    if "Worked calculation error detected:" not in str(again):
+                        raise
+            if not repaired:
                 raise
         else:
             raise
@@ -3659,6 +3720,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
     plan["textVersion"] = TEXT_VERSION
     plan["evidenceContract"] = evidence_contract.seal(subject_contract)
     plan["evidenceLedger"] = evidence_contract.build_ledger(plan, d, subject_contract)
+    if d.get("source") == "ai":
+        from .content_recovery import prepare_generated_plan
+
+        prepare_generated_plan(plan, d)
     missing_evidence = [name for name, present in plan["evidenceLedger"]["coverage"].items() if not present]
     if missing_evidence:
         plan.setdefault("qaWarnings", []).append(

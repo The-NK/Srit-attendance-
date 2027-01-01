@@ -80,6 +80,34 @@ def test_verdicts_are_saved_and_reused():
     assert len(calls) == 1
 
 
+def test_omitted_claim_is_judged_again_on_its_own():
+    calls = []
+
+    async def call(prompt, payload):
+        calls.append([claim["id"] for claim in payload["claims"]])
+        rows = []
+        for claim in payload["claims"]:
+            if len(calls) <= 2 and "Cooling" in claim["claim"]:
+                continue
+            sentence = 2 if "Cooling" in claim["claim"] or "catalyst" in claim["claim"] else 1
+            evidence = ["2"] if sentence == 2 else [1]
+            rows.append(dict(id=claim["id"], supported=True, evidence=evidence, reason=""))
+        return {"results": rows}
+
+    faithful = "Families in the studied regions took on fewer loans after credit became dearer [1]."
+    other = "Cooling the reactor slowed the decomposition of the catalyst in every trial [1]."
+    s = src(
+        "Raising interest rates reduced household borrowing across the surveyed provinces. "
+        "Cooling the reactor slowed the decomposition of the catalyst in every trial."
+    )
+    with entailment.scope(ON):
+        asyncio.run(entailment.judge([faithful, other], s, call))
+        assert entailment.verdict(faithful, s["1"])["ok"]
+        assert entailment.verdict(other, s["1"])["ok"]
+    assert len(calls) >= 3
+    assert any(len(ids) == 1 for ids in calls)
+
+
 @pytest.mark.parametrize("reply", [None, {"results": "x"}, {"results": [{"id": "c0", "supported": "yes"}]},
                                    {"results": [{"id": "c0", "supported": True, "evidence": [99]}]}])
 def test_incomplete_judgement_fails_closed(reply):
@@ -130,6 +158,12 @@ def engine(rewrite, defects=(), bad=(), unfaithful=()):
             return {"defects": list(defects(payload) if callable(defects) else defects)}
         if prompt == pr.MEANING_REWRITE_PROMPT:
             return {"changes": {k: rewrite(row) for k, row in payload["paragraphs"].items()}}
+        if prompt == review.REPAIR_PROMPT:
+            blocks = payload.get("blocks") or {}
+            return {"changes": {
+                k: rewrite({"paragraph": value if isinstance(value, str) else str(value)})
+                for k, value in blocks.items()
+            }}
         if prompt == pr.FIDELITY_PROMPT:
             return {"results": [dict(id=s["id"], correct=not any(w in s["text"] for w in unfaithful),
                                      reason="It distorts the source.") for s in payload["statements"]]}
@@ -160,7 +194,7 @@ def test_repeated_failure_changes_strategy_and_never_installs_distortion():
         out = asyncio.run(pr.rewrite(plan, D, engine(lambda row: seen.append(dict(row)) or bad,
                                                      unfaithful=["guarantees"]),
                                      {"1.1": f}, sources(), None, set(), [], inv))
-    assert out == {"1.1": COPIED}
+    assert out == {}
     assert seen[2]["strategy"] == "rebuild" and "previousAttempt" not in seen[2]
 
 
@@ -309,6 +343,10 @@ def test_textbook_sections_become_evidence():
     assert fetch(bg.textbook, {"book": "Unlisted", "section": "x"}, "") == []
     assert fetch(bg.textbook, dict(CHOICE, section="quantum"), "") == []
     assert fetch(bg.textbook, "nonsense", "") == []
+    assert not bg.section_matches("artificial intelligence", "8.5 Data Warehousing, Data Lakes, and Business Intelligence")
+    assert not bg.section_matches("autonomous systems", "6.5 File Systems")
+    assert not bg.section_matches("intelligent agents", "13.4 Towards Intelligent Autonomous Networked Super Systems")
+    assert bg.section_matches("urbanization", "20.2 Urbanization", "20 Population")
 
 
 def test_background_passages_keep_context_and_drop_unusable_text():

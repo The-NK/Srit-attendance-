@@ -47,6 +47,141 @@ Return {"results":[{"id":"ID","supported":true or false,"evidence":[1],"reason":
 
 _active = contextvars.ContextVar("entailment", default=None)
 _CITE = re.compile(r"\s*\[\d+(?:\s*,\s*\d+)*\]")
+# A cited sentence may not add a strength, condition, result or mechanism that the passage never states.
+# The entailment model has accepted such additions when the quote shared the topic nouns.
+_ADDED_FACT = re.compile(
+    r"\b(?:heavily|strictly|always|never|entirely|fully|solely|must|"
+    r"simple|complex|uncertain|multi-stage|bounded|boundaries|boundary|"
+    r"reliable|reliability|performance|execution|executing|adhere|adheres)\b",
+    re.I,
+)
+
+
+def unsupported_addition(claim, passage):
+    """Return the added fact absent from the passage, or an empty string."""
+    text = str(passage or "").casefold()
+    if not text.strip():
+        return ""
+    claim_text = _CITE.sub(" ", str(claim or ""))
+    for match in _ADDED_FACT.finditer(claim_text):
+        token = match.group(0).casefold()
+        if token not in text and not (token.endswith("s") and token[:-1] in text):
+            return token
+    return ""
+
+
+# A cited sentence that points back with "these" or "that" can borrow a finding
+# the passage states about a different subject. Shared topic words do not repair that shift.
+# A field-wide subject can also inherit a limitation the passage assigns to the source document.
+_SUBJECT_OPEN = re.compile(
+    r"^\s*(?:that|these|this|those|such)\s+(.*)$",
+    re.I,
+)
+_FIELD_SCOPE = re.compile(r"\b(?:current|existing|published)\s+(?:literature|research|studies)\b", re.I)
+_FIELD_ACTOR = re.compile(
+    r"\b(?:current|existing|published)\s+(?:literature|research|studies|approaches)\b",
+    re.I,
+)
+_FIELD_PROPOSAL = re.compile(
+    r"\b(?:propos(?:e|es|ing)|introduc(?:e|es|ing)|address(?:es|ing)|develop(?:s|ing)|present(?:s|ing))\b",
+    re.I,
+)
+_DOCUMENT_PROPOSAL = re.compile(
+    r"\b(?:this|the present|the current)\s+(?:mini[- ]?)?(?:review|paper|article|survey|chapter|study|work)\b"
+    r"|\b(?:we|our)\s+(?:introduce|propose|present|develop)",
+    re.I,
+)
+_NAMES_DOCUMENT = re.compile(
+    r"\b(?:this|the cited|the)\s+(?:mini[- ]?)?(?:review|paper|article|survey|chapter|study|work)\b",
+    re.I,
+)
+_SELF_SCOPE = re.compile(
+    r"\b(?:this|the present|the current)\s+(?:mini[- ]?)?(?:review|paper|article|survey|chapter|study)\b",
+    re.I,
+)
+_SCOPE_LIMIT = frozenset({
+    "illustrative", "example", "examples", "survey", "surveys", "comprehensive", "narrow", "narrower",
+})
+_SUBJECT_STOP = frozenset({
+    "is", "are", "was", "were", "be", "been", "being", "am", "do", "does", "did",
+    "has", "have", "had", "can", "could", "may", "might", "must", "shall", "should",
+    "will", "would", "go", "goes", "went", "of", "in", "on", "for", "with", "to",
+    "from", "by", "as", "that", "which", "who", "whom", "whose", "and", "or", "but",
+    "determine", "determines", "provide", "provides", "reflect", "reflects",
+    "explore", "explores", "incorporate", "incorporates", "utilize", "utilizes",
+    "extend", "extends", "automate", "automates", "require", "requires", "serve",
+    "serves", "highlight", "highlights", "consider", "considers", "suggest",
+    "suggests", "show", "shows", "give", "gives", "lack", "lacks", "emphasize",
+    "emphasizes", "address", "addresses", "establish", "establishes", "embed",
+    "embeds", "explain", "explains", "interpret", "interprets", "link", "links",
+    "join", "joins", "study", "studies", "check", "checks", "follow", "follows",
+    "change", "changes", "plan", "plans", "support", "supports", "mean", "means",
+    "treat", "treats", "chart", "charts", "cover", "covers", "ask", "asks",
+    "map", "maps", "supply", "supplies", "offer", "offers",
+    "remain", "remains", "depend", "depends", "enable", "enables", "allow",
+    "allows", "include", "includes", "use", "uses", "make", "makes", "keep",
+    "keeps", "need", "needs", "help", "helps", "lead", "leads", "cause", "causes",
+})
+_DISCOURSE_SUBJECT = frozenset({
+    "process", "approach", "method", "framework", "system", "result", "finding",
+    "study", "work", "paper", "review", "analysis", "shift", "transition",
+    "change", "point", "view", "case", "design", "project", "report",
+})
+
+
+def _subject_head(claim):
+    text = _CITE.sub(" ", str(claim or "")).strip()
+    match = _SUBJECT_OPEN.match(text)
+    if not match:
+        return ""
+    taken = []
+    for word in re.findall(r"[A-Za-z][A-Za-z'-]*", match.group(1)):
+        low = word.casefold()
+        if low in _SUBJECT_STOP or low.endswith(("ed", "ing")):
+            break
+        taken.append(low)
+        if len(taken) >= 3:
+            break
+    return taken[-1] if taken else ""
+
+
+def unsupported_attachment(claim, passage):
+    """Return a subject the passage does not attach to the stated finding."""
+    text = str(passage or "")
+    if not text.strip():
+        return ""
+    claim_text = _CITE.sub(" ", str(claim or ""))
+    if _FIELD_SCOPE.search(claim_text) and _SELF_SCOPE.search(text):
+        claim_limits = _SCOPE_LIMIT & set(concept_tokens(claim_text))
+        passage_limits = _SCOPE_LIMIT & set(concept_tokens(text))
+        if claim_limits & passage_limits:
+            return "literature"
+    # A field-wide actor cannot inherit a proposal the passage assigns to the source document.
+    if (
+        _FIELD_ACTOR.search(claim_text)
+        and _FIELD_PROPOSAL.search(claim_text)
+        and _DOCUMENT_PROPOSAL.search(text)
+        and not _NAMES_DOCUMENT.search(claim_text)
+    ):
+        return "literature"
+    head = _subject_head(claim)
+    if not head or head in _DISCOURSE_SUBJECT or len(head) < 4:
+        return ""
+    passage_tokens = set(concept_tokens(text))
+    head_tokens = set(concept_tokens(head))
+    if head_tokens & passage_tokens:
+        return ""
+    claim_tokens = [
+        token for token in concept_tokens(claim)
+        if token not in head_tokens and len(token) >= 5
+    ]
+    parts = sentences(text)
+    for index, sentence in enumerate(parts):
+        window = sentence if index == 0 else parts[index - 1] + " " + sentence
+        shared = [token for token in claim_tokens if token in set(concept_tokens(window))]
+        if len(shared) >= 2:
+            return head
+    return ""
 
 
 def enabled_for(contract):
@@ -184,51 +319,99 @@ async def judge(texts, sources, call, topic=""):
     numbered = {n: [str(s["passage"]).strip()] if _relations(s) else sentences(str(s.get("passage") or ""))
                 for n, s in sources.items() if _eligible(s)}
 
+    def claim_id(row, todo):
+        if not isinstance(row, dict):
+            return ""
+        cid = str(row.get("id"))
+        if cid in todo:
+            return cid
+        if cid.isdigit() and f"c{cid}" in todo:
+            return f"c{cid}"
+        return ""
+
+    def evidence_indexes(picked, parts):
+        if isinstance(picked, (int, str)) and not isinstance(picked, bool):
+            picked = [picked]
+        if not isinstance(picked, list):
+            return []
+        found = []
+        for item in picked:
+            if isinstance(item, str) and item.strip().isdigit():
+                found.append(int(item.strip()))
+            elif isinstance(item, int) and not isinstance(item, bool):
+                found.append(item)
+            elif isinstance(item, str):
+                match = next((i for i, part in enumerate(parts, 1) if item.strip() == part), 0)
+                if match:
+                    found.append(match)
+        return found
+
+    def accept(todo, answer):
+        rows = answer.get("results") if isinstance(answer, dict) else None
+        for row in rows if isinstance(rows, list) else []:
+            cid = claim_id(row, todo)
+            if not cid or not isinstance(row.get("supported"), bool):
+                continue
+            (sid, key), (claim, n) = todo[cid]
+            reason = " ".join(str(row.get("reason") or "").split())[:300]
+            if row["supported"]:
+                quote = _window(numbered[n], evidence_indexes(row.get("evidence"), numbered[n]), claim)
+                if quote and not _quote_matches(quote, sources[n]["passage"]):
+                    spans = [p for p in sentences(quote) if _quote_matches(p, sources[n]["passage"])]
+                    quote = max(spans, key=len, default="")
+                if not quote:
+                    continue
+                record = dict(ok=True, quote=quote)
+                added = unsupported_addition(claim, sources[n].get("passage"))
+                attached = unsupported_attachment(claim, sources[n].get("passage"))
+                if added:
+                    record = dict(ok=False, reason=f"The claim adds '{added}', which the cited passage does not state.")
+                elif attached:
+                    record = dict(ok=False, reason=f"The claim attaches the finding to '{attached}', which the cited passage does not state.")
+                elif not _relations(sources[n]) and not _numbers_present(claim, quote):
+                    record = dict(ok=False, reason="A number in the claim is absent from the supporting sentences.")
+            else:
+                record = dict(ok=False, reason=reason)
+                if row.get("standard") is True and _detachable(claim, sources[n]) and not re.search(
+                        r"revers|opposite|contradict|incorrect|wrong", reason, re.I):
+                    record["standard"] = True
+            state.setdefault(sid, {})[key] = record
+            todo.pop(cid)
+
+    async def ask(todo):
+        used = sorted({n for _, (_, n) in todo.values()})
+        payload = dict(
+            topic=topic,
+            sources={n: dict(title=sources[n].get("title"), authors=list(sources[n].get("authors") or [])[:4],
+                             year=sources[n].get("year"), scope=sources[n].get("evidenceScope"),
+                             sentences={str(i): s for i, s in enumerate(numbered[n], 1)}) for n in used},
+            claims=[dict(id=cid, source=n, claim=_CITE.sub("", claim)) for cid, (_, (claim, n)) in todo.items()],
+        )
+        try:
+            return await call(PROMPT, payload)
+        except (ValueError, asyncio.TimeoutError) as exc:
+            if getattr(exc, "provider_failure", False):
+                raise
+            return None
+
     async def run(chunk):
         todo = {f"c{i}": row for i, row in enumerate(chunk)}
         for _ in range(2):
-            used = sorted({n for _, (_, n) in todo.values()})
-            payload = dict(
-                topic=topic,
-                sources={n: dict(title=sources[n].get("title"), authors=list(sources[n].get("authors") or [])[:4],
-                                 year=sources[n].get("year"), scope=sources[n].get("evidenceScope"),
-                                 sentences={str(i): s for i, s in enumerate(numbered[n], 1)}) for n in used},
-                claims=[dict(id=cid, source=n, claim=_CITE.sub("", claim)) for cid, (_, (claim, n)) in todo.items()],
-            )
-            try:
-                answer = await call(PROMPT, payload)
-            except (ValueError, asyncio.TimeoutError) as exc:
-                if getattr(exc, "provider_failure", False):
-                    raise
-                continue
-            rows = answer.get("results") if isinstance(answer, dict) else None
-            for row in rows if isinstance(rows, list) else []:
-                cid = str(row.get("id")) if isinstance(row, dict) else ""
-                if cid not in todo or not isinstance(row.get("supported"), bool):
-                    continue
-                (sid, key), (claim, n) = todo[cid]
-                reason = " ".join(str(row.get("reason") or "").split())[:300]
-                if row["supported"]:
-                    picked = row.get("evidence") if isinstance(row.get("evidence"), list) else []
-                    quote = _window(numbered[n], picked, claim)
-                    if quote and not _quote_matches(quote, sources[n]["passage"]):
-                        spans = [p for p in sentences(quote) if _quote_matches(p, sources[n]["passage"])]
-                        quote = max(spans, key=len, default="")
-                    if not quote:
-                        continue
-                    record = dict(ok=True, quote=quote)
-                    if not _relations(sources[n]) and not _numbers_present(claim, quote):
-                        record = dict(ok=False, reason="A number in the claim is absent from the supporting sentences.")
-                else:
-                    record = dict(ok=False, reason=reason)
-                    if row.get("standard") is True and _detachable(claim, sources[n]) and not re.search(
-                            r"revers|opposite|contradict|incorrect|wrong", reason, re.I):
-                        record["standard"] = True
-                state.setdefault(sid, {})[key] = record
-                todo.pop(cid)
+            answer = await ask(todo)
+            if answer is not None:
+                accept(todo, answer)
             if not todo:
                 return
-        raise RecoverableAcademicError("The citation support check is incomplete. Your work is saved; retry to continue.")
+        # A batch can omit one claim. Judge each leftover claim on its own before failing closed.
+        for cid in list(todo):
+            for _ in range(2):
+                answer = await ask({cid: todo[cid]})
+                if answer is not None:
+                    accept(todo, answer)
+                if cid not in todo:
+                    break
+        if todo:
+            raise RecoverableAcademicError("The citation support check is incomplete. Your work is saved; retry to continue.")
 
     try:
         results = await asyncio.gather(*(run(pending[i:i + BATCH]) for i in range(0, len(pending), BATCH)),

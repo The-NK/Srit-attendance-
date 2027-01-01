@@ -486,3 +486,107 @@ def validate_example(plan):
         raise ValueError("Show the selected formula using its defined variables.")
     plan["workedSteps"] = result["steps"]
     return teaching
+
+
+def _unit_phrase(row):
+    if row.get("unit") == "1":
+        return f"{row['value']} (dimensionless)"
+    return f"{row['value']} {row['unit']}"
+
+
+def _worked_groups(plan):
+    groups = [plan.get("abstract")]
+    for page in plan.get("body") or []:
+        if isinstance(page, (list, tuple)) and len(page) > 2:
+            groups.append(page[2])
+    return [group for group in groups if isinstance(group, list)]
+
+
+def _example_sentence(spec):
+    try:
+        return illustration(spec)
+    except (ValueError, TypeError, KeyError, ArithmeticError):
+        calculation = compute(spec)
+        bindings = ", ".join(
+            f"{symbol} = {_unit_phrase(row)}" for symbol, row in spec["variables"].items()
+        )
+        unit = "" if spec.get("unit") == "1" else " " + str(spec.get("unit"))
+        return (
+            f"Illustrative assumptions only. Inputs {bindings}. "
+            f"{spec['output']} = {spec['expression']} = {calculation['value']:.6g}{unit}."
+        )
+
+
+def restore_example(plan):
+    """Put the independently computed inputs, units and result back after a review edit."""
+    spec = plan.get("workedFormula") if isinstance(plan, dict) else None
+    if not isinstance(spec, dict) or not spec:
+        return False
+    try:
+        validate_example(plan)
+        return False
+    except ValueError:
+        pass
+    try:
+        calculation = compute(spec)
+        sentence = _example_sentence(spec)
+    except (ValueError, TypeError, KeyError, ArithmeticError):
+        return False
+    changed = False
+    symbols = [str(symbol) for symbol in spec.get("variables") or {}]
+    for group in _worked_groups(plan):
+        for index, block in enumerate(group):
+            if not block or block[0] != "p":
+                continue
+            text = str(block[1])
+            if not re.search(r"\billustrative\b", text, re.I):
+                continue
+            if not any(re.search(rf"\b{re.escape(symbol)}\b", text) for symbol in symbols):
+                continue
+            updated = text
+            for symbol, row in spec["variables"].items():
+                phrase = _unit_phrase(row)
+                if phrase in updated:
+                    continue
+                pattern = rf"(\b{re.escape(str(symbol))}\s*=\s*{re.escape(str(row['value']))})(?!\s*\()"
+                unit = "dimensionless" if row["unit"] == "1" else row["unit"]
+                replacement = rf"\1 ({unit})" if row["unit"] == "1" else rf"\1 {unit}"
+                updated, count = re.subn(pattern, replacement, updated, count=1)
+            result = f"{calculation['value']:.6g}"
+            if result not in updated:
+                unit = "" if spec.get("unit") == "1" else " " + str(spec.get("unit"))
+                updated = updated.rstrip(".") + f". The computed result is {spec['output']} = {result}{unit}."
+            if updated != text:
+                group[index] = ("p", updated, *block[2:])
+                changed = True
+    formula = f"{spec['output']} = {spec['expression']}"
+    joined = "; ".join(
+        str(block[1]) for group in _worked_groups(plan) for block in group if block and block[0] in ("p", "eq")
+    )
+    if formula.replace(" ", "") not in joined.replace(" ", "").replace("×", "*").replace("÷", "/"):
+        for group in _worked_groups(plan):
+            if any(block and block[0] == "p" and re.search(r"\billustrative\b", str(block[1]), re.I) for block in group):
+                group.append(("eq", formula))
+                changed = True
+                break
+    try:
+        validate_example(plan)
+        return changed
+    except ValueError:
+        pass
+    if sentence not in joined:
+        placed = False
+        for group in _worked_groups(plan):
+            if any(block and block[0] == "p" and re.search(r"\billustrative\b", str(block[1]), re.I) for block in group):
+                group.append(("p", sentence))
+                placed = True
+                break
+        if not placed and plan.get("body"):
+            plan["body"][-1][2].append(("p", sentence))
+            placed = True
+        changed = changed or placed
+    try:
+        validate_example(plan)
+    except ValueError:
+        return changed
+    return True

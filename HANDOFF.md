@@ -1,3 +1,37 @@
+# SRIT V15.1 — Academic reliability certification (2027-01-01)
+
+**Recommendation: do not merge or deploy.** Owner approval is still required. Merging may trigger Render auto-deploy. This certification did not merge, deploy, change Render settings, regenerate the report, use paid inference, or restart the 48-case live benchmark.
+
+The earlier automated review passed five insufficient citations because a model verdict of supported was trusted even when the quoted abstract sentence did not state the added fact. The generator now rejects a cited claim that adds a strength, condition, result, or mechanism absent from the cited passage, for every report type and topic. Offline replay blocked the five original failures. A same-submission fixture detected one failure and replaced it with a supported paraphrase.
+
+The saved report was corrected again after the free-tier review of plan `81789270…` accepted three citations the passages do not establish. The claim check now rejects a demonstrative subject shift and a field-wide claim that borrows the source document's own scope or proposal, even when the entailment model says supported. Every cited sentence was compared with its passage, and unsupported wording was rewritten in the saved response. The corrected response was re-exported in all three styles with zero language-model calls. Each PDF is 17 pages. A fresh free-tier review of plan `cd935baaf8d44779acb5f75843643aaf3fb0f5b1506fe22bf31aa0a7d24efbd9` judged 70 cited sentences, and none failed. Final hashes are in `docs/live-verification-v15/ai-agents-academic-certification.md`. Review bundle, not committed: `/cursor/stores/self/ai-agents-reliability11-review/srit-ai-agents-reliability11-review.zip`. Zip SHA-256 `867e37783cc055c510588081ab16c33c01a1120e91768aeafae9b8c0787e72d1`. The old 20/20 review and the review of plan `81789270…` are not reviews of this text. The report was not regenerated. Two Gemini keys were accessible; keys 2 through 5 were not present on this VM. `SRIT_ALLOW_PAID_PROVIDERS=0` must be set before any deployment. Rollback target: `origin/main` `943dc2c2ad01f967b88dd0eadca97c2ad318a6bd`.
+
+---
+
+# SRIT V15.1 — Saved-report claim repair and re-export (2027-01-01)
+
+**Recommendation: do not merge or deploy.** Owner approval is still required. Merging may trigger Render auto-deploy. This repair did not merge, deploy, change Render settings, regenerate the report, use paid inference, or restart the 48-case live benchmark.
+
+Generation commit: `943d3d2`. Recovery head before this repair: `360f8c0`. Rollback target: `origin/main` `943dc2c2ad01f967b88dd0eadca97c2ad318a6bd`. Full record: `docs/live-verification-v15/ai-agents-evidence-closure.md`.
+
+The recovered evidence bundle remains the baseline. The saved report was corrected and all three styles were re-exported from that saved response with zero language-model calls. Claims 3.1, 5.2, 6.5, 6.6, and 6.10 were requalified to the rechecked abstracts of the sources they already cite. No new reference was added. An independent comparison of each repaired sentence with the public abstract supports the printed wording.
+
+The `check_policy` listing is now followed by an explanation. The restricted interpreter executed the listing, the assertion held, and the listing printed no output. The worked calculation stays with section 4.2: `T = 100`, `A = 0.9`, `V = 5`, `C = 2`, and `P = 80`. Table 4 keeps only the baseline row, because the omitted rows have no stated inputs. Each repaired PDF is 17 pages. Plan-aware audit returned `ok` for modern, classic, and original. Minimum fill is 90.7, 90.1, and 90.9. No body page failed the 76% fill, 45% band, or 100 pt gap gates.
+
+Repaired bundle, not committed: `/cursor/stores/self/ai-agents-reliability11-repair/srit-ai-agents-reliability11-repair.zip` and `/opt/cursor/artifacts/srit-ai-agents-reliability11-repair.zip`. Zip SHA-256 `76e379e1ff0ee73ccebff03934b0c92fbfec63888517f8f106333b9529a063d9`.
+
+The original recovery bundle is unchanged. The report still cites four journal articles and one book chapter, and it cites no textbook and no university publication. The preserved independent-review record matches the unrepaired content hash, so it is not a review of the repaired text. The repaired pages were rechecked directly. `render.yaml` sets `autoDeploy: true` and does not pin `SRIT_ALLOW_PAID_PROVIDERS`. Set that variable to `0` before any deployment.
+
+---
+
+# SRIT V15.1 — Original artifact recovery and evidence closure (2027-01-01)
+
+The generating workspace `C:\tmp\srit-ai-agents-reliability11\` was reopened before the repair above. All six original PDF/DOCX exports, `ai-agents-response.json`, `summary.json`, `job-final.json`, `draft-meta.json`, the source and claim ledgers, the retrieved passages, and the printed bibliography were recovered. PDF hashes match the earlier record. DOCX SHA-256 values are recorded in the evidence-closure note. Checkpoint JSON files are unavailable: the job directory exists and is empty because successful completion unlinks the checkpoint. Those contents were not reconstructed.
+
+Sanitized original bundle, not committed: `/cursor/stores/self/ai-agents-reliability11-evidence/srit-ai-agents-reliability11-evidence.zip` and `/opt/cursor/artifacts/srit-ai-agents-reliability11-evidence.zip`. Zip SHA-256 `e79ab876b1bf66b2d38311dbd62c3c0998279e925945616258f99b08a0695310`.
+
+---
+
 # SRIT V15 Elite — academic quality and release gate (consolidated release candidate ready for owner approval)
 
 Integration branches (preserved untouched, **do not merge PR #2 directly into `main`**): PR #2 (`cursor/student-tools-reliability-895f`, `c21240b` — failing CI), PR #3 (`cursor/quote-support-fixtures-1b4e`, `3ab448b` — 3/3 CI green). **Consolidated Release Branch:** `release/v15.1-production` → `main` (PR #4 `cursor/universal-ai-providers-249c` remains separate and excluded). Do not merge or deploy without explicit owner approval.

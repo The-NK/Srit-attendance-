@@ -309,7 +309,29 @@ def _evidence_supported(record, value, unit):
     return False
 
 
-def performance_claim_issues(plan):
+class PerformanceEvidenceError(ValueError):
+    """The claim is local to one sentence or cell, never to a global number."""
+
+    def __init__(self, message, locations):
+        self.locations = locations
+        super().__init__("Semantic quality gate: " + message)
+
+    @property
+    def location(self):
+        group, block, item, column = next(iter(self.locations))
+        section = f"body section {group}" if group else "the abstract"
+        where = f"sentence {item + 1}" if column is None else f"row {item + 1}, column {column + 1}"
+        return f"{section}, block {block + 1}, {where}"
+
+
+def performance_parts(text):
+    """Keep the separators so an accepted adjacent sentence is never rewritten."""
+    from .provenance import claim_parts
+
+    return claim_parts(text)
+
+
+def performance_claim_issues(plan, *, locations=None):
     """Require traceable metadata on numerical performance claims.
     Proof records must still be independently verified; matching metadata isn't proof.
     """
@@ -337,6 +359,28 @@ def performance_claim_issues(plan):
         re.I,
     )
 
+    checked_lines = None
+
+    def checked_calculation(sentence):
+        nonlocal checked_lines
+        if (
+            not contract or not contract.get("analysisSpec") or sentence.count("=") < 2
+            or first_person_measure.search(sentence)
+            or re.search(r"\b(?:observed|measured|recorded|benchmarked)\b", sentence, re.I)
+        ):
+            return False
+        if checked_lines is None:
+            from .analysis_chain import solve
+
+            # Match only the exact worked step recomputed from the active server contract.
+            # Neither a repeated number nor a client-supplied analysis result is proof.
+            solved = solve(contract["analysisSpec"])
+            paragraphs = solved.get("paragraphs") or []
+            checked_lines = set()
+            if solved.get("type") == "chain" and len(paragraphs) > 1:
+                checked_lines = {" ".join(line.split()) for line in performance_parts(paragraphs[1])[::2]}
+        return " ".join(sentence.split()) in checked_lines
+
     def _ledger_supported(sentence: str, value_str: str, raw_unit: str) -> bool:
         if not ledger or not sources or first_person_measure.search(sentence):
             return False
@@ -359,53 +403,71 @@ def performance_claim_issues(plan):
                         return True
         return False
 
-    chunks = []
-    for block in plan.get("abstract", []):
-        if block[0] == "p":
-            chunks.extend(_SENT.split(str(block[1])))
-    for _name, _ch, blocks in plan.get("body", []):
-        for b in blocks:
-            if b[0] == "p":
-                chunks.extend(_SENT.split(str(b[1])))
-            elif b[0] == "table" and b[1]:
-                headers = b[1][0]
-                for j, head in enumerate(headers):
-                    if not _PERF.search(str(head)):
-                        continue
-                    um = re.search(r"\((ms|s|%|tps)\)", str(head), re.I)
-                    if um:
-                        for row in b[1][1:]:
-                            if j < len(row):
-                                row_cites = " ".join(
-                                    re.findall(r"\[\d+(?:\s*,\s*\d+)*\]", " ".join(str(c) for c in row))
-                                )
-                                for n in re.findall(r"\d+(?:\.\d+)?", str(row[j])):
-                                    chunk = str(head) + " " + n + " " + um.group(1)
-                                    if row_cites:
-                                        chunk = f"{chunk} {row_cites}"
-                                    chunks.append(chunk)
+    def chunks():
+        for gi, group in enumerate(groups):
+            for bi, block in enumerate(group):
+                if block[0] == "p":
+                    for si, sentence in enumerate(performance_parts(str(block[1]))[::2]):
+                        yield (gi, bi, si, None), sentence
+                elif block[0] == "table" and block[1]:
+                    for col, head in enumerate(block[1][0]):
+                        if not _PERF.search(str(head)):
+                            continue
+                        unit = re.search(r"\((ms|seconds?|s|%|tps)\)", str(head), re.I)
+                        for ri, row in enumerate(block[1][1:], 1):
+                            if col >= len(row):
+                                continue
+                            cites = " ".join(_CIT.findall(" ".join(map(str, row))))
+                            # Citation numbers are not observed quantities.
+                            cell = _CIT.sub("", str(row[col]))
+                            if unit and not _QUANTITY.search(cell):
+                                cell = re.sub(r"(\d+(?:,\d{3})*(?:\.\d+)?)", r"\1 " + unit[1], cell)
+                            yield (gi, bi, ri, col), f"{head} {cell} {cites}"
+
     err = []
-    for sentence in chunks:
-        if not _PERF.search(sentence):
+    for location, sentence in chunks():
+        metric = _PERF.search(sentence)
+        if not metric or checked_calculation(sentence):
             continue
+        markers = {int(x) for group in _CIT.findall(sentence) for x in re.findall(r"\d+", group)}
         for m in _QUANTITY.finditer(sentence):
-            value = float(m[1].replace(",", ""))
-            unit = m[2]
-            if not any(_evidence_supported(r, value, unit) for r in records) and not _ledger_supported(
-                sentence, m[1], unit
-            ):
-                err.append(
-                    f"Unsupported performance quantity {m[1]} {unit}: supply independently verified evidence."
-                )
+            value, unit = float(m[1].replace(",", "")), m[2]
+
+            def locally_supported(record):
+                if not _evidence_supported(record, value, unit):
+                    return False
+                if str(record.get("basis", "")).lower() == "cited":
+                    number = int(str(record["citation"]).strip()[1:-1])
+                    return (
+                        not first_person_measure.search(sentence)
+                        and number in markers and 1 <= number <= len(sources)
+                        and sources[number - 1] == record.get("url")
+                    )
+                return True
+
+            if any(locally_supported(r) for r in records) or _ledger_supported(sentence, m[1], unit):
+                continue
+            if locations is not None:
+                locations.setdefault(location, set()).add((prov_number(m[1]), prov_unit(unit)))
+            err.append(f"Unsupported performance quantity {m[1]} {unit}: supply independently verified evidence.")
     return list(dict.fromkeys(err))[:6]
 
 
-def semantic_issues(plan):
-    errors = (
-        repetition_issues(plan)
-        + table_reuse_issues(plan)
-        + performance_claim_issues(plan)
-    )
+def check_performance(plan):
+    locations = {}
+    errors = performance_claim_issues(plan, locations=locations)
+    if errors:
+        if locations:
+            raise PerformanceEvidenceError(errors[0], locations)
+        raise ValueError(errors[0])
+
+
+def semantic_issues(plan, *, strict=False):
+    errors = repetition_issues(plan) + table_reuse_issues(plan)
+    if strict:
+        check_performance(plan)
+    else:
+        errors += performance_claim_issues(plan)
     from .calculations import check_worked_tables, check_domain_claims
 
     try:
@@ -494,7 +556,7 @@ def semantic_issues(plan):
 
 
 def validate_semantics(plan):
-    errors = semantic_issues(plan)
+    errors = semantic_issues(plan, strict=True)
     if errors:
         raise ValueError("Semantic quality gate: " + errors[0])
     return plan

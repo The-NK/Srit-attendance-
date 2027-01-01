@@ -73,12 +73,17 @@ async def verify(plan, contract, notes, teaching, call):
 
     approved = set()
     if candidates:
-        answer = await call(PROMPT, dict(
+        payload = dict(
             topic=contract.get("topic", ""),
             disciplines=contract.get("disciplines", []),
             equations=[dict(id=i, **item) for i, item in candidates.items()],
-        ))
-        rows = answer.get("equations") if isinstance(answer, dict) else None
+        )
+        rows = None
+        for _ in range(2):
+            answer = await call(PROMPT, payload)
+            rows = answer.get("equations") if isinstance(answer, dict) else None
+            if isinstance(rows, list):
+                break
         if not isinstance(rows, list):
             raise ValueError("Foundational equation review is incomplete.")
         seen = set()

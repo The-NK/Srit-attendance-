@@ -2,10 +2,15 @@
 
 import asyncio, base64, contextvars, hashlib, json, os, tempfile, threading
 from pathlib import Path
+from weakref import WeakValueDictionary
 from contextlib import contextmanager
 from portal import db
 
 current = contextvars.ContextVar("pdf_job", default=None)
+# A cancelled executor can outlive its request. Only the latest scope may
+# publish a checkpoint for this path in the single-worker Render process.
+_writers = WeakValueDictionary()
+_writer_lock = threading.RLock()
 
 
 def digest(obj):
@@ -26,8 +31,14 @@ def pack(x):
 
 def unpack(x):
     if not isinstance(x, list):
+        if isinstance(x, dict):
+            raise ValueError("Unpacked checkpoint object.")
         return x
     tag, value = x
+    if tag not in ("bytes", "map", "tuple", "list") or (
+        not isinstance(value, str if tag == "bytes" else list)
+    ):
+        raise ValueError("Invalid checkpoint encoding.")
     if tag == "bytes":
         return base64.b64decode(value, validate=True)
     if tag == "map":
@@ -57,24 +68,62 @@ class Job:
         self.lock = threading.RLock()
         self.pending = {}
         self.closed = False
+        with _writer_lock:
+            _writers[self.path] = self
         if not force:
             try:
                 state = json.loads(self.path.read_text())
-                if state["input"] == self.key and isinstance(state["outputs"], dict):
+                if (state.get("schema", 1) == 1 and state["input"] == self.key
+                        and isinstance(state["outputs"], dict)):
                     self.data = state["outputs"]
-            except (FileNotFoundError, ValueError, KeyError, TypeError):
+            except (FileNotFoundError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
                 pass
         else:
             self.save()
 
     def save(self):
-        with tempfile.NamedTemporaryFile(
-            mode="w", dir=self.path.parent, suffix=".tmp", delete=False
-        ) as f:
-            json.dump({"input": self.key, "outputs": self.data}, f)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(f.name, self.path)
+        with self.lock:
+            tmp = None
+            try:
+                with tempfile.NamedTemporaryFile(
+                    mode="w", dir=self.path.parent, suffix=".tmp", delete=False
+                ) as f:
+                    tmp = Path(f.name)
+                    json.dump({"schema": 1, "input": self.key, "outputs": self.data}, f)
+                    f.flush()
+                    os.fsync(f.fileno())
+                with _writer_lock:
+                    if not self.closed and _writers.get(self.path) is self:
+                        os.replace(tmp, self.path)
+            finally:
+                if tmp is not None:
+                    tmp.unlink(missing_ok=True)
+
+    def complete(self):
+        with self.lock, _writer_lock:
+            self.closed = True
+            if _writers.get(self.path) is self:
+                self.path.unlink(missing_ok=True)
+
+    def commit_repair(self, plan):
+        # Research, independently validated sections and unrelated provider
+        # results stay available. Render keys already depend on the whole plan.
+        with self.lock:
+            self._commit("validated_plan", pack(plan), (
+                "independent-review-unresolved-v15", "independent-review-passed-v15",
+            ))
+
+    def _commit(self, key, packed, discard=()):
+        if self.closed:
+            return
+        previous = self.data
+        self.data = {k: v for k, v in previous.items() if k not in discard}
+        self.data[key] = [digest(packed), packed]
+        try:
+            self.save()
+        except BaseException:
+            self.data = previous
+            raise
 
     def get(self, key):
         with self.lock:
@@ -82,16 +131,13 @@ class Job:
                 checksum, value = self.data[key]
                 if checksum == digest(value):
                     return unpack(value)
-            except (KeyError, ValueError, TypeError):
+            except (KeyError, ValueError, TypeError, RecursionError):
                 pass
 
     def put(self, key, value):
         packed = pack(value)
         with self.lock:
-            if self.closed:
-                return value
-            self.data[key] = [digest(packed), packed]
-            self.save()
+            self._commit(key, packed)
         return value
 
 
@@ -101,7 +147,8 @@ def scope(job_id, inputs, force=False):
     try:
         yield
     finally:
-        current.get().closed = True
+        with _writer_lock:
+            current.get().closed = True
         current.reset(token)
 
 
@@ -131,13 +178,17 @@ def renderer_fingerprint():
     return _renderer
 
 
+class InvalidRender(ValueError):
+    """A local export can be regenerated without requesting new content."""
+
+
 def render(fn, d, plan, template):
     job = current.get()
     if job is None:
         return fn(d, plan, template=template)
     key = "render_pdf:" + d["style"] + digest(plan) + ":" + renderer_fingerprint()
     value = job.get(key)
-    if isinstance(value, bytes) and value.startswith(b"%PDF"):
+    if isinstance(value, bytes) and value.startswith(b"%PDF-"):
         return value
     rendered = fn(d, plan, template=template)
     with job.lock:
@@ -147,6 +198,9 @@ def render(fn, d, plan, template):
         live = [k for k in renders if k.endswith(suffix)]
         for old in [k for k in renders if not k.endswith(suffix)] + live[:max(0, len(live) - 23)]:
             job.data.pop(old, None)
+    # A malformed renderer response must never poison a retry.
+    if not isinstance(rendered, bytes) or not rendered.startswith(b"%PDF-"):
+        raise InvalidRender("The renderer returned an incomplete PDF.")
     return job.put(key, rendered)
 
 
