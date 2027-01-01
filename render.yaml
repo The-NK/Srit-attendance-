@@ -28,6 +28,10 @@ services:
         value: "false"
       - key: AI_PROVIDER
         value: "auto"
+      - key: SRIT_ALLOW_PAID_PROVIDERS
+        value: "0"
+      - key: SRIT_REQUIRE_CAPABLE_MODELS
+        value: "1"
       - key: GEMINI_API_KEY
         sync: false
       - key: OPENAI_API_KEY
