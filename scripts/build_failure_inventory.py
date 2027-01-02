@@ -71,7 +71,7 @@ for _c in ("AI_CIRCUIT_OPEN", "AI_ERROR", "AI_HIGH_DEMAND", "AI_NETWORK", "AI_QU
 CONSUMED_ONLY = {
     "AI_ERROR": "Default code of AIProviderError; every current call site passes an explicit code.",
     "AI_EMPTY": "Defensive alias; no adapter in this tree emits it. Mapped like AI_INVALID_SCHEMA.",
-    "AI_QUEUE_TIMEOUT": "Listed for incident logging only; no producer in this tree.",
+    "AI_QUEUE_TIMEOUT": "Environment setting for the queue wait, also listed for incident logging; expiry produces AI_QUEUE_BUSY.",
     "PDF_PREVIEW_FAILED": "Produced by the notes tool, outside the assignment path.",
 }
 # Exception classes and the public code they reach on the V15 generate path.
@@ -106,11 +106,14 @@ READ_BACK = [
     ("cli-resume", "portal/pdf_engine/resume.py", "Operator CLI exported a V15 plan without review",
      "fixed", "test_v15_preflight_lifecycle.py::test_cli_resume_exports_only_approved_content"),
     ("commit-repair-drops-pending", "portal/pdf_engine/checkpoints.py",
-     "commit_repair drops the pending review draft and its failed-run history; finding ledger survives",
-     "open", "test_v15_tied_evidence.py"),
+     "commit_repair dropped the pending review draft and its failed-run history",
+     "fixed", "test_v15_preflight_closure.py::test_repair_keeps_review_history_for_the_real_reviewer"),
     ("untrusted-contract-skips-review", "portal/routes_assignments.py",
-     "A generated plan without a trusted V15 contract takes the legacy review, which publishes when incomplete",
-     "open", ""),
+     "A plan saved while V15 was off reached the legacy review, which publishes when incomplete",
+     "fixed", "test_v15_preflight_closure.py::test_plan_saved_before_v15_is_rebuilt"),
+    ("cancel-after-storage", "portal/pdf_engine/publication.py",
+     "Cancellation after storage left the render downloadable",
+     "fixed", "test_v15_preflight_closure.py::test_cancel_after_storage_withdraws_the_render"),
     ("rerender-without-review", "portal/routes_assignments.py",
      "Student-edited plans are published as unreviewed by design", "accepted", ""),
 ]
@@ -328,6 +331,7 @@ def build(root=ROOT, coverage=True):
     return dict(
         limits=dict(MAX_RECOVERIES=engine.MAX_RECOVERIES, MAX_SHARED_BACKOFF=engine.MAX_SHARED_BACKOFF,
                     REVIEW_DEADLINE=engine.REVIEW_DEADLINE, JOB_DEADLINE=engine.JOB_DEADLINE,
+                    JOB_DEADLINE_24_PAGES=engine.job_deadline(24),
                     MAX_UNCHANGED=recovery_budget.MAX_UNCHANGED, MAX_SAME_SIGNATURE=recovery_budget.MAX_SAME_SIGNATURE,
                     MAX_TOTAL=recovery_budget.MAX_TOTAL),
         summary=dict(codes=len(rows), producerSites=sum(map(len, made.values())), exceptionClasses=len(classes),
