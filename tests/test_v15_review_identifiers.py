@@ -70,3 +70,19 @@ def test_ambiguous_or_foreign_statement_references_stay_rejected():
         accepted, errors = _resolve(claim)
         assert not accepted and errors == ["s2.0: claim refers to an unknown report statement"]
     assert "block#number" in independent_review.review_retry_prompt(errors[0])
+
+def _recover(extra, **row):
+    section = dict(id="s2.0", page=3, section="Analysis", chapter="Analysis",
+                   blocks={"2.1": "Heat crosses the wall by conduction. The wall has two layers."})
+    good = {"block": "2.1", "statement": "2.1#1", "basis": "foundational"}
+    review = dict({"verdict": "pass", "assessment": "The section states standard heat transfer.",
+                   "claims": [good, dict({"block": "2.1", "statement": "2.1#9"}, **extra)], "findings": []}, **row)
+    return independent_review._recover_omitted_citations({"reviews": {"s2.0": review}}, {"s2.0": section}, {}, {}, None)
+
+
+def test_after_retries_only_harmless_unlocatable_claims_are_set_aside():
+    assert len(_recover({"basis": "scope"})["s2.0"]["claims"]) == 1
+    assert not _recover({"basis": "computed"})
+    assert not _recover({"basis": "published", "citation": "4"})
+    assert not _recover({"basis": "scope"}, verdict="fail")
+    assert not _recover({}, claims=[{"block": "2.1", "statement": "2.1#9", "basis": "scope"}])

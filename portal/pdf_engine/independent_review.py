@@ -2082,6 +2082,29 @@ def _with_partial_claims(answer, partial):
     return answer
 
 
+def _without_unresolved_claims(row, claims, sid, section, sources, d, analysis, interpretive):
+    """After retries, set aside unlocatable claims that could not have raised a finding."""
+    if row.get("verdict") != "pass" or row.get("findings"):
+        return claims
+    kept = []
+    for claim in claims:
+        probe = {"reviews": {sid: dict(row, claims=[claim], findings=[])}}
+        _, errors = _validate_reviews(probe, {sid: section}, sources, d, analysis, interpretive)
+        if errors != [f"{sid}: {_UNKNOWN_STATEMENT}"]:
+            kept.append(claim)
+            continue
+        basis = str(claim.get("basis") or "").strip().lower()
+        citation = str(claim.get("citation") or "").strip("[] ")
+        content = section["blocks"].get(str(claim.get("block") or ""))
+        if basis in ("published", "") and citation:
+            # The citation is judged again from its passage below.
+            if not (isinstance(content, str) and citation in citation_numbers(content, sources)):
+                return claims
+        elif citation or basis not in ("foundational", "scope", "proposed", "illustrative"):
+            return claims
+    return kept or claims
+
+
 def _recover_omitted_citations(answer, remaining, sources, d, analysis, interpretive=False):
     """After retries, judge an omitted citation from the cited passage instead of stalling."""
     if not isinstance(answer, dict) or not isinstance(answer.get("reviews"), dict):
@@ -2092,6 +2115,7 @@ def _recover_omitted_citations(answer, remaining, sources, d, analysis, interpre
         if not isinstance(row, dict):
             return {}
         claims = [dict(claim) for claim in row.get("claims") or [] if isinstance(claim, dict)]
+        claims = _without_unresolved_claims(row, claims, sid, section, sources, d, analysis, interpretive)
         reviewed = {
             (str(claim.get("block")), str(claim.get("citation")))
             for claim in claims if claim.get("citation")
