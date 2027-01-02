@@ -382,25 +382,76 @@ def live9b(client, other=None):
 GHOST = "Figure 7 details the fallback path used during an outage."
 
 
-def live9b_ghost(client, other=None, good=True):
-    """Prose that cites a figure the report does not contain."""
-    a = b_author("live9b-ghost-figure" if good else "live9b-ghost-exhaust")
+def live9b_ghost(client, other=None):
+    """One sentence cites a figure the report does not contain. The engine withdraws it without a model."""
+    from unittest.mock import patch
+    from portal.pdf_engine import consistency_guards as kg, guard_repair
+
+    a = b_author("live9b-ghost-figure")
     anchor = content.PROSE["Introduction"][3]
-    fix = (lambda t: t.replace(GHOST, "A fallback path can answer callers during an outage.")) if good else \
-        (lambda t: t.replace("Figure 7", "Figure 8"))
-    a.learn("A fallback path can answer callers during an outage. " + GHOST + " " + GHOST.replace("7", "8"))
-    a.block_repairs += [("Figure 7", [fix]), ("Figure 8", [lambda t: t])]
-    with Run(client, other, a, lambda p, n: swap(p, anchor, anchor + " " + GHOST)) as r:
+    a.learn(GHOST)
+    seen, real = [], guard_repair.settle
+
+    def settle(plan, d, sources, analysis, protected=(), shift=True):
+        found = [f for f in kg.scan(plan, d, analysis, protected, guard_repair.known_evidence(d, sources, analysis))
+                 if f[1] == "cross-reference"]
+        changed = real(plan, d, sources, analysis, protected, shift)
+        seen.extend((f, changed) for f in found)
+        return changed
+
+    with Run(client, other, a, lambda p, n: swap(p, anchor, anchor + " " + GHOST)) as r, \
+            patch.object(guard_repair, "settle", settle):
         r.submit()
+        plan = r.ok()
+        assert len(seen) == 1, seen
+        (key, category, message, proof), changed = seen[0]
+        assert "Figure 7" in message and "has 3" in message and GHOST in proof and key in changed, seen
+        r.step(2, f"{category} at {key}: {message}")
+        assert "Figure 7" not in prose(plan) and anchor in prose(plan)
+        assert not a.count["rewrite"] and not a.count["repair"] and r.flow.submissions == 1
+        assert not any("Figure 7" in json.dumps(x["blocks"]) for x in a.reviewed)
+        r.step(5, "the sentence was withdrawn deterministically before review; its neighbour stayed")
+        r.exports(present=(anchor,), absent=("Figure 7", "fallback path used"))
+        r.step(7, "neither PDF nor DOCX holds Figure 7")
+        return r.done()
+
+
+LONE = "Figure 7 details the fallback path that answers callers during an outage of the dependency."
+LONE_BAD = "Figure 7 shows how a fallback path answers callers while the dependency is down."
+LONE_FIX = "A fallback path can answer callers with a default reply while the dependency is unavailable."
+
+
+def live9b_lone(client, other=None, good=True):
+    """A paragraph holds only a dangling pointer. Withdrawing it would empty the block, so a model must rewrite it."""
+    a = b_author("live9b-lone-figure" if good else "live9b-ghost-exhaust")
+    a.learn(" ".join([LONE, LONE_BAD, LONE_FIX]))
+    a.block_repairs.append(("Figure 7", [LONE_BAD, LONE_FIX] if good else [LONE_BAD]))
+
+    def inject(plan, n):
+        group = blocks(plan, "Introduction")
+        assert not any(b[0] == "fig" for b in group)
+        group.append(("p", LONE))
+        return plan
+
+    with Run(client, other, a, inject) as r:
+        r.submit()
+        asked = [row for kind, rows in a.rejections if kind == "rewrite" for row in rows.values()]
+        assert any("points to Figure 7" in " ".join(row.get("problems", [])) for row in asked), r.why()
+        refused = [row["previousAttemptRejected"] for row in asked if row.get("previousAttempt") == LONE_BAD]
+        assert refused, r.why()
+        r.step(4, "a reworded pointer to the same missing figure was refused: " + refused[0][:160])
         if not good:
             r.step(3, "nothing published")
             r.step(8, f"{r.failed()} after {len(a.calls)} calls")
             return r.done()
         plan = r.ok()
         found = [f for h in r.flow.verdict["history"] for f in h["findings"] if "Figure 7" in f["message"]]
-        assert found and "Figure 7" not in prose(plan), r.flow.verdict["history"]
+        assert found and "Figure 7" not in prose(plan) and LONE_FIX in prose(plan), r.why()
+        assert r.flow.submissions == 1
         r.step(2, f"{found[0]['category']} at {found[0]['block']}: {found[0]['message']}")
-        r.exports(absent=("Figure 7",))
+        r.step(5, "the paragraph was rewritten in the same submission")
+        selective(r, found[0]["sectionId"])
+        r.exports(present=(LONE_FIX,), absent=("Figure 7",))
         return r.done()
 
 
@@ -657,7 +708,8 @@ SCENARIOS = {
     "INC-00-rejected-resume": inc00_interrupted,
     "INC-00-exhaust": lambda c, o=None: inc00_auto(c, o, True),
     "live9b": live9b, "live9b-missing-figure": live9b_missing, "live9b-ghost-figure": live9b_ghost,
-    "live9b-ghost-exhaust": lambda c, o=None: live9b_ghost(c, o, False),
+    "live9b-lone-figure": live9b_lone,
+    "live9b-ghost-exhaust": lambda c, o=None: live9b_lone(c, o, False),
     "live9c": live9c, "live9c-withdrawn": live9c_withdrawn, "live9c-exhaust": live9c_exhaust, "live9c-conflict": live9c_conflict,
     "live9c-conflict-exhaust": lambda c, o=None: live9c_conflict(c, o, False),
     "live9d": live9d, "live9d-exhaust": live9d_exhaust,

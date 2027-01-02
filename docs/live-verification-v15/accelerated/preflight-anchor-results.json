@@ -9,7 +9,7 @@
   "reconstructed_integration": "PASS",
   "recorded_full_flow": "BLOCKED",
   "fresh_live": "NOT_RUN",
-  "note": "No capture available. Reconstructed performance repair with assumptions and figures. Evidence: preflight-replay-results.json."
+  "note": "No capture available. Reconstructed performance repair with assumptions and figures; deterministic and model-repaired dangling figure pointers. Evidence: preflight-replay-results.json."
  },
  "live9c": {
   "reconstructed_integration": "PASS",

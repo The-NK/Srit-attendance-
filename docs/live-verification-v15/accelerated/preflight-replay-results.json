@@ -1,5 +1,5 @@
 {
- "base": "ea137e0",
+ "base": "f1031c2",
  "generator": "python scripts/replay_anchors.py --captures <live9c> <live9d> <live9e> --out <file>",
  "note": "Reconstructed integration on one 9-page case study. Research retrieval is substituted and model replies come from a closed-set oracle. No recorded full-flow pass exists.",
  "results": [
@@ -8,7 +8,7 @@
    "steps": {
     "1": "independent Fraction values 1/50 s, 251/50 s, 5000, 1/502 match the exported plan"
    },
-   "seconds": 4.92,
+   "seconds": 5.05,
    "submissions": [
     {
      "status": 200,
@@ -43,13 +43,13 @@
    "ledger": {},
    "scenario": "control",
    "passed": true,
-   "wallSeconds": 6.05,
+   "wallSeconds": 6.14,
    "evidenceClass": "reconstructed integration"
   },
   {
    "case": "live9e-strict",
    "steps": {},
-   "seconds": 4.56,
+   "seconds": 4.8,
    "submissions": [
     {
      "status": 200,
@@ -88,7 +88,7 @@
    ],
    "scenario": "strict-roundtrip",
    "passed": true,
-   "wallSeconds": 9.83,
+   "wallSeconds": 10.17,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -98,7 +98,7 @@
     "5": "paragraph, table, chart and conclusion withdrawn in the first submission",
     "7": "PDF and DOCX lack 37% and keep the student observation and the published 18%"
    },
-   "seconds": 6.28,
+   "seconds": 6.33,
    "submissions": [
     {
      "status": 200,
@@ -148,7 +148,7 @@
    "ledger": {},
    "scenario": "INC-00",
    "passed": true,
-   "wallSeconds": 6.75,
+   "wallSeconds": 6.66,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -157,7 +157,7 @@
     "3": "interrupted with PROVIDER_LIMIT; nothing published",
     "6": "explicit Resume reused research, plan and written sections"
    },
-   "seconds": 7.64,
+   "seconds": 7.66,
    "submissions": [
     {
      "status": 429,
@@ -230,7 +230,7 @@
    "ledger": {},
    "scenario": "INC-00-resume",
    "passed": true,
-   "wallSeconds": 8.12,
+   "wallSeconds": 8.11,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -239,7 +239,7 @@
     "4": "the unwithdrawable claim was refused and its plan discarded",
     "5": "automatic continuation rebuilt assembled content once and reused the plan"
    },
-   "seconds": 5.45,
+   "seconds": 5.2,
    "submissions": [
     {
      "status": 200,
@@ -282,7 +282,7 @@
    "ledger": {},
    "scenario": "INC-00-auto",
    "passed": true,
-   "wallSeconds": 5.94,
+   "wallSeconds": 5.55,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -291,7 +291,7 @@
     "3": "job interrupted at rejection; the rejected plan stayed private in the checkpoint",
     "6": "explicit Resume healed the saved plan without rebuilding"
    },
-   "seconds": 6.44,
+   "seconds": 6.1,
    "submissions": [
     {
      "status": 499,
@@ -342,7 +342,7 @@
    "ledger": {},
    "scenario": "INC-00-rejected-resume",
    "passed": true,
-   "wallSeconds": 6.81,
+   "wallSeconds": 6.44,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -351,7 +351,7 @@
     "8": "PERFORMANCE_EVIDENCE_REQUIRED after 2 builds",
     "3": "nothing published; repeated resubmission ends in RECOVERY_EXHAUSTED"
    },
-   "seconds": 1.35,
+   "seconds": 1.31,
    "submissions": [
     {
      "status": 422,
@@ -399,7 +399,7 @@
    ],
    "scenario": "INC-00-exhaust",
    "passed": true,
-   "wallSeconds": 1.42,
+   "wallSeconds": 1.39,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -409,7 +409,7 @@
     "5": "claim withdrawn; verified assumptions kept verbatim",
     "6": "3 figure identities kept and shown to every review batch"
    },
-   "seconds": 5.97,
+   "seconds": 5.94,
    "figuresBefore": {
     "Figure 1": {
      "block": "2.3",
@@ -470,7 +470,7 @@
    "steps": {
     "2": "Figure 2 had no reference and was detected"
    },
-   "seconds": 4.55,
+   "seconds": 4.49,
    "submissions": [
     {
      "status": 200,
@@ -505,20 +505,85 @@
    "ledger": {},
    "scenario": "live9b-missing-figure",
    "passed": true,
-   "wallSeconds": 5.02,
+   "wallSeconds": 4.83,
    "evidenceClass": "reconstructed integration"
   },
   {
    "case": "live9b-ghost-figure",
    "steps": {
-    "2": "cross-reference at 1.0: The text points to Figure 7, but the report has 3. Name an existing figure or remove the pointer."
+    "2": "cross-reference at 1.0: The text points to Figure 7, but the report has 3. Name an existing figure or remove the pointer.",
+    "5": "the sentence was withdrawn deterministically before review; its neighbour stayed",
+    "7": "neither PDF nor DOCX holds Figure 7"
    },
-   "seconds": 7.69,
+   "seconds": 5.94,
    "submissions": [
     {
      "status": 200,
      "code": ""
     }
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 19,
+   "adapterCalls": 19,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "4f887f2bde41"
+    ],
+    [
+     "review",
+     "432c2a61d696"
+    ],
+    [
+     "reviewed",
+     "cfce8e70d7bd"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9b-ghost-figure",
+   "passed": true,
+   "wallSeconds": 6.27,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9b-lone-figure",
+   "steps": {
+    "4": "a reworded pointer to the same missing figure was refused: The text points to Figure 7, but the report has 3. Name an existing figure or remove the pointer. Sentence: Figure 7 shows how a fallback path answers callers w",
+    "2": "cross-reference at 1.3: The text points to Figure 7, but the report has 3. Name an existing figure or remove the pointer.",
+    "5": "the paragraph was rewritten in the same submission",
+    "6": "re-reviewed ['s1.0']; s4.0 reused from the first round"
+   },
+   "seconds": 7.39,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "reviewRounds": [
+    [
+     "s1.0",
+     "s2.0",
+     "s3.0",
+     "s4.0",
+     "s4.2",
+     "s5.0",
+     "s6.0",
+     "s6.2",
+     "s7.0",
+     "s7.3"
+    ],
+    [
+     "s1.0"
+    ]
    ],
    "exports": {
     "pdfPages": 9,
@@ -538,34 +603,35 @@
     ],
     [
      "review",
-     "432c2a61d696"
+     "086529062eea"
     ],
     [
      "reviewed",
-     "2b52729e70da"
+     "dcde02efdee0"
     ]
    ],
    "ledger": {},
-   "scenario": "live9b-ghost-figure",
+   "scenario": "live9b-lone-figure",
    "passed": true,
-   "wallSeconds": 8.17,
+   "wallSeconds": 7.75,
    "evidenceClass": "reconstructed integration"
   },
   {
    "case": "live9b-ghost-exhaust",
    "steps": {
+    "4": "a reworded pointer to the same missing figure was refused: The text points to Figure 7, but the report has 3. Name an existing figure or remove the pointer. Sentence: Figure 7 shows how a fallback path answers callers w",
     "3": "nothing published",
-    "8": "ACADEMIC_VERIFICATION_INCOMPLETE after 35 calls"
+    "8": "ACADEMIC_VERIFICATION_INCOMPLETE after 34 calls"
    },
-   "seconds": 14.34,
+   "seconds": 12.62,
    "submissions": [
     {
      "status": 503,
      "code": "ACADEMIC_VERIFICATION_INCOMPLETE"
     }
    ],
-   "logicalCalls": 35,
-   "adapterCalls": 35,
+   "logicalCalls": 34,
+   "adapterCalls": 34,
    "physicalCalls": 0,
    "builds": 1,
    "submissionCount": 1,
@@ -576,24 +642,24 @@
     ],
     [
      "review",
-     "432c2a61d696"
+     "086529062eea"
     ],
     [
      "review-failed",
-     "The report did not pass independent academic review. Your work is saved for recovery. Page 2, 1. Introduction: The text points to Figure 8, but the report has 3"
+     "The report did not pass independent academic review. Your work is saved for recovery. Page 2, 1. Introduction: The text points to Figure 7, but the report has 3"
     ],
     [
      "review",
-     "c1b0cf69b5f5"
+     "9dbc82641473"
     ],
     [
      "review-failed",
-     "The report did not pass independent academic review. Your work is saved for recovery. Page 2, 1. Introduction: The text points to Figure 8, but the report has 3"
+     "The report did not pass independent academic review. Your work is saved for recovery. Page 2, 1. Introduction: The text points to Figure 7, but the report has 3"
     ]
    ],
    "scenario": "live9b-ghost-exhaust",
    "passed": true,
-   "wallSeconds": 14.44,
+   "wallSeconds": 12.73,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -604,7 +670,7 @@
     "5": "the statement was corrected in the same submission",
     "6": "re-reviewed ['s2.0']; s4.0 reused from the first round"
    },
-   "seconds": 8.51,
+   "seconds": 8.89,
    "submissions": [
     {
      "status": 200,
@@ -658,7 +724,7 @@
    },
    "scenario": "live9c",
    "passed": true,
-   "wallSeconds": 8.94,
+   "wallSeconds": 9.34,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -666,7 +732,7 @@
    "steps": {
     "4": "repeated cosmetic repairs led to withdrawal of the disputed sentence"
    },
-   "seconds": 7.83,
+   "seconds": 9.0,
    "submissions": [
     {
      "status": 200,
@@ -703,7 +769,7 @@
    },
    "scenario": "live9c-withdrawn",
    "passed": true,
-   "wallSeconds": 8.16,
+   "wallSeconds": 9.38,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -712,7 +778,7 @@
     "3": "nothing published",
     "8": "ACADEMIC_VERIFICATION_INCOMPLETE after 27 calls"
    },
-   "seconds": 9.12,
+   "seconds": 9.48,
    "submissions": [
     {
      "status": 503,
@@ -748,7 +814,7 @@
    ],
    "scenario": "live9c-exhaust",
    "passed": true,
-   "wallSeconds": 9.31,
+   "wallSeconds": 9.58,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -756,7 +822,7 @@
    "steps": {
     "5": "contradictory verdict settled by one targeted retry"
    },
-   "seconds": 4.7,
+   "seconds": 5.16,
    "submissions": [
     {
      "status": 200,
@@ -791,7 +857,7 @@
    "ledger": {},
    "scenario": "live9c-conflict",
    "passed": true,
-   "wallSeconds": 5.08,
+   "wallSeconds": 5.5,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -799,7 +865,7 @@
    "steps": {
     "8": "unsettled contradictory verdict ended in ACADEMIC_VERIFICATION_INCOMPLETE"
    },
-   "seconds": 7.38,
+   "seconds": 6.99,
    "submissions": [
     {
      "status": 503,
@@ -843,7 +909,7 @@
    ],
    "scenario": "live9c-conflict-exhaust",
    "passed": true,
-   "wallSeconds": 7.47,
+   "wallSeconds": 7.19,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -853,7 +919,7 @@
     "5": "all four defect classes corrected in one submission",
     "6": "re-reviewed ['s4.2', 's6.0']; s2.0 reused from the first round"
    },
-   "seconds": 11.83,
+   "seconds": 13.58,
    "submissions": [
     {
      "status": 200,
@@ -933,7 +999,7 @@
    },
    "scenario": "live9d",
    "passed": true,
-   "wallSeconds": 12.31,
+   "wallSeconds": 13.97,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -941,7 +1007,7 @@
    "steps": {
     "8": "ACADEMIC_VERIFICATION_INCOMPLETE after 37 calls"
    },
-   "seconds": 12.38,
+   "seconds": 12.06,
    "submissions": [
     {
      "status": 503,
@@ -977,7 +1043,7 @@
    ],
    "scenario": "live9d-exhaust",
    "passed": true,
-   "wallSeconds": 12.47,
+   "wallSeconds": 12.28,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -989,7 +1055,7 @@
     "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
     "7": "listing and label intact in PDF and DOCX"
    },
-   "seconds": 11.2,
+   "seconds": 5.06,
    "submissions": [
     {
      "status": 200,
@@ -1028,7 +1094,7 @@
    "ledger": {},
    "scenario": "live9e",
    "passed": true,
-   "wallSeconds": 11.81,
+   "wallSeconds": 5.72,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -1037,7 +1103,7 @@
     "3": "nothing published",
     "8": "ACADEMIC_VERIFICATION_INCOMPLETE after 9 calls"
    },
-   "seconds": 1.11,
+   "seconds": 0.94,
    "submissions": [
     {
      "status": 503,
@@ -1052,7 +1118,7 @@
    "trace": [],
    "scenario": "live9e-exhaust",
    "passed": true,
-   "wallSeconds": 1.3,
+   "wallSeconds": 1.08,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -1063,7 +1129,7 @@
     "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
     "7": "listing and label intact in PDF and DOCX"
    },
-   "seconds": 4.91,
+   "seconds": 4.84,
    "submissions": [
     {
      "status": 200,
@@ -1101,7 +1167,7 @@
    "ledger": {},
    "scenario": "live9e-CODE-00",
    "passed": true,
-   "wallSeconds": 5.5,
+   "wallSeconds": 5.48,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -1112,7 +1178,7 @@
     "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
     "7": "listing and label intact in PDF and DOCX"
    },
-   "seconds": 4.7,
+   "seconds": 4.8,
    "submissions": [
     {
      "status": 200,
@@ -1150,7 +1216,7 @@
    "ledger": {},
    "scenario": "live9e-CODE-01",
    "passed": true,
-   "wallSeconds": 5.34,
+   "wallSeconds": 5.42,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -1161,7 +1227,7 @@
     "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
     "7": "listing and label intact in PDF and DOCX"
    },
-   "seconds": 4.75,
+   "seconds": 4.61,
    "submissions": [
     {
      "status": 200,
@@ -1199,7 +1265,7 @@
    "ledger": {},
    "scenario": "live9e-CODE-02",
    "passed": true,
-   "wallSeconds": 5.45,
+   "wallSeconds": 5.23,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -1210,7 +1276,7 @@
     "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
     "7": "listing and label intact in PDF and DOCX"
    },
-   "seconds": 4.77,
+   "seconds": 4.8,
    "submissions": [
     {
      "status": 200,
@@ -1248,7 +1314,7 @@
    "ledger": {},
    "scenario": "live9e-CODE-03",
    "passed": true,
-   "wallSeconds": 5.39,
+   "wallSeconds": 5.42,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -1259,7 +1325,7 @@
     "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
     "7": "listing and label intact in PDF and DOCX"
    },
-   "seconds": 4.83,
+   "seconds": 5.0,
    "submissions": [
     {
      "status": 200,
@@ -1297,7 +1363,7 @@
    "ledger": {},
    "scenario": "live9e-CODE-04",
    "passed": true,
-   "wallSeconds": 5.45,
+   "wallSeconds": 5.59,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -1308,7 +1374,7 @@
     "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
     "7": "listing and label intact in PDF and DOCX"
    },
-   "seconds": 4.72,
+   "seconds": 4.73,
    "submissions": [
     {
      "status": 200,
@@ -1346,7 +1412,7 @@
    "ledger": {},
    "scenario": "live9e-CODE-05",
    "passed": true,
-   "wallSeconds": 5.34,
+   "wallSeconds": 5.38,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -1357,7 +1423,7 @@
     "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
     "7": "listing and label intact in PDF and DOCX"
    },
-   "seconds": 4.97,
+   "seconds": 5.2,
    "submissions": [
     {
      "status": 200,
@@ -1395,7 +1461,7 @@
    "ledger": {},
    "scenario": "live9e-CODE-06",
    "passed": true,
-   "wallSeconds": 5.59,
+   "wallSeconds": 5.81,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -1406,7 +1472,7 @@
     "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
     "7": "listing and label intact in PDF and DOCX"
    },
-   "seconds": 4.91,
+   "seconds": 4.75,
    "submissions": [
     {
      "status": 200,
@@ -1444,7 +1510,7 @@
    "ledger": {},
    "scenario": "live9e-CODE-07",
    "passed": true,
-   "wallSeconds": 5.55,
+   "wallSeconds": 5.5,
    "evidenceClass": "reconstructed integration"
   },
   {
@@ -1455,7 +1521,7 @@
     "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
     "7": "listing and label intact in PDF and DOCX"
    },
-   "seconds": 5.17,
+   "seconds": 4.92,
    "submissions": [
     {
      "status": 200,
@@ -1493,7 +1559,7 @@
    "ledger": {},
    "scenario": "live9e-CODE-08",
    "passed": true,
-   "wallSeconds": 5.83,
+   "wallSeconds": 5.53,
    "evidenceClass": "reconstructed integration"
   },
   {
