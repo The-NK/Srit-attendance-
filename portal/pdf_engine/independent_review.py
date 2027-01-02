@@ -2664,7 +2664,7 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     from . import consistency_guards
                     message = consistency_guards.invented_student_figure(
                         text, d.get("notes"), f"{d.get('input') or ''} "
-                        + (analysis_chain.evidence_text(analysis) if analysis else ""))
+                        + (json.dumps(analysis, default=str) if analysis else ""))
                     if message:
                         record["supported"] = False
                         findings.append(_finding(section, block, "unsupported claim", "major", message, text))

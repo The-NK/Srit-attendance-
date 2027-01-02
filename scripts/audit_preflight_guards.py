@@ -58,6 +58,33 @@ def docx_plan(path):
     return dict(title=Path(path).stem, body=body)
 
 
+def _mutations(claim, quote, src):
+    """Single-defect variants of an accepted claim, to show what the guards catch on real wording."""
+    flip = {"increases": "decreases", "increased": "decreased", "increase": "decrease", "reduces": "increases",
+            "reduced": "increased", "reduce": "increase", "decreased": "increased", "decreases": "increases"}
+    m = re.search(r"\b(" + "|".join(flip) + r")\b", claim)
+    if m and not cg._TWIST.search(claim):
+        yield "direction", claim[:m.start()] + flip[m[1]] + claim[m.end():], lambda c: cg.reversed_direction(c, quote)
+    for y in cg._YEAR.finditer(claim):
+        if y[1] in str(src.get("passage")):
+            yield "year", claim.replace(y[1], str(int(y[1]) - 7)), lambda c: cg.changed_year(c, src)
+            break
+    m = re.search(r"(\d)\s?%", claim)
+    if m and "%" in quote:
+        yield "points", claim[:m.start()] + m[1] + " percentage points" + claim[m.end():], \
+            lambda c: cg.quantity_conflict(c, quote)
+    for q in cg.quantities(claim):
+        if q["unit"] and not q["compound"]:
+            other = "kg" if q["unit"][0] != "mass" else "km"
+            yield "unit", re.sub(rf"({re.escape(q['raw'])}\s?){re.escape(q['unit_name'])}", rf"\g<1>{other}",
+                                 claim, count=1), lambda c: cg.quantity_conflict(c, quote)
+            break
+    m = re.search(r"\b(may|might|could)\s+", claim)
+    if m:
+        yield "certainty", claim[:m.start()] + "definitely " + claim[m.end():], \
+            lambda c: cg.inflated_certainty(c, quote)
+
+
 def main(extra):
     n, hits = collections.Counter(), collections.defaultdict(list)
 
@@ -128,6 +155,9 @@ def main(extra):
                 seen.add(pair)
                 n["cited claims"] += 1
                 n["claims with figures"] += bool(re.search(r"\d", cg._clean(c["claim"])))
+                for rule, mutated, check in _mutations(pair[0], pair[1], src):
+                    n[f"mutants {rule}"] += 1
+                    n[f"killed {rule}"] += bool(check(mutated))
                 for rule, msg in (("quantity", cg.quantity_conflict(*pair)), ("year", cg.changed_year(pair[0], src)),
                                   ("direction", cg.reversed_direction(*pair)),
                                   ("certainty", cg.inflated_certainty(*pair))):
