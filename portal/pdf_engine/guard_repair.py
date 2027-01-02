@@ -12,7 +12,10 @@ from . import claim_guards, consistency_guards as kg, evidence
 _GUARD_REASON = re.compile(
     r"The claim (?:gives .+? (?:with a different unit|at a different scale|in a different currency)|"
     r"confuses percent and percentage points|changes the sign of|uses a different denominator|"
-    r"gives the year \d{4}|states the opposite direction|states as a certainty|reverses the negation)")
+    r"gives the year \d{4}|states the opposite direction|states as a certainty|reverses the negation|"
+    r"reverses cause and effect|turns an association into a cause|reverses the comparison|"
+    r"changes the comparator|adds a comparison|changes the group studied|widens the group studied|"
+    r"conflicts with the source on)")
 
 
 def guarded(message):
@@ -216,8 +219,20 @@ def fix_edges(data, caption, context):
 # ------------------------------------------------------------------ chapter order
 
 _NUMBERED = re.compile(r"^(\s*(?:chapter\s+)?)(\d{1,2})((?:[.):]?\s+|$)(?=\D|$))", re.I)
+_LABEL = re.compile(r"^(\s*chapter\s+)(\d{1,2})\b", re.I)
+_CONTINUED = re.compile(r"\s*\(continued\)\s*$", re.I)
 _BACK = re.compile(r"^(?:references?|bibliography|works cited|appendi\w*|annex\w*|glossary|index)\b", re.I)
-_ANY_FIG = re.compile(r"\b(Figures?|Figs?\.)(\s?)(\d{1,2}(?:\s*(?:,|and|&|or)\s*\d{1,2})*)(?![\d]|\.\d)")
+_LIST = r"\d{1,2}(?:\s*(?:,|and|&|or)\s*\d{1,2})*"
+_ANY_FIG = re.compile(rf"\b(Figures?|Figs?\.)(\s?)({_LIST})(?![\d]|\.\d)")
+_ANY_CHAPTER = re.compile(rf"\b([Cc]hapters?)(\s+)({_LIST})(?![\d]|\.\d|\s*:\s*\d)")
+_ANY_SECTION = re.compile(r"\b((?:[Ss]ub)?[Ss]ections?\s+)(\d{1,2}(?:\.\d{1,2})+(?:\s*(?:,|and|&|or)\s*"
+                          r"\d{1,2}(?:\.\d{1,2})+)*)")
+# "Section 3.2 of the Act", "Chapter 4 of [2]": the reference belongs to another work.
+_ELSEWHERE = re.compile(r"\s*(?:of|in)\s+(?:the\s+)?(?:\[\d|[A-Z][\w'’]*\s+(?:[A-Z]\w*\s+)*(?:Act|Code|Standard|"
+                        r"Manual|Handbook|Constitution|Treaty|Regulation|Rules|Guidelines?)\b|"
+                        r"(?:cited|original|source|standard|code|act|manual|handbook|textbook|paper|book|"
+                        r"constitution|treaty|regulation)\b)|[^.]{0,40}\b(?:Act|Code|ISO|IEEE|IS)\b")
+_SUBHEAD = re.compile(r"(\s*)(\d{1,2})((?:\.\d+)+)")
 
 
 def _page(page, title=None, label=None, blocks=None):
@@ -231,47 +246,110 @@ def _set(block, *head):
     return tuple(row) if isinstance(block, tuple) else row
 
 
-def _renumber(pages):
-    """Number chapters consecutively in reading order, carrying subsection numbers along."""
-    mapping, count = {}, [0]
+def _base(title):
+    return _CONTINUED.sub("", str(title))
 
-    def top(title):
-        m = _NUMBERED.match(title)
-        if not m:
-            return title
-        count[0] += 1
-        mapping[m[2]] = str(count[0])
-        return f"{m[1]}{count[0]}{title[m.end(2):]}"
 
-    count[0] = min((int(m[2]) for p in pages for m in [_NUMBERED.match(str(p[0]))] if m), default=1) - 1
-    out, last = [], (None, None)
-    for p in pages:
-        title = str(p[0])
-        new = last[1] if title == last[0] else top(title)
-        last = (title, new)
-        blocks = []
-        for b in p[2]:
-            if b and b[0] == "h":
-                h = str(b[1])
-                sub = re.match(r"(\s*)(\d{1,2})(\.\d)", h)
-                if sub and sub[2] in mapping:
-                    h = f"{sub[1]}{mapping[sub[2]]}{h[sub.end(2):]}"
-                elif not sub:
-                    h = top(h)
-                b = _set(b, "h", h)
-            blocks.append(b)
-        out.append(_page(p, title=new, blocks=blocks))
-    return out
+def _number(page):
+    """The chapter number carried by a page's title or by its 'Chapter N' label."""
+    m = _NUMBERED.match(str(page[0])) or _LABEL.match(str(page[1] or ""))
+    return m[2] if m else None
+
+
+def _retext(block, fn):
+    """Apply ``fn`` to the prose, captions and table titles of a block."""
+    if not block:
+        return block
+    at = {"p": 1, "fig": 2, "table": 3}.get(block[0])
+    if at is None or len(block) <= at or not isinstance(block[at], str):
+        return block
+    new = fn(block[at])
+    return block if new == block[at] else _set(block, *block[:at], new)
+
+
+def _renumber(pages, groups):
+    """Number chapters consecutively in reading order, carrying subsection numbers along.
+
+    Returns the pages and the {old: new} chapter numbers.
+    """
+    numbers = [int(n) for g in groups for n in [_number(pages[g[0]])] if n]
+    if not numbers:
+        return pages, {}
+    mapping, count, out = {}, min(numbers), list(pages)
+    for g in groups:
+        old = _number(pages[g[0]])
+        new = str(count) if old else None
+        if old:
+            mapping.setdefault(old, new)
+            count += 1
+        for i in g:
+            p = pages[i]
+            title, label = str(p[0]), p[1]
+            m = _NUMBERED.match(title)
+            if old and m:
+                title = f"{m[1]}{new}{title[m.end(2):]}"
+            m = _LABEL.match(str(label or ""))
+            if old and m:
+                label = f"{m[1]}{new}{label[m.end(2):]}"
+            blocks = []
+            for b in p[2]:
+                if b and b[0] == "h" and old:
+                    h = str(b[1])
+                    sub = _SUBHEAD.match(h)
+                    if sub and sub[2] == old:
+                        b = _set(b, "h", f"{sub[1]}{new}{h[sub.end(2):]}")
+                blocks.append(b)
+            out[i] = _page(p, title=title, label=label, blocks=blocks)
+    return out, mapping
+
+
+def _repoint(text, mapping, sections):
+    """Carry chapter and section references in prose to their new numbers."""
+    def chapters(m):
+        if _ELSEWHERE.match(m.string, m.end()):
+            return m[0]
+        return m[1] + m[2] + re.sub(r"\d+", lambda x: mapping.get(x[0], x[0]), m[3])
+
+    def subs(m):
+        if _ELSEWHERE.match(m.string, m.end()):
+            return m[0]
+
+        def one(x):
+            head, _, rest = x[0].partition(".")
+            return f"{mapping[head]}.{rest}" if x[0] in sections and head in mapping else x[0]
+        return m[1] + re.sub(r"\d{1,2}(?:\.\d{1,2})+", one, m[2])
+    return _ANY_SECTION.sub(subs, _ANY_CHAPTER.sub(chapters, text))
 
 
 def _chapters(body):
     out = []
     for i, p in enumerate(body):
-        if out and str(body[out[-1][0]][0]) == str(p[0]):
+        if out and _base(body[out[-1][0]][0]) == _base(p[0]):
             out[-1].append(i)
         else:
             out.append([i])
     return out
+
+
+def _mark_continuations(pages, groups):
+    """Only the first page of a chapter opens it; the others are marked continued."""
+    out = list(pages)
+    for g in groups:
+        titled = any(_CONTINUED.search(str(pages[i][0])) for i in g)
+        for k, i in enumerate(g):
+            title, label = str(pages[i][0]), pages[i][1]
+            if titled:
+                title = _base(title) + (" (continued)" if k else "")
+            m = _LABEL.match(str(label or ""))
+            if m and re.fullmatch(r"\s*(?:/\s*continued)?\s*", label[m.end():], re.I):
+                label = label[:m.end()] + (" / continued" if k else "")
+            out[i] = _page(pages[i], title=title, label=label)
+    return out
+
+
+def _misnumbered(pages, groups):
+    nums = [int(n) for g in groups for n in [_number(pages[g[0]])] if n]
+    return any(b <= a for a, b in zip(nums, nums[1:]))
 
 
 def reorder(plan):
@@ -280,15 +358,19 @@ def reorder(plan):
         return False
     body = list(plan.get("body") or [])
     chapters = _chapters(body)
-    names = [str(body[c[0]][0]) for c in chapters]
+    names = [_base(body[c[0]][0]) for c in chapters]
     titles = [kg._title(n) for n in names]
+    nums = [_number(body[c[0]]) for c in chapters]
     intro = next((i for i, t in enumerate(titles) if re.match(r"introduction\b", t, re.I)), None)
     close = next((i for i, t in enumerate(titles) if re.match(r"conclusions?\b", t, re.I)), None)
     order = list(range(len(chapters)))
+    distinct = len([n for n in nums if n]) == len({n for n in nums if n})
     if intro is not None and close is not None and close < intro:
-        nums = [m[2] for n in names for m in [_NUMBERED.match(n)] if m]
-        if len(nums) == len(names) and len(set(nums)) == len(nums):
-            order.sort(key=lambda i: int(_NUMBERED.match(names[i])[2]))
+        numbered = [i for i in order if nums[i]]
+        if distinct and nums[intro] and nums[close]:
+            # Unnumbered chapters, such as front matter or references, keep their slots.
+            for slot, c in zip(numbered, sorted(numbered, key=lambda i: int(nums[i]))):
+                order[slot] = c
         if order.index(close) < order.index(intro):
             order = list(range(len(chapters)))
             order.remove(intro)
@@ -299,8 +381,12 @@ def reorder(plan):
                 end -= 1
             order.insert(end, close)
     index = [i for c in order for i in chapters[c]]
+    groups, at = [], 0
+    for c in order:
+        groups.append(list(range(at, at + len(chapters[c]))))
+        at += len(chapters[c])
     abstract = plan.get("abstract")
-    pages = [_page(body[i], blocks=list(body[i][2])) for i in index]
+    pages = _mark_continuations([_page(body[i], blocks=list(body[i][2])) for i in index], groups)
 
     if index != sorted(index):
         # A reference list closes the report whichever chapter carried it.
@@ -321,12 +407,19 @@ def reorder(plan):
             def renum(text):
                 return _ANY_FIG.sub(lambda m: m[1] + m[2] + re.sub(
                     r"\d+", lambda x: str(moved.get(int(x[0]), x[0])), m[3]), str(text))
-            pages = [_page(p, blocks=[_set(b, "p", renum(b[1])) if b and b[0] == "p" else b for b in p[2]])
+            pages = [_page(p, blocks=[_retext(b, renum) for b in p[2]]) for p in pages]
+            if abstract:
+                abstract = [_retext(b, renum) for b in abstract]
+    if kg.order_issue({"body": pages}) or _misnumbered(pages, groups):
+        sections = {m[2] + m[3] for p in pages for b in p[2] if b and b[0] == "h"
+                    for m in [_SUBHEAD.match(str(b[1]))] if m}
+        pages, mapping = _renumber(pages, groups)
+        # With a repeated number a reference in prose is ambiguous, so it stays as written.
+        if distinct and any(o != n for o, n in mapping.items()):
+            pages = [_page(p, blocks=[_retext(b, lambda t: _repoint(t, mapping, sections)) for b in p[2]])
                      for p in pages]
             if abstract:
-                abstract = [_set(b, "p", renum(b[1])) if b and b[0] == "p" else b for b in abstract]
-    if kg.order_issue({"body": pages}):
-        pages = _renumber(pages)
+                abstract = [_retext(b, lambda t: _repoint(t, mapping, sections)) for b in abstract]
     if kg.order_issue({"body": pages}):
         return False
     plan["body"] = pages
@@ -336,7 +429,10 @@ def reorder(plan):
     academic = plan.get("academicPlan")
     for row in (academic.get("sections") or []) if isinstance(academic, dict) else []:
         if isinstance(row, dict) and isinstance(row.get("page"), int) and row["page"] in where:
-            row["page"] = where[row["page"]]
+            was, row["page"] = row["page"], where[row["page"]]
+            m = re.fullmatch(rf"{was}(\.\d+)", str(row.get("id") or ""))
+            if m:
+                row["id"] = f"{row['page']}{m[1]}"
     return True
 
 

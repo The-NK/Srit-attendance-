@@ -30,6 +30,8 @@ def _read_manifest(meta_file: Path) -> dict[str, Any]:
             raise ValueError(_MISSING)
         if not all(isinstance(meta.get(k), str) for k in ("renderId", "ownerId", "draftId", "revisionHash")):
             raise ValueError(_MISSING)
+        if meta["renderId"] != meta_file.parent.name:
+            raise ValueError(_MISSING)
         int(meta["expiresAt"]), int(meta["totalPages"])
     except (ValueError, KeyError, TypeError, OverflowError, RecursionError):
         raise FileNotFoundError(_MISSING) from None

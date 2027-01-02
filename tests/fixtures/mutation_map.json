@@ -1,0 +1,104 @@
+[
+ {
+  "class": "verified number",
+  "test": "tests/test_v15_preflight_mutations.py::test_unit_computed_record_needs_grounded_inputs",
+  "detector": "portal/pdf_engine/provenance.py::verify_claims",
+  "expected_rejection": "The evidence calculation does not reproduce its result."
+ },
+ {
+  "class": "sign",
+  "test": "tests/test_v15_preflight_mutations.py::test_unit_right_number_wrong_meaning",
+  "detector": "portal/pdf_engine/claim_guards.py::quantity_conflict",
+  "expected_rejection": "The claim changes the sign of"
+ },
+ {
+  "class": "unit",
+  "test": "tests/test_v15_preflight_mutations.py::test_unit_right_number_wrong_meaning",
+  "detector": "portal/pdf_engine/claim_guards.py::quantity_conflict",
+  "expected_rejection": "with a different unit from the source"
+ },
+ {
+  "class": "cited passage",
+  "test": "tests/test_v15_preflight_mutations.py::test_evid_swapped_source_is_rejected_by_lexical_fallback",
+  "detector": "portal/pdf_engine/independent_review.py::_claim_scope_issue",
+  "expected_rejection": "The passage of source [2] does not establish this statement."
+ },
+ {
+  "class": "evidence scope",
+  "test": "tests/test_v15_preflight_mutations.py::test_evid_scope_widened_from_proposal_to_practice",
+  "detector": "portal/pdf_engine/entailment.py::practice_shift",
+  "expected_rejection": "The claim presents as established practice"
+ },
+ {
+  "class": "reference ID",
+  "test": "tests/test_v15_preflight_mutations.py::test_reference_id_out_of_range",
+  "detector": "portal/pdf_engine/independent_review.py::deterministic",
+  "expected_rejection": "Citation [7] has no corresponding source."
+ },
+ {
+  "class": "assertion",
+  "test": "tests/test_v15_preflight_mutation_map.py::test_assertion_mutation_is_refused",
+  "detector": "portal/pdf_engine/code_evidence.py::Interpreter.assertion_detail",
+  "expected_rejection": "An assertion in the code sample failed. The check compared 90.0 with 95."
+ },
+ {
+  "class": "breaker reset",
+  "test": "tests/test_v15_preflight_mutation_map.py::test_breaker_reset_mutation_is_refused",
+  "detector": "portal/pdf_engine/code_recovery.py::find",
+  "expected_rejection": "but only 1 after recovering to it, because the earlier failure count or history is kept"
+ },
+ {
+  "class": "table total",
+  "test": "tests/test_v15_preflight_mutations.py::test_graph_table_total",
+  "detector": "portal/pdf_engine/consistency_guards.py::total_issue",
+  "expected_rejection": "The \"Cost\" column adds up to 7650"
+ },
+ {
+  "class": "arrow",
+  "test": "tests/test_v15_preflight_mutations.py::test_graph_reversed_arrow_against_caption",
+  "detector": "portal/pdf_engine/diagram_semantics.py::_caption_findings",
+  "expected_rejection": "runs the other way"
+ },
+ {
+  "class": "figure caption",
+  "test": "tests/test_v15_preflight_mutations.py::test_graph_caption_mutation_is_repaired_and_rechecked",
+  "detector": "portal/pdf_engine/diagram_semantics.py::_caption_findings",
+  "expected_rejection": "The caption mentions \"Five stages\", but the figure shows 4."
+ },
+ {
+  "class": "conclusion",
+  "test": "tests/test_v15_preflight_mutations.py::test_conclusion_cannot_strengthen_a_weaker_finding",
+  "detector": "portal/pdf_engine/consistency_guards.py::overstated",
+  "expected_rejection": "The conclusion asserts certainty"
+ },
+ {
+  "class": "section order",
+  "test": "tests/test_v15_preflight_mutations.py::test_section_order",
+  "detector": "portal/pdf_engine/consistency_guards.py::order_issue",
+  "expected_rejection": "The chapters are out of order"
+ },
+ {
+  "class": "page boundary",
+  "test": "tests/test_v15_preflight_mutation_map.py::test_page_boundary_mutation_is_refused",
+  "detector": "portal/pdf_engine/quality_gate.py::_audit_geometry",
+  "expected_rejection": "Page 2: text outside the printable area"
+ },
+ {
+  "class": "review revision",
+  "test": "tests/test_v15_preflight_mutations.py::test_review_stale_revision_is_refused",
+  "detector": "portal/pdf_engine/review_integrity.py::unbind",
+  "expected_rejection": "review refers to a different candidate snapshot"
+ },
+ {
+  "class": "owner association",
+  "test": "tests/test_v15_preflight_mutation_map.py::test_owner_association_mutation_is_refused",
+  "detector": "portal/pdf_engine/cache.py::load_verified_render",
+  "expected_rejection": "Access denied."
+ },
+ {
+  "class": "artifact identity",
+  "test": "tests/test_v15_preflight_mutation_map.py::test_artifact_identity_mutation_is_refused",
+  "detector": "portal/pdf_engine/cache.py::load_verified_render",
+  "expected_rejection": "The stored PDF could not be verified."
+ }
+]

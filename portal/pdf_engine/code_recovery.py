@@ -106,7 +106,7 @@ def _accumulators(before, after, slot):
         for k, v in old.items():
             if (h, k) == slot or k not in new:
                 continue
-            if type(v) is int and type(new[k]) is int and new[k] != v:
+            if type(v) in (int, float) and type(new[k]) in (int, float) and new[k] != v:
                 out.append(((h, k), v))
             elif isinstance(v, (list, collections.deque)) and list(v) != list(new[k]):
                 out.append(((h, k), v))
@@ -167,7 +167,7 @@ def _examine(first, group, node, runner, deadline):
                 stale = _accumulators(before, world.holders, slot)
                 if not stale:
                     continue
-                for way in _ways(node, start, tripped, clock):
+                for way in _ways(node, start, tripped, clock, _forced(group, slot)):
                     world = _World(first, runner)
                     _trip(world, i, event, slot, tick)
                     try:
@@ -184,13 +184,28 @@ def _examine(first, group, node, runner, deadline):
     return None
 
 
-def _ways(node, start, tripped, clock):
+def _forced(group, slot):
+    """States that the test script writes into an argument between two calls, whatever their name."""
+    (where, i), key = slot
+    if where != "arg":
+        return []
+    out = []
+    for a, b in zip(group, group[1:]):
+        left, now = a["after"][i], b["args"][i]
+        if isinstance(left, dict) and isinstance(now, dict) and key in left and key in now \
+                and type(now[key]) is str and now[key] != left[key] and now[key] not in out:
+            out.append(now[key])
+    return out
+
+
+def _ways(node, start, tripped, clock, forced=()):
     yield ("direct", None)
     if clock:
         yield ("wait", (clock[0], max(clock[1], 1) * 2 + 1000))
     if type(start) is str:
         for c in _constants(node):
-            if c not in (start, tripped) and re.search(r"half|prob|trial|test|recover|cool|reset|check", c, re.I):
+            if c not in (start, tripped) and (
+                    c in forced or re.search(r"half|prob|trial|test|recover|cool|reset|check", c, re.I)):
                 yield ("force", c)
 
 

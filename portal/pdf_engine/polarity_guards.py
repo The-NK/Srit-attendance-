@@ -61,6 +61,9 @@ def _moves(text):
     out = []
     for n, clause in enumerate(_clauses(text)):
         hits = list(_DIR.finditer(clause))
+        # "tumour growth fell": growth is the quantity that moves.
+        hits = [h for j, h in enumerate(hits) if not (
+            h[0].casefold() == "growth" and j + 1 < len(hits) and not clause[h.end():hits[j + 1].start()].strip())]
         for i, m in enumerate(hits):
             before = clause[hits[i - 1].end() if i else 0:m.start()]
             after = clause[m.end():hits[i + 1].start() if i + 1 < len(hits) else len(clause)]
