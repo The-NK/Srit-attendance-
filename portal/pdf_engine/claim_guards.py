@@ -11,7 +11,7 @@ from decimal import Decimal, InvalidOperation
 
 from portal.claim_checks import concept_tokens
 
-from . import polarity_guards, relation_guards
+from . import edit_guards, polarity_guards, relation_guards
 
 _CITE = re.compile(r"\s*\[\d+(?:\s*,\s*\d+)*\]")
 _NUM = r"(?<![\w.,])(?P<sign>[-−–](?=\d))?(?P<num>\d+(?:,\d{2,3})*(?:\.\d+)?|\.\d+)(?!\d|,\d|\.\d)"
@@ -396,7 +396,20 @@ def conflict(claim, quote, source):
     """The first explicit conflict between an accepted claim and its source, or ''."""
     return (quantity_conflict(claim, quote) or changed_year(claim, source)
             or reversed_direction(claim, quote) or flipped_negation(claim, quote) or inflated_certainty(claim, quote)
-            or relation_conflict(claim, quote, source))
+            or relation_conflict(claim, quote, source) or edit_conflict(claim, quote, source))
+
+
+def edit_conflict(claim, quote, source):
+    """A dropped hedge, a flipped negation or exchanged items in a close restatement."""
+    if _foreign(quote):
+        return ""
+    found = edit_guards.conflict(claim, quote)
+    if found and "states as a certainty" in found:
+        # Another sentence of the passage may state the same thing plainly.
+        rest = [s for s in edit_guards._sents(str(source.get("passage") or "")) if s not in quote]
+        if edit_guards._plain_elsewhere(edit_guards._norm(claim), [edit_guards._norm(s) for s in rest], ""):
+            return ""
+    return found
 
 
 def relation_conflict(claim, quote, source):
