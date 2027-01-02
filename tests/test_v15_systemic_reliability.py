@@ -427,6 +427,15 @@ def test_merge_moves_citations_to_the_kept_record(kind, rejected):
     assert [(u["citation"], u["relevant"]) for u in merged["sourceUse"]] == [(1, True)]
 
 
+def test_printed_check_agrees_with_the_check_before_writing():
+    works = [dict(title="Fatigue of welded steel bridge girders", url="https://a.example/1", authors=[], year=2020),
+             dict(title="Fatigue of welded steel bridge girders", url="https://b.example/2", authors=["Lee"], year=2020)]
+    refs = [("Rao (2020). Fatigue of welded steel bridge girders.", w["url"]) for w in works]
+    assert bibliography.printed(refs, {str(i): w for i, w in enumerate(works, 1)}) == {2: 1}
+    assert bibliography.duplicates(works) == {1: 0}
+    assert not bibliography.same_work(dict(url="https://a.example/book#ch1"), dict(url="https://a.example/book#ch2"))
+
+
 def test_printed_duplicates_block_review_without_model_calls(monkeypatch):
     monkeypatch.setattr(review, "validate_content", lambda p, d: p)
     plan, d = bench.fixture(11)
@@ -471,7 +480,8 @@ def test_incomplete_or_incoherent_sections_are_flagged(kind, text):
 @pytest.mark.parametrize("kind", KINDS)
 @pytest.mark.parametrize("text", [
     FULL, f"This report examines losses in squirrel-cage machines. {FULL}",
-    f"These motors drive most industrial pumps. {FULL}", f"{FULL} Figure 1 shows the structure named in its caption.",
+    f"These motors drive most industrial pumps. {FULL}",
+    f"{FULL} The volume of coolant to be added depends on the task to be completed.", f"{FULL} Figure 1 shows the structure named in its caption.",
 ])
 def test_complete_sections_pass(kind, text):
     assert not issues(body(("p", text)), kind)

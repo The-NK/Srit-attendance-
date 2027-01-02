@@ -8,8 +8,9 @@ KEPT_WORDS = 30  # Deleting a rejected sentence must leave a section at least th
 
 _POINTER = re.compile(r"\s*(?:Figure|Table) \d+ shows the structure named in its caption\.?\s*")
 _PLACEHOLDER = re.compile(
-    r"\b(?:lorem ipsum|to be (?:added|completed|filled|written|determined later)|tbd|todo:|insert (?:text|content|"
-    r"details|citation|source|here)|content (?:goes|coming) here|coming soon|placeholder text|xxx+)\b"
+    r"\b(?:lorem ipsum|(?:content|text|details|section|citation|source) to be (?:added|completed|filled|written)|"
+    r"todo:|insert (?:text|content|details|citation|source) here|insert here|content (?:goes|coming) here|"
+    r"placeholder text)\b|^(?:tbd|coming soon|to be (?:added|completed|written))\W*$"
     r"|\[(?:insert|add|your|citation needed|source|placeholder|todo)[^\]]*\]|\{\{.*?\}\}|<(?:insert|your)[^>]*>",
     re.I)
 _META = re.compile(r"^(?:as an ai|here is (?:the|a|your) (?:revised|rewritten|repaired|paragraph|section)|"

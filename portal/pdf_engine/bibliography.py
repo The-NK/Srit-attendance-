@@ -26,12 +26,15 @@ def address(url):
     url = str(url or "").strip()
     if not url:
         return ""
-    parts = urlsplit(url if "://" in url else "https://" + url)
+    try:
+        parts = urlsplit(url if "://" in url else "https://" + url)
+    except ValueError:
+        return url.casefold()
     host = parts.netloc.casefold().removeprefix("www.").removeprefix("m.")
     path = unquote(parts.path).casefold().rstrip("/")
     path = re.sub(r"/(?:index\.\w+|full|abstract|pdf|epdf|fulltext)$", "", path)
     query = urlencode(sorted((k, v) for k, v in parse_qsl(parts.query) if not _TRACKING.match(k)))
-    return host + path + ("?" + query if query else "")
+    return host + path + ("?" + query if query else "") + ("#" + parts.fragment.casefold() if parts.fragment else "")
 
 
 def words(title):
@@ -113,6 +116,10 @@ def printed(refs, sources=None):
     works = []
     for i, (text, url) in enumerate(refs, 1):
         source = dict((sources or {}).get(str(i)) or {})
+        if source.get("title") and source.get("metadataStatus") != "unverified" and "authors" in source:
+            # A recorded work is compared exactly as it was before writing.
+            works.append(source)
+            continue
         title = str(source.get("title") or "")
         if not title or title == text:
             title = _LEAD.sub("", str(text)).strip(" .")

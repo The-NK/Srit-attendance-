@@ -1,6 +1,8 @@
 """Synthetic benchmark of a multi-round review and repair run with a deterministic fake transport.
 
-Usage: python scripts/bench_critical_path.py [repo_root] [--compare other_root]
+Usage: python scripts/bench_critical_path.py [repo_root] [--compare other_root] [--policy]
+
+--policy marks the fixture with the systemic reliability policy.
 
 The script imports the engine from the given checkout and uses only entry points that exist in
 both the baseline and the changed code, so one workload measures either revision. Every model
@@ -210,6 +212,11 @@ def measure(model, make):
 
 def scenarios():
     plan, d = fixture()
+    if "--policy" in ARGS:
+        from portal.pdf_engine import reliability
+
+        plan["evidenceContract"] = evidence.seal(
+            dict(evidence.trusted(plan["evidenceContract"]), **{reliability.FIELD: reliability.VERSION}))
     keys = [k for k in review._prose(plan) if not k.startswith(("0.", "9."))]
     wide, narrow = keys[::2][:14], keys[3::10][:3]
 
