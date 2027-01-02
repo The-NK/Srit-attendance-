@@ -970,8 +970,19 @@ def graded_fit(row, candidate, central, need):
     return fit
 
 
+# The original ledger is returned with one of these statuses, so none of its sources passed the screen.
+FALLBACK_STATUSES = frozenset({"fixed", "unscreened", "unavailable", "insufficient"})
+
+
 def _fallback(original, need, status):
+    # The version stays: later validity, coherence and entailment checks depend on it.
     return dict(original, expansion=VERSION, evidenceBudget=dict(need, status=status))
+
+
+def unscreened(record):
+    """Whether expansion fell back to the original ledger without screening it."""
+    held = record.get("evidenceBudget")
+    return isinstance(held, dict) and held.get("status") in FALLBACK_STATUSES
 
 
 @job_metrics.timed("research-expansion")
