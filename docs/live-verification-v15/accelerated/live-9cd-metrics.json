@@ -1,0 +1,602 @@
+{
+ "live9c": {
+  "commit": "4029cd06abc67adee13982623b506f2bd7fd9038",
+  "name": "live9c",
+  "kind": "caseStudy",
+  "pages": 9,
+  "topic": "Flow measurement using a Venturi meter",
+  "cap": 150,
+  "keys": 19,
+  "status": 503,
+  "seconds": 365.38,
+  "error": {
+   "detail": "Independent academic review is incomplete. Your work is saved; retry to continue. s6.2: failed review has no critical or major finding Retry to continue from your saved work. Reference: 5267dd35f805.",
+   "error": {
+    "category": "recoverable",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "message": "Independent academic review is incomplete. Your work is saved; retry to continue. s6.2: failed review has no critical or major finding",
+    "nextAction": "Retry to continue from your saved work.",
+    "retryable": true,
+    "reference": "5267dd35f805"
+   }
+  },
+  "verified": false,
+  "verifyError": "SystemExit('Verification failed for: live9c')",
+  "calls": 90,
+  "logicalCalls": 77,
+  "peak": 4,
+  "statuses": {
+   "429": 10,
+   "200": 77,
+   "503": 1,
+   "ReadTimeout": 1,
+   "CancelledError": 1
+  },
+  "models": {
+   "gemini-3.5-flash-lite": 1,
+   "gemini-helium": 1,
+   "gemini-3-flash-preview": 74,
+   "gemini-3.5-flash": 1
+  },
+  "failedByModel": {
+   "gemini-helium 429": 3,
+   "gemini-helium 503": 1,
+   "gemini-helium ReadTimeout": 1,
+   "gemini-3.8-flash CancelledError": 1,
+   "z-ai/glm-5.3:free 429": 1,
+   "gemini-3-flash-preview 429": 6
+  },
+  "freeTier429": 6,
+  "daily429": 6,
+  "usage": {
+   "analysis-check": {
+    "tier": "capable",
+    "requests": 4,
+    "succeeded": 4,
+    "failed": 0,
+    "seconds": 9.3,
+    "models": {
+     "gemini-3-flash-preview": 4
+    }
+   },
+   "claim-recovery": {
+    "tier": "capable",
+    "requests": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "seconds": 0.8,
+    "models": {
+     "gemini-3-flash-preview": 1
+    }
+   },
+   "coherence-check": {
+    "tier": "capable",
+    "requests": 10,
+    "succeeded": 10,
+    "failed": 0,
+    "seconds": 10.9,
+    "models": {
+     "gemini-3-flash-preview": 10
+    }
+   },
+   "entailment-check": {
+    "tier": "capable",
+    "requests": 10,
+    "succeeded": 9,
+    "failed": 1,
+    "seconds": 41.5,
+    "models": {
+     "gemini-3-flash-preview": 8,
+     "gemini-3.5-flash": 1
+    }
+   },
+   "outline": {
+    "tier": "capable",
+    "requests": 2,
+    "succeeded": 2,
+    "failed": 0,
+    "seconds": 9.1,
+    "models": {
+     "gemini-3-flash-preview": 2
+    }
+   },
+   "planning": {
+    "tier": "capable",
+    "requests": 6,
+    "succeeded": 2,
+    "failed": 4,
+    "seconds": 85.1,
+    "models": {
+     "gemini-3-flash-preview": 2
+    }
+   },
+   "repair": {
+    "tier": "capable",
+    "requests": 13,
+    "succeeded": 11,
+    "failed": 2,
+    "seconds": 24.6,
+    "models": {
+     "gemini-3-flash-preview": 11
+    }
+   },
+   "research-plan": {
+    "tier": "light",
+    "requests": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "seconds": 0.6,
+    "models": {
+     "gemini-3.5-flash-lite": 1
+    }
+   },
+   "review": {
+    "tier": "capable",
+    "requests": 19,
+    "succeeded": 16,
+    "failed": 3,
+    "seconds": 76.9,
+    "models": {
+     "gemini-3-flash-preview": 16
+    }
+   },
+   "source-screen": {
+    "tier": "capable",
+    "requests": 2,
+    "succeeded": 2,
+    "failed": 0,
+    "seconds": 32.6,
+    "models": {
+     "gemini-helium": 1,
+     "gemini-3-flash-preview": 1
+    }
+   },
+   "substance-review": {
+    "tier": "capable",
+    "requests": 5,
+    "succeeded": 5,
+    "failed": 0,
+    "seconds": 5.1,
+    "models": {
+     "gemini-3-flash-preview": 5
+    }
+   },
+   "technical-check": {
+    "tier": "capable",
+    "requests": 8,
+    "succeeded": 8,
+    "failed": 0,
+    "seconds": 8.9,
+    "models": {
+     "gemini-3-flash-preview": 8
+    }
+   },
+   "writing": {
+    "tier": "capable",
+    "requests": 6,
+    "succeeded": 6,
+    "failed": 0,
+    "seconds": 30.5,
+    "models": {
+     "gemini-3-flash-preview": 6
+    }
+   }
+  },
+  "openrouter": {
+   "mode": "free-only",
+   "state": "unknown",
+   "reason": "",
+   "retryAfterSeconds": 0,
+   "catalog": "stale",
+   "capableModels": [],
+   "lightModels": [],
+   "coolingModels": {},
+   "dailyRemaining": 48,
+   "outcomes": {
+    "rate-limited": 1
+   },
+   "lastModel": ""
+  },
+  "stages": {
+   "academic-discovery": {
+    "wallSeconds": 2.5,
+    "calls": 0,
+    "runs": 1
+   },
+   "analysis-check": {
+    "wallSeconds": 10.017,
+    "calls": 4,
+    "runs": 4
+   },
+   "claim-recovery": {
+    "wallSeconds": 0.969,
+    "calls": 1,
+    "runs": 1
+   },
+   "coherence-check": {
+    "wallSeconds": 10.155,
+    "calls": 10,
+    "runs": 10
+   },
+   "entailment-check": {
+    "wallSeconds": 40.97,
+    "calls": 10,
+    "runs": 8
+   },
+   "independent-review": {
+    "wallSeconds": 195.454,
+    "calls": 0,
+    "runs": 3
+   },
+   "outline": {
+    "wallSeconds": 9.469,
+    "calls": 2,
+    "runs": 2
+   },
+   "pipeline-pass": {
+    "wallSeconds": 365.251,
+    "calls": 3,
+    "runs": 3
+   },
+   "planning": {
+    "wallSeconds": 89.36,
+    "calls": 6,
+    "runs": 2
+   },
+   "repair": {
+    "wallSeconds": 26.516,
+    "calls": 13,
+    "runs": 11
+   },
+   "research-expansion": {
+    "wallSeconds": 35.672,
+    "calls": 0,
+    "runs": 1
+   },
+   "research-plan": {
+    "wallSeconds": 0.782,
+    "calls": 1,
+    "runs": 1
+   },
+   "review": {
+    "wallSeconds": 79.484,
+    "calls": 19,
+    "runs": 16
+   },
+   "source-screen": {
+    "wallSeconds": 32.922,
+    "calls": 2,
+    "runs": 2
+   },
+   "substance-review": {
+    "wallSeconds": 6.064,
+    "calls": 5,
+    "runs": 5
+   },
+   "technical-check": {
+    "wallSeconds": 7.843,
+    "calls": 8,
+    "runs": 8
+   },
+   "writing": {
+    "wallSeconds": 12.89,
+    "calls": 6,
+    "runs": 6
+   }
+  },
+  "events": {
+   "academic_fallback": 2,
+   "search_breaker_open": 1,
+   "search_probe": 1
+  }
+ },
+ "live9d": {
+  "commit": "2644ddb03a4398b89e2d08c874ce588643f5668a",
+  "name": "live9d",
+  "kind": "caseStudy",
+  "pages": 9,
+  "topic": "Token bucket rate limiting in web APIs",
+  "cap": 120,
+  "keys": 19,
+  "status": 200,
+  "seconds": 420.87,
+  "verified": true,
+  "verifyError": null,
+  "calls": 106,
+  "logicalCalls": 96,
+  "peak": 4,
+  "statuses": {
+   "429": 7,
+   "200": 96,
+   "503": 1,
+   "ReadTimeout": 1,
+   "CancelledError": 1
+  },
+  "models": {
+   "gemini-3.5-flash-lite": 2,
+   "gemini-helium": 3,
+   "z-ai/glm-5.3:free": 1,
+   "gemini-3-flash-preview": 90
+  },
+  "failedByModel": {
+   "gemini-helium 429": 3,
+   "gemini-helium 503": 1,
+   "gemini-helium ReadTimeout": 1,
+   "gemini-3.8-flash CancelledError": 1,
+   "gemini-3-flash-preview 429": 4
+  },
+  "freeTier429": 4,
+  "daily429": 3,
+  "usage": {
+   "analysis-check": {
+    "tier": "capable",
+    "requests": 4,
+    "succeeded": 4,
+    "failed": 0,
+    "seconds": 7.7,
+    "models": {
+     "gemini-3-flash-preview": 4
+    }
+   },
+   "analysis-repair": {
+    "tier": "capable",
+    "requests": 2,
+    "succeeded": 2,
+    "failed": 0,
+    "seconds": 3.0,
+    "models": {
+     "gemini-3-flash-preview": 2
+    }
+   },
+   "classification": {
+    "tier": "light",
+    "requests": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "seconds": 0.6,
+    "models": {
+     "gemini-3.5-flash-lite": 1
+    }
+   },
+   "coherence-check": {
+    "tier": "capable",
+    "requests": 13,
+    "succeeded": 13,
+    "failed": 0,
+    "seconds": 14.0,
+    "models": {
+     "gemini-3-flash-preview": 13
+    }
+   },
+   "entailment-check": {
+    "tier": "capable",
+    "requests": 14,
+    "succeeded": 13,
+    "failed": 1,
+    "seconds": 16.8,
+    "models": {
+     "gemini-3-flash-preview": 13
+    }
+   },
+   "outline": {
+    "tier": "capable",
+    "requests": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "seconds": 4.9,
+    "models": {
+     "gemini-3-flash-preview": 1
+    }
+   },
+   "page-balance": {
+    "tier": "capable",
+    "requests": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "seconds": 1.3,
+    "models": {
+     "gemini-3-flash-preview": 1
+    }
+   },
+   "planning": {
+    "tier": "capable",
+    "requests": 5,
+    "succeeded": 2,
+    "failed": 3,
+    "seconds": 115.6,
+    "models": {
+     "z-ai/glm-5.3:free": 1,
+     "gemini-3-flash-preview": 1
+    }
+   },
+   "repair": {
+    "tier": "capable",
+    "requests": 15,
+    "succeeded": 14,
+    "failed": 1,
+    "seconds": 24.2,
+    "models": {
+     "gemini-3-flash-preview": 14
+    }
+   },
+   "research-plan": {
+    "tier": "light",
+    "requests": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "seconds": 0.6,
+    "models": {
+     "gemini-3.5-flash-lite": 1
+    }
+   },
+   "review": {
+    "tier": "capable",
+    "requests": 15,
+    "succeeded": 14,
+    "failed": 1,
+    "seconds": 55.2,
+    "models": {
+     "gemini-3-flash-preview": 14
+    }
+   },
+   "source-screen": {
+    "tier": "capable",
+    "requests": 4,
+    "succeeded": 4,
+    "failed": 0,
+    "seconds": 43.0,
+    "models": {
+     "gemini-helium": 3,
+     "gemini-3-flash-preview": 1
+    }
+   },
+   "substance-review": {
+    "tier": "capable",
+    "requests": 8,
+    "succeeded": 8,
+    "failed": 0,
+    "seconds": 7.7,
+    "models": {
+     "gemini-3-flash-preview": 8
+    }
+   },
+   "technical-check": {
+    "tier": "capable",
+    "requests": 13,
+    "succeeded": 12,
+    "failed": 1,
+    "seconds": 26.2,
+    "models": {
+     "gemini-3-flash-preview": 12
+    }
+   },
+   "writing": {
+    "tier": "capable",
+    "requests": 6,
+    "succeeded": 6,
+    "failed": 0,
+    "seconds": 35.5,
+    "models": {
+     "gemini-3-flash-preview": 6
+    }
+   }
+  },
+  "openrouter": {
+   "mode": "free-only",
+   "state": "unknown",
+   "reason": "",
+   "retryAfterSeconds": 0,
+   "catalog": "stale",
+   "capableModels": [],
+   "lightModels": [],
+   "coolingModels": {},
+   "dailyRemaining": 48,
+   "outcomes": {
+    "ok": 1
+   },
+   "lastModel": "z-ai/glm-5.3:free"
+  },
+  "stages": {
+   "academic-discovery": {
+    "wallSeconds": 4.954,
+    "calls": 0,
+    "runs": 1
+   },
+   "analysis-check": {
+    "wallSeconds": 8.297,
+    "calls": 4,
+    "runs": 4
+   },
+   "analysis-repair": {
+    "wallSeconds": 3.328,
+    "calls": 2,
+    "runs": 2
+   },
+   "classification": {
+    "wallSeconds": 0.75,
+    "calls": 1,
+    "runs": 1
+   },
+   "coherence-check": {
+    "wallSeconds": 14.608,
+    "calls": 13,
+    "runs": 13
+   },
+   "entailment-check": {
+    "wallSeconds": 18.922,
+    "calls": 14,
+    "runs": 13
+   },
+   "independent-review": {
+    "wallSeconds": 198.953,
+    "calls": 0,
+    "runs": 3
+   },
+   "outline": {
+    "wallSeconds": 5.047,
+    "calls": 1,
+    "runs": 1
+   },
+   "page-balance": {
+    "wallSeconds": 1.484,
+    "calls": 1,
+    "runs": 1
+   },
+   "pipeline-pass": {
+    "wallSeconds": 420.766,
+    "calls": 3,
+    "runs": 3
+   },
+   "planning": {
+    "wallSeconds": 118.015,
+    "calls": 5,
+    "runs": 2
+   },
+   "repair": {
+    "wallSeconds": 26.407,
+    "calls": 15,
+    "runs": 14
+   },
+   "research-expansion": {
+    "wallSeconds": 56.235,
+    "calls": 0,
+    "runs": 1
+   },
+   "research-plan": {
+    "wallSeconds": 0.781,
+    "calls": 1,
+    "runs": 1
+   },
+   "review": {
+    "wallSeconds": 57.562,
+    "calls": 15,
+    "runs": 14
+   },
+   "source-screen": {
+    "wallSeconds": 43.688,
+    "calls": 4,
+    "runs": 4
+   },
+   "substance-review": {
+    "wallSeconds": 8.953,
+    "calls": 8,
+    "runs": 8
+   },
+   "technical-check": {
+    "wallSeconds": 26.95,
+    "calls": 13,
+    "runs": 12
+   },
+   "writing": {
+    "wallSeconds": 14.593,
+    "calls": 6,
+    "runs": 6
+   }
+  },
+  "events": {
+   "academic_fallback": 3,
+   "search_breaker_open": 1,
+   "search_probe": 1
+  }
+ }
+}

@@ -3,9 +3,15 @@
 **Verdict: NOT READY.** Do not merge or deploy without explicit owner approval. `render.yaml` has `autoDeploy: true`.
 
 - Branch: `cursor/srit-recovery-speed-universe-98a1`, draft PR #7 against `main`.
-- Application revision: `c54ca4006f4699c1d65f0c01bc1a70919fb8e577`. Later commits on this branch add documentation only. The final head and its hosted CI run are recorded on PR #7.
+- Application revision: `eb000650d763ec002ed4210ac1110c8bd4c5e682`. Later commits on this branch add documentation only. The final head and its hosted CI run are recorded on PR #7.
 - Source: hotfix `1c2e6082789ec3ebb65d36289430545ec68af6f2`, which descends from `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
 - Environment: Windows, Python 3.12, pytest 9.2.0, Node 22. Live runs used `SRIT_ALLOW_PAID_PROVIDERS=0` and `SRIT_REQUIRE_CAPABLE_MODELS=1`.
+
+## Final readiness (`eb00065`)
+
+- `final-readiness.md`: live provider checks and two live 9-page runs. `4029cd0` failed. `2644ddb` completed in 420.87 s with 106 calls and valid exports, with academic defects found on independent checking.
+- `eb00065` removes duplicate sources, keeps open defects on unchanged text and prevents orphaned sentences. Offline: pytest 2027 passed, Node 35, reports 14/14.
+- Recommendation: keep the verdict at NOT READY and run the scheduled 9-page check on the CI-green head.
 
 ## Free OpenRouter fallback (`c54ca40`)
 

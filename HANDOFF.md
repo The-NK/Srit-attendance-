@@ -1,3 +1,11 @@
+# SRIT V15.1 — Final free-provider and production readiness (2027-01-02)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `eb000650d763ec002ed4210ac1110c8bd4c5e682` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+19 unique Gemini keys and 15 OpenRouter keys sharing one 50/day account. The live 9-page run at `4029cd0` failed after 365 s on a stuck review verdict. At `2644ddb` a fresh run completed in 421 s with 106 calls and passed export checks in all three styles, but independent checking found a duplicate reference, an emptied results section and a lost review finding. `eb00065` corrects those and has offline evidence only: pytest 2027 passed, Node 35, reports 14/14. The 17-page and 24-page live gates were not run. Keep the scheduled check after 2027-01-03 08:00 UTC and run it once on the CI-green head. Details: `docs/live-verification-v15/accelerated/final-readiness.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
 # SRIT V15.1 — Reliability and speed closure (2027-01-02)
 
 **Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `c54ca4006f4699c1d65f0c01bc1a70919fb8e577` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
