@@ -362,7 +362,8 @@ def build(plan, d, review=None, previous=None, checked=None):
                             if not uses and pattern.search(part):
                                 use(dep(_id("D", kind, stable), kind, stable, origin="wording"))
                                 break
-                    if checked is not None and key in summaries and b[0] == "p" and not uses:
+                    if checked is not None and key in summaries and b[0] == "p" and not any(
+                            deps[u]["kind"] in ("source", "supplied", "computed") for u in uses):
                         for v in sorted(mine):
                             if v in stated:
                                 where, origin = stated[v]

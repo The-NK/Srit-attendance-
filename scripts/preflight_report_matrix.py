@@ -13,6 +13,9 @@ Evidence per case:
   sample        the real HTTP workflow with the bundled sample content.
   synthetic-ai  the production V15 route with the synthetic provider of tests/test_v15_integration.py.
                 Its reviewer always passes, so this is structural evidence only.
+  strict-replay the production V15.1 route with authored content and the closed-set oracle of
+                scripts/replay_sizes.py. Only this evidence certifies an AI case, and only when
+                every body page reaches SPARSE_TARGET.
   reexport      a saved live plan re-rendered by the current renderers, without generation,
                 review or the download route.
 """
@@ -733,7 +736,14 @@ def run_synthetic(client, kind, pages, photos=0, styles=STYLES):
     try:
         patcher.setattr(fixture, "_create_and_fill", with_photos)
         try:
-            fixture.run_default_pipeline(Capture(), patcher, kind, pages, "")
+            run = getattr(fixture, "run_default_pipeline", None)
+            extra = ()
+            if run is None:  # Older checkouts keep the body inside the test function.
+                import inspect
+                run = fixture.test_default_pipeline_plans_reviews_and_renders
+                if "request" in inspect.signature(run).parameters:
+                    extra = (None,)  # Only the "expanded" variant uses it.
+            run(Capture(), patcher, kind, pages, "", *extra)
         except AssertionError:
             # The fixture expects no exhibit pages; its earlier assertions still apply.
             if not (photos and "data" in seen):
@@ -864,6 +874,8 @@ def verdict(case, runs):
     if not runs:
         return "NOT_RUN"
     known = (case["kind"], case["pages"]) in SYNTHETIC_AI
+    if any(r.get("error") and r["evidence"] == "strict-replay" for r in runs):
+        return "FAILED"
     if any(r.get("error") and (r["evidence"] == "sample" or (known and r["evidence"] == "synthetic-ai"))
            for r in runs):
         return "FAILED"
@@ -872,6 +884,9 @@ def verdict(case, runs):
         return "NOT_RUN"
     if any(r["issues"] for r in done):
         return "FAILED"
+    strict = [r for r in done if r["evidence"] == "strict-replay"]
+    if strict:
+        return "VERIFIED_OFFLINE" if all((r.get("minFill") or 0) >= SPARSE_TARGET for r in strict) else "FAILED"
     # Synthetic reviewers and re-exported plans cannot certify the AI path.
     return "VERIFIED_OFFLINE" if case["mode"] == "sample" else "INCONCLUSIVE"
 
@@ -954,6 +969,12 @@ def matrix(args):
                 if not args.skip_ai and (mode == "ai" or (kind == "seminar" and photos in (0, 3))):
                     if (kind, pages) in SYNTHETIC_AI or args.try_all_ai:
                         attempt("synthetic-ai", lambda: run_synthetic(client, kind, pages, photos, styles))
+                if mode == "ai" and not args.skip_ai:
+                    from scripts import replay_content_sizes, replay_sizes
+
+                    sized = replay_content_sizes.name_for(kind, pages)
+                    if sized:
+                        attempt("strict-replay", lambda: replay_sizes.matrix_run(client, sized, styles))
                 if mode == "ai":
                     def saved():
                         name, d, plan = load_saved(ROOT, kind, pages, seed)

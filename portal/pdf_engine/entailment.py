@@ -299,16 +299,64 @@ _SAME_FACT = {
 }
 
 
-def unsupported_addition(claim, passage):
+_QUALITY = {"reliable", "reliably", "reliability", "adhere", "adheres", "adhered", "adhering", "adherence"}
+_DOUBTED = re.compile(
+    r"\b(?:not|no|never|without|lack\w*|less|low|lower\w*|poor\w*|weak\w*|limited|insufficient|inadequate|"
+    r"questionable|doubt\w*|reduc\w*|decreas\w*|degrad\w*|undermin\w*|compromis\w*|impair\w*|harm\w*|"
+    r"hurt\w*|threaten\w*|fail\w*|cannot|hardly|rarely|seldom|whether|if|concern\w*|problem\w*|issue\w*|"
+    r"challeng\w*|need\w*|requir\w*|aim\w*|should|could|might|may|would)\b|n't\b")
+_GAINED = re.compile(
+    r"\b(?:high|higher|greater|better|strong|stronger|good|improv\w*|increas\w*|rais\w*|enhanc\w*|boost\w*|"
+    r"ensur\w*|maintain\w*|preserv\w*|strengthen\w*|achiev\w*|gain\w*|demonstrat\w*|confirm\w*)\b")
+
+
+def _same_fact(token, text):
+    """Whether the passage states the same fact in another form of the word."""
+    forms = _SAME_FACT.get(token)
+    if not forms:
+        return False
+    if token not in _QUALITY:
+        return bool(forms.search(text))
+    for match in forms.finditer(text):
+        before = re.split(r"[.;:!?]", text[:match.start()])[-1]
+        before = " ".join(before.split()[-6:])
+        after = " ".join(re.split(r"[.;:!?]", text[match.end():])[0].split()[:4])
+        if _DOUBTED.search(before) or _DOUBTED.search(after):
+            continue
+        # Naming a quality as a topic does not assert that anything has it.
+        if match[0] in ("reliability", "adherence") and token not in ("reliability", "adherence") \
+                and not _GAINED.search(before):
+            continue
+        return True
+    return False
+
+
+_ENGLISH_RUN = re.compile(r"(?:\b[A-Za-z][A-Za-z'-]*\b[\s,;:()]+){7,}[A-Za-z]+")
+_ENGLISH_WORDS = {"the", "of", "and", "is", "are", "to", "in", "for", "with", "that", "this"}
+
+
+def _unreadable(text, quote=""):
+    """Whether the evidence is in another script, where English wording rules do not apply.
+
+    In a passage that mixes scripts, the supporting quote decides when one is known."""
+    if not _foreign(text):
+        return False
+    if quote:
+        return _foreign(quote)
+    return not any(len(_ENGLISH_WORDS & set(re.findall(r"[a-z]+", m[0].casefold()))) >= 3
+                   for m in _ENGLISH_RUN.finditer(text))
+
+
+def unsupported_addition(claim, passage, quote=""):
     """Return the added fact absent from the passage, or an empty string."""
     text = str(passage or "").casefold()
-    if not text.strip() or _foreign(text):
+    if not text.strip() or _unreadable(text, quote):
         return ""
     claim_text = _CITE.sub(" ", str(claim or ""))
     for match in _ADDED_FACT.finditer(claim_text):
         token = match.group(0).casefold()
         if token not in text and not (token.endswith("s") and token[:-1] in text):
-            if token in _SAME_FACT and _SAME_FACT[token].search(text):
+            if _same_fact(token, text):
                 continue
             return token
     return ""
@@ -422,7 +470,7 @@ def _subject_head(claim):
     return taken[-1] if taken else ""
 
 
-def unsupported_attachment(claim, passage):
+def unsupported_attachment(claim, passage, quote=""):
     """Return a subject the passage does not attach to the stated finding."""
     text = str(passage or "")
     if not text.strip():
@@ -442,7 +490,7 @@ def unsupported_attachment(claim, passage):
     ):
         return "literature"
     head = _subject_head(claim)
-    if _foreign(text) or not head or head in _DISCOURSE_SUBJECT or len(head) < 4:
+    if _unreadable(text, quote) or not head or head in _DISCOURSE_SUBJECT or len(head) < 4:
         return ""
     passage_tokens = set(concept_tokens(text))
     head_tokens = set(concept_tokens(head))
@@ -923,8 +971,8 @@ async def judge(texts, sources, call, topic=""):
                 if not quote:
                     continue
                 record = dict(ok=True, quote=quote)
-                added = unsupported_addition(claim, sources[n].get("passage"))
-                attached = unsupported_attachment(claim, sources[n].get("passage"))
+                added = unsupported_addition(claim, sources[n].get("passage"), quote)
+                attached = unsupported_attachment(claim, sources[n].get("passage"), quote)
                 if added:
                     record = dict(ok=False, reason=f"The claim adds '{added}', which the cited passage does not state.")
                 elif attached:

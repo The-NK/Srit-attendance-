@@ -716,3 +716,15 @@ SCENARIOS = {
     "live9e": live9e, "live9e-exhaust": live9e_exhaust,
     **{f"live9e-{v}": (lambda c, o=None, v=v: live9e(c, o, v, bad=False, analysis=False)) for v in content.VARIANTS},
 }
+
+
+def _sized(name):
+    def run(client, other=None):
+        from scripts import replay_sizes
+
+        return replay_sizes.SCENARIOS["size-" + name](client, other)
+    return run
+
+
+# Other report sizes; see scripts/replay_sizes.py.
+SIZE_SCENARIOS = {"size-" + n: _sized(n) for n in content.sized_names()}

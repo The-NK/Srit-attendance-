@@ -1311,6 +1311,10 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             )
         if duty:
             requests[key]["sectionDuty"] = duty
+        if reliability.active():
+            from . import claim_tracker
+
+            requests[key].update(claim_tracker.dependents_of(key))
         if renew:
             requests[key]["strategy"] = "renew"
             requests[key]["sameSection"] = neighbours[key]
