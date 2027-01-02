@@ -32,12 +32,26 @@ async def main():
     try:
         with scope(("cli", args.job_id), data, args.force):
             plan = await stage("validated_plan", build_plan_async, data)
+            from . import evidence, independent_review, publication
+
+            if data.get("source") == "ai" and (evidence.trusted(plan.get("evidenceContract")) or {}).get(
+                    "academicVersion") == 15:
+                from .checkpoints import current
+                from .planner import provider_call
+
+                job = current.get()
+                plan, verdict = await independent_review.enforce(
+                    independent_review.review_input(plan, job), data, provider_call, grounded=True)
+                if not publication.approves(verdict, independent_review.content_digest(plan)):
+                    raise ValueError("The academic review does not cover the content to be exported.")
             reports, *_ = _render_binaries_sync(
                 data, plan, ["modern", "classic", "original"], {}
             )
             args.output.mkdir(parents=True, exist_ok=True)
             for style, content in reports.items():
-                (args.output / f"{style}.pdf").write_bytes(content)
+                from portal.reliability import atomic_write
+
+                atomic_write(args.output / f"{style}.pdf", content)
     finally:
         discovery.cancel()
         await asyncio.gather(discovery, return_exceptions=True)
