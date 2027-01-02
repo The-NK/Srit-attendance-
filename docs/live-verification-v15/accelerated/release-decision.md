@@ -3,9 +3,15 @@
 **Verdict: NOT READY.** Do not merge or deploy without explicit owner approval. `render.yaml` has `autoDeploy: true`.
 
 - Branch: `cursor/srit-recovery-speed-universe-98a1`, draft PR #7 against `main`.
-- Application revision: `aa0f606c4d0c8e171025f820afdff2a9b9545502`. Later commits on this branch add documentation only. The final head and its hosted CI run are recorded on PR #7.
+- Application revision: `c54ca4006f4699c1d65f0c01bc1a70919fb8e577`. Later commits on this branch add documentation only. The final head and its hosted CI run are recorded on PR #7.
 - Source: hotfix `1c2e6082789ec3ebb65d36289430545ec68af6f2`, which descends from `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
 - Environment: Windows, Python 3.12, pytest 9.2.0, Node 22. Live runs used `SRIT_ALLOW_PAID_PROVIDERS=0` and `SRIT_REQUIRE_CAPABLE_MODELS=1`.
+
+## Free OpenRouter fallback (`c54ca40`)
+
+- `openrouter-free.md`: verified free-only OpenRouter fallback and strict enforcement of `SRIT_ALLOW_PAID_PROVIDERS=0`.
+- One capable free model qualifies (`z-ai/glm-5.3:free`). No credential is configured, so the route is inactive and has no live evidence.
+- Recommendation: keep the verdict at NOT READY. Run the scheduled Gemini check, then add a key and run the minimal probe before relying on this fallback.
 
 ## Reliability and speed closure (`aa0f606`)
 

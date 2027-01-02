@@ -1,0 +1,102 @@
+{
+  "keyCount": 0,
+  "models": [
+    {
+      "id": "z-ai/glm-5.3:free",
+      "tier": "capable",
+      "context": 1048576,
+      "maxOutput": 943718,
+      "structuredOutputs": true,
+      "score": 35.0,
+      "uptime30m": 100
+    },
+    {
+      "id": "google/gemma-4-26b-a4b-it:free",
+      "tier": "light",
+      "context": 262144,
+      "maxOutput": 32768,
+      "structuredOutputs": false,
+      "score": 20.0,
+      "uptime30m": 100
+    },
+    {
+      "id": "google/gemma-4-31b-it:free",
+      "tier": "light",
+      "context": 262144,
+      "maxOutput": 32768,
+      "structuredOutputs": false,
+      "score": 20.0,
+      "uptime30m": 100
+    },
+    {
+      "id": "prime-intellect/intellect-4:free",
+      "tier": "light",
+      "context": 1048576,
+      "maxOutput": 131072,
+      "structuredOutputs": true,
+      "score": 15.0,
+      "uptime30m": 100
+    }
+  ],
+  "rejected": {
+    "liquid/lfm-3-1.7b:free": "insufficient-capability",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": "no-json-mode",
+    "nvidia/nemotron-3-ultra-550b-a55b:free": "no-json-mode",
+    "nvidia/nemotron-3.5-lightning:free": "no-json-mode",
+    "nvidia/nemotron-3.5-super-vl:free": "endpoints-down",
+    "particle-ai/particle-1:free": "specialised",
+    "recursive/flint-v1.1:free": "specialised",
+    "scaledown/toolcall:free": "specialised",
+    "~recursive/flint-latest:free": "not-a-fixed-free-variant",
+    "~z-ai/glm-latest:free": "not-a-fixed-free-variant"
+  },
+  "stages": {
+    "planning": [
+      "z-ai/glm-5.3:free"
+    ],
+    "writing": [
+      "z-ai/glm-5.3:free"
+    ],
+    "technical-check": [
+      "z-ai/glm-5.3:free"
+    ],
+    "entailment-check": [
+      "z-ai/glm-5.3:free"
+    ],
+    "repair": [
+      "z-ai/glm-5.3:free"
+    ],
+    "classification": [
+      "google/gemma-4-26b-a4b-it:free",
+      "google/gemma-4-31b-it:free",
+      "prime-intellect/intellect-4:free",
+      "z-ai/glm-5.3:free"
+    ],
+    "research-plan": [
+      "google/gemma-4-26b-a4b-it:free",
+      "google/gemma-4-31b-it:free",
+      "prime-intellect/intellect-4:free",
+      "z-ai/glm-5.3:free"
+    ]
+  },
+  "live": "skipped-no-credentials",
+  "routing": {
+    "mode": "free-only",
+    "state": "unsupported",
+    "reason": "no-credentials",
+    "retryAfterSeconds": 0,
+    "catalog": "verified",
+    "capableModels": [
+      "z-ai/glm-5.3:free"
+    ],
+    "lightModels": [
+      "google/gemma-4-26b-a4b-it:free",
+      "google/gemma-4-31b-it:free",
+      "prime-intellect/intellect-4:free"
+    ],
+    "coolingModels": {},
+    "dailyRemaining": null,
+    "outcomes": {},
+    "lastModel": ""
+  }
+}

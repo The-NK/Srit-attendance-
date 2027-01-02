@@ -1,6 +1,8 @@
 # SRIT V15.1 — Reliability and speed closure (2027-01-02)
 
-**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `aa0f606c4d0c8e171025f820afdff2a9b9545502` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `c54ca4006f4699c1d65f0c01bc1a70919fb8e577` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+Free-only OpenRouter fallback added in `c54ca40`. It is inactive until `OPENROUTER_API_KEY` is set. pytest 2000 passed. Details: `docs/live-verification-v15/accelerated/openrouter-free.md`.
 
 Unified verified-analysis rules, repaired damaged checkpoints, stopped recurring failures and cut repeated review calls. The captured failed report completes in an offline replay. pytest 1931 passed, Node 35. One 9-page live check is scheduled after the quota reset. Details: `docs/live-verification-v15/accelerated/reliability-closure.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
 
