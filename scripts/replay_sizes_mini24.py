@@ -48,7 +48,7 @@ An illustrative operating point, built from assumed enthalpies of an unnamed ref
 The sequence of steps leads from the specific refrigerating effect to the cooling capacity, the compressor power and the coefficient of performance.
 A second case lowers the enthalpy of the liquid entering the valve to show the relative effect of subcooling.
 
-The discussion interprets these quantities and considers how they would respond to changes in the operating temperatures.
+The discussion relates these quantities to compressor efficiency, heat exchanger sizing and the temperature lift imposed by the site.
 It weighs the benefit of subcooling against the extra heat exchange surface or auxiliary equipment needed to obtain it.
 The limitations of a single steady operating point are also identified, along with the property data and plant records that a practical assessment would require.
 """,
@@ -62,12 +62,12 @@ That improvement rests on the assumption that subcooling costs no additional wor
 In practice, a larger condenser adds material and fan power, while a dedicated mechanical subcooler consumes electricity of its own.
 A liquid-suction heat exchanger avoids an external sink but warms the suction vapour, which increases the specific work of compression.
 The choice among these options therefore depends on the refrigerant, the climate and the price of heat transfer surface.
-A fair comparison charges any such extra consumption against the gain in cooling.
+Adding auxiliary power to the compressor term gives a combined coefficient for judging these options.
 
 The results describe one steady operating point for an unnamed refrigerant and carry no claim about a particular machine.
 Friction in the piping, heat gain in the suction line, motor losses and cycling under part load would each reduce the performance seen in service.
 Extending the analysis would require property data for a named fluid, a compressor map and records from an operating plant.
-Even so, the same sequence of balances remains a sound starting point for judging modifications to a refrigeration system.
+With those inputs, the same balances could be repeated over bins of outdoor temperature to estimate annual electricity use.
 """,
     units=[["m", "kg/s", "Refrigerant mass flow rate through the loop"],
            ["qe", "kJ/kg", "Heat absorbed per unit mass in the evaporator"],
@@ -87,7 +87,7 @@ Vapour compression refrigeration is a method of cooling in which a volatile flui
 The fluid boils inside the cooled space, where it takes up latent heat, and condenses outside that space, where it gives the heat away.
 Because the boiling point of a fluid rises with pressure, a single substance can boil below the temperature of the cold space and condense above the temperature of the surroundings.
 Figure 1 shows the order of the four processes that make this possible.
-Most domestic refrigerators, room air conditioners and commercial chillers rely on the same arrangement.
+The compressor and the expansion device divide the circuit into a low-pressure side and a high-pressure side.
 
 Compression begins the sequence by drawing cool, low-pressure vapour into the compressor and discharging it as hot, high-pressure vapour.
 Mechanical work supplied by a motor drives this step and accounts for most of the energy that the system consumes.
@@ -97,12 +97,12 @@ Condenser fans or pumps usually add a smaller share to the total power demand.
 Expansion follows when the high-pressure liquid passes through a narrow restriction and drops abruptly in pressure.
 Part of the liquid flashes into vapour, chilling the remaining mixture to the saturation temperature that corresponds to the lower pressure.
 Evaporation completes the loop as the cold mixture absorbs heat from the space being served and leaves the coil as vapour ready for compression again.
-The vapour fraction formed during expansion contributes little to the cooling that follows.
+Vapour formed by flashing passes through the evaporator with little capacity left to absorb heat.
 
-This mini project concentrates on the energy performance of a simple single-stage loop.
-The central questions concern how much cooling the loop delivers, how much power it draws and how a cooler liquid supply to the expansion device alters the outcome.
-Multistage and cascade arrangements appear briefly as background and remain outside the calculation.
-Environmental properties of particular refrigerants are likewise left for a separate assessment.
+This mini project concentrates on the energy performance of a simple single-stage loop serving one evaporator.
+Single-stage operation suits duties in which the pressure ratio stays within the envelope of one compressor and the discharge temperature remains tolerable for the lubricant.
+The analysis covers the cooling delivered, the power drawn and the effect of supplying cooler liquid to the expansion device.
+Multistage arrangements appear as background, since their split mass flows would need additional balances.
 """, figure=flow(["Compression", "Condensation", "Expansion", "Evaporation"],
                    "The four processes of the vapour compression cycle follow a fixed order.")),
 
@@ -122,12 +122,12 @@ A value above unity is normal because the machine transports heat and does not c
 The reversed Carnot cycle sets the upper bound on this coefficient between two thermal reservoirs.
 Its value equals the absolute temperature of the cold reservoir divided by the difference between the reservoir temperatures.
 Real cycles fall short of that bound because of friction, finite temperature differences in the heat exchangers and irreversible throttling.
-A smaller gap between the reservoir temperatures raises the Carnot bound sharply.
+Because the temperature gap sits in the denominator, the Carnot bound climbs steeply as the two reservoirs approach each other.
 
-Phase change gives the vapour compression cycle its practical character.
+Phase change lets the refrigerant exchange heat at a nearly uniform temperature inside each coil.
 A pure refrigerant boils and condenses at constant temperature when the pressure is held fixed, and the latent heat involved is large compared with the sensible heat of the same mass.
 Inside the two-phase region, the vapour quality fixes the enthalpy between the saturated liquid and saturated vapour values.
-Zeotropic blends depart from this behaviour by changing temperature as they evaporate.
+Zeotropic blends instead show a temperature glide during evaporation, because their more volatile component boils off preferentially.
 """, tbl=table("Thermodynamic Principles Behind Refrigeration",
                 "Principle|Condition of use|Consequence for the cycle",
                 "First law|Steady flow through each device|Enthalpy change tracks heat and work",
@@ -165,7 +165,7 @@ A flash chamber placed between the stages separates vapour formed in the first e
 Cascade systems couple two separate loops, each with a refrigerant suited to its own temperature range, through an intermediate heat exchanger.
 Ejector-assisted cycles recover part of the expansion work to precompress the suction vapour.
 Reversible heat pumps add a four-way valve that swaps the roles of the indoor and outdoor coils.
-Oil separators on the discharge line return lubricant to the crankcase in larger installations.
+Economised screw compressors inject flash vapour at an intermediate port, obtaining part of the benefit of two stages in one machine.
 """),
 
         section("Applications", "Uses of Mechanical Cooling",
@@ -179,24 +179,24 @@ Medical stores depend on controlled cooling to preserve vaccines, blood and labo
 Whatever the duty, engineers compare machines through COP = Qe ÷ Wc, where Qe is the cooling capacity in kW, Wc is the compressor power in kW and COP is the dimensionless coefficient of performance.
 Comfort cooling works across a modest temperature lift and therefore tends to reach higher coefficients than frozen storage.
 Ice rinks and freeze dryers sit at the demanding end of the range, where low evaporating temperatures call for staged compression.
-Transport refrigeration adds constraints on weight, vibration and exposure to changing weather.
-Heat pumps use identical hardware with the rejected heat as the useful product for space and water heating.
+Truck refrigeration units often take drive from the vehicle engine and need compact, vibration-resistant coils.
+Heat pumps deliver the rejected heat for space and water heating, so their coefficient of performance exceeds the cooling value by one.
 """),
 
         section("Sustainable development goals addressed with a justified connection",
                 "Link to Industry and Innovation",
                 "Justify the connection between efficient refrigeration and resilient, resource-efficient infrastructure.", """
 The analysis connects to SDG 9, which concerns resilient infrastructure, sustainable industrialisation and innovation.
-One target of that goal calls for industries to be upgraded so that they use resources more efficiently and adopt cleaner technologies.
-Refrigeration is part of the infrastructure behind food processing, pharmaceutical manufacture and digital services, and its compressors form a steady electrical load in many facilities.
-Raising the coefficient of performance lowers the electricity needed for a given cooling duty, which reduces both operating cost and the emissions tied to power generation.
-A transparent energy balance supports that aim by showing where a modification such as liquid subcooling acts and how large its effect could be.
-Engineers can use such a balance to screen retrofit ideas before committing capital to new equipment.
-Dependable cold chains also strengthen infrastructure resilience, since fewer interruptions in storage mean less spoiled produce and fewer lost medicines.
-The same reasoning applies when plants move to refrigerants with lower global warming potential, because a replacement fluid should be judged on its energy use as well as on its direct climate impact.
-Training students to carry out these balances builds the technical capacity that industrial upgrading requires.
-Lower peak demand from cooling equipment eases the burden on distribution networks in hot weather.
-Efficient cooling equipment also helps small food processors compete in distant markets.
+One target of that goal calls for industries to be retrofitted so that they use resources more efficiently and adopt cleaner technologies.
+Refrigeration compressors run for long hours in dairies, pharmaceutical plants and data centres, where cooling is a continuous process utility.
+For a fixed cooling duty, the electrical input falls in inverse proportion to the coefficient of performance, and the emissions tied to grid generation fall with it.
+Liquid subcooling is a retrofit that can be fitted to an existing circuit, so a plant may gain efficiency without scrapping serviceable compressors.
+A component-level balance lets the owner estimate the annual energy saving and set it against the installed cost of the added heat exchanger.
+Lower compressor demand also releases capacity in transformers and backup generators, which helps a facility ride through supply interruptions.
+Redundant compressor racks and stored chilled water or ice extend that resilience by carrying critical loads during an outage.
+When a plant changes to a refrigerant with lower global warming potential, the indirect emissions from electricity use belong in the same assessment as direct leakage.
+Desuperheaters on the discharge line can preheat wash water in food factories and displace boiler fuel.
+Small processors with dependable cold storage can aggregate harvests and sell to buyers beyond their local market.
 """),
 
         section("Literature survey", "Operating Temperatures and Irreversibility",
@@ -205,20 +205,19 @@ Raising the evaporating temperature narrows the pressure ratio across the compre
 Lowering the condensing temperature acts in the same direction and also reduces the amount of flash vapour formed at the expansion device.
 In an ejector cycle the entrainment ratio, which compares the suction flow drawn into the ejector with the motive flow driving it, adds a further variable.
 Figure 2 contrasts the energy view with the exergy view of cycle performance.
-An ejector has no moving parts, although its behaviour depends strongly on nozzle and mixing geometry.
+Inside the ejector, high-pressure motive fluid expands through a nozzle, entrains suction vapour and recovers pressure in a diffuser.
 
 Exergy is the maximum useful work obtainable as a system comes to equilibrium with its surroundings.
 Unlike energy, exergy is destroyed by irreversible processes such as friction, throttling and heat transfer across a temperature difference.
 An energy balance treats a unit of heat at any temperature alike, so it gives no indication of which component wastes the most work potential.
-Locating those losses helps a designer decide whether effort is better spent on the compressor, the heat exchangers or the expansion stage.
+The destruction rate in a component equals the entropy generated there multiplied by the absolute temperature of the surroundings.
 Second law efficiency expresses the result as the ratio of the actual coefficient of performance to the reversible one.
 
-The two viewpoints complement each other in the assessment of a refrigeration plant.
-Energy accounting answers how much cooling is delivered and how much power must be bought.
-Exergy accounting explains how far the plant sits from the reversible limit and why.
-Published abstracts of this kind describe the quantities examined without listing numerical outcomes, so the direction and size of individual effects remain unspecified here.
-A full exergy assessment would also need entropy values and a defined ambient temperature.
-The choice of that reference temperature can shift the apparent share of losses among components.
+Exergy accounting values heat removed at a low temperature more highly than the same heat removed near ambient.
+The exergy of a cooling duty is the heat rate multiplied by the temperature difference between ambient and the cold space, divided by the absolute cold-space temperature.
+Losses in the throttling valve grow as condensation moves toward the critical point, where latent heat shrinks and more liquid flashes.
+An ejector or work-recovering expander targets that particular loss, whereas a larger coil targets the loss from heat transfer across a temperature gap.
+Computing component losses requires entropy at each state point together with a stated reference temperature for the surroundings.
 """, cites=[
             ("One investigation of an ejector-vapour compression cycle examined how evaporating and condensing "
              "temperatures influence the coefficient of performance, second law efficiency, rate of exergy "
@@ -233,38 +232,35 @@ The choice of that reference temperature can shift the apparent share of losses 
                            "Exergy view", ["Tracks work potential", "Locates irreversibility", "Benchmarks against ideal"],
                            "Energy and exergy views describe different aspects of cycle performance.")),
 
-        section("Need for the study", "Why a Transparent Balance Is Needed",
-                "Explain the gap that a hand-traceable energy balance fills for learners and early design screening.", """
-A hand-traceable energy balance meets a need that packaged design tools and nameplate ratings leave open.
-Software for refrigeration design returns capacity and power within moments, yet the intermediate steps often stay hidden behind menus and built-in property libraries.
-A student who accepts the output without tracing it may struggle to explain why a change in one state point moves the result.
-Writing out each balance exposes the chain of reasoning from state enthalpies to the final performance figure.
-Errors in units or in the ordering of states also become easier to spot when each step is visible.
-Seeing the intermediate values also builds a feel for how large the work term is relative to the cooling term.
-Learners who have built the balance themselves are better placed to question an implausible catalogue figure.
+        section("Need for the study", "Engineering Need for a Cycle Balance",
+                "Explain which equipment selection, diagnosis and retrofit decisions require component-level energy balances.", """
+Compressor selection depends on knowing how catalogue ratings relate to the conditions of an actual installation.
+Manufacturers tabulate cooling capacity and power input against evaporating and condensing temperatures at fixed values of suction superheat and liquid subcooling.
+When the installed superheat or subcooling differs from those rating conditions, the tabulated capacity has to be corrected through the ratio of the actual refrigerating effect to the rated one.
+A balance built from state enthalpies supplies that correction directly.
+For an unusual duty, a designer needs an independent estimate before approaching suppliers.
+Packaged units carry a single nameplate rating at one standard test point, which leaves the behaviour on a hotter roof or in a colder store unstated.
 
-Nameplate ratings present a related difficulty for buyers and operators.
-A rated coefficient of performance applies to one pair of test conditions chosen by a standard, and field conditions frequently differ from that pair.
-An air conditioner installed on a sunlit roof or a cold room in a humid coastal town may run well away from its rating point.
-Understanding how the coefficient is built up allows an operator to anticipate the direction of that departure.
-Seasonal ratings combine several part-load points, which makes the underlying physics harder to see.
-Maintenance staff face the same issue when deciding whether a gradual rise in power draw signals a fouled coil or merely warmer weather.
-A clear model of expected behaviour gives that judgement a firmer basis.
+Component sizing needs the intermediate flows that a single rating omits.
+The condenser must reject the sum of the evaporator duty and the heat added by compression, so selecting it from the cooling load alone would undersize the coil.
+Pipe diameters follow from the refrigerant mass flow and the density in each line, with suction lines sized to limit pressure loss while still carrying oil back to the compressor.
+Expansion valves are chosen from the required flow, the pressure difference available and the temperature of the entering liquid.
+Electrical feeders and motor starters are specified from the compressor input at the most demanding corner of the operating envelope.
+An oversized thermostatic valve tends to hunt, swinging between flooding and starving the evaporator.
 
-Early design screening is a third reason for keeping a compact model.
-Before selecting a compressor or sizing coils, an engineer wants a rough idea of the power demand and of the refrigerant flow that the piping must carry.
-A short sequence of balances supplies those estimates and shows whether an added feature deserves closer attention.
-Liquid subcooling is a good candidate for such screening because its effect enters through a single state point.
-Screening of this kind costs little and can be repeated quickly for other assumptions.
-Comparing options on one consistent basis prevents a promising idea from being favoured merely because it was assessed with different assumptions.
-The estimates can later be refined as firmer data arrive.
+Fault diagnosis relies on the same balances to separate equipment defects from ordinary changes in weather or load.
+A rise in compressor current on a hot afternoon may be entirely expected, whereas the same rise in mild weather points to a fouled condenser or a failed fan.
+High suction superheat combined with low subcooling suggests a shortage of refrigerant, while high superheat with high subcooling suggests a restriction in the liquid line.
+Worn compressor valves tend to show up as a raised suction pressure together with reduced current and reduced capacity.
+Interpreting such symptoms requires a reference for the capacity and power that healthy equipment would deliver at the observed pressures.
+Technicians derive that reference from pressure and temperature readings converted into enthalpies at the component boundaries.
 
-Separating the structure of the calculation from the properties of a particular fluid has a teaching value of its own.
-Refrigerant tables differ in their reference states, and commercial fluids change as regulations evolve.
-Working with an unnamed fluid and illustrative enthalpies keeps attention on the relations among the quantities.
-Once those relations are clear, the same steps accept values read from the chart of any chosen refrigerant.
-The approach also gives a reference against which the output of more elaborate tools can be checked for plausibility.
-Agreement between a hand balance and a detailed program on a simple case increases confidence in both.
+Retrofit proposals for liquid subcooling need a quantitative screen before hardware is bought.
+The benefit available from a passive subcooler is capped by the margin between the condensing temperature and the temperature of the cooling medium.
+Liquid rising through a tall vertical line loses static pressure, and some subcooling must be reserved to keep bubbles from forming ahead of the valve.
+The remaining margin sets how much extra refrigerating effect a proposed exchanger could deliver.
+Expressing that effect as a relative gain allows the expected saving in electricity to be priced against the cost of the exchanger, its piping and any added fan.
+Isolating the liquid state in a simple loop also gives a baseline for judging whether more elaborate schemes, such as ejectors or heat-driven plants, justify their added complexity.
 """),
 
         section("First topic-specific comparison of the sources", "Judging Cooling in Combined Plants",
@@ -274,10 +270,10 @@ When a heat engine driven by solar collectors supplies the compressor, the plant
 Thermal efficiency then describes the conversion of collected heat, while the coefficient of performance continues to describe the cooling loop.
 Combining the two into one figure is awkward because a unit of cooling and a unit of electricity have different thermodynamic worth.
 Exergy-based indicators address that difficulty by placing both products on a common scale.
-The collector field governs how much heat reaches the engine and at what temperature, so its sizing and tracking influence everything downstream.
+A hotter collector outlet favours engine efficiency but increases thermal losses from the receiver tube, which creates a compromise in the choice of operating temperature.
 For the simple loop considered in this mini project, a single ratio remains sufficient because the boundary encloses one input and one useful output.
-Comparisons between plants are meaningful when the system boundaries and the chosen indicators match.
-Storage tanks for heat add another layer, since surplus collected at midday may drive cooling after sunset.
+The product of engine efficiency and the cooling coefficient gives the heat removed per unit of collected solar heat.
+Thermal storage charged at midday can keep the engine and compressor running after sunset, at the cost of standing losses from the tank.
 """, cites=[
             ("For a solar-driven cogeneration system, the chosen performance parameters were thermal efficiency, "
              "exergy efficiency, exergy destruction and coefficient of performance [2].", 2,
@@ -296,10 +292,9 @@ Sweeping the condensation temperature in such a tool imitates the effect of a ho
 Repeating the sweep for a second fluid shows how the choice of refrigerant shifts capacity, discharge conditions and pressure levels.
 A pressure-enthalpy chart drawn by the program displays these shifts as changes in the width and height of the cycle outline.
 Results of this type depend on the compressor efficiency and the degrees of superheat and subcooling entered by the user.
-The hand calculation adopted in this mini project follows the same component balances for one operating point, with the enthalpies stated openly.
-Keeping the inputs visible makes the arithmetic easy to audit, at the cost of covering far fewer cases than a software sweep.
-Fishing communities often work far from a reliable grid, which makes economical chilling especially valuable there.
-Published comparisons of this kind are most useful when the full set of input settings is disclosed.
+Volumetric cooling capacity, the refrigerating effect divided by the suction specific volume, indicates the compressor displacement each candidate fluid would need.
+For fish storage, the load includes pulling the catch down from its landing temperature as well as offsetting heat gain through the insulated walls.
+Holding compressor displacement constant across a sweep, as opposed to holding mass flow constant, exposes the loss of capacity that a real machine suffers in hot weather.
 """, cites=[
             ("CoolPack software was used to simulate a simple cycle with two different refrigerants over a range "
              "of condensation temperatures [3].", 3,
@@ -339,8 +334,8 @@ The evaporator balance yields the specific refrigerating effect, written qe and 
 With no work crossing the boundary, qe equals the enthalpy of the vapour leaving the coil minus the enthalpy of the mixture entering it.
 On a pressure-enthalpy chart this quantity is the length of the lower horizontal line of the cycle.
 The part of the chart between the saturated liquid curve and the evaporator inlet represents flash vapour that has already formed.
-A longer evaporating line means that each kilogram in circulation does more useful cooling.
-Reducing the flash vapour share moves the inlet state to the left on the chart and widens the useful span.
+The inlet quality equals the liquid enthalpy less the saturated liquid enthalpy at evaporator pressure, divided by the latent heat there.
+A multi-circuit evaporator uses a distributor after the valve to share that two-phase mixture evenly among parallel tubes.
 
 The compressor balance yields the specific work, equal to the discharge enthalpy minus the suction enthalpy.
 For an ideal machine this rise would follow a line of constant entropy on the chart.
@@ -349,12 +344,11 @@ The model accepts the discharge enthalpy as given and therefore includes such in
 Shaft friction and motor winding losses outside the vapour path are absent from this term.
 Dividing the vapour-side power by a combined motor and transmission efficiency would give the electrical draw.
 
-The condenser and the valve complete the set of devices.
 Heat rejected in the condenser per unit mass equals the discharge enthalpy minus the liquid enthalpy at its outlet, covering both desuperheating and condensation.
-The valve has no energy term of its own, since its inlet and outlet enthalpies are equal.
-Its role in the model is to carry the liquid enthalpy unchanged to the evaporator entrance.
-Although the condenser duty is not a separate output, it follows directly from the other two terms.
-Desuperheating takes place over a gliding vapour temperature, whereas condensation occurs on the flat portion of the isobar.
+On the air side, the same duty equals the product of airflow, specific heat and the temperature rise across the coil.
+The valve contributes no energy term, because the kinetic energy gained in its orifice dissipates within a short distance downstream.
+In the calculation chain the condenser duty is implicit and equals the sum of the evaporator and compressor terms.
+The desuperheating zone has a lower heat transfer coefficient than the condensing zone, although its larger temperature difference partly compensates.
 Throttling dissipates the work that the pressure drop could have delivered, so entropy rises across the valve.
 """, tbl=table("Interfaces Between Model Components",
                 "Interface|Transferred quantity|Constraint in the model",
@@ -383,7 +377,7 @@ If that superheat is picked up outside the cooled space, the extra enthalpy brin
 The liquid enthalpy acts on one side of the ratio alone.
 A lower value increases the refrigerating effect and leaves the specific work unchanged in the model.
 The coefficient of performance then rises in direct proportion to the refrigerating effect.
-This one-sided action is what allows the subcooling gain to be written as a ratio of refrigerating effects.
+The fractional gain therefore reduces to the drop in liquid enthalpy divided by the base refrigerating effect.
 The condenser duty grows by the same amount per kilogram, since the extra heat absorbed in the evaporator must leave the loop somewhere.
 Because the gain is relative, an identical drop in liquid enthalpy is worth more in a cycle whose base refrigerating effect is small.
 Fluids with a large liquid heat capacity compared with their latent heat tend to fall into that group.
@@ -392,67 +386,65 @@ Operating pressures tie the enthalpies together in any real fluid.
 A higher condensing pressure lifts the liquid enthalpy and the discharge enthalpy together, shrinking the refrigerating effect while enlarging the work.
 A lower evaporating pressure reduces suction density and widens the pressure ratio, which cuts the mass flow that a fixed compressor can pass.
 These couplings explain why capacity and efficiency usually rise or fall together as conditions change.
-The illustrative model holds each enthalpy separately, and its outputs should be read with that simplification in mind.
+Near the critical point the latent heat falls quickly, so a further rise in condensing pressure erodes the refrigerating effect at an accelerating rate.
 Interaction with the surroundings adds an outer loop, as a heavier load in the cooled space raises the evaporating pressure until the compressor throughput matches it.
-The balance point of a real installation emerges from this interplay between coil, compressor and valve.
+Plotting compressor capacity and evaporator capacity against evaporating temperature locates that balance point where the two curves cross.
 """),
 
         section("Procedure or implementation", "Sequence of Calculation Steps",
                 "Set out the order in which the model equations are evaluated and the reason for that order.", """
-The calculation proceeds in a fixed order so that each step uses values already known.
-First, the condenser outlet enthalpy is subtracted from the compressor inlet enthalpy to obtain the specific refrigerating effect.
-Second, that effect is multiplied by the mass flow rate, which converts kJ/kg and kg/s into kW of cooling capacity.
-Third, the enthalpy rise across the compressor is multiplied by the same flow rate to obtain compressor power in kW.
-Fourth, cooling capacity is divided by compressor power, and the units cancel to leave a dimensionless coefficient.
-The final step recomputes the refrigerating effect with the subcooled liquid enthalpy, divides it by the base value and subtracts one.
-The outcome is the fractional gain in the coefficient of performance, valid while the specific work stays constant.
-Placing the subcooling step last keeps the base case independent of the modification being assessed.
-Keeping the specific and rate quantities in separate steps also shows clearly where the size of the machine enters.
-A spreadsheet or a short script can hold the sequence, with the five inputs in separate cells so that alternatives are easy to try.
-Recording intermediate values allows a reader to follow the path from inputs to outputs without repeating hidden arithmetic.
-Rounding should wait until the results are displayed.
-Stating the assumptions beside the inputs reminds later users of the conditions attached to the outputs.
+The calculation is ordered by dependency, so each expression refers to inputs or to results already evaluated.
+The specific refrigerating effect comes first, as compressor inlet enthalpy minus condenser outlet enthalpy, because two later steps reuse it.
+Multiplying that effect by the mass flow rate converts kJ/kg and kg/s into cooling capacity in kW.
+Compressor power is formed in one expression by multiplying the enthalpy rise across the compressor by the same flow rate.
+Dividing cooling capacity by compressor power cancels the units and yields the coefficient of performance.
+The last step recomputes the refrigerating effect with the subcooled enthalpy, divides by the base value and subtracts one to give the fractional increase.
+For a named refrigerant, the inputs would be prepared beforehand in a set sequence.
+Suction enthalpy and entropy would be read at the evaporating pressure and the chosen superheat.
+The isentropic discharge enthalpy would then be found at that entropy and the condensing pressure, and the ideal rise divided by the isentropic efficiency to obtain the actual rise.
+Liquid enthalpy would be taken at the condensing pressure and the liquid temperature, or approximated by the saturated liquid value at that temperature.
+Mass flow would follow as swept volume rate multiplied by volumetric efficiency and suction density.
+Enthalpies drawn from different property tables would need conversion to one reference state before any subtraction.
 """),
 
         section("Constraints, signals or checks specific to the subject", "Consistency Checks on the Model",
                 "List the sign, ordering and closure checks that the inputs and outputs should satisfy.", """
-Several checks guard the calculation against inconsistent inputs.
-The discharge enthalpy must exceed the suction enthalpy, which in turn must exceed the liquid enthalpy, or the signs of work and cooling would reverse.
+Consistency checks on the inputs begin with their ordering.
+Discharge enthalpy must exceed suction enthalpy, which must exceed liquid enthalpy, or the signs of work and cooling reverse.
 The subcooled enthalpy must lie below the base liquid enthalpy for the comparison to represent subcooling.
-Closure of the overall balance offers a further test: condenser heat rejection computed directly from its own enthalpy drop should match the sum of cooling capacity and compressor power.
-Dividing the specific refrigerating effect by the specific compressor work should reproduce the coefficient obtained from the two rates.
-Unit consistency deserves attention as well, because mixing joules with kilojoules or minutes with seconds scales the rates wrongly while leaving the ratio apparently sound.
-Where temperatures are known, the result should also fall below the Carnot coefficient for the same reservoirs.
-As an alternative to extra subcooling, a designer might raise the evaporating temperature, and the same checks would apply to that case.
-A positive gain in the final step confirms that the modification acts in the expected direction.
-An implausibly large gain would suggest a mistyped subcooled enthalpy and should prompt a second look at that input.
-The magnitudes of capacity and power can be compared with the rating of equipment of similar size as a rough plausibility test.
+Condenser heat rejection computed from its own enthalpy drop should match the sum of cooling capacity and compressor power.
+Mixing joules with kilojoules or minutes with seconds scales both rates wrongly while leaving their ratio apparently sound.
+With a named fluid, the enthalpy entering the evaporator should lie between the saturated liquid values at the evaporating and condensing pressures, which places the evaporator inlet inside the two-phase dome.
+The suction enthalpy should be at least the saturated vapour value at evaporating pressure, since a lower value implies wet compression.
+For an adiabatic compressor, the discharge enthalpy should be no lower than the isentropic value at the same pressure.
+Where temperatures are known, the coefficient should fall below the Carnot value for the same reservoirs.
+A passive subcooler should leave the liquid warmer than the air or water that cools it.
+In a liquid-suction exchanger, the enthalpy lost by the liquid should equal that gained by the vapour when both streams carry equal flow.
+An alternative such as a warmer evaporator would face the same tests, applied to a complete new set of enthalpies.
 """),
 
         section("Operation of the model", "Base and Subcooled Operating Modes",
                 "Describe how the model is run in its base and subcooled modes and how its inputs map to plant operation.", """
-In the base mode the model reads the three principal enthalpies and the mass flow rate and returns one steady operating point.
-That point corresponds to a plant running continuously with its load exactly matched by the evaporator duty.
-The liquid reaches the valve in the condition in which it leaves the condenser.
-Outputs from this mode serve as the reference for any later comparison.
-Because the model has no thermal storage, start-up and pull-down periods are outside its reach.
-Cycling of a thermostat-controlled unit could be approximated afterwards by multiplying the steady capacity by the fraction of time the compressor runs.
+In the base mode the model takes the three principal enthalpies and the mass flow rate and returns one steady operating point.
+That point represents continuous running with the evaporator duty matched to the load.
+Where a liquid receiver is fitted downstream of the condenser, saturated liquid leaving the receiver is the usual choice for the base liquid state.
+A thermostatic expansion valve holds the outlet superheat near its setting, which keeps the suction enthalpy close to a fixed value.
+For a unit switched by a thermostat, average output can be approximated by multiplying steady capacity by the fraction of time the compressor runs.
 
-In the subcooled mode the liquid enthalpy is switched to its lower value while suction, discharge and flow keep their base values.
-Holding the flow fixed represents a compressor that continues to pass the same mass, so the gain appears as added cooling capacity at unchanged power.
-An alternative reading holds capacity fixed and lets the flow fall, in which case the saving appears as reduced compressor power.
-Both readings lead to the same coefficient of performance.
-The second reading fits a variable-speed compressor serving a constant load.
-Switching between the two modes requires editing a single input, which keeps accidental changes to other states unlikely.
+In the subcooled mode the lower liquid enthalpy replaces the base value while suction, discharge and flow stay fixed.
+The fixed-flow reading corresponds to a constant-speed compressor and delivers the gain as extra cooling capacity at unchanged power.
+The fixed-duty reading divides the base flow by one plus the fractional gain, so compressor power falls by slightly less than that fraction.
+Both readings give the same coefficient of performance.
+Fixed duty suits a variable-speed drive that slows until output again matches the load.
+Valve manufacturers apply a correction factor for liquid temperature, and deep subcooling may call for a smaller orifice.
 
-Running the model for other conditions means replacing the input set as a whole.
-An operator would choose evaporating and condensing temperatures, read the matching enthalpies from property data and enter them together.
-The mass flow rate would be updated from the suction density and the compressor displacement.
-Adjusting inputs in matched sets preserves the physical link among the state points.
-Each run then stands as a separate snapshot of steady operation.
-A series of such snapshots across a range of ambient conditions can sketch a seasonal profile of power demand.
-Tabulating the inputs beside the outputs of each run keeps the comparison orderly and open to review.
-Where a liquid receiver is fitted, the base mode may be taken to represent saturated liquid leaving that vessel.
+Operation at another condition requires a matched replacement of the whole input set.
+The designer selects evaporating and condensing temperatures from the room setpoint and the outdoor design temperature, adding an allowance for each heat exchanger.
+New enthalpies and a new mass flow are then derived for that pair of pressures.
+Running several such points weighted by the hours spent in each outdoor temperature band gives an estimate of seasonal energy use.
+On an installed plant, the operating point would be read after pressures and temperatures have settled following start-up.
+Head pressure controls that hold condensing pressure up in winter define the lowest condensing condition worth evaluating.
+Manufacturer tables usually include motor losses, so their power figures need reconciling with the vapour-side term.
 """, tbl=table("Operating Modes of the Cycle Model",
                 "Mode|Input treatment|Expected response",
                 "Base operation|Liquid leaves at condenser outlet state|Reference capacity and power",
@@ -461,15 +453,15 @@ Where a liquid receiver is fitted, the base mode may be taken to represent satur
 
         section("Concrete worked example", "Illustrative Operating Point",
                 "Introduce and interpret the illustrative worked calculation.", """
-The worked case applies the sequence to illustrative enthalpies for an unnamed refrigerant, chosen for teaching and not taken from a real plant.
-The accompanying working lists each assumption, substitution and result in the order of the procedure.
+The worked calculation uses illustrative enthalpies for an unnamed refrigerant, assumed for this example and independent of any real plant.
+The accompanying working shows each substitution in the order of the procedure.
 The resulting coefficient shows that the loop delivers a little more than four units of cooling for each unit of compressor work.
 The specific work is roughly a quarter of the refrigerating effect, and the cooling capacity is of a scale suited to a small commercial installation.
 
 Subcooling the liquid adds a modest fraction to that coefficient, in proportion to the extra refrigerating effect.
-With flow and compressor power unchanged, the whole of that gain is available as added cooling capacity.
-The values illustrate the method, and applying it to equipment would need real fluid properties and test data.
-The single operating point also says little about behaviour across a season.
+The heat taken from the liquid during subcooling is a little over a quarter of the specific compression work.
+The result is limited to one steady point with cost-free subcooling, and validation would need properties of a named fluid and catalogue data for a compressor.
+Heat rejection at the condenser exceeds the cooling capacity by roughly a quarter in the base case.
 """),
 
         section("Performance and efficiency or sensitivity", "Influences on Cycle Performance",
@@ -477,9 +469,9 @@ The single operating point also says little about behaviour across a season.
 Temperature lift is the dominant influence on the performance of a vapour compression cycle.
 Each reduction in the gap between evaporating and condensing temperatures cuts the specific work and trims the flash loss during expansion.
 Designers exploit this by selecting generous heat exchanger surfaces, which let the refrigerant evaporate closer to the temperature of the cooled space and condense closer to the ambient.
-Clean coils and unobstructed airflow preserve that advantage over the life of the equipment.
+Added coil surface gives diminishing returns, so its size balances capital cost against energy saved.
 The illustrative result reflects a moderate lift, and a frozen-food duty would be expected to give a distinctly lower coefficient.
-Floating the condensing temperature downward in cool weather is a common control strategy that draws on this relationship.
+Floating head pressure control follows the weather downward until the expansion valve nears its minimum feed pressure.
 
 Compressor efficiency determines how much of the electrical input becomes useful pressure rise.
 Isentropic efficiency compares the ideal enthalpy rise with the actual one, and a lower value inflates the power term directly.
@@ -487,51 +479,49 @@ Volumetric efficiency, reduced by re-expansion of vapour trapped in the clearanc
 Both efficiencies generally decline as the pressure ratio grows.
 Variable-speed drives help at part load by slowing the compressor, which lets the heat exchangers operate with smaller temperature differences.
 Frequent on-off cycling wastes energy because pressures equalise during stops and must be re-established at each start.
-Inverter-driven units avoid much of that waste by running steadily at reduced output.
+Hot gas bypass holds capacity down without stopping the compressor, but it keeps power draw high at light load.
 
 The route chosen to obtain subcooling decides how much of the calculated gain survives.
 Subcooling inside an enlarged condenser uses the available ambient sink and costs mainly surface area and some fan power.
 A liquid-suction heat exchanger transfers heat from the liquid to the suction vapour, and the hotter vapour requires more work to compress.
-Whether that exchange gives a net benefit depends on the thermodynamic properties of the refrigerant.
+Fluids with a high vapour heat capacity tend to benefit from that exchange, whereas ammonia generally loses performance.
 Mechanical subcooling with a separate small circuit pays for the gain with additional power, which must be charged against the combined system.
 Heat picked up by an uninsulated liquid line passing through a warm plant room can undo part of the subcooling already achieved.
 
 Parasitic effects in an installed plant erode the coefficient further.
-Heat leaking into a long suction line adds superheat that provides no useful cooling.
+Insulation with a sealed vapour barrier on the suction line curbs both heat gain and condensation on the pipe.
 Pressure drop across filters, bends and distributors widens the lift that the compressor must overcome.
 Crankcase heaters, defrost cycles and standby electronics consume energy that a refrigerant-side balance does not register.
-Field assessments therefore tend to report lower figures than calculations confined to the refrigerant loop.
+Heat from evaporator fans enters the cooled space and is paid for again as added load.
 Non-condensable gases trapped in the condenser raise the head pressure and add to the compressor burden.
 An incorrect refrigerant charge has a similar penalty, either starving the evaporator or flooding the condenser with liquid.
-Routine cleaning, leak repair and charge verification therefore protect performance as effectively as many hardware upgrades.
+Demand defrost, triggered by air pressure drop or coil condition, avoids the surplus heating of fixed-timer schedules.
 """),
 
         section("Advantages and limitations", "Strengths and Limits of the Approach",
                 "Weigh the usefulness of the enthalpy-based model against what it leaves out.", """
-The chief strength of the enthalpy-based model is its economy of inputs.
-A handful of state values and one flow rate suffice to produce the quantities that matter most in early design.
-Each output traces back to a definite component, so a surprising number can be followed to its origin.
+The enthalpy-based model has the advantage of needing few inputs, namely the state enthalpies and one mass flow rate.
+Its equations are explicit and sequential, so a solution requires no iteration or initial guess.
 Figure 4 sets these strengths beside the main limitations.
-The structure carries over unchanged to other refrigerants once their properties are supplied.
-The modest data requirement also suits early project stages, when detailed geometry of coils and piping is still unknown.
+Because the balances use enthalpy differences, a uniform shift in the reference state leaves the outputs unchanged.
+The same expressions accept properties for other refrigerants, whether read from printed tables or returned by a property library.
+A discharge enthalpy inferred from compressor test data carries the internal losses of that machine into the balance.
 
-A further advantage lies in the separation of size from efficiency.
-Expressing the subcooling benefit as a relative gain makes it comparable between machines of different capacity.
-The same framework accepts additional cases, such as a different condensing condition, without new equations.
-Students can reproduce the working by hand and see at once how an altered input propagates.
-Because the balances rest on conservation of energy, the framework remains valid whatever control hardware or compressor type is installed.
-Results expressed per unit mass also give a convenient basis for comparing candidate operating points side by side.
-The clear layout of inputs and outputs eases checking by a second engineer.
+The relative form of the subcooling gain is independent of machine size and transfers between plants of different capacity.
+An upper bound on the gain supports early rejection of a subcooling option that would fail to repay its cost even without auxiliary consumption.
+At fixed flow, the gain also sets a break-even budget for auxiliary power equal to the fractional gain multiplied by the main compressor power.
+Errors in the inputs propagate in a predictable way, with a given enthalpy error weighing more heavily on the small compression rise than on the larger refrigerating effect.
+The closed-form outputs make convenient starting values for iterative system simulations.
+Reporting condenser duty as a separate output would take one further subtraction between existing states.
 
-The limitations follow from the same simplicity.
-Without a named refrigerant or stated temperatures, the outputs have no link to a real fluid and give no Carnot bound for comparison.
-Independent enthalpies permit combinations that no actual compressor and fluid pair would produce.
-The gain attributed to subcooling is an upper estimate for the assumed enthalpy drop, since no cost of obtaining it is deducted.
-Steady-state treatment ignores cycling losses, which matter in systems controlled by on-off switching.
-Economics, refrigerant charge and environmental impact are likewise absent.
-Addressing these gaps would call for a property library, manufacturer data for the compressor and logged operating records from a plant.
-Even with those additions, uncertainty in load estimates and weather would remain in any prediction of annual energy use.
-""", figure=compare("Strengths", ["Few inputs required", "Traceable hand steps", "Suits other fluids"],
+The limitations begin with the absence of a named refrigerant and of stated temperatures.
+Without them the model offers no Carnot bound, no discharge temperature and no suction volume for sizing a compressor.
+Independently chosen enthalpies admit combinations that no real fluid and compressor pair would produce.
+Neglecting pressure drop hides the fall in saturation temperature along a coil and the extra lift imposed on the compressor.
+Treating the exchangers as fixed states omits their conductance, so the model gives no indication of the surface area a duty requires.
+The cost-free subcooling assumption overstates the net benefit wherever fans or a second compressor provide it.
+A single steady point leaves out pull-down after door openings, refrigerant migration during off periods and seasonal variation in load.
+""", figure=compare("Strengths", ["Few inputs required", "Solves without iteration", "Suits other fluids"],
                    "Limitations", ["No named refrigerant", "Free subcooling assumed", "One steady condition"],
                    "Strengths and limitations of the enthalpy-based cycle model.")),
     ],

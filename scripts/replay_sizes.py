@@ -254,9 +254,11 @@ def inspect(run, styles=matrix.STYLES):
             text = "\n".join(page.get_text() for page in doc)
         w = matrix.inspect_docx(docx, plan, a.kind, a.pages, style, 0, fields, seed, text)
         fills = {r["page"]: r.get("fill", 0) for r in p["pages"] if r["body"]}
+        strict = dict(plan=plan, evidence="strict-replay")
+        mapped, facts = matrix.claim_map_issues(strict, pdf, docx), matrix.claim_map_facts(strict)["claimMap"]
         found[style] = dict(pages=len(p["pages"]), minFill=min(fills.values(), default=0), fills=fills,
-                            issues=p["issues"] + w["issues"] + matrix.check_plan(plan, a.kind),
-                            docx=w["facts"])
+                            issues=p["issues"] + w["issues"] + matrix.check_plan(plan, a.kind) + mapped,
+                            docx=w["facts"], claimMap=facts)
     return dict(plan=plan, files=files, issues=issues, fields=fields), found
 
 
