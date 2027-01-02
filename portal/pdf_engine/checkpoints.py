@@ -75,6 +75,7 @@ def _intact(entry):
 
 
 SPARE = ".spare"
+PENDING = "independent-review-unresolved-v15"
 # Verified research is the only state restored from a wholly unreadable checkpoint.
 _RESTORABLE = ("verified-research-", "expanded-research-", "source-credibility-", "rejected-sources")
 # Records of open findings. Losing one must revoke every verdict that relies on it.
@@ -226,22 +227,43 @@ class Job:
                 self.spare.unlink(missing_ok=True)
                 incidents.checkpoint("completed")
 
-    def commit_repair(self, plan):
+    def review_history(self):
+        """The pending review record when it holds failed runs or withdrawn statements."""
+        held = self.get(PENDING)
+        if not (isinstance(held, dict) and isinstance(held.get("plan"), dict) and "failedRuns" in held):
+            return None
+        return held if held.get("history") or held.get("failedRuns") or held.get("removed") else None
+
+    def commit_repair(self, plan, *, draft=None, keep_draft=False, fit=False):
         # Research, independently validated sections and unrelated provider
         # results stay available. Render keys already depend on the whole plan.
+        # Review history outlives the repair. By default `plan` derives from the reviewed draft;
+        # `keep_draft` (or a separately repaired `draft`) applies when only the base plan changed.
         with self.lock:
-            stale = ("independent-review-unresolved-v15", "independent-review-passed-v15")
+            stale = (PENDING, "independent-review-passed-v15")
+            held, also = self.review_history(), {}
+            if held is not None:
+                if keep_draft and draft is None:
+                    draft = held["plan"]
+                target = plan if draft is None else draft
+                held = dict(held, plan=target, layoutPending=bool(held.get("layoutPending") or fit or draft is not None))
+                if draft is None or not keep_draft:
+                    held["findings"] = []  # They describe text that has changed.
+                also[PENDING] = pack(held)
+                stale = stale[1:]
             dropped = sum(1 for key in stale if key in self.data)
-            self._commit("validated_plan", pack(plan), stale)
+            self._commit("validated_plan", pack(plan), stale, also)
         incidents.checkpoint("repaired", "validated_plan")
         incidents.checkpoint("invalidated", stale[0], dropped, "repair-committed")
 
-    def _commit(self, key, packed, discard=()):
+    def _commit(self, key, packed, discard=(), also=None):
         if self.closed:
             return
         previous = self.data
         self.data = {k: v for k, v in previous.items() if k not in discard}
         self.data[key] = [digest(packed), packed]
+        for other, value in (also or {}).items():
+            self.data[other] = [digest(value), value]
         try:
             self.save()
         except BaseException:

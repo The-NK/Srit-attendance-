@@ -10,6 +10,8 @@ from contextlib import contextmanager
 
 # Called with the revision this job is about to write, so a duplicate click can join it.
 publishing = contextvars.ContextVar("publishing_revision", default=None)
+# Renders stored by a submission whose result has not been delivered.
+_stored = contextvars.ContextVar("stored_renders", default=None)
 
 
 class Withdrawn(Exception):
@@ -23,6 +25,20 @@ def _mac(review, contract, owner, draft):
                        review.get("contentHash"), review.get("reviewedSections"), review.get("totalSections"),
                        len(review.get("findings") or [])], ensure_ascii=False)
     return hmac.new(_signing_secret(), b"assignment-review-v1\0" + body.encode("utf-8"), hashlib.sha256).hexdigest()
+
+
+def required():
+    """Whether generated content must pass the independent V15 review."""
+    from . import academic_plan
+
+    return academic_plan.enabled()
+
+
+def reviewable(plan):
+    from . import evidence
+
+    contract = evidence.trusted(plan.get("evidenceContract")) if isinstance(plan, dict) else None
+    return (contract or {}).get("academicVersion") == 15
 
 
 def approves(review, content_hash):
@@ -70,7 +86,11 @@ async def publish(store, publisher, **kwargs):
 
     work = asyncio.ensure_future(asyncio.to_thread(store, guard=guard, **kwargs))
     try:
-        return await asyncio.shield(work)
+        stored = await asyncio.shield(work)
+        held = _stored.get()
+        if held is not None:
+            held.append(stored["renderId"])
+        return stored
     except asyncio.CancelledError:
         with lock:
             revoked.append(True)
@@ -78,3 +98,20 @@ async def publish(store, publisher, **kwargs):
         if not work.cancelled() and work.exception() is None:
             cache.withdraw(work.result()["renderId"])
         raise
+
+
+@contextmanager
+def delivery():
+    """Withdraw renders stored by a submission that is cancelled before its result is delivered."""
+    from . import cache
+
+    held = []
+    token = _stored.set(held)
+    try:
+        yield
+    except asyncio.CancelledError:
+        for render_id in held:
+            cache.withdraw(render_id)
+        raise
+    finally:
+        _stored.reset(token)
