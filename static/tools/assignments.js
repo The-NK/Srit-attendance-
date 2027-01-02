@@ -339,7 +339,7 @@
       AssignmentsApp.goPage(0);
       $('pdfStage').scrollLeft = 0;
       if (window.innerWidth < 960) {
-        $('pdfViewerCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('pdfViewerCard').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       }
     }
   }
@@ -1333,11 +1333,16 @@
       const pollStart = Date.now();
       let transientPollErrors = 0;
       let lastKnownStage = startData.stage || 'Starting PDF generation…';
+      const lost = () => progressUpdate(op.progress, `Reconnecting to your report. Last confirmed stage: ${lastKnownStage}`);
       let data = null;
       let firstPoll = true;
       while (active()) {
         if (!firstPoll || !attach) {
-          await new Promise(resolve => setTimeout(resolve, firstPoll ? 350 : 1000));
+          const wait = firstPoll ? 350 : 1000, due = Date.now() + wait;
+          await new Promise(resolve => setTimeout(resolve, wait));
+          // A stalled main thread would delay downloads, so the optional scene gives way.
+          op.stalls = op.endUniverse && Date.now() - due > 1500 && !document.hidden ? (op.stalls || 0) + 1 : 0;
+          if (op.stalls > 1) $('universeRoot').dispatchEvent(new Event('pocket-universe-error'));
         }
         firstPoll = false;
         if (!active()) return;
@@ -1355,7 +1360,7 @@
           if (!active()) return;
           transientPollErrors += 1;
           if (transientPollErrors <= 3) {
-            progressUpdate(op.progress, 'Connection interrupted. Reconnecting to your report…');
+            lost();
             continue;
           }
           const err = new Error('The connection was interrupted. Your draft is saved; select Resume to reconnect.');
@@ -1367,6 +1372,7 @@
         if (!pollRes.ok) {
           if ((pollRes.status >= 500 || pollRes.status === 429) && transientPollErrors < 3) {
             transientPollErrors += 1;
+            lost();
             continue;
           }
           const err = new Error(errorMessage(job, 'Render job status unavailable. Please retry.'));
@@ -1428,7 +1434,7 @@
       renderPostGenEditor();
       displayRenderedPDF(false);
       if (op.refocus) $('downloadPdfBtn').focus({ preventScroll: true });
-      setGenProgress(true, 100, 'Complete');
+      setGenProgress(true, 100, 'Your report is ready.');
       showResume(null);
       if (!sameValue(data.draft.pdfStyle, selectedStyle)) saveNow();
 
@@ -1932,6 +1938,7 @@
       const bundle = currentBundle;
       const variant = displayed.variants[selectedStyle];
       if (!variant || !variant.docxUrl) return;
+      let retryWord = false;
       button.disabled = true;
       button.textContent = 'Preparing Word document…';
       try {
@@ -1959,10 +1966,11 @@
           showResume({ draftId: bundle.id, action: bundle.draft.reportPlan ? 'rerender' : 'generate' });
         }
         setGlobalAlert(err.message || 'Could not download the Word document.');
+        retryWord = renderBundle === displayed;
       } finally {
         if (renderBundle === displayed || !renderBundle) {
           button.disabled = false;
-          button.textContent = 'Download editable Word ↓';
+          button.textContent = retryWord ? 'Retry Word download ↓' : 'Download editable Word ↓';
         }
       }
     },

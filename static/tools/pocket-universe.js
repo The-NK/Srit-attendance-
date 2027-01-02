@@ -2,7 +2,10 @@
 // Adapted from the SRIT V15.1 reader prototype. No storage, network or report data.
 // Interface: mount(root, { reducedMotion, maxPixels, seed }) -> { pause, resume, destroy }.
 // A runtime failure cleans up and dispatches a 'pocket-universe-error' event on root.
-// Escaping or invalid orbiting lights are removed.
+// Escaping or invalid orbiting lights are removed. Submerged trees stay saved as dim dots.
+// The challenge clock runs only while the scene is visible. 'Pause motion' stops animation but
+// not the clock; 'Hold clock' stops the clock. The host pause hook stops both.
+// Repeated event-loop stalls first freeze motion, then disable the scene.
 (() => {
   const TAU = 2 * Math.PI;
   const STEP = 0.04;
@@ -18,6 +21,10 @@
   const RIM = [97, 182, 227], AMBIENT = [2, 9, 22];
   const STARS = [[.2, .38], [.35, .24], [.47, .52], [.53, .16], [.66, .31], [.77, .58], [.57, .79], [.29, .72], [.82, .21]];
   const PATTERNS = [[1, 6, 3, 8], [0, 2, 4, 5], [7, 0, 1, 3]];
+  const RINGS = [[2, 5, 7], [6, 3, 1], [4, 7, 5]];
+  const AIMS = [-40, -20, 0, 20, 40];
+  const FLYBYS = [3, 1, 0];
+  const WELLS = [[-95, -30], [95, 35]];
 
   function rng(seed) {
     seed = (seed >>> 0) || 1524;
@@ -25,13 +32,27 @@
   }
 
   // Semi-implicit Euler with softened gravity and capped acceleration and speed.
-  function advance(b, well) {
+  function advance(b, well, extra) {
     const x = well[0] - b.x, y = well[1] - b.y, inv = G / (x * x + y * y + 49) ** 1.5;
-    b.vx = clamp(b.vx + clamp(x * inv, -1, 1), -9, 9);
-    b.vy = clamp(b.vy + clamp(y * inv, -1, 1), -9, 9);
+    let ax = x * inv, ay = y * inv;
+    if (extra) for (const w of extra) {
+      const dx = w[0] - b.x, dy = w[1] - b.y, f = .5 * G / (dx * dx + dy * dy + 49) ** 1.5;
+      ax += dx * f; ay += dy * f;
+    }
+    b.vx = clamp(b.vx + clamp(ax, -1, 1), -9, 9);
+    b.vy = clamp(b.vy + clamp(ay, -1, 1), -9, 9);
     b.x += b.vx; b.y += b.vy;
     return Number.isFinite(b.x + b.y + b.vx + b.vy);
   }
+
+  // Flyby courses live in fixed simulation units, so every preset is reproducible at any size.
+  const shot = deg => { const a = deg * Math.PI / 180, v = 2.5; return { x: 60, y: 0, vx: Math.sin(a) * v, vy: Math.cos(a) * v }; };
+  function flyby(index) {
+    const b = shot(AIMS[index]);
+    for (let i = 0; i < 60; i++) advance(b, [0, 0]);
+    return { x: b.x, y: b.y, r: 6 };
+  }
+  const through = (b, gate) => Math.hypot(b.x - gate.x, b.y - gate.y) <= gate.r;
 
   function terrain(lon, lat, offset) {
     const sy = Math.sin(4 * lat);
@@ -61,16 +82,14 @@
       if (drag) { try { cv.releasePointerCapture(drag.id); } catch {} drag = null; }
       for (const fn of cleanup.splice(0)) { try { fn(); } catch {} }
       for (const c of canvases) c.width = c.height = 0;
-      bodies = []; trees = []; edges = []; history = []; challenge = null;
+      bodies = []; trees = []; edges = []; history = []; challenge = game = null; sprites.clear();
       root.replaceChildren();
     }
     const guard = fn => (...args) => {
       if (!alive) return;
-      try { return fn(...args); } catch {
-        destroy();
-        root.dispatchEvent(new win.Event('pocket-universe-error'));
-      }
+      try { return fn(...args); } catch { fail(); }
     };
+    function fail() { destroy(); root.dispatchEvent(new win.Event('pocket-universe-error')); }
     const on = (target, type, fn) => {
       const h = guard(fn);
       target.addEventListener(type, h);
@@ -86,7 +105,7 @@
     const button = (parent, label, fn) => {
       const b = el('button', label, parent, 'pu-btn');
       b.type = 'button';
-      b.onclick = guard(fn);
+      b.onclick = guard(() => { const t0 = now(); fn(); if (alive && now() - t0 > 1000) stall(); });
       return b;
     };
     const canvas = () => {
@@ -97,13 +116,16 @@
       return [c, ctx];
     };
 
-    let cv, bodies = [], trees = [], edges = [], history = [], challenge = null;
+    let cv, bodies = [], trees = [], edges = [], history = [], challenge = null, game = null, stall = () => {};
+    const sprites = new Map();
     try {
-      let g, c, s, globe, sky;
-      [cv, g] = canvas(); [globe, c] = canvas(); [sky, s] = canvas();
+      let g, c, s, globe, sky, fade, f;
+      [cv, g] = canvas(); [globe, c] = canvas(); [sky, s] = canvas(); [fade, f] = canvas();
+      fade.width = fade.height = 0;
       const random = rng(options.seed);
       const offset = random() * TAU;
-      const maxPixels = clamp(Number(options.maxPixels) || 900000, 150000, 1300000);
+      const nav = win.navigator || {}, low = nav.deviceMemory <= 2 || nav.hardwareConcurrency <= 2;
+      const maxPixels = Math.min(clamp(Number(options.maxPixels) || 900000, 150000, 1300000), low ? 400000 : 1300000);
       const media = win.matchMedia ? win.matchMedia('(prefers-reduced-motion: reduce)') : null;
       let reduced = options.reducedMotion ?? Boolean(media && media.matches);
       let paused = reduced;
@@ -111,22 +133,26 @@
       let W = 320, H = 240, X = 160, Y = 120, R = 60, k = 1, backKey = '';
       let scene = 0, mode = 0, angle = 0, pitch = 0, sea = .04, ring = true, zoom = 1, phase = 0;
       let well = [0, 0], sel = 0, anchor = -1, path = [], played = 0, timed = false, round = 0, skyShift = 0;
-      let pointer = null, quality = 1, cost = 0, samples = 0;
+      let pointer = null, quality = low ? .6 : 1, cost = 0, samples = 0;
+      let wells = [], tilt = -.27, fadeAt = 0, held = false, stalls = 0, frozen = false, wellRange = null;
+      const playing = () => challenge || game;
 
       cv.className = 'pu-canvas';
       cv.tabIndex = 0;
-      cv.setAttribute('role', 'img');
+      cv.setAttribute('role', 'application');
       const box = el('div', '', null, 'pu-play');
       root.append(cv, box);
       const bar = el('div', '', box, 'pu-row');
+      bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Scene controls');
       const modes = ['Terrarium', 'Gravity', 'Stars'].map((name, i) => button(bar, name, () => setMode(i)));
       const picker = el('select', '', bar);
       picker.setAttribute('aria-label', 'Scene');
       SCENES.forEach((name, i) => { el('option', name, picker).value = String(i); });
-      picker.onchange = guard(() => { scene = clamp(Number(picker.value) || 0, 0, 3); surface(); paint(); });
-      const pauseBtn = button(bar, '', () => { paused = !paused; syncPause(); sync(); });
+      picker.onchange = guard(() => { crossfade(); scene = clamp(Number(picker.value) || 0, 0, 3); if (mode === 0) surface(); paint(); });
+      const pauseBtn = button(bar, '', () => { paused = !paused; endFade(); syncPause(); paint(); sync(); });
       button(bar, 'Reset', () => { resetMode(); controls(); surface(); paint(); sync(); });
       const opts = el('div', '', box, 'pu-row');
+      opts.setAttribute('role', 'group');
       const message = el('div', '', box, 'pu-msg');
       message.setAttribute('role', 'status');
       const clock = el('div', '', box, 'pu-msg pu-clock');
@@ -174,15 +200,29 @@
 
       function dot(x, y, r, color, ctx = g) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
       function glow(x, y, r, color) {
-        const p = g.createRadialGradient(x, y, 0, x, y, r);
-        p.addColorStop(0, color + 'a0'); p.addColorStop(.25, color + '30'); p.addColorStop(1, color + '00');
-        g.fillStyle = p; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+        let sprite = sprites.get(color);
+        if (!sprite) {
+          let q; [sprite, q] = canvas(); sprite.width = sprite.height = 128;
+          const p = q.createRadialGradient(64, 64, 0, 64, 64, 64);
+          p.addColorStop(0, color + 'a0'); p.addColorStop(.25, color + '30'); p.addColorStop(1, color + '00');
+          q.fillStyle = p; q.fillRect(0, 0, 128, 128); sprites.set(color, sprite);
+        }
+        g.drawImage(sprite, x - r, y - r, 2 * r, 2 * r);
+      }
+      function circle(x, y, r, color, w = 1.5, a = 0, b = TAU) {
+        g.strokeStyle = color; g.lineWidth = w; g.beginPath(); g.arc(x, y, r, a, b); g.stroke();
+      }
+      // One still snapshot fades out inside the single animation loop.
+      function endFade() { fadeAt = 0; fade.width = fade.height = 0; }
+      function crossfade() {
+        if (reduced || paused || quality < 1 || !running()) return endFade();
+        fade.width = cv.width; fade.height = cv.height; f.drawImage(cv, 0, 0); fadeAt = now() || 1;
       }
       function line(x, y, a, b, color, w = 1, ctx = g) {
         ctx.lineWidth = w; ctx.strokeStyle = color; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(a, b); ctx.stroke();
       }
       function drawRing(front) {
-        g.save(); g.translate(X, Y); g.rotate(-.27); g.scale(1, .225);
+        g.save(); g.translate(X, Y); g.rotate(tilt); g.scale(1, .225);
         for (let i = 0; i < 54; i += quality < 1 ? 3 : 1) {
           g.lineWidth = R * (i === 46 ? .027 : .012) * (quality < 1 ? 2.5 : 1);
           g.strokeStyle = i < 5 ? '#7bcee174' : i % 7 === 0 ? '#fff4dca8' : i > 39 && i < 46 ? '#efbd7920' : i < 29 ? '#96e4ea4b' : '#fccc8372';
@@ -278,7 +318,8 @@
         }
         g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(sky, 0, 0); g.restore();
         ambient(p);
-        if (mode === 0) {
+        if (game) drawGame(p);
+        else if (mode === 0) {
           glow(X, Y, R * 1.52, p[2]); g.strokeStyle = '#91dced51'; g.lineWidth = 1;
           g.beginPath(); g.ellipse(X, Y, 2.32 * R, 1.02 * R, -.42, 0, TAU); g.stroke();
           if (ring) drawRing(false);
@@ -294,6 +335,12 @@
             line(x, y, x, top, '#3a2410', 2.5); dot(x, top, 6 * grow, '#3a2410'); dot(x, top, 4.6 * grow, p[3]);
           }
           if (ring) drawRing(true);
+          if (quality === 1) for (let i = 0; i < Math.min(8, trees.length); i++) {
+            const [vx, vy, vz] = toView(trees[i].lon, trees[i].lat);
+            if (vz < .05 || trees[i].v <= sea) continue;
+            const fx = X + R * vx + 14 * Math.sin(phase * .05 + i * 2), fy = Y + R * vy - 16 + 8 * Math.cos(phase * .07 + i);
+            dot(fx, fy, 1.5, '#fff6c0');
+          }
           for (let u = 0; u < 3; u++) {
             const t = phase * .015 + u * 2.45 + .61;
             const xx = X + R * (2.32 * Math.cos(t) * .913 + 1.02 * Math.sin(t) * .408);
@@ -302,6 +349,7 @@
           }
         } else if (mode === 1) {
           glow(X + well[0], Y + well[1], 48, p[3]); dot(X + well[0], Y + well[1], 6, p[3]);
+          for (const [wx, wy] of wells) { glow(X + wx, Y + wy, 30, p[3]); circle(X + wx, Y + wy, 6, p[3], 2.5); }
           for (const b of bodies) {
             g.strokeStyle = p[2] + '92'; g.lineWidth = 1.2; g.beginPath();
             for (let i = 0; i < b.n; i++) {
@@ -313,7 +361,7 @@
           if (drag && drag.moved) {
             line(drag.x, drag.y, drag.cx, drag.cy, '#ffffff88');
             const ghost = pulled();
-            for (let i = 0; i < 60; i++) { advance(ghost, well); if (i % 4 === 0) dot(X + ghost.x, Y + ghost.y, 1.5, '#ffffffaa'); }
+            for (let i = 0; i < (quality < 1 ? 24 : 60); i++) { advance(ghost, well, wells); if (i % 4 === 0) dot(X + ghost.x, Y + ghost.y, 1.5, '#ffffffaa'); }
           }
         } else {
           const shape = loop();
@@ -322,9 +370,15 @@
             const spread = Math.max(30, ...shape.map(q => Math.hypot(q[0] - cx, q[1] - cy)));
             glow(cx, cy, spread * 1.3, p[2]);
             const local = rng(edges.reduce((h, [a, b]) => h * 31 + a * 10 + b + 1, 7) % 4294967296);
+            // Orientation and flatness follow the shape's principal axis.
+            let xx = 0, yy = 0, xy = 0;
+            for (const q of shape) { const u = q[0] - cx, v = q[1] - cy; xx += u * u; yy += v * v; xy += u * v; }
+            const axis = .5 * Math.atan2(2 * xy, xx - yy), ca = Math.cos(axis), sa = Math.sin(axis);
+            const flat = clamp(1 - .7 * Math.hypot(xx - yy, 2 * xy) / (xx + yy || 1), .4, .9);
             for (let i = 0; i < 90; i++) {
               const t = i / 90, a = t * 9 + (i % 2) * Math.PI + local() * .6, d = t * spread * .8;
-              dot(cx + Math.cos(a) * d, cy + Math.sin(a) * d * .6, 1.2, p[3] + 'aa');
+              const u = Math.cos(a) * d, v = Math.sin(a) * d * flat;
+              dot(cx + u * ca - v * sa, cy + u * sa + v * ca, 1.2, p[3] + 'aa');
             }
           }
           const seg = (a, b, color, w) => line(...starAt(a), ...starAt(b), color, w);
@@ -335,9 +389,44 @@
           STARS.forEach((_, i) => {
             const [x, y] = starAt(i);
             glow(x, y, 24, p[2]); dot(x, y, i === sel ? 8 : 5, i === sel ? p[3] : p[2]);
+            if (i === sel) circle(x, y, 16, p[3], 1);
             if (i === anchor) { g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 12, 0, TAU); g.stroke(); }
             g.fillStyle = 'white'; g.fillText(String(i + 1), x + 11, y - 6);
           });
+        }
+        if (fadeAt) {
+          const left = 1 - (now() - fadeAt) / 400;
+          if (left <= 0) endFade();
+          else { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = left; g.drawImage(fade, 0, 0); g.restore(); }
+        }
+      }
+
+      const ringR = i => Math.min(W, H) * (.18 + i * .13);
+      const scale = () => Math.min(W, H) / 230;
+      function drawGame(p) {
+        g.font = 'bold 14px system-ui';
+        if (game.kind === 'rings') {
+          glow(X, Y, ringR(0), p[2]);
+          game.at.forEach((at, i) => {
+            const r = ringR(i), a = at / 8 * TAU - Math.PI / 2, good = at === 0;
+            circle(X, Y, r, '#ffffff30', 6);
+            circle(X, Y, r, good ? p[2] : p[3], i === game.sel ? 7 : 4, a + .35, a + TAU - .35);
+            line(X, Y - r - 8, X, Y - r + 8, '#fff', 3);
+            g.fillStyle = '#fff'; g.fillText(good ? '✓' : String(i + 1), X + 8, Y - r - 4);
+          });
+        } else {
+          const z = scale(), gate = game.gate, a = Math.atan2(gate.y, gate.x), d = Math.hypot(gate.x, gate.y) * z;
+          glow(X, Y, 40, p[3]); dot(X, Y, 6, p[3]);
+          circle(X, Y, d, '#fff', 5, a - .16, a + .16); circle(X + gate.x * z, Y + gate.y * z, gate.r * z + 4, p[3], 1.5);
+          g.fillStyle = '#fff'; g.fillText('◎', X + gate.x * z + 14, Y + gate.y * z + 5);
+          const ghost = shot(game.aim);
+          for (let i = 0; i < 65; i++) { advance(ghost, [0, 0]); if (i % 5 === 0) dot(X + ghost.x * z, Y + ghost.y * z, 1.6, '#ffffffaa'); }
+          for (const b of bodies) {
+            g.strokeStyle = p[2]; g.lineWidth = 2; g.beginPath();
+            for (let i = 0; i < b.n; i++) { const j = ((b.head - b.n + i + 128) % 64) * 2; g.lineTo(X + b.trail[j] * z, Y + b.trail[j + 1] * z); }
+            g.stroke(); glow(X + b.x * z, Y + b.y * z, 14, p[2]); dot(X + b.x * z, Y + b.y * z, 4, p[2]);
+          }
+          const o = shot(0); circle(X + o.x * z, Y + o.y * z, 6, p[2], 2);
         }
       }
 
@@ -349,6 +438,7 @@
         g.setTransform(k, 0, 0, k, 0, 0);
         X = W * .5; Y = H * .5; R = Math.min(H * .34, W * .24) * zoom;
         for (const body of bodies) body.n = 0;
+        endFade();
         if (mode === 0) surface();
         paint();
       }
@@ -372,9 +462,19 @@
       function step() {
         phase++;
         if (mode !== 1) return;
-        const limit = quality < 1 ? 24 : 64;
+        const limit = quality < 1 && !game ? 24 : 64;
+        if (game) {
+          const b = bodies[0];
+          if (!b || !game.flying) return;
+          advance(b, [0, 0]); game.flying++;
+          b.trail[b.head * 2] = b.x; b.trail[b.head * 2 + 1] = b.y;
+          b.head = (b.head + 1) % 64; b.n = Math.min(limit, b.n + 1);
+          if (through(b, game.gate)) finish('✓ Clean flyby. The light passed through the arc.');
+          else if (game.flying > 90) { game.flying = 0; status('✗ Missed the arc. Try another angle.'); }
+          return;
+        }
         bodies = bodies.filter(b => {
-          if (!advance(b, well) || Math.hypot(b.x, b.y) > W + H) return false;
+          if (!advance(b, well, wells) || Math.hypot(b.x, b.y) > W + H) return false;
           b.trail[b.head * 2] = b.x; b.trail[b.head * 2 + 1] = b.y;
           b.head = (b.head + 1) % 64; b.n = Math.min(limit, b.n + 1);
           return true;
@@ -382,7 +482,16 @@
       }
       function advanceMany(n) { for (let i = 0; i < n; i++) step(); }
 
-      const running = () => alive && !hostPaused && !doc.hidden && onScreen && (!paused || (challenge && timed));
+      const ticking = () => playing() && timed && !held;
+      const moving = () => !paused;
+      const running = () => alive && !hostPaused && !doc.hidden && onScreen && (moving() || ticking());
+      stall = () => {
+        if (!frozen) {
+          frozen = true; paused = true; stalls = 0; quality = .6; endFade(); syncPause();
+          if (game && game.flying) settle();
+          status('Motion paused to keep the page responsive.'); paint(); sync();
+        } else fail();
+      };
       function sync() {
         win.cancelAnimationFrame(frame); frame = 0; last = 0; acc = 0;
         if (running()) frame = win.requestAnimationFrame(tick);
@@ -393,20 +502,22 @@
         if (!last) last = t;
         const interval = quality < 1 ? 60 : 39;
         if (t - last >= interval) {
+          stalls = t - last > 400 ? stalls + 1 : 0;
+          if (stalls >= 2) return stall();
           const dt = Math.min((t - last) / 1000, .16); last = t;
-          if (!paused) {
+          if (moving()) {
             acc += dt;
             for (let i = 0; i < 4 && acc >= STEP; i++) { step(); acc -= STEP; }
             const t0 = now(); paint(); cost += now() - t0;
             if (++samples === 30) {
               if (cost / samples > 24) {
                 if (quality === 1) { quality = .6; size(); }
-                else { paused = true; syncPause(); status('Motion paused to keep the page responsive.'); }
+                else return stall();
               }
               cost = samples = 0;
             }
           }
-          if (challenge && timed) { played += dt; updateClock(); }
+          if (ticking()) { played += dt; updateClock(); }
         }
         if (running()) frame = win.requestAnimationFrame(tick);
       });
@@ -422,13 +533,49 @@
 
       const names = list => list.map(x => x + 1).join(' → ');
       function updateClock() {
-        if (challenge && timed && played >= 30) {
-          endChallenge(); controls(); status('Time is up. Keep drawing or start again.'); paint(); return;
-        }
-        const t = challenge && timed ? `${Math.ceil(30 - played)} s left` : '';
+        if (playing() && timed && played >= 30) return finish('Time is up. Keep playing or start again.');
+        const t = playing() && timed ? `${Math.ceil(30 - played)} s left${held ? ' (held)' : ''}` : '';
         if (clock.textContent !== t) clock.textContent = t;
       }
-      function endChallenge() { challenge = null; timed = false; path = []; anchor = -1; clock.textContent = ''; }
+      function endChallenge() {
+        if (game) bodies = game.saved;
+        challenge = game = null; timed = held = false; path = []; anchor = -1; clock.textContent = '';
+      }
+      function finish(text) { endChallenge(); controls(); status(text); paint(); sync(); }
+      function begin(t) {
+        played = 0; timed = t; held = false; drag = null;
+        const n = round++;
+        if (mode === 0) game = { kind: 'rings', at: RINGS[n % 3].slice(), sel: 0, saved: bodies };
+        if (mode === 1) { game = { kind: 'flyby', gate: flyby(FLYBYS[n % 3]), aim: 0, flying: 0, saved: bodies }; bodies = []; }
+        if (mode === 2) { edges = []; history = []; path = []; anchor = -1; challenge = PATTERNS[n % PATTERNS.length]; }
+        controls(); updateClock(); paint(); sync();
+      }
+      function offers(name) {
+        button(opts, name, () => begin(false));
+        button(opts, `30 s ${name.toLowerCase()}`, () => begin(true));
+      }
+      function exits() {
+        if (timed) {
+          const hold = button(opts, 'Hold clock', () => { held = !held; hold.setAttribute('aria-pressed', String(held)); updateClock(); sync(); });
+          hold.setAttribute('aria-pressed', 'false');
+        }
+        button(opts, 'Skip', () => { if (challenge) edges = []; endChallenge(); controls(); paint(); sync(); });
+      }
+      const ringText = () => game.at.map((at, i) => `Ring ${i + 1} ${at ? `${8 - at} step${at === 7 ? '' : 's'} away` : '✓ aligned'}`).join(', ') + '.';
+      function spin(i, d = 1) {
+        game.sel = i; game.at[i] = (game.at[i] + d + 8) % 8;
+        if (game.at.every(at => !at)) return finish('✓ All three rings aligned.');
+        status(ringText()); paint();
+      }
+      const aimText = () => `Aim ${game.aim > 0 ? '+' : ''}${game.aim}°. Guide the light through the white arc.`;
+      function aim(deg) { game.aim = clamp(Math.round(deg), -60, 60); status(aimText()); paint(); }
+      function settle() { while (game && game.flying) step(); }
+      function fireShot() {
+        bodies = []; addBody(shot(game.aim)); game.flying = 1;
+        status('Light launched.');
+        if (paused) settle();
+        paint(); sync();
+      }
       function describe() {
         if (!edges.length) return anchor >= 0 ? `Started at star ${anchor + 1}. Choose another star.` : 'No lines yet. Choose a star to begin.';
         return `${edges.length} line${edges.length > 1 ? 's' : ''}: ${edges.map(([a, b]) => `${a + 1}–${b + 1}`).join(', ')}.`
@@ -447,7 +594,7 @@
           else {
             if (path.length) link(path[path.length - 1], i);
             path.push(i); anchor = i;
-            if (path.length === challenge.length) { endChallenge(); controls(); status('✓ Pattern matched. Your constellation is complete.'); }
+            if (path.length === challenge.length) return finish('✓ Pattern matched. Your constellation is complete.');
             else status(`✓ ${path.length} of 4. Pattern: ${names(challenge)}`);
           }
         } else {
@@ -478,13 +625,16 @@
 
       function resetMode() {
         drag = null;
-        if (mode === 0) { trees = []; angle = pitch = 0; zoom = 1; sea = .04; ring = true; R = Math.min(H * .34, W * .24); }
-        if (mode === 1) { well = [0, 0]; bodies = []; launch(56, 0); launch(-88, 0); if (paused) advanceMany(30); }
+        if (game) endChallenge();
+        if (mode === 0) { trees = []; angle = pitch = 0; zoom = 1; sea = .04; ring = true; tilt = -.27; R = Math.min(H * .34, W * .24); }
+        if (mode === 1) { well = [0, 0]; wells = []; bodies = []; launch(56, 0); launch(-88, 0); if (paused) advanceMany(30); }
         if (mode === 2) { endChallenge(); edges = []; history = []; sel = 0; }
       }
       function setMode(i) {
-        mode = i; drag = null;
-        if (challenge) { endChallenge(); edges = []; }
+        if (i !== mode) crossfade();
+        drag = null;
+        if (challenge) edges = [];
+        endChallenge(); mode = i;
         for (const b of bodies) b.n = 0;
         if (mode === 1 && !bodies.length) resetMode();
         controls(); if (mode === 0) surface(); paint(); sync();
@@ -493,12 +643,28 @@
         const l = el('label', label + ' ', opts), r = el('input', '', l);
         r.type = 'range'; r.min = min; r.max = max; r.value = value;
         r.oninput = guard(() => fn(+r.value));
+        return r;
       }
       function controls() {
         const hadFocus = opts.contains && opts.contains(doc.activeElement);
         opts.replaceChildren();
         modes.forEach((b, i) => b.setAttribute('aria-pressed', String(i === mode)));
-        syncPause();
+        syncPause(); wellRange = null;
+        opts.setAttribute('aria-label', ['Terrarium controls', 'Gravity controls', 'Star controls'][mode]);
+        if (game) {
+          if (game.kind === 'rings') {
+            cv.setAttribute('aria-label', 'Three rings. Up and down choose a ring, left and right turn it.');
+            for (let i = 0; i < 3; i++) button(opts, `Turn ring ${i + 1}`, () => spin(i));
+            status('Turn each gap to the white mark. ' + ringText());
+          } else {
+            cv.setAttribute('aria-label', 'Orbital flyby. Arrow keys change the aim and Enter launches.');
+            for (const a of AIMS) button(opts, `${a > 0 ? '+' : ''}${a}°`, () => { aim(a); fireShot(); });
+            status(aimText() + ' Choose an angle or drag to aim.');
+          }
+          exits();
+          if (hadFocus && opts.firstChild) opts.firstChild.focus({ preventScroll: true });
+          return;
+        }
         cv.setAttribute('aria-label', ['Planet. Arrow keys rotate it and Enter plants a tree.',
           'Orbits. Arrow keys move the gravity center and Enter launches a light.',
           'Star field. Arrow keys choose a star and Enter connects it.'][mode]);
@@ -512,6 +678,8 @@
           t.setAttribute('aria-pressed', String(ring));
           range('Oceans', -50, 50, Math.round(sea * 100), x => { sea = x / 100; later(true); });
           range('Zoom', 70, 120, Math.round(zoom * 100), x => { zoom = x / 100; R = Math.min(H * .34, W * .24) * zoom; later(true); });
+          range('Ring tilt', -60, 60, Math.round(tilt * 57.3), x => { tilt = x / 57.3; ring = true; t.setAttribute('aria-pressed', 'true'); later(false); });
+          offers('Align rings');
           status('Drag to rotate. Tap the planet to plant a glowing tree.');
         } else if (mode === 1) {
           const fire = (x, y) => { launch(x, y); if (paused) advanceMany(20); paint(); status(`${bodies.length} lights in orbit.`); };
@@ -519,12 +687,18 @@
           button(opts, 'Near orbit', () => fire(well[0] + 40, well[1]));
           button(opts, 'Wide orbit', () => fire(well[0] - 100, well[1]));
           button(opts, 'Step', () => { advanceMany(10); paint(); });
-          range('Gravity center', -75, 75, well[0], x => { well[0] = x; paint(); });
+          button(opts, 'Add well', () => {
+            if (wells.length < WELLS.length) { wells.push(WELLS[wells.length].slice()); status(`${wells.length + 1} gravity wells.`); }
+            else { wells = []; status('One gravity well.'); }
+            paint();
+          });
+          wellRange = range('Gravity center', -75, 75, well[0], x => { well[0] = x; paint(); });
+          offers('Flyby');
           status('Tap to launch a light, or pull and release to aim it.');
         } else {
           STARS.forEach((_, i) => button(opts, String(i + 1), () => star(i)).setAttribute('aria-label', `Star ${i + 1}`));
           if (challenge) {
-            button(opts, 'Skip', () => { endChallenge(); edges = []; controls(); paint(); sync(); });
+            exits();
             status(`Connect ${names(challenge)}`);
           } else {
             button(opts, 'Undo', () => {
@@ -534,25 +708,21 @@
             });
             button(opts, 'Lift pen', () => { anchor = -1; status('Pen lifted. Choose a star to start a new line.'); paint(); });
             button(opts, 'New sky', () => { skyShift++; resetMode(); status(describe()); paint(); });
-            const start = t => {
-              played = 0; edges = []; history = []; path = []; anchor = -1;
-              challenge = PATTERNS[round++ % PATTERNS.length]; timed = t;
-              controls(); updateClock(); paint(); sync();
-            };
-            button(opts, 'Pattern', () => start(false));
-            button(opts, '30 s pattern', () => start(true));
+            offers('Pattern');
             status(edges.length ? describe() : 'Connect stars by tapping them or using the numbers.');
           }
         }
         if (hadFocus && opts.firstChild) opts.firstChild.focus({ preventScroll: true });
       }
 
+      const nearestRing = (x, y) => clamp(Math.round(((Math.hypot(x - X, y - Y) / Math.min(W, H)) - .18) / .13), 0, 2);
       const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
       on(cv, 'pointerdown', e => {
         if (drag || e.button > 0) return;
         const [x, y] = pos(e);
         try { cv.setPointerCapture(e.pointerId); } catch {}
         drag = { x, y, cx: x, cy: y, a: angle, p: pitch, id: e.pointerId, moved: false };
+        if (game && game.at) { drag.ring = nearestRing(x, y); drag.from = game.at[drag.ring]; drag.t = Math.atan2(y - Y, x - X); }
       });
       on(cv, 'pointermove', e => {
         const [x, y] = pos(e);
@@ -561,12 +731,25 @@
         drag.cx = x; drag.cy = y;
         if (Math.hypot(x - drag.x, y - drag.y) >= 7) drag.moved = true;
         if (!drag.moved) return;
+        if (game) {
+          if (game.at) {
+            const d = Math.round((Math.atan2(y - Y, x - X) - drag.t) / TAU * 8);
+            game.sel = drag.ring; game.at[drag.ring] = ((drag.from + d) % 8 + 8) % 8;
+          } else game.aim = clamp(Math.round(Math.atan2(drag.x - x, drag.y - y) * 180 / Math.PI), -60, 60);
+          return later(false);
+        }
         if (mode === 0) { angle = drag.a - (x - drag.x) / R; pitch = clamp(drag.p - (y - drag.y) / R, -.7, .7); later(true); }
         if (mode === 1) later(false);
       });
       on(cv, 'pointerup', e => {
         if (!drag || drag.id !== e.pointerId) return;
         const [x, y] = pos(e), d = drag;
+        if (game) {
+          drag = null;
+          if (game.at) return spin(d.ring, d.moved ? 0 : 1);
+          if (d.moved) fireShot();
+          return;
+        }
         if (d.moved) {
           if (mode === 1) { addBody(pulled()); if (paused) advanceMany(20); status(`${bodies.length} lights in orbit.`); }
           drag = null; if (mode === 0) surface(); paint(); return;
@@ -582,6 +765,7 @@
       });
       const drop = e => {
         if (!drag || drag.id !== e.pointerId) return;
+        if (game && game.at) game.at[drag.ring] = drag.from;
         drag = null; if (mode === 0) surface(); paint();
       };
       on(cv, 'pointercancel', drop);
@@ -592,19 +776,30 @@
         const act = e.key === 'Enter' || e.key === ' ';
         if (!dir && !act) return;
         e.preventDefault();
+        if (game) {
+          if (game.at) {
+            if (act) return spin(game.sel);
+            if (dir[0]) return spin(game.sel, dir[0]);
+            game.sel = (game.sel - dir[1] + 3) % 3; status(`Ring ${game.sel + 1} selected. ${ringText()}`); return paint();
+          }
+          return act ? fireShot() : aim(game.aim + (dir[0] - dir[1]) * 10);
+        }
         if (mode === 0) { if (act) plantOnLand(); else turn(-dir[0] * .3, -dir[1] * .2); }
         if (mode === 1) {
-          if (act) { launch(well[0] + 50 + bodies.length * 4, well[1]); if (paused) advanceMany(20); }
-          else well = [clamp(well[0] + dir[0] * 15, -75, 75), clamp(well[1] + dir[1] * 15, -75, 75)];
+          if (act) { launch(well[0] + 50 + bodies.length * 4, well[1]); if (paused) advanceMany(20); status(`${bodies.length} lights in orbit.`); }
+          else {
+            well = [clamp(well[0] + dir[0] * 15, -75, 75), clamp(well[1] + dir[1] * 15, -75, 75)];
+            wellRange.value = well[0]; status(`Gravity center moved to ${well[0]}, ${well[1]}.`);
+          }
           paint();
         }
         if (mode === 2) {
           if (act) star(sel);
-          else { sel = (sel + dir[0] + dir[1] + 9) % 9; if (!challenge) status(`Star ${sel + 1} selected.`); paint(); }
+          else { sel = (sel + dir[0] + dir[1] + 9) % 9; status(`Star ${sel + 1} selected.` + (challenge ? ` Pattern: ${names(challenge)}` : '')); paint(); }
         }
       });
       on(doc, 'visibilitychange', sync);
-      if (media && media.addEventListener) on(media, 'change', () => { reduced = media.matches; paused = reduced; syncPause(); paint(); sync(); });
+      if (media && media.addEventListener) on(media, 'change', () => { reduced = media.matches; paused = reduced; endFade(); if (paused && game && game.flying) settle(); syncPause(); paint(); sync(); });
       if (win.ResizeObserver) {
         const ro = new win.ResizeObserver(guard(() => {
           const b = cv.getBoundingClientRect();
@@ -618,7 +813,7 @@
       }
       controls(); size(); sync();
       return {
-        pause() { hostPaused = true; sync(); },
+        pause() { hostPaused = true; endFade(); sync(); },
         resume() { hostPaused = false; sync(); },
         destroy,
       };
@@ -628,5 +823,5 @@
     }
   }
 
-  globalThis.PocketUniverse = { mount, advance, rng };
+  globalThis.PocketUniverse = { mount, advance, rng, shot, flyby, through, AIMS, FLYBYS };
 })();

@@ -257,3 +257,161 @@ test('reload does not offer Resume when recovery is exhausted', async () => {
   assert.ok(!(await load({ job, resumable: false, recoveryExhausted: true })));
   assert.ok(!(await load({ job: null, resumable: true, recoveryExhausted: true })));
 });
+
+function scene(reducedMotion = true) {
+  const dom = makeDom();
+  const api = loadScene();
+  const root = dom.doc.createElement();
+  const handle = api.mount(root, { seed: 7, reducedMotion });
+  let t = 100;
+  return {
+    ...dom, api, root, handle, cv: root.children[0],
+    click: (n, times = 1) => { for (let i = 0; i < times; i++) find(root, n).onclick(); },
+    msg: () => msg(root),
+    clock: () => root.all().find(n => n.className === 'pu-msg pu-clock').textContent,
+    run: (n, gap = 160) => { for (let i = 0; i < n; i++) dom.stats.run(t += gap); },
+    key: key => root.children[0].fire('keydown', { key }),
+  };
+}
+
+test('ring alignment works with buttons, keys and drag, and is skippable', () => {
+  const s = scene();
+  s.click('Align rings');
+  assert.equal(s.clock(), '');
+  assert.equal(s.stats.frames.size, 0);
+  s.click('Turn ring 1', 6);
+  assert.match(s.msg(), /Ring 1 ✓ aligned/);
+  s.key('ArrowUp'); s.click('Turn ring 2', 2); s.key('ArrowRight');
+  s.click('Turn ring 3');
+  assert.match(s.msg(), /All three rings aligned/);
+  s.click('Align rings');
+  // A cancelled drag restores the ring.
+  const at = { pointerId: 1, clientX: 200 + 260 * .18, clientY: 130 };
+  s.cv.fire('pointerdown', at);
+  s.cv.fire('pointermove', { ...at, clientX: 200, clientY: 180 });
+  s.cv.fire('pointercancel', at);
+  s.click('Turn ring 1');
+  assert.match(s.msg(), /Ring 1 1 step away/);
+  s.click('Skip');
+  assert.ok(find(s.root, 'Plant tree'));
+  s.handle.destroy();
+});
+
+test('each flyby course has exactly one winning preset', () => {
+  const api = loadScene();
+  for (const i of api.FLYBYS) {
+    const gate = api.flyby(i);
+    const wins = api.AIMS.filter(a => {
+      const b = api.shot(a);
+      for (let n = 0; n < 90; n++) { api.advance(b, [0, 0]); if (api.through(b, gate)) return true; }
+      return false;
+    });
+    assert.deepEqual([...wins], [api.AIMS[i]]);
+  }
+  const s = scene();
+  s.click('Gravity'); s.click('Flyby');
+  s.click('0°'); assert.match(s.msg(), /Missed/);
+  s.key('ArrowRight'); s.key('ArrowRight'); s.key('Enter');
+  assert.match(s.msg(), /Clean flyby/);
+  s.click('Launch'); assert.equal(s.msg(), '3 lights in orbit.');
+});
+
+test('extra gravity wells are capped and pull lights', () => {
+  const s = scene();
+  const b = { x: 50, y: 0, vx: 0, vy: 0 };
+  s.api.advance(b, [0, 0], [[50, 20]]);
+  assert.ok(b.vy > 0);
+  s.click('Gravity'); s.click('Add well', 2);
+  assert.equal(s.msg(), '3 gravity wells.');
+  s.click('Add well'); assert.equal(s.msg(), 'One gravity well.');
+});
+
+test('challenge clock can be held, stops when hidden and expires cleanly', () => {
+  const s = scene();
+  s.click('30 s align rings');
+  assert.equal(s.clock(), '30 s left');
+  s.click('Hold clock');
+  assert.equal(s.stats.frames.size, 0);
+  assert.match(s.clock(), /held/);
+  s.click('Hold clock');
+  s.doc.hidden = true; s.doc.fire('visibilitychange');
+  assert.equal(s.stats.frames.size, 0);
+  s.doc.hidden = false; s.doc.fire('visibilitychange');
+  s.run(200);
+  assert.match(s.msg(), /Time is up/);
+  assert.equal(s.clock(), '');
+  assert.equal(s.stats.frames.size, 0);
+});
+
+test('crossfade keeps one scheduler and is skipped under reduced motion', () => {
+  for (const reduced of [false, true]) {
+    const s = scene(reduced);
+    let made = 0;
+    const create = s.doc.createElement;
+    s.doc.createElement = t => { made++; return create(t); };
+    const picker = s.root.all().find(n => n.tag === 'select');
+    picker.value = '1'; picker.onchange();
+    s.click('Gravity'); s.run(5, 50);
+    assert.equal(s.stats.frames.size, reduced ? 0 : 1);
+    assert.ok(made < 40);
+    s.handle.destroy();
+    assert.equal(s.stats.frames.size + s.stats.listeners + s.stats.observers, 0);
+  }
+});
+
+test('repeated stalls freeze motion and then disable the scene', () => {
+  const s = scene(false);
+  let failed = 0;
+  s.root.addEventListener('pocket-universe-error', () => failed++);
+  s.run(1); s.run(2, 600);
+  assert.match(s.msg(), /Motion paused/);
+  assert.equal(s.stats.frames.size, 0);
+  s.click('Play motion'); s.run(1); s.run(2, 600);
+  assert.equal(failed, 1);
+  assert.equal(s.root.children.length, 0);
+});
+
+test('late host polls disable the scene without affecting the report', async () => {
+  const h = makeHost([running]);
+  h.ctx.window.PocketUniverse = loadScene();
+  h.ctx.Event = h.win.Event;
+  let skew = 0;
+  h.ctx.Date = { now: () => (skew += 3000) };
+  const run = h.ctx.executeRender('generate');
+  for (let i = 0; i < 8; i++) await flush();
+  assert.match(h.$('universeNote').textContent, /unavailable/);
+  h.queue[0] = h.done;
+  await run;
+  assert.equal(h.$('genProgressLabel').textContent, 'Your report is ready.');
+});
+
+test('completion wins over a challenge input in the same turn', async () => {
+  const h = makeHost([running]);
+  h.ctx.window.PocketUniverse = loadScene();
+  const run = h.ctx.executeRender('generate');
+  await flush(); await flush(); await flush();
+  await h.$('universeOpen').onclick();
+  const root = h.$('universeRoot');
+  find(root, '30 s align rings').onclick();
+  const stale = find(root, 'Turn ring 1'), frames = [...h.stats.frames.values()];
+  h.queue[0] = h.done;
+  await run;
+  stale.onclick(); frames.forEach(f => f(99999));
+  assert.equal(root.children.length + h.stats.frames.size, 0);
+  assert.equal(h.doc.activeElement, h.$('downloadPdfBtn'));
+});
+
+test('lost status keeps the last confirmed stage; expired session ends the scene', async () => {
+  const h = makeHost([running]);
+  const run = h.ctx.executeRender('generate');
+  await flush(); await flush(); await flush();
+  let status = 503;
+  h.ctx.fetch = async url => ({ ok: false, status, url });
+  h.queue[0] = { detail: 'Session expired.' };
+  await flush(); await flush();
+  assert.match(h.$('formStatusText').textContent, /Last confirmed stage: Finding sources/);
+  status = 401;
+  await run;
+  assert.equal(h.$('formStatusText').textContent, 'Session expired.');
+  assert.ok(h.hidden('universeHost'));
+});

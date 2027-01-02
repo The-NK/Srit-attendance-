@@ -1416,7 +1416,7 @@ html.dark :is(button, a, input, select, textarea, summary):focus-visible { outli
 .universe-panel { background: #0a1831; color: #fff; border-radius: 14px; overflow: hidden; text-align: left; }
 .universe-panel :focus-visible { outline: 3px solid #ffb454; outline-offset: -1px; }
 .universe-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; font-size: .9rem; }
-.pu-canvas { display: block; width: 100%; height: clamp(200px, 36vh, 340px); touch-action: none; cursor: crosshair; }
+.pu-canvas { display: block; width: 100%; height: clamp(200px, 36vh, 340px); touch-action: pinch-zoom; cursor: crosshair; }
 .pu-play { padding: 10px 12px; display: grid; gap: 8px; }
 .pu-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .pu-btn, .pu-row select { min-height: 40px; min-width: 40px; padding: 6px 10px; border: 1px solid #ffffff66; border-radius: 8px; background: #11273c; color: #fff; font-size: .82rem; font-weight: 600; max-width: 100%; }
@@ -1428,3 +1428,11 @@ html.dark :is(button, a, input, select, textarea, summary):focus-visible { outli
 .pu-msg { font-size: .82rem; color: #d3e0f2; }
 .pu-clock:empty { display: none; }
 @media (max-height: 500px) { .pu-canvas { height: 180px; } }
+.pu-row input { min-height: 28px; }
+@media (forced-colors: active) {
+  .universe-panel { border: 1px solid CanvasText; }
+  .universe-panel :focus-visible { outline-color: Highlight; }
+  .pu-btn[aria-pressed=true] { border: 3px solid Highlight; }
+  .gen-progress-track { border: 1px solid CanvasText; }
+  .gen-progress-fill { forced-color-adjust: none; background: Highlight; }
+}
