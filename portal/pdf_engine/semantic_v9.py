@@ -387,6 +387,35 @@ def performance_claim_issues(plan, *, locations=None):
                 checked_lines = {" ".join(line.split()) for line in performance_parts(paragraphs[1])[::2]}
         return " ".join(sentence.split()) in checked_lines
 
+    checked_paragraphs = None
+
+    def checked_paragraph(text):
+        """True for a whole paragraph recomputed from the server contract, such as its assumptions.
+
+        Independent review requires these paragraphs verbatim, so rejecting one here would
+        make every analysis of latency or hit rate unpublishable. Only the complete paragraph
+        qualifies: a detached sentence loses the illustrative label that justifies it.
+        """
+        nonlocal checked_paragraphs
+        if not contract or not contract.get("analysisSpec") or not _PERF.search(text):
+            return False
+        if checked_paragraphs is None:
+            from .analysis_chain import solve
+            from .display_consistency import display_notation
+            from .planner import clean_soft
+
+            solved = solve(contract["analysisSpec"])
+            checked_paragraphs = set()
+            if solved.get("type") == "chain":
+                for line in solved.get("paragraphs") or []:
+                    for form in (line, clean_soft(line, line)):
+                        checked_paragraphs.add(" ".join(display_notation(str(form)).split()))
+        if not checked_paragraphs:
+            return False
+        from .display_consistency import display_notation
+
+        return " ".join(display_notation(text).split()) in checked_paragraphs
+
     def _ledger_supported(sentence: str, value_str: str, raw_unit: str) -> bool:
         if not ledger or not sources or first_person_measure.search(sentence):
             return False
@@ -420,7 +449,13 @@ def performance_claim_issues(plan, *, locations=None):
         for gi, group in enumerate(groups):
             for bi, block in enumerate(group):
                 if block[0] == "p":
+                    verified = checked_paragraph(str(block[1]))
                     for si, sentence in enumerate(performance_parts(str(block[1]))[::2]):
+                        if verified and not (
+                            first_person_measure.search(sentence)
+                            or re.search(r"\b(?:observed|measured|recorded|benchmarked)\b", sentence, re.I)
+                        ):
+                            continue
                         yield (gi, bi, si, None), sentence
                 elif block[0] == "table" and block[1]:
                     for col, head in enumerate(block[1][0]):

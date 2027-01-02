@@ -177,6 +177,13 @@ def missing_figure_references(plan):
     return missing
 
 
+def _verified_analysis(plan, block):
+    """Verified analysis paragraphs must stay verbatim, so nothing may be appended to them."""
+    from .planner import _protected_analysis_indices
+
+    return bool(_protected_analysis_indices(plan, [block]))
+
+
 def ensure_figure_references(plan):
     """Name each figure in the prose when the report never refers to it."""
     missing = set(missing_figure_references(plan))
@@ -197,7 +204,7 @@ def ensure_figure_references(plan):
                 continue
             sentence = f"Figure {number} shows the structure named in its caption."
             previous = blocks[index - 1] if index else None
-            if previous and previous[0] == "p":
+            if previous and previous[0] == "p" and not _verified_analysis(plan, previous):
                 text = str(previous[1]).rstrip()
                 if not text.endswith((".", "!", "?")):
                     text += "."

@@ -92,6 +92,8 @@ that do not answer the stated objectives.
 Compare the report with plannedObjectives when supplied. Flag missing central analysis or conclusions that do
 not answer the research question. For probabilistic algorithms, require an explicit probability or error
 formula and an explanation of the trade-offs; approximate membership must not be described as retrieving stored items.
+figureIndex, when supplied, lists every figure in the whole report by its printed number. A figure listed
+there exists, even when its block is outside the sections you review; do not report it as missing.
 Use verdict fail if there is any critical or major finding. Keep assessments and messages under 35 words.
 """
 
@@ -662,6 +664,20 @@ def sections(plan, kind):
             if block[0] == "code":
                 current.setdefault("codeBlocks", []).append(key)
     return {k: v for k, v in result.items() if v["blocks"]}
+
+
+def figure_index(plan):
+    """Printed figure numbers for the reviewer, who otherwise sees unnumbered blocks in one batch."""
+    index = {}
+    for group, _, blocks in evidence.blocks(plan):
+        if not group:
+            continue
+        for j, block in enumerate(blocks):
+            if block and block[0] == "fig":
+                index[f"Figure {len(index) + 1}"] = dict(
+                    block=f"{group}.{j}", caption=str(block[2]) if len(block) > 2 else "",
+                )
+    return index
 
 
 def _locate(plan, key):
@@ -1590,6 +1606,7 @@ def deterministic(plan, d, sources, analysis):
             analysis_chain.matches_verified_table(table, analysis["table"]["rows"], kind) for table in tables
         )
         if (missing or table_missing) and inventory:
+            surviving = {canonical(clean_soft(p, p, kind=kind)) for p in analysis["paragraphs"]}
             section = next(iter(inventory.values()))
             target_key = next(iter(section["blocks"]))
             for candidate_section in inventory.values():
@@ -1599,7 +1616,11 @@ def deterministic(plan, d, sources, analysis):
                     block = group[index]
                     if (
                         (block[0] == "table" and len(block) > 3 and block[3] == analysis["table"]["title"])
-                        or (block[0] == "p" and str(block[1]).startswith("Illustrative assumptions only."))
+                        or (block[0] == "p" and (
+                            str(block[1]).startswith("Illustrative assumptions only.")
+                            # The opening paragraph may be the one that is missing.
+                            or canonical(block[1]) in surviving
+                        ))
                     ):
                         section, target_key, found = candidate_section, candidate_key, True
                         break
@@ -2748,6 +2769,8 @@ async def review_sections(plan, d, call, selected=None):
                     ),
                     codeExecution=code_results,
                 )
+                if figures := figure_index(plan):
+                    payload["figureIndex"] = figures
                 prompt = review_retry_prompt(error)
                 if not error and entailment.active():
                     prompt += ("\nFor each claim, select the corresponding statement ID from statementIndex "
