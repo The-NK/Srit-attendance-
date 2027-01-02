@@ -314,3 +314,16 @@ def test_photo_heavy_generations_take_turns():
     assert host_limits.admits([], heavy * 4, 8)  # One generation is always admitted.
     assert not host_limits.admits([heavy], heavy, 8)
     assert host_limits.admits([heavy], 0, 8) and host_limits.admits([0, 0], heavy, 8)
+
+
+def test_lost_storage_and_restart_are_reported_cleanly(flow):
+    import shutil
+    job = flow.start().json()["jobId"]
+    done = wait_job(flow.client, flow.base, job)
+    idle()
+    routes._render_jobs.clear()  # What a new process starts with.
+    shutil.rmtree(flow.cache)
+    assert flow.client.get(f"{flow.base}/render-pdf/jobs/{job}").status_code == 404
+    assert flow.client.get(done["result"]["variants"]["modern"]["downloadUrl"]).status_code == 404
+    assert flow.client.get(flow.base + "/render-pdf/jobs").json()["job"] is None
+    assert flow.generate().status_code == 200
