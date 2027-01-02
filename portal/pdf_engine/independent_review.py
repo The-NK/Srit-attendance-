@@ -11,7 +11,7 @@ from portal.claim_checks import (
     _FILLER, claim_issues, concept_tokens, duplicate_label, sentences, similarity,
 )
 from . import (
-    analysis_chain, bibliography, checkpoints, entailment, evidence, finding_ledger, paragraph_repair,
+    analysis_chain, bibliography, checkpoints, claim_tracker, entailment, evidence, finding_ledger, paragraph_repair,
     recurrence, reliability, review_speed, section_integrity, verified_analysis,
 )
 from .academic_plan import RecoverableAcademicError, quotation_text
@@ -2814,6 +2814,7 @@ async def review_sections(plan, d, call, selected=None):
     if reliability.active():
         # A section reread because related content changed must not be answered from its old review.
         summaries = summaries | finding_ledger.awaiting_reread(checkpoints.current.get(), inventory)
+        summaries = summaries | claim_tracker.forced()
 
     async def review_batch(batch):
         requested = {sid: inventory[sid] for sid in batch}
@@ -2839,6 +2840,8 @@ async def review_sections(plan, d, call, selected=None):
             if job is not None:
                 for sid in list(remaining):
                     saved = job.get(section_key(sid))
+                    if saved is None and reliability.active():
+                        saved = claim_tracker.reused(sid, inventory)
                     if isinstance(saved, dict) and not _review_quote_mismatch(saved, sources):
                         accepted[sid] = saved
                         remaining.pop(sid)
@@ -5444,7 +5447,8 @@ def _carried_key(plan, d, contract, sources, analysis):
 
 async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False):
     contract = evidence.trusted(plan.get("evidenceContract")) if grounded else None
-    with entailment.scope(contract) as judged, reliability.scope(contract), review_speed.scope(call) as limited:
+    with entailment.scope(contract) as judged, reliability.scope(contract), review_speed.scope(call) as limited, \
+            claim_tracker.scope():
         try:
             out, result = await _enforce(plan, d, limited, max_repairs=max_repairs, rerender=rerender, grounded=grounded)
         except RecoverableAcademicError as exc:
@@ -5463,6 +5467,8 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
             record = entailment.sealed(out, source_evidence(out, d)[1])
             if record:
                 result = dict(result, citationVerdicts=record)
+            if (tracker := claim_tracker._active.get()) is not None:
+                result = tracker.approve(out, result)
         return out, result
 
 
@@ -5685,6 +5691,9 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         finding_ledger.basis(d, sources, analysis, [REVIEW_PROMPT, TECHNICAL_PROMPT, contract.get("disciplines")]),
         sources, ledger_job, d.get("input", ""),
     ) if strict_policy else None
+    tracker = claim_tracker.start(working, d, contract, sources, analysis, ledger, ledger_job) if ledger else None
+    if tracker:
+        tracker.begin(working)
     read_now = [None]  # Sections a reviewer read since the ledger was last reconciled.
     pages = len(working.get("body") or []) + (int(working.get("bodyStart", 9)) if d["kind"] == "mini" else 2)
 
@@ -5707,7 +5716,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         if examined is None:
             return None
         moved = relocated(now_digests)
-        return {k for k, dig in now_digests.items() if examined.get(k) != dig and k not in moved}
+        only = {k for k, dig in now_digests.items() if examined.get(k) != dig and k not in moved}
+        return tracker.stale(only) if tracker else only
 
     def relocated(now_digests):
         """Examined blocks that only shifted within their page: new position -> old position."""
@@ -5828,6 +5838,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         """Changed sections, summaries that rest on what changed, and open sections a reading can settle."""
         changed = {sid for sid in after if before[sid] != after[sid]}
         again = changed | finding_ledger.dependents(before, after, _summary_ids(after) - changed)
+        again |= tracker.reread(upcoming[0], after) - changed
         for sid, r in kept.items():
             if sid in again or sid not in after:
                 continue
@@ -5835,7 +5846,10 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 again.add(sid)
         return again
 
-    def dependencies_of(before, after, kept):
+    upcoming = [None]
+
+    def dependencies_of(before, after, kept, candidate=None):
+        upcoming[0] = candidate
         """Sections to review again after a cleanup: changed ones, open ones and dependent summaries."""
         if set(before) != set(after):
             return None
@@ -5907,6 +5921,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
         blocking = _blocking(findings)
         inventory = sections(working, d["kind"])
+        if tracker:
+            tracker.record(working, reviews, local, technical, protected)
         if set(reviews) != set(inventory):
             raise RecoverableAcademicError(
                 "Independent academic review did not cover every section. Retry to continue."
@@ -5932,7 +5948,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     + str(exc)[:300]
                 ) from exc
             if content_digest(fitted) != content_digest(working):
-                recheck = dependencies_of(inventory, sections(fitted, d["kind"]), reviews) \
+                recheck = dependencies_of(inventory, sections(fitted, d["kind"]), reviews, fitted) \
                     if coherent and entailment.active() else None
                 working = fitted
                 save_draft([])
@@ -5952,6 +5968,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
                 blocking = _blocking(findings)
                 inventory = sections(working, d["kind"])
+                if tracker:
+                    tracker.record(working, reviews, local, technical, protected)
         if not blocking:
             result = dict(
                 status="passed",
@@ -6007,7 +6025,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 if content_digest(working) == judged_draft:
                     break  # This exact text already failed review; its verdicts stand.
                 now_sections = sections(working, d["kind"])
-                recheck = dependencies_of(judged_sections, now_sections, reviews) \
+                recheck = dependencies_of(judged_sections, now_sections, reviews, working) \
                     if coherent and entailment.active() else None
                 judged_reviews = reviews
                 if recheck is None:
@@ -6041,6 +6059,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
                 blocking = _blocking(findings)
                 inventory = sections(working, d["kind"])
+                if tracker:
+                    tracker.record(working, reviews, local, technical, protected)
                 if not blocking and set(reviews) == set(inventory):
                     result = dict(
                         status="passed",
@@ -6133,6 +6153,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             protectedBlocks=sorted(protected),
             attempt=attempt + 1,
         )
+        if tracker:
+            tracker.repair(targets, protected, allowed, repair_payload, history[-1])
         must_revise_caption = {
             key: str(val.get("caption"))
             for key, val in repair_payload["blocks"].items()
@@ -6439,6 +6461,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 sid for sid in after if before[sid] != after[sid]
             }
             if ledger is not None:
+                upcoming[0] = candidate
                 recheck = reread(before, after, reviews)
             else:
                 recheck = changed_sections | affected | _summary_ids(after)

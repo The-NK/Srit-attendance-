@@ -21,7 +21,9 @@ class Withdrawn(Exception):
 def _mac(review, contract, owner, draft):
     from portal.auth import _signing_secret
 
-    body = json.dumps([owner, draft, contract.get("signature"), review.get("status"), review.get("version"),
+    held = review.get("claimMap")
+    bound = [str(held.get("signature"))] if isinstance(held, dict) else []
+    body = json.dumps([*bound, owner, draft, contract.get("signature"), review.get("status"), review.get("version"),
                        review.get("contentHash"), review.get("reviewedSections"), review.get("totalSections"),
                        len(review.get("findings") or [])], ensure_ascii=False)
     return hmac.new(_signing_secret(), b"assignment-review-v1\0" + body.encode("utf-8"), hashlib.sha256).hexdigest()
@@ -60,7 +62,10 @@ def sealed(plan, owner, draft):
     if not isinstance(record, dict) or not isinstance(record.get("seal"), str):
         return False
     try:
-        return hmac.compare_digest(record["seal"], _mac(record, plan.get("evidenceContract") or {}, owner, draft))
+        from .claim_export_check import intact
+
+        return hmac.compare_digest(record["seal"], _mac(record, plan.get("evidenceContract") or {}, owner, draft)) \
+            and intact(plan)
     except (TypeError, ValueError):
         return False
 
