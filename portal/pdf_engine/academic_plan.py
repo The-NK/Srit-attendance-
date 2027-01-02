@@ -1338,7 +1338,7 @@ async def repair_saved_code(plan, d, call, issue):
     disciplines = list(plan.get("disciplines") or [])
     if disciplines and disciplines[0] != "software":
         simpler = assertion_repair.simpler_example(analysis)
-        if simpler and not code_issue(simpler, plan.get("analysis"), planning=True):
+        if simpler and not planned_code_issue(simpler, plan.get("analysis")):
             execution = check_code(simpler)
             result = copy.deepcopy(plan)
             result["code"] = dict(
