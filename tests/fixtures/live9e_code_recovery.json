@@ -1,0 +1,300 @@
+{
+ "topic": "Circuit breaker pattern for fault tolerance in microservices",
+ "kind": "caseStudy",
+ "disciplines": [
+  "software",
+  "quantitative"
+ ],
+ "sections": [
+  {
+   "id": "0.0",
+   "page": 0,
+   "chapter": "Introduction",
+   "requirement": "Introduction"
+  },
+  {
+   "id": "1.0",
+   "page": 1,
+   "chapter": "Background",
+   "requirement": "Background"
+  },
+  {
+   "id": "2.0",
+   "page": 2,
+   "chapter": "Case study overview",
+   "requirement": "Case study overview"
+  },
+  {
+   "id": "3.0",
+   "page": 3,
+   "chapter": "Objective",
+   "requirement": "Objective"
+  },
+  {
+   "id": "3.1",
+   "page": 3,
+   "chapter": "Objective",
+   "requirement": "Scope"
+  },
+  {
+   "id": "4.0",
+   "page": 4,
+   "chapter": "Methodology",
+   "requirement": "Methodology"
+  },
+  {
+   "id": "5.0",
+   "page": 5,
+   "chapter": "Results & Benefits",
+   "requirement": "Results & Benefits"
+  },
+  {
+   "id": "6.0",
+   "page": 6,
+   "chapter": "Challenges & Solutions",
+   "requirement": "Challenges & Solutions"
+  },
+  {
+   "id": "6.1",
+   "page": 6,
+   "chapter": "Challenges & Solutions",
+   "requirement": "Conclusion"
+  }
+ ],
+ "entries": [
+  {
+   "citation": 1,
+   "title": "CIRCUIT BREAKER IN SYSTEMS BASED ON MICROSERVICES ARCHITECTURE",
+   "authors": [
+    "Molchanov",
+    "Zhmaiev"
+   ],
+   "year": 2018,
+   "evidenceScope": "abstract only",
+   "passage": "The subject of the article is a review of Circuit Breaker pattern in systems based on microservices architecture. The purpose of the article is to analyze the advantages and disadvantages of Circuit Breaker for microservices. Results. The precise way that the circuit opening and closing occurs is as follows: assuming the volume across a circuit meets a certain threshold; and if the error percentage exceeds the threshold error percentage; then the circuit-breaker transitions from closed to open; while it is open, it short-circuits all requests made against that circuit-breaker. After some amount of time, the next single request is let through (this is the half-open state). If the request fails, the circuit-breaker returns to the open state for the duration of the sleep window. If the request succeeds, the circuit-breaker transitions to closed and the logic in 1 takes over again. Conclusions. Circuit Breaker has been reviewed and explained. This pattern is emerging as essential for the reliability, ease of access, and flexibility of MSAs. Since microservices is in its early development, we can expect more patterns like this to appear in the future. It is interesting that it is structural, in the sense that they do not change the operations that services offer. Being of this nature, their implementations benefit from parametricity to achieve reusability. However, their adoption also makes MSAs more complicated, and they influence the communication structures that will be enacted in a system. This suggests that methods for the programming and verification of communications among services should keep patterns such as these into account.",
+   "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+   "issues": []
+  },
+  {
+   "citation": 2,
+   "title": "Circuit Breaker in Microservices: State of the Art and Future Prospects",
+   "authors": [
+    "Falahah",
+    "Surendro",
+    "Sunindyo"
+   ],
+   "year": 2021,
+   "evidenceScope": "abstract only",
+   "passage": "Resilience is one of the important issues in the implementation of microservices architecture, and to handle it, various approaches and solutions are available. A circuit breaker is a solution to handle failure in microservices and is now widely implemented both as a library and as a pattern embedded in the service and client modules. Despite the widespread use of circuit breaker, the research on circuit breaker is relatively less than research subject on other microservices area, or in microservices resiliency. This article provides an overview of recent research in circuit breaker, map the research subject, and find the opportunities for future research. The research is conducted using a systematic map study but the results focused on extract the knowledge and find important keywords to build a conceptual overview of the research field circuit breaker. The result shows that there are five categories of research subjects which are concept, strategy, management, implementation, and products. After exploring each category, we can propose the opportunity in enhancing the use of circuit breaker in microservices architecture, by explore the potential implementation of proxy circuit breaker.",
+   "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+   "issues": []
+  },
+  {
+   "citation": 3,
+   "title": "Improving the Fault Tolerance of Microservices in Highly Loaded Systems Based on Load Monitoring",
+   "authors": [
+    "Paprotskyi",
+    "Pashko"
+   ],
+   "year": 2025,
+   "evidenceScope": "abstract only",
+   "passage": "The article investigates the problem of configuring communication between servers in high-load systems that operate under periodic conditions. The primary attention is on fault-tolerance patterns that directly affect synchronous communication between services. The study focuses on the Circuit Breaker method, which formalizes the analogy to a real circuit breaker for fault control and isolation in distributed systems. The goal of the work is to increase the fault tolerance of a microservice by dynamically adjusting the sliding data collection window size, enabling the context to adapt to current traffic fluctuations. To achieve this goal, a mathematical model for calculating the target sliding window size has been developed based on the load analysis over the observed time interval and incorporated into Circuit Breaker. The algorithm periodically calculates and adapts the size of the sliding data collection window to traffic fluctuations in the system, based on current load calculations and exponential smoothing, as described in the proposed model. The practical significance of the results obtained is seen in the possibility of implementing new algorithms to improve the communication rating of microservices in highly loaded systems, which will allow for increasing their fault tolerance and ensuring system stability under different load conditions. The scientific novelty lies in the further development of the methodology for increasing the fault tolerance of microservices in highly loaded systems, based on the determination of their interaction state using statistical data from previous requests and their outcomes.",
+   "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+   "issues": []
+  }
+ ],
+ "answer": {
+  "researchQuestion": "How does the Circuit Breaker pattern enhance fault tolerance in microservices through state-based request isolation and dynamic sliding window adaptation?",
+  "objectives": [
+   "Define the states and transition logic of the Circuit Breaker pattern.",
+   "Evaluate the role of sliding windows in fault detection for high-load systems.",
+   "Develop a quantitative model for service availability based on failure thresholds and recovery windows."
+  ],
+  "method": "A structural and quantitative evaluation of the Circuit Breaker state machine, implementing the 'Closed', 'Open', and 'Half-Open' logic in Python, followed by a chain analysis of system availability under periodic failure conditions.",
+  "sections": [
+   {
+    "id": "0.0",
+    "heading": "Introduction to Microservice Resilience",
+    "objective": "Establish the importance of fault tolerance and define the Circuit Breaker as a structural solution.",
+    "sources": [
+     1,
+     2
+    ],
+    "example": "Cascading failures in synchronous service-to-service communication."
+   },
+   {
+    "id": "1.0",
+    "heading": "Conceptual State Machine of the Circuit Breaker",
+    "objective": "Detail the operational transitions between Closed, Open, and Half-Open states.",
+    "sources": [
+     1
+    ],
+    "example": "Threshold-based transition after a specific error percentage is exceeded."
+   },
+   {
+    "id": "2.0",
+    "heading": "Implementation Strategies in Distributed Systems",
+    "objective": "Review the categorization of Circuit Breaker research, including library and proxy-based implementations.",
+    "sources": [
+     2
+    ],
+    "example": "Proxy circuit breaker for decoupled failure management."
+   },
+   {
+    "id": "3.0",
+    "heading": "Fault Detection via Sliding Windows",
+    "objective": "Explain the role of data collection windows in monitoring request outcomes.",
+    "sources": [
+     3
+    ],
+    "example": "Sliding window size adjustment based on traffic fluctuations."
+   },
+   {
+    "id": "3.1",
+    "heading": "Dynamic Adaptivity in High-Load Systems",
+    "objective": "Discuss the use of exponential smoothing for adjusting circuit breaker parameters.",
+    "sources": [
+     3
+    ],
+    "example": "Mathematical modeling of target window sizes relative to observed load."
+   },
+   {
+    "id": "4.0",
+    "heading": "Algorithmic Implementation of Circuit Logic",
+    "objective": "Demonstrate the executable logic of a state-managed circuit breaker.",
+    "sources": [
+     1
+    ],
+    "example": ""
+   },
+   {
+    "id": "5.0",
+    "heading": "Quantitative Reliability Assessment",
+    "objective": "Analyze the impact of sleep windows and error thresholds on service availability.",
+    "sources": [
+     1,
+     3
+    ],
+    "example": ""
+   },
+   {
+    "id": "6.0",
+    "heading": "Complexity and Structural Challenges",
+    "objective": "Address the increased complexity in microservice architectures (MSA) and communication verification.",
+    "sources": [
+     1,
+     2
+    ],
+    "example": "Parametricity for reusable implementation across different services."
+   },
+   {
+    "id": "6.1",
+    "heading": "Conclusion and Future Prospects",
+    "objective": "Summarize the necessity of Circuit Breakers for MSA stability and identify research gaps.",
+    "sources": [
+     1,
+     2
+    ],
+    "example": ""
+   }
+  ],
+  "sourceUse": [
+   {
+    "citation": 1,
+    "relevant": true,
+    "use": "Defines the state transitions (Closed, Open, Half-Open) and the structural nature of the pattern.",
+    "quote": "if the error percentage exceeds the threshold error percentage; then the circuit-breaker transitions from closed to open"
+   },
+   {
+    "citation": 2,
+    "relevant": true,
+    "use": "Maps the research field into concepts, strategies, and implementations, highlighting proxy potential.",
+    "quote": "a circuit breaker is a solution to handle failure in microservices and is now widely implemented both as a library and as a pattern"
+   },
+   {
+    "citation": 3,
+    "relevant": true,
+    "use": "Proposes dynamic sliding window adaptation and exponential smoothing for high-load systems.",
+    "quote": "The algorithm periodically calculates and adapts the size of the sliding data collection window to traffic fluctuations"
+   }
+  ],
+  "limitations": [
+   "Abstract-only sources limit the depth of specific experimental data or comparative metrics.",
+   "Dynamic window sizing logic is discussed conceptually without the full underlying math from the source paper."
+  ],
+  "analysis": {
+   "type": "chain",
+   "assumptions": "Calculates the effective availability of a service behind a circuit breaker during a failure period.",
+   "inputs": {
+    "lambdaReq": {
+     "value": 1000,
+     "unit": "1/s",
+     "meaning": "Request rate"
+    },
+    "tSleep": {
+     "value": 5,
+     "unit": "s",
+     "meaning": "Sleep window duration in open state"
+    },
+    "failRate": {
+     "value": 0.5,
+     "unit": "1",
+     "meaning": "Service failure probability when closed"
+    },
+    "nFailMax": {
+     "value": 10,
+     "unit": "1",
+     "meaning": "Failure threshold to open circuit"
+    }
+   },
+   "steps": [
+    {
+     "symbol": "tToOpen",
+     "label": "Time until circuit opens",
+     "expression": "nFailMax / (lambdaReq * failRate)",
+     "unit": "s"
+    },
+    {
+     "symbol": "totalCycle",
+     "label": "Total duration of one open-close cycle",
+     "expression": "tToOpen + tSleep",
+     "unit": "s"
+    },
+    {
+     "symbol": "reqSaved",
+     "label": "Requests blocked during sleep window",
+     "expression": "lambdaReq * tSleep",
+     "unit": "1"
+    },
+    {
+     "symbol": "availEff",
+     "label": "Effective system availability",
+     "expression": "tToOpen / totalCycle",
+     "unit": "1"
+    }
+   ],
+   "checks": [
+    {
+     "label": "Availability upper bound",
+     "left": "availEff",
+     "right": "1.0",
+     "relation": "<="
+    }
+   ]
+  },
+  "code": {
+   "language": "Python",
+   "source": "import collections\ndef circuit_breaker(success, state, window):\n    if state['status'] == 'OPEN':\n        return 'REJECTED'\n    window.append(1 if success else 0)\n    errs = window.count(0)\n    if state['status'] == 'CLOSED' and errs > 2:\n        state['status'] = 'OPEN'\n        return 'OPENED'\n    if state['status'] == 'HALF-OPEN':\n        state['status'] = 'CLOSED' if success else 'OPEN'\n        return 'RECOVERED' if success else 'RE-OPENED'\n    return 'SUCCESS' if success else 'FAILURE'\n\nwin = collections.deque(maxlen=5)\nst = {'status': 'CLOSED'}\nassert circuit_breaker(False, st, win) == 'FAILURE'\nassert circuit_breaker(False, st, win) == 'FAILURE'\nassert circuit_breaker(False, st, win) == 'OPENED'\nassert circuit_breaker(True, st, win) == 'REJECTED'\nst['status'] = 'HALF-OPEN'\nassert circuit_breaker(True, st, win) == 'RECOVERED'\nassert st['status'] == 'CLOSED'"
+  }
+ },
+ "repairs": [
+  "import collections\ndef breaker(is_ok, state, history):\n    if state['s'] == 'OPEN': return 'REJECT'\n    history.append(1 if is_ok else 0)\n    fails = history.count(0)\n    if state['s'] == 'CLOSED' and fails > 2:\n        state['s'] = 'OPEN'; return 'OPENED'\n    if state['s'] == 'HALF':\n        state['s'] = 'CLOSED' if is_ok else 'OPEN'\n        return 'FIXED' if is_ok else 'REOPEN'\n    return 'OK' if is_ok else 'FAIL'\nwin = collections.deque(maxlen=5)\nst = {'s': 'CLOSED'}\nassert breaker(False, st, win) == 'FAIL'\nassert breaker(False, st, win) == 'FAIL'\nassert breaker(False, st, win) == 'OPENED'\nassert breaker(True, st, win) == 'REJECT'\nst['s'] = 'HALF'\nassert breaker(True, st, win) == 'FIXED'\nassert st['s'] == 'CLOSED'",
+  "import collections\ndef breaker(is_ok, state, history):\n    if state['s'] == 'OPEN': return 'REJECT'\n    history.append(1 if is_ok else 0)\n    fails = history.count(0)\n    if state['s'] == 'CLOSED' and fails > 2:\n        state['s'] = 'OPEN'; return 'OPENED'\n    if state['s'] == 'HALF':\n        res = 'FIXED' if is_ok else 'REOPEN'\n        state['s'] = 'CLOSED' if is_ok else 'OPEN'\n        return res\n    return 'OK' if is_ok else 'FAIL'\nwin = collections.deque(maxlen=5)\nst = {'s': 'CLOSED'}\nassert [breaker(False, st, win) for i in range(3)] == ['FAIL', 'FAIL', 'OPENED']\nassert breaker(True, st, win) == 'REJECT'\nst['s'] = 'HALF'\nassert breaker(True, st, win) == 'FIXED'\nassert st['s'] == 'CLOSED'",
+  "import collections\ndef breaker(is_ok, state, history):\n    if state['s'] == 'OPEN': return 'REJECT'\n    history.append(1 if is_ok else 0)\n    fails = history.count(0)\n    if state['s'] == 'CLOSED' and fails > 2:\n        state['s'] = 'OPEN'; return 'OPENED'\n    if state['s'] == 'HALF':\n        res = 'FIXED' if is_ok else 'REOPEN'\n        state['s'] = 'CLOSED' if is_ok else 'OPEN'\n        return res\n    return 'OK' if is_ok else 'FAIL'\nwin = collections.deque(maxlen=5)\nst = {'s': 'CLOSED'}\nassert [breaker(F, st, win) for F in [0, 0, 0]] == ['FAIL']*2 + ['OPENED']\nassert breaker(True, st, win) == 'REJECT'\nst['s'] = 'HALF'\nassert breaker(True, st, win) == 'FIXED'\nassert st['s'] == 'CLOSED'",
+  "import collections\ndef run(is_ok, state, history):\n    if state[\"s\"] == \"OPEN\": return \"REJECT\"\n    history.append(1 if is_ok else 0)\n    fails = history.count(0)\n    if state[\"s\"] == \"CLOSED\" and fails >= 3:\n        state[\"s\"] = \"OPEN\"; return \"OPENED\"\n    if state[\"s\"] == \"HALF\":\n        state[\"s\"] = \"CLOSED\" if is_ok else \"OPEN\"\n        return \"FIXED\" if is_ok else \"REOPEN\"\n    return \"OK\" if is_ok else \"FAIL\"\nwin = collections.deque(maxlen=5)\nst = {\"s\": \"CLOSED\"}\nassert run(False, st, win) == \"FAIL\"\nassert run(False, st, win) == \"FAIL\"\nassert run(False, st, win) == \"OPENED\"\nassert run(True, st, win) == \"REJECT\"\nst[\"s\"] = \"HALF\"\nassert run(True, st, win) == \"FIXED\"\nassert st[\"s\"] == \"CLOSED\"",
+  "import collections\ndef call(ok, state, hist):\n    if state[\"s\"] == \"OPEN\": return \"BLOCKED\"\n    hist.append(ok)\n    fails = hist.count(False)\n    if state[\"s\"] == \"CLOSED\" and fails >= 3:\n        state[\"s\"] = \"OPEN\"; return \"OPENED\"\n    if state[\"s\"] == \"HALF\":\n        state[\"s\"] = \"CLOSED\" if ok else \"OPEN\"\n        return \"FIXED\" if ok else \"REOPEN\"\n    return \"PASS\" if ok else \"FAIL\"\nwin = collections.deque(maxlen=5)\nst = {\"s\": \"CLOSED\"}\nassert call(False, st, win) == \"FAIL\"\nassert call(False, st, win) == \"FAIL\"\nassert call(False, st, win) == \"OPENED\"\nassert call(True, st, win) == \"BLOCKED\"\nst[\"s\"] = \"HALF\"\nassert call(True, st, win) == \"FIXED\"\nassert st[\"s\"] == \"CLOSED\"",
+  "from collections import deque\ndef call(ok, state, hist):\n    if state[\"s\"] == \"OPEN\": return \"BLOCKED\"\n    hist.append(ok)\n    fails = hist.count(False)\n    if state[\"s\"] == \"CLOSED\" and fails >= 3:\n        state[\"s\"] = \"OPEN\"; return \"OPENED\"\n    if state[\"s\"] == \"HALF\":\n        res = \"FIXED\" if ok else \"REOPEN\"\n        state[\"s\"] = \"CLOSED\" if ok else \"OPEN\"\n        return res\n    return \"PASS\" if ok else \"FAIL\"\nwin, st = deque(maxlen=5), {\"s\": \"CLOSED\"}\nassert [call(False, st, win) for _ in range(3)] == [\"FAIL\", \"FAIL\", \"OPENED\"]\nassert call(True, st, win) == \"BLOCKED\"\nst[\"s\"] = \"HALF\"\nassert call(True, st, win) == \"FIXED\"\nassert st[\"s\"] == \"CLOSED\"",
+  "import collections\ndef run(ok, state, hist):\n    if state[\"s\"] == \"OPEN\": return \"BLOCKED\"\n    hist.append(ok)\n    fails = hist.count(False)\n    if state[\"s\"] == \"CLOSED\" and fails >= 3:\n        state[\"s\"] = \"OPEN\"\n        return \"OPENED\"\n    if state[\"s\"] == \"HALF\":\n        state[\"s\"] = \"CLOSED\" if ok else \"OPEN\"\n        return \"FIXED\" if ok else \"REOPEN\"\n    return \"PASS\" if ok else \"FAIL\"\nwin, st = collections.deque(maxlen=5), {\"s\": \"CLOSED\"}\nassert run(False, st, win) == \"FAIL\"\nassert run(False, st, win) == \"FAIL\"\nassert run(False, st, win) == \"OPENED\"\nassert run(True, st, win) == \"BLOCKED\"\nst[\"s\"] = \"HALF\"\nassert run(True, st, win) == \"FIXED\"\nassert st[\"s\"] == \"CLOSED\"",
+  "import collections\ndef tick(ok, state, hist):\n    if state[\"s\"] == \"OPEN\": return \"BLOCKED\"\n    hist.append(ok)\n    if state[\"s\"] == \"CLOSED\" and hist.count(False) >= 3:\n        state[\"s\"] = \"OPEN\"\n        return \"OPENED\"\n    if state[\"s\"] == \"HALF\":\n        state[\"s\"] = \"CLOSED\" if ok else \"OPEN\"\n        return \"FIXED\" if ok else \"REOPEN\"\n    return \"PASS\" if ok else \"FAIL\"\nwin, st = collections.deque(maxlen=5), {\"s\": \"CLOSED\"}\nassert tick(False, st, win) == \"FAIL\"\nassert tick(False, st, win) == \"FAIL\"\nassert tick(False, st, win) == \"OPENED\"\nassert tick(True, st, win) == \"BLOCKED\"\nst[\"s\"] = \"HALF\"\nassert tick(True, st, win) == \"FIXED\"\nassert st[\"s\"] == \"CLOSED\""
+ ]
+}

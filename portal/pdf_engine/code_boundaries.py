@@ -760,6 +760,11 @@ def _check(code):
     issue = _mutation_issue(tree, harness, deadline)
     if issue:
         return issue
+    from . import code_recovery
+
+    stale = code_recovery.find(recorder.calls, deadline)
+    if stale:
+        return code_recovery.message(stale)
     chosen, per = [], collections.Counter()
     # Prefer the richest call of each function, then one more.
     for call in sorted(recorder.calls, key=lambda c: -c["steps"]):
@@ -781,6 +786,20 @@ def _check(code):
             if issue:
                 return issue
     return ""
+
+
+def corrected(code):
+    """Syntax trees with a known boundary defect corrected. The caller verifies each again."""
+    from . import code_recovery
+
+    try:
+        tree = ast.parse(code)
+        recorder = _Recorder(_harness(tree))
+        recorder.block(tree.body, {})
+        stale = code_recovery.find(recorder.calls, time.monotonic() + TOTAL_SECONDS)
+        return list(code_recovery.repairs(tree, stale)) if stale else []
+    except Exception:
+        return []
 
 
 @lru_cache(maxsize=256)
