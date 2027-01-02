@@ -5,12 +5,12 @@ subject lead to its foundational literature. When enabled and neither is enough,
 admitted as labelled background. All text is retrieved by the server from fixed hosts.
 """
 
-import asyncio
 import logging
 import os
 import re
 from urllib.parse import quote, unquote
 
+from portal.host_limits import gather
 from .research import _stem, clean_text, terms
 
 logger = logging.getLogger(__name__)
@@ -146,7 +146,7 @@ async def _json(client, url, **params):
 
 async def _catalogue(client):
     if "books" not in _cache:
-        release, listing = await asyncio.gather(
+        release, listing = await gather(
             _json(client, "https://openstax.org/rex/release.json"),
             _json(client, "https://openstax.org/apps/cms/api/v2/pages/", type="books.Book", limit=250,
                   book_state="live", fields="title,cnx_id,authors,publish_date"))
@@ -215,7 +215,7 @@ async def textbook(client, choice, focus):
                       "OpenStax", "open textbook section excerpts", text,
                       "Established textbook principles. State them directly with the citation; do not call this a study.")
 
-    return [e for e in await asyncio.gather(*(load(s) for _, _, s in scored[:2])) if e]
+    return [e for e in await gather(*(load(s) for _, _, s in scored[:2])) if e]
 
 
 # ---------------------------------------------------------------- overviews

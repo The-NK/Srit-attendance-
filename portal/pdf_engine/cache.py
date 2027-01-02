@@ -10,11 +10,15 @@ import uuid
 from pathlib import Path
 from typing import Any, Optional
 
+from portal import host_limits
 from portal.db import EXPORTS_DIR
 from portal.pdf_engine.report import STYLES, get_pdf_page_count, rasterize_pdf_page
 
 PDF_CACHE_DIR = EXPORTS_DIR / "pdf_cache"
 DEFAULT_TTL_SECONDS = 2 * 3600  # 2 hours
+MAX_DISK_BYTES = host_limits.RENDER_DISK_BYTES
+# Renders this recent may still be undelivered, so they are never evicted for space.
+EVICTION_GRACE_SECONDS = 900
 
 _cache_lock = threading.Lock()
 
@@ -62,6 +66,34 @@ def _cleanup_expired() -> None:
                 shutil.rmtree(entry, ignore_errors=True)
         except Exception:
             pass
+
+
+def _enforce_disk_limit(keep) -> None:
+    """Evict the oldest renders of other drafts while the cache exceeds its disk budget."""
+    try:
+        rows = []
+        for entry in PDF_CACHE_DIR.iterdir():
+            if not entry.is_dir() or entry.name.startswith("."):
+                continue
+            try:
+                size = sum(f.stat().st_size for f in entry.iterdir() if f.is_file())
+                meta = _read_manifest(entry / "meta.json")
+                rows.append((int(meta.get("createdAt", 0)), size, entry, meta))
+            except (OSError, ValueError, TypeError):
+                continue
+        total = sum(row[1] for row in rows)
+        if total <= MAX_DISK_BYTES:
+            return
+        cutoff = time.time() - EVICTION_GRACE_SECONDS
+        for created, size, entry, meta in sorted(rows, key=lambda row: row[0]):
+            if total <= MAX_DISK_BYTES or created > cutoff:
+                break
+            if (meta["ownerId"], meta["draftId"]) == keep:
+                continue
+            shutil.rmtree(entry, ignore_errors=True)
+            total -= size
+    except OSError:
+        pass  # Eviction is housekeeping and must not fail a published render.
 
 
 def compute_draft_revision_hash(
@@ -171,6 +203,7 @@ def store_rendered_variants(
 
         if not keep_previous:
             _remove_renders(owner_id, draft_id, keep=render_id)
+            _enforce_disk_limit((owner_id, draft_id))
 
         return meta
 
@@ -306,3 +339,4 @@ def supersede_older(meta) -> None:
     with _cache_lock:
         if (PDF_CACHE_DIR / meta["renderId"]).is_dir():
             _remove_renders(meta["ownerId"], meta["draftId"], keep=meta["renderId"])
+            _enforce_disk_limit((meta["ownerId"], meta["draftId"]))

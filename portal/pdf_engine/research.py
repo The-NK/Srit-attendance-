@@ -7,6 +7,7 @@ from urllib.parse import quote
 import httpx
 
 from portal import job_metrics
+from portal.host_limits import gather
 
 _STOP = set("the and with for from into about using through study case project analysis effects impact how does design implementation research review based report seminar mini applications".split())
 
@@ -171,7 +172,7 @@ async def _hydrate_all(dois, topic, limit=3):
             return await hydrate_passage(doi, topic)
 
     unique = list(dict.fromkeys(dois))
-    return dict(zip(unique, await asyncio.gather(*(one(doi) for doi in unique))))
+    return dict(zip(unique, await gather(*(one(doi) for doi in unique))))
 
 
 async def _recover_short_abstracts(topic, keywords, pending, accepted):

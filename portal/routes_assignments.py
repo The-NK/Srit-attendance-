@@ -91,6 +91,7 @@ from portal.templates_repo import (
 from contextlib import asynccontextmanager
 from portal.report_runtime import run_render
 from portal import host_limits
+import itertools
 
 
 @asynccontextmanager
@@ -1175,18 +1176,23 @@ def _load_prepared_seminar_photos(files: list[dict[str, Any]]) -> list[bytes]:
             raise ValueError(lost)
         raw = Path(spath).read_bytes()
         rot = int(f.get("rotation") or 0) % 360
-        try:
-            with Image.open(io.BytesIO(raw)) as pic:
-                pic = ImageOps.exif_transpose(pic).convert("RGB")
-        except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
-            raise ValueError(lost) from None
-        if rot:
-            pic = pic.rotate(-rot, expand=True)
-        pic.thumbnail((1800, 1800))
-        buf = io.BytesIO()
-        pic.save(buf, "JPEG", quality=90)
-        photos.append(buf.getvalue())
+        photos.append(_prepare_photo(raw, rot, lost))
     return photos
+
+
+@host_limits.one_decode
+def _prepare_photo(raw: bytes, rot: int, lost: str) -> bytes:
+    try:
+        with Image.open(io.BytesIO(raw)) as pic:
+            pic = ImageOps.exif_transpose(pic).convert("RGB")
+    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+        raise ValueError(lost) from None
+    if rot:
+        pic = pic.rotate(-rot, expand=True)
+    pic.thumbnail((1800, 1800))
+    buf = io.BytesIO()
+    pic.save(buf, "JPEG", quality=90)
+    return buf.getvalue()
 
 
 def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str]) -> dict[str, Any]:
@@ -1478,6 +1484,9 @@ _render_jobs: dict[str, dict[str, Any]] = {}
 RENDER_JOB_TTL_SECONDS = 900  # 15 minutes
 RENDER_JOB_MAX_ITEMS = 120
 RENDER_JOBS_ACTIVE = host_limits.ACTIVE_JOBS
+RENDER_JOBS_QUEUED = host_limits.QUEUED_JOBS
+RENDER_QUEUE_WAIT = host_limits.QUEUE_WAIT
+_QUEUED_STAGE = "Queued. Waiting for other reports to finish…"
 RENDER_JOB_INLINE_BYTES = host_limits.INLINE_BYTES
 
 
@@ -1506,14 +1515,42 @@ def _prune_render_jobs() -> None:
             _render_jobs.pop(jid, None)
 
 
-def _admit_render(existing) -> int:
-    """Refuse new work beyond what this process can hold. Returns the photo weight admitted."""
-    active = [j.get("weight", 0) for j in list(_render_jobs.values()) if _job_active(j)]
-    active += [e.get("weight", 0) for e in list(_direct_renders.values()) if not e["task"].done()]
+def _render_work():
+    """(photo weights of running generations, generations waiting in arrival order)."""
+    work = [j for j in list(_render_jobs.values()) if _job_active(j)]
+    work += [e for e in list(_direct_renders.values()) if not e["task"].done()]
+    waiting = sorted((w for w in work if w.get("turn")), key=lambda w: w["turn"])
+    return [w.get("weight", 0) for w in work if not w.get("turn")], waiting
+
+
+_render_turns = itertools.count(1)
+
+
+def _admit_render(existing) -> dict:
+    """Admit new work, or give it a place in the bounded queue. Refuse only when that is full."""
+    active, waiting = _render_work()
     weight = host_limits.photo_bytes(existing.get("files"))
-    if not host_limits.admits(active, weight, RENDER_JOBS_ACTIVE):
+    if not waiting and host_limits.admits(active, weight, RENDER_JOBS_ACTIVE):
+        return {"weight": weight, "turn": 0}
+    if len(waiting) >= RENDER_JOBS_QUEUED:
         raise HTTPException(status_code=503, detail="Several reports are being generated. Please retry shortly.")
-    return weight
+    return {"weight": weight, "turn": next(_render_turns)}
+
+
+async def _await_turn(entry) -> None:
+    """Hold queued work before its pipeline, and so before any provider call."""
+    if not entry["turn"]:
+        return
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + RENDER_QUEUE_WAIT
+    while True:
+        active, waiting = _render_work()
+        if waiting and waiting[0] is entry and host_limits.admits(active, entry["weight"], RENDER_JOBS_ACTIVE):
+            entry["turn"] = 0
+            return
+        if loop.time() >= deadline:
+            raise HTTPException(status_code=503, detail="Several reports are being generated. Please retry shortly.")
+        await asyncio.sleep(0.2)
 
 
 class _QualityAuditError(ValueError):
@@ -2044,9 +2081,14 @@ async def _execute_direct_render(owner_id, draft_id, req):
                 detail="Another report is being generated for this draft. Wait for it to finish or cancel it.",
             )
 
-    weight = _admit_render(existing)
-    task = asyncio.create_task(_execute_render_pipeline(owner_id, draft_id, req))
-    entry = dict(task=task, fingerprint=fingerprint, loop=loop, waiters=0, weight=weight)
+    entry = dict(fingerprint=fingerprint, loop=loop, waiters=0, **_admit_render(existing))
+
+    async def queued():
+        await _await_turn(entry)
+        return await _execute_render_pipeline(owner_id, draft_id, req)
+
+    task = entry["task"] = asyncio.create_task(
+        queued() if entry["turn"] else _execute_render_pipeline(owner_id, draft_id, req))
     _direct_renders[key] = entry
 
     def finished(done):
@@ -3241,11 +3283,11 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
         if any(not t.done() for t in waiting):
             raise HTTPException(status_code=409, detail="The previous report is stopping. Please retry shortly.")
 
-    weight = _admit_render(existing)
+    place = _admit_render(existing)
     started_at = time.time()
     job: dict[str, Any] = {
         "jobId": job_id,
-        "weight": weight,
+        **place,
         "ownerId": actor.owner_id,
         "draftId": draft_id,
         "fingerprint": fingerprint,
@@ -3253,7 +3295,7 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
         "action": req.action,
         "shape": (req.action, req.includeAll, req.includeInlinePages),
         "status": "running",
-        "stage": "Starting PDF generation…",
+        "stage": _QUEUED_STAGE if place["turn"] else "Starting PDF generation…",
         "progress": 5,
         "startedAt": started_at,
         "updatedAt": started_at,
@@ -3274,6 +3316,9 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
         try:
             from .pdf_engine import publication
 
+            if job["turn"]:
+                await _await_turn(job)
+                _on_progress("Starting PDF generation…", 5)
             publication.publishing.set(lambda revision: job.update(publishing=revision))
             res = await _execute_render_pipeline(actor.owner_id, draft_id, req, progress_cb=_on_progress, job_id=job_id)
             if job["status"] != "canceled":

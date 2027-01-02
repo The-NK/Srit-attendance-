@@ -1064,6 +1064,9 @@ class Report:
             pic = ImageReader(io.BytesIO(data))
             self.c.drawImage(pic, X, H - 132 - i * 327 - slot, width=B, height=slot,
                              preserveAspectRatio=True, anchor="c", mask="auto")
+            # The embedded stream is complete; free the decoded pixels now.
+            pic._data = None
+            pic._image.close()
 
     def finish(self):
         if self.p != self.total:

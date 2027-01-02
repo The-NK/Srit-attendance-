@@ -7,6 +7,7 @@ import operator
 import re
 from functools import lru_cache
 
+from portal.host_limits import gather
 from .academic import publication
 
 
@@ -206,7 +207,7 @@ async def source_material(refs):
             return index, None
 
     return dict(
-        await asyncio.gather(*(resolve(str(i), r) for i, r in enumerate(refs[:5], 1)))
+        await gather(*(resolve(str(i), r) for i, r in enumerate(refs[:5], 1)))
     )
 
 

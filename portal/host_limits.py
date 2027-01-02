@@ -1,6 +1,9 @@
 """Memory bounds for report generation on a small single-process host."""
 import asyncio
+import contextvars
+import functools
 import os
+import threading
 
 
 def setting(name, default, most):
@@ -13,6 +16,9 @@ def setting(name, default, most):
 # Each running generation holds its plan, checkpoints and rendered files until it ends. At 0.1 CPU
 # four 24-page renders already take most of the 180 s a render may wait for its slot.
 ACTIVE_JOBS = setting("ASSIGNMENT_ACTIVE_JOBS", 4, 64)
+# Further generations wait their turn here without starting any work.
+QUEUED_JOBS = setting("ASSIGNMENT_QUEUED_JOBS", 12, 64)
+QUEUE_WAIT = 600  # seconds
 # Photos make every held copy of a report tens of megabytes.
 PHOTO_BYTES = 6 * 1024 * 1024
 # Finished jobs that carry inline page images.
@@ -58,12 +64,43 @@ def excess(jobs, limit):
     return dropped
 
 
+# Rendered files kept on disk. The oldest renders of other drafts go first.
+RENDER_DISK_BYTES = setting("ASSIGNMENT_RENDER_DISK_MB", 1024, 1 << 20) * 1024 * 1024
+
+# One uploaded image is decoded at a time, whichever thread asks.
+_decoding = threading.RLock()
+
+
+def one_decode(fn):
+    @functools.wraps(fn)
+    def wrapped(*args, **kwargs):
+        with _decoding:
+            return fn(*args, **kwargs)
+    return wrapped
+
+
+# Set on work that was stopped only because a sibling failed.
+_abandoned = contextvars.ContextVar("abandoned", default=None)
+
+
+def abandoned():
+    """Whether this cancellation came from a failed sibling and says nothing about the provider."""
+    return any(flag for flag in _abandoned.get() or ())
+
+
 async def gather(*work):
-    """asyncio.gather that stops the remaining work when memory runs out."""
-    tasks = [asyncio.ensure_future(w) for w in work]
+    """asyncio.gather that stops the remaining work when any of it fails."""
+    flag = []
+    token = _abandoned.set((*(_abandoned.get() or ()), flag))
+    try:
+        tasks = [asyncio.ensure_future(w) for w in work]
+    finally:
+        _abandoned.reset(token)
     try:
         return await asyncio.gather(*tasks)
-    except MemoryError:
+    except BaseException:
+        if not asyncio.current_task().cancelling():
+            flag.append(True)  # An outer deadline still counts against the provider.
         for task in tasks:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)

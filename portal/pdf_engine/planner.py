@@ -1460,7 +1460,9 @@ async def discover_sources(
     if len(found) < min_required:
         add_papers(await scholarly_sources(topic))
     if len(found) < min_required:
-        _, papers = await asyncio.gather(
+        from portal.host_limits import gather
+
+        _, papers = await gather(
             search(f"Academic studies and official technical guidance on {topic}"),
             scholarly_sources(topic, retry=True),
         )
