@@ -1007,6 +1007,12 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
                         retained = copy.deepcopy(candidate)
                 raise (CodeIssue if isinstance(exc, CodeIssue) else ValueError)(str(exc)) from exc
         except (ValueError, TypeError, KeyError, ArithmeticError, asyncio.TimeoutError) as exc:
+            from . import recovery_engine
+
+            upstream = recovery_engine.provider_code(exc)
+            if upstream and recovery_engine.provider_class(upstream) in recovery_engine.EXTERNAL:
+                # An outage is not a planning defect and must not spend a correction attempt.
+                raise
             error = str(exc) or type(exc).__name__
             timed_out = isinstance(exc, asyncio.TimeoutError)
             if timed_out:
@@ -1034,7 +1040,9 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
                 return checked
         raise _code_failure()
     if timed_out:
-        raise RecoverableAcademicError("The planning service timed out.")
+        failure = RecoverableAcademicError("The planning service timed out.")
+        failure.provider_failure, failure.provider_code = True, "AI_TIMEOUT"
+        raise failure
     raise RecoverableAcademicError(
         "Academic planning could not be verified. Your completed research is saved; retry to continue. "
         + error[:500]

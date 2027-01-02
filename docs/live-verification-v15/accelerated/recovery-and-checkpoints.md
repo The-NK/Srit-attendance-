@@ -40,3 +40,4 @@ No new infrastructure was added. If an operator later mounts a persistent disk a
 - Cross-process fencing detects a newer writer only after that writer saves. The deployment runs one process.
 - An outage swallowed by an inner stage that then surfaces as an ordinary academic defect is still charged, unless that stage carries the provider code.
 - Checkpoints written before this change have no binding field and are still accepted.
+- Academic planning also stops at once on an outage and reports exhausted planning timeouts as a transport failure.

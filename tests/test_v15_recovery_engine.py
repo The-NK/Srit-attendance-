@@ -262,3 +262,24 @@ def test_job_metrics_are_logged_without_content(client, monkeypatch, caplog):
     assert data["outcome"] == "PROVIDER_LIMIT" and data["calls"]["total"] == 1
     assert data["stages"]["pipeline-pass"]["runs"] == 1 and "generation" in data["preflight"]
     assert "Query planning" not in line
+
+@pytest.mark.parametrize("make,calls,code", [
+    (lambda: outage("AI_RATE_LIMIT"), 1, "AI_RATE_LIMIT"),
+    (lambda: outage("AI_INVALID_SCHEMA"), 3, ""),
+    (lambda: ValueError("bad plan"), 3, ""),
+    (lambda: asyncio.TimeoutError(), 3, "AI_TIMEOUT"),
+])
+def test_planning_outage_spends_no_correction_attempts(make, calls, code):
+    from portal.pdf_engine import academic_plan
+
+    seen = []
+
+    async def call(prompt, payload):
+        seen.append(prompt)
+        raise make()
+
+    d = {"kind": "mini", "input": "Design of a truss bridge", "notes": ""}
+    with pytest.raises(ValueError) as caught:
+        asyncio.run(academic_plan.create(d, [(0, 0, 1)], {"disciplines": ["quantitative"]}, {"entries": []},
+                                         call, {0: ["Overview"]}, [], ["Intro"]))
+    assert len(seen) == calls and engine.provider_code(caught.value) == code

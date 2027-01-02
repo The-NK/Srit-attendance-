@@ -22,7 +22,7 @@ _ACADEMIC = {
 }
 _MALFORMED_REVIEW = re.compile(
     r"Independent academic review is incomplete|technical correctness check is incomplete|"
-    r"check is incomplete|returned no section reviews", re.I,
+    r"check is incomplete|returned no section reviews|returned an incomplete answer", re.I,
 )
 
 current = contextvars.ContextVar("recovery_attempt", default=None)
