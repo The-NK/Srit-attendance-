@@ -107,6 +107,19 @@ def _shrinks(node, symbol, sign=1):
 def undiscounted_quality(result):
     if not isinstance(result, dict) or result.get("type") != "chain":
         return ""
+    from . import duty_model
+
+    found = duty_model.input_issue(result)
+    if found:
+        return found
+    model = duty_model.find(result)
+    if model is not None and model.sleep is not None:
+        # The recognised model is judged by its value, which also accepts equivalent discounted forms.
+        return duty_model.quality_issue(model) or duty_model.claim_issue(result)
+    return _structural(result) or (duty_model.claim_issue(result) if model is not None else "")
+
+
+def _structural(result):
     inputs = [r for r in result.get("inputs") or [] if isinstance(r, dict) and r.get("symbol")]
     rows = [s for s in result.get("steps") or [] if isinstance(s, dict) and s.get("symbol")]
     steps = {s["symbol"]: _parse(s.get("expression")) for s in rows}

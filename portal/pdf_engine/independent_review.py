@@ -4497,6 +4497,12 @@ def _effective_planned_objectives(academic, analysis):
                 "No parametric or percentage sensitivity sweep was computed in calculatedAnalysis; "
                 "do not require sensitivity percentages or sensitivity results."
             )
+    code = academic.get("code")
+    if isinstance(code, dict):
+        if code.get("review"):
+            planned["codeReview"] = list(code["review"])
+        if code.get("note"):
+            planned["codeNote"] = code["note"]
     return planned
 
 
