@@ -108,6 +108,7 @@
     renderOp = null;
     op.stopped = true;
     op.controller.abort();
+    if (op.endUniverse) op.endUniverse();
     if (!cancelServer) return;
     let stopping = null;
     if (op.jobId) {
@@ -1043,10 +1044,13 @@
         showResume({ draftId, action: loaded.draft.reportPlan ? 'rerender' : 'generate' });
       } else if (job && !job.stale && (job.status === 'running' || job.status === 'done')) {
         executeRender(job.action || 'generate', { jobId: job.jobId });
-      } else if (job && (job.status === 'canceled' || job.status === 'error') && (state.resumable || !loaded.draft.reportPlan)) {
+      } else if (state && state.recoveryExhausted === true && !canAutoRestorePreview(currentBundle)) {
+        showResume(null);
+        setFormStatus('The previous report could not be verified.', false);
+      } else if (job && !state.recoveryExhausted && (job.status === 'canceled' || job.status === 'error') && (state.resumable || !loaded.draft.reportPlan)) {
         showResume({ draftId, action: job.action || 'generate' });
         setFormStatus('The previous report generation stopped. Your draft is saved; resume when ready.', false);
-      } else if (state && state.resumable && !loaded.draft.reportPlan) {
+      } else if (state && !state.recoveryExhausted && state.resumable && !loaded.draft.reportPlan) {
         showResume({ draftId, action: 'generate' });
         setFormStatus('An interrupted report can be resumed from its saved progress.', false);
       } else if (canAutoRestorePreview(currentBundle)) {
@@ -1084,7 +1088,88 @@
     };
   }
 
-  function setGenProgress(show, pct = 0, label = '') {
+  // Optional Pocket Universe. Failures here never reach the report flow.
+  let universeLoad = null;
+  function loadUniverse() {
+    if (window.PocketUniverse) return Promise.resolve(window.PocketUniverse);
+    return universeLoad || (universeLoad = new Promise((resolve, reject) => {
+      const tag = document.createElement('script');
+      tag.src = '/static/tools/pocket-universe.js';
+      tag.onload = tag.onerror = () => {
+        universeLoad = null; tag.remove();
+        window.PocketUniverse ? resolve(window.PocketUniverse) : reject();
+      };
+      document.head.append(tag);
+    }));
+  }
+
+  function offerUniverse(op) {
+    if (op.endUniverse || op.universeDone) return;
+    try {
+      const host = $('universeHost'), open = $('universeOpen'), panel = $('universePanel');
+      const root = $('universeRoot'), close = $('universeClose'), note = $('universeNote');
+      let scene = null, token = 0;
+      const live = () => renderOp === op && !op.stopped && !op.universeDone;
+      const show = (el, on) => el.classList.toggle('hidden', !on);
+      const focus = el => el && el.focus({ preventScroll: true });
+      const hide = () => {
+        token++;
+        const s = scene; scene = null;
+        try { if (s) s.destroy(); } catch {}
+        root.replaceChildren();
+        show(panel, false); show(open, true);
+        open.removeAttribute('aria-busy');
+        $('pdfEmptyState').classList.remove('universe-open');
+        $('pdfStage').classList.remove('universe-open');
+      };
+      const dismiss = () => { hide(); focus(open); };
+      const failed = () => {
+        const inside = host.contains(document.activeElement);
+        hide(); show(open, false);
+        note.textContent = 'Pocket Universe is unavailable. Your report is still being prepared.';
+        if (inside) focus($('pdfEmptyTitle'));
+      };
+      const onKey = e => { if (e.key === 'Escape' && scene) { e.stopPropagation(); dismiss(); } };
+      open.onclick = async () => {
+        if (!live() || scene || open.hasAttribute('aria-busy')) return;
+        const mine = ++token;
+        open.setAttribute('aria-busy', 'true');
+        try {
+          const api = await loadUniverse();
+          if (mine !== token || !live()) return;
+          open.removeAttribute('aria-busy');
+          show(open, false); show(panel, true);
+          $('pdfEmptyState').classList.add('universe-open');
+          $('pdfStage').classList.add('universe-open');
+          scene = api.mount(root, {
+            reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+            maxPixels: 900000,
+            seed: Math.floor(Math.random() * 4294967296),
+          });
+          focus(close);
+        } catch { if (mine === token && live()) failed(); }
+      };
+      close.onclick = dismiss;
+      host.addEventListener('keydown', onKey);
+      root.addEventListener('pocket-universe-error', failed);
+      op.endUniverse = () => {
+        op.endUniverse = null; op.universeDone = true;
+        try {
+          const inside = host.contains(document.activeElement);
+          hide(); show(host, false);
+          open.onclick = close.onclick = null;
+          host.removeEventListener('keydown', onKey);
+          root.removeEventListener('pocket-universe-error', failed);
+          if (inside) focus($('pdfEmptyTitle'));
+          return inside;
+        } catch { return false; }
+      };
+      note.textContent = '';
+      show(host, true);
+    } catch {}
+  }
+
+  function setGenProgress(show, pct = 0, label = '', elapsed = 0) {
     const wrap = $('genProgressWrap');
     const fill = $('genProgressFill');
     const lbl = $('genProgressLabel');
@@ -1098,13 +1183,20 @@
     }
     if (wrap) wrap.classList.toggle('hidden', !show);
     if (stageWrap) stageWrap.classList.toggle('hidden', !show);
-    if (fill) fill.style.width = `${clamped}%`;
-    if (stageFill) stageFill.style.width = `${clamped}%`;
-    if (lbl && label) lbl.textContent = label;
-    if (pctEl) pctEl.textContent = `${clamped}%`;
+    const done = clamped >= 100;
+    for (const bar of [fill, stageFill]) {
+      if (!bar) continue;
+      bar.classList.toggle('indeterminate', !done);
+      bar.style.width = done ? '100%' : '';
+    }
+    if (lbl && label && lbl.textContent !== label) lbl.textContent = label;
+    if (show && renderOp) renderOp.elapsed = elapsed = Math.max(elapsed || 0, renderOp.elapsed || 0);
+    // Shows elapsed time, outside live regions.
+    if (pctEl) pctEl.textContent = show && !done && elapsed > 0 ? `${elapsed}s` : '';
     const track = $('genProgressTrack');
     if (track) {
-      track.setAttribute('aria-valuenow', String(clamped));
+      if (done) track.setAttribute('aria-valuenow', '100');
+      else track.removeAttribute('aria-valuenow');
       if (label) track.setAttribute('aria-valuetext', label);
     }
   }
@@ -1116,9 +1208,9 @@
     return fallback;
   }
 
-  function progressUpdate(pct, message) {
-    setGenProgress(true, pct, message);
-    setFormStatus(message, false);
+  function progressUpdate(pct, message, elapsed) {
+    setGenProgress(true, pct, message, elapsed);
+    if ($('formStatusText').textContent !== message) setFormStatus(message, false);
     $('pdfEmptyText').textContent = message;
   }
 
@@ -1225,6 +1317,7 @@
             startError = new Error(errorMessage(data, 'Could not start PDF generation.'));
             startError.status = res.status;
             startError.code = data.error?.code;
+            startError.noResume = data.resumable === false || data.error?.resumable === false;
             return null;
           }
           return data;
@@ -1286,9 +1379,11 @@
           const elapsed = Number(job.elapsedSeconds || 0);
           const pct = Math.max(8, Math.min(96, Number(job.progress || 10)));
           lastKnownStage = job.stage || lastKnownStage;
-          progressUpdate(pct, `${lastKnownStage}${elapsed > 0 ? ` (${elapsed}s)` : ''}`);
+          progressUpdate(pct, lastKnownStage, elapsed);
+          if (typeof offerUniverse === 'function') offerUniverse(op);
           continue;
         }
+        op.refocus = op.endUniverse && op.endUniverse();
         if (job.status === 'done' && job.result) {
           data = job.result;
           break;
@@ -1301,6 +1396,7 @@
         const err = new Error(errorMessage(job, 'Could not render the PDF.'));
         err.status = job.statusCode;
         err.code = job.error?.code;
+        err.noResume = job.resumable === false || job.error?.resumable === false;
         throw err;
       }
 
@@ -1331,6 +1427,7 @@
       updateModeUI();
       renderPostGenEditor();
       displayRenderedPDF(false);
+      if (op.refocus) $('downloadPdfBtn').focus({ preventScroll: true });
       setGenProgress(true, 100, 'Complete');
       showResume(null);
       if (!sameValue(data.draft.pdfStyle, selectedStyle)) saveNow();
@@ -1354,6 +1451,7 @@
       if (!active()) return;
       renderOp = null;
       op.stopped = true;
+      if (op.endUniverse) op.endUniverse();
       invalidatePreview(err.message || 'Could not render the PDF.');
       const generatedClaim = action !== 'rerender' && bundle.draft.contentSource === 'ai';
       const guidance = {
@@ -1361,6 +1459,12 @@
         PERFORMANCE_EVIDENCE_REQUIRED: generatedClaim ? 'Generated performance claim needs another check' : 'Check the edited performance claim',
         GENERATED_CODE_REPAIR_INCOMPLETE: 'Code example needs another check',
       };
+      if (err.code === 'RECOVERY_EXHAUSTED' || err.noResume) {
+        $('pdfEmptyTitle').textContent = err.code === 'RECOVERY_EXHAUSTED' ? 'Report could not be verified' : 'PDF unavailable';
+        setFormStatus(err.message || 'Could not render the PDF.', true);
+        showResume(null);
+        return;
+      }
       if (Object.hasOwn(guidance, err.code)) {
         $('pdfEmptyTitle').textContent = guidance[err.code];
         setFormStatus(err.message);

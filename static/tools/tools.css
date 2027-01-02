@@ -1401,3 +1401,30 @@ html.dark :is(button, a, input, select, textarea, summary):focus-visible { outli
   .tool-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; box-sizing: border-box; overflow: visible; }
   .tool-nav a { justify-content: center; white-space: normal; text-align: center; min-height: 40px; padding: 8px; }
 }
+.gen-progress-fill.indeterminate { width: 35%; animation: sritIndeterminate 1.6s ease-in-out infinite alternate; }
+@keyframes sritIndeterminate { from { transform: translateX(0); } to { transform: translateX(185%); } }
+@media (prefers-reduced-motion: reduce) {
+  .gen-progress-fill.indeterminate { width: 100%; animation: none; background: repeating-linear-gradient(45deg, var(--accent) 0 8px, var(--accent-soft) 8px 16px); }
+}
+
+/* Pocket Universe */
+.universe-host { width: 100%; min-width: 0; }
+#universeNote { font-size: .8rem; color: var(--ink-secondary); }
+.pdf-stage.empty.universe-open { display: block; height: auto; max-height: none; }
+.pdf-empty-box.universe-open { width: min(760px, 100%); margin: 0 auto; padding: 12px 8px; }
+.pdf-empty-box.universe-open > svg, .pdf-empty-box.universe-open > button { display: none; }
+.universe-panel { background: #0a1831; color: #fff; border-radius: 14px; overflow: hidden; text-align: left; }
+.universe-panel :focus-visible { outline: 3px solid #ffb454; outline-offset: -1px; }
+.universe-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; font-size: .9rem; }
+.pu-canvas { display: block; width: 100%; height: clamp(200px, 36vh, 340px); touch-action: none; cursor: crosshair; }
+.pu-play { padding: 10px 12px; display: grid; gap: 8px; }
+.pu-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pu-btn, .pu-row select { min-height: 40px; min-width: 40px; padding: 6px 10px; border: 1px solid #ffffff66; border-radius: 8px; background: #11273c; color: #fff; font-size: .82rem; font-weight: 600; max-width: 100%; }
+.pu-btn[aria-pressed=true] { background: #11434c; border-color: #70dfce; }
+@media (hover: hover) { .pu-btn:hover { background: #11434c; border-color: #70dfce; } }
+.pu-btn[aria-pressed=true] { text-decoration: underline; }
+.pu-row label { display: flex; align-items: center; gap: 6px; font-size: .82rem; min-height: 40px; }
+.pu-row input { width: 100px; accent-color: #78e6d9; }
+.pu-msg { font-size: .82rem; color: #d3e0f2; }
+.pu-clock:empty { display: none; }
+@media (max-height: 500px) { .pu-canvas { height: 180px; } }

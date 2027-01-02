@@ -391,11 +391,11 @@
             <button type="button" id="cancelGenerateBtn" class="hidden btn btn-danger-soft" onclick="AssignmentsApp.cancelGeneration()">Cancel</button>
             <button type="button" id="resumeGenerateBtn" class="hidden btn btn-secondary" onclick="AssignmentsApp.resumeGeneration()">Resume</button>
           </div>
-          <div id="genProgressWrap" class="hidden gen-progress-wrap" aria-live="polite">
-            <div class="gen-progress-track" id="genProgressTrack" role="progressbar" aria-label="Report generation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="genProgressFill" class="gen-progress-fill"></div></div>
+          <div id="genProgressWrap" class="hidden gen-progress-wrap">
+            <div class="gen-progress-track" id="genProgressTrack" role="progressbar" aria-label="Report generation progress" aria-valuemin="0" aria-valuemax="100"><div id="genProgressFill" class="gen-progress-fill indeterminate"></div></div>
             <div class="gen-progress-meta">
-              <span id="genProgressLabel">Starting…</span>
-              <span id="genProgressPct" class="mono" style="font-weight:700;">0%</span>
+              <span id="genProgressLabel" aria-live="polite">Starting…</span>
+              <span id="genProgressPct" class="mono" role="timer" aria-live="off" aria-label="Elapsed time" style="font-weight:700;"></span>
             </div>
           </div>
           <p id="formStatusText" role="status" aria-live="polite" style="margin:0;font-size:0.8rem;color:var(--ink-secondary);"></p>
@@ -493,10 +493,18 @@
               <path d="M66 4v20h20M31 41h42M31 53h42M31 65h24" stroke="#176663" stroke-width="3"/>
               <circle cx="37" cy="23" r="7" fill="#e57435"/>
             </svg>
-            <h3 id="pdfEmptyTitle">Your clean A4 workspace is ready</h3>
+            <h3 id="pdfEmptyTitle" tabindex="-1">Your clean A4 workspace is ready</h3>
             <p id="pdfEmptyText">Enter your own topic, branch/department, and student details on the left — then generate to inspect every page exactly as it downloads.</p>
             <div id="stageProgressWrap" class="hidden gen-progress-wrap" style="width:min(100%, 340px);margin:4px auto;">
-              <div class="gen-progress-track"><div id="stageProgressFill" class="gen-progress-fill"></div></div>
+              <div class="gen-progress-track"><div id="stageProgressFill" class="gen-progress-fill indeterminate"></div></div>
+            </div>
+            <div id="universeHost" class="hidden universe-host">
+              <button type="button" id="universeOpen" class="btn btn-secondary btn-sm" aria-controls="universePanel">Open Pocket Universe</button>
+              <section id="universePanel" class="hidden universe-panel" aria-label="Pocket Universe">
+                <div class="universe-head"><strong>Pocket Universe</strong><button type="button" id="universeClose" class="pu-btn" aria-label="Close Pocket Universe">Close ×</button></div>
+                <div id="universeRoot"></div>
+              </section>
+              <div id="universeNote" role="status"></div>
             </div>
             <button type="button" id="workedExampleBtn" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.loadExample(true)">Try a worked example</button>
             <button type="button" id="tryExampleBtn" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.loadExample()">Try the trigonometry example</button>
