@@ -7,6 +7,7 @@ import json
 import pytest
 
 from scripts import index_failure_corpus as ic
+from scripts import replay_open_occurrences as ro
 
 ROWS = ic.load(ic.ACCEL / ic.INDEX_NAME)
 SUMMARY = ic.load(ic.ACCEL / ic.SUMMARY_NAME)
@@ -177,3 +178,112 @@ def test_capture_indexing_is_deterministic_and_drops_fingerprints(tmp_path):
     assert sum(r["kind"] == "control" for r in rows) == 2
     dump = json.dumps(rows)
     assert not any(s in dump for s in ("FINGERPRINT", "QUOTAID", "boiling", "Review stopped"))
+
+
+# ------------------------------------------------------------------ per-occurrence replay
+
+REPLAY = ic.load(ic.ACCEL / ic.REPLAY_NAME)
+
+
+def reopened(rows):
+    return [dict(r, component="NOT_RUN", component_check="") for r in copy.deepcopy(rows)]
+
+
+def test_every_replayable_occurrence_has_a_result():
+    assert not [r["occurrence_id"] for r in ROWS if ro.is_open(r)]
+    assert SUMMARY["open_replay"]["still_open"] == 0
+    assert REPLAY["outcomes"] == ro.OUTCOMES
+    for oid, got in REPLAY["results"].items():
+        r = BY_ID[oid]
+        if "missing" in got:
+            assert not r["replayable"] and set(got["missing"]) <= set(r["missing_context"])
+        else:
+            assert got["outcome"] in ro.OUTCOMES and " " not in got["check"]
+            assert (r["component"], r["component_check"]) == (got["outcome"], "replay:" + got["check"])
+    covered = {BY_ID[oid]["family"] for oid in REPLAY["results"]}
+    assert {"invalid_responses", "run_audits", "pre_v15", "live_metrics", "checkpoints", "sparse_pages",
+            "attempts", "responses"} <= covered
+    if {"live9d", "live9e"} <= set(SUMMARY["captures"]):
+        assert {"capture_logical", "capture_run", "capture_checks"} <= covered
+        assert any(BY_ID[oid]["kind"] == "finding" for oid in REPLAY["results"])
+    assert "FAIL" not in {got.get("outcome") for got in REPLAY["results"].values()}
+
+
+def test_stage_replay_is_not_presented_as_full_flow():
+    assert set(REPLAY["stages"]) == set(SUMMARY["captures"])
+    for stage in REPLAY["stages"].values():
+        assert stage["full_flow"] is False and 0 < stage["replayed"] <= stage["calls"]
+        assert sum(stage["outcomes"].values()) == stage["replayed"]
+        assert stage["chained"][0]["match"] == "strict"
+
+
+def test_archived_replay_results_reproduce():
+    rows = [BY_ID[oid] for oid in REPLAY["results"]]
+    sample = [r for r in rows if r["family"] in ("invalid_responses", "run_audits", "pre_v15", "live_metrics")]
+    sample += [next(r for r in rows if r["family"] == f) for f in ("checkpoints", "responses")]
+    with ro.offline():
+        again, _ = ro.replay(reopened(sample))
+    assert {k: ro.encode(v) for k, v in again.items()} == \
+        {r["occurrence_id"]: REPLAY["results"][r["occurrence_id"]] for r in sample}
+
+
+def test_replay_results_fill_only_open_rows():
+    fixed = next(r for r in ROWS if r["layer"] == "fixture")
+    a, b = reopened([r for r in ROWS if r["component_check"].startswith("replay:")][:2])
+    rows = [copy.deepcopy(fixed), a, b]
+    ic.apply_replay(rows, {"results": {
+        fixed["occurrence_id"]: {"outcome": "FAIL", "check": "x"},
+        a["occurrence_id"]: {"outcome": "REJECTED", "check": "y"},
+        b["occurrence_id"]: {"missing": ["saved-plan"]}}})
+    assert rows[0] == fixed
+    assert (a["component"], a["component_check"]) == ("REJECTED", "replay:y")
+    assert not b["replayable"] and b["replay_boundary"] == "none" and "saved-plan" in b["missing_context"]
+    ic.apply_replay(rows, {"results": {a["occurrence_id"]: {"outcome": "ACCEPTED", "check": "y"}}})
+    assert a["component"] == "ACCEPTED"
+
+
+def test_replay_boundaries_tell_good_from_bad():
+    from portal.pdf_engine import checkpoints
+    with ro.offline():
+        assert ro.replay_invalid('{"a": 1}')["outcome"] == "RECOVERED"
+        assert ro.replay_invalid('{"a": ')["check"].endswith("malformed")
+        assert ro.replay_invalid('{"a": 1, "a": 2}')["check"].endswith("ambiguous")
+        assert ro.replay_invalid("[1]")["outcome"] == "REJECTED"
+        state = {"input": "other", "outputs": {"plan": [checkpoints.digest(checkpoints.pack({"a": 1})), checkpoints.pack({"a": 1})]}}
+        assert ro.replay_checkpoint(state)["outcome"] == "PASS"
+        state["outputs"]["plan"][0] = "0" * 64
+        assert ro.replay_checkpoint(state)["outcome"] == "FAIL"
+        assert ro.guarded(ro.replay_checkpoint, {}).what == ["checkpoint-outputs"]
+        assert ro.guarded(ro.replay_provenance, {"reportPlan": {}}).what == \
+            ["saved-evidenceContract", "saved-generatedFor", "saved-draft"]
+        assert ro.replay_sparse({"state": "unjustified", "fill": 40})["outcome"] == "FAIL"
+
+
+def test_recorded_calls_reach_their_consumer_and_nothing_is_invented(tmp_path):
+    from portal.pdf_engine import academic_plan as ap, independent_review as review
+    (tmp_path / "metrics.json").write_text(json.dumps(dict(name="cap1", kind="mini", status=503, topic="Water", error="stopped")))
+    payload = {"statements": [{"id": "1.0", "text": "Water boils at ten degrees."},
+                              {"id": "1.1", "text": "Ice is cold."}]}
+    calls = [
+        dict(stage="technical-check", ins=review.TECHNICAL_PROMPT, payload=json.dumps(payload),
+             out={"results": [{"id": "1.0", "correct": False, "reason": "Water boils near 100 degrees."},
+                              {"id": "1.1", "correct": True}]}),
+        dict(stage="source-screen", ins=ap.CREDIBILITY_PROMPT,
+             payload=json.dumps({"topic": "Water", "sources": [], "stale": 1}), out={"results": []}),
+        dict(stage="other", ins="UNKNOWN PROMPT", payload="{}", out={}),
+    ]
+    (tmp_path / "logical.jsonl").write_text("\n".join(json.dumps(c) for c in calls))
+    with ro.offline():
+        cap = ro.Capture(tmp_path)
+        whole, items = ro.replay_call(cap, cap.calls[0])
+        assert whole["outcome"] == "PARTIAL"
+        assert [v["outcome"] for v in items.values()] == ["REJECTED", "ACCEPTED"]
+        assert ro.replay_call(cap, cap.calls[1])[0]["outcome"] == "DIVERGED"
+        assert ro.replay_call(cap, cap.calls[2])[0].what == ["consumer-for-prompt"]
+        assert ro.guarded(ro.replay_run, cap).what == ["planning-calls"]
+        tape = ro.Tape({"q": 1}, {"a": 1})
+
+        async def twice():
+            await tape("p", {"q": 1})
+            await tape("p", {"q": 2})
+        assert tape.drive(twice()) == (None, "unrecorded") and tape.gap("c")["outcome"] == "UNRESOLVED"
