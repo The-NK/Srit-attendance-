@@ -85,7 +85,7 @@ CLASSES = {
     "PerformanceEvidenceError": "PERFORMANCE_EVIDENCE_REQUIRED", "FieldOverflow": "TEMPLATE_FIELD_OVERFLOW",
     "PageOverflow": "ACADEMIC_VERIFICATION_INCOMPLETE", "Unrecoverable": "RECOVERY_EXHAUSTED",
     "_QualityAuditError": "ACADEMIC_VERIFICATION_INCOMPLETE", "Withdrawn": "HTTP_409", "_BodyTooLarge": "HTTP_413",
-    "AIProviderError": "PROVIDER_UNAVAILABLE", "ReliabilityError": "typed",
+    "AIProviderError": "PROVIDER_UNAVAILABLE", "_Ambiguous": "PROVIDER_RESPONSE_INVALID", "ReliabilityError": "typed",
 }
 INTERNAL = {n: "Control flow caught inside its own module." for n in
             ("_Endless", "_Exhausted", "_Return", "_Break", "_Continue", "_Skip")}
